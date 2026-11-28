@@ -148,7 +148,7 @@ namespace CalradiaRemembers.Letters
          string playerName = Hero.MainHero?.Name?.ToString() ?? "the player";
          string message = LetterPromptBuilder.BuildInitialLetterMessage(profile, reason, triggerContext, playerName, whereabouts);
 
-         string content = await CallLlmForLetterAsync(llmServices, profile, message).ConfigureAwait(false);
+         string content = await CallLlmForLetterAsync(llmServices, profile, ReplyLanguagePolicy.ForLetter(message, ModSettings.ReplyLanguage)).ConfigureAwait(false);
          onWritten?.Invoke(whereabouts, content);
       }
 
@@ -475,7 +475,10 @@ namespace CalradiaRemembers.Letters
          if (letter == null || profile == null || llm?.ChatService == null || string.IsNullOrWhiteSpace(letter.EnvelopeMessage))
             return Task.FromResult<string>(null);
 
-         return CallLlmForLetterAsync(llm, profile, letter.EnvelopeMessage, letter.SentOnDay, letter.EnvelopeKnownThrough);
+         // The language is named when the text is written, not when the envelope was sealed: an envelope saved before 2.9.0
+         // gets it too, and a change of Reply Language in between is followed.
+         return CallLlmForLetterAsync(llm, profile, ReplyLanguagePolicy.ForLetter(letter.EnvelopeMessage, ModSettings.ReplyLanguage), letter.SentOnDay,
+                                      letter.EnvelopeKnownThrough);
       }
 
       /// <summary>

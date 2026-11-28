@@ -89,18 +89,13 @@ namespace CalradiaRemembers.Dialogue
       private const string BriefCompanionsOptionText = "Grant me a moment first, to speak with my own people.";
       private const string BriefCompanionsReplyText = "Of course. Take what time you need.";
 
-      private const string GreetColdText = "You. State your business, and be brief about it.";
-
       // Dialogue token for the relation-gated greeting that sets the NPC's
       // facial expression before the chat window opens (Sprint 10.5).
       private const string GreetingToken = "calradia_remembers_greeting";
-      private const string GreetNeutralText = "Yes? What is it you wished to discuss?";
 
-      // Fixed greeting texts (no [if:...] tag). The native dialogue line shows text+tag
-      // for the facial animation — it sits hidden behind the chat overlay. The chat window
-      // itself (and the story log) gets a varied line from PickGreeting; these constants
-      // are the native default and the fail-soft fallback for each mood.
-      private const string GreetWarmText = "Ah, it is good to see you. Come — what weighs on your mind?";
+      // The greeting texts live in GreetingLines (Logic). The native dialogue line shows the mood's default plus its
+      // [if:...] tag for the facial animation, hidden behind the chat overlay; the chat window itself (and the story log)
+      // gets a varied line from PickGreeting.
 
       // The vanilla menu line the player clicks to open a CR conversation. Deliberately NEUTRAL:
       // a loaded opener like "We need to talk..." was seeded into the LLM session as the player's
@@ -113,13 +108,6 @@ namespace CalradiaRemembers.Dialogue
       // Set by the chosen greeting line just before the chat opens, consumed when
       // the chat window is seeded.
       private string _pendingGreeting;
-
-      private enum GreetingMood
-      {
-         Warm,
-         Neutral,
-         Cold
-      }
 
       public EncounterContext Context { get; private set; }
       public NpcProfile Profile { get; private set; }
@@ -200,19 +188,19 @@ namespace CalradiaRemembers.Dialogue
          starter.AddDialogLine(
             "calradia_remembers_greet_warm",
             GreetingToken, "calradia_remembers_dummy_token",
-            GreetWarmText + "[if:convo_calm_friendly]",
+            GreetingLines.Tagged(GreetingLines.WarmDefault) + "[if:convo_calm_friendly]",
             () => MoodForConversationHero() == GreetingMood.Warm,
             () => OpenChatWithGreeting(PickGreeting(GreetingMood.Warm)));
          starter.AddDialogLine(
             "calradia_remembers_greet_neutral",
             GreetingToken, "calradia_remembers_dummy_token",
-            GreetNeutralText + "[if:convo_normal]",
+            GreetingLines.Tagged(GreetingLines.NeutralDefault) + "[if:convo_normal]",
             () => MoodForConversationHero() == GreetingMood.Neutral,
             () => OpenChatWithGreeting(PickGreeting(GreetingMood.Neutral)));
          starter.AddDialogLine(
             "calradia_remembers_greet_cold",
             GreetingToken, "calradia_remembers_dummy_token",
-            GreetColdText + "[if:convo_stern]",
+            GreetingLines.Tagged(GreetingLines.ColdDefault) + "[if:convo_stern]",
             () => MoodForConversationHero() == GreetingMood.Cold,
             () => OpenChatWithGreeting(PickGreeting(GreetingMood.Cold)));
       }
@@ -220,103 +208,25 @@ namespace CalradiaRemembers.Dialogue
       #region private
 
       /// <summary>
-      ///   Adds greeting variants flavored by the NPC's pronounced traits, in a register
-      ///   that fits the mood. This is the "varies by traits" axis on top of the relation
-      ///   axis — a calculating lord and a generous one open differently even at the same
-      ///   regard. Silent when the hero or their traits cannot be read.
+      ///   Adds greeting variants flavored by the NPC's pronounced traits (GreetingLines.ForTraits). Silent when the hero
+      ///   or their traits cannot be read.
       /// </summary>
       private static void AddTraitGreetings(List<string> candidates, GreetingMood mood, Hero hero)
       {
          if (hero == null) return;
 
-         int calculating = SafeTrait(hero, DefaultTraits.Calculating);
-         int honor = SafeTrait(hero, DefaultTraits.Honor);
-         int mercy = SafeTrait(hero, DefaultTraits.Mercy);
-         int valor = SafeTrait(hero, DefaultTraits.Valor);
-         int generosity = SafeTrait(hero, DefaultTraits.Generosity);
-
-         if (mood == GreetingMood.Cold)
-         {
-            // Harsher register — only traits that read plausibly cold.
-            if (calculating > 0) candidates.Add("You want something — everyone does. Name it, and we shall see.");
-            if (calculating > 0) candidates.Add("Whatever you want, it will cost you. Speak.");
-            if (mercy < 0) candidates.Add("What is it? Make it worth the interruption.");
-            if (mercy < 0) candidates.Add("Quickly — my patience is a short road, and you are testing it.");
-            if (valor > 0) candidates.Add("Speak up. I have no use for hesitation.");
-            if (honor < 0) candidates.Add("Hah. And what scheme brings you to me this time?");
-
-            return;
-         }
-
-         // Warm and Neutral share a calmer register.
-         if (calculating > 0) candidates.Add("Yes? I trust you have not come to waste either of our time. What is it?");
-         if (calculating > 0) candidates.Add("Let us be efficient about this — what is it you want?");
-         if (honor > 0) candidates.Add("Speak plainly with me, and you will have a plain answer.");
-         if (honor > 0) candidates.Add("I will deal with you straight, as I always have. What is it?");
-         if (generosity > 0) candidates.Add("Come now — what is it you need? I will hear you out.");
-         if (generosity > 0) candidates.Add(GreetingDeferencePolicy.WhateverICanSpare);
-         if (valor > 0) candidates.Add("Out with it, then — I respect one who comes straight to the point.");
-         if (mercy > 0) candidates.Add("You look as though something weighs on you. Tell me of it.");
-         if (calculating < 0) candidates.Add("Ha, no need for cleverness here — just tell me what you need.");
+         candidates.AddRange(GreetingLines.ForTraits(mood, new GreetingTraits {
+            Calculating = SafeTrait(hero, DefaultTraits.Calculating),
+            Honor = SafeTrait(hero, DefaultTraits.Honor),
+            Mercy = SafeTrait(hero, DefaultTraits.Mercy),
+            Valor = SafeTrait(hero, DefaultTraits.Valor),
+            Generosity = SafeTrait(hero, DefaultTraits.Generosity)
+         }));
       }
 
-      /// <summary>The relation-keyed base pool — the variety that does not depend on traits.</summary>
-      private static string[] BaseGreetings(GreetingMood mood) => mood switch {
-         GreetingMood.Warm => new[] {
-            GreetWarmText,
-            "There you are. I had hoped you would pass this way — speak freely.",
-            "Well met, my friend. Tell me what brings you.",
-            "You are a welcome sight. What would you have of me?",
-            "Good, it is you. I always have a moment for you. What is it?",
-            "It gladdens me to see your face. Sit — what shall we speak of?",
-            GreetingDeferencePolicy.HonorMeWithYourCompany,
-            "Ha! The very person I would have wished to see. Go on, then.",
-            "Come, come — no need to stand on ceremony with me. What is it?",
-            "Always a pleasure. Tell me, what brings you to my side today?",
-            GreetingDeferencePolicy.WhateverYouNeed,
-            GreetingDeferencePolicy.TellMeHowICanHelp,
-            GreetingDeferencePolicy.FamiliarFaceWhatCanIDo,
-            "Welcome, welcome. My door is open to you — what is it you seek?"
-         },
-         GreetingMood.Cold => new[] {
-            GreetColdText,
-            "What do you want? I have little patience to spare.",
-            "Make it quick — I did not ask for your company.",
-            "Speak, and do not waste my time.",
-            "What now? Say it and be done.",
-            "I did not expect you, and I cannot say I am pleased. What is it?",
-            "You again. Say what you came to say.",
-            "Be brief. I have better things to do than entertain you.",
-            "What could you possibly want from me? Out with it.",
-            "I will hear you, but spare me the pleasantries.",
-            "Whatever it is, say it plainly and then leave me be.",
-            "You have some nerve, coming to me. Speak, then.",
-            "I have neither time nor goodwill for you. Make this matter.",
-            "So. You dare show your face. What is it you want?"
-         },
-         _ => new[] {
-            GreetNeutralText,
-            "You have my ear. Speak.",
-            "What brings you to me?",
-            "Say your piece, then.",
-            "I am listening. What is it?",
-            "Well? What would you have of me?",
-            "Go on — I have a moment. What is it?",
-            "Speak your mind. I will hear it.",
-            "You wished to see me? Here I am.",
-            GreetingDeferencePolicy.WhatCanIDoForYou,
-            "Out with it, then. What do you need?",
-            GreetingDeferencePolicy.AtYourDisposal,
-            "State your business and I will give you my answer.",
-            "You have my attention. Use it well."
-         }
-      };
-
-      private static string DefaultGreeting(GreetingMood mood) => mood switch {
-         GreetingMood.Warm => GreetWarmText,
-         GreetingMood.Cold => GreetColdText,
-         _ => GreetNeutralText
-      };
+      // The Russian player of 28/11/2026 (dds.txt): the greeting was English in a Russian game. The pick reads the English
+      // line; only the line shown goes through the game's language files, here.
+      internal static string Translated(string english) => new TextObject(GreetingLines.Tagged(english)).ToString();
 
       /// <summary>
       ///   Maps the NPC's PERSONAL regard (our per-hero score) to a coarse greeting
@@ -843,7 +753,7 @@ namespace CalradiaRemembers.Dialogue
       /// </summary>
       private static List<string> Candidates(GreetingMood mood, Hero hero)
       {
-         var candidates = new List<string>(BaseGreetings(mood));
+         var candidates = new List<string>(GreetingLines.Base(mood));
          AddTraitGreetings(candidates, mood, hero);
          if (hero == null) return candidates;
 
@@ -869,13 +779,13 @@ namespace CalradiaRemembers.Dialogue
          {
             List<string> candidates = Candidates(mood, Hero.OneToOneConversationHero);
 
-            return candidates.Count == 0
-               ? DefaultGreeting(mood)
-               : candidates[MBRandom.RandomInt(candidates.Count)];
+            return Translated(candidates.Count == 0
+               ? GreetingLines.Default(mood)
+               : candidates[MBRandom.RandomInt(candidates.Count)]);
          }
          catch
          {
-            return DefaultGreeting(mood);
+            return GreetingLines.Default(mood);
          }
       }
 

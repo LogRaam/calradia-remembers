@@ -5,6 +5,11 @@ names, the buttons and, since 2.8.10, the choices inside drop-down lists). The E
 lists every text with its id. A choice's id names its setting (CR_MCM_ReplyLength_Short), so "Off" can be translated
 differently in each list. Translate a choice's text freely: the mod reads which choice is picked, never its words.
 
+Since 2.9.0 the greetings characters open a conversation with are translatable too: std_CalradiaRemembers_greetings.xml
+in EN/. Copy it beside the MCM file and add a second <LanguageFile> line for it in your language_data.xml, as the
+English one does. A greeting's id comes from its English words: if a later version rewords a line, it gets a new id
+and shows in English until you translate the new one.
+
 To make a translation (example: Simplified Chinese, the game's "CNs" folder):
 
 1. Copy the EN folder and name the copy after the language, for example CNs.

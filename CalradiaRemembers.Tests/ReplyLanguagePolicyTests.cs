@@ -66,5 +66,17 @@ namespace CalradiaRemembers.Tests
       {
          ReplyLanguagePolicy.WithLanguage("[Open.]", "").Should().Be("[Open.]");
       }
+
+      // STAKE (dds.txt, 28/11/2026): a letter written unprompted came back English in a Russian game; its instruction now
+      // ends naming the language, and an English game's letter instruction is left as it was.
+      [TestCase("Russian", true)]
+      [TestCase("", false)]
+      public void GIVEN_a_reply_language_or_none_WHEN_an_unprompted_letter_is_asked_THEN_it_ends_naming_the_language_only_when_there_is_one(string language, bool named)
+      {
+         string asked = ReplyLanguagePolicy.ForLetter("Write the letter now.", language);
+
+         if (named) asked.Should().EndWith("Write the letter in Russian, not in the language of this instruction.\n");
+         else asked.Should().Be("Write the letter now.");
+      }
    }
 }

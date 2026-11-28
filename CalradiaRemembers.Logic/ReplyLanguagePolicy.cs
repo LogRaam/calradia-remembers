@@ -66,5 +66,17 @@ namespace CalradiaRemembers.Logic
 
             return openingCue.TrimEnd() + " (Speak and narrate in " + language.Trim() + ".)";
         }
+
+        /// <summary>
+        ///   A letter the character writes unprompted, with the language named at its end. A Russian player (dds.txt,
+        ///   28/11/2026, small local model) got letters in English: the long instruction is English and, unlike the
+        ///   instructions to answer a letter, never named the language (Gabriel: "mets les correctifs dds.txt dans la 2.9.0").
+        /// </summary>
+        public static string ForLetter(string instruction, string language)
+        {
+            if (string.IsNullOrWhiteSpace(language) || string.IsNullOrEmpty(instruction)) return instruction;
+
+            return instruction.TrimEnd() + "\nWrite the letter in " + language.Trim() + ", not in the language of this instruction.\n";
+        }
     }
 }

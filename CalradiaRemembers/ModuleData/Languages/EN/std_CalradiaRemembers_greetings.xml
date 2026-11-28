@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="string">
+  <!-- GENERATED from CalradiaRemembers.Logic/GreetingLines.cs by GreetingStringsTests: do not edit by hand. -->
+  <!-- The greetings characters open a conversation with. To translate: see ../README.txt. Keep every id. -->
+  <tags>
+    <tag language="English" />
+  </tags>
+  <strings>
+    <string id="CR_GREET_8317c417" text="Ah, it is good to see you. Come, what weighs on your mind?" />
+    <string id="CR_GREET_bf511e8d" text="There you are. I had hoped you would pass this way. Speak freely." />
+    <string id="CR_GREET_3befa40a" text="Well met, my friend. Tell me what brings you." />
+    <string id="CR_GREET_00e717ba" text="You are a welcome sight. What would you have of me?" />
+    <string id="CR_GREET_449b9615" text="Good, it is you. I always have a moment for you. What is it?" />
+    <string id="CR_GREET_90e9cc02" text="It gladdens me to see your face. Sit. What shall we speak of?" />
+    <string id="CR_GREET_30085a57" text="You honor me with your company. Say what is on your mind." />
+    <string id="CR_GREET_c4aeb645" text="Ha! The very person I would have wished to see. Go on, then." />
+    <string id="CR_GREET_147aac48" text="Come, come, no need to stand on ceremony with me. What is it?" />
+    <string id="CR_GREET_1783da43" text="Always a pleasure. Tell me, what brings you to my side today?" />
+    <string id="CR_GREET_75f16d1e" text="I am glad you came. Whatever you need, you have but to ask." />
+    <string id="CR_GREET_d1139aa9" text="Friend! Set your worries down a moment and tell me how I can help." />
+    <string id="CR_GREET_7f7acc64" text="Ah, a familiar face in a hard season. What can I do for you?" />
+    <string id="CR_GREET_f518bb04" text="Welcome, welcome. My door is open to you. What is it you seek?" />
+    <string id="CR_GREET_239028ec" text="Yes? I trust you have not come to waste either of our time. What is it?" />
+    <string id="CR_GREET_f0f63776" text="Let us be efficient about this. What is it you want?" />
+    <string id="CR_GREET_0b4d1ccf" text="Speak plainly with me, and you will have a plain answer." />
+    <string id="CR_GREET_5d7239bf" text="I will deal with you straight, as I always have. What is it?" />
+    <string id="CR_GREET_160ca18e" text="Come now, what is it you need? I will hear you out." />
+    <string id="CR_GREET_4eb7466f" text="Whatever I can spare is yours to ask for. Go on." />
+    <string id="CR_GREET_814ea87f" text="Out with it, then. I respect one who comes straight to the point." />
+    <string id="CR_GREET_dff945ea" text="You look as though something weighs on you. Tell me of it." />
+    <string id="CR_GREET_2c963d24" text="Ha, no need for cleverness here. Just tell me what you need." />
+    <string id="CR_GREET_aed83eaf" text="Yes? What is it you wished to discuss?" />
+    <string id="CR_GREET_5dd6635a" text="You have my ear. Speak." />
+    <string id="CR_GREET_4d99c8bb" text="What brings you to me?" />
+    <string id="CR_GREET_8b5a1cc0" text="Say your piece, then." />
+    <string id="CR_GREET_45b96b77" text="I am listening. What is it?" />
+    <string id="CR_GREET_7266d28a" text="Well? What would you have of me?" />
+    <string id="CR_GREET_69c73a6a" text="Go on, I have a moment. What is it?" />
+    <string id="CR_GREET_f5a27e20" text="Speak your mind. I will hear it." />
+    <string id="CR_GREET_b4ab5144" text="You wished to see me? Here I am." />
+    <string id="CR_GREET_f7aa2578" text="What can I do for you?" />
+    <string id="CR_GREET_d3931134" text="Out with it, then. What do you need?" />
+    <string id="CR_GREET_1ecf877d" text="I am at your disposal, for the moment. What is it?" />
+    <string id="CR_GREET_389d9b5d" text="State your business and I will give you my answer." />
+    <string id="CR_GREET_97680a7e" text="You have my attention. Use it well." />
+    <string id="CR_GREET_4a238c16" text="You. State your business, and be brief about it." />
+    <string id="CR_GREET_bbbc5ed8" text="What do you want? I have little patience to spare." />
+    <string id="CR_GREET_f9cb6fb4" text="Make it quick. I did not ask for your company." />
+    <string id="CR_GREET_63ba9bf7" text="Speak, and do not waste my time." />
+    <string id="CR_GREET_f367486c" text="What now? Say it and be done." />
+    <string id="CR_GREET_26ae4ea1" text="I did not expect you, and I cannot say I am pleased. What is it?" />
+    <string id="CR_GREET_276fb788" text="You again. Say what you came to say." />
+    <string id="CR_GREET_55fcd4b8" text="Be brief. I have better things to do than entertain you." />
+    <string id="CR_GREET_4db2ccf6" text="What could you possibly want from me? Out with it." />
+    <string id="CR_GREET_0dfbf05b" text="I will hear you, but spare me the pleasantries." />
+    <string id="CR_GREET_5c147295" text="Whatever it is, say it plainly and then leave me be." />
+    <string id="CR_GREET_feda43cb" text="You have some nerve, coming to me. Speak, then." />
+    <string id="CR_GREET_ca969cfb" text="I have neither time nor goodwill for you. Make this matter." />
+    <string id="CR_GREET_c31a73c2" text="So. You dare show your face. What is it you want?" />
+    <string id="CR_GREET_1684553b" text="You want something; everyone does. Name it, and we shall see." />
+    <string id="CR_GREET_de75847b" text="Whatever you want, it will cost you. Speak." />
+    <string id="CR_GREET_e8d34912" text="Speak up. I have no use for hesitation." />
+    <string id="CR_GREET_ceceda74" text="What is it? Make it worth the interruption." />
+    <string id="CR_GREET_5af6daa8" text="Quickly. My patience is a short road, and you are testing it." />
+    <string id="CR_GREET_3ecdcc3f" text="Hah. And what scheme brings you to me this time?" />
+  </strings>
+</base>

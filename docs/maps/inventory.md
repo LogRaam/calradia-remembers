@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 703 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1827 types in 62 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1830 types in 62 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 307 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -1083,7 +1083,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 ## Logic (pure, `CalradiaRemembers.Logic`)
 
-### CalradiaRemembers.Logic (538)
+### CalradiaRemembers.Logic (541)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1269,6 +1269,9 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `GiftQuantityPolicy` | public static class | Resolves how many units of an item a gift transfers, clamped to what the player actually holds. |
 | `GoldTransferLimit` | public static class | The ceiling on a single gold transfer, enforced by the bridge and mirrored by every policy that prices one. |
 | `GreetingDeferencePolicy` | public static class | Which greeting lines offer service, and who may say them to the player. |
+| `GreetingLines` | public static class | Every greeting line, by mood and trait, and the translation id each one carries. |
+| `GreetingMood` | public enum | The register of a greeting, from the character's personal regard (and a live vendetta). |
+| `GreetingTraits` | public class | The character's pronounced traits, as the game scores them (negative, zero or positive). |
 | `GuardEvaluator` | public static class | Combines a rule's guards: every guard must resolve true. |
 | `GuidelinesNarrowing` | public class | Faction guidelines and the culture and faction they are narrowed to. |
 | `HairColorBands` | public static class | The words for a rendered hair colour. |
