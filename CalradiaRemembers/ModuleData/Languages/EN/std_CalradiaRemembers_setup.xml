@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="string">
+  <!-- GENERATED from CalradiaRemembers.Logic/Setup/SetupText.cs by SetupStringsTests: do not edit by hand. -->
+  <!-- The Connection setup and Chat setup guides (MCM, Mode & Models). To translate: see ../README.txt. Keep every id and every {NAME}. -->
+  <tags>
+    <tag language="English" />
+  </tags>
+  <strings>
+    <string id="CR_WIZ_ConnectionTitle" text="Connection setup" />
+    <string id="CR_WIZ_ChatTitle" text="Chat setup" />
+    <string id="CR_WIZ_Next" text="Next" />
+    <string id="CR_WIZ_Back" text="Back" />
+    <string id="CR_WIZ_Quit" text="Quit" />
+    <string id="CR_WIZ_Close" text="Close" />
+    <string id="CR_WIZ_CurrentMark" text="(current)" />
+    <string id="CR_WIZ_TestNow" text="Test the connection" />
+    <string id="CR_WIZ_ConnectionIntro" text="This guide sets how Calradia Remembers reaches its AI, step by step: the provider, your key, and the model for each role.&#xA;&#xA;Nothing changes until the last step, where you see every change before it is written. You can go back at any step, or quit here." />
+    <string id="CR_WIZ_ProviderAsk" text="Which provider will write what the characters say? It is also the provider every other role uses unless you choose otherwise." />
+    <string id="CR_WIZ_ProviderOpenRouter" text="OpenRouter (recommended to start)" />
+    <string id="CR_WIZ_ProviderOpenRouterHint" text="One key, hundreds of models, pay as you go. A few dollars of credit last a long time." />
+    <string id="CR_WIZ_ProviderNanoGpt" text="NanoGPT" />
+    <string id="CR_WIZ_ProviderNanoGptHint" text="The same idea as OpenRouter, another shop." />
+    <string id="CR_WIZ_ProviderLocal" text="A model on your own PC (OpenAI-Compatible)" />
+    <string id="CR_WIZ_ProviderLocalHint" text="LM Studio, Ollama, KoboldCpp or any server that speaks the OpenAI format. Free, but it needs a strong graphics card." />
+    <string id="CR_WIZ_OpenRouterKeyAsk" text="Your OpenRouter key.&#xA;&#xA;1. Create an account on openrouter.ai and add a few dollars of credit.&#xA;2. Create a key at openrouter.ai/keys and copy it.&#xA;3. Paste it below (Ctrl+V).&#xA;&#xA;Your key is like a credit card: it stays on this PC. Never post a screenshot of it." />
+    <string id="CR_WIZ_NanoGptKeyAsk" text="Your NanoGPT key.&#xA;&#xA;1. Create an account on nano-gpt.com and add credit.&#xA;2. Create an API key there and copy it.&#xA;3. Paste it below (Ctrl+V).&#xA;&#xA;Your key is like a credit card: it stays on this PC. Never post a screenshot of it." />
+    <string id="CR_WIZ_KeyKeep" text="Leave the field empty to keep the key you already have (it ends with {END})." />
+    <string id="CR_WIZ_KeyNeeded" text="Paste your key." />
+    <string id="CR_WIZ_LocalUrlAsk" text="The address of your local server, with /v1 at the end.&#xA;&#xA;LM Studio: http://localhost:1234/v1&#xA;Ollama: http://localhost:11434/v1&#xA;&#xA;Start your server with a model loaded before you test the connection." />
+    <string id="CR_WIZ_UrlProblem" text="An address starts with http:// or https://." />
+    <string id="CR_WIZ_LocalKeyAsk" text="Does your server need an API key? Most local servers (LM Studio, Ollama) do not: then leave the field empty." />
+    <string id="CR_WIZ_LocalKeyKeep" text="Leave the field empty to keep the key already set (it ends with {END})." />
+    <string id="CR_WIZ_LocalContextAsk" text="The context length your server loads the model with, in tokens (for example 8192 or 32768). Calradia Remembers trims each request to fit it. 0 means no limit, as for cloud models." />
+    <string id="CR_WIZ_NumberProblem" text="Write a whole number from 0 to 262144." />
+    <string id="CR_WIZ_CompactAsk" text="Compact prompt for small models?&#xA;&#xA;A small model with a short context (4k to 8k tokens) may stay silent under the full prompt. The compact prompt fits it, but characters then offer fewer tasks." />
+    <string id="CR_WIZ_CompactAdvised" text="Your context is {CONTEXT} tokens: the compact prompt is advised." />
+    <string id="CR_WIZ_FullAdvised" text="Your context is {CONTEXT} tokens: the full prompt should fit." />
+    <string id="CR_WIZ_CompactOn" text="Compact prompt" />
+    <string id="CR_WIZ_CompactOnHint" text="For 4k to 8k models, or if the AI stays silent." />
+    <string id="CR_WIZ_CompactOff" text="Full prompt" />
+    <string id="CR_WIZ_CompactOffHint" text="When the full prompt fits your model's context." />
+    <string id="CR_WIZ_ProseModelAsk" text="Which model writes what the characters say? It matters most for the quality of the roleplay.&#xA;&#xA;Each choice shows the cost and the wait of one ordinary reply, measured on v2.7.20: a guide, not a quote. OpenRouter's Activity page shows your real bill." />
+    <string id="CR_WIZ_ModelMeasured" text="{ID}: about {COST} a reply, {SECONDS} s wait." />
+    <string id="CR_WIZ_ModelRefusesAdult" text="Writes well, but refuses Explicit and Hardcore scenes." />
+    <string id="CR_WIZ_KeepCurrent" text="Keep the current one: {ID}" />
+    <string id="CR_WIZ_TypeOwn" text="Type another model id" />
+    <string id="CR_WIZ_TypeOwnHint" text="Copy the id from the model's page on openrouter.ai/models: it reads company/model-name." />
+    <string id="CR_WIZ_TypedOpenRouter" text="The OpenRouter model id. Copy it from the model's page on openrouter.ai/models: it reads company/model-name, for example deepseek/deepseek-v4.1-flash." />
+    <string id="CR_WIZ_TypedNanoGpt" text="The NanoGPT model id, as nano-gpt.com writes it (for example deepseek-ai/DeepSeek-V3)." />
+    <string id="CR_WIZ_TypedLocal" text="The model's name as your server knows it (for example llama3.1:8b in Ollama, or the name LM Studio shows for the loaded model)." />
+    <string id="CR_WIZ_IdEmpty" text="Write a model id." />
+    <string id="CR_WIZ_IdHasSpace" text="A model id has no spaces: this looks like a name. Copy the id itself." />
+    <string id="CR_WIZ_IdNoCompany" text="An OpenRouter id reads company/model-name, with a slash." />
+    <string id="CR_WIZ_RolesAsk" text="Calradia Remembers can give other jobs to other models: the Interpret model reads what was done in each reply, the NSFW model writes explicit scenes the prose model will not, the Background model writes summaries and memory, and the Dramaturge model directs Dramaturge mode. Each already has a sensible default." />
+    <string id="CR_WIZ_RolesKeep" text="Leave the other roles as they are" />
+    <string id="CR_WIZ_RolesKeepHint" text="Recommended for a first setup." />
+    <string id="CR_WIZ_RolesSet" text="Go through each role" />
+    <string id="CR_WIZ_RolesSetHint" text="Choose a provider and a model for each one." />
+    <string id="CR_WIZ_RoleInterpret" text="The Interpret model reads each reply once more to find what was really done (a gift, a promise, a quest, a duel) so the game can carry it out. Enhanced and Dramaturge modes only. It must be accurate more than eloquent: a cheap, fast model does very well." />
+    <string id="CR_WIZ_RoleNsfw" text="The NSFW model writes explicit content when the prose model will not." />
+    <string id="CR_WIZ_RoleBackground" text="The Background model writes summaries and folds old memories. A cheaper model is fine; on a local server, a separate small model keeps the prose model's cache." />
+    <string id="CR_WIZ_RoleDramaturge" text="The Dramaturge model directs Dramaturge mode: the inner life, the keeper, the events. The tests favour the PROSE model." />
+    <string id="CR_WIZ_RoleNameInterpret" text="Interpret" />
+    <string id="CR_WIZ_RoleNameNsfw" text="NSFW" />
+    <string id="CR_WIZ_RoleNameBackground" text="Background" />
+    <string id="CR_WIZ_RoleNameDramaturge" text="Dramaturge" />
+    <string id="CR_WIZ_RoleProviderAsk" text="Which provider does the {ROLE} model go to?" />
+    <string id="CR_WIZ_RoleSameProvider" text="The same as PROSE ({PROVIDER})" />
+    <string id="CR_WIZ_RoleModelAsk" text="Which model is the {ROLE} model?" />
+    <string id="CR_WIZ_RoleSameModel" text="The same as the PROSE model" />
+    <string id="CR_WIZ_RoleSameModelHint" text="Follows the PROSE model if you change it later." />
+    <string id="CR_WIZ_InterpretRecommended" text="Recommended: right on 291 of 296 readings in our bench, about $0.0004 and under a second each." />
+    <string id="CR_WIZ_RoleServerAsk" text="The {ROLE} model goes to a local server: the same one as the others ({URL}), or a different one?" />
+    <string id="CR_WIZ_RoleServerSame" text="The same server" />
+    <string id="CR_WIZ_RoleServerOther" text="A different server" />
+    <string id="CR_WIZ_RoleUrlAsk" text="The address of the server for the {ROLE} model, with /v1 at the end." />
+    <string id="CR_WIZ_RoleKeyAsk" text="The API key for that server, if it needs one (leave the field empty if not)." />
+    <string id="CR_WIZ_ChatIntro" text="This guide sets how each reply is made: the chat composition, and how hard the model thinks before it answers.&#xA;&#xA;Nothing changes until the last step, where you see every change before it is written." />
+    <string id="CR_WIZ_CompositionAsk" text="How should each reply be made?&#xA;&#xA;Standard: one call writes the reply and marks what was done. The cheapest and fastest; actions are a little less faithful.&#xA;&#xA;Enhanced (default): the PROSE model writes freely, then the Interpret model reads the reply to find what was really done. The richest roleplay, for a small extra cost.&#xA;&#xA;Dramaturge (experimental): Enhanced, plus an inner life for the character and a keeper that reads each reply before you see it; a dramaturge can bring a true event into the scene or close it when it has run its course, and in group scenes a judge decides who speaks next. A few calls more per reply.&#xA;&#xA;You can also switch it in the chat window." />
+    <string id="CR_WIZ_CompositionStandard" text="Standard" />
+    <string id="CR_WIZ_CompositionStandardHint" text="One call: cheapest, fastest." />
+    <string id="CR_WIZ_CompositionEnhanced" text="Enhanced (default)" />
+    <string id="CR_WIZ_CompositionEnhancedHint" text="The prose, then the interpreter: the richest." />
+    <string id="CR_WIZ_CompositionDramaturge" text="Dramaturge (experimental)" />
+    <string id="CR_WIZ_CompositionDramaturgeHint" text="Enhanced plus the scene engine: a few calls more per reply." />
+    <string id="CR_WIZ_ReasoningAsk" text="How hard should the PROSE model think before it replies?&#xA;&#xA;Thinking can give finer dialogue, but replies are slower, cost more, are cut off more often and refuse adult content more. Low or Medium is the usual choice. Grok 4 only thinks or not: Low means off there." />
+    <string id="CR_WIZ_NsfwReasoningAsk" text="And in NSFW scenes? Lower or Off makes a reasoning model far less prone to moralizing refusals, and speeds up scenes." />
+    <string id="CR_WIZ_EffortSameAsProse" text="Same as prose (default)" />
+    <string id="CR_WIZ_EffortDefault" text="Default: the model decides" />
+    <string id="CR_WIZ_EffortOff" text="Off: fastest and cheapest" />
+    <string id="CR_WIZ_EffortMinimal" text="Minimal" />
+    <string id="CR_WIZ_EffortLow" text="Low (default for prose)" />
+    <string id="CR_WIZ_EffortMedium" text="Medium" />
+    <string id="CR_WIZ_EffortHigh" text="High: slowest" />
+    <string id="CR_WIZ_SummaryAsk" text="These settings will be written:" />
+    <string id="CR_WIZ_SummaryNone" text="Nothing would change: every answer matches what is already set." />
+    <string id="CR_WIZ_SummaryRow" text="{FIELD}: {OLD} -&gt; {NEW}" />
+    <string id="CR_WIZ_Blank" text="(blank)" />
+    <string id="CR_WIZ_KeyMasked" text="(a key ending with {END})" />
+    <string id="CR_WIZ_On" text="On" />
+    <string id="CR_WIZ_Off" text="Off" />
+    <string id="CR_WIZ_SummaryWrite" text="Write these settings" />
+    <string id="CR_WIZ_SummaryBack" text="Go back" />
+    <string id="CR_WIZ_SummaryQuit" text="Quit without writing" />
+    <string id="CR_WIZ_Written" text="The settings are written and saved. When you leave this menu, click Done." />
+    <string id="CR_WIZ_WrittenTest" text="You can test the connection now: it sends a one-word request, a fraction of a cent." />
+    <string id="CR_WIZ_WriteFailed" text="The settings could not be saved ({REASON}). Nothing was lost: set them by hand in this menu." />
+  </strings>
+</base>

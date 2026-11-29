@@ -297,6 +297,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("campaign_overrides", Severity.Light, "Bhelogan (Discord, 14/11/2026): character_overrides.json is global, \"but runtime ids (CharacterObject_N) are per save, so characters from one playthrough leaked into the next\". Writes a character_overrides.json in this campaign's own folder (CrLore.CampaignFolder) naming a lord, reloads, and asserts the lord resolves to the campaign entry and the overlay is reported; then deletes the file (and the folder if the test made it) and reloads. Skipped when the campaign already has its own file (never touched)", TestCampaignOverrides),
          new SelfTest("character_text", Severity.Light, "Bhelogan (Discord, 14/11/2026): \"The per-character text source you described, yes please ... Appearance: shown in the panel, given to the model; Private: model only, never in the panel ... the same for the player\". Registers a CrCharacterText source for one lord and the player, then through the real readers asserts: the lord's appearance block and panel carry the mod's appearance, the prompt carries the secret and the panel never does, the player's text reaches the prompt. Unregisters the source", TestCharacterText),
          new SelfTest("player_report", Severity.Light, "Gabriel (14/11/2026): a report-a-problem button whose report carries the whole context, saved to a file and written into the log. Records one exchange through the real recorder (a prompt holding a fake key), gathers and composes a report through the real service, writes it, and asserts the file holds the player text, the prompt and the reply with the key masked, and that the log holds the report. Deletes the file (the log keeps a [SELFTEST] report)", TestPlayerReport),
+         new SelfTest("setup_wizard", Severity.Light, "AdaletNamluda55 (Discord, 29/11/2026) typed the mod's name as the PROSE model and read OpenRouter's 401 as a bad key; Gabriel: a guide from MCM that fills the fields. Checks both MCM buttons open a guide, then drives the REAL Connection guide (a local server, its context, the compact prompt, a typed model, every role the same as PROSE) and the Chat guide (Standard) and writes them into the LIVE settings with the save to disk replaced: the provider drop-down moved, the model, context and compact prompt set, the NSFW model blank, the composition Standard, no key touched, one save. Puts every field back; never writes the settings file", TestSetupWizard),
          new SelfTest("closed_chat_turn_stops", Severity.Light, "lllyx (Discord, 28/11/2026, second freeze): he closed a chat during a bystander exchange and opened a letter; 17 seconds later the closed chat woke at the end of its recap fold, built a new prompt, added a line with a fresh portrait and scrolled the letter window, and the game froze at that second. On a lord's chat view-model that is not the window on screen and whose replies were cancelled as a close does, runs the REAL bystander exchange on one spoken reaction: it ends and adds no line (no placeholder, no portrait). Needs a configured provider (no model call is made); opens no window", TestClosedChatTurnStops),
          new SelfTest("conversation_log", Severity.Light, "Gabriel (28/11/2026): \"une option MCM qui permet de créer un log d'une conversation ... et qui explique le Why each turn went as it did\". With the switch forced on, opens a chat view-model as the window does, begins a turn as the send does, records a player line, a character line and the game's refusal note through the real transcript funnel, hands one exchange to the real model recorder (a prompt holding a fake key) and one deed, then writes the log at once: the file holds the scene, the why section with the call under turn 1 and the deed, never the prompt or the key, and the recorder stops listening. Restores the switch and deletes the file", TestConversationLog),
          new SelfTest("diplomacy_door", Severity.Light, "VonLemberg's Bellum Civile bridge RFC (14/11/2026, P0-B): every war, peace and change of realm CR makes asks the registered authorities first. With a [SELFTEST] authority over two realms at war: Rejected and Pending leave the change unmade and give an honest line, Applied is not applied again, PassThrough applies it; the request carries both realms and this save. The change itself is a stand-in (nothing in the world moves). Unregisters the authority", TestDiplomacyDoor),
@@ -7774,6 +7775,82 @@ namespace CalradiaRemembers.Diagnostics
          {
             try { if (path != null) System.IO.File.Delete(path); }
             catch (Exception ex) { t.Note($"cleanup: {ex.GetType().Name}"); }
+         }
+
+         return t.Line();
+      }
+
+      private static string TestSetupWizard(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("setup_wizard");
+         CrSettings c = CrSettings.Instance;
+         if (t.Abort(c == null, "no MCM settings instance")) return t.Line();
+
+         t.Expect("bothButtonsOpenAGuide", CrSettings.ConnectionSetupGuide != null && CrSettings.ChatSetupGuide != null, true);
+         Logic.Setup.SetupSettings before = UI.SetupWizard.Read(c);
+         string keyBefore = c.ApiKey;
+         int saves = 0;
+         UI.SetupWizard.SaveForDiagnostics = _ => saves++;
+         try
+         {
+            Logic.Setup.SetupSession connection = Logic.Setup.SetupFlow.Start(Logic.Setup.SetupGuide.Connection, before);
+            string[][] answers = {
+               new[] {"intro", ""}, new[] {"prose.provider", Logic.Providers.ProviderRolePolicy.OpenAiCompatibleValue}, new[] {"local.url", "http://localhost:1234/v1"},
+               new[] {"local.key", ""}, new[] {"local.context", "8192"}, new[] {"local.compact", "on"}, new[] {"prose.typed", "selftest-model"}, new[] {"roles", "set"}
+            };
+            foreach (string[] a in answers)
+            {
+               if (t.Abort(connection.StepId != a[0], $"the connection guide stood at {connection.StepId}, not {a[0]}")) return t.Line();
+               Logic.Setup.SetupFlow.Answer(connection, a[1]);
+            }
+
+            // Every role: the same provider, the same server, the same model as PROSE.
+            for (var guard = 0; guard < 20 && connection.StepId != "summary"; guard++)
+            {
+               string step = connection.StepId;
+               string answer = step.EndsWith(".provider") ? Logic.Providers.ProviderRolePolicy.DefaultSelection : Logic.Setup.SetupFlow.SameValue;
+               Logic.Setup.SetupFlow.Answer(connection, answer);
+               if (t.Abort(connection.StepId == step, $"the guide did not take '{answer}' at {step}")) return t.Line();
+            }
+
+            Logic.Setup.SetupFlow.Answer(connection, Logic.Setup.SetupFlow.WriteValue);
+            t.Expect("theConnectionGuideEndsOnWrite", connection.IsOver && connection.WriteChosen, true);
+            UI.SetupWizard.Write(c, connection);
+
+            // THE REQUEST: the guide fills the menu's own fields.
+            t.Expect("theProviderDropDownMoved", c.Provider?.SelectedValue, Logic.Providers.ProviderRolePolicy.OpenAiCompatibleValue);
+            t.Expect("theModelIsWritten", c.Model, "selftest-model");
+            t.Expect("theContextIsWritten", c.LocalContextTokens, 8192);
+            t.Expect("theCompactPromptIsOn", c.LeanPrompt, true);
+            // STAKE: "the same as PROSE" is a blank field, so the role follows the prose model later.
+            t.Expect("theNsfwModelFollowsProse", c.CncModel, "");
+            // STAKE: a key the player did not retype is never touched.
+            t.Expect("theKeyIsUntouched", c.ApiKey == keyBefore, true);
+            t.Expect("savedOnce", saves, 1);
+
+            Logic.Setup.SetupSession chat = Logic.Setup.SetupFlow.Start(Logic.Setup.SetupGuide.Chat, UI.SetupWizard.Read(c));
+            Logic.Setup.SetupFlow.Answer(chat, "");
+            Logic.Setup.SetupFlow.Answer(chat, "Standard");
+            t.Expect("aLocalServerIsAskedNoReasoning", chat.StepId, "summary");
+            Logic.Setup.SetupFlow.Answer(chat, Logic.Setup.SetupFlow.WriteValue);
+            UI.SetupWizard.Write(c, chat);
+            t.Expect("theCompositionIsWritten", c.ChatCompositionModeSetting.Choice(), "Standard");
+         }
+         finally
+         {
+            try
+            {
+               Logic.Setup.SetupSession restore = Logic.Setup.SetupFlow.Start(Logic.Setup.SetupGuide.Connection, UI.SetupWizard.Read(c));
+               foreach (Logic.Setup.SetupFieldInfo f in Logic.Setup.SetupFields.All) restore.Draft[f.Field] = before[f.Field];
+               UI.SetupWizard.Write(c, restore);
+               t.Expect("everyFieldPutBack", Logic.Setup.SetupFields.All.All(f => UI.SetupWizard.Read(c)[f.Field] == before[f.Field]), true);
+            }
+            catch (Exception ex)
+            {
+               t.Note($"restore: {ex.GetType().Name}: {ex.Message}");
+            }
+
+            UI.SetupWizard.SaveForDiagnostics = null;
          }
 
          return t.Line();

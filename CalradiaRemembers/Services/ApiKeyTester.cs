@@ -147,6 +147,14 @@ namespace CalradiaRemembers.Services
             return;
          }
 
+         string notAnId = NotAModelId(ProviderKind.OpenAiCompatible, model, "PROSE model");
+         if (notAnId != null)
+         {
+            ShowResult("Not a model id", notAnId);
+
+            return;
+         }
+
          string key = CrSettings.Instance?.CustomApiKey?.Trim(); // blank is valid — keyless server
 
          _running = true;
@@ -313,6 +321,15 @@ namespace CalradiaRemembers.Services
             return;
          }
 
+         // AdaletNamluda55 (29/11/2026): the mod's name in the model field came back as "HTTP 401: User not found", read as a bad key.
+         string notAnId = NotAModelId(ProviderKind.OpenRouter, model, "PROSE model") ?? NotAModelId(ProviderKind.OpenRouter, ModSettings.CncModel, "NSFW model");
+         if (notAnId != null)
+         {
+            ShowResult("Not a model id", notAnId);
+
+            return;
+         }
+
          _running = true;
          MBInformationManager.AddQuickInformation(new TextObject("Testing OpenRouter connection..."));
 
@@ -362,6 +379,21 @@ namespace CalradiaRemembers.Services
          }
 
          ShowResult(title, body);
+      }
+
+      /// <summary>Why a model field cannot hold a model id (ModelIdShapePolicy), in words, or null. A blank NSFW field is fine.</summary>
+      private static string NotAModelId(ProviderKind kind, string id, string field)
+      {
+         if (string.IsNullOrWhiteSpace(id) && field != "PROSE model") return null;
+
+         return ModelIdShapePolicy.Problem(kind, id) switch {
+            ModelIdProblem.HasSpace => $"The {field} field holds '{id.Trim()}', which is not a model id: a model id has no spaces. " +
+                                       "Your key was not tested. Copy the id from the model's page (on OpenRouter: openrouter.ai/models, it reads company/model-name), " +
+                                       "or use Connection setup at the top of Mode & Models.",
+            ModelIdProblem.NoCompany => $"The {field} field holds '{id.Trim()}', which is not an OpenRouter id: an OpenRouter id reads company/model-name, " +
+                                        "for example deepseek/deepseek-v4.1-flash. Your key was not tested. Copy the id from the model's page on openrouter.ai/models.",
+            _ => null
+         };
       }
 
       private static void ShowResult(string title, string body)

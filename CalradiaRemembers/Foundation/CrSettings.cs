@@ -505,6 +505,21 @@ namespace CalradiaRemembers.Foundation
       [SettingPropertyGroup("{=CR_MCM_Group_PromptMemory}Prompt & Memory", GroupOrder = 1)]
       public bool GeneratedDepth { get; set; } = false;
 
+      // AdaletNamluda55 (Discord, 29/11/2026) typed the mod's name as the PROSE model; Gabriel: a guide from MCM, a button only.
+      [SettingPropertyButton("{=CR_MCM_ConnectionSetup}Connection setup", RequireRestart = false, Order = -2,
+         HintText = "{=CR_MCM_ConnectionSetup_Hint}A step-by-step guide: the provider, your key or local server, and the model of each role, explained. " +
+                    "Nothing changes until its last step shows every change. It can test the connection at the end.",
+         Content = "{=CR_MCM_ConnectionSetup_Button}Open")]
+      [SettingPropertyGroup("{=CR_MCM_Group_ModeModels}Mode & Models", GroupOrder = 0)]
+      public Action OpenConnectionSetup { get; set; } = () => ConnectionSetupGuide?.Invoke();
+
+      [SettingPropertyButton("{=CR_MCM_ChatSetup}Chat setup", RequireRestart = false, Order = -1,
+         HintText = "{=CR_MCM_ChatSetup_Hint}A step-by-step guide to how each reply is made: Standard, Enhanced or Dramaturge explained, and how hard " +
+                    "the model thinks. Nothing changes until its last step shows every change.",
+         Content = "{=CR_MCM_ChatSetup_Button}Open")]
+      [SettingPropertyGroup("{=CR_MCM_Group_ModeModels}Mode & Models", GroupOrder = 0)]
+      public Action OpenChatSetup { get; set; } = () => ChatSetupGuide?.Invoke();
+
       [SettingPropertyText("{=CR_MCM_Model}PROSE model", RequireRestart = false, Order = 1,
          HintText = "{=CR_MCM_Model_Hint}Model id in the ACTIVE provider's own format (OpenRouter: x-ai/grok-4.20; NanoGPT: " +
                     "deepseek-ai/DeepSeek-V3; Ollama: llama3.1:8b). Writes ordinary chat, and in Enhanced mode " +
@@ -851,6 +866,9 @@ namespace CalradiaRemembers.Foundation
       ///   settings: naming it here made the two use each other (19/10/2026). Read at the click, so load order is moot.
       /// </summary>
       internal static Action ConnectionTest, CustomConnectionTest, NanoGptConnectionTest;
+
+      /// <summary>What the two setup buttons open, set by the submodule at load (UI's SetupWizard), for the same reason.</summary>
+      internal static Action ConnectionSetupGuide, ChatSetupGuide;
 
       // fkasad (Nexus, 01/10/2026): "almost everyone in my faction is at 100 just by doing chores"; Gabriel: a slider.
       [SettingPropertyInteger("{=CR_MCM_SelfEsteemClimb}Self-Esteem Climb", 0, 4, "0", RequireRestart = false, Order = 3,

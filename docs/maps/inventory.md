@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 703 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1830 types in 62 namespaces, 14 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 704 types in 66 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1849 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 307 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -38,6 +38,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | 1000+ | Mod | `Chat/ChatSceneStager.cs` |
 | 1000+ | Mod | `Chat/ChatViewModel.Council.cs` |
 | 1000+ | Mod | `Diagnostics/RoleplayBench.cs` |
+| 1000+ | Mod | `Foundation/CrSettings.cs` |
 | 1000+ | Mod | `Letters/LetterTriggerEvaluator.cs` |
 | 1000+ | Mod | `Missions/CompanionMissionBehavior.cs` |
 | 1000+ | Sdk | `Parsing/SectionResponseParser.cs` |
@@ -939,7 +940,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `TransientPartyRegistry` | public class | Tracks the mod's transient parties, despawns them before a save, and reports a true loss to their owner. |
 | `TravelingParty` | public static class | Low-level, stateless helpers for a visible, fast, defeatable travelling party — the mechanics behind the letter courier, now shared with the companion news-errand. |
 
-### CalradiaRemembers.UI (6)
+### CalradiaRemembers.UI (7)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -949,6 +950,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `CrPanelStateScreen` | internal class | The screen the engine builds for a pushed CrPanelState. |
 | `MapNavigationInputGuard` | public static class | Harmony guard that skips MapScreen.TickNavigationInput while a CR panel owns the screen, so map hotkeys cannot fire under the letter book or the Balance of Power panel. |
 | `SettlementVisualTickGuard` | public static class | Harmony guard that skips SettlementVisualManager.OnTick while any CR panel owns the screen, so the vanilla siege-visual tick cannot crash natively under a pushed panel. |
+| `SetupWizard` | internal static class | Shows a setup guide step by step and writes its answers into the settings at the end. |
 
 ### CalradiaRemembers.UI.Spike (5)
 
@@ -2789,13 +2791,15 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `PrisonerTradePolicy` | public static class | Pure price discipline for a prisoner sale, either direction. |
 | `ReleaseBargainMode` | public enum | How a freedom bargain is honoured, decided by who holds the prisoner. |
 
-### CalradiaRemembers.Logic.Providers (14)
+### CalradiaRemembers.Logic.Providers (16)
 
 | Type | Kind | What it is |
 |---|---|---|
 | `ChatCompositionMode` | public enum | How a chat reply is composed. |
 | `ContextLengthPolicy` | public static class | The size of the Test button's context probe, which endpoints get it, and the plain advice for a server that refused a request longer than its context. |
 | `ManualModelMode` | public enum | The three-state in-chat model switch (21/08/2026, replaces the old binary manual toggle). |
+| `ModelIdProblem` | public enum | Why a model field cannot be a model id. |
+| `ModelIdShapePolicy` | public static class | Refuses only what cannot be a model id for the provider it goes to; anything else is left to the provider. |
 | `ModelModePolicy` | public static class | Decides which model a scene's main call uses, and which id/effort/pin each role resolves to. |
 | `OnOffReasoningPolicy` | public static class | Maps the reasoning setting onto a model that only thinks or does not: Minimal and Low become Off there. |
 | `OpenAiApiKeyPolicy` | public static class | Resolves which OpenAI-Compatible API key a service role should send. |
@@ -2973,6 +2977,28 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ScenarioSelector` | public static class | Selects the single scenario rule to fire for an event, or null when none apply. |
 | `WarPressFacts` | public class | What a king weighs when a lord of his realm presses him toward war. |
 | `WarPressPolicy` | public static class | Whether a king goes to war when a lord presses him (PRESS_FOR_WAR). |
+
+### CalradiaRemembers.Logic.Setup (17)
+
+| Type | Kind | What it is |
+|---|---|---|
+| `SetupChange` | public class | One line of the summary: a field, what it holds, what it will hold. |
+| `SetupChoice` | public class | One choice of a Choice step: the value written, the label shown, a hint. |
+| `SetupField` | public enum | A setting a setup guide may write. |
+| `SetupFieldInfo` | public class | What a field is called in the menu, and whether it is a secret. |
+| `SetupFields` | public static class | The fields, their menu labels, and each role's four fields. |
+| `SetupFlow` | public static class | The steps of the two guides, the answers they take, and the changes they lead to. |
+| `SetupGuide` | public enum | Which guide. |
+| `SetupLine` | public class | One translatable sentence: its id in the language files and its English text ({NAME} marks a variable). |
+| `SetupModel` | public class | One model the guide offers, as measured (docs/discord/getting-started.md, "What it costs"). |
+| `SetupModelCatalog` | public static class | The models offered on OpenRouter, from the measured table; SetupCatalogTests reads the table to keep them equal. |
+| `SetupPhrase` | public class | A line with its variables filled. |
+| `SetupRole` | public enum | A role other than the prose one. |
+| `SetupSession` | public class | A guide in progress: what the menu holds, the draft, and the way here. |
+| `SetupSettings` | public class | The value of every field, as text. |
+| `SetupStep` | public class | What the guide shows now. |
+| `SetupStepKind` | public enum | How a step asks. |
+| `SetupText` | public static class | The lines of the two setup guides. |
 
 ### CalradiaRemembers.Logic.Social (14)
 

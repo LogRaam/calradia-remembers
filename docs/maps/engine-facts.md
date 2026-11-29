@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-857 rules read 628 facts.
+858 rules read 629 facts.
 
 ## Facts read by more than one rule
 
@@ -1125,6 +1125,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `ServiceOfferPolicy.ChooseEnticement`: `Clan.Settlements`, `Hero.PartyBelongedTo`
 - `ServiceOfferPolicy.RulerMayWrite`: `Clan.Kingdom`
 - `SettlementSafetyFacts`: `AccessLevel.FullAccess`, `Current.IsMainHeroDisguised`, `Hero.MapFaction`, `MapFaction.IsAtWarWith`, `Models.SettlementAccessModel`, `Settlement.IsUnderSiege`, `Settlement.IsVillage`, `Settlement.MapFaction`, `SettlementAccessModel.CanMainHeroEnterSettlement`, `Village.VillageState`, `VillageStates.BeingRaided`
+- `SetupPhrase`: `Field.Label`
 - `SharedIntimacyFacts`: `GameStateBridge.PermitsIntimacyWith`, `ModSettings.AdultContentLevel`
 - `SharedPastPairFacts`: `AgeModel.HeroComesOfAge`, `GetPosition2D.Distance`, `Hero.Clan`, `Hero.Culture`, `Hero.ExSpouses`, `Hero.GetTraitLevel`, `Hero.HomeSettlement`, `Hero.IsFemale`, `Hero.IsLord`, `Hero.MapFaction`, `Hero.Spouse`, `PairBondReader.HousesAreNeighbours`, `PairBondReader.Points`, `Settlement.GetPosition2D`, `Settlement.IsTown`
 - `SiegeNews`: `MobileParty.LeaderHero`

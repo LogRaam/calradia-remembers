@@ -20,13 +20,7 @@ Fine when the setting governs one thing. Worth a look when its hint promises mor
 
 | Setting | Read by |
 |---|---|
-| API Key (Background) (`CustomApiKeyHousekeeping`) | `LlmServices.CustomApiKeyOverrideFor` |
-| API Key (Dramaturge) (`CustomApiKeyDramaturge`) | `LlmServices.CustomApiKeyOverrideFor` |
-| API Key (Interpret) (`CustomApiKeyInterpret`) | `LlmServices.CustomApiKeyOverrideFor` |
-| API Key (NSFW) (`CustomApiKeyNsfw`) | `LlmServices.CustomApiKeyOverrideFor` |
 | Ask Which Companions Come Along (`AskCompanionsAtStart`) | `WitnessResolver.ShowCompanionPickerIfNeeded` |
-| Background model (`HousekeepingModel`) | `LlmServices.ResolveHousekeepingModel` |
-| Background provider (`HousekeepingProvider`) | `LlmServices.ResolveKindForRole` |
 | Captor Conversations (`CaptorConversations`) | `CaptiveEncounterService.TryCaptorAudience` |
 | Characters Set The Scene (`CharactersSetTheScene`) | `LlmDialogFlow.SceneFacts` |
 | Characters can add news to the world (`EnableNpcWorldClaims`) | `ConversationSummaryService.HarvestWorldClaimsAsync` |
@@ -40,17 +34,11 @@ Fine when the setting governs one thing. Worth a look when its hint promises mor
 | Council Voices (`CouncilVoices`) | `ChatViewModel.ActivateCouncil` |
 | Custom Folder Path (`CustomFolderPath`) | `NarrativeLoader.CustomBaseFolder` |
 | Dark Leather Size (%) (`DarkLeatherZoomPercent`) | `ChatManager.ArbitrateFocus` |
-| Dramaturge provider (`DramaturgeProvider`) | `LlmServices.ResolveKindForRole` |
 | Edicts of the world's lords (`EnableNpcEdicts`) | `EdictBehavior.Daily` |
 | Enable Council (`EnableCouncil`) | `CouncilEntry.CanConveneNow` |
 | Enable File Logging (`EnableLogging`) | `ModLog.FileLoggingEnabled` |
 | Enable On-Screen Logging (`EnableScreenLogging`) | `ModLog.ScreenLoggingEnabled` |
-| Endpoint URL (Background) (`CustomEndpointUrlHousekeeping`) | `LlmServices.CustomEndpointOverrideFor` |
-| Endpoint URL (Dramaturge) (`CustomEndpointUrlDramaturge`) | `LlmServices.CustomEndpointOverrideFor` |
-| Endpoint URL (Interpret) (`CustomEndpointUrlInterpret`) | `LlmServices.CustomEndpointOverrideFor` |
-| Endpoint URL (NSFW) (`CustomEndpointUrlNsfw`) | `LlmServices.CustomEndpointOverrideFor` |
 | Hidden Affairs Among Lords (`HiddenAffairs`) | `HiddenAffairBehavior.Enabled` |
-| Interpret provider (`ActionInterpreterProvider`) | `LlmServices.ResolveKindForRole` |
 | Invulnerable Couriers (`InvulnerableCouriers`) | `CourierService.ScanForWaylayers` |
 | Letter Riders on the Map (`LetterRidersOnMap`) | `CourierService.NoRiderWanted` |
 | Long Memory (`LongMemory`) | `LongMemoryRecaller.For` |
@@ -58,11 +46,8 @@ Fine when the setting governs one thing. Worth a look when its hint promises mor
 | Lords Hold Their Course (`LordsHoldTheirCourse`) | `InterceptionBehavior.SteerTowardPlayer` |
 | Lords can ride in your party (`EnableRideWithMe`) | `RetainerBehavior.Enabled` |
 | NPCs can end conversations (`NpcCanEndConversation`) | `ChatViewModel.NpcEndLocksConversation` |
-| NSFW provider (`CncProvider`) | `LlmServices.ResolveKindForRole` |
 | Post-duel conversation (`EnablePostDuelConversation`) | `DuelCoordinator.OnTick` |
 | Reasoning Effort (`CustomReasoningEffort`) | `LlmServices.ResolveReasoningFor` |
-| Reasoning Effort (NSFW) (`NsfwReasoningEffort`) | `LlmServices.ResolveReasoningFor` |
-| Reasoning Effort (PROSE) (`ReasoningEffort`) | `LlmServices.ResolveReasoningFor` |
 | Regard Warmth Cooldown (days) (`RegardDecayDays`) | `BannerlordGameStateBridge.ExecuteChangeRelation` |
 | Report button in the chat (`ShowReportButton`) | `ChatViewModel.ShowReportButton` |
 | Report unsupported actions (`ReportUnsupportedActions`) | `ChatViewModel.RunLlmExchangeAsync` |
@@ -173,38 +158,38 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 
 | Setting | Readers in play | cr.test / console |
 |---|---|---|
-| Background model (`HousekeepingModel`) | `LlmServices.ResolveHousekeepingModel` | 3 |
-| Background provider (`HousekeepingProvider`) | `LlmServices.ResolveKindForRole` | 2 |
-| Chat Composition (`ChatCompositionModeSetting`) | `ChatViewModel.DramaturgeFactsFor`, `ChatViewModel.ExecuteToggleModelMode`, `ChatViewModel.GroupFloorRunsNow`, `ChatViewModel.ModelModeText`, `ChatViewModel.ReadComposedOpeningSheet`, `ChatViewModel.StartConversationLog`, `LlmServices.SeedModelModeFromSettings` | 9 |
-| Dramaturge model (`DramaturgeModel`) | `LlmServices.ResolveDramaturgeModel`, `LlmServices.ResolveProviderPinFor` | 1 |
-| Dramaturge provider (`DramaturgeProvider`) | `LlmServices.ResolveKindForRole` | 1 |
-| Interpret model (`ActionInterpreterModel`) | `LlmServices.DebugDescribeRoleRouting`, `LlmServices.ResolveInterpreterModel`, `LlmServices.ResolveModel` | 3 |
-| Interpret provider (`ActionInterpreterProvider`) | `LlmServices.ResolveKindForRole` | 1 |
-| NSFW model (`CncModel`) | `ApiKeyTester.TestConfiguredModelsAsync`, `LlmServices.DebugDescribeRoleRouting`, `LlmServices.ResolveModel`, `LlmServices.ResolveNsfwModel`, `LlmServices.ResolveProseFallbackModel` | 5 |
-| NSFW provider (`CncProvider`) | `LlmServices.ResolveKindForRole` | 1 |
-| PROSE model (`Model`) | `ApiKeyTester.RunCustomAsync`, `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.ResolveRoleplayModelForKind` | 0 |
-| Roleplay / Prose provider (`Provider`) | `LlmServices.DefaultKind`, `LlmServices.ResolveKindForRole`, `LlmServices.ResolveProvider` | 2 |
+| Background model (`HousekeepingModel`) | `LlmServices.ResolveHousekeepingModel`, `SetupWizard.Read`, `SetupWizard.Set` | 3 |
+| Background provider (`HousekeepingProvider`) | `LlmServices.ResolveKindForRole`, `SetupWizard.Read`, `SetupWizard.Set` | 2 |
+| Chat Composition (`ChatCompositionModeSetting`) | `ChatViewModel.DramaturgeFactsFor`, `ChatViewModel.ExecuteToggleModelMode`, `ChatViewModel.GroupFloorRunsNow`, `ChatViewModel.ModelModeText`, `ChatViewModel.ReadComposedOpeningSheet`, `ChatViewModel.StartConversationLog`, `LlmServices.SeedModelModeFromSettings`, `SetupWizard.Read`, `SetupWizard.Set` | 10 |
+| Dramaturge model (`DramaturgeModel`) | `LlmServices.ResolveDramaturgeModel`, `LlmServices.ResolveProviderPinFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
+| Dramaturge provider (`DramaturgeProvider`) | `LlmServices.ResolveKindForRole`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
+| Interpret model (`ActionInterpreterModel`) | `LlmServices.DebugDescribeRoleRouting`, `LlmServices.ResolveInterpreterModel`, `LlmServices.ResolveModel`, `SetupWizard.Read`, `SetupWizard.Set` | 3 |
+| Interpret provider (`ActionInterpreterProvider`) | `LlmServices.ResolveKindForRole`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
+| NSFW model (`CncModel`) | `ApiKeyTester.RunOpenRouterAsync`, `ApiKeyTester.TestConfiguredModelsAsync`, `LlmServices.DebugDescribeRoleRouting`, `LlmServices.ResolveModel`, `LlmServices.ResolveNsfwModel`, `LlmServices.ResolveProseFallbackModel`, `SetupWizard.Read`, `SetupWizard.Set` | 6 |
+| NSFW provider (`CncProvider`) | `LlmServices.ResolveKindForRole`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
+| PROSE model (`Model`) | `ApiKeyTester.RunCustomAsync`, `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.ResolveRoleplayModelForKind`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
+| Roleplay / Prose provider (`Provider`) | `LlmServices.DefaultKind`, `LlmServices.ResolveKindForRole`, `LlmServices.ResolveProvider`, `SetupWizard.Read`, `SetupWizard.RunTest`, `SetupWizard.Set` | 3 |
 
 ### NanoGPT
 
 | Setting | Readers in play | cr.test / console |
 |---|---|---|
-| NanoGPT API Key (`NanoGptApiKey`) | `ApiKeyTester.RunNanoGpt`, `LlmServices.ApiKeyFor` | 0 |
+| NanoGPT API Key (`NanoGptApiKey`) | `ApiKeyTester.RunNanoGpt`, `LlmServices.ApiKeyFor`, `SetupWizard.Read`, `SetupWizard.Set` | 0 |
 
 ### OpenAI-Compatible
 
 | Setting | Readers in play | cr.test / console |
 |---|---|---|
-| API Key (Background) (`CustomApiKeyHousekeeping`) | `LlmServices.CustomApiKeyOverrideFor` | 0 |
-| API Key (Dramaturge) (`CustomApiKeyDramaturge`) | `LlmServices.CustomApiKeyOverrideFor` | 1 |
-| API Key (Interpret) (`CustomApiKeyInterpret`) | `LlmServices.CustomApiKeyOverrideFor` | 1 |
-| API Key (NSFW) (`CustomApiKeyNsfw`) | `LlmServices.CustomApiKeyOverrideFor` | 1 |
-| API Key (optional) (`CustomApiKey`) | `ApiKeyTester.RunCustomAsync`, `LlmServices.ApiKeyFor` | 1 |
-| Endpoint URL (Background) (`CustomEndpointUrlHousekeeping`) | `LlmServices.CustomEndpointOverrideFor` | 0 |
-| Endpoint URL (Dramaturge) (`CustomEndpointUrlDramaturge`) | `LlmServices.CustomEndpointOverrideFor` | 1 |
-| Endpoint URL (Interpret) (`CustomEndpointUrlInterpret`) | `LlmServices.CustomEndpointOverrideFor` | 1 |
-| Endpoint URL (NSFW) (`CustomEndpointUrlNsfw`) | `LlmServices.CustomEndpointOverrideFor` | 1 |
-| Endpoint URL (Prose / shared) (`CustomEndpointUrl`) | `ApiKeyTester.RunCustomAsync`, `LlmServices.BaseUrlFor` | 1 |
+| API Key (Background) (`CustomApiKeyHousekeeping`) | `LlmServices.CustomApiKeyOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 0 |
+| API Key (Dramaturge) (`CustomApiKeyDramaturge`) | `LlmServices.CustomApiKeyOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
+| API Key (Interpret) (`CustomApiKeyInterpret`) | `LlmServices.CustomApiKeyOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
+| API Key (NSFW) (`CustomApiKeyNsfw`) | `LlmServices.CustomApiKeyOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
+| API Key (optional) (`CustomApiKey`) | `ApiKeyTester.RunCustomAsync`, `LlmServices.ApiKeyFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
+| Endpoint URL (Background) (`CustomEndpointUrlHousekeeping`) | `LlmServices.CustomEndpointOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 0 |
+| Endpoint URL (Dramaturge) (`CustomEndpointUrlDramaturge`) | `LlmServices.CustomEndpointOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
+| Endpoint URL (Interpret) (`CustomEndpointUrlInterpret`) | `LlmServices.CustomEndpointOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
+| Endpoint URL (NSFW) (`CustomEndpointUrlNsfw`) | `LlmServices.CustomEndpointOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
+| Endpoint URL (Prose / shared) (`CustomEndpointUrl`) | `ApiKeyTester.RunCustomAsync`, `LlmServices.BaseUrlFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
 | Parameter Compatibility (`CustomParameterCompatibility`) | `ApiKeyTester.ProbeContextAsync`, `ApiKeyTester.TestCustomChatAsync`, `LlmServices.ParameterOptionsFor` | 0 |
 | Reasoning Effort (`CustomReasoningEffort`) | `LlmServices.ResolveReasoningFor` | 0 |
 
@@ -213,24 +198,24 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Setting | Readers in play | cr.test / console |
 |---|---|---|
 | Allow provider fallbacks (`AllowProviderFallbacks`) | `ApiKeyTester.TestOpenRouterModelAsync`, `ChatViewModel.RunLlmExchangeAsync`, `LlmServices.BuildHousekeepingClient`, `LlmServices.BuildInterpreterClient`, `LlmServices.BuildRoleClient`, `LlmServices.Initialize` | 0 |
-| OpenRouter API Key (`ApiKey`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.ApiKeyFor` | 0 |
+| OpenRouter API Key (`ApiKey`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.ApiKeyFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
 | Pin Providers (NSFW) (`NsfwProviderPin`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.BuildInterpreterClient`, `LlmServices.ResolveProviderPinFor` | 0 |
 | Pin Providers (advanced) (`ProviderPin`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.BuildInterpreterClient`, `LlmServices.ResolveProviderPinFor` | 0 |
-| Reasoning Effort (NSFW) (`NsfwReasoningEffort`) | `LlmServices.ResolveReasoningFor` | 0 |
-| Reasoning Effort (PROSE) (`ReasoningEffort`) | `LlmServices.ResolveReasoningFor` | 1 |
+| Reasoning Effort (NSFW) (`NsfwReasoningEffort`) | `LlmServices.ResolveReasoningFor`, `SetupWizard.Read`, `SetupWizard.Set` | 0 |
+| Reasoning Effort (PROSE) (`ReasoningEffort`) | `LlmServices.ResolveReasoningFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
 
 ### Prompt & Memory
 
 | Setting | Readers in play | cr.test / console |
 |---|---|---|
 | Chat Temperature (`ChatTemperature`) | `ChatViewModel.RunEnvoyTurnAsync`, `LlmServices.BuildChatService`, `LlmServices.ChatService` | 1 |
-| Compact prompt for small models (`LeanPrompt`) | `ActionInterpreterComposer.InterpretAsync`, `BuyPrisonerVerb.TeachingText`, `ChatViewModel.EnsureTranscriptCompressedAsync`, `CouncilSeatNoteResolver.Resolve`, `CrCharacterText.PiecesFor`, `EncounterContextBuilder.Build`, `EncounterContextBuilder.ComposeAppearance`, `EncounterContextBuilder.ModTextFor`, `EncounterContextBuilder.StandingContextFor`, `ExchangeService.MoneyTokensFor` | 7 |
+| Compact prompt for small models (`LeanPrompt`) | `ActionInterpreterComposer.InterpretAsync`, `BuyPrisonerVerb.TeachingText`, `ChatViewModel.EnsureTranscriptCompressedAsync`, `CouncilSeatNoteResolver.Resolve`, `CrCharacterText.PiecesFor`, `EncounterContextBuilder.Build`, `EncounterContextBuilder.ComposeAppearance`, `EncounterContextBuilder.ModTextFor`, `EncounterContextBuilder.StandingContextFor`, `ExchangeService.MoneyTokensFor`, `SetupWizard.Read`, `SetupWizard.Set` | 8 |
 | Compress after (memories) (`MemoryCompressionThreshold`) | `MemoryCompressionService.CompressAsync`, `MemoryCompressionService.PickCandidate` | 2 |
 | Compress old memories (`MemoryCompression`) | `MemoryCompressionBehavior.OnDailyTick`, `MemoryCompressionBehavior.RunNow`, `MemoryCompressionService.CompressAsync` | 1 |
 | Deeper characters (`GeneratedDepth`) | `ChatViewModel.GeneratedDepthFactsFor`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | 2 |
 | LLM Response Timeout (s) (`LlmTimeoutSeconds`) | `ActionInterpreterComposer.AttemptAsync`, `ApiKeyTester.ProbeContextAsync`, `ChatViewModel.CallNarratorAsync`, `ChatViewModel.RunComposedOpeningAsync`, `ChatViewModel.RunCouncilTurnAsync`, `ChatViewModel.RunEnvoyTurnAsync`, `ChatViewModel.StartDramaturgeRead`, `ConversationSummaryService.GenerateAndApplyCaptiveSummaryAsync`, `ConversationSummaryService.GenerateAndApplyConversationSummaryAsync`, `ConversationSummaryService.HarvestWorldClaimsAsync`, `ConversationSummaryService.ProcessConversationJobAsync`, `CourierSecretBehavior.JudgeAndReactAsync`, `GeneratedDepthService.GenerateAndKeepAsync`, `LetterGenerationService.LetterLlmTimeoutSeconds`, `LetterMemoryFinalizer.GenerateAndApplyAsync`, `LlmServices.BuildHousekeepingClient`, `LlmServices.BuildInterpreterClient`, `LlmServices.BuildRoleClient`, `LlmServices.Initialize`, `MeetingMemoryService.UpdateAsync`, `ProseFallbackComposer.RunIntegratedFallbackAsync` | 11 |
 | Lasting memory of meetings (`MeetingMemory`) | `GeneratedDepthService.GenerateAndKeepAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `MeetingMemoryService.UpdateAsync` | 2 |
-| Local model context (tokens) (`LocalContextTokens`) | `ApiKeyTester.RunCustomAsync`, `ChatViewModel.NotifyLlmFailure`, `LlmServices.ContextWindowFor`, `LocalContextState.CompactThisSession` | 1 |
+| Local model context (tokens) (`LocalContextTokens`) | `ApiKeyTester.RunCustomAsync`, `ChatViewModel.NotifyLlmFailure`, `LlmServices.ContextWindowFor`, `LocalContextState.CompactThisSession`, `SetupWizard.Read`, `SetupWizard.Set` | 2 |
 | Memories in the prompt (`PromptMemoryLimit`) | `EncounterContextBuilder.Build`, `EncounterContextBuilder.StandingContextFor` | 1 |
 | Other mods may use my connection (`AllowOtherModsLlm`) | `CrLlm.CompleteAsync`, `CrLlm.Unavailable` | 0 |
 | Presence Penalty (`PresencePenalty`) | `LlmServices.BuildChatService`, `LlmServices.ChatService` | 1 |

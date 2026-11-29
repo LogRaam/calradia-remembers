@@ -170,9 +170,15 @@
     <string id="CR_MCM_MeetingMemory_Hint" text="Off (default): as before. On: when a chat closes, one background call (Background model) notes what changed in the character toward you, where you stand and what is left unsettled, and the next chat remembers it." />
     <string id="CR_MCM_GeneratedDepth" text="Deeper characters" />
     <string id="CR_MCM_GeneratedDepth_Hint" text="Off (default): as before. On: the first time you talk with a character, one background call (Background model) gives them a voice, a mask, a fear, a limit and a private secret, kept for good. It shows from your next talk." />
+    <string id="CR_MCM_ConnectionSetup" text="Connection setup" />
+    <string id="CR_MCM_ConnectionSetup_Hint" text="A step-by-step guide: the provider, your key or local server, and the model of each role, explained. Nothing changes until its last step shows every change. It can test the connection at the end." />
+    <string id="CR_MCM_ConnectionSetup_Button" text="Open" />
+    <string id="CR_MCM_Group_ModeModels" text="Mode &amp; Models" />
+    <string id="CR_MCM_ChatSetup" text="Chat setup" />
+    <string id="CR_MCM_ChatSetup_Hint" text="A step-by-step guide to how each reply is made: Standard, Enhanced or Dramaturge explained, and how hard the model thinks. Nothing changes until its last step shows every change." />
+    <string id="CR_MCM_ChatSetup_Button" text="Open" />
     <string id="CR_MCM_Model" text="PROSE model" />
     <string id="CR_MCM_Model_Hint" text="Model id in the ACTIVE provider's own format (OpenRouter: x-ai/grok-4.20; NanoGPT: deepseek-ai/DeepSeek-V3; Ollama: llama3.1:8b). Writes ordinary chat, and in Enhanced mode the prose of every scene. Applies immediately." />
-    <string id="CR_MCM_Group_ModeModels" text="Mode &amp; Models" />
     <string id="CR_MCM_Provider" text="Roleplay / Prose provider" />
     <string id="CR_MCM_Provider_Hint" text="Which provider the roleplay and prose model above is sent to. It is also the base every other role inherits when left on (default). Each provider keeps its own key further down. Applies immediately." />
     <string id="CR_MCM_NanoGptApiKey" text="NanoGPT API Key" />
