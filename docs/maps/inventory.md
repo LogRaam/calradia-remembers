@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 704 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1849 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1851 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 307 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -17,7 +17,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 | Lines | Layer | File |
 |---|---|---|
-| 31000+ | Mod | `Diagnostics/CrSelfTest.cs` |
+| 31500+ | Mod | `Diagnostics/CrSelfTest.cs` |
 | 10000+ | Sdk | `Prompts/PromptBuilder.cs` |
 | 6000+ | Mod | `GameState/BannerlordGameStateBridge.cs` |
 | 4500+ | Mod | `Mapping/EncounterContextBuilder.cs` |
@@ -3019,13 +3019,15 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SocialStationFacts` | public class | What a character's station is read from. |
 | `SocialStationPolicy` | public static class | Resolves a character's station and composes its definition for the player's rung. |
 
-### CalradiaRemembers.Logic.StoryArchive (11)
+### CalradiaRemembers.Logic.StoryArchive (13)
 
 | Type | Kind | What it is |
 |---|---|---|
 | `LongMemoryPassage` | public class | One recalled passage: consecutive lines of one earlier conversation. |
 | `LongMemoryRecall` | public static class | Finds the few passages of earlier conversations that bear on this turn. |
 | `LongMemoryRecallFacts` | public class | What the recall reads for one character on one turn. |
+| `RecallQueryPolicy` | public static class | What a turn with no player line searches earlier words with. |
+| `RecallWords` | public static class | The words of a text that a search for earlier words matches on, in any language. |
 | `StoryArchiveBranch` | public static class | Reads the branch of the archive a save belongs to. |
 | `StoryArchiveDeed` | public static class | Turns a deed's outcome into its archive sentence. |
 | `StoryArchiveDeedEntry` | public class | The sentence a deed enters the archive with, and whether it enters at all. |

@@ -9,7 +9,8 @@
 // This bench measures; it decides nothing and ships nothing. It runs the REAL LongMemoryRecall.Find on a small archive per
 // language (each case's conversation among decoy conversations, some on the same subject), then ranks the same lines with
 // BM25 under candidate tokenizers kept here in the test, so the numbers say what each small fix would win before any
-// shipped code changes. If its corpus is wrong (cases that favour one tokenizer, decoys that never compete) the numbers
+// shipped code changes (29/11/2026: the first variant and the first judge became the shipped ones, the old ones stay to
+// compare). If its corpus is wrong (cases that favour one tokenizer, decoys that never compete) the numbers
 // flatter a fix or bury a gap, and the embedding decision is taken on sand: read the cases before trusting the totals.
 
 #region
@@ -137,10 +138,11 @@ namespace CalradiaRemembers.Tests
       };
 
       private static readonly (string Name, Func<string, string, IEnumerable<string>> Tokens)[] Variants = {
-         ("today: LongMemoryRecall.Tokens", (text, _) => LongMemoryRecall.Tokens(text)),
-         ("world facts: no stem", (text, _) => WorldFactRelevancePolicy.Tokenize(text)),
-         ("per language + CJK bigrams", (text, lang) => PerLanguage(text, lang, 0)),
-         ("per language + bigrams + 5-letter prefix", (text, lang) => PerLanguage(text, lang, 5))
+         ("shipped since 29/11: RecallWords.Keys", (text, _) => RecallWords.Keys(text)),
+         ("before 29/11: LongMemoryRecall.Tokens", (text, _) => LongMemoryRecall.Tokens(text)),
+         ("world facts' words, no stem", (text, _) => WorldFactRelevancePolicy.Tokenize(text)),
+         ("per language + CJK bigrams (not shipped)", (text, lang) => PerLanguage(text, lang, 0)),
+         ("per language + bigrams + 5-letter prefix (not shipped)", (text, lang) => PerLanguage(text, lang, 5))
       };
 
       private static bool IsCjk(char c) => c >= '぀' && c <= '鿿' || c >= '가' && c <= '힯' || c >= '豈' && c <= '﫿';
@@ -234,16 +236,16 @@ namespace CalradiaRemembers.Tests
          => LongMemoryRecall.Find(new LongMemoryRecallFacts {Records = Archive(c.Lang), CharacterId = Her, Query = c.Query, CurrentEpisodeId = "now", BudgetChars = budget})
                             .SelectMany(p => p.Lines).Any(l => l.Text == c.Answer);
 
-      /// <summary>The answer's place among every line of its language's archive by BM25: 1 = first; 0 = it shares nothing with the question.</summary>
-      private static (int Rank, int Ties) Rank(Case c, Func<string, string, IEnumerable<string>> tokens)
+      /// <summary>BM25 of every line of a language's archive against a question (the shipped formula: k1 1.2, b 0.75).</summary>
+      private static List<double> Scores(string lang, string question, Func<string, string, IEnumerable<string>> tokens, out List<string> lines)
       {
-         List<string> lines = Conversations(c.Lang).SelectMany(e => e).ToList();
-         List<List<string>> docs = lines.Select(l => tokens(l, c.Lang).ToList()).ToList();
-         var query = new HashSet<string>(tokens(c.Query, c.Lang));
+         lines = Conversations(lang).SelectMany(e => e).ToList();
+         List<List<string>> docs = lines.Select(l => tokens(l, lang).ToList()).ToList();
+         var query = new HashSet<string>(tokens(question, lang));
          double avg = docs.Average(d => Math.Max(1, d.Count));
          Dictionary<string, int> df = query.ToDictionary(t => t, t => docs.Count(d => d.Contains(t)));
 
-         double Score(List<string> d)
+         return docs.Select(d =>
          {
             double s = 0;
             foreach (string t in query)
@@ -255,15 +257,151 @@ namespace CalradiaRemembers.Tests
             }
 
             return s;
-         }
+         }).ToList();
+      }
 
+      /// <summary>The answer's place among every line of its language's archive by BM25: 1 = first; 0 = it shares nothing with the question.</summary>
+      private static (int Rank, int Ties) Rank(Case c, Func<string, string, IEnumerable<string>> tokens)
+      {
+         List<double> scores = Scores(c.Lang, c.Query, tokens, out List<string> lines);
          int answer = lines.IndexOf(c.Answer);
-         double mine = Score(docs[answer]);
+         double mine = scores[answer];
          if (mine <= 0) return (0, 0);
 
-         List<double> others = docs.Where((_, i) => i != answer).Select(Score).ToList();
+         List<double> others = scores.Where((_, i) => i != answer).ToList();
 
          return (1 + others.Count(s => s > mine), others.Count(s => Math.Abs(s - mine) < 1e-9));
+      }
+
+      // Questions nothing earlier answers: whatever comes back is noise in the prompt.
+      private static readonly (string Lang, string Query)[] Unanswered = {
+         ("en", "How are you today, my friend?"), ("en", "Will you marry me?"), ("en", "Teach me to use a spear."), ("en", "Do you like the taste of honey?"),
+         ("en", "Your daughter is beautiful."), ("en", "I need to rest before the battle."),
+         ("fr", "Comment vas-tu aujourd'hui ?"), ("fr", "Veux-tu m'épouser ?"), ("fr", "Apprends-moi à manier la lance."), ("fr", "Aimes-tu le miel ?"),
+         ("zh", "你今天好吗？"), ("zh", "你愿意嫁给我吗？"), ("zh", "教我用长矛。"), ("zh", "你喜欢蜂蜜吗？"),
+         ("tr", "Bugün nasılsın?"), ("tr", "Benimle evlenir misin?"), ("tr", "Bana mızrak kullanmayı öğret."), ("tr", "Bal sever misin?")
+      };
+
+      // STAKE: a looser match finds more right passages but may also pull an unrelated one into every prompt; Long Memory shows
+      // whatever scores above zero, so a question nothing answers should bring back nothing.
+      [Test]
+      public void GIVEN_questions_nothing_earlier_answers_WHEN_each_tokenizer_searches_THEN_the_table_shows_what_comes_back_anyway()
+      {
+         var sb = new StringBuilder();
+         sb.AppendLine($"{"lang",-5}{"question",-40}" + string.Join("", Variants.Select((_, i) => $"V{i + 1,-4}")) + "  best line under the last variant");
+         var counts = new int[Variants.Length];
+         foreach ((string lang, string query) in Unanswered)
+         {
+            var cells = new List<string>();
+            string best = "";
+            for (var i = 0; i < Variants.Length; i++)
+            {
+               List<double> s = Scores(lang, query, Variants[i].Tokens, out List<string> lines);
+               bool any = s.Any(x => x > 0);
+               if (any) counts[i]++;
+               cells.Add(any ? "hit" : "-");
+               if (i == Variants.Length - 1 && any) best = lines[s.IndexOf(s.Max())];
+            }
+
+            sb.AppendLine($"{lang,-5}{query,-40}" + string.Join("", cells.Select(x => $"{x,-5}")) + "  " + best);
+         }
+
+         sb.AppendLine($"{"recalls something",-45}" + string.Join("", counts.Select(x => $"{x,-5}")) + $"  (of {Unanswered.Length})");
+         for (var i = 0; i < Variants.Length; i++) sb.AppendLine($"V{i + 1} = {Variants[i].Name}");
+         TestContext.Out.WriteLine(sb.ToString());
+
+         counts.Length.Should().Be(Variants.Length);
+      }
+
+      // ── World facts: does the right news count as relevant, and does unrelated talk raise none ─────────────────────────────
+
+      // The world's news as the store words it (English, whatever the game's language).
+      private static readonly string[] News = {
+         "A caravan bound for Sargot was robbed by forest bandits, and three wagons burned.",
+         "A great fire has gutted the granaries of Pravend, and bread grows dear across the land.",
+         "A great host gathers at the border, and men whisper of war to come.",
+         "Vlandia has declared war on the Western Empire.",
+         "Lord Derthert's army besieged Ortysia and took it after nine days.",
+         "The Battanians raided the village of Car Banseth and drove off its cattle.",
+         "Queen Rhagaea wed her daughter to a Khuzait noble.",
+         "Plague has broken out in Epicrotea, and the gates are shut.",
+         "A tournament at Lageta was won by a young Sturgian knight.",
+         "The king of Sturgia was taken prisoner in battle near Revyl.",
+         "Peace was sealed between the Aserai and the Khuzaits after a long war.",
+         "Horse thieves struck the herds of Makeb in the night.",
+         "A famine grips the villages around Charas, and children go hungry.",
+         "Mercenaries deserted Lord Unqid's army before the battle."
+      };
+
+      // Questions and the news that answers them (-1: no news answers it).
+      private static readonly (string Query, int Answer)[] NewsQuestions = {
+         ("What of the caravans?", 0), ("Any news of the fighting at Ortysia?", 4), ("Is it true the king was captured?", 9),
+         ("Who raids the villages these days?", 5), ("Has anyone stolen horses lately?", 11), ("Is there sickness in Epicrotea?", 7),
+         ("Who won the tournament?", 8), ("Is bread expensive these days?", 1), ("Did the mercenaries desert?", 13), ("Is war coming?", 2),
+         ("Et les caravanes ?", 0), ("Qui a gagné le tournoi ?", 8),
+         ("How are you today, my friend?", -1), ("Will you marry me?", -1), ("Let me see your sword.", -1), ("I bought a new horse at the market.", -1),
+         ("The weather is cold this morning.", -1), ("Do you want to train with me?", -1), ("Your daughter is beautiful.", -1),
+         ("Shall we drink to peace?", -1), ("I need to rest before the battle.", -1), ("Do you like wine?", -1), ("Tell me about your childhood.", -1),
+         ("I have had a long day on the road.", -1)
+      };
+
+      /// <summary>
+      ///   WorldFactRelevancePolicy's own weights (a word of 6+ letters 20, shorter 10, relevant at 20) over another tokenizer's
+      ///   keys; a word's weight follows its length as the player wrote it, so a five-letter cut does not make every word short.
+      /// </summary>
+      private static int FactScore(string summary, string question, Func<string, IEnumerable<string>> tokens)
+      {
+         var summaryKeys = new HashSet<string>(tokens(summary));
+         var weights = new Dictionary<string, int>();
+         foreach (string word in System.Text.RegularExpressions.Regex.Split(question, @"[^\p{L}]+"))
+            foreach (string key in tokens(word))
+               weights[key] = Math.Max(weights.TryGetValue(key, out int w) ? w : 0,
+                                       word.Length >= WorldFactRelevancePolicy.LongKeywordLength ? WorldFactRelevancePolicy.LongKeywordWeight : WorldFactRelevancePolicy.ShortKeywordWeight);
+
+         return weights.Where(kv => summaryKeys.Contains(kv.Key)).Sum(kv => kv.Value);
+      }
+
+      // STAKE: the relevant-facts block is in every player's full prompt; a looser match that finds the caravan for "caravans"
+      // must not also hand a character unrelated news for small talk, or characters start reciting the news at every greeting.
+      [Test]
+      public void GIVEN_world_news_and_questions_WHEN_each_tokenizer_judges_relevance_THEN_the_table_shows_hits_and_false_alarms()
+      {
+         (string Name, Func<string, IEnumerable<string>> Tokens)[] judges = {
+            ("shipped since 29/11: WorldFactRelevancePolicy, by stem", null),
+            ("before 29/11: whole words", t => WorldFactRelevancePolicy.Tokenize(t)),
+            ("RecallWords.Keys, 5-letter prefix (not shipped: one more false alarm)", t => RecallWords.Keys(t))
+         };
+
+         var sb = new StringBuilder();
+         sb.AppendLine($"{"question",-40}{"answer",-8}" + string.Join("", judges.Select((_, i) => $"J{i + 1,-24}")));
+         var hits = new int[judges.Length];
+         var alarms = new int[judges.Length];
+         foreach ((string q, int answer) in NewsQuestions)
+         {
+            var cells = new List<string>();
+            for (var j = 0; j < judges.Length; j++)
+            {
+               List<int> relevant = News.Select((n, i) => (i, s: judges[j].Tokens == null
+                                                                ? WorldFactRelevancePolicy.Evaluate(new string[0], n, new string[0], WorldFactRelevancePolicy.Tokenize(q)).Score
+                                                                : FactScore(n, q, judges[j].Tokens)))
+                                        .Where(x => x.s >= WorldFactRelevancePolicy.RelevanceThreshold).OrderByDescending(x => x.s).Select(x => x.i).ToList();
+               if (answer >= 0 && relevant.Count > 0 && relevant[0] == answer) hits[j]++;
+               int wrong = relevant.Count(i => i != answer);
+               alarms[j] += wrong;
+               cells.Add(relevant.Count == 0 ? "-" : string.Join(",", relevant) + (wrong > 0 ? " (!)" : ""));
+            }
+
+            sb.AppendLine($"{q,-40}{(answer < 0 ? "none" : answer.ToString(CultureInfo.InvariantCulture)),-8}" + string.Join("", cells.Select(c => $"{c,-25}")));
+         }
+
+         int answerable = NewsQuestions.Count(x => x.Answer >= 0);
+         sb.AppendLine();
+         sb.AppendLine($"{"right news first",-48}" + string.Join("", hits.Select(h => $"{h + "/" + answerable,-25}")));
+         sb.AppendLine($"{"news raised that answers nothing (!)",-48}" + string.Join("", alarms.Select(a => $"{a,-25}")));
+         for (var j = 0; j < judges.Length; j++) sb.AppendLine($"J{j + 1} = {judges[j].Name}");
+         TestContext.Out.WriteLine(sb.ToString());
+
+         hits[1].Should().BeGreaterThan(0, "the old rule finds the literal questions (tournament, Epicrotea), or the bench measures nothing");
       }
 
       // STAKE: the decision on embeddings (a new MCM role, a vector cache, one more call a turn) is taken from these numbers; the

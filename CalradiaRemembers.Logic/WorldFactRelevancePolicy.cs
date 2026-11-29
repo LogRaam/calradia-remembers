@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using CalradiaRemembers.Logic.StoryArchive;
 
 #endregion
 
@@ -133,17 +134,27 @@ namespace CalradiaRemembers.Logic
         {
             bool entityMatch = HasEntityMatch(eventEntityIds, messageEntityIds);
 
-            HashSet<string> summaryTokens = Tokenize(eventSummary);
-            HashSet<string> messageTokens = FilterMeaningful(messageKeywordTokens);
+            // Both sides compared by stem, so "caravans" meets "caravan" and "promised" meets "promise" (Bhelogan, 29/11/2026:
+            // "What of the caravans?" shared nothing with "A caravan was robbed"; on the bench the right news came first 8 times
+            // in 12 instead of 4, with no more news raised for small talk). A word weighs by its length as the player wrote it.
+            // Tokenize itself stays unstemmed: its words also find heroes and places by name.
+            HashSet<string> summaryStems = new HashSet<string>(Tokenize(eventSummary).Select(LongMemoryRecall.Stem), StringComparer.OrdinalIgnoreCase);
+            var messageStems = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            foreach (string token in FilterMeaningful(messageKeywordTokens))
+            {
+                string stem = LongMemoryRecall.Stem(token);
+                int weight = token.Length >= LongKeywordLength ? LongKeywordWeight : ShortKeywordWeight;
+                messageStems[stem] = messageStems.TryGetValue(stem, out int w) ? Math.Max(w, weight) : weight;
+            }
 
             int overlapCount = 0;
             int keywordScore = 0;
-            foreach (string token in messageTokens)
+            foreach (KeyValuePair<string, int> stem in messageStems)
             {
-                if (!summaryTokens.Contains(token)) continue;
+                if (!summaryStems.Contains(stem.Key)) continue;
 
                 overlapCount++;
-                keywordScore += token.Length >= LongKeywordLength ? LongKeywordWeight : ShortKeywordWeight;
+                keywordScore += stem.Value;
             }
 
             int score = (entityMatch ? EntityMatchScore : 0) + keywordScore;

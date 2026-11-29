@@ -83,11 +83,12 @@ namespace CalradiaRemembers.Mapping
       private static int RecentDefeatWindowDays => WorldCalendar.DaysPerSeason;
 
       /// <summary>
-      ///   Candidate pool size for the message-relevant world-fact scan (<see cref="ResolveQueryRelevantFacts" />):
-      ///   generous on purpose, so a fact that is KNOWN but ranks below the small ambient top-N (the
-      ///   "WHAT YOU'VE HEARD" cap) stays a candidate here instead of being invisible to a pointed question.
+      ///   Every known fact is a candidate for the message-relevant scans (<see cref="ResolveQueryRelevantFacts" />,
+      ///   <see cref="ResolveEventDetails" />): relevance is judged on all of them, and the block is capped after. The pool
+      ///   was the 50 best by awareness until 29/11/2026, so a fact the character knew but ranked 51st could never answer a
+      ///   pointed question (Bhelogan: "Filter by knowledge first, rank them all, cap after").
       /// </summary>
-      private const int QueryRelevantCandidatePool = 50;
+      private const int EveryKnownFact = int.MaxValue;
 
       /// <summary>Cap on how many message-relevant facts render in the new "WHAT YOU KNOW THAT TOUCHES ON THIS" block.</summary>
       private const int QueryRelevantMaxLines = 3;
@@ -229,6 +230,8 @@ namespace CalradiaRemembers.Mapping
          bool audienceRetirementIsLanded = false,
          bool resolveInterception = true,
          bool isRoundTableTurn = false,
+         // What a turn with no player line searches earlier words with (RecallQueryPolicy); ignored when the player spoke.
+         string recallQuery = null,
          bool isPostDuel = false,
          bool postDuelPlayerWon = false,
          bool postDuelWasBrawl = false,
@@ -647,7 +650,8 @@ namespace CalradiaRemembers.Mapping
             // An authored quest this character is part of now (docs/design/AUTHORED_QUESTS.md).
             AuthoredQuestBlock = Quests.AuthoredQuestBehavior.Instance?.PromptBlockFor(hero),
             // Goeth (17/11/2026): the words of earlier talks this character was present for, when they bear on this turn.
-            RecalledExchanges = LongMemoryRecaller.For(hero?.StringId, playerMessage, leanLevel),
+            // A turn with no player line (the round table) searches with what was just said instead (Bhelogan, 29/11/2026).
+            RecalledExchanges = LongMemoryRecaller.For(hero?.StringId, string.IsNullOrWhiteSpace(playerMessage) ? recallQuery : playerMessage, leanLevel),
             // Its choices by words open with this character, taught to whoever reads this turn's actions; and, at
             // Hardcore in a lovemaking the game permits, the gestures this character loves or dislikes (Gabriel,
             // 26/10/2026). Never in a captive scene: a forced act belongs to Trauma and Misdeeds.
@@ -4671,7 +4675,7 @@ namespace CalradiaRemembers.Mapping
          try
          {
             IReadOnlyList<(WorldEvent Event, RumorConfidence Confidence)> known =
-               WorldEventStore.Instance?.GetKnownEventsRated(hero, today, QueryRelevantCandidatePool);
+               WorldEventStore.Instance?.GetKnownEventsRated(hero, today, EveryKnownFact);
             if (known == null) return null;
 
             List<EventDetailSource> sources = known
@@ -4708,7 +4712,7 @@ namespace CalradiaRemembers.Mapping
          try
          {
             IReadOnlyList<(WorldEvent Event, RumorConfidence Confidence)> known =
-               WorldEventStore.Instance?.GetKnownEventsRated(hero, today, QueryRelevantCandidatePool);
+               WorldEventStore.Instance?.GetKnownEventsRated(hero, today, EveryKnownFact);
 
             if (known == null || known.Count == 0) return null;
 

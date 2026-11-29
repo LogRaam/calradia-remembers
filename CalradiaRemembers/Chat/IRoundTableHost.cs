@@ -52,6 +52,9 @@ namespace CalradiaRemembers.Chat
       /// <summary>Appends one attributed line to the running transcript.</summary>
       void RecordTranscriptLine(bool isPlayer, string name, string heroId, string text);
 
+      /// <summary>What a round-table turn searches earlier words with: the last lines said (RecallQueryPolicy); null before any.</summary>
+      string RecallQuery();
+
       /// <summary>
       ///   Displays a scene-narration line and mirrors it to the story log and transcript. When
       ///   <paramref name="insertBefore" /> is given (the speaker's pending placeholder), the line is

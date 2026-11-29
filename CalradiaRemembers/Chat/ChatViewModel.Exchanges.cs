@@ -2829,6 +2829,8 @@ namespace CalradiaRemembers.Chat
       /// <summary>True while this view model is still the active chat (guards a stale async continuation).</summary>
       bool IRoundTableHost.IsStillActiveView => StillShown;
 
+      string IRoundTableHost.RecallQuery() => Logic.StoryArchive.RecallQueryPolicy.FromRecentLines(_transcript?.Lines?.Select(l => l?.Text));
+
       bool IRoundTableHost.IsStillPresent(ChatSpeaker speaker)
       {
          if (speaker == null) return false;

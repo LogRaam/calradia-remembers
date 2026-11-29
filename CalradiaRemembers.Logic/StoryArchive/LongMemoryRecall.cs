@@ -106,7 +106,8 @@ namespace CalradiaRemembers.Logic.StoryArchive
          var none = new List<LongMemoryPassage>();
          if (facts?.Records == null || string.IsNullOrEmpty(facts.CharacterId) || facts.BudgetChars <= 0) return none;
 
-         HashSet<string> query = new HashSet<string>(Tokens(facts.Query));
+         // RecallWords, not Tokens: a Chinese line or a French plural must match too (Bhelogan, 29/11/2026).
+         HashSet<string> query = new HashSet<string>(RecallWords.Keys(facts.Query));
          HashSet<string> queryThreads = new HashSet<string>((facts.QueryThreads ?? new string[0]).Where(k => !string.IsNullOrEmpty(k)));
 
          // The lines this character may recall, by conversation, in the order said.
@@ -128,7 +129,7 @@ namespace CalradiaRemembers.Logic.StoryArchive
          var docs = new List<(string Episode, int Index, List<string> Tokens)>();
          foreach (KeyValuePair<string, List<StoryArchiveRecord>> e in byEpisode)
             for (var i = 0; i < e.Value.Count; i++)
-               docs.Add((e.Key, i, Tokens(e.Value[i].Text).ToList()));
+               docs.Add((e.Key, i, RecallWords.Keys(e.Value[i].Text).ToList()));
 
          double avgLen = docs.Average(d => (double) Math.Max(1, d.Tokens.Count));
          Dictionary<string, int> docFreq = query.ToDictionary(t => t, t => docs.Count(d => d.Tokens.Contains(t)));
@@ -243,7 +244,14 @@ namespace CalradiaRemembers.Logic.StoryArchive
          return w;
       }
 
-      /// <summary>The words of a text that can carry a match: lower case, three letters or more, not a stop word, stemmed.</summary>
+      /// <summary>True for an English word that carries no subject ("the", "would", "know").</summary>
+      internal static bool IsStopWord(string word) => StopWords.Contains(word ?? "");
+
+      /// <summary>
+      ///   The words of a text that can carry a match: lower case, three letters or more, not a stop word, stemmed. English only:
+      ///   the recall itself matches on <see cref="RecallWords" /> since 29/11/2026; this stays for EventDetailRecall (English
+      ///   details) and SceneFindingEcho, which compare English texts.
+      /// </summary>
       public static IEnumerable<string> Tokens(string text)
       {
          if (string.IsNullOrWhiteSpace(text)) yield break;

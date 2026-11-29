@@ -143,7 +143,8 @@ namespace CalradiaRemembers.Chat
                   speaker.Hero, profile, behavior.GameStateBridge,
                   null,
                   host.BuildContextWitnesses(speaker),
-                  isRoundTableTurn: true);
+                  isRoundTableTurn: true,
+                  recallQuery: host.RecallQuery());
 
                // Bespoke council window: highlight this seat while their turn is taken (a no-op outside a
                // council, and harmless for the button/free-text lap over the ordinary chat prefab).

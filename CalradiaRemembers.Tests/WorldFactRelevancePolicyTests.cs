@@ -151,5 +151,25 @@ namespace CalradiaRemembers.Tests
          result.Score.Should().Be(WorldFactRelevancePolicy.LongKeywordWeight);
          result.IsRelevant.Should().BeTrue();
       }
+
+      // STAKE (Bhelogan, Discord 29/11/2026): "What of the caravans?" shared nothing with "A caravan was robbed", so the lord
+      // asked about the caravans was handed nothing and invented an answer. A word in another form is the same word.
+      [Test]
+      public void GIVEN_the_player_asks_in_the_plural_WHEN_the_news_says_it_in_the_singular_THEN_the_news_is_relevant()
+         => WorldFactRelevancePolicy.Evaluate(new List<string>(), "A caravan bound for Sargot was robbed by forest bandits.", new List<string>(),
+                                              WorldFactRelevancePolicy.Tokenize("What of the caravans?")).IsRelevant.Should().BeTrue();
+
+      // STAKE: matching by stem must not hand a character news for small talk; on the bench, unrelated lines raised no more
+      // news than before (29/11/2026). A greeting shares no stem with a robbed caravan.
+      [Test]
+      public void GIVEN_small_talk_WHEN_scored_against_unrelated_news_THEN_it_is_not_relevant()
+         => WorldFactRelevancePolicy.Evaluate(new List<string>(), "A caravan bound for Sargot was robbed by forest bandits.", new List<string>(),
+                                              WorldFactRelevancePolicy.Tokenize("How are you today, my friend?")).IsRelevant.Should().BeFalse();
+
+      // STAKE: the words that find heroes and places by name stay as the player wrote them; a stem would cut a name and the
+      // lord asked about "Garios" would no longer be found.
+      [Test]
+      public void GIVEN_a_name_in_the_message_WHEN_tokenized_THEN_it_is_kept_whole()
+         => WorldFactRelevancePolicy.Tokenize("What news of Garios and the caravans?").Should().Contain(new[] {"garios", "caravans"});
    }
 }

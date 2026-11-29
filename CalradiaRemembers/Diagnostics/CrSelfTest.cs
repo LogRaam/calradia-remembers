@@ -458,7 +458,8 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("birth_house_before_campaign", Severity.Light, "EvilPoptart1987 (Nexus, 21/11/2026): wives married before the campaign began spoke of growing up in their husband's house (the engine's OriginClan is the first clan ever given, the husband's). Finds such a wife (OriginClan = her clan, read through BirthClanPolicy) and checks the REAL family line names her father's house or says she was not born into her husband's; a married head of a house born into it is never told so. Changes nothing", TestBirthHouseBeforeCampaign),
          new SelfTest("tale_local_band", Severity.Light, "fkasad (Nexus, 07/10/2026): a tale's last band was always looters, the weakest troop in the game. A \"local\" band is made of the bandits of the nearest hideout. Reads them for a few villages across the map and checks each finds real bandits; the log names them.", TestTaleLocalBand),
          new SelfTest("scene_surroundings_read", Severity.Light, "fkasad (Nexus, 07/10/2026): a tale's scene should read differently to an Aserai in a forest at night and a Battanian at noon. Reads the ground under the player, the season, the hour and the player's people from the live game, as the scene's narrator gets them, and checks the narrator's block is written from them.", TestSceneSurroundingsRead),
-         new SelfTest("long_memory", Severity.Light, "Goeth (Discord, 17/11/2026): recall the actual words of earlier talks; Gabriel: off by default, Full prompt only. On a throwaway story archive: a player line said to a lord in one conversation is recalled, labelled [PLAYER], when a later conversation mentions its subject, and the LIVE PromptBuilder writes it under WORDS FROM EARLIER TALKS; the compact prompt and the switch off recall nothing. Restores the switch, deletes its file", TestLongMemory),
+         new SelfTest("known_fact_beyond_pool", Severity.Light, "Bhelogan (Discord, 29/11/2026): the relevant-facts block took the 50 best known facts by awareness, THEN judged relevance, so a fact the character knew but ranked 51st could never answer a pointed question. Read-only on the real save: finds a lord who knows more than 50 facts, picks one ranked past the 50th that holds a word no better-ranked fact holds, asks the REAL ResolveQueryRelevantFacts with that word, and asserts the fact answers. Skips when no lord knows that many", TestKnownFactBeyondPool),
+         new SelfTest("long_memory", Severity.Light, "Goeth (Discord, 17/11/2026): recall the actual words of earlier talks; Gabriel: off by default, Full prompt only. On a throwaway story archive: a player line said to a lord in one conversation is recalled, labelled [PLAYER], when a later conversation mentions its subject, and the LIVE PromptBuilder writes it under WORDS FROM EARLIER TALKS; the compact prompt and the switch off recall nothing; a round-table turn (no player line) recalls by the last lines said (Bhelogan, 29/11/2026). Restores the switch, deletes its file", TestLongMemory),
          new SelfTest("story_archive", Severity.Light, "Gabriel (17/11/2026): the Story Log replaced by a story archive written always, outside the save, the long memory's source. On a throwaway archive: a real ChatViewModel's player line enters it word for word after an episode opening, with the lord in its audience; a save head taken, a line written, the head re-attached as a reload does, another line written: walking the branch reads the new line and never the abandoned one. Asserts the player's own archive is paused while self-tests run. Deletes its file", TestStoryArchive),
          new SelfTest("scene_narration_switch", Severity.Light, "1Enfant (Nexus, 16/11/2026): \"How do I disable the description of the surrounding environment? (purple section)\". Sets the MCM switch Scene Narration off then on (restored after) and asserts, on the LIVE PromptBuilder the chat runs on (LlmServices.DebugBuildPromptBuilder), that off means an ordinary opening turn neither teaches the [NARRATION] block nor asks for the opening tableau, and on brings both back; and that SceneNarrationPolicy hides an ordinary turn's narration when off, but keeps a captive scene's and a reply made only of narration", TestSceneNarrationSwitch),
          new SelfTest("novel_style", Severity.Light, "Stage 5 of the group-scene plan (Gabriel, 28/11/2026, the novel's presentation: \"oui ok j'aime ça\"). Sets the MCM Narrative style to Novel (restored after) and asserts, on the LIVE PromptBuilder the chat runs on (LlmServices.DebugBuildPromptBuilder), that an ordinary prompt, Full and Compact, asks for quoted speech and third-person gestures, forbids writing the player, and still teaches the player's *asterisks* as acts; that Roleplay brings back the first-person teaching; and that NovelStylePolicy shows a fixed starred reply without asterisks and still finds a question that ends on a gesture", TestNovelStyle),
@@ -17211,6 +17212,42 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
+      private static string TestKnownFactBeyondPool(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("known_fact_beyond_pool");
+         if (t.Abort(WorldEventStore.Instance == null, "no world event store")) return t.Line();
+
+         var today = (int) CampaignTime.Now.ToDays;
+         const int oldPool = 50;
+         foreach (Hero lord in Hero.AllAliveHeroes.Where(h => h.IsLord && h != Hero.MainHero && Mapping.HeroPresence.IsInTheWorld(h)))
+         {
+            List<WorldEvent> known = WorldEventStore.Instance.GetKnownEventsRated(lord, today, int.MaxValue).Select(k => k.Event).ToList();
+            if (known.Count <= oldPool) continue;
+
+            for (int i = oldPool; i < known.Count; i++)
+            {
+               WorldEvent e = known[i];
+               if (e.InvolvesPlayer || string.IsNullOrWhiteSpace(e.Summary)) continue;
+
+               // A word of this fact alone among all the facts the lord knows, long enough to count as relevant by itself.
+               string word = Logic.WorldFactRelevancePolicy.Tokenize(e.Summary)
+                                  .Where(w => w.Length >= Logic.WorldFactRelevancePolicy.LongKeywordLength && w.All(char.IsLower))
+                                  .FirstOrDefault(w => known.Where((k, j) => j != i).All(k => !Logic.WorldFactRelevancePolicy.Tokenize(k.Summary).Contains(w)));
+               if (word == null) continue;
+
+               string block = EncounterContextBuilder.ResolveQueryRelevantFacts(lord, $"Have you heard anything about the {word}?", today);
+               t.Note($"{lord.Name} knows {known.Count} facts; the {i + 1}th, asked about \"{word}\": {(block == null ? "nothing" : Show(block))}");
+               t.Expect("aKnownFactRankedPastTheOldPoolStillAnswers", block != null && block.Contains(e.Summary.TrimEnd('.', ' ')), true);
+
+               return t.Line();
+            }
+         }
+
+         t.Skip(true, $"no lord knows more than {oldPool} facts with a word of their own past the {oldPool}th: a longer campaign shows it");
+
+         return t.Line();
+      }
+
       private static string TestLongMemory(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("long_memory");
@@ -17243,6 +17280,17 @@ namespace CalradiaRemembers.Diagnostics
             t.Expect("theLivePromptCarriesThem", prompt.Contains("WORDS FROM EARLIER TALKS") && prompt.Contains("longsword before the snows"), true);
             // STAKE: the compact prompt and a player who left the switch off pay nothing.
             t.Expect("compactRecallsNothing", LongMemoryRecaller.For(lord.StringId, "About that longsword?", LeanPromptLevel.Lean, store) == null, true);
+
+            // STAKE (Bhelogan, 29/11/2026): a round-table turn has no player line; the last lines said become the query, so the
+            // table speaking of the longsword brings the earlier promise back.
+            var table = new ChatViewModel();
+            table.SetNpcHero(lord);
+            table.ArchiveToForDiagnostics(store);
+            table.RecordPlayerLineForDiagnostics("[SELFTEST] And the longsword, then?");
+            string tableQuery = ((IRoundTableHost) table).RecallQuery();
+            t.Expect("theTableQueryIsWhatWasJustSaid", tableQuery != null && tableQuery.Contains("longsword, then") && !tableQuery.Contains("before the snows"), true);
+            t.Expect("theRoundTableRecallsByIt", LongMemoryRecaller.For(lord.StringId, tableQuery, LeanPromptLevel.Full, store)?
+                                                                  .SelectMany(r => r.Lines).Any(l => l.Text.Contains("before the snows")) == true, true);
 
             // STAKE (Gabriel, 17/11/2026, threads): a mission told over two talks comes back linked by the place it names, even
             // where the second talk shares no word with the question; the newest is marked as how things stand.
