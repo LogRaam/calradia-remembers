@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 704 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1851 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1858 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 307 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2978,10 +2978,17 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `WarPressFacts` | public class | What a king weighs when a lord of his realm presses him toward war. |
 | `WarPressPolicy` | public static class | Whether a king goes to war when a lord presses him (PRESS_FOR_WAR). |
 
-### CalradiaRemembers.Logic.Setup (17)
+### CalradiaRemembers.Logic.Setup (24)
 
 | Type | Kind | What it is |
 |---|---|---|
+| `OptionGuide` | public class | A theme guide: a title, an opening window, and its settings in order. |
+| `OptionGuideFlow` | public static class | The steps of a theme guide, the answers they take, and the changes they lead to. |
+| `OptionGuides` | public static class, partial over 2 files | The theme guides, and the helpers their files describe settings with. |
+| `OptionKind` | public enum | How a setting is set. |
+| `OptionSession` | public class | A theme guide in progress. |
+| `OptionSpec` | public class | One setting of a theme guide. |
+| `OptionValue` | public class | A value offered for a setting. |
 | `SetupChange` | public class | One line of the summary: a field, what it holds, what it will hold. |
 | `SetupChoice` | public class | One choice of a Choice step: the value written, the label shown, a hint. |
 | `SetupField` | public enum | A setting a setup guide may write. |
@@ -2998,7 +3005,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SetupSettings` | public class | The value of every field, as text. |
 | `SetupStep` | public class | What the guide shows now. |
 | `SetupStepKind` | public enum | How a step asks. |
-| `SetupText` | public static class | The lines of the two setup guides. |
+| `SetupText` | public static class, partial over 2 files | The lines of the two setup guides. |
 
 ### CalradiaRemembers.Logic.Social (14)
 

@@ -95,8 +95,11 @@ namespace CalradiaRemembers.Logic.Setup
    /// <summary>One line of the summary: a field, what it holds, what it will hold.</summary>
    public sealed class SetupChange
    {
-      /// <summary>The field, with its menu label.</summary>
+      /// <summary>The field, with its menu label (the connection and chat guides).</summary>
       public SetupFieldInfo Field { get; init; }
+
+      /// <summary>The setting's menu name (a theme guide's; the two first guides read Field.Label).</summary>
+      public SetupLine Label { get; init; }
 
       /// <summary>What it holds now, as shown.</summary>
       public SetupPhrase Old { get; init; }
@@ -660,7 +663,7 @@ namespace CalradiaRemembers.Logic.Setup
 
          return new SetupStep {
             Id = SummaryStep, Kind = SetupStepKind.Choice, Body = body, Choices = choices, CanGoBack = true,
-            Changes = changed.Select(f => new SetupChange {Field = f, Old = Shown(f, s.Current[f.Field]), New = Shown(f, s.Draft[f.Field])}).ToList()
+            Changes = changed.Select(f => new SetupChange {Field = f, Label = f.Label, Old = Shown(f, s.Current[f.Field]), New = Shown(f, s.Draft[f.Field])}).ToList()
          };
       }
 

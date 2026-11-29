@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-858 rules read 630 facts.
+859 rules read 631 facts.
 
 ## Facts read by more than one rule
 
@@ -373,6 +373,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `State.Requests` (2) | `InitiativeGrant`, `WorldInitiativePolicy.Decide` |
 | `Status.IsCourtingOrDeeper` (2) | `DivorceEligibilityFacts`, `DivorcePolicy.IsEligible` |
 | `Store.MostRecentMatching` (2) | `HardshipPolicy.ShouldRecord`, `WarLoomingPolicy.ShouldRecord` |
+| `StringComparer.Ordinal` (2) | `MemoryFacts`, `OptionGuideFlow.Start` |
 | `Summary.IndexOf` (2) | `SpouseDivorceDemandFacts`, `SpouseDivorceDemandPolicy.ShouldDemand` |
 | `Town.GetWallLevel` (2) | `ScoutPlacePolicy.Report`, `ScoutPlaceSighting` |
 | `Town.Militia` (2) | `EdictCounselPolicy.Answer`, `EdictTownFacts` |
@@ -924,6 +925,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `OfferConfirmationFacts`: `Hero.IsFemale`
 - `OnOffReasoningPolicy.ForModel`: `ModSettings.CustomReasoningEffort`, `ModSettings.NsfwReasoningEffort`, `ModSettings.ReasoningEffort`
 - `OpenRelationshipPolicy.SuppressesJealousy`: `Romantic.IsOpenArrangement`
+- `OptionGuideFlow.Start`: `CultureInfo.InvariantCulture`, `StringComparer.Ordinal`
 - `OtherRealm`: `Kingdom.IsAllyWith`, `Kingdom.IsAtWarWith`
 - `OutlawPolicy.BountyPrice`: `Hero.Clan`, `Hero.IsLord`, `Hero.IsPrisoner`, `Hero.MapFaction`, `Hero.Name`
 - `OutlawPolicy.HunterStrength`: `MemberRoster.TotalManCount`

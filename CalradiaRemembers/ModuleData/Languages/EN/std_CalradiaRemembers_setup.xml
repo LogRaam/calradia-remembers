@@ -6,6 +6,15 @@
     <tag language="English" />
   </tags>
   <strings>
+    <string id="CR_WIZ_DiagTitle" text="Diagnostics setup" />
+    <string id="CR_WIZ_DiagIntro" text="This guide goes through what Calradia Remembers writes down about itself: its log, the report button, and the transcripts of your talks.&#xA;&#xA;None of these change how characters behave. They help when something goes wrong, or when you want to read your campaign back.&#xA;&#xA;Nothing changes until the last window, where you see every change before it is written." />
+    <string id="CR_WIZ_DiagEnableLogging" text="Enable File Logging writes what the mod does to CalradiaRemembers.log, in your Logs folder. Only the last two sessions are kept, so the file never grows without bound.&#xA;&#xA;Why turn it on: to send a bug report. The log is what lets a problem be found. It is off by default." />
+    <string id="CR_WIZ_DiagVerboseLogging" text="Verbose Logging also writes the full prompt and the full reply of every exchange into the log. It needs Enable File Logging.&#xA;&#xA;Why turn it on: when a report must show exactly what a character was told. It floods the log, so turn it off again once the report is sent." />
+    <string id="CR_WIZ_DiagEnableScreenLogging" text="Enable On-Screen Logging also prints the mod's diagnostics as messages at the top left of the screen.&#xA;&#xA;Why turn it on: to watch the mod live. The stream can crowd the screen during play, and the file log is the better channel for a bug report, so it is off by default." />
+    <string id="CR_WIZ_DiagShowReportButton" text="The Report button in the chat window lets you describe a problem; you then see the whole report (the conversation, prompts, replies and log), saved to a file you can share on Discord and written into the log. Nothing is sent by itself.&#xA;&#xA;It is on by default. Why turn it off: if you never report problems and want the chat window without it." />
+    <string id="CR_WIZ_DiagWriteConversationLog" text="Write a conversation log saves each chat, when it closes, to a Markdown file in the &quot;CR Conversations&quot; folder beside the log: the scene, then why each turn went as it did (models, cost, deeds done or refused, fallbacks). No keys, no prompts.&#xA;&#xA;Why turn it on: to understand why a talk went as it did, or to share one without its prompts. Off by default." />
+    <string id="CR_WIZ_DiagStoryLogging" text="Story Log writes a clean transcript of every conversation and letter to CalradiaRemembers_story.log in your Logs folder. No timestamps, no noise: it reads like a novel.&#xA;&#xA;Why turn it on: to keep your campaign's talks and letters as a story you can read later. Off by default." />
+    <string id="CR_WIZ_DiagReportUnsupportedActions" text="Report unsupported actions shows a note in the chat when a character tries a deed the mod does not support yet. Every such attempt is logged to CalradiaRemembers_unknown_actions.log either way.&#xA;&#xA;Why turn it on: to see when it happens, and send that log to ask for the deed to be supported. Off by default." />
     <string id="CR_WIZ_ConnectionTitle" text="Connection setup" />
     <string id="CR_WIZ_ChatTitle" text="Chat setup" />
     <string id="CR_WIZ_Next" text="Next" />
@@ -115,5 +124,11 @@
     <string id="CR_WIZ_Written" text="The settings are written and saved. When you leave this menu, click Done." />
     <string id="CR_WIZ_WrittenTest" text="You can test the connection now: it sends a one-word request, a fraction of a cent." />
     <string id="CR_WIZ_WriteFailed" text="The settings could not be saved ({REASON}). Nothing was lost: set them by hand in this menu." />
+    <string id="CR_WIZ_OptionNow" text="Now: {VALUE}" />
+    <string id="CR_WIZ_OptionAsk" text="{LABEL}" />
+    <string id="CR_WIZ_OptionKeep" text="Keep {VALUE}" />
+    <string id="CR_WIZ_OptionType" text="Type another value" />
+    <string id="CR_WIZ_OptionNumber" text="Write a whole number from {MIN} to {MAX}." />
+    <string id="CR_WIZ_OptionConfirm" text="Write the changes listed?" />
   </strings>
 </base>

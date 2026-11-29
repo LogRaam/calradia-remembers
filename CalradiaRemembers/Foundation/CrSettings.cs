@@ -522,6 +522,15 @@ namespace CalradiaRemembers.Foundation
       [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
       public Action OpenChatSetup { get; set; } = () => ChatSetupGuide?.Invoke();
 
+      // The theme guides (Gabriel, 29/11/2026: "il faut rajouter les autres setups qui manquent", "par theme"); each opens
+      // OptionGuides by its id.
+      [SettingPropertyButton("{=CR_MCM_DiagnosticsSetup}Diagnostics setup", RequireRestart = false, Order = 90,
+         HintText = "{=CR_MCM_DiagnosticsSetup_Hint}A guide through the log, the report button and the transcripts of your talks: what each one does " +
+                    "and when you would want it. Nothing changes until its last step shows every change.",
+         Content = "{=CR_MCM_DiagnosticsSetup_Button}Open")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
+      public Action OpenDiagnosticsSetup { get; set; } = () => ThemeGuide?.Invoke("diagnostics");
+
       [SettingPropertyText("{=CR_MCM_Model}PROSE model", RequireRestart = false, Order = 1,
          HintText = "{=CR_MCM_Model_Hint}Model id in the ACTIVE provider's own format (OpenRouter: x-ai/grok-4.20; NanoGPT: " +
                     "deepseek-ai/DeepSeek-V3; Ollama: llama3.1:8b). Writes ordinary chat, and in Enhanced mode " +
@@ -871,6 +880,9 @@ namespace CalradiaRemembers.Foundation
 
       /// <summary>What the two setup buttons open, set by the submodule at load (UI's SetupWizard), for the same reason.</summary>
       internal static Action ConnectionSetupGuide, ChatSetupGuide;
+
+      /// <summary>Opens a theme guide by its OptionGuides id (wired at load to UI.SetupWizard.OpenTheme).</summary>
+      internal static Action<string> ThemeGuide;
 
       // fkasad (Nexus, 01/10/2026): "almost everyone in my faction is at 100 just by doing chores"; Gabriel: a slider.
       [SettingPropertyInteger("{=CR_MCM_SelfEsteemClimb}Self-Esteem Climb", 0, 4, "0", RequireRestart = false, Order = 3,

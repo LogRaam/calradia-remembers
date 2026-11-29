@@ -100,16 +100,136 @@ namespace CalradiaRemembers.UI
             properties.Add(property);
          }
 
-         if (written.Count == 0) return written;
-
-         foreach (string p in properties.Distinct()) c.OnPropertyChanged(p);
-         if (SaveForDiagnostics != null) SaveForDiagnostics(c);
-         else MCM.Abstractions.BaseSettingsProvider.Instance?.SaveSettings(c);
+         Save(c, properties);
 
          return written;
       }
 
+      #region the theme guides
+
+      /// <summary>An MCM Wizards button of a theme guide (OptionGuides), by its id.</summary>
+      internal static void OpenTheme(string id)
+      {
+         try
+         {
+            OptionGuide guide = OptionGuides.Find(id);
+            CrSettings settings = CrSettings.Instance;
+            if (guide == null || settings == null) return;
+
+            ModLog.Info($"[SETUP] {guide.Id} guide opened.");
+            Show(new OptionRun(OptionGuideFlow.Start(guide, ReadOptions(settings, guide))));
+         }
+         catch (Exception ex)
+         {
+            ModLog.Error($"[SETUP] the {id} guide could not open: {ex.GetType().Name}: {ex.Message}");
+         }
+      }
+
+      /// <summary>What the settings hold now for a theme guide's settings, read by property name.</summary>
+      internal static Dictionary<string, string> ReadOptions(CrSettings c, OptionGuide guide)
+      {
+         var d = new Dictionary<string, string>(StringComparer.Ordinal);
+         foreach (OptionSpec o in guide.Options)
+         {
+            object v = typeof(CrSettings).GetProperty(o.Property)?.GetValue(c);
+            d[o.Property] = v switch {
+               bool b => b ? "true" : "false",
+               int i => i.ToString(CultureInfo.InvariantCulture),
+               string s => s,
+               Dropdown<McmChoice> dropdown => dropdown.Choice() ?? "",
+               _ => ""
+            };
+         }
+
+         return d;
+      }
+
+      /// <summary>Writes what a theme guide changed into the live settings, tells the open MCM screen, saves once. Returns the properties written.</summary>
+      internal static IReadOnlyList<string> WriteOptions(CrSettings c, OptionSession session)
+      {
+         var written = new List<string>();
+         foreach (OptionSpec o in OptionGuideFlow.Changed(session))
+         {
+            System.Reflection.PropertyInfo p = typeof(CrSettings).GetProperty(o.Property);
+            string v = session.Draft[o.Property] ?? "";
+            if (p == null) continue;
+
+            if (p.PropertyType == typeof(bool)) p.SetValue(c, v == "true");
+            else if (p.PropertyType == typeof(int) && int.TryParse(v, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n))
+               p.SetValue(c, Math.Max(o.Min, Math.Min(o.Max, n)));
+            else if (p.PropertyType == typeof(string)) p.SetValue(c, v);
+            else if (!(p.GetValue(c) is Dropdown<McmChoice> dropdown) || !dropdown.Pick(v)) continue;
+
+            written.Add(o.Property);
+         }
+
+         Save(c, written);
+
+         return written;
+      }
+
+      private static void Save(CrSettings c, IReadOnlyCollection<string> properties)
+      {
+         if (properties.Count == 0) return;
+
+         foreach (string p in properties.Distinct()) c.OnPropertyChanged(p);
+         if (SaveForDiagnostics != null) SaveForDiagnostics(c);
+         else MCM.Abstractions.BaseSettingsProvider.Instance?.SaveSettings(c);
+      }
+
+      #endregion
+
       #region showing the steps
+
+      // A guide being walked: the connection and chat guides (SetupFlow) and the theme guides (OptionGuideFlow) show alike.
+      private interface IGuideRun
+      {
+         string Name { get; }
+         SetupLine Title { get; }
+         string StepId { get; }
+         bool IsOver { get; }
+         bool WriteChosen { get; }
+         bool OffersTest { get; }
+         SetupStep Describe();
+         SetupPhrase Check(string text);
+         void Answer(string answer);
+         void Back();
+         IReadOnlyList<string> Write(CrSettings c);
+      }
+
+      private sealed class SetupRun : IGuideRun
+      {
+         private readonly SetupSession _s;
+         public SetupRun(SetupSession s) => _s = s;
+         public string Name => _s.Guide.ToString();
+         public SetupLine Title => _s.Guide == SetupGuide.Connection ? SetupText.ConnectionTitle : SetupText.ChatTitle;
+         public string StepId => _s.StepId;
+         public bool IsOver => _s.IsOver;
+         public bool WriteChosen => _s.WriteChosen;
+         public bool OffersTest => _s.Guide == SetupGuide.Connection;
+         public SetupStep Describe() => SetupFlow.Describe(_s);
+         public SetupPhrase Check(string text) => SetupFlow.Check(_s, text);
+         public void Answer(string answer) => SetupFlow.Answer(_s, answer);
+         public void Back() => SetupFlow.Back(_s);
+         public IReadOnlyList<string> Write(CrSettings c) => SetupWizard.Write(c, _s).Select(f => f.ToString()).ToList();
+      }
+
+      private sealed class OptionRun : IGuideRun
+      {
+         private readonly OptionSession _s;
+         public OptionRun(OptionSession s) => _s = s;
+         public string Name => _s.Guide.Id;
+         public SetupLine Title => _s.Guide.Title;
+         public string StepId => _s.StepId;
+         public bool IsOver => _s.IsOver;
+         public bool WriteChosen => _s.WriteChosen;
+         public bool OffersTest => false;
+         public SetupStep Describe() => OptionGuideFlow.Describe(_s);
+         public SetupPhrase Check(string text) => OptionGuideFlow.Check(_s, text);
+         public void Answer(string answer) => OptionGuideFlow.Answer(_s, answer);
+         public void Back() => OptionGuideFlow.Back(_s);
+         public IReadOnlyList<string> Write(CrSettings c) => WriteOptions(c, _s);
+      }
 
       private static void Open(SetupGuide guide)
       {
@@ -120,7 +240,7 @@ namespace CalradiaRemembers.UI
 
             SetupSession session = SetupFlow.Start(guide, Read(settings));
             ModLog.Info($"[SETUP] {guide} guide opened.");
-            Show(session);
+            Show(new SetupRun(session));
          }
          catch (Exception ex)
          {
@@ -128,28 +248,28 @@ namespace CalradiaRemembers.UI
          }
       }
 
-      private static void Show(SetupSession session)
+      private static void Show(IGuideRun run)
       {
          try
          {
-            if (session.IsOver)
+            if (run.IsOver)
             {
-               Finish(session);
+               Finish(run);
 
                return;
             }
 
-            SetupStep step = SetupFlow.Describe(session);
-            string title = Tr(session.Guide == SetupGuide.Connection ? SetupText.ConnectionTitle : SetupText.ChatTitle);
+            SetupStep step = run.Describe();
+            string title = Tr(run.Title);
             string body = string.Join("\n\n", step.Body.Select(Tr).Concat(step.Changes.Select(Row)));
             string second = Tr(step.CanGoBack ? SetupText.Back : SetupText.Quit);
-            Action secondAction = () => Step(session, () => SetupFlow.Back(session));
+            Action secondAction = () => Step(run, run.Back);
 
             switch (step.Kind)
             {
                case SetupStepKind.Info:
                   InformationManager.ShowInquiry(new InquiryData(title, body, true, true, Tr(SetupText.Next), second,
-                                                                 () => Step(session, () => SetupFlow.Answer(session, "")), secondAction));
+                                                                 () => Step(run, () => run.Answer("")), secondAction));
                   break;
                case SetupStepKind.Choice:
                   List<InquiryElement> elements = step.Choices.Select(ch => new InquiryElement(
@@ -158,19 +278,19 @@ namespace CalradiaRemembers.UI
                      title, body, elements, true, 1, 1, Tr(SetupText.Next), second,
                      picked =>
                      {
-                        if (picked?.FirstOrDefault()?.Identifier is string value) Step(session, () => SetupFlow.Answer(session, value));
-                        else Show(session);
+                        if (picked?.FirstOrDefault()?.Identifier is string value) Step(run, () => run.Answer(value));
+                        else Show(run);
                      },
                      _ => secondAction()));
                   break;
                default:
                   InformationManager.ShowTextInquiry(new TextInquiryData(
                      title, body, true, true, Tr(SetupText.Next), second,
-                     text => Step(session, () => SetupFlow.Answer(session, text)), secondAction,
+                     text => Step(run, () => run.Answer(text)), secondAction,
                      step.Kind == SetupStepKind.Secret,
                      text =>
                      {
-                        SetupPhrase problem = SetupFlow.Check(session, text);
+                        SetupPhrase problem = run.Check(text);
 
                         return new Tuple<bool, string>(problem == null, problem == null ? "" : Tr(problem));
                      },
@@ -180,33 +300,33 @@ namespace CalradiaRemembers.UI
          }
          catch (Exception ex)
          {
-            ModLog.Error($"[SETUP] step {session.StepId} could not show: {ex.GetType().Name}: {ex.Message}");
+            ModLog.Error($"[SETUP] step {run.StepId} could not show: {ex.GetType().Name}: {ex.Message}");
          }
       }
 
       // One answer, then the next window. The step id is logged, never what was typed.
-      private static void Step(SetupSession session, Action act)
+      private static void Step(IGuideRun run, Action act)
       {
-         string from = session.StepId;
+         string from = run.StepId;
          act();
-         ModLog.Info($"[SETUP] {from} -> {(session.IsOver ? session.WriteChosen ? "write" : "quit" : session.StepId)}");
-         Show(session);
+         ModLog.Info($"[SETUP] {from} -> {(run.IsOver ? run.WriteChosen ? "write" : "quit" : run.StepId)}");
+         Show(run);
       }
 
-      private static void Finish(SetupSession session)
+      private static void Finish(IGuideRun run)
       {
-         if (!session.WriteChosen)
+         if (!run.WriteChosen)
          {
-            ModLog.Info($"[SETUP] {session.Guide} guide left, nothing written.");
+            ModLog.Info($"[SETUP] {run.Name} guide left, nothing written.");
 
             return;
          }
 
-         string title = Tr(session.Guide == SetupGuide.Connection ? SetupText.ConnectionTitle : SetupText.ChatTitle);
+         string title = Tr(run.Title);
          try
          {
-            IReadOnlyList<SetupField> written = Write(CrSettings.Instance, session);
-            ModLog.Info($"[SETUP] {session.Guide} guide wrote {written.Count} setting(s): {string.Join(", ", written)}.");
+            IReadOnlyList<string> written = run.Write(CrSettings.Instance);
+            ModLog.Info($"[SETUP] {run.Name} guide wrote {written.Count} setting(s): {string.Join(", ", written)}.");
          }
          catch (Exception ex)
          {
@@ -218,7 +338,7 @@ namespace CalradiaRemembers.UI
             return;
          }
 
-         if (session.Guide != SetupGuide.Connection)
+         if (!run.OffersTest)
          {
             InformationManager.ShowInquiry(new InquiryData(title, Tr(SetupText.Written), true, false, Tr(SetupText.Close), null, null, null));
 

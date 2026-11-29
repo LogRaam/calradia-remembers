@@ -142,7 +142,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Enable On-Screen Logging (`EnableScreenLogging`) | `ModLog.ScreenLoggingEnabled` | 0 |
 | Report button in the chat (`ShowReportButton`) | `ChatViewModel.ShowReportButton` | 0 |
 | Report unsupported actions (`ReportUnsupportedActions`) | `ChatViewModel.RunLlmExchangeAsync` | 0 |
-| Story Log (`StoryLogging`) | `StoryLog.IsEnabled` | 0 |
+| Story Log (`StoryLogging`) | `StoryLog.IsEnabled` | 1 |
 | Verbose Logging (`VerboseLogging`) | `ChatViewModel.RunEnvoyTurnAsync`, `ChatViewModel.RunLlmExchangeAsync`, `ChatViewModel.StartDramaturgeMindUpdate`, `LetterTriggerEvaluator.EvaluateDaily`, `LlmServices.ResolveReasoningFor` | 0 |
 | Write a conversation log (`WriteConversationLog`) | `ChatViewModel.StartConversationLog` | 1 |
 

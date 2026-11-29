@@ -36,7 +36,7 @@ namespace CalradiaRemembers.Logic.Setup
    }
 
    /// <summary>The lines of the two setup guides. Ids open on CR_WIZ_.</summary>
-   public static class SetupText
+   public static partial class SetupText
    {
       #region buttons and titles
 
@@ -442,6 +442,25 @@ namespace CalradiaRemembers.Logic.Setup
       #endregion
 
       /// <summary>Every line, in a stable order (declaration order), for the generated template.</summary>
+      /// <summary>A theme guide's setting, under its explanation: what it holds now.</summary>
+      public static readonly SetupLine OptionNow = L("OptionNow", "Now: {VALUE}");
+
+      /// <summary>A theme guide's choice window: the setting's menu name alone (the explanation came just before).</summary>
+      public static readonly SetupLine OptionAsk = L("OptionAsk", "{LABEL}");
+
+      /// <summary>A number the menu holds that no suggested value matches.</summary>
+      public static readonly SetupLine OptionKeep = L("OptionKeep", "Keep {VALUE}");
+
+      /// <summary>Typing a number of one's own.</summary>
+      public static readonly SetupLine OptionType = L("OptionType", "Type another value");
+
+      /// <summary>The bounds of a typed number, asked and refused alike.</summary>
+      public static readonly SetupLine OptionNumber = L("OptionNumber", "Write a whole number from {MIN} to {MAX}.");
+
+      /// <summary>A theme guide's last window, after the summary.</summary>
+      public static readonly SetupLine OptionConfirm = L("OptionConfirm", "Write the changes listed?");
+
+      /// <summary>Every line of the guides, in declaration order (the template's order).</summary>
       public static IReadOnlyList<SetupLine> All()
          => typeof(SetupText).GetFields(BindingFlags.Public | BindingFlags.Static)
                              .Where(f => f.FieldType == typeof(SetupLine))

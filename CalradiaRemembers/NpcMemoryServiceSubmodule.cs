@@ -543,6 +543,7 @@ namespace CalradiaRemembers
          CrSettings.NanoGptConnectionTest = Services.ApiKeyTester.RunNanoGpt;
          CrSettings.ConnectionSetupGuide = UI.SetupWizard.OpenConnection;
          CrSettings.ChatSetupGuide = UI.SetupWizard.OpenChat;
+         CrSettings.ThemeGuide = UI.SetupWizard.OpenTheme;
          // What the player does with another mod's letter reaches the public door (Letters cannot name it).
          Letters.ModLetterNotices.Replied = CrLetters.OnReplied;
          Letters.ModLetterNotices.SetAside = CrLetters.OnSetAside;
