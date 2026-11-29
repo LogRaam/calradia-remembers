@@ -13,7 +13,7 @@ Calradia Remembers does not run an AI by itself: it sends each conversation to a
 3. In game: MCM → Calradia Remembers → **OpenRouter** → **OpenRouter API Key**: paste it.
 4. Talk to anyone. That's it: the default models are set.
 
-**Rather be guided?** MCM → Calradia Remembers → **Mode & Models** → **Connection setup** opens a step-by-step guide: the provider, your key or local server, and the model of each role, explained one at a time. Nothing changes until its last step shows every change, and it can test the connection at the end. **Chat setup**, just below, explains Standard, Enhanced and Dramaturge and sets the one you pick.
+**Rather be guided?** MCM → Calradia Remembers → **Wizards** (at the top) → **Connection setup** opens a step-by-step guide: the provider, your key or local server, and the model of each role, explained one at a time. Nothing changes until its last step shows every change, and it can test the connection at the end. **Chat setup**, just below, explains Standard, Enhanced and Dramaturge and sets the one you pick.
 
 ⚠️ **Your key is like a credit card.** It is stored only on your PC. **Never** post a screenshot of that field or your config file, here or anywhere. If it leaks, delete it on openrouter.ai/keys and make a new one.
 

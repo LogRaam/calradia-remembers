@@ -396,7 +396,7 @@ namespace CalradiaRemembers.Services
                                            "If this key was ever shown in a screenshot, delete it at your provider and make a new one.",
             ModelIdProblem.HasSpace => $"The {field} field holds '{id.Trim()}', which is not a model id: a model id has no spaces. " +
                                        "Your key was not tested. Copy the id from the model's page (on OpenRouter: openrouter.ai/models, it reads company/model-name), " +
-                                       "or use Connection setup at the top of Mode & Models.",
+                                       "or use Connection setup in Wizards, at the top of the menu.",
             ModelIdProblem.NoCompany => $"The {field} field holds '{id.Trim()}', which is not an OpenRouter id: an OpenRouter id reads company/model-name, " +
                                         "for example deepseek/deepseek-v4.1-flash. Your key was not tested. Copy the id from the model's page on openrouter.ai/models.",
             _ => null

@@ -510,14 +510,16 @@ namespace CalradiaRemembers.Foundation
          HintText = "{=CR_MCM_ConnectionSetup_Hint}A step-by-step guide: the provider, your key or local server, and the model of each role, explained. " +
                     "Nothing changes until its last step shows every change. It can test the connection at the end.",
          Content = "{=CR_MCM_ConnectionSetup_Button}Open")]
-      [SettingPropertyGroup("{=CR_MCM_Group_ModeModels}Mode & Models", GroupOrder = 0)]
+      // Gabriel (29/11/2026): "les boutons de setup soient dans une section dédiée wizards". MCM sorts groups by GroupOrder
+      // ascending (UISettingsUtils, decompiled 5.11.4), so -1 puts it above Mode & Models (0).
+      [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
       public Action OpenConnectionSetup { get; set; } = () => ConnectionSetupGuide?.Invoke();
 
       [SettingPropertyButton("{=CR_MCM_ChatSetup}Chat setup", RequireRestart = false, Order = -1,
          HintText = "{=CR_MCM_ChatSetup_Hint}A step-by-step guide to how each reply is made: Standard, Enhanced or Dramaturge explained, and how hard " +
                     "the model thinks. Nothing changes until its last step shows every change.",
          Content = "{=CR_MCM_ChatSetup_Button}Open")]
-      [SettingPropertyGroup("{=CR_MCM_Group_ModeModels}Mode & Models", GroupOrder = 0)]
+      [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
       public Action OpenChatSetup { get; set; } = () => ChatSetupGuide?.Invoke();
 
       [SettingPropertyText("{=CR_MCM_Model}PROSE model", RequireRestart = false, Order = 1,

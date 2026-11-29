@@ -1,5 +1,5 @@
 // Code written by Gabriel Mailhot, 29/11/2026.
-// The two setup guides opened from MCM (Mode & Models: "Connection setup", "Chat setup"). AdaletNamluda55 (Discord,
+// The setup guides opened from MCM (Wizards: "Connection setup", "Chat setup", since 29/11/2026 in their own group). AdaletNamluda55 (Discord,
 // 29/11/2026) typed the mod's name into the PROSE model field and asked "What do I need to do from the very beginning to
 // use Calradia Remembers properly?". Gabriel (29/11/2026): a guide that explains each step and fills the fields, opened by
 // a button only, going through every role, in 2.9.0.

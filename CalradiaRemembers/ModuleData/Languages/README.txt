@@ -10,7 +10,7 @@ in EN/. Copy it beside the MCM file and add a second <LanguageFile> line for it 
 English one does. A greeting's id comes from its English words: if a later version rewords a line, it gets a new id
 and shows in English until you translate the new one.
 
-Since 2.9.0 the two setup guides (MCM, Mode & Models: Connection setup and Chat setup) are translatable as well:
+Since 2.9.0 the two setup guides (MCM, Wizards: Connection setup, Chat setup and the others) are translatable as well:
 std_CalradiaRemembers_setup.xml in EN/, copied and listed the same way. Keep every {NAME} in a line as it is: the
 guide fills it in (a model, a cost, the end of a key). The field names its summary shows come from the MCM file.
 
