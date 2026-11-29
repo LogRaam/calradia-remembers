@@ -272,6 +272,9 @@ namespace CalradiaRemembers.Behaviors
          SafeRun.Step("OnSessionLaunched.SaveRescueReport", Saving.SaveRescuePatch.ReportAfterLoad);
          // Each start-up step runs behind its own guard: a single loader/subscription throwing
          // must never prevent the rest of the session from wiring itself up.
+         // The rumour cache said "cleared on session launch" and nothing cleared it: a save loaded after another in the same
+         // sitting could hear the other campaign's rumours for a settlement on the same day number (found 29/11/2026, lg123).
+         SafeRun.Step("OnSessionLaunched.RumorStore.Clear", Commoners.RumorStore.Clear);
          SafeRun.Step("OnSessionLaunched.CulturalTraditionsLoader.Load", CulturalTraditionsLoader.Load);
          SafeRun.Step("OnSessionLaunched.WomenInRanksLoader.Load", WomenInRanksLoader.Load);
          SafeRun.Step("OnSessionLaunched.RaceLookLoader.Load", () => Appearance.RaceLookLoader.Load(NarrativeLoader.ResolveCustomFirst(Appearance.RaceLookLoader.FileName))); // races.json (CatWithFourEyes, 26/11/2026)
