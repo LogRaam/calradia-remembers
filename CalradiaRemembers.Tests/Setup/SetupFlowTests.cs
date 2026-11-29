@@ -185,6 +185,19 @@ namespace CalradiaRemembers.Tests.Setup
          s.StepId.Should().Be("summary");
       }
 
+      // STAKE: models that refuse Explicit and Hardcore scenes (getting-started.md) are not offered for the NSFW role, whose only job is those scenes.
+      [Test]
+      public void GIVEN_the_nsfw_role_on_openrouter_WHEN_its_models_are_offered_THEN_none_that_refuses_adult_scenes_is_among_them()
+      {
+         SetupSession s = Started(SetupGuide.Connection);
+         Walk(s, ("intro", ""), ("prose.provider", ProviderRolePolicy.OpenRouterValue), ("key.openrouter", ""), ("prose.model", "x-ai/grok-4.20"),
+              ("roles", "set"), ("role.Interpret.provider", ProviderRolePolicy.DefaultSelection), ("role.Interpret.model", SetupFlow.SameValue),
+              ("role.Nsfw.provider", ProviderRolePolicy.DefaultSelection));
+
+         SetupFlow.Describe(s).Choices.Select(c => c.Value).Should().NotContain(SetupModelCatalog.Prose.Where(m => m.RefusesAdult).Select(m => m.Id))
+                  .And.Contain("x-ai/grok-4.20");
+      }
+
       // STAKE: an answer the step did not offer (a stale click) changes nothing.
       [Test]
       public void GIVEN_a_choice_step_WHEN_a_value_it_does_not_offer_comes_THEN_nothing_moves()

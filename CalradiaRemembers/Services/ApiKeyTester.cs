@@ -322,7 +322,10 @@ namespace CalradiaRemembers.Services
          }
 
          // AdaletNamluda55 (29/11/2026): the mod's name in the model field came back as "HTTP 401: User not found", read as a bad key.
-         string notAnId = NotAModelId(ProviderKind.OpenRouter, model, "PROSE model") ?? NotAModelId(ProviderKind.OpenRouter, ModSettings.CncModel, "NSFW model");
+         // The NSFW model is judged by OpenRouter's rules only when its role goes to OpenRouter (a local NSFW model has no slash).
+         ProviderKind nsfwKind = ProviderRolePolicy.ResolveRoleKind(CrSettings.Instance?.CncProvider?.SelectedValue,
+                                                                    ProviderRolePolicy.ParseKind(CrSettings.Instance?.Provider?.SelectedValue, ProviderKind.OpenRouter));
+         string notAnId = NotAModelId(ProviderKind.OpenRouter, model, "PROSE model") ?? NotAModelId(nsfwKind, ModSettings.CncModel, "NSFW model");
          if (notAnId != null)
          {
             ShowResult("Not a model id", notAnId);
@@ -387,6 +390,10 @@ namespace CalradiaRemembers.Services
          if (string.IsNullOrWhiteSpace(id) && field != "PROSE model") return null;
 
          return ModelIdShapePolicy.Problem(kind, id) switch {
+            // Never echoed: the player may post this popup, and the log, on Discord.
+            ModelIdProblem.LooksLikeKey => $"The {field} field holds what looks like an API key. A key goes in the key field of its provider, never in a model field: " +
+                                           "move it there, and type the model's id here (on OpenRouter: copy it from openrouter.ai/models, it reads company/model-name). " +
+                                           "If this key was ever shown in a screenshot, delete it at your provider and make a new one.",
             ModelIdProblem.HasSpace => $"The {field} field holds '{id.Trim()}', which is not a model id: a model id has no spaces. " +
                                        "Your key was not tested. Copy the id from the model's page (on OpenRouter: openrouter.ai/models, it reads company/model-name), " +
                                        "or use Connection setup at the top of Mode & Models.",

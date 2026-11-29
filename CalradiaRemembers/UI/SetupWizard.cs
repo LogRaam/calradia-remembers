@@ -311,7 +311,12 @@ namespace CalradiaRemembers.UI
          if (phrase == null) return "";
 
          var text = new TextObject(phrase.Line.Tagged);
-         foreach (KeyValuePair<string, string> v in phrase.Vars) text.SetTextVariable(v.Key, v.Value ?? "");
+         foreach (KeyValuePair<string, string> v in phrase.Vars)
+         {
+            string value = v.Value ?? "";
+            // A role's name travels as a tagged line, translated here.
+            text.SetTextVariable(v.Key, value.StartsWith("{=") ? new TextObject(value).ToString() : value);
+         }
 
          return text.ToString();
       }

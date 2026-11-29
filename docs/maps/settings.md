@@ -166,9 +166,9 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Interpret model (`ActionInterpreterModel`) | `LlmServices.DebugDescribeRoleRouting`, `LlmServices.ResolveInterpreterModel`, `LlmServices.ResolveModel`, `SetupWizard.Read`, `SetupWizard.Set` | 3 |
 | Interpret provider (`ActionInterpreterProvider`) | `LlmServices.ResolveKindForRole`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
 | NSFW model (`CncModel`) | `ApiKeyTester.RunOpenRouterAsync`, `ApiKeyTester.TestConfiguredModelsAsync`, `LlmServices.DebugDescribeRoleRouting`, `LlmServices.ResolveModel`, `LlmServices.ResolveNsfwModel`, `LlmServices.ResolveProseFallbackModel`, `SetupWizard.Read`, `SetupWizard.Set` | 6 |
-| NSFW provider (`CncProvider`) | `LlmServices.ResolveKindForRole`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
+| NSFW provider (`CncProvider`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.ResolveKindForRole`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
 | PROSE model (`Model`) | `ApiKeyTester.RunCustomAsync`, `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.ResolveRoleplayModelForKind`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| Roleplay / Prose provider (`Provider`) | `LlmServices.DefaultKind`, `LlmServices.ResolveKindForRole`, `LlmServices.ResolveProvider`, `SetupWizard.Read`, `SetupWizard.RunTest`, `SetupWizard.Set` | 3 |
+| Roleplay / Prose provider (`Provider`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.DefaultKind`, `LlmServices.ResolveKindForRole`, `LlmServices.ResolveProvider`, `SetupWizard.Read`, `SetupWizard.RunTest`, `SetupWizard.Set` | 3 |
 
 ### NanoGPT
 

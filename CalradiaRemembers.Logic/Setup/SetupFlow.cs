@@ -60,8 +60,20 @@ namespace CalradiaRemembers.Logic.Setup
       /// <summary>Its variables (name without braces, value).</summary>
       public IReadOnlyDictionary<string, string> Vars { get; init; } = new Dictionary<string, string>();
 
-      /// <summary>The English text with its variables filled (the glue translates through the line's id instead).</summary>
-      public string English => Vars.Aggregate(Line.English, (s, kv) => s.Replace("{" + kv.Key + "}", kv.Value ?? ""));
+      /// <summary>
+      ///   The English text with its variables filled (the glue translates through the line's id instead). A variable may itself
+      ///   be a tagged line ("{=id}English", a role's name): the glue translates it, the English shows its English.
+      /// </summary>
+      public string English => Vars.Aggregate(Line.English, (s, kv) => s.Replace("{" + kv.Key + "}", Untag(kv.Value)));
+
+      /// <summary>A tagged line's English, or the value as it is.</summary>
+      public static string Untag(string value)
+      {
+         string v = value ?? "";
+         int close = v.IndexOf('}');
+
+         return v.StartsWith("{=") && close > 0 ? v.Substring(close + 1) : v;
+      }
    }
 
    /// <summary>One choice of a Choice step: the value written, the label shown, a hint.</summary>
@@ -264,19 +276,19 @@ namespace CalradiaRemembers.Logic.Setup
             switch (part)
             {
                case "provider":
-                  return Choice(id, back, new[] {P(SetupFields.Explanation(role)), P(SetupText.RoleProviderAsk, ("ROLE", name.English))},
+                  return Choice(id, back, new[] {P(SetupFields.Explanation(role)), P(SetupText.RoleProviderAsk, ("ROLE", name.Tagged))},
                                 ProviderChoices(d[SetupField.ProseProvider], d[SetupFields.Provider(role)]));
                case "server":
-                  return Choice(id, back, new[] {P(SetupText.RoleServerAsk, ("ROLE", name.English), ("URL", d[SetupField.LocalUrl]))}, new[] {
+                  return Choice(id, back, new[] {P(SetupText.RoleServerAsk, ("ROLE", name.Tagged), ("URL", d[SetupField.LocalUrl]))}, new[] {
                      C(SameValue, P(SetupText.RoleServerSame), null),
                      C("other", P(SetupText.RoleServerOther), null)
                   });
                case "url":
-                  return Text(id, back, Fallback(d[SetupFields.Url(role)], d[SetupField.LocalUrl]), P(SetupText.RoleUrlAsk, ("ROLE", name.English)));
+                  return Text(id, back, Fallback(d[SetupFields.Url(role)], d[SetupField.LocalUrl]), P(SetupText.RoleUrlAsk, ("ROLE", name.Tagged)));
                case "key":
                   return KeyStep(id, back, SetupText.RoleKeyAsk, SetupText.LocalKeyKeep, d[SetupFields.Key(role)]);
                case "model":
-                  return Choice(id, back, new[] {P(SetupFields.Explanation(role)), P(SetupText.RoleModelAsk, ("ROLE", name.English))}, ModelChoices(role, d));
+                  return Choice(id, back, new[] {P(SetupFields.Explanation(role)), P(SetupText.RoleModelAsk, ("ROLE", name.Tagged))}, ModelChoices(role, d));
                case "typed":
                   return Text(id, back, TypedPrefill(RoleKind(d, role), d[SetupFields.Model(role)]), P(TypedAsk(RoleKind(d, role))));
             }
@@ -634,7 +646,7 @@ namespace CalradiaRemembers.Logic.Setup
             if (role == SetupRole.Interpret)
                list.Add(C(SetupModelCatalog.RecommendedInterpretId, Plain(SetupModelCatalog.RecommendedInterpretName), P(SetupText.InterpretRecommended)));
             else
-               foreach (SetupModel m in SetupModelCatalog.Prose)
+               foreach (SetupModel m in SetupModelCatalog.Prose.Where(m => !(role == SetupRole.Nsfw && m.RefusesAdult)))
                   list.Add(C(m.Id, Plain(m.Name), P(m.RefusesAdult ? SetupText.ModelRefusesAdult : SetupText.ModelMeasured, ("ID", m.Id), ("COST", m.Cost), ("SECONDS", m.Seconds))));
          }
 
@@ -706,6 +718,7 @@ namespace CalradiaRemembers.Logic.Setup
          ModelIdProblem.Empty => P(SetupText.IdEmpty),
          ModelIdProblem.HasSpace => P(SetupText.IdHasSpace),
          ModelIdProblem.NoCompany => P(SetupText.IdNoCompany),
+         ModelIdProblem.LooksLikeKey => P(SetupText.IdLooksLikeKey),
          _ => null
       };
 

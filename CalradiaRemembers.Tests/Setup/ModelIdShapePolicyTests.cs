@@ -40,6 +40,13 @@ namespace CalradiaRemembers.Tests.Setup
       public void GIVEN_a_local_or_nanogpt_name_WHEN_checked_THEN_it_passes(ProviderKind kind, string id)
          => ModelIdShapePolicy.Problem(kind, id).Should().Be(ModelIdProblem.None);
 
+      // STAKE: a key pasted into the model field is named as a key on every provider, so the Test popup and the guide never
+      // show it back (AdaletNamluda55 posted his MCM screen on Discord with the key field in view).
+      [TestCase(ProviderKind.OpenRouter)]
+      [TestCase(ProviderKind.OpenAiCompatible)]
+      public void GIVEN_a_key_pasted_into_the_model_field_WHEN_checked_THEN_it_is_named_as_a_key(ProviderKind kind)
+         => ModelIdShapePolicy.Problem(kind, "sk-or-v1-0123456789abcdef").Should().Be(ModelIdProblem.LooksLikeKey);
+
       // STAKE: an empty field is not an id on any provider.
       [Test]
       public void GIVEN_an_empty_field_WHEN_checked_THEN_it_is_refused_as_empty()

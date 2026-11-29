@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-858 rules read 629 facts.
+858 rules read 630 facts.
 
 ## Facts read by more than one rule
 
@@ -1022,7 +1022,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `ProviderPinFailurePolicy.Explain`: `HttpMethod.Post`, `ModSettings.AllowOpenRouterProviderFallbacks`
 - `ProviderPinFailurePolicy.RoutingJson`: `ModSettings.AllowOpenRouterProviderFallbacks`
 - `ProviderRolePolicy.ParseKind`: `Provider.SelectedValue`
-- `ProviderRolePolicy.ResolveRoleKind`: `Provider.SelectedValue`
+- `ProviderRolePolicy.ResolveRoleKind`: `CncProvider.SelectedValue`, `Provider.SelectedValue`
 - `QuestFailureLeniencyPolicy.Resolve`: `FactionManager.IsAtWarAgainstFaction`, `Hero.MapFaction`
 - `QuestJournalText.Title`: `ActiveQuests.Find`
 - `QuestMenuEntry`: `Book.ForNpc`, `Clan.Name`, `Culture.Name`, `FactionManager.IsAtWarAgainstFaction`, `Good.Name`, `Hero.MapFaction`, `Hero.Name`, `Kingdom.Leader`, `List.Last`, `List.Take`, `Place.Name`, `Settlement.Name`, `Vec2.x`, `Vec2.y`

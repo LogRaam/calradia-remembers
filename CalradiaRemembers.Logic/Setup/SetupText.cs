@@ -90,11 +90,11 @@ namespace CalradiaRemembers.Logic.Setup
       public static readonly SetupLine ProviderNanoGptHint = L("ProviderNanoGptHint", "The same idea as OpenRouter, another shop.");
 
       /// <summary>Choice: a local server.</summary>
-      public static readonly SetupLine ProviderLocal = L("ProviderLocal", "A model on your own PC (OpenAI-Compatible)");
+      public static readonly SetupLine ProviderLocal = L("ProviderLocal", "Your own server or another API (OpenAI-Compatible)");
 
       /// <summary>Hint for a local server.</summary>
       public static readonly SetupLine ProviderLocalHint = L("ProviderLocalHint",
-         "LM Studio, Ollama, KoboldCpp or any server that speaks the OpenAI format. Free, but it needs a strong graphics card.");
+         "A model on your PC (LM Studio, Ollama, KoboldCpp: free, but it needs a strong graphics card), or a cloud API that speaks the OpenAI format with its own key (DeepSeek, OpenAI).");
 
       /// <summary>How to get and paste an OpenRouter key.</summary>
       public static readonly SetupLine OpenRouterKeyAsk = L("OpenRouterKeyAsk",
@@ -114,23 +114,24 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>The local server's address.</summary>
       public static readonly SetupLine LocalUrlAsk = L("LocalUrlAsk",
-         "The address of your local server, with /v1 at the end.\n\nLM Studio: http://localhost:1234/v1\nOllama: http://localhost:11434/v1\n\n" +
-         "Start your server with a model loaded before you test the connection.");
+         "The address of your server, with /v1 at the end.\n\nLM Studio: http://localhost:1234/v1\nOllama: http://localhost:11434/v1\n" +
+         "A cloud API: the base address its documentation gives (DeepSeek: https://api.deepseek.com/v1).\n\n" +
+         "A local server must be running with a model loaded before you test the connection.");
 
       /// <summary>An address must open on http.</summary>
       public static readonly SetupLine UrlProblem = L("UrlProblem", "An address starts with http:// or https://.");
 
       /// <summary>Whether the local server needs a key.</summary>
       public static readonly SetupLine LocalKeyAsk = L("LocalKeyAsk",
-         "Does your server need an API key? Most local servers (LM Studio, Ollama) do not: then leave the field empty.");
+         "Does your server need an API key? A cloud API does: paste it here (Ctrl+V). Most local servers (LM Studio, Ollama) do not: then leave the field empty.");
 
       /// <summary>A local key already set is kept by an empty field.</summary>
       public static readonly SetupLine LocalKeyKeep = L("LocalKeyKeep", "Leave the field empty to keep the key already set (it ends with {END}).");
 
       /// <summary>The local model's context length.</summary>
       public static readonly SetupLine LocalContextAsk = L("LocalContextAsk",
-         "The context length your server loads the model with, in tokens (for example 8192 or 32768). Calradia Remembers trims each request to fit it. " +
-         "0 means no limit, as for cloud models.");
+         "On your own PC: the context length your server loads the model with, in tokens (for example 8192 or 32768). Calradia Remembers trims each request to fit it. " +
+         "For a cloud API, write 0: no limit is needed.");
 
       /// <summary>Not a whole number in range.</summary>
       public static readonly SetupLine NumberProblem = L("NumberProblem", "Write a whole number from 0 to 262144.");
@@ -194,6 +195,9 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>A name, not an id.</summary>
       public static readonly SetupLine IdHasSpace = L("IdHasSpace", "A model id has no spaces: this looks like a name. Copy the id itself.");
+
+      /// <summary>A key pasted where the model goes.</summary>
+      public static readonly SetupLine IdLooksLikeKey = L("IdLooksLikeKey", "This looks like your API key: it goes in the key field, not here. Type the model's id.");
 
       /// <summary>An OpenRouter id without its company.</summary>
       public static readonly SetupLine IdNoCompany = L("IdNoCompany", "An OpenRouter id reads company/model-name, with a slash.");

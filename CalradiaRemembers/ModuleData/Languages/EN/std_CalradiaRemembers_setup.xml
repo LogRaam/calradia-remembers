@@ -20,17 +20,17 @@
     <string id="CR_WIZ_ProviderOpenRouterHint" text="One key, hundreds of models, pay as you go. A few dollars of credit last a long time." />
     <string id="CR_WIZ_ProviderNanoGpt" text="NanoGPT" />
     <string id="CR_WIZ_ProviderNanoGptHint" text="The same idea as OpenRouter, another shop." />
-    <string id="CR_WIZ_ProviderLocal" text="A model on your own PC (OpenAI-Compatible)" />
-    <string id="CR_WIZ_ProviderLocalHint" text="LM Studio, Ollama, KoboldCpp or any server that speaks the OpenAI format. Free, but it needs a strong graphics card." />
+    <string id="CR_WIZ_ProviderLocal" text="Your own server or another API (OpenAI-Compatible)" />
+    <string id="CR_WIZ_ProviderLocalHint" text="A model on your PC (LM Studio, Ollama, KoboldCpp: free, but it needs a strong graphics card), or a cloud API that speaks the OpenAI format with its own key (DeepSeek, OpenAI)." />
     <string id="CR_WIZ_OpenRouterKeyAsk" text="Your OpenRouter key.&#xA;&#xA;1. Create an account on openrouter.ai and add a few dollars of credit.&#xA;2. Create a key at openrouter.ai/keys and copy it.&#xA;3. Paste it below (Ctrl+V).&#xA;&#xA;Your key is like a credit card: it stays on this PC. Never post a screenshot of it." />
     <string id="CR_WIZ_NanoGptKeyAsk" text="Your NanoGPT key.&#xA;&#xA;1. Create an account on nano-gpt.com and add credit.&#xA;2. Create an API key there and copy it.&#xA;3. Paste it below (Ctrl+V).&#xA;&#xA;Your key is like a credit card: it stays on this PC. Never post a screenshot of it." />
     <string id="CR_WIZ_KeyKeep" text="Leave the field empty to keep the key you already have (it ends with {END})." />
     <string id="CR_WIZ_KeyNeeded" text="Paste your key." />
-    <string id="CR_WIZ_LocalUrlAsk" text="The address of your local server, with /v1 at the end.&#xA;&#xA;LM Studio: http://localhost:1234/v1&#xA;Ollama: http://localhost:11434/v1&#xA;&#xA;Start your server with a model loaded before you test the connection." />
+    <string id="CR_WIZ_LocalUrlAsk" text="The address of your server, with /v1 at the end.&#xA;&#xA;LM Studio: http://localhost:1234/v1&#xA;Ollama: http://localhost:11434/v1&#xA;A cloud API: the base address its documentation gives (DeepSeek: https://api.deepseek.com/v1).&#xA;&#xA;A local server must be running with a model loaded before you test the connection." />
     <string id="CR_WIZ_UrlProblem" text="An address starts with http:// or https://." />
-    <string id="CR_WIZ_LocalKeyAsk" text="Does your server need an API key? Most local servers (LM Studio, Ollama) do not: then leave the field empty." />
+    <string id="CR_WIZ_LocalKeyAsk" text="Does your server need an API key? A cloud API does: paste it here (Ctrl+V). Most local servers (LM Studio, Ollama) do not: then leave the field empty." />
     <string id="CR_WIZ_LocalKeyKeep" text="Leave the field empty to keep the key already set (it ends with {END})." />
-    <string id="CR_WIZ_LocalContextAsk" text="The context length your server loads the model with, in tokens (for example 8192 or 32768). Calradia Remembers trims each request to fit it. 0 means no limit, as for cloud models." />
+    <string id="CR_WIZ_LocalContextAsk" text="On your own PC: the context length your server loads the model with, in tokens (for example 8192 or 32768). Calradia Remembers trims each request to fit it. For a cloud API, write 0: no limit is needed." />
     <string id="CR_WIZ_NumberProblem" text="Write a whole number from 0 to 262144." />
     <string id="CR_WIZ_CompactAsk" text="Compact prompt for small models?&#xA;&#xA;A small model with a short context (4k to 8k tokens) may stay silent under the full prompt. The compact prompt fits it, but characters then offer fewer tasks." />
     <string id="CR_WIZ_CompactAdvised" text="Your context is {CONTEXT} tokens: the compact prompt is advised." />
@@ -50,6 +50,7 @@
     <string id="CR_WIZ_TypedLocal" text="The model's name as your server knows it (for example llama3.1:8b in Ollama, or the name LM Studio shows for the loaded model)." />
     <string id="CR_WIZ_IdEmpty" text="Write a model id." />
     <string id="CR_WIZ_IdHasSpace" text="A model id has no spaces: this looks like a name. Copy the id itself." />
+    <string id="CR_WIZ_IdLooksLikeKey" text="This looks like your API key: it goes in the key field, not here. Type the model's id." />
     <string id="CR_WIZ_IdNoCompany" text="An OpenRouter id reads company/model-name, with a slash." />
     <string id="CR_WIZ_RolesAsk" text="Calradia Remembers can give other jobs to other models: the Interpret model reads what was done in each reply, the NSFW model writes explicit scenes the prose model will not, the Background model writes summaries and memory, and the Dramaturge model directs Dramaturge mode. Each already has a sensible default." />
     <string id="CR_WIZ_RolesKeep" text="Leave the other roles as they are" />

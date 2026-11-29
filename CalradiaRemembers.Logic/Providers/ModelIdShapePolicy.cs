@@ -4,7 +4,8 @@
 // found." His key was fine: he had typed the mod's own name into the PROSE model field, and OpenRouter answers an
 // unknown id with a 401 that reads like a bad key. Only what is provably not a model id is refused here: a blank field,
 // a name with spaces, and, on OpenRouter, an id without the "company/" part every OpenRouter id carries. A local server
-// names its models freely ("llama3.1:8b"), so it is held only to the first two.
+// names its models freely ("llama3.1:8b"), so it is held only to the first two. A key pasted where the model goes
+// ("sk-...") is named as a key on every provider, so it is never shown back in a popup the player may screenshot.
 
 #region
 
@@ -27,7 +28,10 @@ namespace CalradiaRemembers.Logic.Providers
       HasSpace,
 
       /// <summary>An OpenRouter id always reads "company/model"; this one has no slash.</summary>
-      NoCompany
+      NoCompany,
+
+      /// <summary>It reads like an API key ("sk-..."): it belongs in the key field, and must never be echoed.</summary>
+      LooksLikeKey
    }
 
    /// <summary>Refuses only what cannot be a model id for the provider it goes to; anything else is left to the provider.</summary>
@@ -38,6 +42,7 @@ namespace CalradiaRemembers.Logic.Providers
       {
          string trimmed = (id ?? "").Trim();
          if (trimmed.Length == 0) return ModelIdProblem.Empty;
+         if (trimmed.StartsWith("sk-", System.StringComparison.OrdinalIgnoreCase)) return ModelIdProblem.LooksLikeKey;
          if (trimmed.Any(char.IsWhiteSpace)) return ModelIdProblem.HasSpace;
          if (kind == ProviderKind.OpenRouter && trimmed.IndexOf('/') <= 0) return ModelIdProblem.NoCompany;
 
