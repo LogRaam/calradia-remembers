@@ -1057,7 +1057,8 @@ namespace CalradiaRemembers.Chat
 
             // A long sitting folds its older lines into a recap first, the player's words with them (Gabriel, 10/11/2026:
             // "la memoire du conseil"); the 1:1 chat's fold, with the council's own pacing.
-            if (!isOpener) await EnsureTranscriptCompressedAsync(CouncilSittingPolicy.Plan);
+            // A sitting closed during the fold builds nothing more (lllyx, 28/11/2026).
+            if (!isOpener && !await EnsureTranscriptCompressedAsync(CouncilSittingPolicy.Plan)) return;
 
             CouncilPromptInput input = BuildCouncilPromptInput(playerMessage, isOpener);
             if (input.Roster.Count == 0)

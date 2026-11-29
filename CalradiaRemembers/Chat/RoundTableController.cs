@@ -134,6 +134,8 @@ namespace CalradiaRemembers.Chat
                }
 
                await host.EnsureHistoryCompressedAsync();
+               // The window may have closed during the fold (lllyx, 28/11/2026): nothing more is built or shown.
+               if (!host.IsStillActiveView) return;
                ChatSession session = host.BuildSession(speaker);
                const string stimulus = "(The floor is open to the group. Take your turn in the discussion now.)";
 

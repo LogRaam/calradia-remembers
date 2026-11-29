@@ -53,6 +53,14 @@ namespace CalradiaRemembers.Chat
       /// </summary>
       private readonly CancellationTokenSource _windowClosing = new();
 
+      /// <summary>
+      ///   This window is still the one on screen and has not begun to close. lllyx (Discord, 28/11/2026, second freeze):
+      ///   a chat closed during a bystander exchange woke 17 seconds later, at the end of its recap fold, and built a new
+      ///   prompt, added a line with a fresh portrait and scrolled the letter window open by then; the game froze at that
+      ///   second. A turn asks this after every wait, before it touches the window.
+      /// </summary>
+      private bool StillShown => ReferenceEquals(ChatManager.ActiveViewModel, this) && !_windowClosing.IsCancellationRequested;
+
       /// <summary>Stops every reply still being written for this window. Called once, at the start of the close.</summary>
       internal void CancelPendingReplies()
       {
@@ -150,7 +158,7 @@ namespace CalradiaRemembers.Chat
             ModLog.Info($"[SCENE] continuation {_sceneContinuations} → {behavior.LlmServices.ModelId} " +
                         $"(scene {LlmServices.ActiveSceneKind})...");
 
-            await EnsureTranscriptCompressedAsync();
+            if (!await EnsureTranscriptCompressedAsync()) return;
             ChatSession session = BuildSessionFor(speaker);
             var world = new WorldState {
                CurrentDay = behavior.GameStateBridge.GetCurrentGameDay(),
@@ -451,7 +459,7 @@ namespace CalradiaRemembers.Chat
                ? "[The prisoner has just torn free of your grip and bolted into the dark — and they are GONE, " + "beyond any chance of recapture tonight. You FAILED to hold them. React in character to losing " + "them this very instant: fury, a shout, a curse, a too-late order to give chase. A few lines " + "only. Then it is over — emit end_conversation.]"
                : "[The prisoner lunged to break free and FAILED — you caught them before they got anywhere. " + "Reassert your control, make them feel the cost of the attempt, and carry the scene on.]";
 
-            await EnsureTranscriptCompressedAsync();
+            if (!await EnsureTranscriptCompressedAsync()) return;
             ChatSession session = BuildSessionFor(speaker);
             var world = new WorldState {
                CurrentDay = behavior.GameStateBridge.GetCurrentGameDay(),
@@ -806,7 +814,7 @@ namespace CalradiaRemembers.Chat
             // Route to whoever the player addressed (main NPC or a witness) and rebuild that
             // speaker's session from the attributed transcript (correct attribution).
             NpcProfile profile = speaker.Profile;
-            await EnsureTranscriptCompressedAsync();
+            if (!await EnsureTranscriptCompressedAsync()) return;
             ChatSession session = BuildSessionFor(speaker);
 
             // PROSE + INTERPRETER (ComposeByInterpretationAsync below): whether this speaker already has at least
@@ -2617,7 +2625,8 @@ namespace CalradiaRemembers.Chat
 
                // Session built WITHOUT currentReactions — they are not committed yet.
                // They travel as the stimulus so the LLM sees them as the final user turn.
-               await EnsureTranscriptCompressedAsync();
+               // lllyx's second freeze: the window may have closed during the fold; then nothing more is built or shown.
+               if (!await EnsureTranscriptCompressedAsync()) return;
                ChatSession session = BuildSessionFor(mainSpeaker);
                // Stimulus is built ONLY from reactions that actually spoke: a gesture-only reaction
                // mixed in with a spoken one is still committed to the transcript further down, it just
@@ -2768,8 +2777,8 @@ namespace CalradiaRemembers.Chat
             _npcWitnessExchangePending = false;
             IsSendEnabled = !_conversationEnded;
             // Control is back with the player after the witness lap: raise any confirmation queued from the
-            // main reply that was deferred while the lap ran.
-            if (_confirmation.HasPending && !_confirmation.IsAwaiting && !_isScenePaused && !_sceneContinuationPending)
+            // main reply that was deferred while the lap ran. Never on a window already closed (lllyx, 28/11/2026).
+            if (StillShown && _confirmation.HasPending && !_confirmation.IsAwaiting && !_isScenePaused && !_sceneContinuationPending)
                _confirmation.PromptNext(this);
          }
       }
@@ -2818,7 +2827,7 @@ namespace CalradiaRemembers.Chat
       bool IRoundTableHost.IsConversationEnded => _conversationEnded;
 
       /// <summary>True while this view model is still the active chat (guards a stale async continuation).</summary>
-      bool IRoundTableHost.IsStillActiveView => ReferenceEquals(ChatManager.ActiveViewModel, this);
+      bool IRoundTableHost.IsStillActiveView => StillShown;
 
       bool IRoundTableHost.IsStillPresent(ChatSpeaker speaker)
       {
@@ -2990,14 +2999,15 @@ namespace CalradiaRemembers.Chat
       ///   Before a turn is built, fold the older part of a long conversation into a compressed running recap
       ///   (Gabriel 2026-07-30), so every participant stays coherent with the whole exchange without replaying an
       ///   ever-growing raw transcript. A no-op below the policy threshold; never throws (a failed fold just keeps
-      ///   the raw history). LLM off-thread, then the state mutation back on the main thread.
+      ///   the raw history). LLM off-thread, then the state mutation back on the main thread. Answers whether the window
+      ///   is still shown afterwards (<see cref="StillShown" />): a caller stops when it is not (lllyx, 28/11/2026).
       /// </summary>
-      private async Task EnsureTranscriptCompressedAsync(Func<int, int, ConversationFoldPlan> planFor = null)
+      private async Task<bool> EnsureTranscriptCompressedAsync(Func<int, int, ConversationFoldPlan> planFor = null)
       {
          try
          {
             var behavior = NpcMemoryCampaignBehavior.Instance;
-            if (behavior?.LlmServices is not {IsAvailable: true}) return;
+            if (behavior?.LlmServices is not {IsAvailable: true}) return StillShown;
 
             // Compact folds sooner. The raw transcript was the one growing part of a Compact prompt that
             // nothing had ever shrunk, which is why a small model's FIRST message could fit and its followups
@@ -3009,10 +3019,10 @@ namespace CalradiaRemembers.Chat
                   SummarizedThrough = _transcript.SummarizedThrough,
                   Threshold = ConversationCompressionPolicy.ThresholdFor(ModSettings.LeanPrompt)
                });
-            if (!plan.ShouldFold) return;
+            if (!plan.ShouldFold) return StillShown;
 
             string newLines = _transcript.RenderRange(plan.FoldFrom, plan.FoldTo, PlayerTranscriptLabel());
-            if (string.IsNullOrWhiteSpace(newLines)) return;
+            if (string.IsNullOrWhiteSpace(newLines)) return StillShown;
 
             string existing = _transcript.RunningSummary;
             var compressor = new ConversationHistoryCompressor(behavior.LlmServices.HousekeepingClient, ModSettings.ReplyLanguage);
@@ -3030,6 +3040,13 @@ namespace CalradiaRemembers.Chat
 
             await MainThreadDispatcher.SwitchToMainThread();
 
+            if (!StillShown)
+            {
+               ModLog.Info("[CONV COMPRESS] the chat closed during the fold; the turn stops here.");
+
+               return false;
+            }
+
             if (!string.IsNullOrWhiteSpace(updated))
             {
                _transcript.ApplySummary(updated, plan.FoldTo);
@@ -3040,7 +3057,16 @@ namespace CalradiaRemembers.Chat
          {
             ModLog.Error($"EnsureTranscriptCompressedAsync failed: {ex.GetType().Name}: {ex.Message}");
          }
+
+         return StillShown;
       }
+
+      /// <summary>
+      ///   cr.test closed_chat_turn_stops: runs the bystander exchange of this view-model on the given reactions, as the
+      ///   reply that drew them would, so a window that is not shown can be checked to add nothing.
+      /// </summary>
+      internal Task RunWitnessLapForDiagnosticsAsync(List<(string name, string heroId, string text)> reactions)
+         => RunNpcWitnessExchangeAsync(reactions, MainSpeaker(), NpcMemoryCampaignBehavior.Instance);
 
       /// <summary>The label the player's lines carry in the recap: "Prisoner" in a captive scene, else their name.</summary>
       private string PlayerTranscriptLabel()

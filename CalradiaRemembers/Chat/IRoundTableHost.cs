@@ -20,7 +20,7 @@ namespace CalradiaRemembers.Chat
       /// <summary>True once the conversation has ended (NPC farewell / end_conversation) so the lap stops.</summary>
       bool IsConversationEnded { get; }
 
-      /// <summary>True while this view model is still the active chat (guards a stale async continuation).</summary>
+      /// <summary>True while this view model is still the active chat and has not begun to close (guards a stale async continuation).</summary>
       bool IsStillActiveView { get; }
 
       /// <summary>
