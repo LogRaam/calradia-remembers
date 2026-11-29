@@ -96,7 +96,25 @@ namespace CalradiaRemembers.Logic.Setup
       ReasoningEffort,
 
       /// <summary>Reasoning Effort (NSFW).</summary>
-      NsfwReasoningEffort
+      NsfwReasoningEffort,
+
+      /// <summary>Composed opening scene.</summary>
+      ComposedOpening,
+
+      /// <summary>Characters Set The Scene (the composed opening needs it).</summary>
+      CharactersSetTheScene,
+
+      /// <summary>Scene Narration (the composed opening needs it).</summary>
+      SceneNarration,
+
+      /// <summary>Lasting memory of meetings.</summary>
+      MeetingMemory,
+
+      /// <summary>Deeper characters.</summary>
+      GeneratedDepth,
+
+      /// <summary>Narrative style.</summary>
+      NarrativeStyle
    }
 
    /// <summary>A role other than the prose one.</summary>
@@ -162,7 +180,13 @@ namespace CalradiaRemembers.Logic.Setup
          F(SetupField.DramaturgeKey, "CR_MCM_CustomApiKeyDramaturge", "API Key (Dramaturge)", secret: true),
          F(SetupField.Composition, "CR_MCM_ChatCompositionModeSetting", "Chat Composition"),
          F(SetupField.ReasoningEffort, "CR_MCM_ReasoningEffort", "Reasoning Effort (PROSE)"),
-         F(SetupField.NsfwReasoningEffort, "CR_MCM_NsfwReasoningEffort", "Reasoning Effort (NSFW)")
+         F(SetupField.NsfwReasoningEffort, "CR_MCM_NsfwReasoningEffort", "Reasoning Effort (NSFW)"),
+         F(SetupField.ComposedOpening, "CR_MCM_ComposedOpening", "Composed opening scene", isSwitch: true),
+         F(SetupField.CharactersSetTheScene, "CR_MCM_CharactersSetTheScene", "Characters Set The Scene", isSwitch: true),
+         F(SetupField.SceneNarration, "CR_MCM_SceneNarration", "Scene Narration", isSwitch: true),
+         F(SetupField.MeetingMemory, "CR_MCM_MeetingMemory", "Lasting memory of meetings", isSwitch: true),
+         F(SetupField.GeneratedDepth, "CR_MCM_GeneratedDepth", "Deeper characters", isSwitch: true),
+         F(SetupField.NarrativeStyle, "CR_MCM_NarrativeStyle", "Narrative style")
       };
 
       /// <summary>The roles, in the order the guide goes through them.</summary>

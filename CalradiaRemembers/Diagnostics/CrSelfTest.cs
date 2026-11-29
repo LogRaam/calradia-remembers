@@ -7832,6 +7832,7 @@ namespace CalradiaRemembers.Diagnostics
             Logic.Setup.SetupSession chat = Logic.Setup.SetupFlow.Start(Logic.Setup.SetupGuide.Chat, UI.SetupWizard.Read(c));
             Logic.Setup.SetupFlow.Answer(chat, "");
             Logic.Setup.SetupFlow.Answer(chat, "Standard");
+            Logic.Setup.SetupFlow.Answer(chat, ""); // the window explaining Standard
             t.Expect("aLocalServerIsAskedNoReasoning", chat.StepId, "summary");
             Logic.Setup.SetupFlow.Answer(chat, Logic.Setup.SetupFlow.WriteValue);
             UI.SetupWizard.Write(c, chat);

@@ -290,13 +290,63 @@ namespace CalradiaRemembers.Logic.Setup
          "This guide sets how each reply is made: the chat composition, and how hard the model thinks before it answers.\n\n" +
          "Nothing changes until the last step, where you see every change before it is written.");
 
-      /// <summary>The three compositions explained.</summary>
+      /// <summary>The choice of a composition; the next window explains the one picked (Gabriel, 29/11/2026).</summary>
       public static readonly SetupLine CompositionAsk = L("CompositionAsk",
-         "How should each reply be made?\n\nStandard: one call writes the reply and marks what was done. The cheapest and fastest; actions are a little less faithful.\n\n" +
-         "Enhanced (default): the PROSE model writes freely, then the Interpret model reads the reply to find what was really done. The richest roleplay, for a small extra cost.\n\n" +
-         "Dramaturge (experimental): Enhanced, plus an inner life for the character and a keeper that reads each reply before you see it; a dramaturge can bring a true " +
-         "event into the scene or close it when it has run its course, and in group scenes a judge decides who speaks next. A few calls more per reply.\n\n" +
+         "How should each reply be made? Pick a mode: the next window explains its idea and how it works, and you can come back to pick another.\n\n" +
          "You can also switch it in the chat window.");
+
+      /// <summary>Standard explained.</summary>
+      public static readonly SetupLine ModeStandard = L("ModeStandard",
+         "Standard: one voice does everything.\n\nThe idea: the fewest calls, for the lowest cost and the quickest replies. It suits a small or local model best.\n\n" +
+         "How it works: for each reply, the PROSE model plays the character and, in the same answer, marks the deeds it does: gold handed over, a promise, leaving the talk. " +
+         "The game acts on those marks. One call per reply.\n\n" +
+         "The price: a model that writes a scene and fills in the marks at the same time writes a little less freely, and now and then forgets to mark a deed it described, " +
+         "or marks one it only offered.\n\nNext: how hard the model thinks before it replies.");
+
+      /// <summary>Enhanced explained.</summary>
+      public static readonly SetupLine ModeEnhanced = L("ModeEnhanced",
+         "Enhanced (the default): two minds, each to its own craft.\n\nThe idea: the character's voice is never bent by bookkeeping, and the game acts only on what " +
+         "really happened.\n\nHow it works: the PROSE model only plays the character and writes freely, with nothing to mark. Then the Interpret model, a cheap and fast " +
+         "reader, reads that reply and decides what was truly done: was the gold handed over, or only offered? The game acts on that reading alone. Two calls per reply; " +
+         "the second is small.\n\nThe price: a little more cost, and a second or two more per reply than Standard.\n\nNext: how hard the model thinks before it replies.");
+
+      /// <summary>Dramaturge explained.</summary>
+      public static readonly SetupLine ModeDramaturge = L("ModeDramaturge",
+         "Dramaturge (experimental): the scene as a play, with a director.\n\nThe idea: a character who feels before speaking, a scene that holds together, and a story " +
+         "that can move by itself, always from what is true in the game.\n\nHow it works: everything Enhanced does, and with every reply:\n" +
+         "- an inner life: a cheap reader follows what the character feels and wants, what they hide and how close they are to acting on it, and the next reply is written from it;\n" +
+         "- a keeper: before you see a reply, it checks it for a lie, a repeat, a contradiction or an invention, and has it written again once if it finds one;\n" +
+         "- a dramaturge: it may bring a true event of the world into the scene, or close the scene once it has run its course; in a group, a judge decides who speaks next.\n\n" +
+         "The price: two or three cheap calls more per reply, and replies a little slower. It is new: what you see helps it grow.\n\n" +
+         "Next: the Dramaturge model, then the scene options that serve this mode, then how hard the model thinks.");
+
+      /// <summary>The composed opening scene, asked in Dramaturge mode.</summary>
+      public static readonly SetupLine OpeningAsk = L("OpeningAsk",
+         "Composed opening scene. Should every chat open on a scene composed from what the game knows (the place, the hour, the season, how you arrive, what you " +
+         "have just lived through), in place of the game's own opening lines?\n\nOne cheap check more per chat. It needs Characters Set The Scene and Scene Narration: " +
+         "turning it on turns those on too.");
+
+      /// <summary>Lasting memory of meetings, asked in Dramaturge mode.</summary>
+      public static readonly SetupLine MeetingsAsk = L("MeetingsAsk",
+         "Lasting memory of meetings. When a chat closes, should one background call (Background model) note what changed in the character toward you, where you " +
+         "stand and what is left unsettled, so the next chat starts from it?\n\nIn the tests it was the largest gain on a second meeting. One call per chat.");
+
+      /// <summary>Deeper characters, asked in Dramaturge mode.</summary>
+      public static readonly SetupLine DepthAsk = L("DepthAsk",
+         "Deeper characters. The first time you talk with a character, should one background call (Background model) give them a voice, a mask, a fear, a limit and " +
+         "a private secret, kept for good?\n\nA character known only from the game's sheet speaks flatter; this gives the inner life something to work with. One call per " +
+         "character, once. It shows from your next talk.");
+
+      /// <summary>Narrative style, asked in Dramaturge mode.</summary>
+      public static readonly SetupLine StyleAsk = L("StyleAsk",
+         "Narrative style. Roleplay keeps gestures in *asterisks*, in the first person. Novel writes speech in quotes and gestures as plain third-person prose, like a " +
+         "book.\n\nYou write either way: your *asterisks* stay your acts. Captive scenes keep their own style.");
+
+      /// <summary>Choice: Roleplay style.</summary>
+      public static readonly SetupLine StyleRoleplay = L("StyleRoleplay", "Roleplay (asterisks, first person)");
+
+      /// <summary>Choice: Novel style.</summary>
+      public static readonly SetupLine StyleNovel = L("StyleNovel", "Novel (third person, quoted speech)");
 
       /// <summary>Choice: Standard.</summary>
       public static readonly SetupLine CompositionStandard = L("CompositionStandard", "Standard");

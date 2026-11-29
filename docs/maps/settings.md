@@ -22,11 +22,9 @@ Fine when the setting governs one thing. Worth a look when its hint promises mor
 |---|---|
 | Ask Which Companions Come Along (`AskCompanionsAtStart`) | `WitnessResolver.ShowCompanionPickerIfNeeded` |
 | Captor Conversations (`CaptorConversations`) | `CaptiveEncounterService.TryCaptorAudience` |
-| Characters Set The Scene (`CharactersSetTheScene`) | `LlmDialogFlow.SceneFacts` |
 | Characters can add news to the world (`EnableNpcWorldClaims`) | `ConversationSummaryService.HarvestWorldClaimsAsync` |
 | Chat Window Style (`ChatSkin`) | `ChatManager.MenuSkinPrefab` |
 | Clan standing warms first meetings (`ClanStandingWarmsFirstMeetings`) | `ClanStandingSeedService.Apply` |
-| Composed opening scene (`ComposedOpening`) | `ChatViewModel.ComposedOpeningFactsFor` |
 | Conception Chance (%) (`ConceptionChancePercent`) | `PregnancyService.TryConceive` |
 | Contentment Pacing (`ContentmentPacing`) | `CompanionHappinessBehavior.OnWeeklyTick` |
 | Council Size (%) (`CouncilZoomPercent`) | `ChatManager.ArbitrateFocus` |
@@ -98,11 +96,11 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Ask Which Companions Come Along (`AskCompanionsAtStart`) | `WitnessResolver.ShowCompanionPickerIfNeeded` | 0 |
 | Authored Quests (experimental) (`AuthoredQuests`) | `AuthoredQuestBehavior.OnConversationStarted`, `AuthoredQuestBehavior.TickMapTrigger` | 0 |
 | Captor Conversations (`CaptorConversations`) | `CaptiveEncounterService.TryCaptorAudience` | 0 |
-| Characters Set The Scene (`CharactersSetTheScene`) | `LlmDialogFlow.SceneFacts` | 4 |
+| Characters Set The Scene (`CharactersSetTheScene`) | `LlmDialogFlow.SceneFacts`, `SetupWizard.Read`, `SetupWizard.Set` | 4 |
 | Characters can add news to the world (`EnableNpcWorldClaims`) | `ConversationSummaryService.HarvestWorldClaimsAsync` | 1 |
 | Chat Text Size (%) (`ChatTextSizePercent`) | `ChatMessageViewModel.ClassicMessageFontBrush`, `ChatMessageViewModel.ManuscriptMessageFontBrush`, `SceneChoiceItemViewModel.ClassicChoiceBrush`, `SceneChoiceItemViewModel.ManuscriptChoiceBrush` | 0 |
 | Chat Window Style (`ChatSkin`) | `ChatManager.MenuSkinPrefab` | 0 |
-| Composed opening scene (`ComposedOpening`) | `ChatViewModel.ComposedOpeningFactsFor` | 2 |
+| Composed opening scene (`ComposedOpening`) | `ChatViewModel.ComposedOpeningFactsFor`, `SetupWizard.Read`, `SetupWizard.Set` | 2 |
 | Conception Chance (%) (`ConceptionChancePercent`) | `PregnancyService.TryConceive` | 1 |
 | Council Size (%) (`CouncilZoomPercent`) | `ChatManager.ArbitrateFocus` | 0 |
 | Council Text Size (%) (`CouncilTextSizePercent`) | `ChatMessageViewModel.CouncilMessageFontBrush` | 0 |
@@ -123,13 +121,13 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | NPC Cross-Talk (`NpcCrossTalkRounds`) | `ChatViewModel.RunArbitratedBeatAsync`, `ChatViewModel.WitnessExchangeCap` | 0 |
 | NPCs Raise World News (`NpcsRaiseWorldNews`) | `CompanionAudienceTopicResolver.FreshnessFacts`, `InterceptionBehavior.BuildRecentMatters` | 2 |
 | NPCs can end conversations (`NpcCanEndConversation`) | `ChatViewModel.NpcEndLocksConversation` | 0 |
-| Narrative style (`NarrativeStyle`) | `ChatViewModel.NovelStyleOn`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | 1 |
+| Narrative style (`NarrativeStyle`) | `ChatViewModel.NovelStyleOn`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
 | Prompt Profile (`PromptProfile`) | `PromptProfileService.DebugUse`, `PromptProfileService.LayoutFor`, `PromptProfileService.Refresh` | 0 |
 | Regard Warmth Cooldown (days) (`RegardDecayDays`) | `BannerlordGameStateBridge.ExecuteChangeRelation` | 1 |
 | Relationship Pacing (`RelationshipWarmth`) | `BannerlordGameStateBridge.BuildConsentFacts`, `BannerlordGameStateBridge.ExecuteChangeRelation`, `CompanionAffectionBehavior.EligibilityOf`, `CompanionAffectionBehavior.OnWeeklyTick`, `EncounterContextBuilder.SecretBondFactsFor`, `LetterRegardService.Apply`, `LetterTriggerEvaluator.CollectLoveConfessions`, `LlmServices.BuildChatService`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `LoveConfessionReader.RegisterOf` | 5 |
 | Reply Language (`ReplyLanguage`) | `ChatViewModel.BuildCouncilPromptInput`, `ChatViewModel.EnsureTranscriptCompressedAsync`, `ChatViewModel.FinalizeConversationMemory`, `ChatViewModel.ReadComposedOpeningSheet`, `ChatViewModel.RunLlmExchangeAsync`, `ChatViewModel.WitnessSummaryJob`, `ChronicleIlluminationService.Run`, `ConversationSummaryService.GenerateAndApplyCaptiveSummaryAsync`, `ConversationSummaryService.GenerateAndApplyConversationSummaryAsync`, `LetterBox.WillTranslate`, `LetterGenerationService.RunDiagnosticAsync`, `LetterGenerationService.TranslateFixedLetterAsync`, `LetterGenerationService.WriteEnvelopeAsync`, `LetterMemoryFinalizer.GenerateAndApplyAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `MemoryCompressionService.CompressAsync` | 4 |
 | Reply Length (`ReplyLength`) | `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | 1 |
-| Scene Narration (`SceneNarration`) | `ChatViewModel.AppendModelNarration`, `ChatViewModel.ApplyDramaturgeReading`, `ChatViewModel.ComposedOpeningFactsFor`, `ChatViewModel.NarrateReactionAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | 3 |
+| Scene Narration (`SceneNarration`) | `ChatViewModel.AppendModelNarration`, `ChatViewModel.ApplyDramaturgeReading`, `ChatViewModel.ComposedOpeningFactsFor`, `ChatViewModel.NarrateReactionAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `SetupWizard.Read`, `SetupWizard.Set` | 3 |
 | Strategic Assessment (AI) (`EnableStrategicAssessment`) | `StrategicAssessmentService.Populate` | 0 |
 | Unasked Letters (`UnaskedLetters`) | `LetterBox.IsSilenced`, `LetterTriggerEvaluator.EvaluateDaily`, `StanceConsequenceBehavior.TryWrite` | 2 |
 | Witness Density (`WitnessDensity`) | `WitnessResolver.ResolveAutoWitnesses` | 1 |
@@ -212,9 +210,9 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Compact prompt for small models (`LeanPrompt`) | `ActionInterpreterComposer.InterpretAsync`, `BuyPrisonerVerb.TeachingText`, `ChatViewModel.EnsureTranscriptCompressedAsync`, `CouncilSeatNoteResolver.Resolve`, `CrCharacterText.PiecesFor`, `EncounterContextBuilder.Build`, `EncounterContextBuilder.ComposeAppearance`, `EncounterContextBuilder.ModTextFor`, `EncounterContextBuilder.StandingContextFor`, `ExchangeService.MoneyTokensFor`, `SetupWizard.Read`, `SetupWizard.Set` | 8 |
 | Compress after (memories) (`MemoryCompressionThreshold`) | `MemoryCompressionService.CompressAsync`, `MemoryCompressionService.PickCandidate` | 2 |
 | Compress old memories (`MemoryCompression`) | `MemoryCompressionBehavior.OnDailyTick`, `MemoryCompressionBehavior.RunNow`, `MemoryCompressionService.CompressAsync` | 1 |
-| Deeper characters (`GeneratedDepth`) | `ChatViewModel.GeneratedDepthFactsFor`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | 2 |
+| Deeper characters (`GeneratedDepth`) | `ChatViewModel.GeneratedDepthFactsFor`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `SetupWizard.Read`, `SetupWizard.Set` | 2 |
 | LLM Response Timeout (s) (`LlmTimeoutSeconds`) | `ActionInterpreterComposer.AttemptAsync`, `ApiKeyTester.ProbeContextAsync`, `ChatViewModel.CallNarratorAsync`, `ChatViewModel.RunComposedOpeningAsync`, `ChatViewModel.RunCouncilTurnAsync`, `ChatViewModel.RunEnvoyTurnAsync`, `ChatViewModel.StartDramaturgeRead`, `ConversationSummaryService.GenerateAndApplyCaptiveSummaryAsync`, `ConversationSummaryService.GenerateAndApplyConversationSummaryAsync`, `ConversationSummaryService.HarvestWorldClaimsAsync`, `ConversationSummaryService.ProcessConversationJobAsync`, `CourierSecretBehavior.JudgeAndReactAsync`, `GeneratedDepthService.GenerateAndKeepAsync`, `LetterGenerationService.LetterLlmTimeoutSeconds`, `LetterMemoryFinalizer.GenerateAndApplyAsync`, `LlmServices.BuildHousekeepingClient`, `LlmServices.BuildInterpreterClient`, `LlmServices.BuildRoleClient`, `LlmServices.Initialize`, `MeetingMemoryService.UpdateAsync`, `ProseFallbackComposer.RunIntegratedFallbackAsync` | 11 |
-| Lasting memory of meetings (`MeetingMemory`) | `GeneratedDepthService.GenerateAndKeepAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `MeetingMemoryService.UpdateAsync` | 2 |
+| Lasting memory of meetings (`MeetingMemory`) | `GeneratedDepthService.GenerateAndKeepAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `MeetingMemoryService.UpdateAsync`, `SetupWizard.Read`, `SetupWizard.Set` | 2 |
 | Local model context (tokens) (`LocalContextTokens`) | `ApiKeyTester.RunCustomAsync`, `ChatViewModel.NotifyLlmFailure`, `LlmServices.ContextWindowFor`, `LocalContextState.CompactThisSession`, `SetupWizard.Read`, `SetupWizard.Set` | 2 |
 | Memories in the prompt (`PromptMemoryLimit`) | `EncounterContextBuilder.Build`, `EncounterContextBuilder.StandingContextFor` | 1 |
 | Other mods may use my connection (`AllowOtherModsLlm`) | `CrLlm.CompleteAsync`, `CrLlm.Unavailable` | 0 |

@@ -205,6 +205,14 @@ namespace CalradiaRemembers.Logic.Setup
       private const string RolesStep = "roles";
       private const string ChatIntro = "chat.intro";
       private const string CompositionStep = "chat.composition";
+      private const string ModeStep = "chat.mode";
+      private const string OpeningStep = "chat.opening";
+      private const string MeetingsStep = "chat.meetings";
+      private const string DepthStep = "chat.depth";
+      private const string StyleStep = "chat.style";
+
+      /// <summary>Narrative style: the menu's two values.</summary>
+      public const string RoleplayStyle = "Roleplay (asterisks, first person)", NovelStyle = "Novel (third person, quoted speech)";
       private const string ReasoningStep = "chat.reasoning";
       private const string NsfwReasoningStep = "chat.nsfwreasoning";
       private const string SummaryStep = "summary";
@@ -262,6 +270,18 @@ namespace CalradiaRemembers.Logic.Setup
                   C("Enhanced", P(SetupText.CompositionEnhanced), P(SetupText.CompositionEnhancedHint)),
                   C("Dramaturge", P(SetupText.CompositionDramaturge), P(SetupText.CompositionDramaturgeHint))
                }, d[SetupField.Composition]));
+            case ModeStep:
+               return Info(id, back, P(ModeExplained(d[SetupField.Composition])));
+            case OpeningStep:
+               return Switch(id, back, SetupText.OpeningAsk, d[SetupField.ComposedOpening]);
+            case MeetingsStep:
+               return Switch(id, back, SetupText.MeetingsAsk, d[SetupField.MeetingMemory]);
+            case DepthStep:
+               return Switch(id, back, SetupText.DepthAsk, d[SetupField.GeneratedDepth]);
+            case StyleStep:
+               return Choice(id, back, new[] {P(SetupText.StyleAsk)}, Mark(new List<SetupChoice> {
+                  C(RoleplayStyle, P(SetupText.StyleRoleplay), null), C(NovelStyle, P(SetupText.StyleNovel), null)
+               }, d[SetupField.NarrativeStyle]));
             case ReasoningStep:
                return Choice(id, back, new[] {P(SetupText.ReasoningAsk)}, Mark(EffortChoices(false), d[SetupField.ReasoningEffort]));
             case NsfwReasoningStep:
@@ -414,10 +434,18 @@ namespace CalradiaRemembers.Logic.Setup
          {
             seq.Add(ChatIntro);
             seq.Add(CompositionStep);
+            // The mode picked is explained before its options (Gabriel, 29/11/2026: "expliquer la philosophie du mode et comment il
+            // fonctionne... ensuite le joueur choisira ses options").
+            seq.Add(ModeStep);
             if (string.Equals(d[SetupField.Composition], "Dramaturge", StringComparison.OrdinalIgnoreCase))
             {
                seq.Add(RoleStep(SetupRole.Dramaturge, "model"));
                if (s.Flags.Contains(RoleStep(SetupRole.Dramaturge, TypeValue))) seq.Add(RoleStep(SetupRole.Dramaturge, "typed"));
+               // The scene options that serve this mode (Gabriel, 29/11/2026: "selon le mode").
+               seq.Add(OpeningStep);
+               seq.Add(MeetingsStep);
+               seq.Add(DepthStep);
+               seq.Add(StyleStep);
             }
 
             // A local server is not sent a reasoning effort (the hints say OpenRouter and NanoGPT).
@@ -530,6 +558,30 @@ namespace CalradiaRemembers.Logic.Setup
                return;
             case CompositionStep:
                d[SetupField.Composition] = a;
+               return;
+            case OpeningStep:
+               d[SetupField.ComposedOpening] = a == "on" ? "true" : "false";
+               // The composed opening IS the opener, written as narration: it does nothing without these two.
+               if (a == "on")
+               {
+                  d[SetupField.CharactersSetTheScene] = "true";
+                  d[SetupField.SceneNarration] = "true";
+               }
+               else
+               {
+                  d[SetupField.CharactersSetTheScene] = s.Current[SetupField.CharactersSetTheScene];
+                  d[SetupField.SceneNarration] = s.Current[SetupField.SceneNarration];
+               }
+
+               return;
+            case MeetingsStep:
+               d[SetupField.MeetingMemory] = a == "on" ? "true" : "false";
+               return;
+            case DepthStep:
+               d[SetupField.GeneratedDepth] = a == "on" ? "true" : "false";
+               return;
+            case StyleStep:
+               d[SetupField.NarrativeStyle] = a;
                return;
             case ReasoningStep:
                d[SetupField.ReasoningEffort] = a;
@@ -688,6 +740,15 @@ namespace CalradiaRemembers.Logic.Setup
       }
 
       private static SetupStep Info(string id, bool back, params SetupPhrase[] body) => new() {Id = id, Kind = SetupStepKind.Info, Body = body, CanGoBack = back};
+
+      // A yes/no setting: On and Off, the one the menu holds marked.
+      private static SetupStep Switch(string id, bool back, SetupLine ask, string current)
+         => Choice(id, back, new[] {P(ask)}, Mark(new List<SetupChoice> {C("on", P(SetupText.On), null), C("off", P(SetupText.Off), null)}, current == "true" ? "on" : "off"));
+
+      private static SetupLine ModeExplained(string composition)
+         => string.Equals(composition, "Standard", StringComparison.OrdinalIgnoreCase) ? SetupText.ModeStandard
+            : string.Equals(composition, "Dramaturge", StringComparison.OrdinalIgnoreCase) ? SetupText.ModeDramaturge
+            : SetupText.ModeEnhanced;
 
       private static SetupStep Text(string id, bool back, string prefill, params SetupPhrase[] body)
          => new() {Id = id, Kind = SetupStepKind.Text, Body = body, Prefill = prefill ?? "", CanGoBack = back};

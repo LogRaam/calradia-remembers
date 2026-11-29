@@ -167,12 +167,55 @@ namespace CalradiaRemembers.Tests.Setup
       public void GIVEN_the_chat_guide_WHEN_dramaturge_is_picked_THEN_its_model_is_asked_and_not_otherwise()
       {
          SetupSession dramaturge = Started(SetupGuide.Chat);
-         Walk(dramaturge, ("chat.intro", ""), ("chat.composition", "Dramaturge"));
+         Walk(dramaturge, ("chat.intro", ""), ("chat.composition", "Dramaturge"), ("chat.mode", ""));
          dramaturge.StepId.Should().Be("role.Dramaturge.model");
 
          SetupSession standard = Started(SetupGuide.Chat);
-         Walk(standard, ("chat.intro", ""), ("chat.composition", "Standard"));
+         Walk(standard, ("chat.intro", ""), ("chat.composition", "Standard"), ("chat.mode", ""));
          standard.StepId.Should().Be("chat.reasoning");
+      }
+
+      // STAKE (Gabriel, 29/11/2026: "lorsque je choisis un mode, j'aimerais que nous expliquions la philosophie du mode et comment il
+      // fonctionne"): the window after the choice explains the mode picked, not the other two.
+      [TestCase("Standard", "one voice does everything")]
+      [TestCase("Enhanced", "two minds")]
+      [TestCase("Dramaturge", "a play, with a director")]
+      public void GIVEN_the_chat_guide_WHEN_a_mode_is_picked_THEN_the_next_window_explains_that_mode(string mode, string words)
+      {
+         SetupSession s = Started(SetupGuide.Chat);
+         Walk(s, ("chat.intro", ""), ("chat.composition", mode));
+
+         SetupStep step = SetupFlow.Describe(s);
+         step.Kind.Should().Be(SetupStepKind.Info);
+         step.Body.Select(b => b.English).Single().Should().Contain(words);
+      }
+
+      // STAKE (Gabriel, 29/11/2026: options "selon le mode"): Dramaturge mode asks the scene options that serve it; Standard does not
+      // burden a player who chose the cheapest mode with them.
+      [Test]
+      public void GIVEN_the_chat_guide_WHEN_dramaturge_is_picked_THEN_its_scene_options_follow_its_model()
+      {
+         SetupSession s = Started(SetupGuide.Chat);
+         Walk(s, ("chat.intro", ""), ("chat.composition", "Dramaturge"), ("chat.mode", ""), ("role.Dramaturge.model", SetupFlow.SameValue),
+              ("chat.opening", "off"), ("chat.meetings", "on"), ("chat.depth", "on"), ("chat.style", SetupFlow.NovelStyle));
+
+         s.StepId.Should().Be("chat.reasoning");
+         s.Draft[SetupField.MeetingMemory].Should().Be("true");
+         s.Draft[SetupField.NarrativeStyle].Should().Be(SetupFlow.NovelStyle);
+      }
+
+      // STAKE (the Composed opening hint: "Needs Scene Narration"; it IS the opener of Characters Set The Scene): turned on alone it
+      // would do nothing, so the guide turns on what it needs, and the summary shows it.
+      [Test]
+      public void GIVEN_the_composed_opening_turned_on_WHEN_the_scene_switches_were_off_THEN_they_are_turned_on_too()
+      {
+         SetupSession s = Started(SetupGuide.Chat);
+         s.Current[SetupField.CharactersSetTheScene] = "false";
+         s.Draft[SetupField.CharactersSetTheScene] = "false";
+         Walk(s, ("chat.intro", ""), ("chat.composition", "Dramaturge"), ("chat.mode", ""), ("role.Dramaturge.model", SetupFlow.SameValue), ("chat.opening", "on"));
+
+         s.Draft[SetupField.CharactersSetTheScene].Should().Be("true");
+         s.Draft[SetupField.SceneNarration].Should().Be("true");
       }
 
       // STAKE (the Reasoning Effort hints: "OpenRouter and NanoGPT"): a local player is not asked a question his server ignores.
@@ -180,7 +223,7 @@ namespace CalradiaRemembers.Tests.Setup
       public void GIVEN_a_local_prose_provider_WHEN_the_chat_guide_runs_THEN_it_asks_no_reasoning_effort()
       {
          SetupSession s = Started(SetupGuide.Chat, proseProvider: ProviderRolePolicy.OpenAiCompatibleValue);
-         Walk(s, ("chat.intro", ""), ("chat.composition", "Enhanced"));
+         Walk(s, ("chat.intro", ""), ("chat.composition", "Enhanced"), ("chat.mode", ""));
 
          s.StepId.Should().Be("summary");
       }

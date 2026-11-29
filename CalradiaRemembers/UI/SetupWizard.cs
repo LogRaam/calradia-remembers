@@ -73,6 +73,12 @@ namespace CalradiaRemembers.UI
          s[SetupField.Composition] = c.ChatCompositionModeSetting.Choice();
          s[SetupField.ReasoningEffort] = c.ReasoningEffort.Choice();
          s[SetupField.NsfwReasoningEffort] = c.NsfwReasoningEffort.Choice();
+         s[SetupField.ComposedOpening] = c.ComposedOpening ? "true" : "false";
+         s[SetupField.CharactersSetTheScene] = c.CharactersSetTheScene ? "true" : "false";
+         s[SetupField.SceneNarration] = c.SceneNarration ? "true" : "false";
+         s[SetupField.MeetingMemory] = c.MeetingMemory ? "true" : "false";
+         s[SetupField.GeneratedDepth] = c.GeneratedDepth ? "true" : "false";
+         s[SetupField.NarrativeStyle] = c.NarrativeStyle.Choice();
 
          return s;
       }
@@ -275,6 +281,12 @@ namespace CalradiaRemembers.UI
             case SetupField.Composition: return c.ChatCompositionModeSetting.Pick(v) ? nameof(CrSettings.ChatCompositionModeSetting) : null;
             case SetupField.ReasoningEffort: return c.ReasoningEffort.Pick(v) ? nameof(CrSettings.ReasoningEffort) : null;
             case SetupField.NsfwReasoningEffort: return c.NsfwReasoningEffort.Pick(v) ? nameof(CrSettings.NsfwReasoningEffort) : null;
+            case SetupField.ComposedOpening: c.ComposedOpening = v == "true"; return nameof(CrSettings.ComposedOpening);
+            case SetupField.CharactersSetTheScene: c.CharactersSetTheScene = v == "true"; return nameof(CrSettings.CharactersSetTheScene);
+            case SetupField.SceneNarration: c.SceneNarration = v == "true"; return nameof(CrSettings.SceneNarration);
+            case SetupField.MeetingMemory: c.MeetingMemory = v == "true"; return nameof(CrSettings.MeetingMemory);
+            case SetupField.GeneratedDepth: c.GeneratedDepth = v == "true"; return nameof(CrSettings.GeneratedDepth);
+            case SetupField.NarrativeStyle: return c.NarrativeStyle.Pick(v) ? nameof(CrSettings.NarrativeStyle) : null;
             default: return null;
          }
       }
