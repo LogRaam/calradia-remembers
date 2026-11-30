@@ -655,6 +655,35 @@ MUST = [
     ("sdk",   b"IntimateActNames"),
     ("sdk",   b"LessFondActs"),
     ("sdk",   "Gestures they are less fond of:".encode("utf-16-le")),
+    # 2.9.0
+    ("logic", b"JointAttackPolicy"),
+    ("logic", b"RegardTakenLedger"),
+    ("logic", b"ExecutionReprievePolicy"),
+    ("logic", b"RaceLookPolicy"),
+    ("logic", b"GreetingLines"),
+    ("logic", b"OptionGuideFlow"),
+    ("logic", b"OptionGuides"),
+    ("logic", b"SetupFlow"),
+    ("logic", b"ModelIdShapePolicy"),
+    ("logic", b"ShippedIdMeansUntouched"),
+    ("logic", b"RecallWords"),
+    ("logic", b"RecallQueryPolicy"),
+    ("mod",   b"JointAttackBehavior"),
+    ("mod",   b"ExecutionReprieveBehavior"),
+    ("mod",   b"ExecutionScenePatch"),
+    ("mod",   b"WizardPopupPatch"),
+    ("mod",   b"WizardInfoPopupPatch"),
+    ("mod",   b"CrWizardImageWidget"),
+    ("mod",   b"OpenTheme"),
+    ("mod",   b"ChatLogRenderer"),
+    ("mod",   b"StillShown"),
+    ("mod",   b"AddressPrivacyRequestToMain"),
+    ("mod",   b"TestJointArmy"),
+    ("mod",   b"TestSetupWizard"),
+    ("mod",   b"TestClosedChatTurnStops"),
+    ("mod",   b"TestKnownFactBeyondPool"),
+    ("sdk",   b"InterpreterReplyBudget"),
+    ("sdk",   b"NpcKindNoun"),
     # 2.8.21
     ("logic", b"LoveConfessionLetterPolicy"),
     ("logic", b"ContextLengthPolicy"),
@@ -1153,7 +1182,17 @@ for path, needle in [("CalradiaRemembers/ModuleData/Quests/wolf_of_the_wood/wolf
                      # 2.8.19: the selected memory row draws its tint with its own brush
                      ("CalradiaRemembers/GUI/Brushes/CalradiaRemembersChatText.xml", "CR.MemoryRow"),
                      ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat.xml", "Brush=\"CR.MemoryRow\""),
-                     ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat_Manuscript.xml", "Brush=\"CR.MemoryRow\"")]:
+                     ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat_Manuscript.xml", "Brush=\"CR.MemoryRow\""),
+                     # 2.9.0
+                     ("CalradiaRemembers/ModuleData/races.json", '"races"'),
+                     ("CalradiaRemembers/ModuleData/Languages/EN/std_CalradiaRemembers_greetings.xml", "CR_GREET_"),
+                     ("CalradiaRemembers/ModuleData/Languages/EN/std_CalradiaRemembers_setup.xml", "CR_WIZ_"),
+                     ("CalradiaRemembers/ModuleData/Languages/EN/language_data.xml", "std_CalradiaRemembers_setup.xml"),
+                     ("CalradiaRemembers/GUI/Prefabs/CR_WizardQueryPopup.xml", "MultiSelection"),
+                     ("CalradiaRemembers/GUI/Prefabs/CR_WizardInfoPopup.xml", "CrWizardImageWidget"),
+                     ("CalradiaRemembers/GUI/Images/cr_wizard_mode_standard.png", "PNG"),
+                     ("CalradiaRemembers/GUI/Images/cr_wizard_mode_enhanced.png", "PNG"),
+                     ("CalradiaRemembers/GUI/Images/cr_wizard_mode_dramaturge.png", "PNG")]:
     found = path in names and needle in zn.read(path).decode("utf-8", "ignore")
     ok &= found
     print("  %-70s %s" % (path[18:], "YES" if found else "*** MISSING ***"))

@@ -1,0 +1,43 @@
+Version 2.9.0
+
+Setup guides that walk you through every option, lords who ride into battle with you, a new Dramaturge mode to try, and a run of fixes from your reports.
+
+New
+
+- Setup guides, in a new Wizards section at the top of the mod's menu. Connection setup takes you step by step through the provider, your key and the model for each role, and stops you if you type something that cannot be a model id. Chat setup explains each mode in its own window, with a drawing of how a reply is made, then asks only the options that mode uses. Eleven theme guides (Conversations, Letters, Chat window, the world, adult content, relationships, companions, memory, initiative, providers, diagnostics) explain every setting: what you will notice in game, when to change it, and what it costs. Nothing is written until a last window lists every change. The guides open in a wider window of their own. (Thank you, AdaletNamluda55.)
+- A lord can attack an enemy with you, as one army. A lord of your realm who agrees raises an army of your two parties, led by the more powerful of you, and goes for the target you agreed on: a hostile party, an enemy village, a castle or a town. (Thank you, froggyluv.)
+- A lord you sentenced to death and then spared remembers it, whether you relented after the battle or at the block. (Thank you, froggyluv.)
+- A character who took regard from you in a conversation and then admits being wrong gives it back, in full, in the same conversation. (Thank you, Lordfadooboo.)
+- Non-human races can be described: ModuleData/races.json lets overhaul mods name their peoples ("an elf woman") and leave out what the face reads wrongly. A stock game reads as before. (Thank you, CatWithFourEyes.)
+- A new switch, "Your Description Replaces The Game's": your own appearance note becomes your whole description. (Thank you, CatWithFourEyes.)
+- Witness Density has a new choice, None: no bystander joins your talks (companions you bring still come). (Thank you, whiskeypatt.)
+- NanoGPT players are offered the same recommended models in the setup guide; they exist there under the same names.
+- Optional, all off by default and not yet tested at length: the Dramaturge mode (a third Chat Composition, where a director brings true events and a keeper checks each reply before you see it), a composed opening scene for every chat, lasting memory of meetings, deeper characters, a Novel narrative style, and a conversation log in Diagnostics that shows why each turn went as it did. With these off, the game plays exactly as before.
+
+Fixed
+
+- A captive held in one of your clan's prisons can now be freed from the actions menu, not only one in your party. (Thank you, whiskeypatt.)
+- Request Private is now a gesture, not a spoken line, so the character no longer expects grave news; and it asks the one you came to see, even when others joined the talk. (Thank you, whiskeypatt.)
+- A companion who witnessed a talk now remembers it in their own voice, not as a copy of the other character's memory. (Thank you, lpsalce.)
+- Greetings now show in your game's language when a translation exists, and letters characters write unprompted follow your Reply Language. (Thank you to the Russian player who sent the report.)
+- Closing a chat while a bystander's reply was still coming no longer lets that reply wake the closed window, which could freeze the game. (Thank you, lllyx.)
+- Rumours from one save no longer carry into another save loaded in the same sitting. (Thank you, lg123.)
+- Long Memory and world news find earlier words in more languages and word forms: plurals, French, Turkish, Chinese, Japanese and Korean. Every piece of news a character knows is now weighed, not only the 50 most widely known, and group conversations recall earlier words too. (Thank you, Bhelogan.)
+- With the composed opening on, the game's own first lines stay on screen and a character you introduced yourself to no longer greets you as a stranger.
+- The action reader has more room per reading, so a slower model no longer has to be asked twice.
+
+Changed
+
+- The "LLM Provider" menu group is split into "Mode & Models" and "Prompt & Memory". Your settings keep their values.
+
+For modders
+
+- CrRomanceStatusChange.EndedByCr tells a bridge when Calradia Remembers itself ended a marriage, as opposed to another mod promoting a new wife. See EXTENSION_API. (Thank you, tashmetu.)
+
+Developer tools
+
+- New cr.test all checks: joint_army, manual_free_dungeon_prisoner, witness_density_none, witness_memory_own_voice, regard_given_back, execution_reprieve, race_appearance, description_replaces, request_private_to_main, setup_wizard, closed_chat_turn_stops, known_fact_beyond_pool, conversation_log, meeting_memory, composed_intro, generated_depth, novel_style, dramaturge_mode, dramaturge_scene, group_floor, provider_routing.
+
+Notes
+
+- Saves from 2.8.21 and older load as they are, and your MCM choices are kept.

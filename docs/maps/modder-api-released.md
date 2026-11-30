@@ -1,4 +1,4 @@
-Released in v2.8.21
+Released in v2.9.0
 
 The modder API as it SHIPPED, the baseline for the vanished-member guard (see docs/maps/README.md). Recorded on
 purpose at each release cut with Tools/Update-Maps.ps1 -RecordReleasedApi; never by a plain regeneration.
@@ -586,6 +586,7 @@ _One change of a character's bond with the player (see CrRomance.StatusChanged).
 - `CrRomanceStatus After { get; set; }`
 - `CrRomanceStatus Before { get; set; }`
 - `bool DuringSelfTest { get; set; }`
+- `bool EndedByCr { get; set; }`
 - `int GameDay { get; set; }`
 - `string NpcId { get; set; }`
 - `string SaveId { get; set; }`
