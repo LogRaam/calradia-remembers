@@ -7843,6 +7843,9 @@ namespace CalradiaRemembers.Diagnostics
             t.Expect("theProvidersGuideReadsTheProvider", read.TryGetValue("Provider", out string readProvider) ? readProvider : null, Logic.Providers.ProviderRolePolicy.OpenAiCompatibleValue);
             Logic.Setup.OptionSession providers = Logic.Setup.OptionGuideFlow.Start(Logic.Setup.OptionGuides.Providers, read);
             Logic.Setup.OptionGuideFlow.Answer(providers, "");
+            // STAKE (Prompt Profile, the last setting no guide covered): the Memory guide offers the profiles the menu found.
+            Dictionary<string, IReadOnlyList<string>> lists = UI.SetupWizard.MenuValues(c, Logic.Setup.OptionGuides.Memory);
+            t.Expect("theProfileListIsReadFromTheMenu", lists.TryGetValue("PromptProfile", out IReadOnlyList<string> profiles) && profiles.Contains(c.PromptProfile?.SelectedValue), true);
             t.Expect("aLocalPlayerIsNotAskedOpenRoutersPins", providers.StepId == "CustomParameterCompatibility" || c.CncProvider?.SelectedValue == Logic.Providers.ProviderRolePolicy.OpenRouterValue, true);
             t.Expect("theModelIsWritten", c.Model, "selftest-model");
             t.Expect("theContextIsWritten", c.LocalContextTokens, 8192);

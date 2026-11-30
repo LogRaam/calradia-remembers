@@ -39,7 +39,10 @@ namespace CalradiaRemembers.Logic.Setup
                N(120, SetupText.MemLlmTimeoutSeconds120),
                N(300, SetupText.MemLlmTimeoutSeconds300)),
             // source: hint | CrLlm.cs:116-118
-            Switch("AllowOtherModsLlm", "Other mods may use my connection", SetupText.MemAllowOtherModsLlm)
+            Switch("AllowOtherModsLlm", "Other mods may use my connection", SetupText.MemAllowOtherModsLlm),
+            // source: hint | CrSettings.cs comment (the Prompt Composer, Gabriel 11/10/2026) | PromptProfileService (the list is
+            // filled with the profiles found, so the guide asks it only when there are two or more)
+            ChoiceFromTheMenu("PromptProfile", "Prompt Profile", SetupText.MemPromptProfile)
          }
       };
    }
@@ -133,5 +136,12 @@ namespace CalradiaRemembers.Logic.Setup
          "A mod built on Calradia Remembers (a diplomacy mod, say) can send its own requests to your AI, through your connection and key. " +
          "Each request is written in the log with the mod's name. It is on by default.\n\n" +
          "Turn it off if you don't want other mods using your AI and key. Off, none can, and they are told so.");
+
+      /// <summary>Prompt Profile.</summary>
+      public static readonly SetupLine MemPromptProfile = L("MemPromptProfile",
+         "Which set of instructions shapes what characters read before answering: the stock one, your own (in Custom/Prompts), or one " +
+         "another mod ships (cr_prompts).\n\n" +
+         "Change it if you or a mod wrote a profile you want to use. Stock (Calradia Remembers) is the reset: pick it to undo any profile.\n\n" +
+         "The console command cr.prompt_check lists what each profile changes.");
    }
 }

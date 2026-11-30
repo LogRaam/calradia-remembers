@@ -27,9 +27,7 @@ namespace CalradiaRemembers.Tests.Setup
       // Settings no guide covers yet, by property. Remove a name when its theme is written: the test fails while a guided
       // setting is still listed, so the list cannot hide a gap it no longer has.
       // PromptProfile: a Dropdown<string> filled at run time from the profile files, which the guides cannot list yet.
-      private static readonly HashSet<string> NotYetGuided = new() {
-         "PromptProfile"
-      };
+      private static readonly HashSet<string> NotYetGuided = new();
 
       private sealed class MenuSetting
       {
@@ -103,7 +101,7 @@ namespace CalradiaRemembers.Tests.Setup
             if (kind != m.Kind) wrong.Add($"{o.Property}: {o.Kind} vs {m.Kind}");
             if (o.Kind == OptionKind.Number && m.Min != int.MinValue && (o.Min != m.Min || o.Max != m.Max)) wrong.Add($"{o.Property}: bounds {o.Min}-{o.Max} vs {m.Min}-{m.Max}");
             if (o.Kind == OptionKind.Number && o.Values.Any(v => int.Parse(v.Value) < m.Min || int.Parse(v.Value) > m.Max)) wrong.Add($"{o.Property}: a value out of bounds");
-            if (o.Kind == OptionKind.Choice && !o.Values.Select(v => v.Value).SequenceEqual(m.Choices)) wrong.Add($"{o.Property}: choices differ from the menu's");
+            if (o.Kind == OptionKind.Choice && !o.ValuesFromTheMenu && !o.Values.Select(v => v.Value).SequenceEqual(m.Choices)) wrong.Add($"{o.Property}: choices differ from the menu's");
          }
 
          wrong.Should().BeEmpty(string.Join("; ", wrong));

@@ -117,7 +117,7 @@ namespace CalradiaRemembers.UI
             if (guide == null || settings == null) return;
 
             ModLog.Info($"[SETUP] {guide.Id} guide opened.");
-            Show(new OptionRun(OptionGuideFlow.Start(guide, ReadOptions(settings, guide))));
+            Show(new OptionRun(OptionGuideFlow.Start(guide, ReadOptions(settings, guide), MenuValues(settings, guide))));
          }
          catch (Exception ex)
          {
@@ -146,6 +146,16 @@ namespace CalradiaRemembers.UI
          return d;
       }
 
+      /// <summary>The values the menu holds now for a guide's settings whose list is filled at run time (Prompt Profile).</summary>
+      internal static Dictionary<string, IReadOnlyList<string>> MenuValues(CrSettings c, OptionGuide guide)
+      {
+         var d = new Dictionary<string, IReadOnlyList<string>>(StringComparer.Ordinal);
+         foreach (OptionSpec o in guide.Options.Where(o => o.ValuesFromTheMenu))
+            d[o.Property] = typeof(CrSettings).GetProperty(o.Property)?.GetValue(c) is Dropdown<string> list ? list.ToList() : new List<string>();
+
+         return d;
+      }
+
       /// <summary>Writes what a theme guide changed into the live settings, tells the open MCM screen, saves once. Returns the properties written.</summary>
       internal static IReadOnlyList<string> WriteOptions(CrSettings c, OptionSession session)
       {
@@ -160,6 +170,7 @@ namespace CalradiaRemembers.UI
             else if (p.PropertyType == typeof(int) && int.TryParse(v, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n))
                p.SetValue(c, Math.Max(o.Min, Math.Min(o.Max, n)));
             else if (p.PropertyType == typeof(string)) p.SetValue(c, v);
+            else if (p.GetValue(c) is Dropdown<string> list) { if (!Pick(list, v)) continue; }
             else if (!(p.GetValue(c) is Dropdown<McmChoice> dropdown) || !dropdown.Pick(v)) continue;
 
             written.Add(o.Property);

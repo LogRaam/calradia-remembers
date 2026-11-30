@@ -83,6 +83,12 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Switches turned on with this one, because it does nothing without them.</summary>
       public IReadOnlyList<string> TurnsOn { get; init; } = Array.Empty<string>();
+
+      /// <summary>
+      ///   A Choice whose values the menu fills at run time (Prompt Profile: the profiles found on disk), handed in by the glue when
+      ///   the guide starts; asked only when there are two or more to choose from.
+      /// </summary>
+      public bool ValuesFromTheMenu { get; init; }
    }
 
    /// <summary>A theme guide: a title, an opening window, and its settings in order.</summary>
@@ -110,9 +116,13 @@ namespace CalradiaRemembers.Logic.Setup
    /// <summary>A theme guide in progress.</summary>
    public sealed class OptionSession
    {
-      internal OptionSession(OptionGuide guide, IReadOnlyDictionary<string, string> current)
+      internal OptionSession(OptionGuide guide, IReadOnlyDictionary<string, string> current, IReadOnlyDictionary<string, IReadOnlyList<string>> menuValues = null)
       {
          Guide = guide;
+         foreach (OptionSpec o in guide.Options.Where(o => o.ValuesFromTheMenu))
+            MenuValues[o.Property] = menuValues != null && menuValues.TryGetValue(o.Property, out IReadOnlyList<string> found) && found != null
+               ? found.Where(v => !string.IsNullOrWhiteSpace(v)).Select(v => new OptionValue {Value = v}).ToList()
+               : new List<OptionValue>();
          foreach (OptionSpec o in guide.Options)
          {
             string v = current != null && current.TryGetValue(o.Property, out string c) ? c ?? "" : "";
@@ -131,6 +141,9 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Which guide.</summary>
       public OptionGuide Guide { get; }
+
+      /// <summary>The values the menu holds now, for each setting whose values it fills at run time.</summary>
+      public Dictionary<string, IReadOnlyList<OptionValue>> MenuValues { get; } = new(StringComparer.Ordinal);
 
       /// <summary>What the menu held when the guide opened, by property.</summary>
       public Dictionary<string, string> Current { get; } = new(StringComparer.Ordinal);
@@ -166,9 +179,9 @@ namespace CalradiaRemembers.Logic.Setup
       private const string TypedSuffix = ".typed";
 
       /// <summary>Opens a guide over what the menu holds now (by property, as the glue reads it).</summary>
-      public static OptionSession Start(OptionGuide guide, IReadOnlyDictionary<string, string> current)
+      public static OptionSession Start(OptionGuide guide, IReadOnlyDictionary<string, string> current, IReadOnlyDictionary<string, IReadOnlyList<string>> menuValues = null)
       {
-         var s = new OptionSession(guide, current);
+         var s = new OptionSession(guide, current, menuValues);
          s.StepId = Sequence(s).First();
 
          return s;
@@ -217,7 +230,7 @@ namespace CalradiaRemembers.Logic.Setup
             case OptionKind.Switch:
                return Choice(id, ask, Mark(new List<SetupChoice> {C("true", P(SetupText.On), null), C("false", P(SetupText.Off), null)}, now));
             case OptionKind.Choice:
-               return Choice(id, ask, Mark(o.Values.Select(v => C(v.Value, Label(v), v.Hint == null ? null : P(v.Hint))).ToList(), now));
+               return Choice(id, ask, Mark(ValuesOf(s, o).Select(v => C(v.Value, Label(v), v.Hint == null ? null : P(v.Hint))).ToList(), now));
             case OptionKind.Number:
                List<SetupChoice> list = o.Values.Select(v => C(v.Value, Label(v), v.Hint == null ? null : P(v.Hint))).ToList();
                if (now.Length > 0 && list.All(c => c.Value != now)) list.Add(C(SetupFlow.KeepValue, new SetupPhrase {Line = SetupText.OptionKeep, Vars = new Dictionary<string, string> {["VALUE"] = now}}, null));
@@ -309,7 +322,7 @@ namespace CalradiaRemembers.Logic.Setup
       private static List<string> Sequence(OptionSession s)
       {
          var seq = new List<string> {Intro};
-         foreach (OptionSpec o in s.Guide.Options.Where(o => o.ShownWhen == null || o.ShownWhen(s.Draft)))
+         foreach (OptionSpec o in s.Guide.Options.Where(o => (o.ShownWhen == null || o.ShownWhen(s.Draft)) && (!o.ValuesFromTheMenu || ValuesOf(s, o).Count >= 2)))
          {
             seq.Add(o.Property);
             if (o.Kind == OptionKind.Number && s.Typing.Contains(o.Property)) seq.Add(o.Property + TypedSuffix);
@@ -366,6 +379,10 @@ namespace CalradiaRemembers.Logic.Setup
          => new() {["MIN"] = o.Min.ToString(CultureInfo.InvariantCulture), ["MAX"] = o.Max.ToString(CultureInfo.InvariantCulture)};
 
       private static SetupPhrase Label(OptionValue v) => v.Label != null ? P(v.Label) : Plain(v.Value);
+
+      // A Choice's values: its own, or the ones the menu filled at run time.
+      private static IReadOnlyList<OptionValue> ValuesOf(OptionSession s, OptionSpec o)
+         => o.ValuesFromTheMenu ? s.MenuValues.TryGetValue(o.Property, out IReadOnlyList<OptionValue> v) ? v : Array.Empty<OptionValue>() : o.Values;
 
 
       private static SetupPhrase P(SetupLine line) => new() {Line = line};

@@ -47,6 +47,10 @@ namespace CalradiaRemembers.Logic.Setup
       private static OptionSpec Choice(string property, string english, SetupLine explain, params OptionValue[] values)
          => new() {Property = property, Label = Menu(property, english), Explain = explain, Kind = OptionKind.Choice, Values = values};
 
+      // A choice whose values the menu fills at run time (the glue hands them in when the guide starts).
+      private static OptionSpec ChoiceFromTheMenu(string property, string english, SetupLine explain)
+         => new() {Property = property, Label = Menu(property, english), Explain = explain, Kind = OptionKind.Choice, ValuesFromTheMenu = true};
+
       // A choice asked only when another setting makes it matter.
       private static OptionSpec ChoiceWhen(Func<IReadOnlyDictionary<string, string>, bool> shownWhen, string property, string english, SetupLine explain,
                                            params OptionValue[] values)

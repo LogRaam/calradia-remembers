@@ -174,6 +174,29 @@ namespace CalradiaRemembers.Tests.Setup
          Asked("NanoGPT", "(default)").Should().BeEmpty();
       }
 
+      // STAKE (Prompt Profile, the last setting no guide covered): a list the menu fills at run time is offered as the menu holds
+      // it, a pick is what gets written, and with only the stock profile there is nothing to ask.
+      [Test]
+      public void GIVEN_a_choice_the_menu_fills_at_run_time_WHEN_the_guide_reaches_it_THEN_it_offers_the_menus_values_or_skips_a_lone_one()
+      {
+         var guide = new OptionGuide {
+            Id = "test", Title = new SetupLine("CR_WIZ_TestTitle", "Test setup"), Intro = new SetupLine("CR_WIZ_TestIntro", "About this theme."),
+            Options = new List<OptionSpec> {new() {Property = "Profile", Label = new SetupLine("CR_MCM_Profile", "Profile"), Explain = Why, Kind = OptionKind.Choice, ValuesFromTheMenu = true}}
+         };
+         var current = new Dictionary<string, string> {["Profile"] = "Stock"};
+
+         OptionSession two = OptionGuideFlow.Start(guide, current, new Dictionary<string, IReadOnlyList<string>> {["Profile"] = new[] {"Stock", "My own"}});
+         Walk(two, ("intro", ""));
+         OptionGuideFlow.Describe(two).Choices.Select(c => c.Value).Should().Equal("Stock", "My own");
+         OptionGuideFlow.Answer(two, "My own");
+         two.Draft["Profile"].Should().Be("My own");
+         OptionGuideFlow.Changed(two).Select(o => o.Property).Should().Equal("Profile");
+
+         OptionSession lone = OptionGuideFlow.Start(guide, current, new Dictionary<string, IReadOnlyList<string>> {["Profile"] = new[] {"Stock"}});
+         Walk(lone, ("intro", ""));
+         lone.StepId.Should().Be("summary");
+      }
+
       // STAKE: a stale click carrying a value the window did not offer changes nothing.
       [Test]
       public void GIVEN_a_choice_window_WHEN_an_unoffered_answer_arrives_THEN_nothing_changes()
