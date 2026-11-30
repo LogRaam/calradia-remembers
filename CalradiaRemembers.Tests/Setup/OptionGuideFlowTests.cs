@@ -49,25 +49,24 @@ namespace CalradiaRemembers.Tests.Setup
          }
       }
 
-      // STAKE (Gabriel: "il faut guider le joueur afin qu'il comprenne bien ce qu'il decidera"): a setting is explained in a window
-      // of its own, with what it holds now, before the player picks; the choice window stays short (Gabriel's screenshot: a long
-      // text squeezes the list to one visible choice).
+      // STAKE (Gabriel, 29/11/2026: "il faudrait mettre le texte explicatif au-dessus des choix. Car lorsque je reviens aux choix, et
+      // que je veux relire l'explication, je ne peux pas"): the explanation stands above the choices in the same window, so going
+      // back to a choice shows it again; what the menu holds is marked.
       [Test]
-      public void GIVEN_a_setting_WHEN_the_guide_reaches_it_THEN_its_explanation_comes_before_the_choice()
+      public void GIVEN_a_setting_WHEN_the_guide_reaches_it_THEN_its_explanation_stands_above_its_choices()
       {
          OptionSession s = Started();
          Walk(s, ("intro", ""));
 
-         SetupStep why = OptionGuideFlow.Describe(s);
-         why.Id.Should().Be("Log.why");
-         why.Kind.Should().Be(SetupStepKind.Info);
-         why.Body.Select(b => b.English).Should().Contain("Why you would change it.").And.Contain("Now: Off");
-
-         OptionGuideFlow.Answer(s, "");
          SetupStep pick = OptionGuideFlow.Describe(s);
+         pick.Id.Should().Be("Log");
          pick.Kind.Should().Be(SetupStepKind.Choice);
-         pick.Body.Single().English.Should().Be("Log");
+         pick.Body.Select(b => b.English).Should().Contain("Why you would change it.");
          pick.Choices.Single(c => c.IsCurrent).Value.Should().Be("false");
+
+         OptionGuideFlow.Answer(s, "true");
+         OptionGuideFlow.Back(s);
+         OptionGuideFlow.Describe(s).Body.Select(b => b.English).Should().Contain("Why you would change it.");
       }
 
       // STAKE (the Verbose Logging hint: "Requires Enable Logging"): a setting that matters only with another is asked only then.
@@ -75,12 +74,12 @@ namespace CalradiaRemembers.Tests.Setup
       public void GIVEN_a_setting_that_needs_another_WHEN_the_other_is_off_THEN_it_is_not_asked()
       {
          OptionSession off = Started();
-         Walk(off, ("intro", ""), ("Log.why", ""), ("Log", "false"));
-         off.StepId.Should().Be("Budget.why");
+         Walk(off, ("intro", ""), ("Log", "false"));
+         off.StepId.Should().Be("Budget");
 
          OptionSession on = Started();
-         Walk(on, ("intro", ""), ("Log.why", ""), ("Log", "true"));
-         on.StepId.Should().Be("Verbose.why");
+         Walk(on, ("intro", ""), ("Log", "true"));
+         on.StepId.Should().Be("Verbose");
       }
 
       // STAKE (Gabriel: "valeurs proposees + la mienne"): a number is picked from explained values or typed, and a typed number
@@ -89,7 +88,7 @@ namespace CalradiaRemembers.Tests.Setup
       public void GIVEN_a_number_WHEN_the_player_types_one_THEN_only_a_value_within_the_menu_bounds_is_taken()
       {
          OptionSession s = Started();
-         Walk(s, ("intro", ""), ("Log.why", ""), ("Log", "false"), ("Budget.why", ""), ("Budget", OptionGuideFlow.TypeValue));
+         Walk(s, ("intro", ""), ("Log", "false"), ("Budget", OptionGuideFlow.TypeValue));
 
          s.StepId.Should().Be("Budget.typed");
          OptionGuideFlow.Check(s, "50000").Should().NotBeNull();
@@ -104,7 +103,7 @@ namespace CalradiaRemembers.Tests.Setup
       public void GIVEN_a_number_no_suggestion_matches_WHEN_asked_THEN_keeping_it_is_offered_and_marked()
       {
          OptionSession s = Started(budget: "7000");
-         Walk(s, ("intro", ""), ("Log.why", ""), ("Log", "false"), ("Budget.why", ""));
+         Walk(s, ("intro", ""), ("Log", "false"));
 
          OptionGuideFlow.Describe(s).Choices.Single(c => c.IsCurrent).Value.Should().Be(SetupFlow.KeepValue);
          OptionGuideFlow.Answer(s, SetupFlow.KeepValue);
@@ -117,7 +116,7 @@ namespace CalradiaRemembers.Tests.Setup
       public void GIVEN_a_switch_that_needs_another_WHEN_turned_on_then_off_THEN_the_other_follows_and_then_returns()
       {
          OptionSession s = Started();
-         Walk(s, ("intro", ""), ("Log.why", ""), ("Log", "false"), ("Budget.why", ""), ("Budget", "4000"), ("Opening.why", ""), ("Opening", "true"));
+         Walk(s, ("intro", ""), ("Log", "false"), ("Budget", "4000"), ("Opening", "true"));
          s.Draft["Narration"].Should().Be("true");
 
          OptionGuideFlow.Back(s);
@@ -130,8 +129,8 @@ namespace CalradiaRemembers.Tests.Setup
       public void GIVEN_answers_WHEN_the_summary_comes_THEN_it_lists_the_changes_and_only_write_writes()
       {
          OptionSession s = Started();
-         Walk(s, ("intro", ""), ("Log.why", ""), ("Log", "true"), ("Verbose.why", ""), ("Verbose", "false"), ("Budget.why", ""), ("Budget", "2000"),
-              ("Opening.why", ""), ("Opening", "false"), ("Narration.why", ""), ("Narration", "false"));
+         Walk(s, ("intro", ""), ("Log", "true"), ("Verbose", "false"), ("Budget", "2000"),
+              ("Opening", "false"), ("Narration", "false"));
 
          SetupStep summary = OptionGuideFlow.Describe(s);
          summary.Id.Should().Be("summary");
@@ -148,7 +147,7 @@ namespace CalradiaRemembers.Tests.Setup
       public void GIVEN_a_choice_window_WHEN_an_unoffered_answer_arrives_THEN_nothing_changes()
       {
          OptionSession s = Started();
-         Walk(s, ("intro", ""), ("Log.why", ""));
+         Walk(s, ("intro", ""));
 
          OptionGuideFlow.Answer(s, "maybe");
          s.StepId.Should().Be("Log");

@@ -11110,7 +11110,7 @@ _Whether a model field can hold a model id (ModelIdShapePolicy), read by the set
 
 _OptionGuideFlow walks a theme guide (Gabriel, 29/11/2026: "Un setup permet d'expliquer en detail ce que l'option fait.. et pourquoi le joueur voudrait le modifier. Il faut guider le joueur afin qu'il comprenne bien ce qu'il decidera"; a number from "valeurs proposees + la mienne"). Its answer is what the glue writes into the player's settings. If it is wrong, a player is asked to choose before reading why, a value out of the menu's bounds is written, a setting that does nothing alone is turned on alone, or settings are written that the player never confirmed._
 
-- GIVEN a setting, WHEN the guide reaches it, THEN its explanation comes before the choice
+- GIVEN a setting, WHEN the guide reaches it, THEN its explanation stands above its choices
 - GIVEN a setting that needs another, WHEN the other is off, THEN it is not asked
 - GIVEN a number, WHEN the player types one, THEN only a value within the menu bounds is taken
 - GIVEN a number no suggestion matches, WHEN asked, THEN keeping it is offered and marked

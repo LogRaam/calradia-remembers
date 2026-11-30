@@ -7867,7 +7867,7 @@ namespace CalradiaRemembers.Diagnostics
                string step = theme.StepId;
                string answer = step == "StoryLogging" ? wantStory
                   : step == "confirm" ? Logic.Setup.SetupFlow.WriteValue
-                  : step == "intro" || step == "summary" || step.EndsWith(".why") ? ""
+                  : step == "intro" || step == "summary" ? ""
                   : theme.Draft[step];
                Logic.Setup.OptionGuideFlow.Answer(theme, answer);
                if (t.Abort(!theme.IsOver && theme.StepId == step, $"the Diagnostics guide did not take '{answer}' at {step}")) return t.Line();

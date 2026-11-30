@@ -375,8 +375,6 @@
     <string id="CR_WIZ_Written" text="The settings are written and saved. When you leave this menu, click Done." />
     <string id="CR_WIZ_WrittenTest" text="You can test the connection now: it sends a one-word request, a fraction of a cent." />
     <string id="CR_WIZ_WriteFailed" text="The settings could not be saved ({REASON}). Nothing was lost: set them by hand in this menu." />
-    <string id="CR_WIZ_OptionNow" text="Now: {VALUE}" />
-    <string id="CR_WIZ_OptionAsk" text="{LABEL}" />
     <string id="CR_WIZ_OptionKeep" text="Keep {VALUE}" />
     <string id="CR_WIZ_OptionType" text="Type another value" />
     <string id="CR_WIZ_OptionNumber" text="Write a whole number from {MIN} to {MAX}." />

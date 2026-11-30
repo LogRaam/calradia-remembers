@@ -4,9 +4,10 @@
 // decidera." A guide per theme ("par theme"), in 2.9.0, a number chosen from a few explained values or typed ("valeurs
 // proposees + la mienne").
 //
-// A theme guide is a list of settings, each with its explanation. For every setting the player first reads, in a window of
-// its own, what it does, why one would change it and what it holds now; then picks in a short window. Gabriel's screenshot
-// of 29/11/2026 showed why the two are apart: a long text above a choice list squeezes the list to one visible choice. A
+// A theme guide is a list of settings, each with its explanation. For every setting the player reads what it does and why one
+// would change it above the choices, in the same window (Gabriel, 29/11/2026: "il faudrait mettre le texte explicatif au-dessus
+// des choix. Car lorsque je reviens aux choix, et que je veux relire l'explication, je ne peux pas"; it first had a window of
+// its own, after his screenshot showed a long text squeezing the list; the list scrolls, the explanation must stay). A
 // setting can be shown only when another makes it matter (a budget only with its switch on), and a switch can turn on what
 // it needs. Nothing is written before a summary window lists every change and the player confirms.
 //
@@ -148,7 +149,6 @@ namespace CalradiaRemembers.Logic.Setup
       private const string Intro = "intro";
       private const string Summary = "summary";
       private const string Confirm = "confirm";
-      private const string WhySuffix = ".why";
       private const string TypedSuffix = ".typed";
 
       /// <summary>Opens a guide over what the menu holds now (by property, as the glue reads it).</summary>
@@ -190,8 +190,6 @@ namespace CalradiaRemembers.Logic.Setup
          string now = s.Draft[o.Property];
          switch (part)
          {
-            case WhySuffix:
-               return Info(id, back, P(o.Explain), new SetupPhrase {Line = SetupText.OptionNow, Vars = new Dictionary<string, string> {["VALUE"] = Untagged(Shown(o, now))}});
             case TypedSuffix:
                return new SetupStep {
                   Id = id, Kind = SetupStepKind.Text, CanGoBack = true, Prefill = now,
@@ -199,7 +197,7 @@ namespace CalradiaRemembers.Logic.Setup
                };
          }
 
-         SetupPhrase ask = new SetupPhrase {Line = SetupText.OptionAsk, Vars = new Dictionary<string, string> {["LABEL"] = o.Label.Tagged}};
+         SetupPhrase ask = P(o.Explain);
          switch (o.Kind)
          {
             case OptionKind.Switch:
@@ -299,7 +297,6 @@ namespace CalradiaRemembers.Logic.Setup
          var seq = new List<string> {Intro};
          foreach (OptionSpec o in s.Guide.Options.Where(o => o.ShownWhen == null || o.ShownWhen(s.Draft)))
          {
-            seq.Add(o.Property + WhySuffix);
             seq.Add(o.Property);
             if (o.Kind == OptionKind.Number && s.Typing.Contains(o.Property)) seq.Add(o.Property + TypedSuffix);
          }
@@ -313,8 +310,6 @@ namespace CalradiaRemembers.Logic.Setup
       private static void Apply(OptionSession s, string a)
       {
          OptionSpec o = Spec(s, s.StepId, out string part);
-         if (part == WhySuffix) return;
-
          if (part == TypedSuffix)
          {
             s.Draft[o.Property] = int.Parse(a.Trim(), CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);
@@ -343,7 +338,7 @@ namespace CalradiaRemembers.Logic.Setup
 
       private static OptionSpec Spec(OptionSession s, string id, out string part)
       {
-         part = id.EndsWith(WhySuffix, StringComparison.Ordinal) ? WhySuffix : id.EndsWith(TypedSuffix, StringComparison.Ordinal) ? TypedSuffix : "";
+         part = id.EndsWith(TypedSuffix, StringComparison.Ordinal) ? TypedSuffix : "";
          string property = id.Substring(0, id.Length - part.Length);
 
          return s.Guide.Options.FirstOrDefault(o => o.Property == property) ?? throw new InvalidOperationException("Unknown option step: " + id);
@@ -358,8 +353,6 @@ namespace CalradiaRemembers.Logic.Setup
 
       private static SetupPhrase Label(OptionValue v) => v.Label != null ? P(v.Label) : Plain(v.Value);
 
-      // A phrase's line as a variable: a tagged line the glue translates, or the value itself.
-      private static string Untagged(SetupPhrase p) => p.Line.Id == "CR_WIZ_Value" ? p.Vars["V"] : p.Line.Tagged;
 
       private static SetupPhrase P(SetupLine line) => new() {Line = line};
 

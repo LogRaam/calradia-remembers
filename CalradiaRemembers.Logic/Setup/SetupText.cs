@@ -442,12 +442,6 @@ namespace CalradiaRemembers.Logic.Setup
       #endregion
 
       /// <summary>Every line, in a stable order (declaration order), for the generated template.</summary>
-      /// <summary>A theme guide's setting, under its explanation: what it holds now.</summary>
-      public static readonly SetupLine OptionNow = L("OptionNow", "Now: {VALUE}");
-
-      /// <summary>A theme guide's choice window: the setting's menu name alone (the explanation came just before).</summary>
-      public static readonly SetupLine OptionAsk = L("OptionAsk", "{LABEL}");
-
       /// <summary>A number the menu holds that no suggested value matches.</summary>
       public static readonly SetupLine OptionKeep = L("OptionKeep", "Keep {VALUE}");
 
