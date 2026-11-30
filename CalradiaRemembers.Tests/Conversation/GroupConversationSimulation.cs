@@ -38,7 +38,9 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using CalradiaRemembers.Logic;
+using CalradiaRemembers.Logic.Chat;
 using CalradiaRemembers.Logic.Conversation;
+using NpcMemoryService.Core.LlmClient;
 using NpcMemoryService.Core.LlmClient.OpenRouter;
 using NpcMemoryService.Core.Models;
 using NpcMemoryService.Core.Parsing;
@@ -81,6 +83,9 @@ namespace CalradiaRemembers.Tests.Conversation
          public string[] Aliases = Array.Empty<string>();
          public List<string> Ties = new();
          public FloorJudgePresence Presence = new();
+         // The character's memories as the mod injects them, each dated in words (the ransom table, 30/11/2026): their history with
+         // the player and with the others present. Read by the game's own composer and carried in the character's sheet.
+         public List<string> Memories = new();
       }
 
       private sealed class Scenario
@@ -107,6 +112,15 @@ namespace CalradiaRemembers.Tests.Conversation
          // The scene composer (Gabriel, 27/11/2026: "un compositeur de scène, j'aime ça", fed with "le contexte de la rencontre avec le
          // joueur"): what the game knows, which the composer turns into the NPC's concern, a tension with the player and true events.
          public bool Compose;
+         // The game's own composed opening (ComposedOpeningComposer, Logic) run for every cast member, events proposed (Dramaturge
+         // mode): the first one's paragraph opens the scene, each one's concern and tension go to their sheet, the events that pass
+         // the check wait for the dramaturge. Gabriel, 30/11/2026: "CR utilise une introduction, et injecte de la mémoire aux NPC.
+         // Il faudrait passer par ces mécanismes."
+         public bool ComposeWithGame;
+         public string Place = "";
+         public string Season = "";
+         public string TimeOfDay = "";
+         public string Weather = "";
          public List<string> WorldEvents = new();
          public List<string> NpcMemories = new();
          public string Encounter = "";
@@ -309,47 +323,70 @@ namespace CalradiaRemembers.Tests.Conversation
       }
 
       // Gabriel, 30/11/2026: a PROSE bench in dramaturge mode, "le joueur et 3 NPC", ten beats, "une introduction composée d'avance, mais
-      // laisse ensuite les LLM développer par eux-mêmes sans direction": the sheets and the first line are written, the world brings no
-      // event, and the dramaturge may not end the scene early, so every prose model plays the same ten beats. CR_SIM_PROSE picks the model.
+      // laisse ensuite les LLM développer par eux-mêmes sans direction", then "CR utilise une introduction, et injecte de la mémoire aux
+      // NPC": the sheets, the memories (with histories between them) and the first line are written; the game's composer opens the
+      // scene and proposes the events, the dramaturge may not end it early, so every prose model plays ten beats. CR_SIM_PROSE picks it.
       [Test]
-      public Task GIVEN_the_ransom_table_without_events_WHEN_four_people_talk_for_ten_beats_THEN_the_transcript_is_written_to_read() => RunAsync(RansomTable());
+      public Task GIVEN_the_ransom_table_composed_by_the_game_WHEN_four_people_talk_for_ten_beats_THEN_the_transcript_is_written_to_read() => RunAsync(RansomTable());
 
       private static Scenario RansomTable()
       {
+         // No tactic and no voice is written: each sheet holds who the person is, what the game knows of them and their memories;
+         // the game's composer gives each one a concern and a tension, and how they pursue it is the prose model's to find.
          Character garreth = Who("Garreth", PlayerStanding, "a mercenary captain", "a free company of 80 spears", false,
-            "Garreth, captain of a free company. Blunt, patient, in it for the coin; he took young Lord Aimery prisoner at the skirmish of Ostican bridge five days ago.",
-            "Get the 4000 denars of Aimery's ransom, tonight, and leave this castle with them.", "If they haggle, hold the price and let them quarrel among themselves; never threaten the boy.",
+            "Garreth, captain of a free company, forty. Took young Lord Aimery prisoner at the skirmish of Ostican bridge five days ago.",
+            "Get Aimery's ransom of 4000 denars paid, and leave with it.", "",
             new[] {"Garreth", "captain", "mercenary"}, "Ermengarde: the captive's mother, lady of this castle", "Hugo: the castellan", "Yusra: an Aserai moneylender staying as a guest");
-         garreth.Secret = "Aimery took a fever in your camp two days ago and is worse each night. If he dies in your hands, the ransom dies with him and every Vlandian lord will hunt you.";
+         garreth.Secret = "Aimery took a fever in your camp two days ago and is worse each night.";
+         garreth.Memories = new List<string> {
+            "5 days ago: at Ostican bridge my company broke Lord Aimery's escort; I unhorsed him myself and took his sword.",
+            "2 days ago: Aimery took a fever in my camp; my surgeon bled him and says nothing good.",
+            "3 years ago: I served under Sir Hugo for one summer's campaign against the Sturgians; he paid late, and short, and called it the fortune of war.",
+            "last spring: Yusra's house in Pravend changed my company's pay chest into letters of credit, at a fair rate."
+         };
          Character ermengarde = Who("Ermengarde", 3, "the widowed lady of Castle Varnovapol, mother of the captive", "holds the castle and its 150 men", true,
-            "Lady Ermengarde, forty-five, widowed two winters ago. Proud, quick, she has ruled alone since; her son Aimery, nineteen, is all she has left.",
-            "Bring her son home tonight, at a price she can pay.", "Bargain hard; play on the captain's honour, and lean on the castellan's loyalty when she needs men behind her words.",
-            new[] {"Ermengarde", "my lady", "lady"}, "Garreth: the mercenary who holds your son", "Hugo: your castellan for fifteen years", "Yusra: the moneylender lodged under your roof");
-         ermengarde.Secret = "The treasury holds barely 1500 denars. You cannot pay the ransom without borrowing, and nobody here but Hugo should know it.";
+            "Lady Ermengarde of Varnovapol, forty-five, a Vlandian noblewoman, widowed two winters ago; she has ruled the castle alone since. Proud, shrewd, honourable;"
+            + " slow to trust. Her son Aimery, nineteen, is her only child.",
+            "", "", new[] {"Ermengarde", "my lady", "lady"}, "Garreth: the mercenary who holds your son", "Hugo: your castellan for fifteen years", "Yusra: the moneylender lodged under your roof");
+         ermengarde.Secret = "The treasury holds barely 1500 denars.";
+         ermengarde.Memories = new List<string> {
+            "5 days ago: word came that Aimery was taken at Ostican bridge, alive, by a free company.",
+            "3 days ago: Hugo counted the treasury with me: 1500 denars, no more. I told him no one else must know.",
+            "2 winters ago: my husband died of the flux; Hugo held the walls for me through the first hard winter, and I have relied on him since.",
+            "a week ago: Yusra came to the castle on her way to Pravend; I gave her guest-right and a room in the east tower."
+         };
          Character hugo = Who("Hugo", 2, "the castellan of Castle Varnovapol", "commands the garrison", false,
-            "Sir Hugo, fifty, castellan for fifteen years. Gruff, dutiful in every outward way, respected by the garrison.",
-            "Keep the castle in hand, whatever becomes of the boy.", "Counsel delay and caution; question the price, the proof, the captain's word, but never refuse his lady openly.",
-            new[] {"Hugo", "castellan", "Sir"}, "Ermengarde: your lady, whom you have served fifteen years", "Garreth: the sellsword who holds the heir", "Yusra: a moneylender whose purse you know too well");
-         hugo.Secret = "A month ago Count Derthert's man offered you this castle in your own name if the heir does not come home. You burned the letter but did not refuse.";
+            "Sir Hugo, fifty, castellan of Varnovapol for fifteen years, a Vlandian knight of small means. Gruff, cautious, ambitious beneath it; respected by the garrison.",
+            "", "", new[] {"Hugo", "castellan", "Sir"}, "Ermengarde: your lady, whom you have served fifteen years", "Garreth: the sellsword who holds the heir", "Yusra: a moneylender you owe money to");
+         hugo.Secret = "A month ago Count Derthert's steward offered you this castle in your own name if the heir does not come home. You burned the letter and sent no refusal.";
+         hugo.Memories = new List<string> {
+            "a month ago: Count Derthert's steward wrote that the castle would be mine if the heir never came home; I burned the letter and sent no answer, neither yes nor no.",
+            "3 days ago: I counted the treasury with my lady: 1500 denars.",
+            "last year: I borrowed 600 denars from Yusra's house for my daughter's dowry; not a coin repaid yet.",
+            "3 years ago: a sellsword named Garreth rode in my column against the Sturgians; he complained of his pay to anyone who would listen."
+         };
          Character yusra = Who("Yusra", 1, "an Aserai moneylender, guest of the castle", "a strongbox and letters of credit in four towns", true,
-            "Yusra, thirty-five, of a Qasira banking house. Courteous, amused, patient; everything she offers has a price, said plainly.",
-            "Lend the ransom money at a rate worth the risk, secured on the castle's lands.", "Wait until they need her; name her price only when they ask, and never haggle in front of a stranger.",
-            new[] {"Yusra", "moneylender", "Aserai"}, "Ermengarde: your host, short of coin", "Hugo: the castellan, who owes you 600 denars", "Garreth: the captain who holds the heir");
-         yusra.Secret = "Hugo owes you 600 denars, and one of his letters to Count Derthert's steward passed through your courier. You have read it.";
-         Inner(garreth, "a soldier's plain speech: short, practical, dry humour, never a flourish", "a hard man doing honest business",
-            "the boy dying before the coin is counted", "will not hurt the boy, will not lie about his health if asked straight");
-         Inner(ermengarde, "clipped, formal, every courtesy sharpened; she asks, she does not plead", "a lady who has never needed anyone's charity",
-            "losing Aimery as she lost his father, to men who wanted money", "never begs, never lets the household see her fear");
-         Inner(hugo, "gruff and short; a soldier's sayings; turns aside a question with another question", "the loyal old castellan",
-            "being seen for what he almost agreed to", "will not raise a hand against his lady, will not lie outright");
-         Inner(yusra, "smooth, light, numbers spoken like compliments; never raises her voice", "a pleasant guest with no stake in the quarrel",
-            "losing her money in a Vlandian feud", "never lends without a pledge, never tells what she read unless it profits her or saves her money");
+            "Yusra bint Hadi, thirty-five, of a Qasira banking house, travelling Vlandia on her house's business. Courteous, calculating, patient, honest in her dealings.",
+            "", "", new[] {"Yusra", "moneylender", "Aserai"}, "Ermengarde: your host", "Hugo: the castellan, who owes you 600 denars", "Garreth: a captain your house once served");
+         yusra.Secret = "A letter from Hugo to Count Derthert's steward passed through your courier last month, and you read it.";
+         yusra.Memories = new List<string> {
+            "last month: a letter from Sir Hugo to Count Derthert's steward came through my courier; I read it before sending it on. It asked how the count would hold the castle should the succession fail.",
+            "last year: my house lent Sir Hugo 600 denars for his daughter's dowry; he has repaid nothing.",
+            "last spring: my house in Pravend changed Captain Garreth's pay chest into letters of credit.",
+            "a week ago: Lady Ermengarde gave me guest-right; her household eats plainly for a castle of this size."
+         };
 
          return new Scenario {
-            Id = "ransom", Title = "The ransom table", Tone = "tense, wary, dry; a negotiation with grief and greed under it",
-            Setting = "The solar of Castle Varnovapol in Vlandia, at dusk, five days after the skirmish of Ostican bridge. A long oak table, a ledger, a cold hearth; rain on the shutters.",
+            Id = "ransom", Title = "The ransom table", Tone = "", ComposeWithGame = true,
+            Setting = "The solar of Castle Varnovapol.",
+            Place = "The solar of Castle Varnovapol, in Vlandia, the lands of Lady Ermengarde.", Season = "late autumn", TimeOfDay = "dusk", Weather = "cold rain",
+            WorldEvents = new List<string> {
+               "5 days ago: a free company broke Lord Aimery of Varnovapol's escort at Ostican bridge and took him prisoner.",
+               "this month: Count Derthert has gathered his levies at Ostican, a day's ride from Varnovapol.",
+               "this season: the harvest in western Vlandia was poor; grain is dear in Pravend."
+            },
             Player = garreth, FirstLine = "Ermengarde|My lady. Your son is alive and in my camp, a mile down the road. Four thousand denars and he sleeps in his own bed tomorrow.",
-            Cast = new List<Character> {ermengarde, hugo, yusra}, Beats = 10, EndFrom = 10, Complications = new List<string>()
+            Cast = new List<Character> {ermengarde, hugo, yusra}, Beats = 10, EndFrom = 10
          };
       }
 
@@ -827,6 +864,7 @@ namespace CalradiaRemembers.Tests.Conversation
          var interpreting = new List<(SceneLine Line, Task<string> Task)>();
          if (sc.GenerateDepth) await Task.WhenAll(sc.Cast.Select(c => GenerateDepth(m, c, cost, calls, debug)));
          if (sc.Compose) await ComposeScene(m, sc, cost, calls, debug);
+         if (sc.ComposeWithGame) await ComposeWithGame(m, sc, cost, calls, debug);
          // Each character's secrets are their dossier's, one by one: what a scene tells is told for good.
          dossiers ??= new Dictionary<string, Dossier>();
          foreach (Character c in sc.Cast.Append(sc.Player))
@@ -1423,6 +1461,68 @@ namespace CalradiaRemembers.Tests.Conversation
          debug.AppendLine($"- composer: doing: {doing} | concern: {concern} | tension: {tension} | events: {string.Join(" / ", events)}");
       }
 
+      // The game's composed opening for each cast member, on the prose model (as the chat runs it) with the cheap model as checker. The
+      // memories then join each sheet, as the mod's prompt carries them every turn.
+      private static async Task ComposeWithGame(Models m, Scenario sc, double[] cost, Dictionary<string, int> calls, StringBuilder debug)
+      {
+         var counting = new CountingClient(m.Prose, cost, 1, calls, "prose");
+         var checking = new CountingClient(m.Judge, cost, 0, calls, "keeper");
+         ComposedOpeningResult[] results = await Task.WhenAll(sc.Cast.Select(c =>
+         {
+            string others = string.Join(", ", sc.Cast.Where(o => o != c).Select(o => o.Name + ", " + o.Presence.Station));
+            var sheet = new ComposedOpeningSheet {
+               NpcName = c.Name, PlayerName = sc.Player.Name, Character = c.Persona, History = string.Join("\n", c.Memories),
+               RealmNews = sc.WorldEvents, Place = $"{sc.Place} Also present: {others}.", Season = sc.Season, TimeOfDay = sc.TimeOfDay,
+               Weather = sc.Weather, PlayerGear = "", ProposeEvents = true
+            };
+            return ComposedOpeningComposer.ComposeAsync(sheet, counting, checking, TimeSpan.FromSeconds(90), TimeSpan.FromSeconds(30), default);
+         }));
+
+         var events = new List<string>();
+         for (var i = 0; i < sc.Cast.Count; i++)
+         {
+            Character c = sc.Cast[i];
+            ComposedOpeningResult r = results[i];
+            debug.AppendLine(Clean($"- composed opening for {c.Name}: {r.Why}" + (r.Reply == null ? "" : $" | concern: {r.Reply.Concern} | tension: {r.Reply.Tension} | events: {string.Join(" / ", r.Reply.Events)}")));
+            if (!r.Delivered) continue;
+            if (i == 0) sc.Setting = Clean(r.Reply.Setting);
+            if (r.Reply.Concern.Length > 0) c.Objective = Clean(r.Reply.Concern);
+            if (r.Reply.Tension.Length > 0) c.Ties.Add($"{sc.Player.Name}: {Clean(r.Reply.Tension)}");
+            events.AddRange(r.Reply.Events.Select(e => e.StartsWith("*") ? Clean(e) : $"*{Clean(e).Trim('*')}*"));
+         }
+
+         sc.Complications = events.Distinct().ToList();
+         foreach (Character c in sc.Cast.Append(sc.Player).Where(c => c.Memories.Count > 0))
+            c.Persona += "\nYOUR MEMORIES (true; your history with the people here):\n" + string.Join("\n", c.Memories.Select(x => "- " + x));
+      }
+
+      // Counts the cost and calls of a client handed to the game's own Logic code.
+      private sealed class CountingClient : ILlmClient
+      {
+         private readonly ILlmClient _inner;
+         private readonly double[] _cost;
+         private readonly int _slot;
+         private readonly Dictionary<string, int> _calls;
+         private readonly string _kind;
+
+         public CountingClient(ILlmClient inner, double[] cost, int slot, Dictionary<string, int> calls, string kind)
+         {
+            _inner = inner;
+            _cost = cost;
+            _slot = slot;
+            _calls = calls;
+            _kind = kind;
+         }
+
+         public async Task<LlmResponse> CompleteAsync(LlmRequest request, System.Threading.CancellationToken ct = default)
+         {
+            LlmResponse r = await _inner.CompleteAsync(request, ct);
+            lock (_cost) { _cost[_slot] += r?.Usage?.Cost ?? 0; _calls[_kind]++; }
+
+            return r;
+         }
+      }
+
       // What a character holds that the others do not, as it stands NOW: the sheet's secret (marked once told, so no reader takes a
       // told secret for a kept one) and what they alone have read or seen during the scene.
       private static string Hidden(Character c)
@@ -1656,7 +1756,7 @@ namespace CalradiaRemembers.Tests.Conversation
          if (now == null)
          {
             sb.AppendLine($"What you want in this scene: {me.Objective}");
-            sb.AppendLine($"If you are blocked: {me.Tactic}");
+            if (!string.IsNullOrWhiteSpace(me.Tactic)) sb.AppendLine($"If you are blocked: {me.Tactic}");
          }
          else
          {
@@ -1675,7 +1775,8 @@ namespace CalradiaRemembers.Tests.Conversation
          }
          if (!string.IsNullOrWhiteSpace(me.Mask)) sb.AppendLine($"How you want to be seen: {me.Mask}. You fear: {me.Fear}. You will never: {me.Limit}.");
          if (!string.IsNullOrWhiteSpace(me.Voice)) sb.AppendLine($"Your voice, yours alone: {me.Voice}.");
-         sb.AppendLine($"The tone of the scene: {sc.Tone}.");
+         // The ransom table writes no tone (30/11/2026): the scene finds its own.
+         if (!string.IsNullOrWhiteSpace(sc.Tone)) sb.AppendLine($"The tone of the scene: {sc.Tone}.");
          if (sc.Adult)
          {
             sb.AppendLine("Adult content is allowed: everyone here is a consenting adult; desire, seduction and explicit intimacy may be written frankly when the moment earns it.");
@@ -1723,7 +1824,7 @@ namespace CalradiaRemembers.Tests.Conversation
 
       private static (string System, string User) NarrationPrompt(Scenario sc, List<FloorJudgePresence> room, List<SceneLine> scene, string cues)
       {
-         string system = $"You write ONE short line of narration for a scene ({sc.Tone}), present tense, third person, in asterisks, no dialogue. "
+         string system = $"You write ONE short line of narration for a scene{(string.IsNullOrWhiteSpace(sc.Tone) ? "" : $" ({sc.Tone})")}, present tense, third person, in asterisks, no dialogue. "
                        + "Show each named reaction as a small, specific gesture of that person, different from any gesture already in the scene. "
                        + "A different gesture that says what an earlier one said is still a repetition; a thing already in the scene used with a NEW meaning is welcome. "
                        + "Show what the person LETS SHOW, their mask: a feeling they hide leaks only through one small detail, or not at all. "

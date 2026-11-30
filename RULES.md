@@ -1456,7 +1456,7 @@ _Group conversations simulated end to end, to read. Gabriel (26/11/2026): "j'aim
 - GIVEN the visit composed from game facts, WHEN two people talk, THEN the transcript is written to read
 - GIVEN the visit after a shared battle, WHEN two people talk, THEN the transcript is written to read
 - GIVEN the intimate scene from game data with generated depth, WHEN two people talk, THEN the transcript is written to read
-- GIVEN the ransom table without events, WHEN four people talk for ten beats, THEN the transcript is written to read
+- GIVEN the ransom table composed by the game, WHEN four people talk for ten beats, THEN the transcript is written to read
 
 ### Conversation/GroupFloorPolicyTests.cs
 
