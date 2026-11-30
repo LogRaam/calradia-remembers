@@ -30,6 +30,6 @@ Grok fallback are given apart. Wait = seconds before each NPC line, judge and in
 
 | Model (reasoning) | Pertinence | Quality | Prose $/scene | Grok lines ($) | Wait mean / max (s) | Runs |
 |---|---|---|---|---|---|---|
-| DeepSeek V4.1 Flash (off) | not graded yet | not graded yet | 0.030 | 0 ($0) | 6.3 / 17.8 | 1 |
+| DeepSeek V4.1 Flash (off) | not graded yet | not graded yet | 0.017 | 0 ($0) | 5.4 / 9.1 | 1 |
 
 Transcripts: `transcripts/<date>_<model>_<reasoning>.md` (the simulator's own output, unchanged).

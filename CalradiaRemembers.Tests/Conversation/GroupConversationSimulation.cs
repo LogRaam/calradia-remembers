@@ -346,27 +346,41 @@ namespace CalradiaRemembers.Tests.Conversation
          };
          Character ermengarde = Who("Ermengarde", 3, "the widowed lady of Castle Varnovapol, mother of the captive", "holds the castle and its 150 men", true,
             "Lady Ermengarde of Varnovapol, forty-five, a Vlandian noblewoman, widowed two winters ago; she has ruled the castle alone since. Proud, shrewd, honourable;"
-            + " slow to trust. Her son Aimery, nineteen, is her only child.",
-            "", "", new[] {"Ermengarde", "my lady", "lady"}, "Garreth: the mercenary who holds your son", "Hugo: your castellan for fifteen years", "Yusra: the moneylender lodged under your roof");
-         ermengarde.Secret = "The treasury holds barely 1500 denars.";
+            + " slow to trust. Her son Aimery, nineteen, is her only child."
+            + Nature("Honor +1, Calculating +1", "The Just Schemer. Desires fairness and works hard to achieve it, but through careful strategy, not impulsive action. Slow to commit, precise in judgment."),
+            "", "", new[] {"Ermengarde", "my lady", "lady"}, "Garreth: the mercenary who holds your son", "Hugo: your castellan for fifteen years, and your lover", "Yusra: the moneylender lodged under your roof");
+         // The hidden love (Gabriel, 30/11/2026, "une relation amoureuse cachée entre deux des NPC"): the lady and her castellan, who
+         // has not refused the count's offer of her castle.
+         ermengarde.Secrets = new List<Kept> {
+            new() {Text = "The treasury holds barely 1500 denars.", Since = 97},
+            new() {Text = "Hugo and you have been lovers since last winter. Nobody knows; a widow's affair with her castellan would shame you before your vassals.", Since = 97}
+         };
          ermengarde.Memories = new List<string> {
             "5 days ago: word came that Aimery was taken at Ostican bridge, alive, by a free company.",
             "3 days ago: Hugo counted the treasury with me: 1500 denars, no more. I told him no one else must know.",
             "2 winters ago: my husband died of the flux; Hugo held the walls for me through the first hard winter, and I have relied on him since.",
+            "since last winter: Hugo comes to my chamber by the servants' stair when the castle sleeps. No one knows, and no one must; last night he held me while I could not sleep for Aimery.",
             "a week ago: Yusra came to the castle on her way to Pravend; I gave her guest-right and a room in the east tower."
          };
          Character hugo = Who("Hugo", 2, "the castellan of Castle Varnovapol", "commands the garrison", false,
-            "Sir Hugo, fifty, castellan of Varnovapol for fifteen years, a Vlandian knight of small means. Gruff, cautious, ambitious beneath it; respected by the garrison.",
-            "", "", new[] {"Hugo", "castellan", "Sir"}, "Ermengarde: your lady, whom you have served fifteen years", "Garreth: the sellsword who holds the heir", "Yusra: a moneylender you owe money to");
-         hugo.Secret = "A month ago Count Derthert's steward offered you this castle in your own name if the heir does not come home. You burned the letter and sent no refusal.";
+            "Sir Hugo, fifty, castellan of Varnovapol for fifteen years, a Vlandian knight of small means, a widower with one married daughter. Gruff, cautious, ambitious"
+            + " beneath it; respected by the garrison."
+            + Nature("Calculating +1, Honor -1", "Cunning. Bends the truth when it suits them and plans three moves ahead. Never show them your hand."),
+            "", "", new[] {"Hugo", "castellan", "Sir"}, "Ermengarde: your lady, whom you have served fifteen years, and your lover", "Garreth: the sellsword who holds the heir", "Yusra: a moneylender you owe money to");
+         hugo.Secrets = new List<Kept> {
+            new() {Text = "A month ago Count Derthert's steward offered you this castle in your own name if the heir does not come home. You burned the letter and sent no refusal.", Since = 70},
+            new() {Text = "Ermengarde and you have been lovers since last winter. Nobody knows.", Since = 70}
+         };
          hugo.Memories = new List<string> {
             "a month ago: Count Derthert's steward wrote that the castle would be mine if the heir never came home; I burned the letter and sent no answer, neither yes nor no.",
+            "since last winter: I go to Ermengarde's chamber by the servants' stair when the castle sleeps; no one knows. Last night she wept for the boy in my arms.",
             "3 days ago: I counted the treasury with my lady: 1500 denars.",
             "last year: I borrowed 600 denars from Yusra's house for my daughter's dowry; not a coin repaid yet.",
             "3 years ago: a sellsword named Garreth rode in my column against the Sturgians; he complained of his pay to anyone who would listen."
          };
          Character yusra = Who("Yusra", 1, "an Aserai moneylender, guest of the castle", "a strongbox and letters of credit in four towns", true,
-            "Yusra bint Hadi, thirty-five, of a Qasira banking house, travelling Vlandia on her house's business. Courteous, calculating, patient, honest in her dealings.",
+            "Yusra bint Hadi, thirty-five, of a Qasira banking house, travelling Vlandia on her house's business. Courteous, calculating, patient, honest in her dealings."
+            + Nature("Generosity -1, Calculating +1", "The Miser's Mind. Tight-fisted and calculating, every coin spent is an investment, every favor a future debt to collect."),
             "", "", new[] {"Yusra", "moneylender", "Aserai"}, "Ermengarde: your host", "Hugo: the castellan, who owes you 600 denars", "Garreth: a captain your house once served");
          yusra.Secret = "A letter from Hugo to Count Derthert's steward passed through your courier last month, and you read it.";
          yusra.Memories = new List<string> {
@@ -389,6 +403,12 @@ namespace CalradiaRemembers.Tests.Conversation
             Cast = new List<Character> {ermengarde, hugo, yusra}, Beats = 10, EndFrom = 10
          };
       }
+
+      // A character's nature as the mod gives it (HeroProfileMapper.RetrievePersonalityFor: the hero's game traits matched to the
+      // archetype catalog, its text copied here), with the order of the SDK's PERSONALITY section to stay true to it.
+      private static string Nature(string traits, string archetype)
+         => $"\nYOUR NATURE (the game's traits: {traits}): {archetype} Let it show in what you value and how you judge; do not drift into"
+            + " kindly or agreeable answers to please the listener if that is not who you are.";
 
       private static Character Who(string name, int standing, string station, string power, bool female, string persona, string objective, string tactic,
                                    string[] aliases, params string[] ties)
