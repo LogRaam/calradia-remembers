@@ -52,7 +52,6 @@ count is what to read: a namespace of many unrelated parts is a folder of things
 | `CalradiaRemembers` | 85 | 3 | 47 | loose |
 | `CalradiaRemembers.Logic.Marriage` | 46 | 3 | 34 | loose |
 | `CalradiaRemembers.Logic.Romance` | 47 | 3 | 28 | loose |
-| `NpcMemoryService.Core.Prompts` | 54 | 3 | 19 | loose |
 | `NpcMemoryService.Core.Models` | 91 | 3 | 16 | loose |
 | `CalradiaRemembers.Diagnostics` | 20 | 3 | 8 | loose |
 | `CalradiaRemembers.Logic.Diagnostics` | 53 | 3 | 8 | medium |
@@ -66,6 +65,7 @@ count is what to read: a namespace of many unrelated parts is a folder of things
 | `CalradiaRemembers.Logic.Character` | 42 | 2 | 32 | loose |
 | `CalradiaRemembers.Logic.Captivity` | 33 | 2 | 26 | loose |
 | `CalradiaRemembers.Logic.Duels` | 34 | 2 | 15 | loose |
+| `NpcMemoryService.Core.Prompts` | 54 | 2 | 13 | loose |
 | `CalradiaRemembers.Logic.Battles` | 26 | 2 | 12 | loose |
 | `CalradiaRemembers.Logic.Grudges` | 33 | 2 | 11 | loose |
 | `CalradiaRemembers.Logic.Social` | 14 | 2 | 9 | loose |

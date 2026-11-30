@@ -1231,6 +1231,8 @@ namespace CalradiaRemembers.Chat
             roster.Add(new CouncilMemberInput {
                Name = names[i],
                IsFemale = hero?.IsFemale ?? false,
+               // races.json (CatWithFourEyes, Discord 26/11/2026; 2.9.0 left it saying man/woman).
+               KindNoun = Appearance.RaceLookLoader.KindNounOf(hero),
                // The individual archetype (Trait) carries the character's VOICE and manners (the polite/knightly
                // vs blunt register), exactly as the 1:1 prompt's CHARACTER block does. It must LEAD here: Personality
                // is only culture + rank, and Culture is already rendered as its own clause, so preferring Personality

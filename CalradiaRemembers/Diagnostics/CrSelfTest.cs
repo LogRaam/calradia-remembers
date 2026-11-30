@@ -23355,6 +23355,20 @@ namespace CalradiaRemembers.Diagnostics
                string prompt = new PromptBuilder().BuildSystemPrompt(profile, new WorldState {CurrentDay = (int) CampaignTime.Now.ToDays}, ctx);
                // STAKE: the identity line must not call the elf "a man" two sections after the appearance named an elf.
                t.Expect("theIdentityLineNamesThePeople", prompt.Contains($"YOU ARE {lord.Name.ToString().ToUpperInvariant()}, a selftestling"), true);
+
+               // STAKE (2.9.0 left these saying man/woman): a witness of that people, the council note's {{char_gender}}.
+               Hero other = Hero.AllAliveHeroes.FirstOrDefault(h => h != player && h != lord && h.IsLord && Mapping.HeroPresence.IsInTheWorld(h) && RaceLookLoader.RaceNameOf(h) == race);
+               if (other != null)
+               {
+                  var witnesses = new List<WitnessEntry> {new() {Name = other.Name.ToString(), HeroStringId = other.StringId, RelationToNpc = "present for this test", IsFemale = other.IsFemale}};
+                  EncounterContext withWitness = EncounterContextBuilder.Build(lord, profile, behavior.GameStateBridge, "hello", witnesses: witnesses);
+                  string witnessPrompt = new PromptBuilder().BuildSystemPrompt(profile, new WorldState {CurrentDay = (int) CampaignTime.Now.ToDays}, withWitness);
+                  t.Expect("theWitnessIsNamedByThePeople", witnessPrompt.Contains($"- {other.Name}, a selftestling"), true);
+               }
+               else t.Note("no second lord of that race: witness line not checked");
+
+               t.Expect("theSeatNoteSaysThePeople", Mapping.CouncilSeatNoteResolver.Resolve(lord, profile, lord.Name.ToString(), "{{char_gender}}"),
+                        "selftestling " + (lord.IsFemale ? "woman" : "man"));
             }
             else t.Note($"no lord of race '{race}' in the world: identity line not checked");
          }

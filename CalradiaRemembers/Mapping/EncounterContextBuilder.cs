@@ -468,6 +468,7 @@ namespace CalradiaRemembers.Mapping
             PlayerArenaRank = ResolveArenaRank(),
             PlayerArenaWins = ResolveArenaWins(),
             Witnesses = witnesses,
+            WitnessKindNouns = ResolveWitnessKindNouns(witnesses),
             PrivacyRequested = privacyRequested,
             IsWitnessExchangeTurn = isWitnessExchangeTurn,
             IsConversationOpening = isConversationOpening,
@@ -1369,6 +1370,25 @@ namespace CalradiaRemembers.Mapping
       {
          try { return Campaign.Current?.TournamentManager?.GetLeaderBoardRank(Hero.MainHero) ?? 0; }
          catch { return 0; }
+      }
+
+      /// <summary>
+      ///   The race noun of each witness races.json names a people for, by hero id; empty in a stock game. races.json (CatWithFourEyes, Discord 26/11/2026; 2.9.0 left it saying man/woman): the
+      ///   witness list said "a woman" of the elf the identity line had just named an elf.
+      /// </summary>
+      private static IReadOnlyDictionary<string, string> ResolveWitnessKindNouns(IReadOnlyList<WitnessEntry> witnesses)
+      {
+         var nouns = new Dictionary<string, string>();
+         if (witnesses == null) return nouns;
+
+         foreach (WitnessEntry w in witnesses)
+         {
+            if (string.IsNullOrEmpty(w?.HeroStringId) || nouns.ContainsKey(w.HeroStringId)) continue;
+            string noun = Appearance.RaceLookLoader.KindNounOf(Hero.FindFirst(h => h.StringId == w.HeroStringId));
+            if (!string.IsNullOrWhiteSpace(noun)) nouns[w.HeroStringId] = noun;
+         }
+
+         return nouns;
       }
 
       private static int ResolveArenaWins()

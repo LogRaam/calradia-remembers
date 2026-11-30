@@ -188,8 +188,8 @@ namespace CalradiaRemembers.Chat
          int StandingOfSpeaker(ChatSpeaker sp) => GroupFloorPolicy.StandingOf(Mapping.StatureReader.Of(sp.Hero), sp.Hero.IsPlayerCompanion);
          int lastStanding = playerSpoke ? playerStanding : present.Where(sp => sp.Hero.StringId == lastSpeakerId).Select(StandingOfSpeaker).DefaultIfEmpty(-1).First();
 
-         var room = new List<FloorJudgePresence> {new() {Name = playerName, Station = StationWords(playerStanding, false), IsFemale = Hero.MainHero?.IsFemale ?? false}};
-         room.AddRange(present.Select(sp => new FloorJudgePresence {Name = sp.Name, Station = StationWords(StandingOfSpeaker(sp), sp.Hero.IsPlayerCompanion), IsFemale = sp.Hero.IsFemale}));
+         var room = new List<FloorJudgePresence> {new() {Name = playerName, Station = StationWords(playerStanding, false), IsFemale = Hero.MainHero?.IsFemale ?? false, KindNoun = Appearance.RaceLookLoader.KindNounOf(Hero.MainHero)}};
+         room.AddRange(present.Select(sp => new FloorJudgePresence {Name = sp.Name, Station = StationWords(StandingOfSpeaker(sp), sp.Hero.IsPlayerCompanion), IsFemale = sp.Hero.IsFemale, KindNoun = Appearance.RaceLookLoader.KindNounOf(sp.Hero)}));
 
          string lower = (lastText ?? "").ToLowerInvariant();
          List<GroupFloorListener> unjudged = listeners.Select(sp => new GroupFloorListener {

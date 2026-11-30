@@ -38,9 +38,10 @@ namespace CalradiaRemembers.Mapping
             Hero player = Hero.MainHero;
             var vars = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
                ["user"] = player?.Name?.ToString() ?? "",
-               ["user_gender"] = player?.IsFemale == true ? "woman" : "man",
+               // races.json (CatWithFourEyes, Discord 26/11/2026; 2.9.0 left it saying man/woman): the people's noun when races.json names one.
+               ["user_gender"] = Appearance.RaceLookLoader.KindNounOf(player) ?? (player?.IsFemale == true ? "woman" : "man"),
                ["char"] = seatName ?? "",
-               ["char_gender"] = hero?.IsFemale == true ? "woman" : "man"
+               ["char_gender"] = Appearance.RaceLookLoader.KindNounOf(hero) ?? (hero?.IsFemale == true ? "woman" : "man")
             };
 
             IReadOnlyDictionary<string, string> external = PromptVariableRegistry.Compose(new PromptVarFacts {

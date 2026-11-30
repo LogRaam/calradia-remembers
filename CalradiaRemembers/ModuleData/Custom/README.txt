@@ -93,9 +93,9 @@ with.
 
 Supported tokens:
   {{char}}        the NPC's name
-  {{char_gender}} the NPC's gender, "woman" or "man"
+  {{char_gender}} the NPC's gender, "woman" or "man" (or the people's noun races.json gives, such as "elf woman")
   {{user}}        your character's name
-  {{user_gender}} your character's gender, "woman" or "man"
+  {{user_gender}} your character's gender, "woman" or "man" (or the people's noun races.json gives)
   {{user_clan}}   your clan's name
   {{faction}}     your faction: your kingdom, or your own clan if you have none (also {{user_faction}})
   {{location}}    the settlement or scene you are in (empty when roaming the world map)
