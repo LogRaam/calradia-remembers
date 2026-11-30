@@ -51,39 +51,40 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Memory: the opening window.</summary>
       public static readonly SetupLine MemIntro = L("MemIntro",
-         "This guide goes through how much of their past characters read before they answer, how long a reply may be, how long the mod waits for one, " +
-         "and whether other mods may use your connection.\n\n" +
-         "These matter most on a small or slow local model. On a cloud model the defaults are usually right.\n\n" +
+         "This guide sets how much of their past characters read before they answer, how long a reply may be, how long the mod waits for " +
+         "one, and whether other mods may use your connection. (Everything a character reads before answering is called the prompt.)\n\n" +
+         "These matter most when the AI runs on your own computer, above all a small or slow model. On a cloud model the defaults are " +
+         "usually right.\n\n" +
          "Nothing changes until the last window, where you see every change before it is written.");
 
       /// <summary>Compress old memories.</summary>
       public static readonly SetupLine MemMemoryCompression = L("MemMemoryCompression",
-         "Compress old memories lets characters fold old, superseded memories into a short outline, so a long campaign stops inflating every prompt. " +
+         "Characters sum up their old, outdated memories of you in a short outline, so a long campaign doesn't make every reply heavier. " +
          "First meetings, recent events and grave moments are never dropped. It is on by default.\n\n" +
-         "Why change it: a growing prompt is the usual cause of slow replies on a local model, so keep it on there. Turn it off if you hand memory " +
-         "management to another mod, so Calradia Remembers does not fold what that mod wrote.");
+         "Keep it on if the AI runs on your own computer: a growing prompt is the usual reason replies get slow there. Turn it off if " +
+         "another mod manages characters' memories, so Calradia Remembers does not sum up what that mod wrote.");
 
       /// <summary>Compress after (memories).</summary>
       public static readonly SetupLine MemMemoryCompressionThreshold = L("MemMemoryCompressionThreshold",
-         "Compress after sets how many memories a character holds before old, superseded ones are folded into an outline. The default is 24.\n\n" +
-         "Why change it: a player on a local model found that 24 came too late, the prompt had already grown too long. Lower keeps prompts short. " +
-         "Each fold costs one background call to your model.");
+         "When a character holds this many memories of you, the old, outdated ones are summed up in a few lines, so they don't slow every " +
+         "reply. The default is 24.\n\n" +
+         "Change it if replies get slow as your campaign grows: a lower number sums up sooner.\n\n" +
+         "Each summary is one small extra call to your AI.");
 
       /// <summary>Compress after: 12.</summary>
-      public static readonly SetupLine MemMemoryCompressionThreshold12 = L("MemMemoryCompressionThreshold12", "Fold early: short prompts for a local model, more background calls.");
+      public static readonly SetupLine MemMemoryCompressionThreshold12 = L("MemMemoryCompressionThreshold12", "Sum up early: shorter prompts for a local model, more extra calls.");
 
       /// <summary>Compress after: 24.</summary>
       public static readonly SetupLine MemMemoryCompressionThreshold24 = L("MemMemoryCompressionThreshold24", "(default) The usual balance.");
 
       /// <summary>Compress after: 40.</summary>
-      public static readonly SetupLine MemMemoryCompressionThreshold40 = L("MemMemoryCompressionThreshold40", "Fold late: fewer background calls, longer prompts.");
+      public static readonly SetupLine MemMemoryCompressionThreshold40 = L("MemMemoryCompressionThreshold40", "Sum up late: fewer extra calls, longer prompts.");
 
       /// <summary>Memories in the prompt.</summary>
       public static readonly SetupLine MemPromptMemoryLimit = L("MemPromptMemoryLimit",
-         "Memories in the prompt is the most memories of you a character reads in each prompt; the latest are kept. 0 means all of them (the Compact " +
-         "prompt keeps 6 at most). It only trims the prompt: every memory stays saved.\n\n" +
-         "Why change it: a player's local model drowned in a long history past 16k. Lower it if a small local model struggles with a long " +
-         "campaign. The default is 0, all.");
+         "The most memories of you a character reads before each reply; the latest are kept. 0 means all of them (the Compact prompt keeps 6 " +
+         "at most). Every memory stays saved: this only limits what is read.\n\n" +
+         "Lower it if a small model on your own computer gets lost in a long campaign's history. The default is 0, all.");
 
       /// <summary>Memories in the prompt: 0.</summary>
       public static readonly SetupLine MemPromptMemoryLimit0 = L("MemPromptMemoryLimit0", "(default) All memories.");
@@ -96,40 +97,41 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Reply Token Budget.</summary>
       public static readonly SetupLine MemReplyTokenBudget = L("MemReplyTokenBudget",
-         "Reply Token Budget is the most tokens a conversation reply may use. 0 is Auto: 3000, or 1200 with the Compact prompt. A value below 500 is " +
-         "raised to 500.\n\n" +
-         "Why change it: a reasoning model counts its thinking in this budget. A player's local reasoning model was cut off mid-thought at 1200. " +
-         "Raise it if replies stop mid-thought. On a local server it shares the context window with the prompt.");
+         "How long a character's reply may be, counted in tokens (small pieces of words). 0 is Auto: 3000, or 1200 with the Compact prompt; " +
+         "below 500 counts as 500.\n\n" +
+         "Change it if replies stop in the middle of a sentence: some models \"think\" before they answer, and that thinking uses the same " +
+         "room. On a local server this room is shared with everything the character reads.\n\n" +
+         "More room can cost a little more per reply.");
 
       /// <summary>Reply Token Budget: 0.</summary>
       public static readonly SetupLine MemReplyTokenBudget0 = L("MemReplyTokenBudget0", "(default) Auto: 3000, or 1200 in Compact.");
 
       /// <summary>Reply Token Budget: 6000.</summary>
-      public static readonly SetupLine MemReplyTokenBudget6000 = L("MemReplyTokenBudget6000", "More room for a reasoning model's thinking.");
+      public static readonly SetupLine MemReplyTokenBudget6000 = L("MemReplyTokenBudget6000", "More room for a model that thinks before it answers.");
 
       /// <summary>Reply Token Budget: 16000.</summary>
       public static readonly SetupLine MemReplyTokenBudget16000 = L("MemReplyTokenBudget16000", "The most the menu allows.");
 
       /// <summary>LLM Response Timeout (s).</summary>
       public static readonly SetupLine MemLlmTimeoutSeconds = L("MemLlmTimeoutSeconds",
-         "LLM Response Timeout is how long the mod waits for a reply, in seconds, in conversations and for letters and summaries. Letters and summaries " +
+         "How many seconds the mod waits for an answer from your AI, in conversations and for letters and summaries. Letters and summaries " +
          "never wait less than 60. The default is 120.\n\n" +
-         "Why change it: raise it for a slow local or reasoning model, whose replies would otherwise be given up (a letter that times out is skipped). " +
-         "Lower it to fail fast. It applies immediately.");
+         "Raise it if your AI is slow (a model on your own computer, or one that thinks before it answers) and its replies get given up: a " +
+         "letter that runs out of time is skipped. Lower it to give up sooner. It applies immediately.");
 
       /// <summary>LLM Response Timeout: 60.</summary>
-      public static readonly SetupLine MemLlmTimeoutSeconds60 = L("MemLlmTimeoutSeconds60", "Fail fast on a quick cloud model.");
+      public static readonly SetupLine MemLlmTimeoutSeconds60 = L("MemLlmTimeoutSeconds60", "Give up sooner, for a quick cloud model.");
 
       /// <summary>LLM Response Timeout: 120.</summary>
       public static readonly SetupLine MemLlmTimeoutSeconds120 = L("MemLlmTimeoutSeconds120", "(default) Two minutes.");
 
       /// <summary>LLM Response Timeout: 300.</summary>
-      public static readonly SetupLine MemLlmTimeoutSeconds300 = L("MemLlmTimeoutSeconds300", "Five minutes, for a slow local or reasoning model.");
+      public static readonly SetupLine MemLlmTimeoutSeconds300 = L("MemLlmTimeoutSeconds300", "Five minutes, for a slow local model or one that thinks first.");
 
       /// <summary>Other mods may use my connection.</summary>
       public static readonly SetupLine MemAllowOtherModsLlm = L("MemAllowOtherModsLlm",
-         "Other mods may use my connection lets a mod built on Calradia Remembers (a diplomacy mod, say) send its own requests through your model and " +
-         "key. Each request is logged with the mod's name. It is on by default.\n\n" +
-         "Why turn it off: if you do not want other mods sending requests through your model and key. Off, none can, and they are told so.");
+         "A mod built on Calradia Remembers (a diplomacy mod, say) can send its own requests to your AI, through your connection and key. " +
+         "Each request is written in the log with the mod's name. It is on by default.\n\n" +
+         "Turn it off if you don't want other mods using your AI and key. Off, none can, and they are told so.");
    }
 }

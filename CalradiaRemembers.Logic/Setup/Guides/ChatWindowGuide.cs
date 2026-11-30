@@ -43,16 +43,16 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Chat window: the opening window.</summary>
       public static readonly SetupLine WindowIntro = L("WindowIntro",
-         "This guide goes through the look of the conversation window and the council window: their style, their size on your screen, and the " +
-         "size of their text.\n\n" +
-         "None of these change how characters behave. They change only the window, so it fits your screen and reads easily.\n\n" +
+         "This guide sets the look of the conversation window and the council window: their style, their size on your screen, and the size " +
+         "of their text.\n\n" +
+         "None of these change how characters behave. They only make the window fit your screen and read easily.\n\n" +
          "Nothing changes until the last window, where you see every change before it is written.");
 
       /// <summary>Chat Window Style.</summary>
       public static readonly SetupLine WindowChatSkin = L("WindowChatSkin",
-         "Chat Window Style is the look of the conversation window. Both styles are the same conversation, only the look differs.\n\n" +
-         "Why change it: to pick the look you prefer. Dark Leather, the illuminated leather book, is the default; Origin is the original panel. " +
-         "Applies on your next conversation.");
+         "The look of the conversation window. Both styles show the same conversation; only the look differs. Dark Leather, the illuminated " +
+         "leather book, is the default; Origin is the original panel.\n\n" +
+         "Change it to pick the look you prefer. It applies on your next conversation.");
 
       /// <summary>Chat Window Style: Origin.</summary>
       public static readonly SetupLine WindowChatSkinOrigin = L("WindowChatSkinOrigin", "The original panel.");
@@ -62,8 +62,8 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Chat Text Size (%).</summary>
       public static readonly SetupLine WindowChatTextSizePercent = L("WindowChatTextSizePercent",
-         "Chat Text Size scales only the dialogue text in the chat window, not the window itself.\n\n" +
-         "Why change it: a smaller value fits more words per line, a larger one reads easier. 100 is the shipped size. Applies on your next " +
+         "Makes the dialogue text in the chat window smaller or larger. The window itself keeps its size.\n\n" +
+         "Go smaller to fit more words on each line, larger to read more easily. 100 is the shipped size. It applies on your next " +
          "conversation.");
 
       /// <summary>Chat Text Size: 85.</summary>
@@ -73,12 +73,13 @@ namespace CalradiaRemembers.Logic.Setup
       public static readonly SetupLine WindowChatTextSizePercent100 = L("WindowChatTextSizePercent100", "The shipped size (default).");
 
       /// <summary>Chat Text Size: 115.</summary>
-      public static readonly SetupLine WindowChatTextSizePercent115 = L("WindowChatTextSizePercent115", "Larger: reads easier.");
+      public static readonly SetupLine WindowChatTextSizePercent115 = L("WindowChatTextSizePercent115", "Larger: easier to read.");
 
       /// <summary>Dark Leather Size (%).</summary>
       public static readonly SetupLine WindowDarkLeatherZoomPercent = L("WindowDarkLeatherZoomPercent",
-         "Dark Leather Size scales the Dark Leather chat window. It has no effect on the Origin style, so it is asked only with Dark Leather.\n\n" +
-         "Why change it: raise it on a high-resolution screen (1440p or more) if the book feels small or cramped. 100 is the shipped size.");
+         "Makes the whole Dark Leather chat window smaller or larger. It has no effect on the Origin style, so it is asked only with Dark " +
+         "Leather.\n\n" +
+         "Raise it if the book looks small or cramped on a high-resolution screen (1440p or more). 100 is the shipped size.");
 
       /// <summary>Dark Leather Size: 100.</summary>
       public static readonly SetupLine WindowDarkLeatherZoomPercent100 = L("WindowDarkLeatherZoomPercent100", "The shipped size (default).");
@@ -91,12 +92,12 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Council Size (%).</summary>
       public static readonly SetupLine WindowCouncilZoomPercent = L("WindowCouncilZoomPercent",
-         "Council Size scales the council window, independently of the chat window's size.\n\n" +
-         "Why change it: the council book is wider, so on a 1440p or larger screen it can feel too big. Lower it if it overflows, raise it if " +
+         "Makes the council window smaller or larger, separately from the chat window.\n\n" +
+         "The council book is wider, so on a 1440p or larger screen it can feel too big. Lower it if it spills off your screen, raise it if " +
          "it feels small. 100 is the shipped size.");
 
       /// <summary>Council Size: 80.</summary>
-      public static readonly SetupLine WindowCouncilZoomPercent80 = L("WindowCouncilZoomPercent80", "Smaller, if the council overflows your screen.");
+      public static readonly SetupLine WindowCouncilZoomPercent80 = L("WindowCouncilZoomPercent80", "Smaller, if the council spills off your screen.");
 
       /// <summary>Council Size: 100.</summary>
       public static readonly SetupLine WindowCouncilZoomPercent100 = L("WindowCouncilZoomPercent100", "The shipped size (default).");
@@ -106,8 +107,8 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Council Text Size (%).</summary>
       public static readonly SetupLine WindowCouncilTextSizePercent = L("WindowCouncilTextSizePercent",
-         "Council Text Size scales only the dialogue text in the council (round-table) window, independently of the chat text size.\n\n" +
-         "Why change it: to set the council's text apart from the chat's, smaller or larger. 100 is the shipped size. Applies to the next " +
+         "Makes the dialogue text in the council (round-table) window smaller or larger, separately from the chat text.\n\n" +
+         "Change it if you want the council's text smaller or larger than the chat's. 100 is the shipped size. It applies to the next " +
          "council.");
 
       /// <summary>Council Text Size: 85.</summary>

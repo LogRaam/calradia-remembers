@@ -45,17 +45,17 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Captives and adult content: the opening window.</summary>
       public static readonly SetupLine AdultIntro = L("AdultIntro",
-         "This guide goes through how much romance and intimacy characters may express, the chance that intimacy leads to a child, and what a lord " +
+         "This guide sets how much romance and intimacy characters may express, the chance that intimacy leads to a child, and what a lord " +
          "who holds you captive may do.\n\n" +
          "Nothing changes until the last window, where you see every change before it is written.");
 
       /// <summary>Adult Content Level.</summary>
       public static readonly SetupLine AdultAdultContentLevel = L("AdultAdultContentLevel",
-         "Adult Content Level sets how much romantic and intimate content characters may express. Off: none, not even romance. Mature: romance and " +
-         "attraction, nothing explicit. Explicit: intimacy is on the table, in each character's own manner. Hardcore: adds a character's " +
-         "particular tastes when they have some, which most do not, and the captive encounters kept for this level.\n\n" +
-         "Why change it: to match what you want in your story. A child can be conceived only at Explicit or above. Mature is the default; it " +
-         "applies on your next conversation.");
+         "How much romance and intimacy characters may show. Off: none, not even romance. Mature: romance and attraction, nothing explicit. " +
+         "Explicit: intimacy is possible, in each character's own manner. Hardcore: adds a character's particular tastes when they have some " +
+         "(most do not), and the captive encounters kept for this level.\n\n" +
+         "Pick what you want in your story. A child can be conceived only at Explicit or above. Mature is the default. It applies on your " +
+         "next conversation.");
 
       /// <summary>Adult Content Level: Off.</summary>
       public static readonly SetupLine AdultAdultContentLevelOff = L("AdultAdultContentLevelOff", "No romantic content at all.");
@@ -72,9 +72,8 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Conception Chance (%).</summary>
       public static readonly SetupLine AdultConceptionChancePercent = L("AdultConceptionChancePercent",
-         "Conception Chance is the chance that an intimate act able to make a child (Explicit or above) leads to one. Her age and a recent birth " +
-         "still count.\n\n" +
-         "Why change it: a player found a child came only about one time in seven, with no way to change it. 15 is the shipped chance; 100 makes " +
+         "The chance that an intimate act that can make a child (Explicit or above) leads to one. Her age and a recent birth still count.\n\n" +
+         "Raise it if children come too rarely for your story. 15 is the shipped chance; 100 makes " +
          "every such act conceive. It applies immediately.");
 
       /// <summary>Conception Chance: 0.</summary>
@@ -91,14 +90,15 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Captor Conversations.</summary>
       public static readonly SetupLine AdultCaptorConversations = L("AdultCaptorConversations",
-         "Captor Conversations lets a lord who holds you send for you to talk: courtesy, a ransom, an oath, an exchange. At most one a week, at " +
-         "every content level.\n\n" +
-         "It is on by default. Why turn it off: if you want no such scene while you are held.");
+         "A lord who holds you prisoner may send for you to talk: courtesy, a ransom, an oath, an exchange. At most one a week, at every " +
+         "content level.\n\n" +
+         "It is on by default. Turn it off if you want no such scene while you are held.");
 
       /// <summary>Allow Captor Executions.</summary>
       public static readonly SetupLine AdultAllowCaptorExecutions = L("AdultAllowCaptorExecutions",
-         "Allow Captor Executions lets a captor's scene end your character, at their own deliberate choice, deep in a Hardcore captive scene. It " +
-         "works only at Hardcore, and only when the game's own death is allowed.\n\n" +
-         "Why turn it on: if you want captivity to carry a real risk. It is irreversible: game over, or your heir succeeds you. Off by default.");
+         "A captor may end your character's life, by their own deliberate choice, deep in a Hardcore captive scene. It works only at " +
+         "Hardcore, and only when the game's own death is allowed.\n\n" +
+         "Turn it on if you want captivity to carry a real risk. It cannot be undone: game over, or your heir takes your place. Off by " +
+         "default.");
    }
 }

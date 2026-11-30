@@ -35,34 +35,34 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Letters: the opening window.</summary>
       public static readonly SetupLine LettersIntro = L("LettersIntro",
-         "This guide goes through letters: the riders who carry them across the map, whether a courier can be intercepted, whether characters " +
-         "write to you of their own accord, and when a letter is written.\n\n" +
+         "This guide sets how letters work: the riders who carry them across the map, whether a courier can be caught on the way, whether " +
+         "characters write to you on their own, and when a letter is written.\n\n" +
          "These change what characters send you and how it reaches you, and one changes what a letter costs.\n\n" +
          "Nothing changes until the last window, where you see every change before it is written.");
 
       /// <summary>Letter Riders on the Map.</summary>
       public static readonly SetupLine LettersLetterRidersOnMap = L("LettersLetterRidersOnMap",
-         "Letter Riders on the Map sends a rider across the map with each letter to you. Off, no rider comes: a letter reaches your box on its " +
-         "date instead and cannot be intercepted on the way. Riders already out turn back within a day. Your own letters still ride.\n\n" +
-         "Why turn it off: a player was flooded with letter carriers within seconds and asked to disable them. On by default.");
+         "Each letter to you is carried by a rider you can see on the map. Off, no rider comes: the letter reaches your box on its date " +
+         "instead, and cannot be caught on the way. Riders already out turn back within a day. Your own letters still ride.\n\n" +
+         "Turn it off if the map fills up with letter carriers. On by default.");
 
       /// <summary>Invulnerable Couriers.</summary>
       public static readonly SetupLine LettersInvulnerableCouriers = L("LettersInvulnerableCouriers",
-         "Invulnerable Couriers decides whether couriers can be intercepted. Off, the default, bandits or the sender's enemies can catch one: a " +
-         "lost letter is sent again, and what it said travels with its captors to whoever beats them.\n\n" +
-         "Why turn it on: a player found letters lost too often when the sender was far. On, no courier is ever intercepted.");
+         "Decides whether couriers can be caught on the road. Off, the default, bandits or the sender's enemies can catch one: the lost " +
+         "letter is sent again, and what it said travels with its captors to whoever beats them. On, no courier is ever caught.\n\n" +
+         "Turn it on if letters get lost too often when the sender is far away.");
 
       /// <summary>Unasked Letters.</summary>
       public static readonly SetupLine LettersUnaskedLetters = L("LettersUnaskedLetters",
-         "Unasked Letters lets characters write to you of their own accord. It is on by default.\n\n" +
-         "Why turn it off: to stop letters nobody asked for. Still come: replies to your letters, war summons and levies, divorce, news of your " +
-         "children and their support, blackmail, threats, a courtship's answer, patrol reports, farewells, and other mods' letters.");
+         "Characters write to you on their own, without being asked. It is on by default.\n\n" +
+         "Turn it off to stop letters nobody asked for. These still come: replies to your letters, war summons and levies, divorce, news of " +
+         "your children and their support, blackmail, threats, a courtship's answer, patrol reports, farewells, and other mods' letters.");
 
       /// <summary>Write Letters on Arrival.</summary>
       public static readonly SetupLine LettersWriteLettersOnArrival = L("LettersWriteLettersOnArrival",
-         "Write Letters on Arrival decides when a letter's text is written. On, each letter is written as it reaches your box, so it opens at " +
-         "once. Off, the default, it is written when you open it.\n\n" +
-         "Why turn it on: a player did not want to wait for a letter to be written after clicking it. Off keeps a letter you throw away or " +
-         "never open free. The text is as of the day it was sent either way.");
+         "Decides when a letter's text is written. On, each letter is written as it reaches your box, so it opens at once. Off, the default, " +
+         "it is written when you open it.\n\n" +
+         "Turn it on if you don't want to wait after clicking a letter. Off, a letter you throw away or never open costs nothing. Either " +
+         "way, the text is as of the day it was sent.");
    }
 }

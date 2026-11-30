@@ -60,16 +60,18 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Relationships: the opening window.</summary>
       public static readonly SetupLine RelIntro = L("RelIntro",
-         "This guide goes through how the people of Calradia come to like you: how fast regard grows, what a marriage asks, and what your clan's " +
-         "standing brings. Then love and its rivals (jealousy, affairs), and the harder side: killing, arrests, judged contracts and a vassal's war duty.\n\n" +
+         "This guide covers how the people of Calradia come to like you: how fast their regard (how much they like you) grows, what " +
+         "a marriage asks, and what your clan's standing brings. Then love and its rivals (jealousy, affairs), and the harder side: " +
+         "killing, arrests, judged contracts and a vassal's war duty.\n\n" +
          "Nothing changes until the last window, where you see every change before it is written.");
 
       /// <summary>Relationship Pacing.</summary>
       public static readonly SetupLine RelRelationshipWarmth = L("RelRelationshipWarmth",
-         "Relationship Pacing sets how relationships grow through conversation. It is a philosophy, not a difficulty: Grounded keeps the core game's " +
-         "feel, Warm rewards good company, Storyteller is roleplay-first. It also lowers the regard a character asks before intimacy, and how soon a " +
-         "companion dares confess a secret fondness. Insults cost the same everywhere.\n\n" +
-         "Why change it: if bonds feel too slow for the story you want to tell. Grounded is the default.");
+         "This sets how quickly friendship and love grow as you talk with people. It is a matter of taste, not difficulty: Grounded " +
+         "keeps the core game's feel, Warm rewards good company, Storyteller puts roleplay first. A warmer choice also means a " +
+         "character needs less regard before intimacy, and a companion confesses a secret fondness sooner. Insults cost the same in " +
+         "all three.\n\n" +
+         "Change it if bonds grow too slowly for the story you want to tell. Grounded is the default.");
 
       /// <summary>Relationship Pacing: Grounded.</summary>
       public static readonly SetupLine RelRelationshipWarmthGrounded = L("RelRelationshipWarmthGrounded", "The core game's feel; bonds are earned (default).");
@@ -82,105 +84,113 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Marriage Regard Needed.</summary>
       public static readonly SetupLine RelMarriageRegardNeeded = L("RelMarriageRegardNeeded",
-         "Marriage Regard Needed is the regard a lord or lady must hold for you before accepting a love-match marriage: their personal regard or your " +
-         "clan relation, whichever is higher. Their family's blessing can still open a match below it.\n\n" +
-         "Why change it: to make a love match easier to win. 50 is the shipped bar, and also the highest allowed. Applies immediately.");
+         "A lord or lady accepts a love-match marriage only once they like you this much. What counts is their own regard for you or " +
+         "your clan's relation with them, whichever is higher. Their family's blessing can still open a match below this bar.\n\n" +
+         "Change it if a love match feels too hard to win: a lower number makes it easier. 50 is the default, and also the highest " +
+         "allowed. It applies at once.");
 
       /// <summary>Marriage Regard Needed: 10.</summary>
       public static readonly SetupLine RelMarriageRegardNeeded10 = L("RelMarriageRegardNeeded10", "The lowest bar: a little warmth is enough.");
 
       /// <summary>Marriage Regard Needed: 30.</summary>
-      public static readonly SetupLine RelMarriageRegardNeeded30 = L("RelMarriageRegardNeeded30", "A lower bar than shipped.");
+      public static readonly SetupLine RelMarriageRegardNeeded30 = L("RelMarriageRegardNeeded30", "Lower than the default.");
 
       /// <summary>Marriage Regard Needed: 50.</summary>
-      public static readonly SetupLine RelMarriageRegardNeeded50 = L("RelMarriageRegardNeeded50", "The shipped bar (default).");
+      public static readonly SetupLine RelMarriageRegardNeeded50 = L("RelMarriageRegardNeeded50", "The usual bar (default).");
 
       /// <summary>Regard Warmth Cooldown.</summary>
       public static readonly SetupLine RelRegardDecayDays = L("RelRegardDecayDays",
-         "Regard Warmth Cooldown is how long warmth settles before it can deepen again. Each point of regard costs one more warm moment than the " +
-         "last, and a step relaxes after this many days.\n\n" +
-         "Why change it: 0 turns it off, so warmth never gets dearer and regard climbs as fast as you earn it. A longer cooldown makes a deep bond " +
-         "slower to build. 7 is the default. Applies immediately.");
+         "Each point of regard takes one more warm moment to earn than the last, so a deep bond takes time. After this many days, " +
+         "that extra cost drops back one step.\n\n" +
+         "Change it if regard climbs too slowly or too fast. 0 turns this off: regard never gets harder to earn and rises as fast as you " +
+         "earn it. A longer wait makes a deep bond slower to build. 7 is the default. It applies at once.");
 
       /// <summary>Regard Warmth Cooldown: 0.</summary>
-      public static readonly SetupLine RelRegardDecayDays0 = L("RelRegardDecayDays0", "Off: warmth never gets dearer.");
+      public static readonly SetupLine RelRegardDecayDays0 = L("RelRegardDecayDays0", "Off: regard never gets harder to earn.");
 
       /// <summary>Regard Warmth Cooldown: 7.</summary>
-      public static readonly SetupLine RelRegardDecayDays7 = L("RelRegardDecayDays7", "A step relaxes after a week (default).");
+      public static readonly SetupLine RelRegardDecayDays7 = L("RelRegardDecayDays7",
+         "The extra cost drops a step after a week (default).");
 
       /// <summary>Regard Warmth Cooldown: 30.</summary>
       public static readonly SetupLine RelRegardDecayDays30 = L("RelRegardDecayDays30", "The longest: deep bonds come slowly.");
 
       /// <summary>Clan standing warms first meetings.</summary>
       public static readonly SetupLine RelClanStandingWarmsFirstMeetings = L("RelClanStandingWarmsFirstMeetings",
-         "When you next speak with someone whose clan already counts you a friend, they start warmer toward you, once, up to friendly regard; the " +
-         "rest is earned in person. An offence stands. Off: regard starts from zero.\n\n" +
-         "It came from a player whose lord met him as a near-stranger though his clan stood at +54 with him. On by default. Why turn it off: if you " +
-         "want every bond earned face to face, whatever your clan's standing.");
+         "When you next speak with someone whose clan already counts you a friend, they start out warmer toward you, once, up to " +
+         "friendly regard. The rest you earn in person, and a past offence still stands. Off: regard starts from zero.\n\n" +
+         "Turn it off if you want every bond earned face to face, whatever your clan's standing. It is on by default, so a lord does not " +
+         "greet you as a near-stranger when his clan stands at +54 with you.");
 
       /// <summary>Show secret memories.</summary>
       public static readonly SetupLine RelShowSecretMemories = L("RelShowSecretMemories",
-         "Show secret memories lists, in a character's Memories panel, the secrets other mods give them (an affair, a hidden fondness), marked secret.\n\n" +
-         "It is off by default, so you learn them in play rather than by reading the panel: a player once read a wife's secret affair in her " +
-         "lover's panel before it came to light. Why turn it on: if you would rather see everything a character holds, spoilers and all.");
+         "Other mods can give characters secrets, such as an affair or a hidden fondness. This lists them in the character's " +
+         "Memories panel, marked secret.\n\n" +
+         "It is off by default so you discover secrets in play, not by reading a panel: otherwise a wife's affair could show in her " +
+         "lover's panel before it comes to light. Turn it on if you would rather see everything a character holds, spoilers and all.");
 
       /// <summary>Enable Jealousy.</summary>
       public static readonly SetupLine RelEnableJealousy = L("RelEnableJealousy",
-         "With Enable Jealousy on, partners react to being favoured or slighted, a neglected co-partner can feel wronged, and open-relationship pacts " +
-         "matter. The world is richer for it. It is on by default.\n\n" +
-         "Why turn it off: for a drama-free household, with no jealousy of any kind, from any partner.");
+         "Partners react when you favour or slight them, a partner you neglect for another can feel wronged, and agreements for an " +
+         "open relationship matter. It makes the world richer. It is on by default.\n\n" +
+         "Turn it off for a drama-free household: no jealousy of any kind, from any partner.");
 
       /// <summary>Enable Stolen Love.</summary>
       public static readonly SetupLine RelEnableStolenLove = L("RelEnableStolenLove",
-         "Off by default: a married character resists an affair. On: seducing a married character becomes a gated path true to their personality; an " +
-         "honourable or content one holds firm however high your standing. Explicit content still follows Adult Content Level.\n\n" +
-         "Why turn it on: if you want affairs with married characters to be part of your story.");
+         "Off, the default: a married character turns down an affair. On: you can seduce a married character, but only along a path " +
+         "with conditions, true to their personality; an honourable or content one holds firm however high your standing. Explicit " +
+         "content still follows Adult Content Level.\n\n" +
+         "Turn it on if you want affairs with married characters in your story.");
 
       /// <summary>Allow killing characters.</summary>
       public static readonly SetupLine RelAllowKillingCharacters = L("RelAllowKillingCharacters",
-         "Off by default: in conversation you may rob or beat someone, never kill. On: a killing attempt becomes possible, never a formality; it " +
-         "turns on how you compare and whether they are alone.\n\n" +
-         "Why turn it on: for a darker campaign where a talk can end in blood. The world answers: a crime, lost standing, kin who remember.");
+         "Off, the default: in conversation you may rob or beat someone, but never kill them. On: you can try to kill, and it is " +
+         "never certain; it depends on how you two compare and whether they are alone.\n\n" +
+         "Turn it on for a darker campaign where a talk can end in blood. The world answers: it is a crime, you lose standing, and their " +
+         "kin remember.");
 
       /// <summary>Arrests and outlaws.</summary>
       public static readonly SetupLine RelEnableArrests = L("RelEnableArrests",
-         "On: as a vassal or mercenary, a grave act brings a warrant: face your liege's council or flee as an outlaw with a price on your head. " +
-         "Robbing merchants in peace makes you a brigand. A ruler is never arrested.\n\n" +
-         "Why turn it on: for a realm whose law has teeth. It is off by default because it can cost you your fiefs and put you at war. Turning it off " +
-         "lifts every bounty and stops the hunters; a trial already under way still runs to its end.");
+         "If you are a vassal or a mercenary, a grave act brings a warrant: face your liege's council, or flee as an outlaw with a " +
+         "price on your head. Robbing merchants in peacetime makes you a brigand. A ruler is never arrested.\n\n" +
+         "Turn it on for a realm whose law has teeth. It is off by default because it can cost you your fiefs and put you at war. " +
+         "Turning it off lifts every bounty and stops the hunters; a trial already under way still runs to its end.");
 
       /// <summary>Mercenary departures are judged.</summary>
       public static readonly SetupLine RelJudgeMercenaryDepartures = L("RelJudgeMercenaryDepartures",
-         "On by default: when a mercenary contract ends, the realm's lords judge it. Leaving a losing war, or going to its enemy, costs their regard, " +
-         "which fades over a year. A contract renewed within days is no departure.\n\n" +
-         "Why turn it off: a player asked for it, to sell your sword freely without the lords holding it against you.");
+         "When your mercenary contract ends, the realm's lords judge how you left. Leaving a losing war, or going over to its enemy, " +
+         "costs their regard, and that fades over a year. Renewing a contract within days does not count as leaving. It is on by " +
+         "default.\n\n" +
+         "Turn it off if you want to sell your sword freely, without the lords holding it against you.");
 
       /// <summary>Vassal war duty.</summary>
       public static readonly SetupLine RelEnableWarDuty = L("RelEnableWarDuty",
-         "On: a sworn vassal (never a mercenary) who sits out the realm's war is summoned by the ruler to answer for it, then asked a levy in coin, " +
-         "or troops, horses or arms instead, and may lose a fief by giving nothing.\n\n" +
-         "Why turn it on: for a liege who expects you to fight. It is off by default because it can cost you a fief. Your service is recorded either way.");
+         "If you are a sworn vassal (never a mercenary) and sit out the realm's war, the ruler summons you to answer for it. Then " +
+         "you are asked for a levy in coin, or troops, horses or arms instead, and giving nothing may cost you a fief.\n\n" +
+         "Turn it on for a liege who expects you to fight. It is off by default because it can cost you a fief. Your service is recorded " +
+         "either way.");
 
       /// <summary>War duty window.</summary>
       public static readonly SetupLine RelWarDutyWindowDays = L("RelWarDutyWindowDays",
-         "War duty window is how many days of war a sworn vassal may go without fighting for the realm (a battle, a siege, a day in its army) before " +
-         "the ruler calls them to account.\n\n" +
-         "Why change it: shorter, and the ruler calls you to account sooner; longer, and more days of war pass before the summons. Default 30.");
+         "As a sworn vassal at war, you may go this many days without fighting for the realm (a battle, a siege, or a day in its " +
+         "army) before the ruler calls you to account.\n\n" +
+         "Change it if the summons comes too soon or too late: shorter, and the ruler calls you sooner; longer, and more days of war " +
+         "pass first. Default 30.");
 
       /// <summary>War duty window: 15.</summary>
       public static readonly SetupLine RelWarDutyWindowDays15 = L("RelWarDutyWindowDays15", "The summons comes sooner.");
 
       /// <summary>War duty window: 30.</summary>
-      public static readonly SetupLine RelWarDutyWindowDays30 = L("RelWarDutyWindowDays30", "As shipped (default).");
+      public static readonly SetupLine RelWarDutyWindowDays30 = L("RelWarDutyWindowDays30", "The usual window (default).");
 
       /// <summary>War duty window: 60.</summary>
       public static readonly SetupLine RelWarDutyWindowDays60 = L("RelWarDutyWindowDays60", "More days before the summons.");
 
       /// <summary>War levy scale.</summary>
       public static readonly SetupLine RelWarLevyScalePercent = L("RelWarLevyScalePercent",
-         "War levy scale scales the levy a ruler asks of a vassal who did not fight. The levy grows with clan tier and fiefs held, at most 10,000 " +
-         "per hand-over.\n\n" +
-         "Why change it: lower for a lighter levy, higher for a heavier one. 100 is as designed.");
+         "This makes the levy lighter or heavier: what a ruler asks of a vassal who did not fight. The levy grows with your clan " +
+         "tier and the fiefs you hold, at most 10,000 per hand-over.\n\n" +
+         "Change it if the levy feels too light or too heavy: lower is lighter, higher is heavier. 100 is the levy as designed.");
 
       /// <summary>War levy scale: 50.</summary>
       public static readonly SetupLine RelWarLevyScalePercent50 = L("RelWarLevyScalePercent50", "Half the designed levy.");

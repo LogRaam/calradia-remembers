@@ -117,41 +117,43 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Initiative: the opening window.</summary>
       public static readonly SetupLine InitIntro = L("InitIntro",
-         "This guide goes through how often the world comes to you unasked: lords seeking a word or riding after you, companions, your spouse and kin, " +
-         "written tales, war and the law, lords with an aim of their own.\n\n" +
-         "One conductor decides whose turn it is, so you stay in the game and are not pulled into a conversation too often. You set its pace, and " +
-         "how much each kind weighs.\n\n" +
+         "This guide sets how often the world comes to you without being asked: lords who want a word or ride out after you, companions, your spouse " +
+         "and kin, written tales, war and the law, and lords with a plan of their own.\n\n" +
+         "A single conductor decides whose turn it is, so you can keep playing and are not pulled into a conversation too often. You choose its pace, " +
+         "and how much room each kind gets.\n\n" +
          "Nothing changes until the last window, where you see every change before it is written.");
 
       /// <summary>How Often the World Comes to You.</summary>
       public static readonly SetupLine InitWorldInitiativePace = L("InitWorldInitiativePace",
-         "How Often the World Comes to You sets the conductor's pace. Rarely, Occasionally and Often each fill the timing for you; Custom lets you set " +
-         "each timing yourself in the next windows. Off removes the conductor: each system paces itself as before, and the settings after this one " +
-         "do nothing.\n\n" +
-         "Why change it: if you are interrupted too often, or not often enough. The default is Occasionally.");
+         "This sets how often characters and events come to you on their own. Rarely, Occasionally and Often fill in every timing for you; Custom lets " +
+         "you set each timing yourself in the next windows. The default is Occasionally.\n\n" +
+         "Change it if you are interrupted too often, or not often enough.\n\n" +
+         "Off removes the conductor: each system paces itself as before, and the settings after this one do nothing.");
 
       /// <summary>Pace: Off.</summary>
       public static readonly SetupLine InitWorldInitiativePaceOff = L("InitWorldInitiativePaceOff", "No conductor: each system paces itself.");
 
       /// <summary>Pace: Rarely.</summary>
       public static readonly SetupLine InitWorldInitiativePaceRarely = L("InitWorldInitiativePaceRarely",
-         "Up to 2 turns in 10 days, 36 hours apart, quiet for 48 hours after your own talk.");
+         "Up to 2 turns in 10 days, 36 hours apart, none for 48 hours after a talk you started.");
 
       /// <summary>Pace: Occasionally.</summary>
       public static readonly SetupLine InitWorldInitiativePaceOccasionally = L("InitWorldInitiativePaceOccasionally",
-         "(default) Up to 3 turns in 7 days, 12 hours apart, quiet for 24 hours after your own talk.");
+         "(default) Up to 3 turns in 7 days, 12 hours apart, none for 24 hours after a talk you started.");
 
       /// <summary>Pace: Often.</summary>
       public static readonly SetupLine InitWorldInitiativePaceOften = L("InitWorldInitiativePaceOften",
-         "Up to 5 turns in 7 days, 6 hours apart, quiet for 12 hours after your own talk, two at once.");
+         "Up to 5 turns in 7 days, 6 hours apart, none for 12 hours after a talk you started, two at once.");
 
       /// <summary>Pace: Custom.</summary>
       public static readonly SetupLine InitWorldInitiativePaceCustom = L("InitWorldInitiativePaceCustom", "You set each timing in the next windows.");
 
       /// <summary>At Once (Custom).</summary>
       public static readonly SetupLine InitInitiativeAtOnce = L("InitInitiativeAtOnce",
-         "At Once is how many may be at you at the same time, for example a lord riding after you and a word asked in town. It is read only in Custom.\n\n" +
-         "Why change it: raise it if you do not mind two matters waiting together. The default is 1; Often uses 2.");
+         "How many matters may be waiting for you at the same time, for example a lord riding after you and someone asking for a word in town. The " +
+         "default is 1; Often uses 2.\n\n" +
+         "Change it if you do not mind two matters waiting together.\n\n" +
+         "Used only with the Custom pace.");
 
       /// <summary>At Once: 1.</summary>
       public static readonly SetupLine InitInitiativeAtOnce1 = L("InitInitiativeAtOnce1", "(default) One at a time.");
@@ -164,9 +166,9 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Interruptions per Window (Custom).</summary>
       public static readonly SetupLine InitInitiativePerWindow = L("InitInitiativePerWindow",
-         "Interruptions per Window is how many times the world may come to you within the window set next. A letter that asks for a turn counts as you " +
-         "set further down. It is read only in Custom.\n\n" +
-         "Why change it: this is the main count of interruptions. Lower it for fewer, raise it for a busier world. The default is 3.");
+         "This is the main count: how many times the world may come to you within the span of days set in the next window. The default is 3.\n\n" +
+         "Change it if you get too many interruptions (lower it) or want a busier world (raise it).\n\n" +
+         "A letter that asks for a turn counts as you choose further down. Used only with the Custom pace.");
 
       /// <summary>Interruptions per Window: 2.</summary>
       public static readonly SetupLine InitInitiativePerWindow2 = L("InitInitiativePerWindow2", "Fewer, as Rarely does.");
@@ -179,9 +181,9 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Window (days, Custom).</summary>
       public static readonly SetupLine InitInitiativeWindowDays = L("InitInitiativeWindowDays",
-         "Window is the span, in game days, the interruptions above are counted over. Variety, further down, also looks back over this span. It is read " +
-         "only in Custom.\n\n" +
-         "Why change it: a longer window with the same count spreads the interruptions thinner. The default is 7.");
+         "The number of game days the interruptions above are counted over. Variety, further down, also looks back over these days. The default is 7.\n\n" +
+         "Change it if you want the same number of interruptions spread more thinly: a longer span spaces them out.\n\n" +
+         "Used only with the Custom pace.");
 
       /// <summary>Window: 7.</summary>
       public static readonly SetupLine InitInitiativeWindowDays7 = L("InitInitiativeWindowDays7", "(default) A week.");
@@ -191,8 +193,9 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Time Between Two (hours, Custom).</summary>
       public static readonly SetupLine InitInitiativeGapHours = L("InitInitiativeGapHours",
-         "Time Between Two is the least time, in game hours, between two interruptions. It is read only in Custom.\n\n" +
-         "Why change it: raise it so two never come close together, lower it if you do not mind them in a row. The default is 12.");
+         "The shortest time, in game hours, between two interruptions. The default is 12.\n\n" +
+         "Change it if two come too close together (raise it), or if you do not mind them back to back (lower it).\n\n" +
+         "Used only with the Custom pace.");
 
       /// <summary>Time Between Two: 6.</summary>
       public static readonly SetupLine InitInitiativeGapHours6 = L("InitInitiativeGapHours6", "Close together, as Often does.");
@@ -205,9 +208,9 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Settling Delay (hours, Custom).</summary>
       public static readonly SetupLine InitInitiativeSettlingHours = L("InitInitiativeSettlingHours",
-         "Settling Delay is how long the world waits, in game hours, after a battle or a conversation ends before it comes to you. It is read only in " +
-         "Custom.\n\n" +
-         "Why change it: raise it for more breathing room after a fight or a talk. The default is 2.");
+         "After a battle or a conversation ends, the world waits this many game hours before it comes to you. The default is 2.\n\n" +
+         "Change it if you want more breathing room after a fight or a talk: raise it.\n\n" +
+         "Used only with the Custom pace.");
 
       /// <summary>Settling Delay: 1.</summary>
       public static readonly SetupLine InitInitiativeSettlingHours1 = L("InitInitiativeSettlingHours1", "One hour, as Often does.");
@@ -220,9 +223,9 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Quiet After Your Own Talk (hours, Custom).</summary>
       public static readonly SetupLine InitInitiativeQuietHours = L("InitInitiativeQuietHours",
-         "Quiet After Your Own Talk: after a conversation you opened yourself, the world leaves you alone this many game hours. It is read only in " +
-         "Custom.\n\n" +
-         "Why change it: raise it if you talk to many characters yourself and want the world to hold back meanwhile. The default is 24.");
+         "After a conversation you started yourself, the world leaves you alone for this many game hours. The default is 24.\n\n" +
+         "Change it if you talk to many characters yourself and want the world to hold back meanwhile: raise it.\n\n" +
+         "Used only with the Custom pace.");
 
       /// <summary>Quiet After Your Own Talk: 12.</summary>
       public static readonly SetupLine InitInitiativeQuietHours12 = L("InitInitiativeQuietHours12", "Half a day, as Often does.");
@@ -235,9 +238,9 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Variety.</summary>
       public static readonly SetupLine InitInitiativeVariety = L("InitInitiativeVariety",
-         "Variety is how far a kind that just came to you steps back so the others get their turn. Within the window, its weight in the draw is cut: " +
-         "by a quarter on Low, by half on Normal, by three quarters on Strong. The world's urgent matters are not affected.\n\n" +
-         "Why change it: Strong if one kind keeps crowding out the rest, Low if you do not mind the same kind twice. The default is Normal.");
+         "When one kind has just come to you, it steps back so the others get their turn. Over the counting span of days, its chance in the draw is " +
+         "cut by a quarter on Low, by half on Normal, by three quarters on Strong. The world's urgent matters are not affected. The default is Normal.\n\n" +
+         "Change it if one kind keeps crowding out the rest (Strong), or if you do not mind the same kind twice (Low).");
 
       /// <summary>Variety: Low.</summary>
       public static readonly SetupLine InitInitiativeVarietyLow = L("InitInitiativeVarietyLow", "Steps back a little.");
@@ -250,9 +253,9 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Requests Expire After (days).</summary>
       public static readonly SetupLine InitInitiativeExpireDays = L("InitInitiativeExpireDays",
-         "Requests Expire After: a wish to come to you that waited this many game days is dropped, like stale news. The world's urgent matters never " +
-         "expire.\n\n" +
-         "Why change it: lower it so only fresh matters reach you, raise it so a waiting character still gets a word later. The default is 10.");
+         "A character who has waited this many game days to come to you drops the matter, like stale news. The world's urgent matters never expire. " +
+         "The default is 10.\n\n" +
+         "Change it if you want only fresh matters to reach you (lower it), or want a waiting character to still get a word later (raise it).");
 
       /// <summary>Requests Expire After: 5.</summary>
       public static readonly SetupLine InitInitiativeExpireDays5 = L("InitInitiativeExpireDays5", "Only fresh matters.");
@@ -265,10 +268,9 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Letters Count As.</summary>
       public static readonly SetupLine InitInitiativeLettersCountAs = L("InitInitiativeLettersCountAs",
-         "Letters Count As: most letters ask for no turn. This is what the few that do cost from the count of interruptions: a lord's friendship or " +
-         "threat, a companion's farewell, a divorce demand.\n\n" +
-         "Why change it: a letter closes with a click and waits in the book, so it costs half by default. Count it in full if letters feel like " +
-         "interruptions to you, or as nothing if they never do.");
+         "Most letters do not take a turn. A few do: a lord's friendship or threat, a companion's farewell, a divorce demand. This sets how much each " +
+         "of those uses up from your count of interruptions. The default is half, because a letter closes with a click and waits in the book.\n\n" +
+         "Change it if letters feel like real interruptions to you (count them in full), or if they never do (count them as nothing).");
 
       /// <summary>Letters Count As: A Full Interruption.</summary>
       public static readonly SetupLine InitInitiativeLettersCountAsAFullInterruption = L("InitInitiativeLettersCountAsAFullInterruption", "As much as an audience.");
@@ -281,16 +283,17 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Urgent Matters Wait Their Turn.</summary>
       public static readonly SetupLine InitInitiativeUrgentWait = L("InitInitiativeUrgentWait",
-         "Urgent Matters Wait Their Turn. Off (default): an arrest, your liege's war summons, an ambush or an envoy with a short deadline comes " +
-         "whenever the moment allows, ahead of the count. On: they wait their turn like the rest.\n\n" +
-         "Why change it: turn it on only if you want every interruption, even the world's urgent ones, held to your pace.");
+         "Off (default): urgent matters skip the line. An arrest, your liege's war summons, an ambush or an envoy with a short deadline comes whenever " +
+         "the moment allows, ahead of the count. On: they wait their turn like the rest.\n\n" +
+         "Change it only if you want every interruption, even the world's urgent ones, held to your pace.");
 
       /// <summary>Weight: Lords (%).</summary>
       public static readonly SetupLine InitInitiativeWeightLords = L("InitInitiativeWeightLords",
-         "Weight: Lords is how much lords seeking a word or riding out to you weigh when the turn is drawn. Among matters of the same urgency, a weight is a share of the chances: " +
-         "at 200 a lord's request is twice as likely to be picked as one of a kind at 100; a more pressing matter still comes first. 0 turns them off. Each kind still gets a turn a month when it waits. Your " +
-         "Lords Approaching You setting also counts here: Never stops them, Rarely halves them, Often adds half.\n\n" +
-         "Why change it: to see more or fewer lords than the other kinds. The default is 100, even.");
+         "How often lords who want a word or ride out to you are picked, compared with the other kinds. Among matters of the same urgency, at 200 a " +
+         "lord's request is twice as likely to be picked as one of a kind at 100. 0 turns them off. A kind that waits still gets a turn once a month. " +
+         "A more pressing matter still comes first. Your Lords Approaching You setting also counts here: Never stops them, Rarely halves them, Often " +
+         "adds half. The default is 100, even.\n\n" +
+         "Change it if you want to see more or fewer lords than the other kinds.");
 
       /// <summary>Weight: Lords: 0.</summary>
       public static readonly SetupLine InitInitiativeWeightLords0 = L("InitInitiativeWeightLords0", "Off.");
@@ -306,10 +309,10 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Weight: Companions (%).</summary>
       public static readonly SetupLine InitInitiativeWeightCompanions = L("InitInitiativeWeightCompanions",
-         "Weight: Companions is how much your companions asking for a word weigh when the turn is drawn. Among matters of the same urgency, at 200 they are twice as likely to be picked " +
-         "as a kind at 100; 0 turns them off. Each kind still gets a turn a month when it waits. Your Companions Asking For A Word setting also counts " +
-         "here: Never stops them, Rarely halves them, Often adds half.\n\n" +
-         "Why change it: to hear from your companions more or less than from the rest. The default is 100, even.");
+         "How often your companions asking for a word are picked, compared with the other kinds. Among matters of the same urgency, at 200 they are " +
+         "twice as likely to be picked as a kind at 100. 0 turns them off. A kind that waits still gets a turn once a month. Your Companions Asking " +
+         "For A Word setting also counts here: Never stops them, Rarely halves them, Often adds half. The default is 100, even.\n\n" +
+         "Change it if you want to hear from your companions more or less than from the rest.");
 
       /// <summary>Weight: Companions: 0.</summary>
       public static readonly SetupLine InitInitiativeWeightCompanions0 = L("InitInitiativeWeightCompanions0", "Off.");
@@ -325,9 +328,10 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Weight: Household (%).</summary>
       public static readonly SetupLine InitInitiativeWeightHousehold = L("InitInitiativeWeightHousehold",
-         "Weight: Household is how much your spouse and kin weigh when the turn is drawn, for example an unhappy wife who has something to say. Among matters of the same urgency, at 200 " +
-         "they are twice as likely to be picked as a kind at 100; 0 turns them off. Each kind still gets a turn a month when it waits.\n\n" +
-         "Why change it: to hear from your family more or less than from the rest. The default is 100, even.");
+         "How often your spouse and kin are picked, compared with the other kinds, for example an unhappy wife who has something to say. Among matters " +
+         "of the same urgency, at 200 they are twice as likely to be picked as a kind at 100. 0 turns them off. A kind that waits still gets a turn " +
+         "once a month. The default is 100, even.\n\n" +
+         "Change it if you want to hear from your family more or less than from the rest.");
 
       /// <summary>Weight: Household: 0.</summary>
       public static readonly SetupLine InitInitiativeWeightHousehold0 = L("InitInitiativeWeightHousehold0", "Off.");
@@ -343,9 +347,9 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Weight: Tales (%).</summary>
       public static readonly SetupLine InitInitiativeWeightTales = L("InitInitiativeWeightTales",
-         "Weight: Tales is how much written tales offered on the map weigh when the turn is drawn. Among matters of the same urgency, at 200 they are twice as likely to be picked as a " +
-         "kind at 100; 0 turns them off. Each kind still gets a turn a month when it waits.\n\n" +
-         "Why change it: to be offered tales more or less often than the rest. The default is 100, even.");
+         "How often written tales are offered to you on the map, compared with the other kinds. Among matters of the same urgency, at 200 they are " +
+         "twice as likely to be picked as a kind at 100. 0 turns them off. A kind that waits still gets a turn once a month. The default is 100, even.\n\n" +
+         "Change it if you want to be offered tales more or less often than the rest.");
 
       /// <summary>Weight: Tales: 0.</summary>
       public static readonly SetupLine InitInitiativeWeightTales0 = L("InitInitiativeWeightTales0", "Off.");
@@ -361,10 +365,10 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Weight: War and Law (%).</summary>
       public static readonly SetupLine InitInitiativeWeightWarAndLaw = L("InitInitiativeWeightWarAndLaw",
-         "Weight: War and Law is how much war and the law weigh when the turn is drawn. It never touches the urgent matters (an arrest, a war summons, " +
-         "an ambush, a short deadline), which a weight never switches off. Among matters of the same urgency, at 200 the others are twice as likely to be picked as a kind at 100; 0 turns " +
-         "them off. Each kind still gets a turn a month when it waits.\n\n" +
-         "Why change it: to see more or less of war and the law than of the rest. The default is 100, even.");
+         "How often matters of war and the law are picked, compared with the other kinds. It never touches the urgent ones (an arrest, a war summons, " +
+         "an ambush, a short deadline): no weight switches them off. For the others, among matters of the same urgency, at 200 they are twice as " +
+         "likely to be picked as a kind at 100. 0 turns them off. A kind that waits still gets a turn once a month. The default is 100, even.\n\n" +
+         "Change it if you want to see more or less of war and the law than of the rest.");
 
       /// <summary>Weight: War and Law: 0.</summary>
       public static readonly SetupLine InitInitiativeWeightWarAndLaw0 = L("InitInitiativeWeightWarAndLaw0", "Off, but the urgent matters still come.");
@@ -380,9 +384,10 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Weight: Lords' Aims (%).</summary>
       public static readonly SetupLine InitInitiativeWeightAims = L("InitInitiativeWeightAims",
-         "Weight: Lords' Aims is how much lords putting a matter of their own to you weigh when the turn is drawn. Among matters of the same urgency, at 200 they are twice as likely to " +
-         "be picked as a kind at 100; 0 turns them off. Each kind still gets a turn a month when it waits.\n\n" +
-         "Why change it: to be drawn into lords' own plans more or less often than the rest. The default is 100, even.");
+         "How often lords putting a matter of their own to you are picked, compared with the other kinds. Among matters of the same urgency, at 200 " +
+         "they are twice as likely to be picked as a kind at 100. 0 turns them off. A kind that waits still gets a turn once a month. The default is " +
+         "100, even.\n\n" +
+         "Change it if you want to be drawn into lords' own plans more or less often than the rest.");
 
       /// <summary>Weight: Lords' Aims: 0.</summary>
       public static readonly SetupLine InitInitiativeWeightAims0 = L("InitInitiativeWeightAims0", "Off.");

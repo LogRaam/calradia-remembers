@@ -70,41 +70,41 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>The connection guide's first window.</summary>
       public static readonly SetupLine ConnectionIntro = L("ConnectionIntro",
-         "This guide sets how Calradia Remembers reaches its AI, step by step: the provider, your key, and the model for each role.\n\n" +
-         "Nothing changes until the last step, where you see every change before it is written. You can go back at any step, or quit here.");
+         "This guide connects Calradia Remembers to its AI, one step at a time: the provider (the service that runs the AI), your key, and the model for each role.\n\n" +
+         "Nothing changes until the last step, where you see every change before it is written. You can go back at any step, or quit now.");
 
       /// <summary>Which provider writes the prose.</summary>
       public static readonly SetupLine ProviderAsk = L("ProviderAsk",
-         "Which provider will write what the characters say? It is also the provider every other role uses unless you choose otherwise.");
+         "Which provider should write what the characters say? Every other role uses it too, unless you pick another one for it.");
 
       /// <summary>Choice: OpenRouter.</summary>
       public static readonly SetupLine ProviderOpenRouter = L("ProviderOpenRouter", "OpenRouter (recommended to start)");
 
       /// <summary>Hint for OpenRouter.</summary>
-      public static readonly SetupLine ProviderOpenRouterHint = L("ProviderOpenRouterHint", "One key, hundreds of models, pay as you go. A few dollars of credit last a long time.");
+      public static readonly SetupLine ProviderOpenRouterHint = L("ProviderOpenRouterHint", "One key for hundreds of models, and you pay only for what you use. A few dollars of credit last a long time.");
 
       /// <summary>Choice: NanoGPT.</summary>
       public static readonly SetupLine ProviderNanoGpt = L("ProviderNanoGpt", "NanoGPT");
 
       /// <summary>Hint for NanoGPT.</summary>
-      public static readonly SetupLine ProviderNanoGptHint = L("ProviderNanoGptHint", "The same idea as OpenRouter, another shop.");
+      public static readonly SetupLine ProviderNanoGptHint = L("ProviderNanoGptHint", "Works like OpenRouter, from another company.");
 
       /// <summary>Choice: a local server.</summary>
       public static readonly SetupLine ProviderLocal = L("ProviderLocal", "Your own server or another API (OpenAI-Compatible)");
 
       /// <summary>Hint for a local server.</summary>
       public static readonly SetupLine ProviderLocalHint = L("ProviderLocalHint",
-         "A model on your PC (LM Studio, Ollama, KoboldCpp: free, but it needs a strong graphics card), or a cloud API that speaks the OpenAI format with its own key (DeepSeek, OpenAI).");
+         "A model on your own PC (LM Studio, Ollama, KoboldCpp): free, but it needs a strong graphics card. Or an online service that uses the OpenAI format, with its own key (DeepSeek, OpenAI).");
 
       /// <summary>How to get and paste an OpenRouter key.</summary>
       public static readonly SetupLine OpenRouterKeyAsk = L("OpenRouterKeyAsk",
          "Your OpenRouter key.\n\n1. Create an account on openrouter.ai and add a few dollars of credit.\n2. Create a key at openrouter.ai/keys and copy it.\n" +
-         "3. Paste it below (Ctrl+V).\n\nYour key is like a credit card: it stays on this PC. Never post a screenshot of it.");
+         "3. Paste it below (Ctrl+V).\n\nTreat your key like a credit card: it stays on this PC. Never post a screenshot of it.");
 
       /// <summary>How to get and paste a NanoGPT key.</summary>
       public static readonly SetupLine NanoGptKeyAsk = L("NanoGptKeyAsk",
          "Your NanoGPT key.\n\n1. Create an account on nano-gpt.com and add credit.\n2. Create an API key there and copy it.\n3. Paste it below (Ctrl+V).\n\n" +
-         "Your key is like a credit card: it stays on this PC. Never post a screenshot of it.");
+         "Treat your key like a credit card: it stays on this PC. Never post a screenshot of it.");
 
       /// <summary>A key already set may be kept.</summary>
       public static readonly SetupLine KeyKeep = L("KeyKeep", "Leave the field empty to keep the key you already have (it ends with {END}).");
@@ -114,32 +114,33 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>The local server's address.</summary>
       public static readonly SetupLine LocalUrlAsk = L("LocalUrlAsk",
-         "The address of your server, with /v1 at the end.\n\nLM Studio: http://localhost:1234/v1\nOllama: http://localhost:11434/v1\n" +
-         "A cloud API: the base address its documentation gives (DeepSeek: https://api.deepseek.com/v1).\n\n" +
-         "A local server must be running with a model loaded before you test the connection.");
+         "The address of your server, ending with /v1.\n\nLM Studio: http://localhost:1234/v1\nOllama: http://localhost:11434/v1\n" +
+         "An online service: the base address from its documentation (DeepSeek: https://api.deepseek.com/v1).\n\n" +
+         "If the server runs on your PC, start it and load a model before you test the connection.");
 
       /// <summary>An address must open on http.</summary>
       public static readonly SetupLine UrlProblem = L("UrlProblem", "An address starts with http:// or https://.");
 
       /// <summary>Whether the local server needs a key.</summary>
       public static readonly SetupLine LocalKeyAsk = L("LocalKeyAsk",
-         "Does your server need an API key? A cloud API does: paste it here (Ctrl+V). Most local servers (LM Studio, Ollama) do not: then leave the field empty.");
+         "Does your server need an API key? An online service does: paste it here (Ctrl+V). Most servers on your own PC (LM Studio, Ollama) don't: leave the field empty.");
 
       /// <summary>A local key already set is kept by an empty field.</summary>
       public static readonly SetupLine LocalKeyKeep = L("LocalKeyKeep", "Leave the field empty to keep the key already set (it ends with {END}).");
 
       /// <summary>The local model's context length.</summary>
       public static readonly SetupLine LocalContextAsk = L("LocalContextAsk",
-         "On your own PC: the context length your server loads the model with, in tokens (for example 8192 or 32768). Calradia Remembers trims each request to fit it. " +
-         "For a cloud API, write 0: no limit is needed.");
+         "If the model runs on your PC: how much text it can read at once (its context length), in tokens, the small word pieces AI models count in. " +
+         "Write the number your server loads the model with, for example 8192 or 32768. Calradia Remembers trims each request to fit.\n\n" +
+         "For an online service, write 0: no limit is needed.");
 
       /// <summary>Not a whole number in range.</summary>
       public static readonly SetupLine NumberProblem = L("NumberProblem", "Write a whole number from 0 to 262144.");
 
       /// <summary>Whether to use the compact prompt.</summary>
       public static readonly SetupLine CompactAsk = L("CompactAsk",
-         "Compact prompt for small models?\n\nA small model with a short context (4k to 8k tokens) may stay silent under the full prompt. " +
-         "The compact prompt fits it, but characters then offer fewer tasks.");
+         "Compact prompt for small models?\n\nThe prompt is everything a character reads before answering. A small model that can read only 4k to 8k tokens at once " +
+         "may stay silent under the full prompt. The compact prompt is short enough for it.\n\nIn exchange, characters offer you fewer tasks.");
 
       /// <summary>Advice for a short context.</summary>
       public static readonly SetupLine CompactAdvised = L("CompactAdvised", "Your context is {CONTEXT} tokens: the compact prompt is advised.");
@@ -157,17 +158,17 @@ namespace CalradiaRemembers.Logic.Setup
       public static readonly SetupLine CompactOff = L("CompactOff", "Full prompt");
 
       /// <summary>Hint: full prompt.</summary>
-      public static readonly SetupLine CompactOffHint = L("CompactOffHint", "When the full prompt fits your model's context.");
+      public static readonly SetupLine CompactOffHint = L("CompactOffHint", "When your model can read the whole full prompt at once.");
 
       /// <summary>Which model writes the prose.</summary>
       public static readonly SetupLine ProseModelAsk = L("ProseModelAsk",
-         "Which model writes what the characters say? It matters most for the quality of the roleplay.\n\n" +
-         "Each choice shows the cost and the wait of one ordinary reply, measured on v2.7.20: a guide, not a quote. OpenRouter's Activity page shows your real bill.");
+         "Which model writes what the characters say? This choice matters most for how good the roleplay feels.\n\n" +
+         "Each choice shows what one ordinary reply costs and how long you wait for it, measured on v2.7.20: a guide, not a promise. OpenRouter's Activity page shows your real bill.");
 
       /// <summary>Which model writes the prose, on NanoGPT (the costs were measured on OpenRouter).</summary>
       public static readonly SetupLine ProseModelAskNanoGpt = L("ProseModelAskNanoGpt",
-         "Which model writes what the characters say? It matters most for the quality of the roleplay.\n\n" +
-         "These are the models we measured for the mod. NanoGPT serves them under the same names, at its own prices: nano-gpt.com shows them.");
+         "Which model writes what the characters say? This choice matters most for how good the roleplay feels.\n\n" +
+         "These are the models we measured with the mod. NanoGPT offers them under the same names, at its own prices, listed on nano-gpt.com.");
 
       /// <summary>A measured model's hint, on NanoGPT.</summary>
       public static readonly SetupLine ModelOnNanoGpt = L("ModelOnNanoGpt", "{ID}: one of the models we measured.");
@@ -205,7 +206,7 @@ namespace CalradiaRemembers.Logic.Setup
       public static readonly SetupLine IdEmpty = L("IdEmpty", "Write a model id.");
 
       /// <summary>A name, not an id.</summary>
-      public static readonly SetupLine IdHasSpace = L("IdHasSpace", "A model id has no spaces: this looks like a name. Copy the id itself.");
+      public static readonly SetupLine IdHasSpace = L("IdHasSpace", "A model id has no spaces: this looks like the model's name. Copy its id instead.");
 
       /// <summary>A key pasted where the model goes.</summary>
       public static readonly SetupLine IdLooksLikeKey = L("IdLooksLikeKey", "This looks like your API key: it goes in the key field, not here. Type the model's id.");
@@ -215,8 +216,9 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Whether to go through the other roles.</summary>
       public static readonly SetupLine RolesAsk = L("RolesAsk",
-         "Calradia Remembers can give other jobs to other models: the Interpret model reads what was done in each reply, the NSFW model writes explicit " +
-         "scenes the prose model will not, the Background model writes summaries and memory, and the Dramaturge model directs Dramaturge mode. Each already has a sensible default.");
+         "Calradia Remembers can hand some jobs to other models:\n- Interpret: checks each reply for what was actually done;\n" +
+         "- NSFW: writes the explicit scenes the prose model won't;\n- Background: writes summaries and memories;\n- Dramaturge: directs Dramaturge mode.\n\n" +
+         "Each one already has a sensible default.");
 
       /// <summary>Choice: leave the roles as they are.</summary>
       public static readonly SetupLine RolesKeep = L("RolesKeep", "Leave the other roles as they are");
@@ -232,19 +234,20 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>The Interpret role.</summary>
       public static readonly SetupLine RoleInterpret = L("RoleInterpret",
-         "The Interpret model reads each reply once more to find what was really done (a gift, a promise, a quest, a duel) so the game can carry it out. " +
-         "Enhanced and Dramaturge modes only. It must be accurate more than eloquent: a cheap, fast model does very well.");
+         "The Interpret model reads each reply again to find what was really done (a gift, a promise, a quest, a duel), so the game can carry it out. " +
+         "It works in Enhanced and Dramaturge modes only.\n\nIt needs to be accurate, not eloquent: a cheap, fast model does very well.");
 
       /// <summary>The NSFW role.</summary>
       public static readonly SetupLine RoleNsfw = L("RoleNsfw", "The NSFW model writes explicit content when the prose model will not.");
 
       /// <summary>The Background role.</summary>
       public static readonly SetupLine RoleBackground = L("RoleBackground",
-         "The Background model writes summaries and folds old memories. A cheaper model is fine; on a local server, a separate small model keeps the prose model's cache.");
+         "The Background model writes summaries and sums up old memories. A cheaper model is fine.\n\n" +
+         "On a server on your PC, a separate small model here lets the prose model keep its cache (the work it keeps ready between replies).");
 
       /// <summary>The Dramaturge role.</summary>
       public static readonly SetupLine RoleDramaturge = L("RoleDramaturge",
-         "The Dramaturge model directs Dramaturge mode: the inner life, the keeper, the events. The tests favour the PROSE model.");
+         "The Dramaturge model directs Dramaturge mode: the character's inner life, the keeper that checks replies, and the events. In our tests, the PROSE model did best here.");
 
       /// <summary>Name of the Interpret role.</summary>
       public static readonly SetupLine RoleNameInterpret = L("RoleNameInterpret", "Interpret");
@@ -275,13 +278,13 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Hint: the measured interpreter.</summary>
       public static readonly SetupLine InterpretRecommended = L("InterpretRecommended",
-         "Recommended: right on 291 of 296 readings in our bench, about $0.0004 and under a second each.");
+         "Recommended: right on 291 of 296 readings in our tests, about $0.0004 and under a second each.");
 
       /// <summary>Hint: the measured interpreter, on NanoGPT (its cost and speed were measured on OpenRouter).</summary>
-      public static readonly SetupLine InterpretRecommendedNanoGpt = L("InterpretRecommendedNanoGpt", "Recommended: right on 291 of 296 readings in our bench.");
+      public static readonly SetupLine InterpretRecommendedNanoGpt = L("InterpretRecommendedNanoGpt", "Recommended: right on 291 of 296 readings in our tests.");
 
       /// <summary>Whether a local role shares the server.</summary>
-      public static readonly SetupLine RoleServerAsk = L("RoleServerAsk", "The {ROLE} model goes to a local server: the same one as the others ({URL}), or a different one?");
+      public static readonly SetupLine RoleServerAsk = L("RoleServerAsk", "The {ROLE} model runs on a local server: the same one as the others ({URL}), or a different one?");
 
       /// <summary>Choice: the same server.</summary>
       public static readonly SetupLine RoleServerSame = L("RoleServerSame", "The same server");
@@ -290,7 +293,7 @@ namespace CalradiaRemembers.Logic.Setup
       public static readonly SetupLine RoleServerOther = L("RoleServerOther", "A different server");
 
       /// <summary>The role's own server address.</summary>
-      public static readonly SetupLine RoleUrlAsk = L("RoleUrlAsk", "The address of the server for the {ROLE} model, with /v1 at the end.");
+      public static readonly SetupLine RoleUrlAsk = L("RoleUrlAsk", "The address of the server for the {ROLE} model, ending with /v1.");
 
       /// <summary>The role's own server key.</summary>
       public static readonly SetupLine RoleKeyAsk = L("RoleKeyAsk", "The API key for that server, if it needs one (leave the field empty if not).");
@@ -306,55 +309,56 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>The choice of a composition; the next window explains the one picked (Gabriel, 29/11/2026).</summary>
       public static readonly SetupLine CompositionAsk = L("CompositionAsk",
-         "How should each reply be made? Pick a mode: the next window explains its idea and how it works, and you can come back to pick another.\n\n" +
-         "You can also switch it in the chat window.");
+         "How should each reply be made? Pick a mode: the next window explains what you get and how it works, and you can come back and pick another.\n\n" +
+         "You can also switch modes later in the chat window.");
 
       /// <summary>Standard explained.</summary>
       public static readonly SetupLine ModeStandard = L("ModeStandard",
-         "Standard: one voice does everything.\n\nThe idea: the fewest calls, for the lowest cost and the quickest replies. It suits a small or local model best.\n\n" +
+         "Standard: one voice does everything.\n\nWhat you get: the fewest calls to your AI, so the lowest cost and the quickest replies. Best for a small or local model.\n\n" +
          "How it works: for each reply, the PROSE model plays the character and, in the same answer, marks the deeds it does: gold handed over, a promise, leaving the talk. " +
          "The game acts on those marks. One call per reply.\n\n" +
-         "The price: a model that writes a scene and fills in the marks at the same time writes a little less freely, and now and then forgets to mark a deed it described, " +
+         "The price: doing both jobs at once, the model writes a little less freely. Now and then it forgets to mark a deed it described, " +
          "or marks one it only offered.\n\nNext: how hard the model thinks before it replies.");
 
       /// <summary>Enhanced explained.</summary>
       public static readonly SetupLine ModeEnhanced = L("ModeEnhanced",
-         "Enhanced (the default): two minds, each to its own craft.\n\nThe idea: the character's voice is never bent by bookkeeping, and the game acts only on what " +
+         "Enhanced (the default): two minds, each to its own craft.\n\nWhat you get: the character's voice is never bent by bookkeeping, and the game acts only on what " +
          "really happened.\n\nHow it works: the PROSE model only plays the character and writes freely, with nothing to mark. Then the Interpret model, a cheap and fast " +
          "reader, reads that reply and decides what was truly done: was the gold handed over, or only offered? The game acts on that reading alone. Two calls per reply; " +
-         "the second is small.\n\nThe price: a little more cost, and a second or two more per reply than Standard.\n\nNext: how hard the model thinks before it replies.");
+         "the second is small.\n\nThe price: a little more cost, and a second or two longer per reply than Standard.\n\nNext: how hard the model thinks before it replies.");
 
       /// <summary>Dramaturge explained.</summary>
       public static readonly SetupLine ModeDramaturge = L("ModeDramaturge",
-         "Dramaturge (experimental): the scene as a play, with a director.\n\nThe idea: a character who feels before speaking, a scene that holds together, and a story " +
-         "that can move by itself, always from what is true in the game.\n\nHow it works: everything Enhanced does, and with every reply:\n" +
-         "- an inner life: a cheap reader follows what the character feels and wants, what they hide and how close they are to acting on it, and the next reply is written from it;\n" +
-         "- a keeper: before you see a reply, it checks it for a lie, a repeat, a contradiction or an invention, and has it written again once if it finds one;\n" +
-         "- a dramaturge: it may bring a true event of the world into the scene, or close the scene once it has run its course; in a group, a judge decides who speaks next.\n\n" +
-         "The price: two or three cheap calls more per reply, and replies a little slower. It is new: what you see helps it grow.\n\n" +
+         "Dramaturge (experimental): the scene as a play, with a director.\n\nWhat you get: a character who feels before speaking, a scene that holds together, and a story " +
+         "that can move by itself, always from what is true in the game.\n\nHow it works: everything Enhanced does, plus, with every reply:\n" +
+         "- an inner life: a cheap reader follows what the character feels and wants, what they hide and how close they are to acting on it, and the next reply is written from that;\n" +
+         "- a keeper: before you see a reply, it checks it for a lie, a repeat, a contradiction or an invention, and has it rewritten once if it finds one;\n" +
+         "- a dramaturge: it may bring a true event from the world into the scene, or end the scene once it has run its course; in a group, a judge decides who speaks next.\n\n" +
+         "The price: two or three more cheap calls per reply, and slightly slower replies. It is new: what you notice helps it improve.\n\n" +
          "Next: the Dramaturge model, then the scene options that serve this mode, then how hard the model thinks.");
 
       /// <summary>The composed opening scene, asked in Dramaturge mode.</summary>
       public static readonly SetupLine OpeningAsk = L("OpeningAsk",
-         "Composed opening scene. Should every chat open on a scene composed from what the game knows (the place, the hour, the season, how you arrive, what you " +
-         "have just lived through), in place of the game's own opening lines?\n\nOne cheap check more per chat. It needs Characters Set The Scene and Scene Narration: " +
+         "Composed opening scene.\n\nWhen it is on, every chat opens on a scene built from what the game knows (the place, the hour, the season, how you arrive, what you " +
+         "have just lived through), instead of the game's own opening lines.\n\nIt costs one more cheap check per chat. It needs Characters Set The Scene and Scene Narration: " +
          "turning it on turns those on too.");
 
       /// <summary>Lasting memory of meetings, asked in Dramaturge mode.</summary>
       public static readonly SetupLine MeetingsAsk = L("MeetingsAsk",
-         "Lasting memory of meetings. When a chat closes, should one background call (Background model) note what changed in the character toward you, where you " +
-         "stand and what is left unsettled, so the next chat starts from it?\n\nIn the tests it was the largest gain on a second meeting. One call per chat.");
+         "Lasting memory of meetings.\n\nWhen it is on, each time a chat closes the character notes what changed in them toward you, where you stand and what is left " +
+         "unsettled, so your next chat picks up from there.\n\nIn our tests it was the biggest gain when meeting a character a second time.\n\n" +
+         "It costs one background call per chat (Background model).");
 
       /// <summary>Deeper characters, asked in Dramaturge mode.</summary>
       public static readonly SetupLine DepthAsk = L("DepthAsk",
-         "Deeper characters. The first time you talk with a character, should one background call (Background model) give them a voice, a mask, a fear, a limit and " +
-         "a private secret, kept for good?\n\nA character known only from the game's sheet speaks flatter; this gives the inner life something to work with. One call per " +
-         "character, once. It shows from your next talk.");
+         "Deeper characters.\n\nWhen it is on, the first time you talk with a character they get a voice, a mask, a fear, a limit and a private secret, kept for good. " +
+         "It shows from your next talk.\n\nTurn it on if characters sound flat: one known only from the game's sheet gives the inner life little to work with.\n\n" +
+         "It costs one background call per character, only once (Background model).");
 
       /// <summary>Narrative style, asked in Dramaturge mode.</summary>
       public static readonly SetupLine StyleAsk = L("StyleAsk",
-         "Narrative style. Roleplay keeps gestures in *asterisks*, in the first person. Novel writes speech in quotes and gestures as plain third-person prose, like a " +
-         "book.\n\nYou write either way: your *asterisks* stay your acts. Captive scenes keep their own style.");
+         "Narrative style.\n\nRoleplay: gestures in *asterisks*, in the first person.\nNovel: speech in quotes and gestures as plain third-person prose, like a " +
+         "book.\n\nYou can write either way: your *asterisks* still mark your own actions. Captive scenes keep their own style.");
 
       /// <summary>Choice: Roleplay style.</summary>
       public static readonly SetupLine StyleRoleplay = L("StyleRoleplay", "Roleplay (asterisks, first person)");
@@ -372,22 +376,23 @@ namespace CalradiaRemembers.Logic.Setup
       public static readonly SetupLine CompositionEnhanced = L("CompositionEnhanced", "Enhanced (default)");
 
       /// <summary>Hint: Enhanced.</summary>
-      public static readonly SetupLine CompositionEnhancedHint = L("CompositionEnhancedHint", "The prose, then the interpreter: the richest.");
+      public static readonly SetupLine CompositionEnhancedHint = L("CompositionEnhancedHint", "Writes the reply, then checks what was done: the richest.");
 
       /// <summary>Choice: Dramaturge.</summary>
       public static readonly SetupLine CompositionDramaturge = L("CompositionDramaturge", "Dramaturge (experimental)");
 
       /// <summary>Hint: Dramaturge.</summary>
-      public static readonly SetupLine CompositionDramaturgeHint = L("CompositionDramaturgeHint", "Enhanced plus the scene engine: a few calls more per reply.");
+      public static readonly SetupLine CompositionDramaturgeHint = L("CompositionDramaturgeHint", "Enhanced plus the scene engine: a few more calls per reply.");
 
       /// <summary>How hard the prose model thinks.</summary>
       public static readonly SetupLine ReasoningAsk = L("ReasoningAsk",
-         "How hard should the PROSE model think before it replies?\n\nThinking can give finer dialogue, but replies are slower, cost more, are cut off more often and refuse " +
-         "adult content more. Low or Medium is the usual choice. Grok 4 only thinks or not: Low means off there.");
+         "How hard should the PROSE model think before it replies?\n\nSome models can think quietly before they answer. It can give finer dialogue, but replies get slower, " +
+         "cost more, are cut off more often and refuse adult content more often.\n\nLow or Medium is the usual choice. Grok 4 can only think or not: there, Low means off.");
 
       /// <summary>How hard the NSFW model thinks.</summary>
       public static readonly SetupLine NsfwReasoningAsk = L("NsfwReasoningAsk",
-         "And in NSFW scenes? Lower or Off makes a reasoning model far less prone to moralizing refusals, and speeds up scenes.");
+         "And in NSFW scenes? Change it if a model that thinks before answering keeps refusing scenes with a lecture: a lower setting or Off makes that far rarer, " +
+         "and scenes come faster.");
 
       /// <summary>Choice: same as prose.</summary>
       public static readonly SetupLine EffortSameAsProse = L("EffortSameAsProse", "Same as prose (default)");
@@ -448,7 +453,7 @@ namespace CalradiaRemembers.Logic.Setup
       public static readonly SetupLine Written = L("Written", "The settings are written and saved. When you leave this menu, click Done.");
 
       /// <summary>The test offered after the connection guide.</summary>
-      public static readonly SetupLine WrittenTest = L("WrittenTest", "You can test the connection now: it sends a one-word request, a fraction of a cent.");
+      public static readonly SetupLine WrittenTest = L("WrittenTest", "You can test the connection now: it sends a one-word request, which costs a fraction of a cent.");
 
       /// <summary>The settings could not be saved.</summary>
       public static readonly SetupLine WriteFailed = L("WriteFailed", "The settings could not be saved ({REASON}). Nothing was lost: set them by hand in this menu.");

@@ -50,21 +50,22 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Companions and character: the opening window.</summary>
       public static readonly SetupLine CompIntro = L("CompIntro",
-         "This guide goes through your companions (whether they grow restless when neglected, how fast they forgive, how often they ask for a word) " +
-         "and then the characters themselves: how their pride climbs, how they see you, and the hand-authored personalities you can apply.\n\n" +
+         "This guide sets how your companions behave (whether they grow restless when neglected, how fast they forgive, how often they ask " +
+         "for a word), then the characters themselves: how their pride climbs, how they see you, and the hand-written personalities you can " +
+         "apply.\n\n" +
          "Nothing changes until the last window, where you see every change before it is written.");
 
       /// <summary>Companion contentment.</summary>
       public static readonly SetupLine CompCompanionContentment = L("CompCompanionContentment",
-         "With Companion contentment on, a neglected companion grows restless, asks for an audience, and if you keep refusing, eventually leaves by " +
-         "letter, never silently. It also gates the occasional audience a companion asks for when they have found a topic to raise. On by default.\n\n" +
-         "Why turn it off: if you want companions who never leave and never ask. Off disables both entirely.");
+         "A companion you neglect grows restless and asks to speak with you. If you keep refusing, they eventually leave, always by letter, " +
+         "never silently. This switch also allows the occasional talk a companion asks for when they have something to raise. On by default.\n\n" +
+         "Turn it off if you want companions who never leave and never ask. Off stops both.");
 
       /// <summary>Contentment Pacing.</summary>
       public static readonly SetupLine CompContentmentPacing = L("CompContentmentPacing",
-         "Contentment Pacing sets how fast companions get over a grievance: each week their contentment eases back toward its resting point, by a " +
-         "larger step when Forgiving and a smaller one when Exacting. In every setting, a companion left merely idle never leaves you.\n\n" +
-         "Why change it: Forgiving if companions sulk too long for your taste, Exacting if you want slights to linger. Balanced is the default.");
+         "How fast companions get over a grievance. Each week their contentment eases back toward its usual level: by a larger step when " +
+         "Forgiving, a smaller one when Exacting. In every setting, a companion you merely leave idle never leaves you.\n\n" +
+         "Pick Forgiving if companions sulk too long for your taste, Exacting if you want slights to linger. Balanced is the default.");
 
       /// <summary>Contentment Pacing: Forgiving.</summary>
       public static readonly SetupLine CompContentmentPacingForgiving = L("CompContentmentPacingForgiving", "Grievances fade fast.");
@@ -77,10 +78,10 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Companions Asking For A Word.</summary>
       public static readonly SetupLine CompCompanionAudiencePacing = L("CompCompanionAudiencePacing",
-         "Companions Asking For A Word sets how often a travelling companion asks for a private word, in a settlement or on the road. Never switches " +
-         "it off, road and settlement alike. With The World's Initiative on, it sets how much of its turns companions get. These audiences also need " +
-         "Companion contentment on.\n\n" +
-         "Why change it: Often for a livelier company, Rarely or Never if the requests interrupt your play. Occasionally is the shipped feel.");
+         "How often a companion travelling with you asks for a private word, in a settlement or on the road. Never stops it everywhere, road " +
+         "and settlement alike. With The World's Initiative on, it sets how many of The World's Initiative's turns go to companions. These " +
+         "talks also need Companion contentment on.\n\n" +
+         "Pick Often for a livelier company, Rarely or Never if the requests interrupt your play. Occasionally is the shipped feel.");
 
       /// <summary>Companions Asking For A Word: Never.</summary>
       public static readonly SetupLine CompCompanionAudiencePacingNever = L("CompCompanionAudiencePacingNever", "No companion ever asks.");
@@ -96,10 +97,10 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Self-Esteem Climb.</summary>
       public static readonly SetupLine CompSelfEsteemClimb = L("CompSelfEsteemClimb",
-         "Self-Esteem Climb sets how hard a character's pride climbs once already high. At 0 every success counts in full. At 2, half way up a " +
+         "How hard it gets for a character's pride to rise once it is already high. At 0 every success counts in full. At 2, half way up a " +
          "victory counts a quarter, and near the top almost nothing. Higher is harder still.\n\n" +
-         "Why change it: a player found almost everyone in his faction at 100 just by doing chores; a higher value keeps pride rare at the top. " +
-         "2 is the default. Applies immediately.");
+         "Raise it if almost everyone in your faction reaches 100 just from everyday chores: a higher value keeps pride rare at the top. 2 " +
+         "is the default. It applies immediately.");
 
       /// <summary>Self-Esteem Climb: 0.</summary>
       public static readonly SetupLine CompSelfEsteemClimb0 = L("CompSelfEsteemClimb0", "Every success counts in full.");
@@ -112,22 +113,22 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Your Description Replaces The Game's.</summary>
       public static readonly SetupLine CompYourDescriptionReplaces = L("CompYourDescriptionReplaces",
-         "Off by default: your own appearance note (written in the encyclopedia or with cr.appearance) is added after what the game shows of you. " +
-         "On: your note alone is how characters see you.\n\n" +
-         "Why turn it on: for a race or a look the game cannot show. Applies immediately.");
+         "Off by default: your own appearance note (written in the encyclopedia or with cr.appearance) is added after what the game shows of " +
+         "you. On: characters see you only through your note.\n\n" +
+         "Turn it on if you play a race or a look the game cannot show. It applies immediately.");
 
       /// <summary>Use custom traits.</summary>
       public static readonly SetupLine CompUseCustomTraits = L("CompUseCustomTraits",
-         "Use custom traits applies the hand-authored personalities from ModuleData/character_overrides.json, replacing an authored character's five " +
-         "vanilla traits.\n\n" +
-         "Why turn it on: to play those characters with the personalities written in that file instead of the game's traits. Off by default. Edits to the file load " +
-         "on the next campaign, or with cr.reload_lore.");
+         "Gives the characters described in ModuleData/character_overrides.json their hand-written personalities, in place of their five " +
+         "traits from the game.\n\n" +
+         "Turn it on to play those characters with the personalities written in that file instead of the game's traits. Off by default. " +
+         "Changes to the file load on the next campaign, or with cr.reload_lore.");
 
       /// <summary>Custom Folder Path.</summary>
       public static readonly SetupLine CompCustomFolderPath = L("CompCustomFolderPath",
-         "Custom Folder Path is where your edited prompts and styles are read from. Blank means the mod's own ModuleData/Custom. A folder that does " +
-         "not exist is ignored, and the mod's own is used.\n\n" +
-         "Why change it: an absolute path keeps your edits outside the mod, so an update never wipes them (enter the path again after an update). " +
-         "Applies on the next campaign or with cr.reload_lore.");
+         "The folder your edited prompts and styles are read from. Blank means the mod's own ModuleData/Custom. If the folder does not " +
+         "exist, it is ignored and the mod's own is used.\n\n" +
+         "Set a full (absolute) path to keep your edits outside the mod, so an update never wipes them (enter the path again after an " +
+         "update). It applies on the next campaign or with cr.reload_lore.");
    }
 }

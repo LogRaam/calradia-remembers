@@ -46,37 +46,37 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Providers: the opening window.</summary>
       public static readonly SetupLine ProvIntro = L("ProvIntro",
-         "This guide goes through advanced connection settings: which OpenRouter providers serve your model, and how requests are shaped for an " +
-         "OpenAI-Compatible endpoint (a local server, say).\n\n" +
-         "These are advanced. Most players never need them: leave them as they are unless replies are cut, refused, or rejected by your server.\n\n" +
+         "This guide covers advanced connection settings: which OpenRouter providers (the companies that run your model) serve you, and how " +
+         "requests are shaped for an OpenAI-Compatible endpoint (a local server, say).\n\n" +
+         "Most players never need them. Leave them as they are unless replies are cut, refused, or rejected by your server.\n\n" +
          "Nothing changes until the last window, where you see every change before it is written.");
 
       /// <summary>Pin Providers (advanced).</summary>
       public static readonly SetupLine ProvProviderPin = L("ProvProviderPin",
-         "Pin Providers names the OpenRouter providers your model must be served by, separated by commas. Blank (the default) lets OpenRouter choose. " +
-         "It only matters on OpenRouter.\n\n" +
-         "Why change it: some providers censor their own output, cutting replies mid-sentence. Pinning also " +
-         "steadies prompt caching, which lowers cost: unpinned, OpenRouter may switch provider mid-session and the cache is lost. Leave it blank " +
-         "unless you need it.");
+         "The OpenRouter providers your model must be served by, separated by commas. Blank (the default) lets OpenRouter choose. It only " +
+         "matters on OpenRouter.\n\n" +
+         "Change it if replies get cut mid-sentence: some providers censor their own output, and a pin keeps you on the ones you name. A pin " +
+         "also keeps prompt caching (a discount on text the provider has already seen) steady, which lowers cost: unpinned, OpenRouter may switch provider mid-session and the cache is lost.\n\n" +
+         "Leave it blank unless you need it.");
 
       /// <summary>Pin Providers (NSFW).</summary>
       public static readonly SetupLine ProvNsfwProviderPin = L("ProvNsfwProviderPin",
-         "Pin Providers (NSFW) is the same, for explicit scenes only. Blank (the default) reuses the pin above.\n\n" +
-         "Why change it: to route explicit scenes to a different provider from ordinary talk, for example the cheapest routing for chat and an " +
+         "The same, for explicit scenes only. Blank (the default) reuses the pin above.\n\n" +
+         "Change it to send explicit scenes to a different provider than ordinary talk, for example the cheapest routing for chat and an " +
          "uncensored provider for scenes.");
 
       /// <summary>Allow provider fallbacks.</summary>
       public static readonly SetupLine ProvAllowProviderFallbacks = L("ProvAllowProviderFallbacks",
-         "Allow provider fallbacks only matters with providers pinned above. Off (the default) makes the pin a hard rule. On lets OpenRouter fall back " +
-         "to other providers when yours are unavailable.\n\n" +
-         "Why change it: turn it on if your pinned providers are sometimes down and you would rather get a reply from another than none.");
+         "This only matters if you pinned providers above. Off (the default), the pin is a strict rule. On, OpenRouter may fall back to " +
+         "other providers when yours are unavailable.\n\n" +
+         "Turn it on if your pinned providers are sometimes down and you would rather get a reply from another than none.");
 
       /// <summary>Parameter Compatibility.</summary>
       public static readonly SetupLine ProvCustomParameterCompatibility = L("ProvCustomParameterCompatibility",
-         "Parameter Compatibility chooses which sampling parameters are sent to an OpenAI-Compatible endpoint; it does nothing on OpenRouter or NanoGPT. " +
-         "Auto detects OpenAI reasoning models (gpt-5, o1, o3, o4), which reject the classic max_tokens, and sends them max_completion_tokens with no " +
-         "temperature.\n\n" +
-         "Why change it: leave it on Auto unless your endpoint rejects a field. The default is Auto.");
+         "Which settings are sent with each request to an OpenAI-Compatible endpoint; it does nothing on OpenRouter or NanoGPT. Auto spots " +
+         "OpenAI's reasoning models, the ones that think before answering (gpt-5, o1, o3, o4). They refuse the classic max_tokens (the reply " +
+         "length limit), so Auto sends them max_completion_tokens instead, with no temperature (the setting for how varied replies are).\n\n" +
+         "Leave it on Auto unless your endpoint rejects a field. The default is Auto.");
 
       /// <summary>Parameter Compatibility: Auto.</summary>
       public static readonly SetupLine ProvCustomParameterCompatibilityAuto = L("ProvCustomParameterCompatibilityAuto", "(default) Decides from the model's name.");
@@ -89,16 +89,16 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Reasoning Effort.</summary>
       public static readonly SetupLine ProvCustomReasoningEffort = L("ProvCustomReasoningEffort",
-         "Reasoning Effort sends reasoning_effort to a local or OpenAI-compatible endpoint. Default (the default) sends nothing. OpenRouter and NanoGPT " +
-         "use their own reasoning settings instead.\n\n" +
-         "Why change it: set Off if a reasoning model spends the whole reply budget thinking and stalls. Some servers (vLLM) ignore it; Verbose " +
+         "Sends reasoning_effort (how hard a thinking model should think) to a local or OpenAI-compatible endpoint. Default (the default) " +
+         "sends nothing. OpenRouter and NanoGPT use their own reasoning settings instead.\n\n" +
+         "Set Off if a model thinks so long that it uses up the whole reply length and stalls. Some servers (vLLM) ignore it; Verbose " +
          "Logging shows what was sent.");
 
       /// <summary>Reasoning Effort: Default.</summary>
       public static readonly SetupLine ProvCustomReasoningEffortDefault = L("ProvCustomReasoningEffortDefault", "(default) Sends nothing: the server decides.");
 
       /// <summary>Reasoning Effort: Off.</summary>
-      public static readonly SetupLine ProvCustomReasoningEffortOff = L("ProvCustomReasoningEffortOff", "For a reasoning model that thinks until it stalls.");
+      public static readonly SetupLine ProvCustomReasoningEffortOff = L("ProvCustomReasoningEffortOff", "For a model that thinks until it stalls.");
 
       /// <summary>Reasoning Effort: Minimal.</summary>
       public static readonly SetupLine ProvCustomReasoningEffortMinimal = L("ProvCustomReasoningEffortMinimal", "Asks for minimal thinking.");

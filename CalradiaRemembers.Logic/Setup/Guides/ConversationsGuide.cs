@@ -59,16 +59,17 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Conversations: the opening window.</summary>
       public static readonly SetupLine ConvIntro = L("ConvIntro",
-         "This guide goes through how conversations run: how long and in what language characters reply, how a talk opens, the narration around " +
-         "it, who else is in the room, how far back characters remember the words of earlier talks, and the talk after a duel.\n\n" +
-         "These change how characters behave in the chat, and some change how many model calls or prompt tokens a talk costs.\n\n" +
+         "This guide covers how conversations run: how long characters reply and in what language, how a talk opens, the narration " +
+         "around it, who else is in the room, how far back characters remember the words of earlier talks, and the talk after a duel.\n\n" +
+         "These change how characters behave in the chat. Some also change how many calls go to your AI in a talk, or how much text " +
+         "goes with each call (the prompt, measured in tokens, small pieces of words), and so what a talk costs.\n\n" +
          "Nothing changes until the last window, where you see every change before it is written.");
 
       /// <summary>Reply Length.</summary>
       public static readonly SetupLine ConvReplyLength = L("ConvReplyLength",
-         "Reply Length sets how long characters' replies run. It is counted in sentences, not words, so a reply is never cut off mid-way.\n\n" +
-         "Why change it: a player found the replies too long, \"like a novel\". Balanced or Short gives quicker exchanges. Full is the default, the " +
-         "length the mod has always used.");
+         "How long characters' replies are. Length is counted in sentences, not words, so a reply is never cut off halfway.\n\n" +
+         "Change it if replies read too long, like a novel: Balanced or Short gives quicker exchanges. Full is the default, the length " +
+         "the mod has always used.");
 
       /// <summary>Reply Length: Full.</summary>
       public static readonly SetupLine ConvReplyLengthFull = L("ConvReplyLengthFull", "3 to 7 sentences, longer for a story (default).");
@@ -81,36 +82,35 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Reply Language.</summary>
       public static readonly SetupLine ConvReplyLanguage = L("ConvReplyLanguage",
-         "Reply Language decides the language characters write in. Blank uses the game's language; an English game mirrors whatever language " +
-         "you write in.\n\n" +
-         "Why change it: name a language (for example Spanish) to force every reply, letter, memory and the illuminated chronicle into it, no " +
-         "matter what you write. Leave it blank to keep the game's language.");
+         "Left blank, characters write in the game's language; in an English game, they answer in whatever language you write in.\n\n" +
+         "Change it if you want one language whatever you type: name it (for example Spanish), and every reply, letter, memory and the " +
+         "illuminated chronicle uses it. Leave it blank to keep the game's language.");
 
       /// <summary>Characters Set The Scene.</summary>
       public static readonly SetupLine ConvCharactersSetTheScene = L("ConvCharactersSetTheScene",
-         "Characters Set The Scene lets the character open the conversation when you start it: what they were doing and their first words, " +
-         "while you may already type. Off, you get the short greeting alone.\n\n" +
-         "It is on by default, because a conversation that opened cold was reported. Why turn it off: it costs one more model call per " +
-         "conversation.");
+         "When you start a conversation, the character opens it: what they were doing and their first words, while you can already " +
+         "type. Off, you get only the short greeting.\n\n" +
+         "It is on by default, so a conversation does not open cold. Turn it off if you want the short greeting alone.\n\n" +
+         "It costs one extra call to your AI per conversation.");
 
       /// <summary>Scene Narration.</summary>
       public static readonly SetupLine ConvSceneNarration = L("ConvSceneNarration",
-         "Scene Narration adds short purple descriptions of the place, the light and the sounds to conversations. Off, you get the characters' " +
-         "words and gestures alone.\n\n" +
-         "Why turn it off: a player asked how to disable the description of the surroundings. It is on by default. Captive scenes keep their " +
+         "Short purple descriptions of the place, the light and the sounds appear in conversations. Off, you get only the " +
+         "characters' words and gestures.\n\n" +
+         "Turn it off if you would rather not read descriptions of the surroundings. It is on by default. Captive scenes keep their " +
          "narration either way.");
 
       /// <summary>NPCs can end conversations.</summary>
       public static readonly SetupLine ConvNpcCanEndConversation = L("ConvNpcCanEndConversation",
-         "NPCs can end conversations decides what happens when a character says goodbye. On, the default, the chat closes and you click Leave.\n\n" +
-         "Why turn it off: their goodbye then no longer closes the chat, so you can have the last word and close it yourself. Captivity scenes " +
+         "When a character says goodbye, the chat closes and you click Leave. This is on by default.\n\n" +
+         "Turn it off if you want the last word: their goodbye no longer closes the chat, and you close it yourself. Captivity scenes " +
          "keep their own flow either way.");
 
       /// <summary>Witness Density.</summary>
       public static readonly SetupLine ConvWitnessDensity = L("ConvWitnessDensity",
-         "Witness Density sets how many bystanders a conversation gathers. It never touches the companions you bring yourself.\n\n" +
-         "Why change it: players found conversations always crowded with bystanders. Bustling, the default, is the full room as it has always " +
-         "been; the others thin it. Applies on your next conversation.");
+         "How many bystanders join a conversation. It never affects the companions you bring yourself.\n\n" +
+         "Change it if conversations feel too crowded: Bustling, the default, fills the room as it always has; the others thin it out. " +
+         "It applies from your next conversation.");
 
       /// <summary>Witness Density: Sparse.</summary>
       public static readonly SetupLine ConvWitnessDensitySparse = L("ConvWitnessDensitySparse", "Thins the room fast.");
@@ -126,10 +126,10 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>NPC Cross-Talk.</summary>
       public static readonly SetupLine ConvNpcCrossTalkRounds = L("ConvNpcCrossTalkRounds",
-         "NPC Cross-Talk sets how many times characters may talk amongst themselves, one reacting to another, before the turn comes back to " +
-         "you, in a scene with witnesses.\n\n" +
-         "Why change it: a player found that several characters kept talking to each other for a long stretch before he could get a word in. " +
-         "Lower it to speak sooner; 0 lets only the character you spoke to reply. 2 is the default. Applies on your next message.");
+         "In a scene with witnesses, characters may talk among themselves, one reacting to another, before it is your turn again. " +
+         "This sets how many times.\n\n" +
+         "Change it if characters keep talking to each other too long before you can get a word in: lower it to speak sooner. 0 lets " +
+         "only the character you spoke to reply. 2 is the default. It applies from your next message.");
 
       /// <summary>NPC Cross-Talk: 0.</summary>
       public static readonly SetupLine ConvNpcCrossTalkRounds0 = L("ConvNpcCrossTalkRounds0", "Off: only the character you spoke to replies.");
@@ -145,22 +145,23 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Ask Which Companions Come Along.</summary>
       public static readonly SetupLine ConvAskCompanionsAtStart = L("ConvAskCompanionsAtStart",
-         "Ask Which Companions Come Along decides whether each conversation first asks which companions join it. Off, the default, a " +
-         "conversation opens with whoever is truly there; you bring a companion, a lord riding with you or a prisoner in with the Invite button.\n\n" +
-         "Why turn it on: to have the old question back, as before 2.7.5, instead of using the Invite button.");
+         "Off, the default: a conversation opens with whoever is really there, and you bring in a companion, a lord riding with you " +
+         "or a prisoner with the Invite button. On: each conversation first asks which companions join it.\n\n" +
+         "Turn it on if you want the old question back, as before 2.7.5, instead of using the Invite button.");
 
       /// <summary>Long Memory.</summary>
       public static readonly SetupLine ConvLongMemory = L("ConvLongMemory",
-         "Long Memory lets a character, before each reply, recall the exact words of earlier talks they were present for, when they bear on " +
-         "what is said now. It works with the Full prompt only.\n\n" +
-         "Why turn it on: so characters can bring back what was really said in earlier talks. It costs prompt tokens on every reply (the budget " +
-         "comes next). Off by default; the story is kept either way, this decides only what is sent.");
+         "Before each reply, a character can recall the exact words of earlier talks they were present for, when those words matter " +
+         "to what is said now. It works with the Full prompt only.\n\n" +
+         "Turn it on if you want characters to bring back what was really said in earlier talks. It adds to the text sent with every " +
+         "reply, so each reply costs more tokens (the next setting sets the limit). Off by default; the story is kept either way, this " +
+         "only decides what is sent.");
 
       /// <summary>Long Memory Budget (characters).</summary>
       public static readonly SetupLine ConvLongMemoryBudget = L("ConvLongMemoryBudget",
-         "Long Memory Budget sets how many characters of earlier words a reply may recall, at most.\n\n" +
-         "Why change it: a larger budget lets more earlier words reach the character, a smaller one costs fewer tokens. 4000, the default, is " +
-         "about 1,000 tokens per reply.");
+         "The most earlier words one reply may recall, counted in characters of text.\n\n" +
+         "Change it if characters should recall more of what was said (raise it) or replies cost too much (lower it). 4000, the default, " +
+         "is about 1,000 tokens per reply.");
 
       /// <summary>Long Memory Budget: 2000.</summary>
       public static readonly SetupLine ConvLongMemoryBudget2000 = L("ConvLongMemoryBudget2000", "About 500 tokens per reply, at most.");
@@ -173,8 +174,8 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Post-duel conversation.</summary>
       public static readonly SetupLine ConvEnablePostDuelConversation = L("ConvEnablePostDuelConversation",
-         "Post-duel conversation reopens the conversation after a duel and resumes what led to it. The loser concedes (a beaten character of " +
-         "honour may grant a favour you ask); the victor says what they now expect.\n\n" +
-         "It is on by default. Why turn it off: then only the duel's consequences apply, with no talk afterwards.");
+         "After a duel, the conversation reopens and picks up what led to it. The loser gives in (a beaten character of honour may " +
+         "grant a favour you ask), and the winner says what they now expect.\n\n" +
+         "It is on by default. Turn it off if you want only the duel's consequences, with no talk afterwards.");
    }
 }

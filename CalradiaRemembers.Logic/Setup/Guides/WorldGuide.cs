@@ -66,16 +66,16 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Lords and the world: the opening window.</summary>
       public static readonly SetupLine WorldIntro = L("WorldIntro",
-         "This guide goes through how the world's lords come to you and what they do on their own: lords riding out to meet you, news, edicts, " +
-         "the realms' strategy, raids, legends, hidden affairs, soldiers in battle, the council and quest rewards.\n\n" +
+         "This guide covers how the world's lords come to you and what they do on their own: lords riding out to meet you, news, " +
+         "edicts, the realms' strategy, raids, legends, hidden affairs, soldiers in battle, the council and quest rewards.\n\n" +
          "Nothing changes until the last window, where you see every change before it is written.");
 
       /// <summary>Lords Approaching You.</summary>
       public static readonly SetupLine WorldInterceptionPacing = L("WorldInterceptionPacing",
-         "Lords Approaching You sets how often a lord rides out to have a word with you on the road. It moves two things together: the daily chance " +
-         "that a lord sets out, and how long the same lord waits before wanting another word. Never switches it off entirely.\n\n" +
-         "Why change it: some evenings you want lords to start conversations, other evenings you do not want to be stopped. Occasionally is the " +
-         "shipped feel. With The World's Initiative on, it sets how much of its turns lords get.");
+         "How often a lord rides out to talk with you on the road. It sets two things together: the daily chance that a lord sets " +
+         "out, and how long the same lord waits before wanting another word. Never switches it off entirely.\n\n" +
+         "Change it if you are stopped too often, or would like lords to start conversations more. Occasionally is the default. With The " +
+         "World's Initiative on, it also sets how many of its turns go to lords.");
 
       /// <summary>Lords Approaching You: Never.</summary>
       public static readonly SetupLine WorldInterceptionPacingNever = L("WorldInterceptionPacingNever", "No lord rides out to you; the road is yours.");
@@ -92,105 +92,109 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Lords Hold Their Course.</summary>
       public static readonly SetupLine WorldLordsHoldTheirCourse = L("WorldLordsHoldTheirCourse",
-         "Lords Hold Their Course decides what a lord riding out to speak with you does on the way. On: he holds his course until he reaches you, " +
-         "or gives up after a few days. Off: as before 2.6.8, he may turn back to his own affairs and lose interest quickly.\n\n" +
-         "Why change it: players asked for both. One wanted lords to keep coming once they set out; another liked the old way, where they gave up " +
-         "quickly. It is on by default and applies to the next chase.");
+         "What a lord does on his way to speak with you. On: he keeps riding toward you until he reaches you, or gives up after a " +
+         "few days. Off: as before 2.6.8, he may turn back to his own affairs and lose interest quickly.\n\n" +
+         "Change it if lords give up too easily (keep it on), or if you prefer the old way where they gave up quickly (turn it off). It " +
+         "is on by default and applies to the next chase.");
 
       /// <summary>NPCs Raise World News.</summary>
       public static readonly SetupLine WorldNpcsRaiseWorldNews = L("WorldNpcsRaiseWorldNews",
-         "NPCs Raise World News decides whether a character may stop you to ask what you make of distant news that does not involve you. Off: an NPC " +
-         "approaches you only about something between the two of you. Their own deeds and yours are always allowed either way.\n\n" +
-         "It is off by default because three players found these stops tiresome: most such characters had nothing of their own to say, and " +
-         "declining them wasted play time. Why turn it on: if you want the world's news talked about.");
+         "On: a character may stop you to ask what you make of distant news that does not involve you. Off: they approach you only " +
+         "about something between the two of you. Talk of their own deeds and yours is allowed either way.\n\n" +
+         "Turn it on if you want the world's news talked about. It is off by default because these stops grew tiresome: most such " +
+         "characters had nothing of their own to say, and turning them down wasted play time.");
 
       /// <summary>Lords can ride in your party.</summary>
       public static readonly SetupLine WorldEnableRideWithMe = L("WorldEnableRideWithMe",
-         "Lords can ride in your party lets an idle lord or lady of another clan agree to ride in your party for a time, keeping their own house.\n\n" +
-         "It is on by default. Why turn it off: if you want only the escort, where their own party rides alongside yours. The console command " +
+         "An idle lord or lady of another clan can agree to ride in your party for a while, keeping their own house.\n\n" +
+         "It is on by default. Turn it off if you want only the escort, where their own party rides alongside yours. The console command " +
          "cr.retainer enable overrides it for the session.");
 
       /// <summary>Characters can add news to the world.</summary>
       public static readonly SetupLine WorldEnableNpcWorldClaims = L("WorldEnableNpcWorldClaims",
-         "Characters can add news to the world decides what happens to something a character invents in conversation. Off: it stays in that " +
-         "conversation. On: a blight, brigands, a death or an omen they mention can become a real rumour that others may hear. Never numbers, " +
-         "money, or who holds what: the game owns those.\n\n" +
-         "Why turn it on: to let what characters say spread through the world. It is off by default.");
+         "Characters sometimes invent things in conversation. Off: what they invent stays in that conversation. On: a blight, " +
+         "brigands, a death or an omen they mention can become a real rumour that others may hear. Never numbers, money, or who " +
+         "holds what: the game owns those.\n\n" +
+         "Turn it on if you want what characters say to spread through the world. It is off by default.");
 
       /// <summary>Edicts of the world's lords.</summary>
       public static readonly SetupLine WorldEnableNpcEdicts = L("WorldEnableNpcEdicts",
-         "Edicts of the world's lords lets the lords decree edicts on their own towns, and rulers on their realms, to answer a sore need such as " +
-         "hunger, unrest or lawlessness. You hear of them as realm news.\n\n" +
-         "Why turn it on: for a world whose lords act on their troubles. It is off by default, as it was in its first build. Your own edicts work " +
-         "either way.");
+         "Lords decree edicts on their own towns, and rulers on their realms, to answer a sore need such as hunger, unrest or " +
+         "lawlessness. You hear of them as realm news.\n\n" +
+         "Turn it on for a world whose lords act on their troubles. It is off by default, as it was in its first version. Your own " +
+         "edicts work either way.");
 
       /// <summary>Lords play the realm's strategy.</summary>
       public static readonly SetupLine WorldEnableLordStrategy = L("WorldEnableLordStrategy",
-         "Lords play the realm's strategy: when one realm grows far too strong, lords of the other realms put war, peace, alliances and calls to " +
-         "arms against it to their realm's vote, and plot against houses grown too strong, yours included.\n\n" +
-         "Why turn it on: for lords who act on their house's and realm's ambition. Know that your own house can become their target. It is off by " +
-         "default, as it was in its first build.");
+         "When one realm grows far too strong, lords of the other realms put war, peace, alliances and calls to arms against it to " +
+         "their realm's vote. They also plot against houses grown too strong, yours included.\n\n" +
+         "Turn it on for lords who act on their house's and realm's ambition, knowing your own house can become their target. It is off " +
+         "by default, as it was in its first version.");
 
       /// <summary>Friends May Spare Your Villages.</summary>
       public static readonly SetupLine WorldRaidRestraint = L("WorldRaidRestraint",
-         "Friends May Spare Your Villages: when a war sets a friend or relative against you, they draw once. The closer they are, the likelier they " +
-         "leave your villages alone.\n\n" +
-         "It is on by default. Why turn it off: if you want every lord to raid as in the base game.");
+         "When a war sets a friend or relative against you, chance decides once whether they spare you: the closer they are to you, " +
+         "the likelier they leave your villages alone.\n\n" +
+         "It is on by default. Turn it off if you want every lord to raid as in the base game.");
 
       /// <summary>Legends.</summary>
       public static readonly SetupLine WorldLegends = L("WorldLegends",
-         "Legends: a battle won against the odds, a siege held or a last stand can become a legend that characters tell in their own way, yours " +
-         "included. At most one a season, your own excepted.\n\n" +
-         "It is on by default. Why turn it off: if you want no new legend, and none told.");
+         "A battle won against the odds, a siege held or a last stand can become a legend that characters tell in their own way, " +
+         "yours included. At most one a season, not counting your own.\n\n" +
+         "It is on by default. Turn it off if you want no new legends, and none told.");
 
       /// <summary>Hidden Affairs Among Lords.</summary>
       public static readonly SetupLine WorldHiddenAffairs = L("WorldHiddenAffairs",
-         "Hidden Affairs Among Lords: now and then a married lord takes a hidden lover, a handful at most. Send a companion to spy on a lord to find " +
-         "out. A found affair can be used or told.\n\n" +
-         "It is on by default, and never happens with adult content Off. Why turn it off: if you want no new affair in your world.");
+         "Now and then a married lord takes a secret lover, a handful at most. Send a companion to spy on a lord to find out. A " +
+         "discovered affair can be used or told to others.\n\n" +
+         "It is on by default, and never happens with adult content Off. Turn it off if you want no new affairs in your world.");
 
       /// <summary>Women In The Ranks.</summary>
       public static readonly SetupLine WorldWomenInRanks = L("WorldWomenInRanks",
-         "Women In The Ranks makes some soldiers in battle women: a quarter in Sturgia, Battania and the Khuzait, a tenth among the Nords and the " +
+         "Some soldiers in battle are women: a quarter in Sturgia, Battania and the Khuzait, a tenth among the Nords and the " +
          "Southern Empire, none elsewhere. The shares are in women_in_ranks.json.\n\n" +
-         "It is on by default. Why turn it off: if another mod already does this.");
+         "It is on by default. Turn it off if another mod already does this.");
 
       /// <summary>Enable Council.</summary>
       public static readonly SetupLine WorldEnableCouncil = L("WorldEnableCouncil",
-         "Enable Council lets you convene a council of companions, kin, clan lords or a war council, from a town, castle or village menu, and from " +
-         "a button on the campaign map while on land.\n\n" +
-         "It is on by default. Why turn it off: to hide those entry points if you do not use councils. The console can still open one.");
+         "You can call a council of companions, kin, clan lords, or a war council, from a town, castle or village menu, and from a " +
+         "button on the campaign map while on land.\n\n" +
+         "It is on by default. Turn it off to hide those entry points if you do not use councils. The console can still open one.");
 
       /// <summary>Council Voices.</summary>
       public static readonly SetupLine WorldCouncilVoices = L("WorldCouncilVoices",
-         "Council Voices sets how a new council is voiced; you can flip it in the council window. One call for the table keeps the scene cohesive, " +
-         "but voices the others from little more than a name. One call per member gives each their real memory and regard, at a round-trip " +
-         "apiece.\n\n" +
-         "Why change it: one call per member for truer voices, at more model calls and more waiting. One call for the table is the default.");
+         "How a new council speaks; you can switch it in the council window. One call for the table keeps the scene flowing " +
+         "together, but the other members speak from little more than their name. One call per member gives each one their real " +
+         "memories and regard, with one call to your AI each.\n\n" +
+         "Change it if council members sound too alike: one call per member gives truer voices, but more calls and more waiting. One " +
+         "call for the table is the default.");
 
       /// <summary>Council Voices: one call for the table.</summary>
-      public static readonly SetupLine WorldCouncilVoicesTable = L("WorldCouncilVoicesTable", "A cohesive scene in one call (default).");
+      public static readonly SetupLine WorldCouncilVoicesTable = L("WorldCouncilVoicesTable",
+         "One call, a scene that flows together (default).");
 
       /// <summary>Council Voices: one call per member.</summary>
-      public static readonly SetupLine WorldCouncilVoicesMember = L("WorldCouncilVoicesMember", "Each member's real memory and regard, one call each.");
+      public static readonly SetupLine WorldCouncilVoicesMember = L("WorldCouncilVoicesMember",
+         "Each member's real memories and regard, one call each.");
 
       /// <summary>Strategic Assessment (AI).</summary>
       public static readonly SetupLine WorldEnableStrategicAssessment = L("WorldEnableStrategicAssessment",
-         "Strategic Assessment (AI) is the counsel shown in the Balance of Power window. On: it is written by your highest-Tactics companion, or a " +
-         "warband soldier if you have none, and the sharper their Tactics the better the counsel.\n\n" +
-         "It is on by default. Why turn it off: to get a plain summary with no AI call. You also get the plain summary when you are alone.");
+         "The advice shown in the Balance of Power window. On: your companion with the best Tactics writes it, or a soldier of your " +
+         "warband if you have no companion, and the better their Tactics, the better the advice.\n\n" +
+         "It is on by default. Turn it off for a plain summary with no call to your AI. You also get the plain summary when you are " +
+         "alone.");
 
       /// <summary>Authored Quests (experimental).</summary>
       public static readonly SetupLine WorldAuthoredQuests = L("WorldAuthoredQuests",
-         "Authored Quests lets characters ask your help with a written tale: a quest in several stages, like the wolf of the wood.\n\n" +
-         "It is experimental and off by default. Why turn it on: to be offered these tales. Turned off, no new tale is offered; one under way goes " +
-         "on, and cr.story_abandon sets it aside.");
+         "Characters can ask your help with a written tale: a quest in several stages, like the wolf of the wood.\n\n" +
+         "It is experimental and off by default. Turn it on to be offered these tales. Turned off, no new tale is offered; one already " +
+         "under way goes on, and the console command cr.story_abandon sets it aside.");
 
       /// <summary>Allow Fief And Marriage Quest Rewards.</summary>
       public static readonly SetupLine WorldAllowFiefAndMarriageQuestRewards = L("WorldAllowFiefAndMarriageQuestRewards",
-         "Allow Fief And Marriage Quest Rewards lets a lord promise one of their own fiefs, or a marriage into their house, as a quest reward, " +
-         "delivered when you complete it.\n\n" +
-         "Off by default, lords never offer a fief or a marriage as the price of a task. Why turn it on: if you want such rewards; the promise is " +
-         "then checked when given and again at payout, and delivered for real or honestly scaled down.");
+         "A lord can promise one of their own fiefs, or a marriage into their house, as a quest reward, given when you complete the " +
+         "quest.\n\n" +
+         "Off by default: lords never offer a fief or a marriage as payment for a task. Turn it on if you want such rewards. The promise " +
+         "is then checked when made and again when paid, and either given for real or honestly scaled down.");
    }
 }
