@@ -131,6 +131,9 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>False on the first step: its second button quits.</summary>
       public bool CanGoBack { get; init; }
+
+      /// <summary>A picture shown above the text (a file in the module's GUI/Images), or null.</summary>
+      public string Image { get; init; }
    }
 
    /// <summary>A guide in progress: what the menu holds, the draft, and the way here.</summary>
@@ -274,7 +277,10 @@ namespace CalradiaRemembers.Logic.Setup
                   C("Dramaturge", P(SetupText.CompositionDramaturge), P(SetupText.CompositionDramaturgeHint))
                }, d[SetupField.Composition]));
             case ModeStep:
-               return Info(id, back, P(ModeExplained(d[SetupField.Composition])));
+               // A drawing of who does what in the mode picked (Gabriel, 29/11/2026: "des images pour aider le joueur a comprendre?
+               // Comme par exemple si on explique comment le mode Enhanced fonctionne").
+               return new SetupStep {Id = id, Kind = SetupStepKind.Info, Body = new[] {P(ModeExplained(d[SetupField.Composition]))}, CanGoBack = back,
+                                     Image = ModeImage(d[SetupField.Composition])};
             case OpeningStep:
                return Switch(id, back, SetupText.OpeningAsk, d[SetupField.ComposedOpening]);
             case MeetingsStep:
@@ -747,6 +753,12 @@ namespace CalradiaRemembers.Logic.Setup
       // A yes/no setting: On and Off, the one the menu holds marked.
       private static SetupStep Switch(string id, bool back, SetupLine ask, string current)
          => Choice(id, back, new[] {P(ask)}, Mark(new List<SetupChoice> {C("on", P(SetupText.On), null), C("off", P(SetupText.Off), null)}, current == "true" ? "on" : "off"));
+
+      /// <summary>The drawing of a composition, by its menu value.</summary>
+      public static string ModeImage(string composition)
+         => string.Equals(composition, "Standard", StringComparison.OrdinalIgnoreCase) ? "cr_wizard_mode_standard.png"
+            : string.Equals(composition, "Dramaturge", StringComparison.OrdinalIgnoreCase) ? "cr_wizard_mode_dramaturge.png"
+            : "cr_wizard_mode_enhanced.png";
 
       private static SetupLine ModeExplained(string composition)
          => string.Equals(composition, "Standard", StringComparison.OrdinalIgnoreCase) ? SetupText.ModeStandard

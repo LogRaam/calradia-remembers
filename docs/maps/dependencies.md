@@ -196,8 +196,8 @@ Used by the most: `CalradiaRemembers.Logic` (80), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Missions` | 26 | 10 |
 | `CalradiaRemembers.Nemesis` | 12 | 8 |
 | `CalradiaRemembers.OpenPartnerLover` | 10 | 2 |
-| `CalradiaRemembers.Paths` | 0 | 13 |
-| `CalradiaRemembers.Portraits` | 6 | 8 |
+| `CalradiaRemembers.Paths` | 0 | 14 |
+| `CalradiaRemembers.Portraits` | 6 | 9 |
 | `CalradiaRemembers.Quests` | 37 | 11 |
 | `CalradiaRemembers.RealmTidings` | 9 | 2 |
 | `CalradiaRemembers.Rescue` | 10 | 2 |
@@ -213,7 +213,7 @@ Used by the most: `CalradiaRemembers.Logic` (80), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Styles` | 5 | 5 |
 | `CalradiaRemembers.Tournaments` | 13 | 3 |
 | `CalradiaRemembers.Travel` | 2 | 8 |
-| `CalradiaRemembers.UI` | 4 | 7 |
+| `CalradiaRemembers.UI` | 6 | 7 |
 | `CalradiaRemembers.UI.Spike` | 2 | 1 |
 | `CalradiaRemembers.Verbs` | 28 | 8 |
 | `CalradiaRemembers.Video` | 2 | 3 |
@@ -1232,12 +1232,12 @@ files first: a side resting on ONE file is one file away from untangling the pai
 ### CalradiaRemembers.Paths
 
 - uses: nothing
-- used by: `CalradiaRemembers`, `CalradiaRemembers.Assemblies`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Chronicle`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Letters`, `CalradiaRemembers.Map`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Portraits`, `CalradiaRemembers.Quests`, `CalradiaRemembers.Scenarios`, `CalradiaRemembers.Styles`, `CalradiaRemembers.WorldAlmanac`
+- used by: `CalradiaRemembers`, `CalradiaRemembers.Assemblies`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Chronicle`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Letters`, `CalradiaRemembers.Map`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Portraits`, `CalradiaRemembers.Quests`, `CalradiaRemembers.Scenarios`, `CalradiaRemembers.Styles`, `CalradiaRemembers.UI`, `CalradiaRemembers.WorldAlmanac`
 
 ### CalradiaRemembers.Portraits
 
 - uses: `CalradiaRemembers.Foundation`, `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Chat`, `CalradiaRemembers.Logic.Diagnostics`, `CalradiaRemembers.Logic.Hashing`, `CalradiaRemembers.Paths`
-- used by: `CalradiaRemembers`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Letters`, `CalradiaRemembers.Lore`, `CalradiaRemembers.Map`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.WorldAlmanac`
+- used by: `CalradiaRemembers`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Letters`, `CalradiaRemembers.Lore`, `CalradiaRemembers.Map`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.UI`, `CalradiaRemembers.WorldAlmanac`
 
 ### CalradiaRemembers.Quests
 
@@ -1316,7 +1316,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 
 ### CalradiaRemembers.UI
 
-- uses: `CalradiaRemembers.Foundation`, `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Providers`, `CalradiaRemembers.Logic.Setup`
+- uses: `CalradiaRemembers.Foundation`, `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Providers`, `CalradiaRemembers.Logic.Setup`, `CalradiaRemembers.Paths`, `CalradiaRemembers.Portraits`
 - used by: `CalradiaRemembers`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.GameState`, `CalradiaRemembers.Letters`, `CalradiaRemembers.UI.Spike`, `CalradiaRemembers.WorldAlmanac`
 
 ### CalradiaRemembers.UI.Spike

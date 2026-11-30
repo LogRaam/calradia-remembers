@@ -7860,6 +7860,10 @@ namespace CalradiaRemembers.Diagnostics
             t.Expect("theThemeButtonsOpenAGuide", CrSettings.ThemeGuide != null, true);
             // STAKE (Gabriel, 29/11/2026: "notre propre fenetre"): the guides' choice windows open in the mod's wider window.
             System.Reflection.MethodBase popup = UI.WizardPopupPatch.TargetMethod();
+            System.Reflection.MethodBase textPopup = UI.WizardInfoPopupPatch.TargetMethod();
+            t.Expect("theWideTextWindowIsPatched", textPopup != null && HarmonyLib.Harmony.GetPatchInfo(textPopup)?.Prefixes.Any(p => p.PatchMethod.DeclaringType == typeof(UI.WizardInfoPopupPatch)) == true, true);
+            // STAKE (Gabriel, 29/11/2026: images to understand the modes): each mode's drawing is deployed beside the module.
+            t.Expect("theModeDrawingsAreDeployed", new[] {"Standard", "Enhanced", "Dramaturge"}.All(m => File.Exists(Path.Combine(Paths.ModulePaths.Root, "GUI", "Images", Logic.Setup.SetupFlow.ModeImage(m)))), true);
             t.Expect("theWideGuideWindowIsPatched", popup != null && HarmonyLib.Harmony.GetPatchInfo(popup)?.Prefixes.Any(p => p.PatchMethod.DeclaringType == typeof(UI.WizardPopupPatch)) == true, true);
             t.Expect("everyGuidedSettingExists", Logic.Setup.OptionGuides.All.SelectMany(g => g.Options).All(o => typeof(CrSettings).GetProperty(o.Property) != null), true);
             Logic.Setup.OptionGuide diagnostics = Logic.Setup.OptionGuides.Diagnostics;

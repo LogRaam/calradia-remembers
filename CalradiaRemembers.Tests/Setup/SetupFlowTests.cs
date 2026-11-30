@@ -190,6 +190,21 @@ namespace CalradiaRemembers.Tests.Setup
          step.Body.Select(b => b.English).Single().Should().Contain(words);
       }
 
+      // STAKE (Gabriel, 29/11/2026: "des images pour aider le joueur a comprendre? Comme par exemple si on explique comment le mode
+      // Enhanced fonctionne"): the window explaining a mode shows the drawing of that mode, and the drawing ships with the mod.
+      [TestCase("Standard", "cr_wizard_mode_standard.png")]
+      [TestCase("Enhanced", "cr_wizard_mode_enhanced.png")]
+      [TestCase("Dramaturge", "cr_wizard_mode_dramaturge.png")]
+      public void GIVEN_the_chat_guide_WHEN_a_mode_is_explained_THEN_its_drawing_is_shown_and_ships(string mode, string file)
+      {
+         SetupSession s = Started(SetupGuide.Chat);
+         Walk(s, ("chat.intro", ""), ("chat.composition", mode));
+
+         SetupFlow.Describe(s).Image.Should().Be(file);
+         if (!CalradiaRemembers.Tests.Maps.SourceTree.IsReachable) Assert.Ignore("The source tree is not reachable from here.");
+         System.IO.File.Exists(System.IO.Path.Combine(CalradiaRemembers.Tests.Maps.SourceTree.ModRepo!, "CalradiaRemembers", "GUI", "Images", file)).Should().BeTrue();
+      }
+
       // STAKE (Gabriel, 29/11/2026: options "selon le mode"): Dramaturge mode asks the scene options that serve it; Standard does not
       // burden a player who chose the cheapest mode with them.
       [Test]

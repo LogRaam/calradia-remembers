@@ -268,8 +268,10 @@ namespace CalradiaRemembers.UI
             switch (step.Kind)
             {
                case SetupStepKind.Info:
-                  InformationManager.ShowInquiry(new InquiryData(title, body, true, true, Tr(SetupText.Next), second,
-                                                                 () => Step(run, () => run.Answer("")), secondAction));
+                  // The wider window of the mod's own, with the step's picture above the text when it has one (WizardInfoPopupPatch).
+                  CrWizardImageWidget.Current = step.Image == null ? null : System.IO.Path.Combine(Paths.ModulePaths.Root, "GUI", "Images", step.Image);
+                  InformationManager.ShowInquiry(WizardInfoPopupPatch.Mark(new InquiryData(title, body, true, true, Tr(SetupText.Next), second,
+                                                                                           () => Step(run, () => run.Answer("")), secondAction)));
                   break;
                case SetupStepKind.Choice:
                   List<InquiryElement> elements = step.Choices.Select(ch => new InquiryElement(

@@ -6,7 +6,7 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 705 types in 66 namespaces, 4 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 707 types in 66 namespaces, 4 without a summary
 - **Logic (pure, `CalradiaRemembers.Logic`)**: 1858 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 307 types in 17 namespaces, 9 without a summary
 
@@ -940,7 +940,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `TransientPartyRegistry` | public class | Tracks the mod's transient parties, despawns them before a save, and reports a true loss to their owner. |
 | `TravelingParty` | public static class | Low-level, stateless helpers for a visible, fast, defeatable travelling party — the mechanics behind the letter courier, now shared with the companion news-errand. |
 
-### CalradiaRemembers.UI (8)
+### CalradiaRemembers.UI (10)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -948,9 +948,11 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `CrPanelScreen` | internal class | Generic pushed-screen host for a single CR panel prefab. |
 | `CrPanelState` | internal class | Carries one panel's hosting payload (prefab, data source, layer sizing) across the push. |
 | `CrPanelStateScreen` | internal class | The screen the engine builds for a pushed CrPanelState. |
+| `CrWizardImageWidget` | public class | Shows the picture the setup guide named for the window being opened, or hides. |
 | `MapNavigationInputGuard` | public static class | Harmony guard that skips MapScreen.TickNavigationInput while a CR panel owns the screen, so map hotkeys cannot fire under the letter book or the Balance of Power panel. |
 | `SettlementVisualTickGuard` | public static class | Harmony guard that skips SettlementVisualManager.OnTick while any CR panel owns the screen, so the vanilla siege-visual tick cannot crash natively under a pushed panel. |
 | `SetupWizard` | internal static class | Shows a setup guide step by step and writes its answers into the settings at the end. |
+| `WizardInfoPopupPatch` | public static class | Shows the setup guides' text windows (an explanation, and the picture CrWizardImageWidget names) in a wider window of the mod's own, the same way WizardPopupPatch does for their choice windows: GauntletQueryManager.Creat... |
 | `WizardPopupPatch` | public static class | Shows the setup guides' choice windows in a wider window of the mod's own. |
 
 ### CalradiaRemembers.UI.Spike (5)
