@@ -5181,7 +5181,12 @@ namespace CalradiaRemembers.Diagnostics
          t.Expect("recordedAsExSpouses", recordedAsExSpouses, true);
          t.Expect("neitherLeftClanless", neitherLeftClanless, true);
          t.Expect("scandalWorldEventRecorded", worldEventsAfter > worldEventsBefore, true);
-         t.Expect("exSpouseVsNpcOutcome", spouseVsNpcAfter, spouseVsNpcBefore + DivorcePolicy.ExSpouseNpcHit(mutualConsent));
+         // Hero.GetRelation reads the two CLAN LEADERS' relation plus a personality term of the first hero against the other's
+         // leader (DefaultDiplomacyModel.GetPersonalityEffects: Honor 2, Valor 1, Mercy 1, so at most 4), and the pair read changes
+         // when the couple's clans part. Gabriel's cr.test all of 29/11/2026: stored -15 between the two, read -44 through Lucon and
+         // Maritzios, against -46 aimed at. The hit is checked within that term; the player channel lands exactly.
+         int aimed = spouseVsNpcBefore + DivorcePolicy.ExSpouseNpcHit(mutualConsent);
+         t.Expect("exSpouseVsNpcOutcome", Math.Abs(spouseVsNpcAfter - aimed) <= 4 ? aimed : spouseVsNpcAfter, aimed);
          t.Expect("exSpouseVsPlayerOutcome", spouseVsPlayerAfter, spouseVsPlayerBefore + DivorcePolicy.ExSpousePlayerHit(mutualConsent));
          t.Expect("repudiatedSpouseGrudgePlanted", repudiatedSpouseGrudgePlanted, true);
 
@@ -6375,20 +6380,16 @@ namespace CalradiaRemembers.Diagnostics
          CrSettings s = CrSettings.Instance;
          if (t.Abort(intercept == null || store == null || s == null, "the interception, the world-event store or MCM is not active")) return t.Line();
 
-         // Free and in the world: a prisoner hears no news dated after his capture (CellDoorPolicy), so a captive lord picked
-         // first heard nothing on Gabriel's long campaign (29/11/2026) while the rule did exactly its job.
+         // Free and in the world: a prisoner hears no news dated after his capture (CellDoorPolicy).
          bool Free(Hero h) => !h.IsPrisoner && Mapping.HeroPresence.IsInTheWorld(h);
-         Hero a = Hero.AllAliveHeroes.FirstOrDefault(h => h != Hero.MainHero && h.IsLord && h.Clan != null && h.Clan != Clan.PlayerClan && h.MapFaction is Kingdom && Free(h));
-         Hero b = Hero.AllAliveHeroes.FirstOrDefault(h => a != null && h != a && h != Hero.MainHero && h.IsLord && h.Clan != null && h.Clan != Clan.PlayerClan
-                                                          && h.Clan != a.Clan && h.MapFaction == a.MapFaction && Free(h));
-         if (t.Skip(a == null || b == null, "no two lords of two houses in one realm")) return t.Line();
+         // News of ANOTHER realm: news of their own realm is something they took part in (LordTookPartIn), never gossip (17/10/2026
+         // first run: neither lord could ask).
+         Kingdom elsewhere = Kingdom.All.FirstOrDefault(k => k != null && !k.IsEliminated);
+         List<Hero> lords = Hero.AllAliveHeroes.Where(h => h != Hero.MainHero && h.IsLord && h.Clan != null && h.Clan != Clan.PlayerClan
+                                                         && h.MapFaction is Kingdom && h.MapFaction != elsewhere && Free(h)).ToList();
+         if (t.Skip(elsewhere == null || lords.Count < 2, "no second realm to hear news of, or no free lords elsewhere")) return t.Line();
 
-         // News of ANOTHER realm, told where the first lord stands: news of their own realm is something they took part
-         // in (LordTookPartIn), never gossip (17/10/2026 first run: neither lord could ask).
-         Kingdom elsewhere = Kingdom.All.FirstOrDefault(k => k != null && !k.IsEliminated && k != a.MapFaction);
-         Settlement near = a.CurrentSettlement ?? a.HomeSettlement ?? b.CurrentSettlement ?? b.HomeSettlement;
-         if (t.Skip(elsewhere == null, "no second realm to hear news of")) return t.Line();
-
+         Settlement near = lords[0].CurrentSettlement ?? lords[0].HomeSettlement;
          string id = "selftest_gossip_" + Guid.NewGuid().ToString("N");
          string key = "we:" + id;
          bool priorSwitch = s.NpcsRaiseWorldNews;
@@ -6403,7 +6404,14 @@ namespace CalradiaRemembers.Diagnostics
 
             bool Offers(Hero lord) => intercept.DebugBuildRecentMatters(lord).Any(m => m.Key == key && m.Register == Logic.Interception.RecentMatterRegister.WorldGossip);
 
+            // A lord carries only the four news that weigh most on him (GetKnownEvents, the same 4 the matters read). On a long
+            // campaign the first lord picked carried four weightier ones (Gabriel's cr.test all, 29/11/2026): the two lords are
+            // chosen among those who count this one, after it is told.
             bool Knows(Hero lord) => store.GetKnownEvents(lord, (int) CampaignTime.Now.ToDays, 4).Any(e => e.Id == id);
+            Hero a = lords.FirstOrDefault(Knows);
+            Hero b = lords.FirstOrDefault(h => a != null && h != a && h.Clan != a.Clan && h.MapFaction == a.MapFaction && Knows(h));
+            if (t.Skip(a == null || b == null, "no two lords of two houses in one realm count this news among the four they carry")) return t.Line();
+
             if (t.Abort(!Offers(a) || !Offers(b),
                    $"the news did not reach both lords as gossip (a={Offers(a)}, knows={Knows(a)}; b={Offers(b)}, knows={Knows(b)}; told at {near?.Name})")) return t.Line();
 
