@@ -651,6 +651,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("close_relationship", Severity.Light, "open relationship (Inc 3b-b): an OPEN committed consort run through the REAL bridge close_relationship action has IsOpenArrangement cleared (existing lover untouched); a committed partner who is NOT open is refused (no open terms to revoke). Restores all borrowed state", TestCloseRelationship),
          new SelfTest("end_affair", Severity.Light, "open relationship (Inc 3b-b): a committed partner carrying a DISCOVERED lover run through the REAL bridge end_affair action has TakenLoverId cleared and every affair-tracking field reset (LoverIsSecret / LoverTrystCount / AffairDiscovered / LoverKnownToPlayer) plus an ended-affair memory recorded; a partner with no lover is refused. Restores all borrowed state", TestEndAffair),
          new SelfTest("harem_secret_lover", Severity.Light, "open relationship culture branch (Inc 3a): a neglected harem-culture wife (Aserai) with NO open arrangement takes a SECRET lover when EnableJealousy is ON (LoverIsSecret set, NO public rumour laid), takes none when the toggle is OFF, and an egalitarian wife with no pact never strays. MANUAL when the world has no harem lady or no compatible candidate. Restores all borrowed state incl. the MCM toggle", TestHaremSecretLover),
+         new SelfTest("entry_offer_waits", Severity.Light, "Juddon (Nexus, 13/11/2026): docking at Omor in the War Sails story, the audience offered on entry opened behind the story's loading screen and the game waited forever. Reads the REAL frame an entry offer reads (CompanionAudienceTopicBehavior.ReadEntryFrame: the campaign map in front, the loading screen, a scene or a talk, still in the place) and asserts that, run from the map, it sees the map and no loading screen, so an ordinary visit still gets its offer once the map has stood still; in a settlement, that the policy raises the offer after the clean frames. Changes nothing", TestEntryOfferWaits),
          new SelfTest("private_affair_kept", Severity.Light, "Kamen (Discord, 30/11/2026): \"The AI seems to find news (such as affairs and other things) quite easily, and hold grievances against you.\" Lays down the REAL liaison rumour (JealousyBehavior.RecordLiaisonRumor) for an act with no witness, with a lord as the jealous party, and asserts a third lord of the player's faction is kept from it (withheld, whatever his score) while the jealous party is not; an act others saw stays ordinary news. Removes both rumours", TestPrivateAffairKept),
          new SelfTest("affair_discovery", Severity.Light, "trysts + discovery (Inc 3b-a): give a partner a SECRET lover, force several trysts while away (each bumps the tryst counter + a private memory), and assert discovery eventually flips AffairDiscovered + LoverKnownToPlayer and lays a scandal chronicle world-event; then an OPEN lover becomes LoverKnownToPlayer WITHOUT an AffairDiscovered scandal. MANUAL when the world has no compatible candidate. Restores all borrowed state", TestAffairDiscovery),
          new SelfTest("lover_child", Severity.Light, "pregnancy by the lover (Inc 3c): give a fertile female partner a SECRET lover, force a conception BY HIM through the REAL path, and assert the engine's own pregnancy list names the LOVER as father (never the player), the persisted lover-child marker names the lover, the resolved birth clan is NOT the player's clan, and the affair is now discovered (a pregnancy not the husband's cannot stay secret). MANUAL when the world has no fertile female or no lord lover outside the player's household. Ends the seeded pregnancy and restores all borrowed state", TestLoverChild),
@@ -9612,6 +9613,23 @@ namespace CalradiaRemembers.Diagnostics
       // ── WIRING: forced trysts advance the counter + lay a private memory, a secret affair eventually leaks ──
       // ── (AffairDiscovered + LoverKnownToPlayer flip, a scandal chronicle lands), and an OPEN lover becomes ──
       // ── known WITHOUT any scandal. Discovery is driven by a fixed roll so the rising curve is deterministic. ──
+
+      // Juddon (Nexus, 13/11/2026): the entry offer hid behind a story's loading screen.
+      private static string TestEntryOfferWaits(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("entry_offer_waits");
+         Settlement here = Hero.MainHero?.CurrentSettlement;
+         Logic.Initiative.EntryOfferFrame frame = Missions.CompanionAudienceTopicBehavior.ReadEntryFrame(here, Logic.Initiative.EntryOfferTimingPolicy.StableFrames - 1, 0);
+         t.Note($"in {(here?.Name?.ToString() ?? "no settlement")}: map={frame.OnTheMap}, loading={frame.Loading}, sceneOrTalk={frame.SceneOrConversation}");
+
+         // STAKE: run from the campaign map, the offer sees the map and no loading screen (else no visit would get one).
+         t.Expect("theMapIsSeen", frame.OnTheMap, true);
+         t.Expect("noLoadingScreenIsSeen", frame.Loading, false);
+         if (here != null) t.Expect("aSettledVisitGetsItsOffer", Logic.Initiative.EntryOfferTimingPolicy.Next(frame), Logic.Initiative.EntryOfferStep.Offer);
+         else t.Note("not in a settlement: the offer step not checked");
+
+         return t.Line();
+      }
 
       // Kamen (Discord, 30/11/2026): affairs found out too easily. Gabriel's "(a)": an unseen act is known only to the lovers and
       // the one jealous of it.

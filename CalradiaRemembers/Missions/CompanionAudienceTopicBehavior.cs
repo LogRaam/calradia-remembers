@@ -489,13 +489,53 @@ namespace CalradiaRemembers.Missions
             return;
          }
 
-         // The war duty: a liege calling in his summoned vassal goes before a companion's private word.
-         Hero summoner = GameState.WarLevyDesk.Summoner();
-         if (summoner != null && summoner.CurrentSettlement == settlement && FiefAudienceBehavior.Instance?.TryOfferOnSettlementEntry() == true) return;
+         // Juddon (Nexus, 13/11/2026): docking at Omor in the War Sails story, the offer opened in the same frame as the story's
+         // scene and hid behind its loading screen, and the game waited forever for an answer. The offer now waits until the
+         // map has stood still a moment with no loading screen, and is dropped if a scene or a talk starts first
+         // (EntryOfferTimingPolicy).
+         WaitThenOffer(settlement, 0, 0);
+      }
 
-         if (TryOfferAudience()) return; // one popup per entry: a companion audience already claimed it
+      /// <summary>The frame as an entry offer sees it: the map in front, a loading screen, a scene or a talk, still in the place.</summary>
+      internal static Logic.Initiative.EntryOfferFrame ReadEntryFrame(Settlement settlement, int cleanFramesInARow, int framesWaited)
+         => new() {
+            OnTheMap = Game.Current?.GameStateManager?.ActiveState is TaleWorlds.CampaignSystem.GameState.MapState,
+            Loading = TaleWorlds.Engine.LoadingWindow.IsLoadingWindowActive,
+            SceneOrConversation = Mission.Current != null || Hero.OneToOneConversationHero != null,
+            StillThere = settlement != null && Hero.MainHero?.CurrentSettlement == settlement,
+            CleanFramesInARow = cleanFramesInARow,
+            FramesWaited = framesWaited
+         };
 
-         FiefAudienceBehavior.Instance?.TryOfferOnSettlementEntry();
+      // One frame at a time (the dispatcher drains a fixed count each frame, so a step queued from a step runs next frame).
+      private void WaitThenOffer(Settlement settlement, int clean, int waited)
+      {
+         Logic.Initiative.EntryOfferFrame frame = ReadEntryFrame(settlement, clean, waited);
+         switch (Logic.Initiative.EntryOfferTimingPolicy.Next(frame))
+         {
+            case Logic.Initiative.EntryOfferStep.Wait:
+               int next = Logic.Initiative.EntryOfferTimingPolicy.CleanFramesAfter(frame);
+               MainThreadDispatcher.EnqueueForCampaign(() => WaitThenOffer(settlement, next, waited + 1));
+               return;
+            case Logic.Initiative.EntryOfferStep.GiveUp:
+               ModLog.Info($"[AUDIENCE_TOPIC] entry into {settlement?.Name}: no offer (left, a scene or a talk began, or the map never settled after {waited} frames).");
+               return;
+         }
+
+         try
+         {
+            // The war duty: a liege calling in his summoned vassal goes before a companion's private word.
+            Hero summoner = GameState.WarLevyDesk.Summoner();
+            if (summoner != null && summoner.CurrentSettlement == settlement && FiefAudienceBehavior.Instance?.TryOfferOnSettlementEntry() == true) return;
+
+            if (TryOfferAudience()) return; // one popup per entry: a companion audience already claimed it
+
+            FiefAudienceBehavior.Instance?.TryOfferOnSettlementEntry();
+         }
+         catch (Exception ex)
+         {
+            ModLog.Error($"[AUDIENCE_TOPIC] the entry offer failed: {ex.GetType().Name}: {ex.Message}");
+         }
       }
 
       /// <summary>

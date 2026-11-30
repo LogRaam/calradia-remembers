@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 707 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1860 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1863 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 307 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2564,10 +2564,13 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `HelpVerdict` | public class | What a closed plea did to the writer's regard and memory. |
 | `HelpWriterFacts` | public class | How a would-be writer stands to the player. |
 
-### CalradiaRemembers.Logic.Initiative (15)
+### CalradiaRemembers.Logic.Initiative (18)
 
 | Type | Kind | What it is |
 |---|---|---|
+| `EntryOfferFrame` | public class | What the game shows, one frame after a settlement entry, while an audience offer waits. |
+| `EntryOfferStep` | public enum | What to do with a waiting offer this frame. |
+| `EntryOfferTimingPolicy` | public static class | When an audience offered on entering a settlement may be raised. |
 | `InitiativeDecision` | public class | The director's answer. |
 | `InitiativeDials` | public static class | Reads the older pace dials as family weights, and steps their own rates aside while the director paces. |
 | `InitiativeFamily` | public enum | Who is knocking: each family has its own weight, and each is guaranteed a turn a month. |
