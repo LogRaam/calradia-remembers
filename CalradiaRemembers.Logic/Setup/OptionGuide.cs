@@ -73,10 +73,13 @@ namespace CalradiaRemembers.Logic.Setup
       public IReadOnlyList<OptionValue> Values { get; init; } = Array.Empty<OptionValue>();
 
       /// <summary>A Number's lowest value (the menu's).</summary>
-      public int Min { get; init; }
+      public double Min { get; init; }
 
       /// <summary>A Number's highest value (the menu's).</summary>
-      public int Max { get; init; }
+      public double Max { get; init; }
+
+      /// <summary>A Number's decimals: 0 for a whole number, 2 for a value such as 0.70 (Chat Temperature and Presence Penalty, two settings with decimals that the coverage test could not see).</summary>
+      public int Decimals { get; init; }
 
       /// <summary>Asked only when this holds over the answers so far (a budget only with its switch on); null: always.</summary>
       public Func<IReadOnlyDictionary<string, string>, bool> ShownWhen { get; init; }
@@ -220,7 +223,7 @@ namespace CalradiaRemembers.Logic.Setup
             case TypedSuffix:
                return new SetupStep {
                   Id = id, Kind = SetupStepKind.Text, CanGoBack = true, Prefill = now,
-                  Body = new[] {new SetupPhrase {Line = SetupText.OptionNumber, Vars = Bounds(o)}}
+                  Body = new[] {new SetupPhrase {Line = NumberLine(o), Vars = Bounds(o)}}
                };
          }
 
@@ -249,9 +252,7 @@ namespace CalradiaRemembers.Logic.Setup
 
          OptionSpec o = Spec(s, s.StepId, out _);
 
-         return int.TryParse((text ?? "").Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int n) && n >= o.Min && n <= o.Max
-            ? null
-            : new SetupPhrase {Line = SetupText.OptionNumber, Vars = Bounds(o)};
+         return TypedNumber(o, text) != null ? null : new SetupPhrase {Line = NumberLine(o), Vars = Bounds(o)};
       }
 
       /// <summary>Takes the answer to the step shown and moves on; an answer the step did not offer is ignored.</summary>
@@ -339,7 +340,7 @@ namespace CalradiaRemembers.Logic.Setup
          OptionSpec o = Spec(s, s.StepId, out string part);
          if (part == TypedSuffix)
          {
-            s.Draft[o.Property] = int.Parse(a.Trim(), CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);
+            s.Draft[o.Property] = TypedNumber(o, a);
 
             return;
          }
@@ -376,7 +377,22 @@ namespace CalradiaRemembers.Logic.Setup
       #region helpers
 
       private static Dictionary<string, string> Bounds(OptionSpec o)
-         => new() {["MIN"] = o.Min.ToString(CultureInfo.InvariantCulture), ["MAX"] = o.Max.ToString(CultureInfo.InvariantCulture)};
+         => new() {["MIN"] = o.Min.ToString("F" + o.Decimals, CultureInfo.InvariantCulture), ["MAX"] = o.Max.ToString("F" + o.Decimals, CultureInfo.InvariantCulture)};
+
+      private static SetupLine NumberLine(OptionSpec o) => o.Decimals > 0 ? SetupText.OptionDecimal : SetupText.OptionNumber;
+
+      // A typed number written as the menu holds it (a whole number, or with its decimals), or null when it is not one or out of bounds.
+      private static string TypedNumber(OptionSpec o, string text)
+      {
+         string t = (text ?? "").Trim();
+         if (o.Decimals == 0)
+            return int.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n) && n >= o.Min && n <= o.Max ? n.ToString(CultureInfo.InvariantCulture) : null;
+
+         if (!double.TryParse(t.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out double x)) return null;
+         double rounded = Math.Round(x, o.Decimals);
+
+         return rounded >= Math.Round(o.Min, o.Decimals) && rounded <= Math.Round(o.Max, o.Decimals) ? rounded.ToString("F" + o.Decimals, CultureInfo.InvariantCulture) : null;
+      }
 
       private static SetupPhrase Label(OptionValue v) => v.Label != null ? P(v.Label) : Plain(v.Value);
 

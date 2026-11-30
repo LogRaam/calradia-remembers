@@ -5,6 +5,7 @@
 #region
 
 using System.Collections.Generic;
+using CalradiaRemembers.Logic.Chat;
 
 #endregion
 
@@ -28,11 +29,21 @@ namespace CalradiaRemembers.Logic.Setup
                N(0, SetupText.MemPromptMemoryLimit0),
                N(20, SetupText.MemPromptMemoryLimit20),
                N(10, SetupText.MemPromptMemoryLimit10)),
+            // source: hint | CrSettings.cs comment (fkasad 17/10/2026, a setting for players fitting a local model) | ChatTemperaturePolicy
+            Decimal("ChatTemperature", "Chat Temperature", SetupText.MemChatTemperature, ChatTemperaturePolicy.Min, ChatTemperaturePolicy.Max,
+               D(0.4, SetupText.MemChatTemperature040),
+               D(0.7, SetupText.MemChatTemperature070),
+               D(1.0, SetupText.MemChatTemperature100)),
             // source: hint | CrSettings.cs:463 comment (avalanche24) | ReplyShapePolicy.cs:15-32 (Auto 0, Min 500, Max 16000)
             Number("ReplyTokenBudget", "Reply Token Budget", SetupText.MemReplyTokenBudget, 0, 16000,
                N(0, SetupText.MemReplyTokenBudget0),
                N(6000, SetupText.MemReplyTokenBudget6000),
                N(16000, SetupText.MemReplyTokenBudget16000)),
+            // source: hint | CrSettings.cs comment (avalanche24 03/11/2026: "the presence penalty is killing my model's thought process") | PresencePenaltyPolicy
+            Decimal("PresencePenalty", "Presence Penalty", SetupText.MemPresencePenalty, PresencePenaltyPolicy.Min, PresencePenaltyPolicy.Max,
+               D(0.0, SetupText.MemPresencePenalty000),
+               D(0.5, SetupText.MemPresencePenalty050),
+               D(0.8, SetupText.MemPresencePenalty080)),
             // source: hint | LetterGenerationService.cs:363 (a timed-out letter is skipped) | BackgroundCallTimeout.cs:15 (floor)
             Number("LlmTimeoutSeconds", "LLM Response Timeout (s)", SetupText.MemLlmTimeoutSeconds, 15, 600,
                N(60, SetupText.MemLlmTimeoutSeconds60),
@@ -136,6 +147,36 @@ namespace CalradiaRemembers.Logic.Setup
          "A mod built on Calradia Remembers (a diplomacy mod, say) can send its own requests to your AI, through your connection and key. " +
          "Each request is written in the log with the mod's name. It is on by default.\n\n" +
          "Turn it off if you don't want other mods using your AI and key. Off, none can, and they are told so.");
+
+      /// <summary>Chat Temperature.</summary>
+      public static readonly SetupLine MemChatTemperature = L("MemChatTemperature",
+         "How varied characters' replies are. The default is 0.70.\n\n" +
+         "Lower it if replies wander or a local model loses its character (above 1.0 it may). Raise it if replies feel so steady they repeat. " +
+         "Reasoning models ignore it.\n\nIt applies at once.");
+
+      /// <summary>Chat Temperature: 0.40.</summary>
+      public static readonly SetupLine MemChatTemperature040 = L("MemChatTemperature040", "Steadier, more repetitive.");
+
+      /// <summary>Chat Temperature: 0.70.</summary>
+      public static readonly SetupLine MemChatTemperature070 = L("MemChatTemperature070", "(default) The usual balance.");
+
+      /// <summary>Chat Temperature: 1.00.</summary>
+      public static readonly SetupLine MemChatTemperature100 = L("MemChatTemperature100", "More surprising; past this a local model may lose its character.");
+
+      /// <summary>Presence Penalty.</summary>
+      public static readonly SetupLine MemPresencePenalty = L("MemPresencePenalty",
+         "How hard replies avoid repeating the same words. The default is 0.50.\n\n" +
+         "Set it to 0 on a local model, where it hurts: 0 sends none. Raise it if characters repeat themselves, but too high and a model may " +
+         "drift off names. Reasoning models ignore it.");
+
+      /// <summary>Presence Penalty: 0.00.</summary>
+      public static readonly SetupLine MemPresencePenalty000 = L("MemPresencePenalty000", "None sent: for a local model.");
+
+      /// <summary>Presence Penalty: 0.50.</summary>
+      public static readonly SetupLine MemPresencePenalty050 = L("MemPresencePenalty050", "(default) The usual balance.");
+
+      /// <summary>Presence Penalty: 0.80.</summary>
+      public static readonly SetupLine MemPresencePenalty080 = L("MemPresencePenalty080", "More varied; may drift off names.");
 
       /// <summary>Prompt Profile.</summary>
       public static readonly SetupLine MemPromptProfile = L("MemPromptProfile",

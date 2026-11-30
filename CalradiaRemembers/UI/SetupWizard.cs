@@ -135,6 +135,7 @@ namespace CalradiaRemembers.UI
             d[property] = v switch {
                bool b => b ? "true" : "false",
                int i => i.ToString(CultureInfo.InvariantCulture),
+               float f => f.ToString("F2", CultureInfo.InvariantCulture),
                string s => s,
                Dropdown<McmChoice> dropdown => dropdown.Choice() ?? "",
                // A provider list (read by the Providers guide's conditions, never written by a guide).
@@ -168,7 +169,9 @@ namespace CalradiaRemembers.UI
 
             if (p.PropertyType == typeof(bool)) p.SetValue(c, v == "true");
             else if (p.PropertyType == typeof(int) && int.TryParse(v, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n))
-               p.SetValue(c, Math.Max(o.Min, Math.Min(o.Max, n)));
+               p.SetValue(c, (int) Math.Max(o.Min, Math.Min(o.Max, n)));
+            else if (p.PropertyType == typeof(float) && double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out double x))
+               p.SetValue(c, (float) Math.Max(o.Min, Math.Min(o.Max, x)));
             else if (p.PropertyType == typeof(string)) p.SetValue(c, v);
             else if (p.GetValue(c) is Dropdown<string> list) { if (!Pick(list, v)) continue; }
             else if (!(p.GetValue(c) is Dropdown<McmChoice> dropdown) || !dropdown.Pick(v)) continue;

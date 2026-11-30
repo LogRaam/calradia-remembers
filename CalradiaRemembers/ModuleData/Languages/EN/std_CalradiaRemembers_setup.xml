@@ -196,6 +196,14 @@
     <string id="CR_WIZ_MemLlmTimeoutSeconds120" text="(default) Two minutes." />
     <string id="CR_WIZ_MemLlmTimeoutSeconds300" text="Five minutes, for a slow local model or one that thinks first." />
     <string id="CR_WIZ_MemAllowOtherModsLlm" text="A mod built on Calradia Remembers (a diplomacy mod, say) can send its own requests to your AI, through your connection and key. Each request is written in the log with the mod's name. It is on by default.&#xA;&#xA;Turn it off if you don't want other mods using your AI and key. Off, none can, and they are told so." />
+    <string id="CR_WIZ_MemChatTemperature" text="How varied characters' replies are. The default is 0.70.&#xA;&#xA;Lower it if replies wander or a local model loses its character (above 1.0 it may). Raise it if replies feel so steady they repeat. Reasoning models ignore it.&#xA;&#xA;It applies at once." />
+    <string id="CR_WIZ_MemChatTemperature040" text="Steadier, more repetitive." />
+    <string id="CR_WIZ_MemChatTemperature070" text="(default) The usual balance." />
+    <string id="CR_WIZ_MemChatTemperature100" text="More surprising; past this a local model may lose its character." />
+    <string id="CR_WIZ_MemPresencePenalty" text="How hard replies avoid repeating the same words. The default is 0.50.&#xA;&#xA;Set it to 0 on a local model, where it hurts: 0 sends none. Raise it if characters repeat themselves, but too high and a model may drift off names. Reasoning models ignore it." />
+    <string id="CR_WIZ_MemPresencePenalty000" text="None sent: for a local model." />
+    <string id="CR_WIZ_MemPresencePenalty050" text="(default) The usual balance." />
+    <string id="CR_WIZ_MemPresencePenalty080" text="More varied; may drift off names." />
     <string id="CR_WIZ_MemPromptProfile" text="Which set of instructions shapes what characters read before answering: the stock one, your own (in Custom/Prompts), or one another mod ships (cr_prompts).&#xA;&#xA;Change it if you or a mod wrote a profile you want to use. Stock (Calradia Remembers) is the reset: pick it to undo any profile.&#xA;&#xA;The console command cr.prompt_check lists what each profile changes." />
     <string id="CR_WIZ_ProvTitle" text="Providers (advanced) setup" />
     <string id="CR_WIZ_ProvIntro" text="This guide covers advanced connection settings: which OpenRouter providers (the companies that run your model) serve you, and how requests are shaped for an OpenAI-Compatible endpoint (a local server, say).&#xA;&#xA;Most players never need them. Leave them as they are unless replies are cut, refused, or rejected by your server.&#xA;&#xA;Nothing changes until the last window, where you see every change before it is written." />
@@ -383,6 +391,7 @@
     <string id="CR_WIZ_OptionKeep" text="Keep {VALUE}" />
     <string id="CR_WIZ_OptionType" text="Type another value" />
     <string id="CR_WIZ_OptionNumber" text="Write a whole number from {MIN} to {MAX}." />
+    <string id="CR_WIZ_OptionDecimal" text="Write a number from {MIN} to {MAX}, with a point for the decimals (for example 0.70)." />
     <string id="CR_WIZ_OptionConfirm" text="Write the changes listed?" />
   </strings>
 </base>

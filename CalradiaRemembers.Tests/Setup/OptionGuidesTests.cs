@@ -42,13 +42,13 @@ namespace CalradiaRemembers.Tests.Setup
 
          string source = File.ReadAllText(Path.Combine(SourceTree.ModRepo!, "CalradiaRemembers", "Foundation", "CrSettings.cs"));
          var list = new List<MenuSetting>();
-         var attribute = new Regex(@"\[SettingProperty(Bool|Dropdown|Integer|Text)\(""\{=(CR_MCM_\w+)\}([^""]+)""(?:,\s*([\w.-]+),\s*([\w.-]+))?");
+         var attribute = new Regex(@"\[SettingProperty(Bool|Dropdown|FloatingInteger|Integer|Text)\(""\{=(CR_MCM_\w+)\}([^""]+)""(?:,\s*([\w.-]+),\s*([\w.-]+))?");
          var declaration = new Regex(@"public\s+([\w<>]+)\s+(\w+)\s*\{\s*get;\s*set;\s*\}\s*(?:=\s*([^;]*);)?", RegexOptions.Singleline);
          foreach (Match a in attribute.Matches(source))
          {
             Match d = declaration.Match(source, a.Index);
             var s = new MenuSetting {Property = d.Groups[2].Value, Id = a.Groups[2].Value, English = a.Groups[3].Value, Kind = a.Groups[1].Value};
-            if (s.Kind == "Integer")
+            if (s.Kind == "Integer" || s.Kind == "FloatingInteger")
             {
                // A bound named by a constant (Reply Token Budget: ReplyBudgetPolicy.Auto/Max) is not read here: the guide's own must
                // then match the constant's value, which a reader of this test checks by hand.
@@ -97,10 +97,10 @@ namespace CalradiaRemembers.Tests.Setup
             }
 
             if (o.Label.Id != m.Id || o.Label.English != m.English) wrong.Add($"{o.Property}: label {o.Label.Tagged} vs {{={m.Id}}}{m.English}");
-            string kind = o.Kind switch {OptionKind.Switch => "Bool", OptionKind.Number => "Integer", OptionKind.Choice => "Dropdown", _ => "Text"};
+            string kind = o.Kind switch {OptionKind.Switch => "Bool", OptionKind.Number => o.Decimals > 0 ? "FloatingInteger" : "Integer", OptionKind.Choice => "Dropdown", _ => "Text"};
             if (kind != m.Kind) wrong.Add($"{o.Property}: {o.Kind} vs {m.Kind}");
             if (o.Kind == OptionKind.Number && m.Min != int.MinValue && (o.Min != m.Min || o.Max != m.Max)) wrong.Add($"{o.Property}: bounds {o.Min}-{o.Max} vs {m.Min}-{m.Max}");
-            if (o.Kind == OptionKind.Number && o.Values.Any(v => int.Parse(v.Value) < m.Min || int.Parse(v.Value) > m.Max)) wrong.Add($"{o.Property}: a value out of bounds");
+            if (o.Kind == OptionKind.Number && o.Values.Any(v => double.Parse(v.Value, System.Globalization.CultureInfo.InvariantCulture) < m.Min || double.Parse(v.Value, System.Globalization.CultureInfo.InvariantCulture) > m.Max)) wrong.Add($"{o.Property}: a value out of bounds");
             if (o.Kind == OptionKind.Choice && !o.ValuesFromTheMenu && !o.Values.Select(v => v.Value).SequenceEqual(m.Choices)) wrong.Add($"{o.Property}: choices differ from the menu's");
          }
 

@@ -135,7 +135,7 @@ Used by the most: `CalradiaRemembers.Logic` (80), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Logic.Battles` | 1 | 9 |
 | `CalradiaRemembers.Logic.Captivity` | 4 | 13 |
 | `CalradiaRemembers.Logic.Character` | 7 | 7 |
-| `CalradiaRemembers.Logic.Chat` | 4 | 8 |
+| `CalradiaRemembers.Logic.Chat` | 4 | 9 |
 | `CalradiaRemembers.Logic.Chronicle` | 0 | 1 |
 | `CalradiaRemembers.Logic.Companions` | 4 | 14 |
 | `CalradiaRemembers.Logic.Companions.MissionResult` | 0 | 2 |
@@ -172,7 +172,7 @@ Used by the most: `CalradiaRemembers.Logic` (80), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Logic.Romance` | 5 | 14 |
 | `CalradiaRemembers.Logic.Saving` | 0 | 4 |
 | `CalradiaRemembers.Logic.Scenarios` | 2 | 2 |
-| `CalradiaRemembers.Logic.Setup` | 1 | 2 |
+| `CalradiaRemembers.Logic.Setup` | 2 | 2 |
 | `CalradiaRemembers.Logic.Social` | 2 | 7 |
 | `CalradiaRemembers.Logic.StoryArchive` | 0 | 6 |
 | `CalradiaRemembers.Logic.Strategy` | 2 | 4 |
@@ -927,7 +927,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 ### CalradiaRemembers.Logic.Chat
 
 - uses: `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Providers`, `NpcMemoryService.Core.LlmClient`, `NpcMemoryService.Core.Models`
-- used by: `CalradiaRemembers.Chat`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Dialogue`, `CalradiaRemembers.Foundation`, `CalradiaRemembers.Logic.Conversation`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Portraits`, `CalradiaRemembers.Services`
+- used by: `CalradiaRemembers.Chat`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Dialogue`, `CalradiaRemembers.Foundation`, `CalradiaRemembers.Logic.Conversation`, `CalradiaRemembers.Logic.Setup`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Portraits`, `CalradiaRemembers.Services`
 
 ### CalradiaRemembers.Logic.Chronicle
 
@@ -1111,7 +1111,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 
 ### CalradiaRemembers.Logic.Setup
 
-- uses: `CalradiaRemembers.Logic.Providers`
+- uses: `CalradiaRemembers.Logic.Chat`, `CalradiaRemembers.Logic.Providers`
 - used by: `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.UI`
 
 ### CalradiaRemembers.Logic.Social

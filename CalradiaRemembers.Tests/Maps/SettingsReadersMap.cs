@@ -18,6 +18,13 @@
 // an option, to a helper as an argument) shows only at the read, never at the roads that use it; reflection and the MCM's
 // own UI are not reads; a ModSettings member computed from other members (not from CrSettings) maps to nothing. Console
 // and cr.test files (Diagnostics, ModCheats) are counted apart: they exercise a switch, they do not obey it.
+//
+// The setup guides (29/11/2026) are counted apart too, in their own column: they SET a setting, they do not obey it. Their
+// first run of 2.9.0 made the map wrong both ways: SetupWizard's direct writes (the Connection and Chat guides) were listed as
+// readers in play, which hid settings read by one road behind "SetupWizard.Read, SetupWizard.Set", and the eleven theme guides,
+// which write some eighty settings by reflection from a property name, did not show at all. The theme guides are read from the
+// helper calls in Logic/Setup/Guides that name a setting (Switch("Property", ...), NumberWhen(condition, "Property", ...));
+// a setting a guide only reads for its conditions (OptionGuide.Reads) is not a write and is not listed.
 
 #region
 
@@ -56,12 +63,21 @@ namespace CalradiaRemembers.Tests.Maps
             exercise[s.Property] = new SortedSet<string>(StringComparer.Ordinal);
          }
 
+         var guides = new Dictionary<string, SortedSet<string>>(StringComparer.Ordinal);
+         foreach (Setting s in settings) guides[s.Property] = new SortedSet<string>(StringComparer.Ordinal);
+
          foreach (SourceFile file in mod.Where(f => FileName(f) != SettingsFile && FileName(f) != FacadeFile))
          {
+            bool setupUi = IsSetupUi(file);
             Dictionary<string, SortedSet<string>> into = IsDiagnostics(file) ? exercise : play;
             foreach ((string property, string reader) in ReadsIn(file, names, facade))
-               into[property].Add(reader);
+               if (setupUi) guides[property].Add(ConnectionOrChat);
+               else into[property].Add(reader);
          }
+
+         foreach (SourceFile file in files.Where(f => f.Layer == Layer.Logic && ("/" + f.RelativePath).Contains("/Setup/Guides/")))
+            foreach ((string property, string guide) in GuideWritesIn(file, names))
+               guides[property].Add(guide);
 
          var sb = new StringBuilder();
          sb.AppendLine("# Settings: who obeys each MCM switch");
@@ -77,7 +93,8 @@ namespace CalradiaRemembers.Tests.Maps
          sb.AppendLine("it is missing from the list. Read from syntax; blind spots in the header of `SettingsReadersMap.cs` (a value handed");
          sb.AppendLine("on to the SDK or a helper shows only where it is read).");
          sb.AppendLine();
-         sb.AppendLine($"{settings.Count} settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it).");
+         sb.AppendLine($"{settings.Count} settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),");
+         sb.AppendLine("and so are the setup guides that set a setting (they write it, they do not obey it).");
          sb.AppendLine();
 
          List<Setting> single = settings.Where(s => play[s.Property].Count == 1).ToList();
@@ -109,12 +126,13 @@ namespace CalradiaRemembers.Tests.Maps
             sb.AppendLine();
             sb.AppendLine($"### {group.Key}");
             sb.AppendLine();
-            sb.AppendLine("| Setting | Readers in play | cr.test / console |");
-            sb.AppendLine("|---|---|---|");
+            sb.AppendLine("| Setting | Readers in play | Set by a setup guide | cr.test / console |");
+            sb.AppendLine("|---|---|---|---|");
             foreach (Setting s in group.OrderBy(s => s.Label, StringComparer.Ordinal))
             {
                string readers = play[s.Property].Count == 0 ? "(none)" : string.Join(", ", play[s.Property].Select(r => $"`{r}`"));
-               sb.AppendLine($"| {DocText.Cell(s.Label)} (`{s.Property}`) | {readers} | {exercise[s.Property].Count} |");
+               string setBy = guides[s.Property].Count == 0 ? "(none)" : string.Join(", ", guides[s.Property]);
+               sb.AppendLine($"| {DocText.Cell(s.Label)} (`{s.Property}`) | {readers} | {setBy} | {exercise[s.Property].Count} |");
             }
          }
          sb.AppendLine();
@@ -127,6 +145,34 @@ namespace CalradiaRemembers.Tests.Maps
       private sealed record Setting(string Property, string Label, string Group);
 
       private static string FileName(SourceFile f) => System.IO.Path.GetFileName(f.RelativePath);
+
+      private const string ConnectionOrChat = "Connection or Chat setup";
+
+      // The theme guides' helpers that name the setting they write (Pick names a choice's value, not a setting it writes).
+      private static readonly HashSet<string> GuideHelpers = new(StringComparer.Ordinal) {"Switch", "Number", "NumberWhen", "Choice", "ChoiceWhen", "ChoiceFromTheMenu", "Text", "Decimal"};
+
+      // The glue that walks the setup guides and writes what they chose (UI/SetupWizard.cs).
+      private static bool IsSetupUi(SourceFile f) => FileName(f) == "SetupWizard.cs";
+
+      /// <summary>
+      ///   Each setting a theme guide writes, with the guide's name ("Memory guide"): a helper call whose first or second argument
+      ///   is a string naming a setting (the *When helpers take their condition first), inside the property that builds the guide.
+      /// </summary>
+      private static IEnumerable<(string Property, string Guide)> GuideWritesIn(SourceFile file, HashSet<string> names)
+      {
+         foreach (InvocationExpressionSyntax call in file.Root.DescendantNodes().OfType<InvocationExpressionSyntax>())
+         {
+            if (call.Expression is not IdentifierNameSyntax id || !GuideHelpers.Contains(id.Identifier.Text)) continue;
+
+            string? property = call.ArgumentList.Arguments.Take(2)
+                                   .Select(a => a.Expression as LiteralExpressionSyntax)
+                                   .FirstOrDefault(l => l != null && l.Token.IsKind(SyntaxKind.StringLiteralToken))?.Token.ValueText;
+            if (property == null || !names.Contains(property)) continue;
+
+            string? guide = call.Ancestors().OfType<PropertyDeclarationSyntax>().FirstOrDefault()?.Identifier.Text;
+            if (guide != null) yield return (property, guide + " guide");
+         }
+      }
 
       private static bool IsDiagnostics(SourceFile f)
          => ("/" + f.RelativePath).Contains("/Diagnostics/") || FileName(f).StartsWith("ModCheats", StringComparison.Ordinal);

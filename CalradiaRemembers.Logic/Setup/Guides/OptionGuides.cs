@@ -39,6 +39,13 @@ namespace CalradiaRemembers.Logic.Setup
       private static OptionSpec Number(string property, string english, SetupLine explain, int min, int max, params OptionValue[] values)
          => new() {Property = property, Label = Menu(property, english), Explain = explain, Kind = OptionKind.Number, Min = min, Max = max, Values = values};
 
+      // A number with two decimals (Chat Temperature, Presence Penalty).
+      private static OptionSpec Decimal(string property, string english, SetupLine explain, double min, double max, params OptionValue[] values)
+         => new() {Property = property, Label = Menu(property, english), Explain = explain, Kind = OptionKind.Number, Min = min, Max = max, Decimals = 2, Values = values};
+
+      // A suggested number with two decimals and what it means.
+      private static OptionValue D(double value, SetupLine hint) => new() {Value = value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture), Hint = hint};
+
       // A number asked only when another setting makes it matter.
       private static OptionSpec NumberWhen(Func<IReadOnlyDictionary<string, string>, bool> shownWhen, string property, string english, SetupLine explain, int min, int max,
                                            params OptionValue[] values)
@@ -69,7 +76,8 @@ namespace CalradiaRemembers.Logic.Setup
             OptionSpec o = specs[i];
             Func<IReadOnlyDictionary<string, string>, bool> own = o.ShownWhen;
             gated.Add(i == 0 ? o : new OptionSpec {
-               Property = o.Property, Label = o.Label, Explain = o.Explain, Kind = o.Kind, Values = o.Values, Min = o.Min, Max = o.Max, TurnsOn = o.TurnsOn,
+               Property = o.Property, Label = o.Label, Explain = o.Explain, Kind = o.Kind, Values = o.Values, Min = o.Min, Max = o.Max, Decimals = o.Decimals, TurnsOn = o.TurnsOn,
+               ValuesFromTheMenu = o.ValuesFromTheMenu,
                ShownWhen = d => holds(d) && (own == null || own(d))
             });
          }

@@ -11,7 +11,8 @@ player says "I turned it off and it still happens", the readers listed here are 
 it is missing from the list. Read from syntax; blind spots in the header of `SettingsReadersMap.cs` (a value handed
 on to the SDK or a helper shows only where it is read).
 
-129 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it).
+129 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
+and so are the setup guides that set a setting (they write it, they do not obey it).
 
 ## Read by one member only
 
@@ -20,11 +21,19 @@ Fine when the setting governs one thing. Worth a look when its hint promises mor
 
 | Setting | Read by |
 |---|---|
+| API Key (Background) (`CustomApiKeyHousekeeping`) | `LlmServices.CustomApiKeyOverrideFor` |
+| API Key (Dramaturge) (`CustomApiKeyDramaturge`) | `LlmServices.CustomApiKeyOverrideFor` |
+| API Key (Interpret) (`CustomApiKeyInterpret`) | `LlmServices.CustomApiKeyOverrideFor` |
+| API Key (NSFW) (`CustomApiKeyNsfw`) | `LlmServices.CustomApiKeyOverrideFor` |
 | Ask Which Companions Come Along (`AskCompanionsAtStart`) | `WitnessResolver.ShowCompanionPickerIfNeeded` |
+| Background model (`HousekeepingModel`) | `LlmServices.ResolveHousekeepingModel` |
+| Background provider (`HousekeepingProvider`) | `LlmServices.ResolveKindForRole` |
 | Captor Conversations (`CaptorConversations`) | `CaptiveEncounterService.TryCaptorAudience` |
+| Characters Set The Scene (`CharactersSetTheScene`) | `LlmDialogFlow.SceneFacts` |
 | Characters can add news to the world (`EnableNpcWorldClaims`) | `ConversationSummaryService.HarvestWorldClaimsAsync` |
 | Chat Window Style (`ChatSkin`) | `ChatManager.MenuSkinPrefab` |
 | Clan standing warms first meetings (`ClanStandingWarmsFirstMeetings`) | `ClanStandingSeedService.Apply` |
+| Composed opening scene (`ComposedOpening`) | `ChatViewModel.ComposedOpeningFactsFor` |
 | Conception Chance (%) (`ConceptionChancePercent`) | `PregnancyService.TryConceive` |
 | Contentment Pacing (`ContentmentPacing`) | `CompanionHappinessBehavior.OnWeeklyTick` |
 | Council Size (%) (`CouncilZoomPercent`) | `ChatManager.ArbitrateFocus` |
@@ -32,11 +41,17 @@ Fine when the setting governs one thing. Worth a look when its hint promises mor
 | Council Voices (`CouncilVoices`) | `ChatViewModel.ActivateCouncil` |
 | Custom Folder Path (`CustomFolderPath`) | `NarrativeLoader.CustomBaseFolder` |
 | Dark Leather Size (%) (`DarkLeatherZoomPercent`) | `ChatManager.ArbitrateFocus` |
+| Dramaturge provider (`DramaturgeProvider`) | `LlmServices.ResolveKindForRole` |
 | Edicts of the world's lords (`EnableNpcEdicts`) | `EdictBehavior.Daily` |
 | Enable Council (`EnableCouncil`) | `CouncilEntry.CanConveneNow` |
 | Enable File Logging (`EnableLogging`) | `ModLog.FileLoggingEnabled` |
 | Enable On-Screen Logging (`EnableScreenLogging`) | `ModLog.ScreenLoggingEnabled` |
+| Endpoint URL (Background) (`CustomEndpointUrlHousekeeping`) | `LlmServices.CustomEndpointOverrideFor` |
+| Endpoint URL (Dramaturge) (`CustomEndpointUrlDramaturge`) | `LlmServices.CustomEndpointOverrideFor` |
+| Endpoint URL (Interpret) (`CustomEndpointUrlInterpret`) | `LlmServices.CustomEndpointOverrideFor` |
+| Endpoint URL (NSFW) (`CustomEndpointUrlNsfw`) | `LlmServices.CustomEndpointOverrideFor` |
 | Hidden Affairs Among Lords (`HiddenAffairs`) | `HiddenAffairBehavior.Enabled` |
+| Interpret provider (`ActionInterpreterProvider`) | `LlmServices.ResolveKindForRole` |
 | Invulnerable Couriers (`InvulnerableCouriers`) | `CourierService.ScanForWaylayers` |
 | Letter Riders on the Map (`LetterRidersOnMap`) | `CourierService.NoRiderWanted` |
 | Long Memory (`LongMemory`) | `LongMemoryRecaller.For` |
@@ -46,6 +61,8 @@ Fine when the setting governs one thing. Worth a look when its hint promises mor
 | NPCs can end conversations (`NpcCanEndConversation`) | `ChatViewModel.NpcEndLocksConversation` |
 | Post-duel conversation (`EnablePostDuelConversation`) | `DuelCoordinator.OnTick` |
 | Reasoning Effort (`CustomReasoningEffort`) | `LlmServices.ResolveReasoningFor` |
+| Reasoning Effort (NSFW) (`NsfwReasoningEffort`) | `LlmServices.ResolveReasoningFor` |
+| Reasoning Effort (PROSE) (`ReasoningEffort`) | `LlmServices.ResolveReasoningFor` |
 | Regard Warmth Cooldown (days) (`RegardDecayDays`) | `BannerlordGameStateBridge.ExecuteChangeRelation` |
 | Report button in the chat (`ShowReportButton`) | `ChatViewModel.ShowReportButton` |
 | Report unsupported actions (`ReportUnsupportedActions`) | `ChatViewModel.RunLlmExchangeAsync` |
@@ -71,189 +88,189 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 
 ### Character
 
-| Setting | Readers in play | cr.test / console |
-|---|---|---|
-| Custom Folder Path (`CustomFolderPath`) | `NarrativeLoader.CustomBaseFolder` | 0 |
-| Self-Esteem Climb (`SelfEsteemClimb`) | `SelfEsteemService.Record` | 1 |
-| Use custom traits (`UseCustomTraits`) | `CharacterLoreBehavior.OnSessionLaunched`, `CharacterLoreBehavior.OnSettingChanged`, `CharacterLoreBehavior.ReloadAndReapply`, `CharacterOverrideLoader.ActsFor`, `CharacterOverrideLoader.BackstoryFor`, `CharacterOverrideLoader.ConvictionFor`, `CharacterOverrideLoader.KinksFor`, `CharacterOverrideLoader.MattersMostFor`, `CharacterOverrideLoader.OrientationFor`, `CharacterOverrideLoader.PastBonds`, `CharacterOverrideLoader.PreferencesFor` | 9 |
-| Your Description Replaces The Game's (`YourDescriptionReplaces`) | `EncounterContextBuilder.ComposeAppearance`, `EncyclopediaHeroPageAppearanceMixin.ExecuteAddMoreInfo`, `EncyclopediaHeroPageAppearanceMixin.Refresh` | 2 |
+| Setting | Readers in play | Set by a setup guide | cr.test / console |
+|---|---|---|---|
+| Custom Folder Path (`CustomFolderPath`) | `NarrativeLoader.CustomBaseFolder` | Companions guide | 0 |
+| Self-Esteem Climb (`SelfEsteemClimb`) | `SelfEsteemService.Record` | Companions guide | 1 |
+| Use custom traits (`UseCustomTraits`) | `CharacterLoreBehavior.OnSessionLaunched`, `CharacterLoreBehavior.OnSettingChanged`, `CharacterLoreBehavior.ReloadAndReapply`, `CharacterOverrideLoader.ActsFor`, `CharacterOverrideLoader.BackstoryFor`, `CharacterOverrideLoader.ConvictionFor`, `CharacterOverrideLoader.KinksFor`, `CharacterOverrideLoader.MattersMostFor`, `CharacterOverrideLoader.OrientationFor`, `CharacterOverrideLoader.PastBonds`, `CharacterOverrideLoader.PreferencesFor` | Companions guide | 9 |
+| Your Description Replaces The Game's (`YourDescriptionReplaces`) | `EncounterContextBuilder.ComposeAppearance`, `EncyclopediaHeroPageAppearanceMixin.ExecuteAddMoreInfo`, `EncyclopediaHeroPageAppearanceMixin.Refresh` | Companions guide | 2 |
 
 ### Companions
 
-| Setting | Readers in play | cr.test / console |
-|---|---|---|
-| Companion contentment (`CompanionContentment`) | `CompanionAudienceTopicBehavior.FindEligibleAudience`, `CompanionHappinessBehavior.NoteHeardOut`, `CompanionHappinessBehavior.OnDailyTick`, `CompanionHappinessBehavior.OnGovernorChanged`, `CompanionHappinessBehavior.OnPlayerBattleEnd`, `CompanionHappinessBehavior.OnWeeklyTick`, `WarWearinessBehavior.OnDailyTick`, `WarWearinessBehavior.OnHeroPrisonerTaken`, `WarWearinessBehavior.OnWeeklyTick` | 2 |
-| Companions Asking For A Word (`CompanionAudiencePacing`) | `CompanionAudienceTopicBehavior.CompanionCooldownDays`, `CompanionAudienceTopicBehavior.FindEligibleAudience`, `CompanionAudienceTopicBehavior.OnDailyTick`, `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 3 |
-| Contentment Pacing (`ContentmentPacing`) | `CompanionHappinessBehavior.OnWeeklyTick` | 0 |
+| Setting | Readers in play | Set by a setup guide | cr.test / console |
+|---|---|---|---|
+| Companion contentment (`CompanionContentment`) | `CompanionAudienceTopicBehavior.FindEligibleAudience`, `CompanionHappinessBehavior.NoteHeardOut`, `CompanionHappinessBehavior.OnDailyTick`, `CompanionHappinessBehavior.OnGovernorChanged`, `CompanionHappinessBehavior.OnPlayerBattleEnd`, `CompanionHappinessBehavior.OnWeeklyTick`, `WarWearinessBehavior.OnDailyTick`, `WarWearinessBehavior.OnHeroPrisonerTaken`, `WarWearinessBehavior.OnWeeklyTick` | Companions guide | 2 |
+| Companions Asking For A Word (`CompanionAudiencePacing`) | `CompanionAudienceTopicBehavior.CompanionCooldownDays`, `CompanionAudienceTopicBehavior.FindEligibleAudience`, `CompanionAudienceTopicBehavior.OnDailyTick`, `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Companions guide | 3 |
+| Contentment Pacing (`ContentmentPacing`) | `CompanionHappinessBehavior.OnWeeklyTick` | Companions guide | 0 |
 
 ### Content
 
-| Setting | Readers in play | cr.test / console |
-|---|---|---|
-| Adult Content Level (`AdultContentLevel`) | `AppreciationBehavior.ScanCandidates`, `AuthoredQuestBehavior.FactsFor`, `AuthoredQuestBehavior.StopIfContentLowered`, `BannerlordGameStateBridge.ExecuteChangeRelation`, `BannerlordGameStateBridge.ExecuteExecutePlayer`, `BannerlordGameStateBridge.ExecuteHarmPrisoner`, `BannerlordGameStateBridge.ExecuteImpregnationRisk`, `CaptiveEncounterService.CheckAndTrigger`, `CaptiveEncounterService.TryCaptorAudience`, `ChatViewModel.RecordCaptiveConquestChronicleIfNeeded`, `ChatViewModel.RunLlmExchangeAsync`, `CompanionAffectionBehavior.EligibilityOf`, `CompanionAffectionBehavior.OnWeeklyTick`, `CrContent.AdultContentLevel`, `CrRomance.RecordSharedIntimacy`, `CrRomance.WouldAcceptIntimacy`, `EncounterContextBuilder.ResolveCaptiveOffer`, `EncounterContextBuilder.ResolveCaptorMayExecutePlayer`, `EncounterContextBuilder.ResolveHeldSecretHushRecentlyPaid`, `EncounterContextBuilder.ResolveHeldSecretLoverSubject`, `EncounterContextBuilder.SecretBondFactsFor`, `HeartPageReader.LinesFor`, `HiddenAffairBehavior.Enabled`, `HiddenAffairBehavior.PromptFor`, `IntimacyBargainEligibility.IsEligible`, `IntimateActApplier.Apply`, `IntimateActApplier.ReaderBlock`, `LetterTriggerEvaluator.CollectLoveConfessions`, `LlmServices.BuildChatService`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `LoveConfessionReader.RegisterOf`, `ManualActionMenuController.ResolveFacts`, `MisdeedsPageReader.LinesFor`, `PregnancyService.RecordConceptionChronicleIfNeeded`, `SecretExposure.HeldFor`, `TraumaPageReader.LinesFor`, `VanillaCaptivityPatch.Prefix` | 28 |
-| Allow Captor Executions (`AllowCaptorExecutions`) | `BannerlordGameStateBridge.ExecuteExecutePlayer`, `EncounterContextBuilder.ResolveCaptorMayExecutePlayer` | 0 |
-| Allow Fief And Marriage Quest Rewards (`AllowFiefAndMarriageQuestRewards`) | `BannerlordGameStateBridge.ExecuteGrantFief`, `BannerlordGameStateBridge.GrantFiefReward`, `BannerlordGameStateBridge.GrantMarriageRewardDirect`, `EncounterContextBuilder.Build`, `QuestFactory.ResolveReward` | 1 |
-| Ask Which Companions Come Along (`AskCompanionsAtStart`) | `WitnessResolver.ShowCompanionPickerIfNeeded` | 0 |
-| Authored Quests (experimental) (`AuthoredQuests`) | `AuthoredQuestBehavior.OnConversationStarted`, `AuthoredQuestBehavior.TickMapTrigger` | 0 |
-| Captor Conversations (`CaptorConversations`) | `CaptiveEncounterService.TryCaptorAudience` | 0 |
-| Characters Set The Scene (`CharactersSetTheScene`) | `LlmDialogFlow.SceneFacts`, `SetupWizard.Read`, `SetupWizard.Set` | 4 |
-| Characters can add news to the world (`EnableNpcWorldClaims`) | `ConversationSummaryService.HarvestWorldClaimsAsync` | 1 |
-| Chat Text Size (%) (`ChatTextSizePercent`) | `ChatMessageViewModel.ClassicMessageFontBrush`, `ChatMessageViewModel.ManuscriptMessageFontBrush`, `SceneChoiceItemViewModel.ClassicChoiceBrush`, `SceneChoiceItemViewModel.ManuscriptChoiceBrush` | 0 |
-| Chat Window Style (`ChatSkin`) | `ChatManager.MenuSkinPrefab` | 0 |
-| Composed opening scene (`ComposedOpening`) | `ChatViewModel.ComposedOpeningFactsFor`, `SetupWizard.Read`, `SetupWizard.Set` | 2 |
-| Conception Chance (%) (`ConceptionChancePercent`) | `PregnancyService.TryConceive` | 1 |
-| Council Size (%) (`CouncilZoomPercent`) | `ChatManager.ArbitrateFocus` | 0 |
-| Council Text Size (%) (`CouncilTextSizePercent`) | `ChatMessageViewModel.CouncilMessageFontBrush` | 0 |
-| Council Voices (`CouncilVoices`) | `ChatViewModel.ActivateCouncil` | 0 |
-| Dark Leather Size (%) (`DarkLeatherZoomPercent`) | `ChatManager.ArbitrateFocus` | 0 |
-| Enable Council (`EnableCouncil`) | `CouncilEntry.CanConveneNow` | 0 |
-| Friends May Spare Your Villages (`RaidRestraint`) | `RaidRestraintBehavior.DrawForTheNewcomers`, `RaidRestraintBehavior.Spares`, `RaidRestraintBehavior.SparesThePlayer`, `VillagesSparedLetterBehavior.TellThePlayer` | 2 |
-| Hidden Affairs Among Lords (`HiddenAffairs`) | `HiddenAffairBehavior.Enabled` | 2 |
-| Invulnerable Couriers (`InvulnerableCouriers`) | `CourierService.ScanForWaylayers` | 0 |
-| Legends (`Legends`) | `LegendBehavior.LineFor`, `LegendBehavior.OnMapEventEnded` | 2 |
-| Letter Riders on the Map (`LetterRidersOnMap`) | `CourierService.NoRiderWanted` | 1 |
-| Long Memory (`LongMemory`) | `LongMemoryRecaller.For` | 1 |
-| Long Memory Budget (characters) (`LongMemoryBudget`) | `LongMemoryRecaller.For` | 0 |
-| Lords Approaching You (`InterceptionPacing`) | `FiefAudienceBehavior.SelectBestCandidate`, `FiefAudienceBehavior.TryOfferOnSettlementEntry`, `InterceptionBehavior.CooldownDays`, `InterceptionBehavior.DailyInterceptChancePercent`, `InterceptionBehavior.OnDailyTick`, `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Lords Hold Their Course (`LordsHoldTheirCourse`) | `InterceptionBehavior.SteerTowardPlayer` | 1 |
-| Lords can ride in your party (`EnableRideWithMe`) | `RetainerBehavior.Enabled` | 0 |
-| Marriage Regard Needed (`MarriageRegardNeeded`) | `BannerlordGameStateBridge.ExecuteMarry`, `EncounterContextBuilder.RegardMeetsMarriageBar` | 3 |
-| NPC Cross-Talk (`NpcCrossTalkRounds`) | `ChatViewModel.RunArbitratedBeatAsync`, `ChatViewModel.WitnessExchangeCap` | 0 |
-| NPCs Raise World News (`NpcsRaiseWorldNews`) | `CompanionAudienceTopicResolver.FreshnessFacts`, `InterceptionBehavior.BuildRecentMatters` | 2 |
-| NPCs can end conversations (`NpcCanEndConversation`) | `ChatViewModel.NpcEndLocksConversation` | 0 |
-| Narrative style (`NarrativeStyle`) | `ChatViewModel.NovelStyleOn`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| Prompt Profile (`PromptProfile`) | `PromptProfileService.DebugUse`, `PromptProfileService.LayoutFor`, `PromptProfileService.Refresh` | 1 |
-| Regard Warmth Cooldown (days) (`RegardDecayDays`) | `BannerlordGameStateBridge.ExecuteChangeRelation` | 1 |
-| Relationship Pacing (`RelationshipWarmth`) | `BannerlordGameStateBridge.BuildConsentFacts`, `BannerlordGameStateBridge.ExecuteChangeRelation`, `CompanionAffectionBehavior.EligibilityOf`, `CompanionAffectionBehavior.OnWeeklyTick`, `EncounterContextBuilder.SecretBondFactsFor`, `LetterRegardService.Apply`, `LetterTriggerEvaluator.CollectLoveConfessions`, `LlmServices.BuildChatService`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `LoveConfessionReader.RegisterOf` | 5 |
-| Reply Language (`ReplyLanguage`) | `ChatViewModel.BuildCouncilPromptInput`, `ChatViewModel.EnsureTranscriptCompressedAsync`, `ChatViewModel.FinalizeConversationMemory`, `ChatViewModel.ReadComposedOpeningSheet`, `ChatViewModel.RunLlmExchangeAsync`, `ChatViewModel.WitnessSummaryJob`, `ChronicleIlluminationService.Run`, `ConversationSummaryService.GenerateAndApplyCaptiveSummaryAsync`, `ConversationSummaryService.GenerateAndApplyConversationSummaryAsync`, `LetterBox.WillTranslate`, `LetterGenerationService.RunDiagnosticAsync`, `LetterGenerationService.TranslateFixedLetterAsync`, `LetterGenerationService.WriteEnvelopeAsync`, `LetterMemoryFinalizer.GenerateAndApplyAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `MemoryCompressionService.CompressAsync` | 4 |
-| Reply Length (`ReplyLength`) | `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | 1 |
-| Scene Narration (`SceneNarration`) | `ChatViewModel.AppendModelNarration`, `ChatViewModel.ApplyDramaturgeReading`, `ChatViewModel.ComposedOpeningFactsFor`, `ChatViewModel.NarrateReactionAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `SetupWizard.Read`, `SetupWizard.Set` | 3 |
-| Strategic Assessment (AI) (`EnableStrategicAssessment`) | `StrategicAssessmentService.Populate` | 0 |
-| Unasked Letters (`UnaskedLetters`) | `LetterBox.IsSilenced`, `LetterTriggerEvaluator.EvaluateDaily`, `StanceConsequenceBehavior.TryWrite` | 2 |
-| Witness Density (`WitnessDensity`) | `WitnessResolver.ResolveAutoWitnesses` | 1 |
-| Women In The Ranks (`WomenInRanks`) | `WomenInRanksPatch.Postfix` | 0 |
-| Write Letters on Arrival (`WriteLettersOnArrival`) | `LetterBox.Receive` | 0 |
+| Setting | Readers in play | Set by a setup guide | cr.test / console |
+|---|---|---|---|
+| Adult Content Level (`AdultContentLevel`) | `AppreciationBehavior.ScanCandidates`, `AuthoredQuestBehavior.FactsFor`, `AuthoredQuestBehavior.StopIfContentLowered`, `BannerlordGameStateBridge.ExecuteChangeRelation`, `BannerlordGameStateBridge.ExecuteExecutePlayer`, `BannerlordGameStateBridge.ExecuteHarmPrisoner`, `BannerlordGameStateBridge.ExecuteImpregnationRisk`, `CaptiveEncounterService.CheckAndTrigger`, `CaptiveEncounterService.TryCaptorAudience`, `ChatViewModel.RecordCaptiveConquestChronicleIfNeeded`, `ChatViewModel.RunLlmExchangeAsync`, `CompanionAffectionBehavior.EligibilityOf`, `CompanionAffectionBehavior.OnWeeklyTick`, `CrContent.AdultContentLevel`, `CrRomance.RecordSharedIntimacy`, `CrRomance.WouldAcceptIntimacy`, `EncounterContextBuilder.ResolveCaptiveOffer`, `EncounterContextBuilder.ResolveCaptorMayExecutePlayer`, `EncounterContextBuilder.ResolveHeldSecretHushRecentlyPaid`, `EncounterContextBuilder.ResolveHeldSecretLoverSubject`, `EncounterContextBuilder.SecretBondFactsFor`, `HeartPageReader.LinesFor`, `HiddenAffairBehavior.Enabled`, `HiddenAffairBehavior.PromptFor`, `IntimacyBargainEligibility.IsEligible`, `IntimateActApplier.Apply`, `IntimateActApplier.ReaderBlock`, `LetterTriggerEvaluator.CollectLoveConfessions`, `LlmServices.BuildChatService`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `LoveConfessionReader.RegisterOf`, `ManualActionMenuController.ResolveFacts`, `MisdeedsPageReader.LinesFor`, `PregnancyService.RecordConceptionChronicleIfNeeded`, `SecretExposure.HeldFor`, `TraumaPageReader.LinesFor`, `VanillaCaptivityPatch.Prefix` | Adult guide | 28 |
+| Allow Captor Executions (`AllowCaptorExecutions`) | `BannerlordGameStateBridge.ExecuteExecutePlayer`, `EncounterContextBuilder.ResolveCaptorMayExecutePlayer` | Adult guide | 0 |
+| Allow Fief And Marriage Quest Rewards (`AllowFiefAndMarriageQuestRewards`) | `BannerlordGameStateBridge.ExecuteGrantFief`, `BannerlordGameStateBridge.GrantFiefReward`, `BannerlordGameStateBridge.GrantMarriageRewardDirect`, `EncounterContextBuilder.Build`, `QuestFactory.ResolveReward` | World guide | 1 |
+| Ask Which Companions Come Along (`AskCompanionsAtStart`) | `WitnessResolver.ShowCompanionPickerIfNeeded` | Conversations guide | 0 |
+| Authored Quests (experimental) (`AuthoredQuests`) | `AuthoredQuestBehavior.OnConversationStarted`, `AuthoredQuestBehavior.TickMapTrigger` | World guide | 0 |
+| Captor Conversations (`CaptorConversations`) | `CaptiveEncounterService.TryCaptorAudience` | Adult guide | 0 |
+| Characters Set The Scene (`CharactersSetTheScene`) | `LlmDialogFlow.SceneFacts` | Connection or Chat setup, Conversations guide | 4 |
+| Characters can add news to the world (`EnableNpcWorldClaims`) | `ConversationSummaryService.HarvestWorldClaimsAsync` | World guide | 1 |
+| Chat Text Size (%) (`ChatTextSizePercent`) | `ChatMessageViewModel.ClassicMessageFontBrush`, `ChatMessageViewModel.ManuscriptMessageFontBrush`, `SceneChoiceItemViewModel.ClassicChoiceBrush`, `SceneChoiceItemViewModel.ManuscriptChoiceBrush` | ChatWindow guide | 0 |
+| Chat Window Style (`ChatSkin`) | `ChatManager.MenuSkinPrefab` | ChatWindow guide | 0 |
+| Composed opening scene (`ComposedOpening`) | `ChatViewModel.ComposedOpeningFactsFor` | Connection or Chat setup | 2 |
+| Conception Chance (%) (`ConceptionChancePercent`) | `PregnancyService.TryConceive` | Adult guide | 1 |
+| Council Size (%) (`CouncilZoomPercent`) | `ChatManager.ArbitrateFocus` | ChatWindow guide | 0 |
+| Council Text Size (%) (`CouncilTextSizePercent`) | `ChatMessageViewModel.CouncilMessageFontBrush` | ChatWindow guide | 0 |
+| Council Voices (`CouncilVoices`) | `ChatViewModel.ActivateCouncil` | World guide | 0 |
+| Dark Leather Size (%) (`DarkLeatherZoomPercent`) | `ChatManager.ArbitrateFocus` | ChatWindow guide | 0 |
+| Enable Council (`EnableCouncil`) | `CouncilEntry.CanConveneNow` | World guide | 0 |
+| Friends May Spare Your Villages (`RaidRestraint`) | `RaidRestraintBehavior.DrawForTheNewcomers`, `RaidRestraintBehavior.Spares`, `RaidRestraintBehavior.SparesThePlayer`, `VillagesSparedLetterBehavior.TellThePlayer` | World guide | 2 |
+| Hidden Affairs Among Lords (`HiddenAffairs`) | `HiddenAffairBehavior.Enabled` | World guide | 2 |
+| Invulnerable Couriers (`InvulnerableCouriers`) | `CourierService.ScanForWaylayers` | Letters guide | 0 |
+| Legends (`Legends`) | `LegendBehavior.LineFor`, `LegendBehavior.OnMapEventEnded` | World guide | 2 |
+| Letter Riders on the Map (`LetterRidersOnMap`) | `CourierService.NoRiderWanted` | Letters guide | 1 |
+| Long Memory (`LongMemory`) | `LongMemoryRecaller.For` | Conversations guide | 1 |
+| Long Memory Budget (characters) (`LongMemoryBudget`) | `LongMemoryRecaller.For` | Conversations guide | 0 |
+| Lords Approaching You (`InterceptionPacing`) | `FiefAudienceBehavior.SelectBestCandidate`, `FiefAudienceBehavior.TryOfferOnSettlementEntry`, `InterceptionBehavior.CooldownDays`, `InterceptionBehavior.DailyInterceptChancePercent`, `InterceptionBehavior.OnDailyTick`, `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | World guide | 2 |
+| Lords Hold Their Course (`LordsHoldTheirCourse`) | `InterceptionBehavior.SteerTowardPlayer` | World guide | 1 |
+| Lords can ride in your party (`EnableRideWithMe`) | `RetainerBehavior.Enabled` | World guide | 0 |
+| Marriage Regard Needed (`MarriageRegardNeeded`) | `BannerlordGameStateBridge.ExecuteMarry`, `EncounterContextBuilder.RegardMeetsMarriageBar` | Relationships guide | 3 |
+| NPC Cross-Talk (`NpcCrossTalkRounds`) | `ChatViewModel.RunArbitratedBeatAsync`, `ChatViewModel.WitnessExchangeCap` | Conversations guide | 0 |
+| NPCs Raise World News (`NpcsRaiseWorldNews`) | `CompanionAudienceTopicResolver.FreshnessFacts`, `InterceptionBehavior.BuildRecentMatters` | World guide | 2 |
+| NPCs can end conversations (`NpcCanEndConversation`) | `ChatViewModel.NpcEndLocksConversation` | Conversations guide | 0 |
+| Narrative style (`NarrativeStyle`) | `ChatViewModel.NovelStyleOn`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | Connection or Chat setup | 1 |
+| Prompt Profile (`PromptProfile`) | `PromptProfileService.DebugUse`, `PromptProfileService.LayoutFor`, `PromptProfileService.Refresh` | Memory guide | 1 |
+| Regard Warmth Cooldown (days) (`RegardDecayDays`) | `BannerlordGameStateBridge.ExecuteChangeRelation` | Relationships guide | 1 |
+| Relationship Pacing (`RelationshipWarmth`) | `BannerlordGameStateBridge.BuildConsentFacts`, `BannerlordGameStateBridge.ExecuteChangeRelation`, `CompanionAffectionBehavior.EligibilityOf`, `CompanionAffectionBehavior.OnWeeklyTick`, `EncounterContextBuilder.SecretBondFactsFor`, `LetterRegardService.Apply`, `LetterTriggerEvaluator.CollectLoveConfessions`, `LlmServices.BuildChatService`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `LoveConfessionReader.RegisterOf` | Relationships guide | 5 |
+| Reply Language (`ReplyLanguage`) | `ChatViewModel.BuildCouncilPromptInput`, `ChatViewModel.EnsureTranscriptCompressedAsync`, `ChatViewModel.FinalizeConversationMemory`, `ChatViewModel.ReadComposedOpeningSheet`, `ChatViewModel.RunLlmExchangeAsync`, `ChatViewModel.WitnessSummaryJob`, `ChronicleIlluminationService.Run`, `ConversationSummaryService.GenerateAndApplyCaptiveSummaryAsync`, `ConversationSummaryService.GenerateAndApplyConversationSummaryAsync`, `LetterBox.WillTranslate`, `LetterGenerationService.RunDiagnosticAsync`, `LetterGenerationService.TranslateFixedLetterAsync`, `LetterGenerationService.WriteEnvelopeAsync`, `LetterMemoryFinalizer.GenerateAndApplyAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `MemoryCompressionService.CompressAsync` | Conversations guide | 4 |
+| Reply Length (`ReplyLength`) | `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | Conversations guide | 1 |
+| Scene Narration (`SceneNarration`) | `ChatViewModel.AppendModelNarration`, `ChatViewModel.ApplyDramaturgeReading`, `ChatViewModel.ComposedOpeningFactsFor`, `ChatViewModel.NarrateReactionAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | Connection or Chat setup, Conversations guide | 3 |
+| Strategic Assessment (AI) (`EnableStrategicAssessment`) | `StrategicAssessmentService.Populate` | World guide | 0 |
+| Unasked Letters (`UnaskedLetters`) | `LetterBox.IsSilenced`, `LetterTriggerEvaluator.EvaluateDaily`, `StanceConsequenceBehavior.TryWrite` | Letters guide | 2 |
+| Witness Density (`WitnessDensity`) | `WitnessResolver.ResolveAutoWitnesses` | Conversations guide | 1 |
+| Women In The Ranks (`WomenInRanks`) | `WomenInRanksPatch.Postfix` | World guide | 0 |
+| Write Letters on Arrival (`WriteLettersOnArrival`) | `LetterBox.Receive` | Letters guide | 0 |
 
 ### Diagnostics
 
-| Setting | Readers in play | cr.test / console |
-|---|---|---|
-| Enable File Logging (`EnableLogging`) | `ModLog.FileLoggingEnabled` | 0 |
-| Enable On-Screen Logging (`EnableScreenLogging`) | `ModLog.ScreenLoggingEnabled` | 0 |
-| Report button in the chat (`ShowReportButton`) | `ChatViewModel.ShowReportButton` | 0 |
-| Report unsupported actions (`ReportUnsupportedActions`) | `ChatViewModel.RunLlmExchangeAsync` | 0 |
-| Story Log (`StoryLogging`) | `StoryLog.IsEnabled` | 1 |
-| Verbose Logging (`VerboseLogging`) | `ChatViewModel.RunEnvoyTurnAsync`, `ChatViewModel.RunLlmExchangeAsync`, `ChatViewModel.StartDramaturgeMindUpdate`, `LetterTriggerEvaluator.EvaluateDaily`, `LlmServices.ResolveReasoningFor` | 0 |
-| Write a conversation log (`WriteConversationLog`) | `ChatViewModel.StartConversationLog` | 1 |
+| Setting | Readers in play | Set by a setup guide | cr.test / console |
+|---|---|---|---|
+| Enable File Logging (`EnableLogging`) | `ModLog.FileLoggingEnabled` | Diagnostics guide | 0 |
+| Enable On-Screen Logging (`EnableScreenLogging`) | `ModLog.ScreenLoggingEnabled` | Diagnostics guide | 0 |
+| Report button in the chat (`ShowReportButton`) | `ChatViewModel.ShowReportButton` | Diagnostics guide | 0 |
+| Report unsupported actions (`ReportUnsupportedActions`) | `ChatViewModel.RunLlmExchangeAsync` | Diagnostics guide | 0 |
+| Story Log (`StoryLogging`) | `StoryLog.IsEnabled` | Diagnostics guide | 1 |
+| Verbose Logging (`VerboseLogging`) | `ChatViewModel.RunEnvoyTurnAsync`, `ChatViewModel.RunLlmExchangeAsync`, `ChatViewModel.StartDramaturgeMindUpdate`, `LetterTriggerEvaluator.EvaluateDaily`, `LlmServices.ResolveReasoningFor` | Diagnostics guide | 0 |
+| Write a conversation log (`WriteConversationLog`) | `ChatViewModel.StartConversationLog` | Diagnostics guide | 1 |
 
 ### Duels
 
-| Setting | Readers in play | cr.test / console |
-|---|---|---|
-| Post-duel conversation (`EnablePostDuelConversation`) | `DuelCoordinator.OnTick` | 0 |
+| Setting | Readers in play | Set by a setup guide | cr.test / console |
+|---|---|---|---|
+| Post-duel conversation (`EnablePostDuelConversation`) | `DuelCoordinator.OnTick` | Conversations guide | 0 |
 
 ### Mode & Models
 
-| Setting | Readers in play | cr.test / console |
-|---|---|---|
-| Background model (`HousekeepingModel`) | `LlmServices.ResolveHousekeepingModel`, `SetupWizard.Read`, `SetupWizard.Set` | 3 |
-| Background provider (`HousekeepingProvider`) | `LlmServices.ResolveKindForRole`, `SetupWizard.Read`, `SetupWizard.Set` | 2 |
-| Chat Composition (`ChatCompositionModeSetting`) | `ChatViewModel.DramaturgeFactsFor`, `ChatViewModel.ExecuteToggleModelMode`, `ChatViewModel.GroupFloorRunsNow`, `ChatViewModel.ModelModeText`, `ChatViewModel.ReadComposedOpeningSheet`, `ChatViewModel.StartConversationLog`, `LlmServices.SeedModelModeFromSettings`, `SetupWizard.Read`, `SetupWizard.Set` | 10 |
-| Dramaturge model (`DramaturgeModel`) | `LlmServices.ResolveDramaturgeModel`, `LlmServices.ResolveProviderPinFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| Dramaturge provider (`DramaturgeProvider`) | `LlmServices.ResolveKindForRole`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| Interpret model (`ActionInterpreterModel`) | `LlmServices.DebugDescribeRoleRouting`, `LlmServices.ResolveInterpreterModel`, `LlmServices.ResolveModel`, `SetupWizard.Read`, `SetupWizard.Set` | 3 |
-| Interpret provider (`ActionInterpreterProvider`) | `LlmServices.ResolveKindForRole`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| NSFW model (`CncModel`) | `ApiKeyTester.RunOpenRouterAsync`, `ApiKeyTester.TestConfiguredModelsAsync`, `LlmServices.DebugDescribeRoleRouting`, `LlmServices.ResolveModel`, `LlmServices.ResolveNsfwModel`, `LlmServices.ResolveProseFallbackModel`, `SetupWizard.Read`, `SetupWizard.Set` | 6 |
-| NSFW provider (`CncProvider`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.ResolveKindForRole`, `SetupWizard.Read`, `SetupWizard.Set` | 2 |
-| PROSE model (`Model`) | `ApiKeyTester.RunCustomAsync`, `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.ResolveRoleplayModelForKind`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| Roleplay / Prose provider (`Provider`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.DefaultKind`, `LlmServices.ResolveKindForRole`, `LlmServices.ResolveProvider`, `SetupWizard.Read`, `SetupWizard.RunTest`, `SetupWizard.Set` | 3 |
+| Setting | Readers in play | Set by a setup guide | cr.test / console |
+|---|---|---|---|
+| Background model (`HousekeepingModel`) | `LlmServices.ResolveHousekeepingModel` | Connection or Chat setup | 3 |
+| Background provider (`HousekeepingProvider`) | `LlmServices.ResolveKindForRole` | Connection or Chat setup | 2 |
+| Chat Composition (`ChatCompositionModeSetting`) | `ChatViewModel.DramaturgeFactsFor`, `ChatViewModel.ExecuteToggleModelMode`, `ChatViewModel.GroupFloorRunsNow`, `ChatViewModel.ModelModeText`, `ChatViewModel.ReadComposedOpeningSheet`, `ChatViewModel.StartConversationLog`, `LlmServices.SeedModelModeFromSettings` | Connection or Chat setup | 10 |
+| Dramaturge model (`DramaturgeModel`) | `LlmServices.ResolveDramaturgeModel`, `LlmServices.ResolveProviderPinFor` | Connection or Chat setup | 1 |
+| Dramaturge provider (`DramaturgeProvider`) | `LlmServices.ResolveKindForRole` | Connection or Chat setup | 1 |
+| Interpret model (`ActionInterpreterModel`) | `LlmServices.DebugDescribeRoleRouting`, `LlmServices.ResolveInterpreterModel`, `LlmServices.ResolveModel` | Connection or Chat setup | 3 |
+| Interpret provider (`ActionInterpreterProvider`) | `LlmServices.ResolveKindForRole` | Connection or Chat setup | 1 |
+| NSFW model (`CncModel`) | `ApiKeyTester.RunOpenRouterAsync`, `ApiKeyTester.TestConfiguredModelsAsync`, `LlmServices.DebugDescribeRoleRouting`, `LlmServices.ResolveModel`, `LlmServices.ResolveNsfwModel`, `LlmServices.ResolveProseFallbackModel` | Connection or Chat setup | 6 |
+| NSFW provider (`CncProvider`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.ResolveKindForRole` | Connection or Chat setup | 2 |
+| PROSE model (`Model`) | `ApiKeyTester.RunCustomAsync`, `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.ResolveRoleplayModelForKind` | Connection or Chat setup | 1 |
+| Roleplay / Prose provider (`Provider`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.DefaultKind`, `LlmServices.ResolveKindForRole`, `LlmServices.ResolveProvider` | Connection or Chat setup | 3 |
 
 ### NanoGPT
 
-| Setting | Readers in play | cr.test / console |
-|---|---|---|
-| NanoGPT API Key (`NanoGptApiKey`) | `ApiKeyTester.RunNanoGpt`, `LlmServices.ApiKeyFor`, `SetupWizard.Read`, `SetupWizard.Set` | 0 |
+| Setting | Readers in play | Set by a setup guide | cr.test / console |
+|---|---|---|---|
+| NanoGPT API Key (`NanoGptApiKey`) | `ApiKeyTester.RunNanoGpt`, `LlmServices.ApiKeyFor` | Connection or Chat setup | 0 |
 
 ### OpenAI-Compatible
 
-| Setting | Readers in play | cr.test / console |
-|---|---|---|
-| API Key (Background) (`CustomApiKeyHousekeeping`) | `LlmServices.CustomApiKeyOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 0 |
-| API Key (Dramaturge) (`CustomApiKeyDramaturge`) | `LlmServices.CustomApiKeyOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| API Key (Interpret) (`CustomApiKeyInterpret`) | `LlmServices.CustomApiKeyOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| API Key (NSFW) (`CustomApiKeyNsfw`) | `LlmServices.CustomApiKeyOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| API Key (optional) (`CustomApiKey`) | `ApiKeyTester.RunCustomAsync`, `LlmServices.ApiKeyFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| Endpoint URL (Background) (`CustomEndpointUrlHousekeeping`) | `LlmServices.CustomEndpointOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 0 |
-| Endpoint URL (Dramaturge) (`CustomEndpointUrlDramaturge`) | `LlmServices.CustomEndpointOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| Endpoint URL (Interpret) (`CustomEndpointUrlInterpret`) | `LlmServices.CustomEndpointOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| Endpoint URL (NSFW) (`CustomEndpointUrlNsfw`) | `LlmServices.CustomEndpointOverrideFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| Endpoint URL (Prose / shared) (`CustomEndpointUrl`) | `ApiKeyTester.RunCustomAsync`, `LlmServices.BaseUrlFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| Parameter Compatibility (`CustomParameterCompatibility`) | `ApiKeyTester.ProbeContextAsync`, `ApiKeyTester.TestCustomChatAsync`, `LlmServices.ParameterOptionsFor` | 0 |
-| Reasoning Effort (`CustomReasoningEffort`) | `LlmServices.ResolveReasoningFor` | 0 |
+| Setting | Readers in play | Set by a setup guide | cr.test / console |
+|---|---|---|---|
+| API Key (Background) (`CustomApiKeyHousekeeping`) | `LlmServices.CustomApiKeyOverrideFor` | Connection or Chat setup | 0 |
+| API Key (Dramaturge) (`CustomApiKeyDramaturge`) | `LlmServices.CustomApiKeyOverrideFor` | Connection or Chat setup | 1 |
+| API Key (Interpret) (`CustomApiKeyInterpret`) | `LlmServices.CustomApiKeyOverrideFor` | Connection or Chat setup | 1 |
+| API Key (NSFW) (`CustomApiKeyNsfw`) | `LlmServices.CustomApiKeyOverrideFor` | Connection or Chat setup | 1 |
+| API Key (optional) (`CustomApiKey`) | `ApiKeyTester.RunCustomAsync`, `LlmServices.ApiKeyFor` | Connection or Chat setup | 1 |
+| Endpoint URL (Background) (`CustomEndpointUrlHousekeeping`) | `LlmServices.CustomEndpointOverrideFor` | Connection or Chat setup | 0 |
+| Endpoint URL (Dramaturge) (`CustomEndpointUrlDramaturge`) | `LlmServices.CustomEndpointOverrideFor` | Connection or Chat setup | 1 |
+| Endpoint URL (Interpret) (`CustomEndpointUrlInterpret`) | `LlmServices.CustomEndpointOverrideFor` | Connection or Chat setup | 1 |
+| Endpoint URL (NSFW) (`CustomEndpointUrlNsfw`) | `LlmServices.CustomEndpointOverrideFor` | Connection or Chat setup | 1 |
+| Endpoint URL (Prose / shared) (`CustomEndpointUrl`) | `ApiKeyTester.RunCustomAsync`, `LlmServices.BaseUrlFor` | Connection or Chat setup | 1 |
+| Parameter Compatibility (`CustomParameterCompatibility`) | `ApiKeyTester.ProbeContextAsync`, `ApiKeyTester.TestCustomChatAsync`, `LlmServices.ParameterOptionsFor` | Providers guide | 0 |
+| Reasoning Effort (`CustomReasoningEffort`) | `LlmServices.ResolveReasoningFor` | Providers guide | 0 |
 
 ### OpenRouter
 
-| Setting | Readers in play | cr.test / console |
-|---|---|---|
-| Allow provider fallbacks (`AllowProviderFallbacks`) | `ApiKeyTester.TestOpenRouterModelAsync`, `ChatViewModel.RunLlmExchangeAsync`, `LlmServices.BuildHousekeepingClient`, `LlmServices.BuildInterpreterClient`, `LlmServices.BuildRoleClient`, `LlmServices.Initialize` | 0 |
-| OpenRouter API Key (`ApiKey`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.ApiKeyFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
-| Pin Providers (NSFW) (`NsfwProviderPin`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.BuildInterpreterClient`, `LlmServices.ResolveProviderPinFor` | 0 |
-| Pin Providers (advanced) (`ProviderPin`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.BuildInterpreterClient`, `LlmServices.ResolveProviderPinFor` | 0 |
-| Reasoning Effort (NSFW) (`NsfwReasoningEffort`) | `LlmServices.ResolveReasoningFor`, `SetupWizard.Read`, `SetupWizard.Set` | 0 |
-| Reasoning Effort (PROSE) (`ReasoningEffort`) | `LlmServices.ResolveReasoningFor`, `SetupWizard.Read`, `SetupWizard.Set` | 1 |
+| Setting | Readers in play | Set by a setup guide | cr.test / console |
+|---|---|---|---|
+| Allow provider fallbacks (`AllowProviderFallbacks`) | `ApiKeyTester.TestOpenRouterModelAsync`, `ChatViewModel.RunLlmExchangeAsync`, `LlmServices.BuildHousekeepingClient`, `LlmServices.BuildInterpreterClient`, `LlmServices.BuildRoleClient`, `LlmServices.Initialize` | Providers guide | 0 |
+| OpenRouter API Key (`ApiKey`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.ApiKeyFor` | Connection or Chat setup | 1 |
+| Pin Providers (NSFW) (`NsfwProviderPin`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.BuildInterpreterClient`, `LlmServices.ResolveProviderPinFor` | Providers guide | 0 |
+| Pin Providers (advanced) (`ProviderPin`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.BuildInterpreterClient`, `LlmServices.ResolveProviderPinFor` | Providers guide | 0 |
+| Reasoning Effort (NSFW) (`NsfwReasoningEffort`) | `LlmServices.ResolveReasoningFor` | Connection or Chat setup | 0 |
+| Reasoning Effort (PROSE) (`ReasoningEffort`) | `LlmServices.ResolveReasoningFor` | Connection or Chat setup | 1 |
 
 ### Prompt & Memory
 
-| Setting | Readers in play | cr.test / console |
-|---|---|---|
-| Chat Temperature (`ChatTemperature`) | `ChatViewModel.RunEnvoyTurnAsync`, `LlmServices.BuildChatService`, `LlmServices.ChatService` | 1 |
-| Compact prompt for small models (`LeanPrompt`) | `ActionInterpreterComposer.InterpretAsync`, `BuyPrisonerVerb.TeachingText`, `ChatViewModel.EnsureTranscriptCompressedAsync`, `CouncilSeatNoteResolver.Resolve`, `CrCharacterText.PiecesFor`, `EncounterContextBuilder.Build`, `EncounterContextBuilder.ComposeAppearance`, `EncounterContextBuilder.ModTextFor`, `EncounterContextBuilder.StandingContextFor`, `ExchangeService.MoneyTokensFor`, `SetupWizard.Read`, `SetupWizard.Set` | 8 |
-| Compress after (memories) (`MemoryCompressionThreshold`) | `MemoryCompressionService.CompressAsync`, `MemoryCompressionService.PickCandidate` | 2 |
-| Compress old memories (`MemoryCompression`) | `MemoryCompressionBehavior.OnDailyTick`, `MemoryCompressionBehavior.RunNow`, `MemoryCompressionService.CompressAsync` | 1 |
-| Deeper characters (`GeneratedDepth`) | `ChatViewModel.GeneratedDepthFactsFor`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `SetupWizard.Read`, `SetupWizard.Set` | 2 |
-| LLM Response Timeout (s) (`LlmTimeoutSeconds`) | `ActionInterpreterComposer.AttemptAsync`, `ApiKeyTester.ProbeContextAsync`, `ChatViewModel.CallNarratorAsync`, `ChatViewModel.RunComposedOpeningAsync`, `ChatViewModel.RunCouncilTurnAsync`, `ChatViewModel.RunEnvoyTurnAsync`, `ChatViewModel.StartDramaturgeRead`, `ConversationSummaryService.GenerateAndApplyCaptiveSummaryAsync`, `ConversationSummaryService.GenerateAndApplyConversationSummaryAsync`, `ConversationSummaryService.HarvestWorldClaimsAsync`, `ConversationSummaryService.ProcessConversationJobAsync`, `CourierSecretBehavior.JudgeAndReactAsync`, `GeneratedDepthService.GenerateAndKeepAsync`, `LetterGenerationService.LetterLlmTimeoutSeconds`, `LetterMemoryFinalizer.GenerateAndApplyAsync`, `LlmServices.BuildHousekeepingClient`, `LlmServices.BuildInterpreterClient`, `LlmServices.BuildRoleClient`, `LlmServices.Initialize`, `MeetingMemoryService.UpdateAsync`, `ProseFallbackComposer.RunIntegratedFallbackAsync` | 11 |
-| Lasting memory of meetings (`MeetingMemory`) | `GeneratedDepthService.GenerateAndKeepAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `MeetingMemoryService.UpdateAsync`, `SetupWizard.Read`, `SetupWizard.Set` | 2 |
-| Local model context (tokens) (`LocalContextTokens`) | `ApiKeyTester.RunCustomAsync`, `ChatViewModel.NotifyLlmFailure`, `LlmServices.ContextWindowFor`, `LocalContextState.CompactThisSession`, `SetupWizard.Read`, `SetupWizard.Set` | 2 |
-| Memories in the prompt (`PromptMemoryLimit`) | `EncounterContextBuilder.Build`, `EncounterContextBuilder.StandingContextFor` | 1 |
-| Other mods may use my connection (`AllowOtherModsLlm`) | `CrLlm.CompleteAsync`, `CrLlm.Unavailable` | 0 |
-| Presence Penalty (`PresencePenalty`) | `LlmServices.BuildChatService`, `LlmServices.ChatService` | 1 |
-| Reply Token Budget (`ReplyTokenBudget`) | `LlmServices.BuildChatService`, `LlmServices.ChatService` | 2 |
+| Setting | Readers in play | Set by a setup guide | cr.test / console |
+|---|---|---|---|
+| Chat Temperature (`ChatTemperature`) | `ChatViewModel.RunEnvoyTurnAsync`, `LlmServices.BuildChatService`, `LlmServices.ChatService` | Memory guide | 1 |
+| Compact prompt for small models (`LeanPrompt`) | `ActionInterpreterComposer.InterpretAsync`, `BuyPrisonerVerb.TeachingText`, `ChatViewModel.EnsureTranscriptCompressedAsync`, `CouncilSeatNoteResolver.Resolve`, `CrCharacterText.PiecesFor`, `EncounterContextBuilder.Build`, `EncounterContextBuilder.ComposeAppearance`, `EncounterContextBuilder.ModTextFor`, `EncounterContextBuilder.StandingContextFor`, `ExchangeService.MoneyTokensFor` | Connection or Chat setup | 8 |
+| Compress after (memories) (`MemoryCompressionThreshold`) | `MemoryCompressionService.CompressAsync`, `MemoryCompressionService.PickCandidate` | Memory guide | 2 |
+| Compress old memories (`MemoryCompression`) | `MemoryCompressionBehavior.OnDailyTick`, `MemoryCompressionBehavior.RunNow`, `MemoryCompressionService.CompressAsync` | Memory guide | 1 |
+| Deeper characters (`GeneratedDepth`) | `ChatViewModel.GeneratedDepthFactsFor`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | Connection or Chat setup | 2 |
+| LLM Response Timeout (s) (`LlmTimeoutSeconds`) | `ActionInterpreterComposer.AttemptAsync`, `ApiKeyTester.ProbeContextAsync`, `ChatViewModel.CallNarratorAsync`, `ChatViewModel.RunComposedOpeningAsync`, `ChatViewModel.RunCouncilTurnAsync`, `ChatViewModel.RunEnvoyTurnAsync`, `ChatViewModel.StartDramaturgeRead`, `ConversationSummaryService.GenerateAndApplyCaptiveSummaryAsync`, `ConversationSummaryService.GenerateAndApplyConversationSummaryAsync`, `ConversationSummaryService.HarvestWorldClaimsAsync`, `ConversationSummaryService.ProcessConversationJobAsync`, `CourierSecretBehavior.JudgeAndReactAsync`, `GeneratedDepthService.GenerateAndKeepAsync`, `LetterGenerationService.LetterLlmTimeoutSeconds`, `LetterMemoryFinalizer.GenerateAndApplyAsync`, `LlmServices.BuildHousekeepingClient`, `LlmServices.BuildInterpreterClient`, `LlmServices.BuildRoleClient`, `LlmServices.Initialize`, `MeetingMemoryService.UpdateAsync`, `ProseFallbackComposer.RunIntegratedFallbackAsync` | Memory guide | 11 |
+| Lasting memory of meetings (`MeetingMemory`) | `GeneratedDepthService.GenerateAndKeepAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `MeetingMemoryService.UpdateAsync` | Connection or Chat setup | 2 |
+| Local model context (tokens) (`LocalContextTokens`) | `ApiKeyTester.RunCustomAsync`, `ChatViewModel.NotifyLlmFailure`, `LlmServices.ContextWindowFor`, `LocalContextState.CompactThisSession` | Connection or Chat setup | 2 |
+| Memories in the prompt (`PromptMemoryLimit`) | `EncounterContextBuilder.Build`, `EncounterContextBuilder.StandingContextFor` | Memory guide | 1 |
+| Other mods may use my connection (`AllowOtherModsLlm`) | `CrLlm.CompleteAsync`, `CrLlm.Unavailable` | Memory guide | 0 |
+| Presence Penalty (`PresencePenalty`) | `LlmServices.BuildChatService`, `LlmServices.ChatService` | Memory guide | 1 |
+| Reply Token Budget (`ReplyTokenBudget`) | `LlmServices.BuildChatService`, `LlmServices.ChatService` | Memory guide | 2 |
 
 ### Relationships
 
-| Setting | Readers in play | cr.test / console |
-|---|---|---|
-| Allow killing characters (`AllowKillingCharacters`) | `PlayerViolenceVerb.Execute`, `PlayerViolenceVerb.IsEligible`, `PlayerViolenceVerb.ResolveKill` | 1 |
-| Arrests and outlaws (`EnableArrests`) | `ArrestBehavior.Charge`, `ArrestBehavior.OnHourlyTick`, `ArrestBehavior.TickHunters`, `BrigandagePatch.Prefix` | 0 |
-| Clan standing warms first meetings (`ClanStandingWarmsFirstMeetings`) | `ClanStandingSeedService.Apply` | 1 |
-| Edicts of the world's lords (`EnableNpcEdicts`) | `EdictBehavior.Daily` | 1 |
-| Enable Jealousy (`EnableJealousy`) | `JealousyBehavior.OnBeforeHeroesMarried`, `JealousyBehavior.OnDailyTick`, `OpenPartnerLoverBehavior.EligibleCommittedPartners`, `OpenPartnerLoverBehavior.TakeLover` | 2 |
-| Enable Stolen Love (`EnableStolenLove`) | `EncounterContextBuilder.ResolveMarriedSeductionStance`, `EncounterContextBuilder.ResolveNpcMarriageFrayingNote`, `NpcMarriageEstrangementBehavior.OnDailyTick` | 0 |
-| Lords play the realm's strategy (`EnableLordStrategy`) | `LordStrategyBehavior.RegisterEvents`, `SchemeStore.TryLaunchAutonomousScheme` | 1 |
-| Mercenary departures are judged (`JudgeMercenaryDepartures`) | `MercenaryReputationBehavior.DebugEndedByEmployer`, `MercenaryReputationBehavior.DebugRenewal`, `MercenaryReputationBehavior.OnCompanyChangedKingdom`, `MercenaryReputationBehavior.OnJoined`, `MercenaryReputationBehavior.OnLeft`, `MercenaryReputationBehavior.OnLeftAsVassal` | 0 |
-| Show secret memories (`ShowSecretMemories`) | `ChatViewModel.PanelShow` | 1 |
-| Vassal war duty (`EnableWarDuty`) | `WarDutyBehavior.CallingRuler`, `WarDutyBehavior.LevyOwedTo`, `WarDutyBehavior.OnConversationStarted`, `WarDutyBehavior.OnDailyTick`, `WarDutyBehavior.ServedAgainst`, `WarDutyBehavior.Upkeep` | 4 |
-| War duty window (days) (`WarDutyWindowDays`) | `WarDutyBehavior.Live` | 1 |
-| War levy scale (%) (`WarLevyScalePercent`) | `WarDutyBehavior.Open` | 0 |
+| Setting | Readers in play | Set by a setup guide | cr.test / console |
+|---|---|---|---|
+| Allow killing characters (`AllowKillingCharacters`) | `PlayerViolenceVerb.Execute`, `PlayerViolenceVerb.IsEligible`, `PlayerViolenceVerb.ResolveKill` | Relationships guide | 1 |
+| Arrests and outlaws (`EnableArrests`) | `ArrestBehavior.Charge`, `ArrestBehavior.OnHourlyTick`, `ArrestBehavior.TickHunters`, `BrigandagePatch.Prefix` | Relationships guide | 0 |
+| Clan standing warms first meetings (`ClanStandingWarmsFirstMeetings`) | `ClanStandingSeedService.Apply` | Relationships guide | 1 |
+| Edicts of the world's lords (`EnableNpcEdicts`) | `EdictBehavior.Daily` | World guide | 1 |
+| Enable Jealousy (`EnableJealousy`) | `JealousyBehavior.OnBeforeHeroesMarried`, `JealousyBehavior.OnDailyTick`, `OpenPartnerLoverBehavior.EligibleCommittedPartners`, `OpenPartnerLoverBehavior.TakeLover` | Relationships guide | 2 |
+| Enable Stolen Love (`EnableStolenLove`) | `EncounterContextBuilder.ResolveMarriedSeductionStance`, `EncounterContextBuilder.ResolveNpcMarriageFrayingNote`, `NpcMarriageEstrangementBehavior.OnDailyTick` | Relationships guide | 0 |
+| Lords play the realm's strategy (`EnableLordStrategy`) | `LordStrategyBehavior.RegisterEvents`, `SchemeStore.TryLaunchAutonomousScheme` | World guide | 1 |
+| Mercenary departures are judged (`JudgeMercenaryDepartures`) | `MercenaryReputationBehavior.DebugEndedByEmployer`, `MercenaryReputationBehavior.DebugRenewal`, `MercenaryReputationBehavior.OnCompanyChangedKingdom`, `MercenaryReputationBehavior.OnJoined`, `MercenaryReputationBehavior.OnLeft`, `MercenaryReputationBehavior.OnLeftAsVassal` | Relationships guide | 0 |
+| Show secret memories (`ShowSecretMemories`) | `ChatViewModel.PanelShow` | Relationships guide | 1 |
+| Vassal war duty (`EnableWarDuty`) | `WarDutyBehavior.CallingRuler`, `WarDutyBehavior.LevyOwedTo`, `WarDutyBehavior.OnConversationStarted`, `WarDutyBehavior.OnDailyTick`, `WarDutyBehavior.ServedAgainst`, `WarDutyBehavior.Upkeep` | Relationships guide | 4 |
+| War duty window (days) (`WarDutyWindowDays`) | `WarDutyBehavior.Live` | Relationships guide | 1 |
+| War levy scale (%) (`WarLevyScalePercent`) | `WarDutyBehavior.Open` | Relationships guide | 0 |
 
 ### The World's Initiative
 
-| Setting | Readers in play | cr.test / console |
-|---|---|---|
-| At Once (Custom) (`InitiativeAtOnce`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| How Often the World Comes to You (`WorldInitiativePace`) | `CompanionAudienceTopicBehavior.CompanionCooldownDays`, `CompanionAudienceTopicBehavior.OnDailyTick`, `FiefAudienceBehavior.TryOfferOnSettlementEntry`, `InterceptionBehavior.DailyInterceptChancePercent`, `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 3 |
-| Interruptions per Window (Custom) (`InitiativePerWindow`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Letters Count As (`InitiativeLettersCountAs`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Quiet After Your Own Talk (hours, Custom) (`InitiativeQuietHours`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Requests Expire After (days) (`InitiativeExpireDays`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Settling Delay (hours, Custom) (`InitiativeSettlingHours`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Time Between Two (hours, Custom) (`InitiativeGapHours`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Urgent Matters Wait Their Turn (`InitiativeUrgentWait`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Variety (`InitiativeVariety`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Weight: Companions (%) (`InitiativeWeightCompanions`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Weight: Household (%) (`InitiativeWeightHousehold`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Weight: Lords (%) (`InitiativeWeightLords`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Weight: Lords' Aims (%) (`InitiativeWeightAims`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Weight: Tales (%) (`InitiativeWeightTales`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Weight: War and Law (%) (`InitiativeWeightWarAndLaw`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
-| Window (days, Custom) (`InitiativeWindowDays`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | 2 |
+| Setting | Readers in play | Set by a setup guide | cr.test / console |
+|---|---|---|---|
+| At Once (Custom) (`InitiativeAtOnce`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| How Often the World Comes to You (`WorldInitiativePace`) | `CompanionAudienceTopicBehavior.CompanionCooldownDays`, `CompanionAudienceTopicBehavior.OnDailyTick`, `FiefAudienceBehavior.TryOfferOnSettlementEntry`, `InterceptionBehavior.DailyInterceptChancePercent`, `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 3 |
+| Interruptions per Window (Custom) (`InitiativePerWindow`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| Letters Count As (`InitiativeLettersCountAs`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| Quiet After Your Own Talk (hours, Custom) (`InitiativeQuietHours`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| Requests Expire After (days) (`InitiativeExpireDays`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| Settling Delay (hours, Custom) (`InitiativeSettlingHours`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| Time Between Two (hours, Custom) (`InitiativeGapHours`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| Urgent Matters Wait Their Turn (`InitiativeUrgentWait`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| Variety (`InitiativeVariety`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| Weight: Companions (%) (`InitiativeWeightCompanions`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| Weight: Household (%) (`InitiativeWeightHousehold`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| Weight: Lords (%) (`InitiativeWeightLords`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| Weight: Lords' Aims (%) (`InitiativeWeightAims`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| Weight: Tales (%) (`InitiativeWeightTales`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| Weight: War and Law (%) (`InitiativeWeightWarAndLaw`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |
+| Window (days, Custom) (`InitiativeWindowDays`) | `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | Initiative guide | 2 |

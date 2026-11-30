@@ -470,6 +470,9 @@ namespace CalradiaRemembers.Logic.Setup
       /// <summary>The bounds of a typed number, asked and refused alike.</summary>
       public static readonly SetupLine OptionNumber = L("OptionNumber", "Write a whole number from {MIN} to {MAX}.");
 
+      /// <summary>A theme guide's typed number with decimals.</summary>
+      public static readonly SetupLine OptionDecimal = L("OptionDecimal", "Write a number from {MIN} to {MAX}, with a point for the decimals (for example 0.70).");
+
       /// <summary>A theme guide's last window, after the summary.</summary>
       public static readonly SetupLine OptionConfirm = L("OptionConfirm", "Write the changes listed?");
 

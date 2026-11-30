@@ -197,6 +197,27 @@ namespace CalradiaRemembers.Tests.Setup
          lone.StepId.Should().Be("summary");
       }
 
+      // STAKE (Chat Temperature and Presence Penalty, settings with decimals no guide covered): a typed value with a comma or a
+      // point is taken as the menu writes it, and one outside the menu's bounds is refused.
+      [Test]
+      public void GIVEN_a_number_with_decimals_WHEN_the_player_types_one_THEN_it_is_written_with_two_decimals_within_bounds()
+      {
+         var guide = new OptionGuide {
+            Id = "test", Title = new SetupLine("CR_WIZ_TestTitle", "Test setup"), Intro = new SetupLine("CR_WIZ_TestIntro", "About this theme."),
+            Options = new List<OptionSpec> {
+               new() {Property = "Temp", Label = new SetupLine("CR_MCM_Temp", "Temp"), Explain = Why, Kind = OptionKind.Number, Min = 0.1, Max = 1.2, Decimals = 2,
+                      Values = new[] {new OptionValue {Value = "0.70"}}}
+            }
+         };
+         OptionSession s = OptionGuideFlow.Start(guide, new Dictionary<string, string> {["Temp"] = "0.70"});
+         Walk(s, ("intro", ""), ("Temp", OptionGuideFlow.TypeValue));
+
+         OptionGuideFlow.Check(s, "1.5").Should().NotBeNull();
+         OptionGuideFlow.Check(s, "0.05").Should().NotBeNull();
+         OptionGuideFlow.Answer(s, "0,85");
+         s.Draft["Temp"].Should().Be("0.85");
+      }
+
       // STAKE: a stale click carrying a value the window did not offer changes nothing.
       [Test]
       public void GIVEN_a_choice_window_WHEN_an_unoffered_answer_arrives_THEN_nothing_changes()
