@@ -262,7 +262,7 @@ namespace CalradiaRemembers.Logic.Setup
             case CompactStep:
                return CompactChoice(id, back, d);
             case ProseModelStep:
-               return Choice(id, back, new[] {P(SetupText.ProseModelAsk)}, ModelChoices(null, d));
+               return Choice(id, back, new[] {P(ProseKind(d) == ProviderKind.NanoGpt ? SetupText.ProseModelAskNanoGpt : SetupText.ProseModelAsk)}, ModelChoices(null, d));
             case ProseTypedStep:
                return Text(id, back, TypedPrefill(ProseKind(d), d[SetupField.ProseModel]), P(TypedAsk(ProseKind(d))));
             case RolesStep:
@@ -472,8 +472,8 @@ namespace CalradiaRemembers.Logic.Setup
          seq.Add(Intro);
          seq.Add(ProseProviderStep);
          AddAccess(seq, ProseKind(d), d, true);
-         if (ProseKind(d) == ProviderKind.OpenRouter) seq.Add(ProseModelStep);
-         if (ProseKind(d) != ProviderKind.OpenRouter || s.Flags.Contains(ProseModelStep + "." + TypeValue)) seq.Add(ProseTypedStep);
+         if (OffersModels(ProseKind(d))) seq.Add(ProseModelStep);
+         if (!OffersModels(ProseKind(d)) || s.Flags.Contains(ProseModelStep + "." + TypeValue)) seq.Add(ProseTypedStep);
          seq.Add(RolesStep);
          if (s.Flags.Contains(RolesStep + ".set"))
             foreach (SetupRole role in SetupFields.Roles)
@@ -695,28 +695,37 @@ namespace CalradiaRemembers.Logic.Setup
          return Mark(list, current);
       }
 
-      // The model choices of the prose role (role null, OpenRouter only) or of another role.
+      // The providers the measured models are offered on: OpenRouter, and NanoGPT, which serves them under the same ids
+      // (Gabriel, 29/11/2026: "oui svp" to a NanoGPT list; SetupModelCatalog says when the ids were checked). A local server
+      // has only what the player installed.
+      private static bool OffersModels(ProviderKind kind) => kind == ProviderKind.OpenRouter || kind == ProviderKind.NanoGpt;
+
+      // The model choices of the prose role (role null, OpenRouter and NanoGPT only) or of another role.
       private static IReadOnlyList<SetupChoice> ModelChoices(SetupRole? role, SetupSettings d)
       {
          ProviderKind kind = role == null ? ProseKind(d) : RoleKind(d, role.Value);
          string current = role == null ? d[SetupField.ProseModel] : d[SetupFields.Model(role.Value)];
          var list = new List<SetupChoice>();
          if (role != null) list.Add(C(SameValue, P(SetupText.RoleSameModel), P(SetupText.RoleSameModelHint)));
-         if (kind == ProviderKind.OpenRouter)
+         if (OffersModels(kind))
          {
+            // The cost and the wait were measured on OpenRouter: on NanoGPT they are not shown, NanoGPT sets its own.
+            bool nano = kind == ProviderKind.NanoGpt;
             if (role == SetupRole.Interpret)
-               list.Add(C(SetupModelCatalog.RecommendedInterpretId, Plain(SetupModelCatalog.RecommendedInterpretName), P(SetupText.InterpretRecommended)));
+               list.Add(C(SetupModelCatalog.RecommendedInterpretId, Plain(SetupModelCatalog.RecommendedInterpretName),
+                          P(nano ? SetupText.InterpretRecommendedNanoGpt : SetupText.InterpretRecommended)));
             else
                foreach (SetupModel m in SetupModelCatalog.Prose.Where(m => !(role == SetupRole.Nsfw && m.RefusesAdult)))
-                  list.Add(C(m.Id, Plain(m.Name), P(m.RefusesAdult ? SetupText.ModelRefusesAdult : SetupText.ModelMeasured, ("ID", m.Id), ("COST", m.Cost), ("SECONDS", m.Seconds))));
+                  list.Add(C(m.Id, Plain(m.Name), P(m.RefusesAdult ? SetupText.ModelRefusesAdult : nano ? SetupText.ModelOnNanoGpt : SetupText.ModelMeasured,
+                                                    ("ID", m.Id), ("COST", m.Cost), ("SECONDS", m.Seconds))));
          }
 
          bool listed = list.Any(c => c.Value == current.Trim());
          bool currentMeansSomething = current.Trim().Length > 0
                                       && ModelIdShapePolicy.Problem(kind, current) == ModelIdProblem.None
-                                      && (kind == ProviderKind.OpenRouter || !ProviderModelPolicy.EverShipped(current));
+                                      && (!ProviderModelPolicy.ShippedIdMeansUntouched(kind) || !ProviderModelPolicy.EverShipped(current));
          if (!listed && currentMeansSomething) list.Add(C(KeepValue, P(SetupText.KeepCurrent, ("ID", current.Trim())), null));
-         list.Add(C(TypeValue, P(SetupText.TypeOwn), kind == ProviderKind.OpenRouter ? P(SetupText.TypeOwnHint) : null));
+         list.Add(C(TypeValue, P(SetupText.TypeOwn), kind == ProviderKind.OpenRouter ? P(SetupText.TypeOwnHint) : kind == ProviderKind.NanoGpt ? P(SetupText.TypeOwnHintNanoGpt) : null));
 
          // What is set now comes first: a player who reruns the guide keeps it with one click.
          string selected = current.Trim().Length == 0 && role != null ? SameValue : listed ? current.Trim() : currentMeansSomething ? KeepValue : null;
@@ -786,9 +795,9 @@ namespace CalradiaRemembers.Logic.Setup
          _ => SetupText.TypedLocal
       };
 
-      // The field opens on what is set, unless that is an OpenRouter id shipped by default on a provider that names its own models.
+      // The field opens on what is set, unless that is an OpenRouter id shipped by default on a local server, which never heard of it.
       private static string TypedPrefill(ProviderKind kind, string current)
-         => kind != ProviderKind.OpenRouter && ProviderModelPolicy.EverShipped(current) ? "" : current.Trim();
+         => ProviderModelPolicy.ShippedIdMeansUntouched(kind) && ProviderModelPolicy.EverShipped(current) ? "" : current.Trim();
 
       private static SetupPhrase IdProblem(ProviderKind kind, string text) => ModelIdShapePolicy.Problem(kind, text) switch {
          ModelIdProblem.Empty => P(SetupText.IdEmpty),

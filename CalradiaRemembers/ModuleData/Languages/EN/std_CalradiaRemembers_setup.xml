@@ -300,13 +300,16 @@
     <string id="CR_WIZ_CompactOff" text="Full prompt" />
     <string id="CR_WIZ_CompactOffHint" text="When the full prompt fits your model's context." />
     <string id="CR_WIZ_ProseModelAsk" text="Which model writes what the characters say? It matters most for the quality of the roleplay.&#xA;&#xA;Each choice shows the cost and the wait of one ordinary reply, measured on v2.7.20: a guide, not a quote. OpenRouter's Activity page shows your real bill." />
+    <string id="CR_WIZ_ProseModelAskNanoGpt" text="Which model writes what the characters say? It matters most for the quality of the roleplay.&#xA;&#xA;These are the models we measured for the mod. NanoGPT serves them under the same names, at its own prices: nano-gpt.com shows them." />
+    <string id="CR_WIZ_ModelOnNanoGpt" text="{ID}: one of the models we measured." />
     <string id="CR_WIZ_ModelMeasured" text="{ID}: about {COST} a reply, {SECONDS} s wait." />
     <string id="CR_WIZ_ModelRefusesAdult" text="Writes well, but refuses Explicit and Hardcore scenes." />
     <string id="CR_WIZ_KeepCurrent" text="Keep the current one: {ID}" />
     <string id="CR_WIZ_TypeOwn" text="Type another model id" />
     <string id="CR_WIZ_TypeOwnHint" text="Copy the id from the model's page on openrouter.ai/models: it reads company/model-name." />
+    <string id="CR_WIZ_TypeOwnHintNanoGpt" text="Copy the id from nano-gpt.com/models." />
     <string id="CR_WIZ_TypedOpenRouter" text="The OpenRouter model id. Copy it from the model's page on openrouter.ai/models: it reads company/model-name, for example deepseek/deepseek-v4.1-flash." />
-    <string id="CR_WIZ_TypedNanoGpt" text="The NanoGPT model id, as nano-gpt.com writes it (for example deepseek-ai/DeepSeek-V3)." />
+    <string id="CR_WIZ_TypedNanoGpt" text="The NanoGPT model id, as nano-gpt.com writes it (for example deepseek/deepseek-v4.1-flash)." />
     <string id="CR_WIZ_TypedLocal" text="The model's name as your server knows it (for example llama3.1:8b in Ollama, or the name LM Studio shows for the loaded model)." />
     <string id="CR_WIZ_IdEmpty" text="Write a model id." />
     <string id="CR_WIZ_IdHasSpace" text="A model id has no spaces: this looks like a name. Copy the id itself." />
@@ -331,6 +334,7 @@
     <string id="CR_WIZ_RoleSameModel" text="The same as the PROSE model" />
     <string id="CR_WIZ_RoleSameModelHint" text="Follows the PROSE model if you change it later." />
     <string id="CR_WIZ_InterpretRecommended" text="Recommended: right on 291 of 296 readings in our bench, about $0.0004 and under a second each." />
+    <string id="CR_WIZ_InterpretRecommendedNanoGpt" text="Recommended: right on 291 of 296 readings in our bench." />
     <string id="CR_WIZ_RoleServerAsk" text="The {ROLE} model goes to a local server: the same one as the others ({URL}), or a different one?" />
     <string id="CR_WIZ_RoleServerSame" text="The same server" />
     <string id="CR_WIZ_RoleServerOther" text="A different server" />

@@ -33,7 +33,18 @@ namespace CalradiaRemembers.Tests
         public void GIVEN_a_local_server_and_a_model_field_never_touched_WHEN_resolving_THEN_nothing_is_sent_rather_than_an_id_it_cannot_know()
         {
             ProviderModelPolicy.Resolve(Choice(Shipped, ProviderKind.OpenAiCompatible)).Should().BeEmpty();
-            ProviderModelPolicy.Resolve(Choice(Shipped, ProviderKind.NanoGpt)).Should().BeEmpty();
+            ProviderModelPolicy.Resolve(Choice("deepseek/deepseek-v4.1-flash", ProviderKind.OpenAiCompatible)).Should().BeEmpty();
+        }
+
+        // STAKE (Gabriel, 29/11/2026, accepting the cost): NanoGPT serves the shipped ids under the same names
+        // (nano-gpt.com/api/v1/models, read 29/11/2026), and the setup guide offers them there. Dropped as "untouched", a
+        // NanoGPT player who picked Grok 4.20 or the recommended interpreter in the guide would get "no model id is set".
+        [Test]
+        public void GIVEN_nanogpt_and_a_shipped_id_WHEN_resolving_THEN_it_is_sent_since_nanogpt_serves_it_under_that_name()
+        {
+            ProviderModelPolicy.Resolve(Choice(Shipped, ProviderKind.NanoGpt)).Should().Be(Shipped);
+            ProviderModelPolicy.Resolve(Choice("deepseek/deepseek-v4.1-flash", ProviderKind.NanoGpt)).Should().Be("deepseek/deepseek-v4.1-flash");
+            ProviderModelPolicy.Resolve(Choice("", ProviderKind.NanoGpt)).Should().BeEmpty();
         }
 
         // The same field, on the provider the default was written for, IS a real choice. Treating it as unset

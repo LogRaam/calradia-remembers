@@ -164,6 +164,14 @@ namespace CalradiaRemembers.Logic.Setup
          "Which model writes what the characters say? It matters most for the quality of the roleplay.\n\n" +
          "Each choice shows the cost and the wait of one ordinary reply, measured on v2.7.20: a guide, not a quote. OpenRouter's Activity page shows your real bill.");
 
+      /// <summary>Which model writes the prose, on NanoGPT (the costs were measured on OpenRouter).</summary>
+      public static readonly SetupLine ProseModelAskNanoGpt = L("ProseModelAskNanoGpt",
+         "Which model writes what the characters say? It matters most for the quality of the roleplay.\n\n" +
+         "These are the models we measured for the mod. NanoGPT serves them under the same names, at its own prices: nano-gpt.com shows them.");
+
+      /// <summary>A measured model's hint, on NanoGPT.</summary>
+      public static readonly SetupLine ModelOnNanoGpt = L("ModelOnNanoGpt", "{ID}: one of the models we measured.");
+
       /// <summary>One measured model's hint.</summary>
       public static readonly SetupLine ModelMeasured = L("ModelMeasured", "{ID}: about {COST} a reply, {SECONDS} s wait.");
 
@@ -179,12 +187,15 @@ namespace CalradiaRemembers.Logic.Setup
       /// <summary>Hint: where an OpenRouter id is found.</summary>
       public static readonly SetupLine TypeOwnHint = L("TypeOwnHint", "Copy the id from the model's page on openrouter.ai/models: it reads company/model-name.");
 
+      /// <summary>Hint: where a NanoGPT id is found.</summary>
+      public static readonly SetupLine TypeOwnHintNanoGpt = L("TypeOwnHintNanoGpt", "Copy the id from nano-gpt.com/models.");
+
       /// <summary>Typing an OpenRouter id.</summary>
       public static readonly SetupLine TypedOpenRouter = L("TypedOpenRouter",
          "The OpenRouter model id. Copy it from the model's page on openrouter.ai/models: it reads company/model-name, for example deepseek/deepseek-v4.1-flash.");
 
       /// <summary>Typing a NanoGPT id.</summary>
-      public static readonly SetupLine TypedNanoGpt = L("TypedNanoGpt", "The NanoGPT model id, as nano-gpt.com writes it (for example deepseek-ai/DeepSeek-V3).");
+      public static readonly SetupLine TypedNanoGpt = L("TypedNanoGpt", "The NanoGPT model id, as nano-gpt.com writes it (for example deepseek/deepseek-v4.1-flash).");
 
       /// <summary>Typing a local model's name.</summary>
       public static readonly SetupLine TypedLocal = L("TypedLocal",
@@ -265,6 +276,9 @@ namespace CalradiaRemembers.Logic.Setup
       /// <summary>Hint: the measured interpreter.</summary>
       public static readonly SetupLine InterpretRecommended = L("InterpretRecommended",
          "Recommended: right on 291 of 296 readings in our bench, about $0.0004 and under a second each.");
+
+      /// <summary>Hint: the measured interpreter, on NanoGPT (its cost and speed were measured on OpenRouter).</summary>
+      public static readonly SetupLine InterpretRecommendedNanoGpt = L("InterpretRecommendedNanoGpt", "Recommended: right on 291 of 296 readings in our bench.");
 
       /// <summary>Whether a local role shares the server.</summary>
       public static readonly SetupLine RoleServerAsk = L("RoleServerAsk", "The {ROLE} model goes to a local server: the same one as the others ({URL}), or a different one?");

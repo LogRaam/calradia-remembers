@@ -288,7 +288,10 @@ namespace CalradiaRemembers.Logic.Setup
       public bool RefusesAdult { get; init; }
    }
 
-   /// <summary>The models offered on OpenRouter, from the measured table; SetupCatalogTests reads the table to keep them equal.</summary>
+   /// <summary>
+   ///   The models offered on OpenRouter, from the measured table; SetupCatalogTests reads the table to keep them equal. NanoGPT is
+   ///   offered the same ids: each was found under the same name in nano-gpt.com/api/v1/models on 29/11/2026.
+   /// </summary>
    public static class SetupModelCatalog
    {
       /// <summary>The interpreter measured best (cost bench 24/10/2026: 291 of 296 readings right), shipped as the Interpret default.</summary>

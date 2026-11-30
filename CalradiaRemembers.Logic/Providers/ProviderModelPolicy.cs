@@ -16,6 +16,12 @@
 // the mod had wired the two the wrong way round.
 //
 // The rule now lives here, once, for all three.
+//
+// Gabriel (29/11/2026), on the setup guide offering NanoGPT players the measured models: the shipped ids are real NanoGPT
+// models under the very same names (nano-gpt.com/api/v1/models, read 29/11/2026: x-ai/grok-4.20 and
+// deepseek/deepseek-v4.1-flash among them), so on NanoGPT finding one in a field no longer proves it was never touched.
+// He accepted that an untouched NanoGPT field now calls Grok 4.20 on the player's NanoGPT key, as OpenRouter players get.
+// The guard stays for a local server, which has never heard of them; a blank field stays unconfigured everywhere.
 
 namespace CalradiaRemembers.Logic.Providers
 {
@@ -65,6 +71,12 @@ namespace CalradiaRemembers.Logic.Providers
             => kind == ProviderKind.OpenAiCompatible || kind == ProviderKind.NanoGpt;
 
         /// <summary>
+        ///   True when finding a shipped OpenRouter id in a field on this provider means the field was never touched: a local
+        ///   server only. NanoGPT serves the shipped ids under the same names, so there they are a real choice.
+        /// </summary>
+        public static bool ShippedIdMeansUntouched(ProviderKind kind) => kind == ProviderKind.OpenAiCompatible;
+
+        /// <summary>
         ///   True when this field actually says something for this provider. False for a blank field, and false
         ///   for a field still holding the shipped OpenRouter default on a provider that names its own models:
         ///   a wrong id is worse than an admitted blank, because a blank lets the caller fall back to something
@@ -74,7 +86,7 @@ namespace CalradiaRemembers.Logic.Providers
         {
             if (choice == null || string.IsNullOrWhiteSpace(choice.ConfiguredId)) return false;
 
-            return !OwnsItsOwnModelNamespace(choice.Kind)
+            return !ShippedIdMeansUntouched(choice.Kind)
                 || !(string.Equals(choice.ConfiguredId.Trim(), (choice.ShippedDefaultId ?? "").Trim(),
                                    System.StringComparison.Ordinal)
                      || EverShipped(choice.ConfiguredId));

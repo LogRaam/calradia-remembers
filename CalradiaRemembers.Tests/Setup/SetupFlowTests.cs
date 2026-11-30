@@ -68,6 +68,30 @@ namespace CalradiaRemembers.Tests.Setup
          s.StepId.Should().Be("prose.model");
       }
 
+      // STAKE (Gabriel, 29/11/2026: "oui svp" to offering NanoGPT players the measured models): a NanoGPT player picks from the
+      // same models without hunting for their names, sees no OpenRouter cost on them, and every id offered is one the game
+      // then really sends on NanoGPT (a shipped id dropped as "untouched" would end in "no model id is set").
+      [Test]
+      public void GIVEN_a_player_on_nanogpt_WHEN_the_guide_asks_for_the_model_THEN_it_offers_the_measured_models_and_each_is_sent()
+      {
+         SetupSession s = Started(SetupGuide.Connection);
+         Walk(s, ("intro", ""), ("prose.provider", ProviderRolePolicy.NanoGptValue), ("key.nanogpt", "nano-key-1234"));
+
+         s.StepId.Should().Be("prose.model");
+         SetupStep pick = SetupFlow.Describe(s);
+         string[] offered = pick.Choices.Select(c => c.Value).Where(v => v.Contains("/")).ToArray();
+         offered.Should().BeEquivalentTo(SetupModelCatalog.Prose.Select(m => m.Id));
+         pick.Choices.Where(c => c.Hint != null).Select(c => c.Hint.English).Should().NotContain(t => t.Contains("$"));
+         pick.Choices.Single(c => c.IsCurrent).Value.Should().Be("x-ai/grok-4.20");
+         foreach (string id in offered.Append(SetupModelCatalog.RecommendedInterpretId))
+            ProviderModelPolicy.Resolve(new ProviderModelPolicy.ModelChoice {ConfiguredId = id, Kind = ProviderKind.NanoGpt, ShippedDefaultId = "x-ai/grok-4.20"})
+                               .Should().Be(id);
+
+         SetupFlow.Answer(s, "z-ai/glm-4.6");
+         s.Draft[SetupField.ProseModel].Should().Be("z-ai/glm-4.6");
+         s.StepId.Should().Be("roles");
+      }
+
       // STAKE: with no key set yet, an empty key field cannot be taken: the test at the end would fail on a blank key.
       [Test]
       public void GIVEN_no_key_yet_WHEN_the_key_field_is_left_empty_THEN_the_guide_asks_for_it()
