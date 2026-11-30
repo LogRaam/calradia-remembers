@@ -8728,8 +8728,11 @@ namespace CalradiaRemembers.Diagnostics
          var t = new TestRun("answers_before_speaking");
          if (t.Skip(behavior.Store == null || Hero.MainHero == null, "no campaign")) return t.Line();
 
+         // Only lords who already have a profile: GetOrCreate inside the search made a profile for every lord in the world when none
+         // could duel where the player stood, minutes of generation and hundreds of profiles left in the save (Gabriel, 29/11/2026).
          Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => h != Hero.MainHero && h.IsLord && Mapping.HeroPresence.IsInTheWorld(h)
-                                                            && DuelEligibilityResolver.CanDuelNow(h, GetOrCreate(behavior, h), out _));
+                                                            && behavior.Store.Get(h.StringId) is NpcProfile known
+                                                            && DuelEligibilityResolver.CanDuelNow(h, known, out _));
          if (lord != null)
          {
             NpcProfile profile = GetOrCreate(behavior, lord);
