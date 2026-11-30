@@ -1,0 +1,47 @@
+"""Blind copies of group-simulation transcripts, for the PROSE bench (see .claude/skills/cost-bench/SKILL.md, "Group PROSE bench").
+
+usage: python -I Tools/GroupBench/anonymize.py <out_dir> <transcript.md> [<transcript.md> ...]
+
+Each transcript keeps only the setting and "## The scene"; the header (which names the models), the "[NSFW model]" marks and
+the "why each turn" section (which lists fallbacks) are dropped. The copies are named A.md, B.md... in a shuffled order, and
+key.json maps each letter back to its source file. Lines the NSFW model wrote are not marked in the copy: the grader judges
+the scene as a player would read it, and the fallback count is reported apart, from the original header.
+"""
+import json
+import os
+import random
+import re
+import string
+import sys
+
+
+def blind(text: str) -> str:
+    setting = next((l for l in text.splitlines() if l.startswith("*") and l.endswith("*") and len(l) > 40), "")
+    scene = text.split("## The scene", 1)[1] if "## The scene" in text else text
+    scene = scene.split("## Why each turn", 1)[0]
+    scene = scene.replace(" [NSFW model]", "")
+    scene = re.sub(r"(?m)^\s*`actions:.*`\s*$\n?", "", scene)
+    return f"{setting}\n\n## The scene\n{scene.strip()}\n"
+
+
+def main() -> None:
+    if len(sys.argv) < 3:
+        sys.exit(__doc__)
+    out, sources = sys.argv[1], sys.argv[2:]
+    os.makedirs(out, exist_ok=True)
+    order = sources[:]
+    random.SystemRandom().shuffle(order)
+    key = {}
+    for letter, src in zip(string.ascii_uppercase, order):
+        with open(src, encoding="utf-8") as f:
+            text = f.read()
+        with open(os.path.join(out, f"{letter}.md"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(blind(text))
+        key[letter] = os.path.basename(src)
+    with open(os.path.join(out, "key.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(key, f, indent=2)
+    print(f"{len(key)} blind copies in {out}; key.json holds the mapping (do not show it to the grader).")
+
+
+if __name__ == "__main__":
+    main()
