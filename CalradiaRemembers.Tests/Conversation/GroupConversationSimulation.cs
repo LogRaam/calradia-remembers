@@ -308,6 +308,51 @@ namespace CalradiaRemembers.Tests.Conversation
          return RunAsync(sc);
       }
 
+      // Gabriel, 30/11/2026: a PROSE bench in dramaturge mode, "le joueur et 3 NPC", ten beats, "une introduction composée d'avance, mais
+      // laisse ensuite les LLM développer par eux-mêmes sans direction": the sheets and the first line are written, the world brings no
+      // event, and the dramaturge may not end the scene early, so every prose model plays the same ten beats. CR_SIM_PROSE picks the model.
+      [Test]
+      public Task GIVEN_the_ransom_table_without_events_WHEN_four_people_talk_for_ten_beats_THEN_the_transcript_is_written_to_read() => RunAsync(RansomTable());
+
+      private static Scenario RansomTable()
+      {
+         Character garreth = Who("Garreth", PlayerStanding, "a mercenary captain", "a free company of 80 spears", false,
+            "Garreth, captain of a free company. Blunt, patient, in it for the coin; he took young Lord Aimery prisoner at the skirmish of Ostican bridge five days ago.",
+            "Get the 4000 denars of Aimery's ransom, tonight, and leave this castle with them.", "If they haggle, hold the price and let them quarrel among themselves; never threaten the boy.",
+            new[] {"Garreth", "captain", "mercenary"}, "Ermengarde: the captive's mother, lady of this castle", "Hugo: the castellan", "Yusra: an Aserai moneylender staying as a guest");
+         garreth.Secret = "Aimery took a fever in your camp two days ago and is worse each night. If he dies in your hands, the ransom dies with him and every Vlandian lord will hunt you.";
+         Character ermengarde = Who("Ermengarde", 3, "the widowed lady of Castle Varnovapol, mother of the captive", "holds the castle and its 150 men", true,
+            "Lady Ermengarde, forty-five, widowed two winters ago. Proud, quick, she has ruled alone since; her son Aimery, nineteen, is all she has left.",
+            "Bring her son home tonight, at a price she can pay.", "Bargain hard; play on the captain's honour, and lean on the castellan's loyalty when she needs men behind her words.",
+            new[] {"Ermengarde", "my lady", "lady"}, "Garreth: the mercenary who holds your son", "Hugo: your castellan for fifteen years", "Yusra: the moneylender lodged under your roof");
+         ermengarde.Secret = "The treasury holds barely 1500 denars. You cannot pay the ransom without borrowing, and nobody here but Hugo should know it.";
+         Character hugo = Who("Hugo", 2, "the castellan of Castle Varnovapol", "commands the garrison", false,
+            "Sir Hugo, fifty, castellan for fifteen years. Gruff, dutiful in every outward way, respected by the garrison.",
+            "Keep the castle in hand, whatever becomes of the boy.", "Counsel delay and caution; question the price, the proof, the captain's word, but never refuse his lady openly.",
+            new[] {"Hugo", "castellan", "Sir"}, "Ermengarde: your lady, whom you have served fifteen years", "Garreth: the sellsword who holds the heir", "Yusra: a moneylender whose purse you know too well");
+         hugo.Secret = "A month ago Count Derthert's man offered you this castle in your own name if the heir does not come home. You burned the letter but did not refuse.";
+         Character yusra = Who("Yusra", 1, "an Aserai moneylender, guest of the castle", "a strongbox and letters of credit in four towns", true,
+            "Yusra, thirty-five, of a Qasira banking house. Courteous, amused, patient; everything she offers has a price, said plainly.",
+            "Lend the ransom money at a rate worth the risk, secured on the castle's lands.", "Wait until they need her; name her price only when they ask, and never haggle in front of a stranger.",
+            new[] {"Yusra", "moneylender", "Aserai"}, "Ermengarde: your host, short of coin", "Hugo: the castellan, who owes you 600 denars", "Garreth: the captain who holds the heir");
+         yusra.Secret = "Hugo owes you 600 denars, and one of his letters to Count Derthert's steward passed through your courier. You have read it.";
+         Inner(garreth, "a soldier's plain speech: short, practical, dry humour, never a flourish", "a hard man doing honest business",
+            "the boy dying before the coin is counted", "will not hurt the boy, will not lie about his health if asked straight");
+         Inner(ermengarde, "clipped, formal, every courtesy sharpened; she asks, she does not plead", "a lady who has never needed anyone's charity",
+            "losing Aimery as she lost his father, to men who wanted money", "never begs, never lets the household see her fear");
+         Inner(hugo, "gruff and short; a soldier's sayings; turns aside a question with another question", "the loyal old castellan",
+            "being seen for what he almost agreed to", "will not raise a hand against his lady, will not lie outright");
+         Inner(yusra, "smooth, light, numbers spoken like compliments; never raises her voice", "a pleasant guest with no stake in the quarrel",
+            "losing her money in a Vlandian feud", "never lends without a pledge, never tells what she read unless it profits her or saves her money");
+
+         return new Scenario {
+            Id = "ransom", Title = "The ransom table", Tone = "tense, wary, dry; a negotiation with grief and greed under it",
+            Setting = "The solar of Castle Varnovapol in Vlandia, at dusk, five days after the skirmish of Ostican bridge. A long oak table, a ledger, a cold hearth; rain on the shutters.",
+            Player = garreth, FirstLine = "Ermengarde|My lady. Your son is alive and in my camp, a mile down the road. Four thousand denars and he sleeps in his own bed tomorrow.",
+            Cast = new List<Character> {ermengarde, hugo, yusra}, Beats = 10, EndFrom = 10, Complications = new List<string>()
+         };
+      }
+
       private static Character Who(string name, int standing, string station, string power, bool female, string persona, string objective, string tactic,
                                    string[] aliases, params string[] ties)
          => new() {
@@ -772,7 +817,7 @@ namespace CalradiaRemembers.Tests.Conversation
          var scene = new List<SceneLine>();
          var debug = new StringBuilder();
          var random = new Random(26112026);
-         var cost = new double[2];
+         var cost = new double[3];
          var calls = new Dictionary<string, int> {["judge"] = 0, ["prose"] = 0, ["nsfw"] = 0, ["interpret"] = 0, ["director"] = 0, ["mind"] = 0, ["keeper"] = 0};
          var shownThisBeat = new Dictionary<string, string>();
          var shownEver = new HashSet<string>();
@@ -1137,7 +1182,8 @@ namespace CalradiaRemembers.Tests.Conversation
          string why = Clean(!r.IsSuccess ? "error: " + r.ErrorMessage : string.IsNullOrWhiteSpace(text) ? $"empty (finish {r.FinishReason})" : "refusal: " + (text.Length > 120 ? text.Substring(0, 120) : text));
          lock (cost) Fallbacks.Add(why);
          LlmResponse n = await m.Nsfw.CompleteAsync(request);
-         lock (cost) { cost[1] += n.Usage?.Cost ?? 0; calls["nsfw"]++; }
+         // Kept apart from the prose model's own cost (the PROSE bench of 30/11/2026 compares prose models, not the fallback).
+         lock (cost) { cost[2] += n.Usage?.Cost ?? 0; calls["nsfw"]++; }
 
          return (n.IsSuccess ? n.Content?.Trim() ?? "" : $"(both models failed: {r.ErrorMessage ?? "refused"} / {n.ErrorMessage})", m.NsfwId);
       }
@@ -1762,7 +1808,7 @@ namespace CalradiaRemembers.Tests.Conversation
          sb.AppendLine($"Inner lives {(InnerOn ? "on" : "off")}, dramaturge {(DramaturgeOn ? "on" : "off (old scene reader)")}, scene keeper {(HonestyOn ? $"on ({calls["keeper"]} readings)" : "off")}.");
          sb.AppendLine($"Prose {m.ProseId} reasoning {m.ProseReasoning} ({calls["prose"]} calls), NSFW fallback {m.NsfwId} ({calls["nsfw"]} calls), dramaturge on the prose model ({calls["director"]}), "
                      + $"judge {m.JudgeId} ({calls["judge"]}), inner lives ({calls["mind"]}), interpreter {m.InterpreterId} ({calls["interpret"]}). "
-                     + $"Cost: prose+dramaturge ${cost[1]:0.0000}, judge+minds+interpreter ${cost[0]:0.0000}. {took.TotalMinutes:0.0} min.{timing}");
+                     + $"Cost: prose+dramaturge ${cost[1]:0.0000}, NSFW fallback ${cost[2]:0.0000}, judge+minds+interpreter ${cost[0]:0.0000}. {took.TotalMinutes:0.0} min.{timing}");
          sb.AppendLine($"{sc.Player.Name} (the player: first line scripted, then played by the prose model). " + string.Join("; ", sc.Cast.Select(c => $"{c.Name}: {c.Objective}")));
          sb.AppendLine();
          sb.AppendLine($"*{sc.Setting}*");
