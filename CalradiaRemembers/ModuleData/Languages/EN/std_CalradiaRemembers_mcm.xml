@@ -180,6 +180,36 @@
     <string id="CR_MCM_DiagnosticsSetup" text="Diagnostics setup" />
     <string id="CR_MCM_DiagnosticsSetup_Hint" text="A guide through the log, the report button and the transcripts of your talks: what each one does and when you would want it. Nothing changes until its last step shows every change." />
     <string id="CR_MCM_DiagnosticsSetup_Button" text="Open" />
+    <string id="CR_MCM_MemorySetup" text="Memory and prompt setup" />
+    <string id="CR_MCM_MemorySetup_Hint" text="A guide through memory compression, how many memories reach the prompt, the reply budget, the response timeout and other mods using your connection. Each setting explained; nothing changes until the last step." />
+    <string id="CR_MCM_MemorySetup_Button" text="Open" />
+    <string id="CR_MCM_InitiativeSetup" text="The world's initiative setup" />
+    <string id="CR_MCM_InitiativeSetup_Hint" text="A guide through how often and in what order the world comes to you unasked: the pace, its custom values, variety, letters and the weight of each kind of matter. Nothing changes until the last step." />
+    <string id="CR_MCM_InitiativeSetup_Button" text="Open" />
+    <string id="CR_MCM_ProvidersSetup" text="Providers (advanced) setup" />
+    <string id="CR_MCM_ProvidersSetup_Hint" text="An advanced guide: OpenRouter provider pins and fallbacks, and the compatibility and reasoning effort of an OpenAI-Compatible server. Most players never need it. Nothing changes until the last step." />
+    <string id="CR_MCM_ProvidersSetup_Button" text="Open" />
+    <string id="CR_MCM_WorldSetup" text="Lords and the world setup" />
+    <string id="CR_MCM_WorldSetup_Hint" text="A guide through what lords and the world do: news, lords riding out to you, edicts, strategy, legends, the council, written tales. Each setting explained before you choose; nothing changes until the last step." />
+    <string id="CR_MCM_WorldSetup_Button" text="Open" />
+    <string id="CR_MCM_AdultSetup" text="Captives and adult content setup" />
+    <string id="CR_MCM_AdultSetup_Hint" text="A guide through the adult content level, conception, and talks with captives. Each setting explained before you choose; nothing changes until the last step." />
+    <string id="CR_MCM_AdultSetup_Button" text="Open" />
+    <string id="CR_MCM_RelationshipsSetup" text="Relationships setup" />
+    <string id="CR_MCM_RelationshipsSetup_Hint" text="A guide through regard, marriage, jealousy, killing, arrests and a vassal's war duty. Each setting explained before you choose; nothing changes until the last step." />
+    <string id="CR_MCM_RelationshipsSetup_Button" text="Open" />
+    <string id="CR_MCM_CompanionsSetup" text="Companions and character setup" />
+    <string id="CR_MCM_CompanionsSetup_Hint" text="A guide through companions' contentment and audiences, self-esteem, your description, custom traits and the custom folder. Each setting explained before you choose; nothing changes until the last step." />
+    <string id="CR_MCM_CompanionsSetup_Button" text="Open" />
+    <string id="CR_MCM_ConversationsSetup" text="Conversations setup" />
+    <string id="CR_MCM_ConversationsSetup_Hint" text="A guide through how conversations run: reply length and language, how a talk opens, narration, bystanders, cross-talk, long memory. Each setting explained before you choose; nothing changes until the last step." />
+    <string id="CR_MCM_ConversationsSetup_Button" text="Open" />
+    <string id="CR_MCM_LettersSetup" text="Letters setup" />
+    <string id="CR_MCM_LettersSetup_Hint" text="A guide through letters and couriers: riders on the map, couriers that cannot be stopped, letters you did not ask for. Each setting explained before you choose; nothing changes until the last step." />
+    <string id="CR_MCM_LettersSetup_Button" text="Open" />
+    <string id="CR_MCM_ChatWindowSetup" text="Chat window setup" />
+    <string id="CR_MCM_ChatWindowSetup_Hint" text="A guide through the look of the chat and council windows: the style and the sizes of the window and its text. Each setting explained before you choose; nothing changes until the last step." />
+    <string id="CR_MCM_ChatWindowSetup_Button" text="Open" />
     <string id="CR_MCM_Model" text="PROSE model" />
     <string id="CR_MCM_Model_Hint" text="Model id in the ACTIVE provider's own format (OpenRouter: x-ai/grok-4.20; NanoGPT: deepseek-ai/DeepSeek-V3; Ollama: llama3.1:8b). Writes ordinary chat, and in Enhanced mode the prose of every scene. Applies immediately." />
     <string id="CR_MCM_Group_ModeModels" text="Mode &amp; Models" />

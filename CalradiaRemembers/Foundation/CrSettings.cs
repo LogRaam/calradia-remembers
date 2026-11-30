@@ -531,6 +531,66 @@ namespace CalradiaRemembers.Foundation
       [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
       public Action OpenDiagnosticsSetup { get; set; } = () => ThemeGuide?.Invoke("diagnostics");
 
+      [SettingPropertyButton("{=CR_MCM_MemorySetup}Memory and prompt setup", RequireRestart = false, Order = 80,
+         HintText = "{=CR_MCM_MemorySetup_Hint}A guide through memory compression, how many memories reach the prompt, the reply budget, the response timeout and other mods using your connection. Each setting explained; nothing changes until the last step.",
+         Content = "{=CR_MCM_MemorySetup_Button}Open")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
+      public Action OpenMemorySetup { get; set; } = () => ThemeGuide?.Invoke("memory");
+
+      [SettingPropertyButton("{=CR_MCM_InitiativeSetup}The world's initiative setup", RequireRestart = false, Order = 85,
+         HintText = "{=CR_MCM_InitiativeSetup_Hint}A guide through how often and in what order the world comes to you unasked: the pace, its custom values, variety, letters and the weight of each kind of matter. Nothing changes until the last step.",
+         Content = "{=CR_MCM_InitiativeSetup_Button}Open")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
+      public Action OpenInitiativeSetup { get; set; } = () => ThemeGuide?.Invoke("initiative");
+
+      [SettingPropertyButton("{=CR_MCM_ProvidersSetup}Providers (advanced) setup", RequireRestart = false, Order = 95,
+         HintText = "{=CR_MCM_ProvidersSetup_Hint}An advanced guide: OpenRouter provider pins and fallbacks, and the compatibility and reasoning effort of an OpenAI-Compatible server. Most players never need it. Nothing changes until the last step.",
+         Content = "{=CR_MCM_ProvidersSetup_Button}Open")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
+      public Action OpenProvidersSetup { get; set; } = () => ThemeGuide?.Invoke("providers");
+
+      [SettingPropertyButton("{=CR_MCM_WorldSetup}Lords and the world setup", RequireRestart = false, Order = 40,
+         HintText = "{=CR_MCM_WorldSetup_Hint}A guide through what lords and the world do: news, lords riding out to you, edicts, strategy, legends, the council, written tales. Each setting explained before you choose; nothing changes until the last step.",
+         Content = "{=CR_MCM_WorldSetup_Button}Open")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
+      public Action OpenWorldSetup { get; set; } = () => ThemeGuide?.Invoke("world");
+
+      [SettingPropertyButton("{=CR_MCM_AdultSetup}Captives and adult content setup", RequireRestart = false, Order = 50,
+         HintText = "{=CR_MCM_AdultSetup_Hint}A guide through the adult content level, conception, and talks with captives. Each setting explained before you choose; nothing changes until the last step.",
+         Content = "{=CR_MCM_AdultSetup_Button}Open")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
+      public Action OpenAdultSetup { get; set; } = () => ThemeGuide?.Invoke("adult");
+
+      [SettingPropertyButton("{=CR_MCM_RelationshipsSetup}Relationships setup", RequireRestart = false, Order = 60,
+         HintText = "{=CR_MCM_RelationshipsSetup_Hint}A guide through regard, marriage, jealousy, killing, arrests and a vassal's war duty. Each setting explained before you choose; nothing changes until the last step.",
+         Content = "{=CR_MCM_RelationshipsSetup_Button}Open")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
+      public Action OpenRelationshipsSetup { get; set; } = () => ThemeGuide?.Invoke("relationships");
+
+      [SettingPropertyButton("{=CR_MCM_CompanionsSetup}Companions and character setup", RequireRestart = false, Order = 70,
+         HintText = "{=CR_MCM_CompanionsSetup_Hint}A guide through companions' contentment and audiences, self-esteem, your description, custom traits and the custom folder. Each setting explained before you choose; nothing changes until the last step.",
+         Content = "{=CR_MCM_CompanionsSetup_Button}Open")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
+      public Action OpenCompanionsSetup { get; set; } = () => ThemeGuide?.Invoke("companions");
+
+      [SettingPropertyButton("{=CR_MCM_ConversationsSetup}Conversations setup", RequireRestart = false, Order = 10,
+         HintText = "{=CR_MCM_ConversationsSetup_Hint}A guide through how conversations run: reply length and language, how a talk opens, narration, bystanders, cross-talk, long memory. Each setting explained before you choose; nothing changes until the last step.",
+         Content = "{=CR_MCM_ConversationsSetup_Button}Open")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
+      public Action OpenConversationsSetup { get; set; } = () => ThemeGuide?.Invoke("conversations");
+
+      [SettingPropertyButton("{=CR_MCM_LettersSetup}Letters setup", RequireRestart = false, Order = 20,
+         HintText = "{=CR_MCM_LettersSetup_Hint}A guide through letters and couriers: riders on the map, couriers that cannot be stopped, letters you did not ask for. Each setting explained before you choose; nothing changes until the last step.",
+         Content = "{=CR_MCM_LettersSetup_Button}Open")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
+      public Action OpenLettersSetup { get; set; } = () => ThemeGuide?.Invoke("letters");
+
+      [SettingPropertyButton("{=CR_MCM_ChatWindowSetup}Chat window setup", RequireRestart = false, Order = 30,
+         HintText = "{=CR_MCM_ChatWindowSetup_Hint}A guide through the look of the chat and council windows: the style and the sizes of the window and its text. Each setting explained before you choose; nothing changes until the last step.",
+         Content = "{=CR_MCM_ChatWindowSetup_Button}Open")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Wizards}Wizards", GroupOrder = -1)]
+      public Action OpenChatWindowSetup { get; set; } = () => ThemeGuide?.Invoke("chatwindow");
+
       [SettingPropertyText("{=CR_MCM_Model}PROSE model", RequireRestart = false, Order = 1,
          HintText = "{=CR_MCM_Model_Hint}Model id in the ACTIVE provider's own format (OpenRouter: x-ai/grok-4.20; NanoGPT: " +
                     "deepseek-ai/DeepSeek-V3; Ollama: llama3.1:8b). Writes ordinary chat, and in Enhanced mode " +

@@ -26,23 +26,9 @@ namespace CalradiaRemembers.Tests.Setup
    {
       // Settings no guide covers yet, by property. Remove a name when its theme is written: the test fails while a guided
       // setting is still listed, so the list cannot hide a gap it no longer has.
+      // PromptProfile: a Dropdown<string> filled at run time from the profile files, which the guides cannot list yet.
       private static readonly HashSet<string> NotYetGuided = new() {
-         "AdultContentLevel", "ConceptionChancePercent", "PromptProfile", "ChatSkin", "ChatTextSizePercent", "DarkLeatherZoomPercent",
-         "CouncilZoomPercent", "CouncilTextSizePercent", "MarriageRegardNeeded", "RegardDecayDays", "EnableRideWithMe", "EnableNpcWorldClaims",
-         "NpcCanEndConversation", "EnableCouncil", "EnableStrategicAssessment", "CouncilVoices", "RelationshipWarmth", "ReplyLanguage",
-         "ReplyLength", "NpcsRaiseWorldNews", "LongMemory", "LongMemoryBudget", "InterceptionPacing", "AuthoredQuests",
-         "LordsHoldTheirCourse", "AskCompanionsAtStart", "NpcCrossTalkRounds", "InvulnerableCouriers", "LetterRidersOnMap", "UnaskedLetters",
-         "WriteLettersOnArrival", "CaptorConversations", "RaidRestraint", "Legends", "HiddenAffairs", "AllowCaptorExecutions",
-         "AllowFiefAndMarriageQuestRewards", "WitnessDensity", "WomenInRanks", "ProviderPin", "NsfwProviderPin", "AllowProviderFallbacks",
-         "CompanionContentment", "ContentmentPacing", "CompanionAudiencePacing", "CustomParameterCompatibility", "CustomReasoningEffort",
-         "EnableJealousy", "EnableStolenLove", "AllowKillingCharacters", "EnableArrests", "JudgeMercenaryDepartures", "EnableWarDuty",
-         "WarDutyWindowDays", "WarLevyScalePercent", "ClanStandingWarmsFirstMeetings", "ShowSecretMemories", "EnableNpcEdicts",
-         "EnableLordStrategy", "EnablePostDuelConversation", "MemoryCompression", "PromptMemoryLimit", "MemoryCompressionThreshold",
-         "ReplyTokenBudget", "AllowOtherModsLlm", "LlmTimeoutSeconds", "SelfEsteemClimb", "YourDescriptionReplaces", "UseCustomTraits",
-         "CustomFolderPath", "WorldInitiativePace", "InitiativeAtOnce", "InitiativePerWindow", "InitiativeWindowDays", "InitiativeGapHours",
-         "InitiativeSettlingHours", "InitiativeQuietHours", "InitiativeVariety", "InitiativeExpireDays", "InitiativeLettersCountAs",
-         "InitiativeUrgentWait", "InitiativeWeightLords", "InitiativeWeightCompanions", "InitiativeWeightHousehold", "InitiativeWeightTales",
-         "InitiativeWeightWarAndLaw", "InitiativeWeightAims"
+         "PromptProfile"
       };
 
       private sealed class MenuSetting

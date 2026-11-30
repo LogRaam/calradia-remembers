@@ -2984,7 +2984,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 |---|---|---|
 | `OptionGuide` | public class | A theme guide: a title, an opening window, and its settings in order. |
 | `OptionGuideFlow` | public static class | The steps of a theme guide, the answers they take, and the changes they lead to. |
-| `OptionGuides` | public static class, partial over 2 files | The theme guides, and the helpers their files describe settings with. |
+| `OptionGuides` | public static class, partial over 12 files | The theme guides, and the helpers their files describe settings with. |
 | `OptionKind` | public enum | How a setting is set. |
 | `OptionSession` | public class | A theme guide in progress. |
 | `OptionSpec` | public class | One setting of a theme guide. |
@@ -3005,7 +3005,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SetupSettings` | public class | The value of every field, as text. |
 | `SetupStep` | public class | What the guide shows now. |
 | `SetupStepKind` | public enum | How a step asks. |
-| `SetupText` | public static class, partial over 2 files | The lines of the two setup guides. |
+| `SetupText` | public static class, partial over 12 files | The lines of the two setup guides. |
 
 ### CalradiaRemembers.Logic.Social (14)
 
