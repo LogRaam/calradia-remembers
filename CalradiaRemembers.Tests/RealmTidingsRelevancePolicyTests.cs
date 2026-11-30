@@ -47,5 +47,16 @@ namespace CalradiaRemembers.Tests
          RealmTidingsRelevancePolicy.TouchesThePlayer(new TidingsEventFacts {NearThePlayer = true}).Should().BeTrue();
          RealmTidingsRelevancePolicy.TouchesThePlayer(new TidingsEventFacts {AboutTheWritersHouse = true}).Should().BeTrue();
       }
+
+      // STAKE (Kamen, 30/11/2026, a king: "I negotiated the peace, so why is a vassal telling me something I already know"):
+      // the ruler is not written his own realm's war or peace; a vassal still is (DepaHN asked for his kingdom's war and peace).
+      [Test]
+      public void GIVEN_a_war_or_peace_of_the_players_realm_WHEN_the_player_rules_it_THEN_no_letter_and_when_a_vassal_THEN_still_one()
+      {
+         RealmTidingsRelevancePolicy.TouchesThePlayer(new TidingsEventFacts {InThePlayersRealm = true, IsWarOrPeaceOfThePlayersRealm = true, ThePlayerRulesTheRealm = true}).Should().BeFalse();
+         RealmTidingsRelevancePolicy.TouchesThePlayer(new TidingsEventFacts {InThePlayersRealm = true, IsWarOrPeaceOfThePlayersRealm = true, NearThePlayer = true, ThePlayerRulesTheRealm = true}).Should().BeFalse();
+         RealmTidingsRelevancePolicy.TouchesThePlayer(new TidingsEventFacts {InThePlayersRealm = true, IsWarOrPeaceOfThePlayersRealm = true}).Should().BeTrue();
+         RealmTidingsRelevancePolicy.TouchesThePlayer(new TidingsEventFacts {InThePlayersRealm = true, ThePlayerRulesTheRealm = true}).Should().BeTrue();
+      }
    }
 }

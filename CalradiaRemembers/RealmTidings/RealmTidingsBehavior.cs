@@ -166,7 +166,7 @@ namespace CalradiaRemembers.RealmTidings
       private const float NearThePlayerDistance = 120f;
 
       /// <summary>The facts of how <paramref name="evt" /> touches the player, for <see cref="RealmTidingsRelevancePolicy" />.</summary>
-      private static TidingsEventFacts HowItTouchesThePlayer(WorldEvent evt, Hero writer)
+      internal static TidingsEventFacts HowItTouchesThePlayer(WorldEvent evt, Hero writer)
       {
          Clan house = Clan.PlayerClan;
          string realmId = house?.Kingdom?.StringId;
@@ -187,11 +187,17 @@ namespace CalradiaRemembers.RealmTidings
          bool near = place != null && MobileParty.MainParty != null
                      && place.GetPosition2D.Distance(MobileParty.MainParty.GetPosition2D) <= NearThePlayerDistance;
 
+         bool warOrPeace = evt.Type == WorldEventType.WarDeclared || evt.Type == WorldEventType.PeaceDeclared;
+         Kingdom realm = Hero.MainHero?.Clan?.Kingdom;
+
          return new TidingsEventFacts {
             InThePlayersRealm = InFactions(realmId) || InFactions(house?.StringId),
             InvolvesThePlayersKin = kin,
             NearThePlayer = near,
-            AboutTheWritersHouse = writersHouse
+            AboutTheWritersHouse = writersHouse,
+            // Kamen (30/11/2026): a king is not told of the peace he made.
+            IsWarOrPeaceOfThePlayersRealm = warOrPeace && (InFactions(realmId) || InFactions(house?.StringId)),
+            ThePlayerRulesTheRealm = realm != null && realm.Leader == Hero.MainHero
          };
       }
 

@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 707 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1858 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1860 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 307 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2904,7 +2904,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `RescueGratitudePolicy` | public static class | Decides how strongly an NPC reacts to being rescued (or to a loved one being rescued) by the player. |
 | `RescueTie` | public enum | How the freed prisoner relates to the player, deciding the shape of their gratitude. |
 
-### CalradiaRemembers.Logic.Romance (47)
+### CalradiaRemembers.Logic.Romance (49)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2942,6 +2942,8 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `JealousyTriggerPolicy` | public static class | Pure gate deciding whether a recorded romantic act is plausible COURTSHIP worth a jealous reaction. |
 | `JealousyWoundFacts` | public class | What is known about one jealous reaction when deciding whether it wounds the bond and leaves a grudge. |
 | `JealousyWoundPolicy` | public static class | Whether a jealous reaction wounds the bond and whether it plants a grudge. |
+| `LiaisonRumourFacts` | public class | A romantic act about to be laid down as a rumour. |
+| `LiaisonSecrecyPolicy` | public static class | Who may come to know of a romantic act. |
 | `OpenPartnerLoverPolicy` | public static class | Pure rules for an OPEN partner autonomously taking a lover of her own: the neglect-scaled weekly chance that she strays, and whether a given candidate is a plausible lover. |
 | `OpenRelationshipPolicy` | public static class | Pure gate: does a reciprocal open-relationship arrangement suppress this partner's jealousy? |
 | `RomanceBondChange` | public class | One change of a bond, between two readings. |

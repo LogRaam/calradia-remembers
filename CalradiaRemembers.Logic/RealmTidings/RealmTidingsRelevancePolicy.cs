@@ -6,6 +6,9 @@
 // a man never met, through the player's deeds or fame), and the news was chosen by what the WRITER knows and cares for.
 // Now only someone the player has met writes, and only of what touches the player: their realm, their kin, the country
 // around them, or the writer's own house, which is how an acquaintance grows. Gabriel: "oui fait les 3 correctifs".
+// Kamen (Discord, 30/11/2026, playing a king): "Vassals writing me about the end of the war: as a king, I negotiated the
+// peace, so why is a vassal telling me something I already know and negotiated?" A ruler decided his realm's wars and
+// peaces: they are no news to him. A vassal still hears of them, as DepaHN asked. Gabriel 30/11/2026: "corrige la paix".
 
 namespace CalradiaRemembers.Logic.RealmTidings
 {
@@ -33,6 +36,12 @@ namespace CalradiaRemembers.Logic.RealmTidings
 
       /// <summary>It concerns the writer or the writer's own house: news of a friend's own life.</summary>
       public bool AboutTheWritersHouse { get; init; }
+
+      /// <summary>A war declared or a peace made by the player's own realm.</summary>
+      public bool IsWarOrPeaceOfThePlayersRealm { get; init; }
+
+      /// <summary>The player rules that realm, so decided its wars and peaces.</summary>
+      public bool ThePlayerRulesTheRealm { get; init; }
    }
 
    /// <summary>Who may write the player news, and which news is worth sending them.</summary>
@@ -43,6 +52,9 @@ namespace CalradiaRemembers.Logic.RealmTidings
 
       /// <summary>News is worth sending when it touches the player, or is the writer's own: anything else is a distant bulletin.</summary>
       public static bool TouchesThePlayer(TidingsEventFacts f)
-         => f != null && (f.InThePlayersRealm || f.InvolvesThePlayersKin || f.NearThePlayer || f.AboutTheWritersHouse);
+         => f != null && !IsTheRulersOwnDecision(f) && (f.InThePlayersRealm || f.InvolvesThePlayersKin || f.NearThePlayer || f.AboutTheWritersHouse);
+
+      /// <summary>A war or peace the player, as ruler, decided himself: nobody writes it to him as news.</summary>
+      public static bool IsTheRulersOwnDecision(TidingsEventFacts f) => f != null && f.IsWarOrPeaceOfThePlayersRealm && f.ThePlayerRulesTheRealm;
    }
 }

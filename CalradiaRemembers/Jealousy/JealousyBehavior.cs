@@ -264,7 +264,9 @@ namespace CalradiaRemembers.Jealousy
             int rumorMagnitude = hadWitnesses
                ? WitnessedRumorMagnitude
                : PrivateRumorMagnitude;
-            string liaisonId = RecordLiaisonRumor(courted, today, rumorMagnitude);
+            // Kamen (30/11/2026), Gabriel's "(a)": an act no one saw stays between the two of them and the one jealous of it.
+            string liaisonId = RecordLiaisonRumor(courted, today, rumorMagnitude,
+                                                  new Logic.Romance.LiaisonRumourFacts {HadWitnesses = hadWitnesses, JealousPartyId = res.Party.StringId});
 
             if (liaisonId == null)
             {
@@ -555,7 +557,7 @@ namespace CalradiaRemembers.Jealousy
       ///   returns its id. Low magnitude — it reaches only those near or of the right faction, and
       ///   ages out. Never the heroic chronicle (InvolvesPlayer false).
       /// </summary>
-      private static string RecordLiaisonRumor(Hero courted, int today, int magnitude)
+      internal static string RecordLiaisonRumor(Hero courted, int today, int magnitude, Logic.Romance.LiaisonRumourFacts secrecy = null)
       {
          var store = WorldEventStore.Instance;
 
@@ -579,7 +581,10 @@ namespace CalradiaRemembers.Jealousy
             Magnitude = magnitude,
             Summary = $"{player?.Name?.ToString() ?? "the player"} has been keeping close company with {courted.Name}.",
             ActorIds = new List<string> {player?.StringId, courted.StringId}.Where(s => s != null).ToList(),
-            FactionIds = factions
+            FactionIds = factions,
+            // An unseen act: known only to the two it names and to the jealous party, who must still hear of it.
+            KnownOnlyToThoseInvolved = Logic.Romance.LiaisonSecrecyPolicy.IsSecret(secrecy),
+            KnownToIds = Logic.Romance.LiaisonSecrecyPolicy.LetIn(secrecy)
          });
 
          return id;

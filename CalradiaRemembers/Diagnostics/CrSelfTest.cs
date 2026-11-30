@@ -651,6 +651,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("close_relationship", Severity.Light, "open relationship (Inc 3b-b): an OPEN committed consort run through the REAL bridge close_relationship action has IsOpenArrangement cleared (existing lover untouched); a committed partner who is NOT open is refused (no open terms to revoke). Restores all borrowed state", TestCloseRelationship),
          new SelfTest("end_affair", Severity.Light, "open relationship (Inc 3b-b): a committed partner carrying a DISCOVERED lover run through the REAL bridge end_affair action has TakenLoverId cleared and every affair-tracking field reset (LoverIsSecret / LoverTrystCount / AffairDiscovered / LoverKnownToPlayer) plus an ended-affair memory recorded; a partner with no lover is refused. Restores all borrowed state", TestEndAffair),
          new SelfTest("harem_secret_lover", Severity.Light, "open relationship culture branch (Inc 3a): a neglected harem-culture wife (Aserai) with NO open arrangement takes a SECRET lover when EnableJealousy is ON (LoverIsSecret set, NO public rumour laid), takes none when the toggle is OFF, and an egalitarian wife with no pact never strays. MANUAL when the world has no harem lady or no compatible candidate. Restores all borrowed state incl. the MCM toggle", TestHaremSecretLover),
+         new SelfTest("private_affair_kept", Severity.Light, "Kamen (Discord, 30/11/2026): \"The AI seems to find news (such as affairs and other things) quite easily, and hold grievances against you.\" Lays down the REAL liaison rumour (JealousyBehavior.RecordLiaisonRumor) for an act with no witness, with a lord as the jealous party, and asserts a third lord of the player's faction is kept from it (withheld, whatever his score) while the jealous party is not; an act others saw stays ordinary news. Removes both rumours", TestPrivateAffairKept),
          new SelfTest("affair_discovery", Severity.Light, "trysts + discovery (Inc 3b-a): give a partner a SECRET lover, force several trysts while away (each bumps the tryst counter + a private memory), and assert discovery eventually flips AffairDiscovered + LoverKnownToPlayer and lays a scandal chronicle world-event; then an OPEN lover becomes LoverKnownToPlayer WITHOUT an AffairDiscovered scandal. MANUAL when the world has no compatible candidate. Restores all borrowed state", TestAffairDiscovery),
          new SelfTest("lover_child", Severity.Light, "pregnancy by the lover (Inc 3c): give a fertile female partner a SECRET lover, force a conception BY HIM through the REAL path, and assert the engine's own pregnancy list names the LOVER as father (never the player), the persisted lover-child marker names the lover, the resolved birth clan is NOT the player's clan, and the affair is now discovered (a pregnancy not the husband's cannot stay secret). MANUAL when the world has no fertile female or no lord lover outside the player's household. Ends the seeded pregnancy and restores all borrowed state", TestLoverChild),
          new SelfTest("grudge_tier2", Severity.Heavy, "capture+give_prisoner (real path) -> assert a DeliveredPrisoner grudge on the captive; direct severity-3 player-perpetrator CaptiveAbuse plant -> assert it exists", TestGrudgeTier2),
@@ -9611,6 +9612,44 @@ namespace CalradiaRemembers.Diagnostics
       // ── WIRING: forced trysts advance the counter + lay a private memory, a secret affair eventually leaks ──
       // ── (AffairDiscovered + LoverKnownToPlayer flip, a scandal chronicle lands), and an OPEN lover becomes ──
       // ── known WITHOUT any scandal. Discovery is driven by a fixed roll so the rising curve is deterministic. ──
+
+      // Kamen (Discord, 30/11/2026): affairs found out too easily. Gabriel's "(a)": an unseen act is known only to the lovers and
+      // the one jealous of it.
+      private static string TestPrivateAffairKept(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("private_affair_kept");
+         WorldEventStore store = WorldEventStore.Instance;
+         if (t.Abort(store == null, "WorldEventStore not active")) return t.Line();
+
+         List<Hero> lords = Hero.AllAliveHeroes.Where(h => h != Hero.MainHero && h.IsLord && Mapping.HeroPresence.IsInTheWorld(h)).Take(3).ToList();
+         if (t.Skip(lords.Count < 3, "fewer than three lords in the world")) return t.Line();
+         Hero courted = lords[0], jealous = lords[1], bystander = lords[2];
+         int today = (int) CampaignTime.Now.ToDays;
+         string secretId = null, openId = null;
+         try
+         {
+            secretId = Jealousy.JealousyBehavior.RecordLiaisonRumor(courted, today, 18,
+                                                                   new Logic.Romance.LiaisonRumourFacts {HadWitnesses = false, JealousPartyId = jealous.StringId});
+            openId = Jealousy.JealousyBehavior.RecordLiaisonRumor(courted, today, 40,
+                                                                 new Logic.Romance.LiaisonRumourFacts {HadWitnesses = true, JealousPartyId = jealous.StringId});
+            WorldEvent secret = store.GetById(secretId), open = store.GetById(openId);
+            if (t.Abort(secret == null || open == null, "the rumours were not recorded")) return t.Line();
+
+            // STAKE: a lord who saw nothing is kept from an unseen act, whatever his faction and distance.
+            t.Expect("aBystanderIsKeptFromAnUnseenAct", store.Explain(bystander, secret, today)?.Withheld != null, true);
+            // STAKE: the jealous party may still hear of it (his score and earshot decide, as before).
+            t.Expect("theJealousPartyIsNotKeptFromIt", store.Explain(jealous, secret, today)?.Withheld, null);
+            // STAKE: an act others saw stays news anyone may hear.
+            t.Expect("aSeenActIsOrdinaryNews", store.Explain(bystander, open, today)?.Withheld, null);
+         }
+         finally
+         {
+            if (secretId != null) store.Remove(secretId);
+            if (openId != null) store.Remove(openId);
+         }
+
+         return t.Line();
+      }
 
       private static string TestAffairDiscovery(NpcMemoryCampaignBehavior behavior)
       {
@@ -30403,6 +30442,20 @@ namespace CalradiaRemembers.Diagnostics
             int seedRelays = profile.RelayedWorldEventIds.Count(x => x == seedId);
             t.Note($"secondEval seedRelayCount={seedRelays}");
             t.Expect("seedNotRelayedTwice", seedRelays, 1);
+
+            // Kamen (30/11/2026, a king): a ruler is not written the peace he made; a vassal still is. Read from the real realm.
+            Kingdom playerRealm = Clan.PlayerClan?.Kingdom;
+            if (playerRealm != null && far != null)
+            {
+               var peace = new WorldEvent {Id = "selftest_realmtidings_peace", Type = WorldEventType.PeaceDeclared, FactionIds = new List<string> {playerRealm.StringId, far.StringId}};
+               Logic.RealmTidings.TidingsEventFacts facts = RealmTidingsBehavior.HowItTouchesThePlayer(peace, writer);
+               bool rules = playerRealm.Leader == Hero.MainHero;
+               t.Note($"player's realm {playerRealm.Name}: the player rules it = {rules}");
+               t.Expect("thePeaceIsSeenAsTheRealmsOwn", facts.IsWarOrPeaceOfThePlayersRealm, true);
+               t.Expect("theRulerIsReadFromTheRealm", facts.ThePlayerRulesTheRealm, rules);
+               t.Expect("aRulerIsNotWrittenHisOwnPeace", Logic.RealmTidings.RealmTidingsRelevancePolicy.TouchesThePlayer(facts), !rules);
+            }
+            else t.Note("the player serves no realm: the ruler's own peace not checked");
          }
          finally
          {
