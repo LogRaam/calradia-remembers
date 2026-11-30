@@ -349,7 +349,7 @@ Not a defect by itself. It is the reason an "executed but was not taught this tu
 - the bridge refuses:
   - SilentRefusalMessages.GiveGoldNoValidSum()
   - SilentRefusalMessages.GiveGoldGiverInsolvent(npcHero.Name.ToString())
-  - GiftCeilingPolicy.WillNotGiveNote(npcHero.Name.ToString(), awaits)
+  - GiftCeilingPolicy.WillNotGiveNote(npcHero.Name.ToString(), awaits, gift.GivenInWindow)
 
 ### give_influence
 

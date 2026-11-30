@@ -1997,9 +1997,10 @@ namespace CalradiaRemembers.GameState
 
             bool awaits = ExchangeService.TaskRewardAwaitsTheDeed(profile);
             // Aporo (10/11/2026): the model reads next turn that nothing moved, so the character does not act as if it had.
-            LlmFeedbackNotes.Set(npcHero.StringId, awaits ? TaskRewardNotYetDueNote : GiftCeilingPolicy.ShortfallFeedback(amount, 0, false));
+            // tashmetu (30/11/2026): what was already given stands, so a refused repeat is not read as the first gift withdrawn.
+            LlmFeedbackNotes.Set(npcHero.StringId, awaits ? TaskRewardNotYetDueNote : GiftCeilingPolicy.ShortfallFeedback(amount, 0, false, gift.GivenInWindow));
 
-            return ActionOutcome.Refused(GiftCeilingPolicy.WillNotGiveNote(npcHero.Name.ToString(), awaits));
+            return ActionOutcome.Refused(GiftCeilingPolicy.WillNotGiveNote(npcHero.Name.ToString(), awaits, gift.GivenInWindow));
          }
 
          int asked = amount;

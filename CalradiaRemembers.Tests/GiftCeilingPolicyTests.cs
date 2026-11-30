@@ -168,6 +168,17 @@ namespace CalradiaRemembers.Tests
          GiftCeilingPolicy.WillNotGiveNote("Rhagaea").Should().NotContain("task");
       }
 
+      // STAKE (tashmetu, 30/11/2026): Gylf paid 998, a repeat was refused, and "none changed hands" was read as the whole
+      // exchange; five lords then remembered the player never paid. The refusal says the first gift stands.
+      [Test]
+      public void GIVEN_a_gift_already_given_WHEN_a_repeat_is_refused_THEN_the_note_and_the_feedback_say_the_first_one_stands()
+      {
+         GiftCeilingPolicy.WillNotGiveNote("Gylf", false, 998).Should().Contain("already gave you 998 denars, and that stands").And.Contain("nothing more changed hands this time");
+         GiftCeilingPolicy.ShortfallFeedback(5000, 0, false, 998).Should().Contain("the 998 you gave the player before is theirs and stands");
+         GiftCeilingPolicy.WillNotGiveNote("Gylf").Should().Be("(Gylf will part with no more coin freely for now, so none changed hands.)");
+         GiftCeilingPolicy.ShortfallFeedback(5000, 0, false).Should().NotContain("before");
+      }
+
       // STAKE: when the sum named is the sum paid there is nothing to explain.
       [Test]
       public void GIVEN_the_sum_named_was_given_WHEN_the_notice_is_written_THEN_nothing_is_added()

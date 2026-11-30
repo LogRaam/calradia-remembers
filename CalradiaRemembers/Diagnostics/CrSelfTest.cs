@@ -11536,6 +11536,10 @@ namespace CalradiaRemembers.Diagnostics
             Give(20000);
             t.Expect("askingAgainMovesNothing", Hero.MainHero.Gold - before, 0);
             t.Expect("theModelIsToldNothingMoved", LlmFeedbackNotes.ConsumeFor(hero.StringId)?.Contains("none changed hands") == true, true);
+            // tashmetu (30/11/2026): the refusal of a repeat names the gift already given, so the first is not read as withdrawn.
+            ActionOutcome again = Give(20000);
+            t.Expect("theRefusalSaysTheFirstGiftStands", again?.Message?.Contains($"already gave you {ceiling} denars, and that stands") == true, true);
+            t.Expect("theModelIsToldTheFirstGiftStands", LlmFeedbackNotes.ConsumeFor(hero.StringId)?.Contains($"the {ceiling} you gave the player before") == true, true);
 
             // Gabriel's token: one fill, so what is spoken, remembered and paid is one sum.
             profile.GiftedInWindow = 0;
