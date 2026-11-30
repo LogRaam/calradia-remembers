@@ -5172,6 +5172,11 @@ namespace CalradiaRemembers.Diagnostics
          t.Note($"{npc.Name} x {spouse.Name} ({(mutualConsent ? "mutual consent" : "repudiated")}): " +
                 $"spouseVsNpc {spouseVsNpcBefore}->{spouseVsNpcAfter}, " +
                 $"spouseVsPlayer {spouseVsPlayerBefore}->{spouseVsPlayerAfter}, worldEvents {worldEventsBefore}->{worldEventsAfter}");
+         // Gabriel's cr.test all of 29/11/2026: -44 where -46 was expected, cause unproven. Hero.GetRelation reads the two clan
+         // leaders' stored relation plus a personality term of up to 4, and the couple's clans change at the divorce: these show
+         // which pair the game read, so the next run can tell a measuring error from a wrong hit.
+         t.Note($"after: {spouse.Name}'s clan leader {spouse.Clan?.Leader?.Name}, {npc.Name}'s clan leader {npc.Clan?.Leader?.Name}, " +
+                $"stored relation {CharacterRelationManager.GetHeroRelation(spouse, npc)}, read {spouseVsNpcAfter}");
          t.Expect("bothSpousesNulled", bothSpousesNulled, true);
          t.Expect("recordedAsExSpouses", recordedAsExSpouses, true);
          t.Expect("neitherLeftClanless", neitherLeftClanless, true);
@@ -6370,9 +6375,12 @@ namespace CalradiaRemembers.Diagnostics
          CrSettings s = CrSettings.Instance;
          if (t.Abort(intercept == null || store == null || s == null, "the interception, the world-event store or MCM is not active")) return t.Line();
 
-         Hero a = Hero.AllAliveHeroes.FirstOrDefault(h => h != Hero.MainHero && h.IsLord && h.Clan != null && h.Clan != Clan.PlayerClan && h.MapFaction is Kingdom);
+         // Free and in the world: a prisoner hears no news dated after his capture (CellDoorPolicy), so a captive lord picked
+         // first heard nothing on Gabriel's long campaign (29/11/2026) while the rule did exactly its job.
+         bool Free(Hero h) => !h.IsPrisoner && Mapping.HeroPresence.IsInTheWorld(h);
+         Hero a = Hero.AllAliveHeroes.FirstOrDefault(h => h != Hero.MainHero && h.IsLord && h.Clan != null && h.Clan != Clan.PlayerClan && h.MapFaction is Kingdom && Free(h));
          Hero b = Hero.AllAliveHeroes.FirstOrDefault(h => a != null && h != a && h != Hero.MainHero && h.IsLord && h.Clan != null && h.Clan != Clan.PlayerClan
-                                                          && h.Clan != a.Clan && h.MapFaction == a.MapFaction);
+                                                          && h.Clan != a.Clan && h.MapFaction == a.MapFaction && Free(h));
          if (t.Skip(a == null || b == null, "no two lords of two houses in one realm")) return t.Line();
 
          // News of ANOTHER realm, told where the first lord stands: news of their own realm is something they took part
@@ -10034,6 +10042,9 @@ namespace CalradiaRemembers.Diagnostics
 
          var today = (int) CampaignTime.Now.ToDays;
          int pendingBefore = SwayExposureBehavior.Instance.Pending.Count(p => p.TargetId == target.StringId);
+         // rp_sway runs just before on the same pair (ResolveSwayPair) and stamps the 10-day sway cooldown, so this sway was
+         // refused before anything was queued (Gabriel's cr.test all, 29/11/2026). The cooldown is rp_sway's subject, not this test's.
+         profile.CourtActionCooldowns.Remove(CourtActionResolver.SwayMarker(target.StringId));
 
          ActionOutcome outcome = behavior.GameStateBridge.ExecuteAction(
             new GameAction {
@@ -10050,7 +10061,7 @@ namespace CalradiaRemembers.Diagnostics
          Grudge swayGrudge = GrudgeBehavior.Instance.GrudgesFor(target.StringId)
                                            .FirstOrDefault(g => g.Source == GrudgeSource.SwayExposed && g.EventDay == today);
 
-         t.Note($"{npc.Name} vs {target.Name}: pendingQueued={pendingAfter > pendingBefore}, reveal=\"{revealResult}\", " +
+         t.Note($"{npc.Name} vs {target.Name}: outcome=\"{outcome?.Message}\", pendingQueued={pendingAfter > pendingBefore}, reveal=\"{revealResult}\", " +
                 $"swayExposedGrudgeExists={swayGrudge != null}, knownToPlayer={swayGrudge?.KnownToPlayer}");
          t.Expect("outcomePositive", outcome?.IsPositive, true);
          t.Expect("pendingWatchQueued", pendingAfter > pendingBefore, true);
@@ -21988,8 +21999,12 @@ namespace CalradiaRemembers.Diagnostics
             t.Note($"{victim.Name}: {string.Join(" | ", hardcore)}");
             string when = Mapping.HeartPageReader.When((int) CampaignTime.Now.ToDays);
             string she = victim.IsFemale ? "She" : "He";
-            t.Expect("atHardcoreTheCaptorIsNamedOnce", hardcore.Count(l => l == $"{she} was tortured by {captor.Name} while held captive, before your eyes, in {when}."), 1);
-            t.Expect("theRobberyIsThePlayersOwnDeed", hardcore.Count(l => l == $"{she} was robbed at swordpoint by you, in {when}."), 1);
+            // The ledger is saved and this test leaves what it records, so earlier runs on other days of the same season print the
+            // same line (Gabriel's cr.test all, 29/11/2026). The once-a-day rule is checked on today's records, the text by presence.
+            var today = (int) CampaignTime.Now.ToDays;
+            t.Expect("atHardcoreTheCaptorIsNamedOnce", Mapping.TraumaLedgerBehavior.Of(victim).Count(r => r.Day == today && r.Kind == Logic.Trauma.TraumaKind.Tortured), 1);
+            t.Expect("theTortureNamesTheCaptor", hardcore.Contains($"{she} was tortured by {captor.Name} while held captive, before your eyes, in {when}."), true);
+            t.Expect("theRobberyIsThePlayersOwnDeed", hardcore.Contains($"{she} was robbed at swordpoint by you, in {when}."), true);
             t.Expect("neverOnThePlayersOwnPage", Mapping.TraumaPageReader.LinesFor(Hero.MainHero).Count, 0);
 
             CrSettings.Instance.AdultContentLevel.Pick("Explicit");
@@ -22246,9 +22261,23 @@ namespace CalradiaRemembers.Diagnostics
          var t = new TestRun("deed_regard");
          if (t.Abort(behavior?.Store == null || Hero.MainHero == null, "the store is not ready")) return t.Line();
 
-         Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => h.IsLord && !h.IsChild && h != Hero.MainHero && h.Spouse is {IsAlive: true} s && s != Hero.MainHero
-                                                             && behavior.Store.Get(h.StringId) == null);
-         if (t.Abort(lord == null, "no married lord without a profile stands in the world")) return t.Line();
+         bool Married(Hero h) => h.IsLord && !h.IsChild && h != Hero.MainHero && h.Spouse is {IsAlive: true} s && s != Hero.MainHero;
+         Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => Married(h) && behavior.Store.Get(h.StringId) == null);
+         // GABRIEL'S RULE (13/10/2026): arrange it rather than report it. On a long campaign every married lord has a profile: one
+         // is set aside for the test and put back exactly as it was in the finally.
+         NpcProfile setAside = null;
+         if (lord == null)
+         {
+            lord = Hero.AllAliveHeroes.FirstOrDefault(h => Married(h) && behavior.Store.Get(h.StringId) != null && behavior.Store.Get(h.Spouse.StringId) == null);
+            if (lord != null)
+            {
+               setAside = behavior.Store.Get(lord.StringId);
+               behavior.Store.Remove(lord.StringId);
+               t.Note($"arranged: {lord.Name}'s profile set aside for the test");
+            }
+         }
+
+         if (t.Skip(lord == null, "no married lord whose wife has no profile")) return t.Line();
 
          Hero wife = lord.Spouse;
          bool wifeHadProfile = behavior.Store.Get(wife.StringId) != null;
@@ -22271,6 +22300,7 @@ namespace CalradiaRemembers.Diagnostics
          finally
          {
             behavior.Store.Remove(lord.StringId);
+            if (setAside != null) behavior.Store.Set(setAside);
             NpcProfile w = behavior.Store.Get(wife.StringId);
             if (w != null && !wifeHadProfile) behavior.Store.Remove(wife.StringId);
             else if (w != null) NpcMemoryService.Core.Services.ProfileMutator.ApplyReputationDelta(w, wifeBefore - w.ReputationWithPlayer, NpcMemoryService.Core.Standing.RegardCause.SelfTest);
