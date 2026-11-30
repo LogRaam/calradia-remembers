@@ -7837,6 +7837,13 @@ namespace CalradiaRemembers.Diagnostics
 
             // THE REQUEST: the guide fills the menu's own fields.
             t.Expect("theProviderDropDownMoved", c.Provider?.SelectedValue, Logic.Providers.ProviderRolePolicy.OpenAiCompatibleValue);
+            // STAKE (the review of 29/11/2026): the Providers guide reads each role's provider from the real menu, so on a local
+            // server it skips OpenRouter's pins and opens on the endpoint's settings.
+            Dictionary<string, string> read = UI.SetupWizard.ReadOptions(c, Logic.Setup.OptionGuides.Providers);
+            t.Expect("theProvidersGuideReadsTheProvider", read.TryGetValue("Provider", out string readProvider) ? readProvider : null, Logic.Providers.ProviderRolePolicy.OpenAiCompatibleValue);
+            Logic.Setup.OptionSession providers = Logic.Setup.OptionGuideFlow.Start(Logic.Setup.OptionGuides.Providers, read);
+            Logic.Setup.OptionGuideFlow.Answer(providers, "");
+            t.Expect("aLocalPlayerIsNotAskedOpenRoutersPins", providers.StepId == "CustomParameterCompatibility" || c.CncProvider?.SelectedValue == Logic.Providers.ProviderRolePolicy.OpenRouterValue, true);
             t.Expect("theModelIsWritten", c.Model, "selftest-model");
             t.Expect("theContextIsWritten", c.LocalContextTokens, 8192);
             t.Expect("theCompactPromptIsOn", c.LeanPrompt, true);

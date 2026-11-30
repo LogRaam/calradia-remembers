@@ -1,10 +1,15 @@
 // Code written by Gabriel Mailhot, 29/11/2026.
 // The Providers (advanced) theme: the OpenRouter provider pins (MCM group OpenRouter) and the two wire settings of an
 // OpenAI-Compatible endpoint (MCM group OpenAI-Compatible). Explanations from the hints and LlmServices, which reads them.
+// Each is asked only of a player with a role on its provider (the review of 29/11/2026 found the guide asked OpenRouter's pins of
+// a local player and the endpoint's settings of an OpenRouter one): the guide reads the provider of every role, the way
+// LlmServices resolves it (ProviderRolePolicy.ResolveRoleKind: "(default)" follows the prose provider).
 
 #region
 
 using System.Collections.Generic;
+using System.Linq;
+using CalradiaRemembers.Logic.Providers;
 
 #endregion
 
@@ -15,20 +20,21 @@ namespace CalradiaRemembers.Logic.Setup
       /// <summary>Provider pins and fallbacks on OpenRouter, parameters and reasoning effort on an OpenAI-Compatible endpoint.</summary>
       public static OptionGuide Providers => new() {
          Id = "providers", Title = SetupText.ProvTitle, Intro = SetupText.ProvIntro,
+         Reads = RoleProviders,
          Options = new List<OptionSpec> {
             // source: hint | LlmServices.cs:668-673 (OpenRouter only; a Dramaturge with a model of its own goes unpinned)
-            Text("ProviderPin", "Pin Providers (advanced)", SetupText.ProvProviderPin),
+            Text("ProviderPin", "Pin Providers (advanced)", SetupText.ProvProviderPin, d => AnyRoleOn(d, ProviderKind.OpenRouter)),
             // source: hint | ModelModePolicy.cs:195-201 (blank falls back to the pin above)
-            Text("NsfwProviderPin", "Pin Providers (NSFW)", SetupText.ProvNsfwProviderPin),
-            // source: hint
-            Switch("AllowProviderFallbacks", "Allow provider fallbacks", SetupText.ProvAllowProviderFallbacks),
+            Text("NsfwProviderPin", "Pin Providers (NSFW)", SetupText.ProvNsfwProviderPin, d => RoleOn(d, "CncProvider", ProviderKind.OpenRouter)),
+            // source: hint (MCM group OpenRouter)
+            Switch("AllowProviderFallbacks", "Allow provider fallbacks", SetupText.ProvAllowProviderFallbacks, d => AnyRoleOn(d, ProviderKind.OpenRouter)),
             // source: hint | LlmServices.cs:640-653 (OpenAI-Compatible only) | LlmParameterPolicy.cs:17-29, 55
-            Choice("CustomParameterCompatibility", "Parameter Compatibility", SetupText.ProvCustomParameterCompatibility,
+            ChoiceWhen(d => AnyRoleOn(d, ProviderKind.OpenAiCompatible), "CustomParameterCompatibility", "Parameter Compatibility", SetupText.ProvCustomParameterCompatibility,
                Pick("CustomParameterCompatibility", "Auto", "Auto", SetupText.ProvCustomParameterCompatibilityAuto),
                Pick("CustomParameterCompatibility", "Standard", "Standard", SetupText.ProvCustomParameterCompatibilityStandard),
                Pick("CustomParameterCompatibility", "Reasoning", "Reasoning", SetupText.ProvCustomParameterCompatibilityReasoning)),
             // source: hint | LlmServices.cs:842-858 (OpenAI-Compatible only; OpenRouter and NanoGPT use their own reasoning settings)
-            Choice("CustomReasoningEffort", "Reasoning Effort", SetupText.ProvCustomReasoningEffort,
+            ChoiceWhen(d => AnyRoleOn(d, ProviderKind.OpenAiCompatible), "CustomReasoningEffort", "Reasoning Effort", SetupText.ProvCustomReasoningEffort,
                Pick("CustomReasoningEffort", "Default", "Default", SetupText.ProvCustomReasoningEffortDefault),
                Pick("CustomReasoningEffort", "Off", "Off", SetupText.ProvCustomReasoningEffortOff),
                Pick("CustomReasoningEffort", "Minimal", "Minimal", SetupText.ProvCustomReasoningEffortMinimal),
@@ -37,6 +43,20 @@ namespace CalradiaRemembers.Logic.Setup
                Pick("CustomReasoningEffort", "High", "High", SetupText.ProvCustomReasoningEffortHigh))
          }
       };
+
+      // The provider setting of the prose role, then of each other role ("(default)" follows the prose one).
+      private static readonly string[] RoleProviders = {"Provider", "ActionInterpreterProvider", "CncProvider", "HousekeepingProvider", "DramaturgeProvider"};
+
+      // The kind the prose provider setting resolves to (OpenRouter when blank or unknown, the menu's own default).
+      private static ProviderKind ProseKind(IReadOnlyDictionary<string, string> d)
+         => ProviderRolePolicy.ParseKind(d.TryGetValue("Provider", out string v) ? v : null, ProviderKind.OpenRouter);
+
+      // True when this role's provider resolves to this kind.
+      private static bool RoleOn(IReadOnlyDictionary<string, string> d, string roleProperty, ProviderKind kind)
+         => roleProperty == "Provider" ? ProseKind(d) == kind : ProviderRolePolicy.ResolveRoleKind(d.TryGetValue(roleProperty, out string v) ? v : null, ProseKind(d)) == kind;
+
+      // True when any role's provider resolves to this kind.
+      private static bool AnyRoleOn(IReadOnlyDictionary<string, string> d, ProviderKind kind) => RoleProviders.Any(r => RoleOn(d, r, kind));
    }
 
    public static partial class SetupText

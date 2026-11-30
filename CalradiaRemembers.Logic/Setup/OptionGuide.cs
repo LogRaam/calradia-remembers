@@ -99,6 +99,12 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>The settings, in the order asked.</summary>
       public IReadOnlyList<OptionSpec> Options { get; init; }
+
+      /// <summary>
+      ///   Settings of the menu read for the guide's conditions only, never asked nor written (the Providers guide reads which
+      ///   provider each role uses, so it asks OpenRouter's settings only of a player on OpenRouter).
+      /// </summary>
+      public IReadOnlyList<string> Reads { get; init; } = Array.Empty<string>();
    }
 
    /// <summary>A theme guide in progress.</summary>
@@ -112,6 +118,14 @@ namespace CalradiaRemembers.Logic.Setup
             string v = current != null && current.TryGetValue(o.Property, out string c) ? c ?? "" : "";
             Current[o.Property] = v;
             Draft[o.Property] = v;
+         }
+
+         // Read for the conditions only: never asked, so never changed, so never written (Changed walks Options).
+         foreach (string r in guide.Reads ?? Array.Empty<string>())
+         {
+            string v = current != null && current.TryGetValue(r, out string c) ? c ?? "" : "";
+            Current[r] = v;
+            Draft[r] = v;
          }
       }
 

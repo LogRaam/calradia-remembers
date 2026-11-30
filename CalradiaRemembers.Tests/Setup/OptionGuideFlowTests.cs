@@ -142,6 +142,38 @@ namespace CalradiaRemembers.Tests.Setup
          s.WriteChosen.Should().BeFalse();
       }
 
+      // STAKE (the review of 29/11/2026): the Providers guide asks OpenRouter's pins only of a player with a role on OpenRouter, and
+      // the OpenAI-Compatible settings only of one with a role there; a role left on "(default)" follows the prose provider; what
+      // the guide only reads (the providers) is never written.
+      [Test]
+      public void GIVEN_the_providers_guide_WHEN_the_roles_use_one_provider_or_another_THEN_only_their_settings_are_asked()
+      {
+         IReadOnlyList<string> Asked(string prose, string nsfw)
+         {
+            OptionSession s = OptionGuideFlow.Start(OptionGuides.Providers, new Dictionary<string, string> {
+               ["Provider"] = prose, ["ActionInterpreterProvider"] = "(default)", ["CncProvider"] = nsfw, ["HousekeepingProvider"] = "(default)",
+               ["DramaturgeProvider"] = "(default)", ["ProviderPin"] = "", ["NsfwProviderPin"] = "", ["AllowProviderFallbacks"] = "true",
+               ["CustomParameterCompatibility"] = "Auto", ["CustomReasoningEffort"] = "Default"
+            });
+            var seen = new List<string>();
+            OptionGuideFlow.Answer(s, "");
+            while (s.StepId != "summary")
+            {
+               seen.Add(s.StepId);
+               SetupStep step = OptionGuideFlow.Describe(s);
+               OptionGuideFlow.Answer(s, step.Choices.Count > 0 ? step.Choices.First(c => c.IsCurrent || c.Value == SetupFlow.KeepValue).Value : "");
+            }
+
+            OptionGuideFlow.Changed(s).Should().BeEmpty();
+            return seen;
+         }
+
+         Asked("OpenRouter", "(default)").Should().Equal("ProviderPin", "NsfwProviderPin", "AllowProviderFallbacks");
+         Asked("OpenAI-Compatible", "(default)").Should().Equal("CustomParameterCompatibility", "CustomReasoningEffort");
+         Asked("OpenAI-Compatible", "OpenRouter").Should().Equal("ProviderPin", "NsfwProviderPin", "AllowProviderFallbacks", "CustomParameterCompatibility", "CustomReasoningEffort");
+         Asked("NanoGPT", "(default)").Should().BeEmpty();
+      }
+
       // STAKE: a stale click carrying a value the window did not offer changes nothing.
       [Test]
       public void GIVEN_a_choice_window_WHEN_an_unoffered_answer_arrives_THEN_nothing_changes()

@@ -109,6 +109,17 @@ namespace CalradiaRemembers.Tests.Setup
          wrong.Should().BeEmpty(string.Join("; ", wrong));
       }
 
+      // STAKE: a setting a guide reads for its conditions must exist in the menu, or the condition reads a blank forever (the
+      // Providers guide would then think every role is on OpenRouter and never ask a local player his endpoint's settings).
+      [Test]
+      public void GIVEN_the_settings_a_guide_reads_for_its_conditions_WHEN_looked_for_in_the_menu_THEN_each_exists()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore("The source tree is not reachable from here.");
+
+         string source = File.ReadAllText(Path.Combine(SourceTree.ModRepo!, "CalradiaRemembers", "Foundation", "CrSettings.cs"));
+         OptionGuides.All.SelectMany(g => g.Reads).Where(r => !Regex.IsMatch(source, @"public [\w<>]+ " + r + @" \{ get; set; \}")).Should().BeEmpty();
+      }
+
       // STAKE (Gabriel: "expliquer en detail ce que l'option fait"): every setting carries its own explanation, and a guide
       // never asks one setting twice.
       [Test]

@@ -129,14 +129,16 @@ namespace CalradiaRemembers.UI
       internal static Dictionary<string, string> ReadOptions(CrSettings c, OptionGuide guide)
       {
          var d = new Dictionary<string, string>(StringComparer.Ordinal);
-         foreach (OptionSpec o in guide.Options)
+         foreach (string property in guide.Options.Select(o => o.Property).Concat(guide.Reads ?? Array.Empty<string>()))
          {
-            object v = typeof(CrSettings).GetProperty(o.Property)?.GetValue(c);
-            d[o.Property] = v switch {
+            object v = typeof(CrSettings).GetProperty(property)?.GetValue(c);
+            d[property] = v switch {
                bool b => b ? "true" : "false",
                int i => i.ToString(CultureInfo.InvariantCulture),
                string s => s,
                Dropdown<McmChoice> dropdown => dropdown.Choice() ?? "",
+               // A provider list (read by the Providers guide's conditions, never written by a guide).
+               Dropdown<string> list => list.SelectedValue ?? "",
                _ => ""
             };
          }
