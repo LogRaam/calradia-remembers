@@ -600,6 +600,14 @@ The guard added in v1.31.7 catches the clearest cases, but it is deliberately ca
 
 [size=5]How to configure[/size]
 
+[b]THE EASY WAY: WIZARDS[/b]. Open Mods > Mod Options > Calradia Remembers. The [b]Wizards[/b] section at the top walks you through everything, one window at a time:
+
+  - [b]Connection setup[/b]: your provider, your key and the model for each role. It stops you if what you typed cannot be a model id.
+  - [b]Chat setup[/b]: each chat mode explained in its own window, with a drawing of how a reply is made, then only the options that mode uses.
+  - [b]Eleven theme guides[/b] (conversations, letters, the chat window, the world, adult content, relationships, companions, memory, initiative, providers, diagnostics): every setting explained.. what you will notice in game, when to change it, and what it costs.
+
+Nothing is written until a last window lists every change, and you can go back at any step. The options below are the same settings, set by hand.
+
 [b]CHOOSE A BACKEND[/b]. The mod supports three backends: [b]OpenRouter[/b] (default, broadest cloud model catalog), [b]NanoGPT[/b] (alternative cloud provider), and [b]OpenAI-Compatible[/b] (any local server on your machine.. LM Studio, Ollama, vLLM). You only need one. Each keeps its own API key/endpoint, and you switch between them in one click with the "Roleplay / Prose provider" dropdown (Mode & Models).. the Model field itself is shared across all three, so you only set it once.
 
 OPTION A.. SET UP OPENROUTER (CLOUD, ONE TIME)
@@ -618,7 +626,7 @@ OPTION B.. SET UP NANOGPT INSTEAD (CLOUD, ONE TIME)
 
   1. Create an account at nano-gpt.com and add a little credit (also pay-as-you-go).
   2. Create an API key in your NanoGPT account and copy it.
-  3. Browse nano-gpt.com/models and copy the exact id of the model you want.. NanoGPT has no default in the mod, so you must paste one (model ids differ from OpenRouter's, so a name from one provider won't work on the other).
+  3. Pick a model: Connection setup offers the models we measured, which NanoGPT serves under the same ids as OpenRouter. Or browse nano-gpt.com/models and paste the exact id of another one.
 
 [quote]🔒 The same applies: your NanoGPT key is stored locally on this machine only.. treat it like a password.[/quote]
 
