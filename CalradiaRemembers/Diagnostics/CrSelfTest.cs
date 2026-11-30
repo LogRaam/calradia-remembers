@@ -7858,6 +7858,9 @@ namespace CalradiaRemembers.Diagnostics
             // THE THEME GUIDES (Gabriel, 29/11/2026: "il faut rajouter les autres setups qui manquent"): each names real settings,
             // and the Diagnostics guide reads and writes its own by name, through the real glue.
             t.Expect("theThemeButtonsOpenAGuide", CrSettings.ThemeGuide != null, true);
+            // STAKE (Gabriel, 29/11/2026: "notre propre fenetre"): the guides' choice windows open in the mod's wider window.
+            System.Reflection.MethodBase popup = UI.WizardPopupPatch.TargetMethod();
+            t.Expect("theWideGuideWindowIsPatched", popup != null && HarmonyLib.Harmony.GetPatchInfo(popup)?.Prefixes.Any(p => p.PatchMethod.DeclaringType == typeof(UI.WizardPopupPatch)) == true, true);
             t.Expect("everyGuidedSettingExists", Logic.Setup.OptionGuides.All.SelectMany(g => g.Options).All(o => typeof(CrSettings).GetProperty(o.Property) != null), true);
             Logic.Setup.OptionGuide diagnostics = Logic.Setup.OptionGuides.Diagnostics;
             Logic.Setup.OptionSession theme = Logic.Setup.OptionGuideFlow.Start(diagnostics, UI.SetupWizard.ReadOptions(c, diagnostics));

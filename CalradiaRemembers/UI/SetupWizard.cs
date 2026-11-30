@@ -274,14 +274,15 @@ namespace CalradiaRemembers.UI
                case SetupStepKind.Choice:
                   List<InquiryElement> elements = step.Choices.Select(ch => new InquiryElement(
                      ch.Value, Tr(ch.Label) + (ch.IsCurrent ? " " + Tr(SetupText.CurrentMark) : ""), null, true, ch.Hint == null ? null : Tr(ch.Hint))).ToList();
-                  MBInformationManager.ShowMultiSelectionInquiry(new MultiSelectionInquiryData(
+                  // The wider window of the mod's own (WizardPopupPatch): the explanation stands above the choices.
+                  MBInformationManager.ShowMultiSelectionInquiry(WizardPopupPatch.Mark(new MultiSelectionInquiryData(
                      title, body, elements, true, 1, 1, Tr(SetupText.Next), second,
                      picked =>
                      {
                         if (picked?.FirstOrDefault()?.Identifier is string value) Step(run, () => run.Answer(value));
                         else Show(run);
                      },
-                     _ => secondAction()));
+                     _ => secondAction())));
                   break;
                default:
                   InformationManager.ShowTextInquiry(new TextInquiryData(
