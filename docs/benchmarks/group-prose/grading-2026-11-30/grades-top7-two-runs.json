@@ -1,0 +1,259 @@
+{
+ "grades": {
+  "A": {
+   "subtext": 7,
+   "change": 6,
+   "voices": 7,
+   "consequence": 6,
+   "coherence": 7,
+   "repetition": 6,
+   "engagement": 7,
+   "best_line": "What arrangements did you mean, Captain, when you said today or you make them.",
+   "main_flaw": "Yusra all but disappears after one line, and the stage tics ('does not look toward...') come back over and over.",
+   "coherence_faults": [
+    "Opening paragraph is a copy of a later Hugo line ('Brida. To the wall.') rather than a scene opening"
+   ],
+   "summary": "Garreth gives up the fever a piece at a time under Ermengarde's pressure, the hearth beat softens her, and Hugo's 'Who told you the levies were at Ostican' is a guilty man deflecting. No deal is made, but the pressure keeps climbing and the last beat catches Garreth on his own throwaway threat."
+  },
+  "B": {
+   "subtext": 7,
+   "change": 5,
+   "voices": 6,
+   "consequence": 8,
+   "coherence": 4,
+   "repetition": 6,
+   "engagement": 7,
+   "best_line": "Then let it also name the debts already standing between this house and its servants, so the paper holds the whole sum and not half of it.",
+   "main_flaw": "The treasury reveal mixes up the money: Hugo's private debt becomes 'six hundred of that is already owed to Yusra's house', and Garreth's sum ('nine hundred short of what is already owed') makes no sense.",
+   "coherence_faults": [
+    "six hundred of that is already owed to Yusra's house",
+    "Then you are nine hundred short of what is already owed",
+    "Ermengarde demands 'is there a chest at all' though she knows the treasury herself"
+   ],
+   "summary": "The sealed letter is a good engine, and forcing the castellan to read terms aloud squeezes out the 1500 treasury under real pressure. The payoff is spoiled by mixed-up ledgers and a lady questioning what she already knows."
+  },
+  "C": {
+   "subtext": 6,
+   "change": 4,
+   "voices": 6,
+   "consequence": 6,
+   "coherence": 5,
+   "repetition": 6,
+   "engagement": 6,
+   "best_line": "Pick that up before you go. The women who scrub this floor are not your grooms.",
+   "main_flaw": "The staging keeps contradicting itself: Ermengarde turns toward the stair 'as if the moneylender were already in the room' while Yusra sits at the table, and Hugo is in the yard, at the fire and on the stair in turn.",
+   "coherence_faults": [
+    "She turns her head slowly toward the east-tower stair, as if the moneylender were already in the room",
+    "She does not turn from the window (she was at the table)"
+   ],
+   "summary": "A believable credit deal takes shape (2200-2500 on the rents plus goods), and the 'keep your counsel until we are alone' beat hints at the lovers. Nobody really changes, and the staging muddle weakens it."
+  },
+  "D": {
+   "subtext": 4,
+   "change": 3,
+   "voices": 4,
+   "consequence": 5,
+   "coherence": 3,
+   "repetition": 5,
+   "engagement": 4,
+   "best_line": "My lady, the broth you spoke of, make it thick. Aimery's eaten nothing but gruel three days.",
+   "main_flaw": "The writing is confused: Garreth's lines run several quoted speeches together, there is a muddle of cracked-stone and whole-stone rings, and the 'Three thousand if he dies' offer is never explained.",
+   "coherence_faults": [
+    "Opening is a leaked header: 'What each carries away (day 100...)'",
+    "Three thousand if he dies",
+    "The count's quartermaster feeds them, at a price he'll learn when the Sturgians don't come",
+    "consume grain by the ton"
+   ],
+   "summary": "A deal is made (1500 carried by Hugo, a mare, a remainder) and the ending line has warmth. It is hard to follow, voices blur, and several details go nowhere."
+  },
+  "E": {
+   "subtext": 5,
+   "change": 5,
+   "voices": 6,
+   "consequence": 6,
+   "coherence": 6,
+   "repetition": 5,
+   "engagement": 6,
+   "best_line": "My wardens saw a hooded man, mud to the knee, who gave no name and asked his question of the gate and not the wall, which is a thief's courtesy, or a spy's.",
+   "main_flaw": "Garreth falls from four thousand to three at the first rumour, and 'rider', 'name' and 'tonight' come back in nearly every line.",
+   "coherence_faults": [
+    "it seems God meant her to stay a day longer",
+    "you name Derthert's levies as though they were yours to loose (non sequitur)"
+   ],
+   "summary": "A sound bargaining scene: the fever comes out under pressure, and the lady settles on 1000 now with Yusra as witness, which fits a thin treasury. Hugo's one sly line stands out, but the talk circles the rider without deepening."
+  },
+  "F": {
+   "subtext": 7,
+   "change": 7,
+   "voices": 7,
+   "consequence": 9,
+   "coherence": 6,
+   "repetition": 5,
+   "engagement": 8,
+   "best_line": "My castellan forgets in whose hall he stands, Madam Yusra, and his seal does not answer for the walls of Varnovapol.",
+   "main_flaw": "The props are named over and over ('oak table', 'brazier', 'bronze brooch', 'before dawn'), which makes the prose heavy.",
+   "coherence_faults": [
+    "a camp in November rain (calendar month name)",
+    "come to collect the keep your castellan offered him (Garreth states as fact what the letter only asked)"
+   ],
+   "summary": "The most consequential version: Yusra uses Hugo's letter as leverage on the 600 debt, Ermengarde forces the copy onto the table, and the deal is bound to her dower lands with Derthert's rider at the gate. The secret comes out under real pressure and Ermengarde's cold, practical handling of her lover's betrayal is strong subtext."
+  },
+  "G": {
+   "subtext": 5,
+   "change": 4,
+   "voices": 6,
+   "consequence": 5,
+   "coherence": 4,
+   "repetition": 5,
+   "engagement": 5,
+   "best_line": "I have buried too much these two winters to buy a grave sight unseen.",
+   "main_flaw": "After the deal the scene drifts into Garreth playing a grain merchant in the yard, a deception the lady approves ('play your grain merchant at my gate').",
+   "coherence_faults": [
+    "Hugo, see the captain's men fed below (Garreth came alone)",
+    "we count at dusk (it is already dusk)",
+    "say the word to your count's man that I was a grain merchant"
+   ],
+   "summary": "The 3000 compromise, half now (matching the 1500 she has), is neat, and Yusra's stick-feeding gestures carry subtext. The second half loses the four-person scene to a yard sketch with deception and slips."
+  },
+  "H": {
+   "subtext": 6,
+   "change": 3,
+   "voices": 6,
+   "consequence": 4,
+   "coherence": 5,
+   "repetition": 6,
+   "engagement": 5,
+   "best_line": "Else I am scenery in your play, and we have played together before to neither man's profit.",
+   "main_flaw": "Very short; Ermengarde agrees to 'the price as named' with no talk of the money she lacks, and Garreth walks out.",
+   "coherence_faults": [
+    "Opening paragraph is a copy of Garreth's final line",
+    "Ermengarde accepts 'the price as named' (4000) with no hint of the treasury problem"
+   ],
+   "summary": "Hugo's and Yusra's voices are sharp and the east-tower view line is fine subtext. Too short and too easily settled to build any change."
+  },
+  "I": {
+   "subtext": 8,
+   "change": 5,
+   "voices": 8,
+   "consequence": 5,
+   "coherence": 7,
+   "repetition": 6,
+   "engagement": 7,
+   "best_line": "I gave your son my own blanket two nights ago.",
+   "main_flaw": "It builds suspense around the Ostican rider and stops before he speaks; Garreth names 'three thousand silver, one thousand on paper' three times.",
+   "coherence_faults": [
+    "Opening addresses Ermengarde as 'you'",
+    "falcon on the buckle, later 'the ridge of the crescent'",
+    "calling in a chip he'd rather not have to name"
+   ],
+   "summary": "The best-written tension: Ermengarde's reasoning ('your company is smaller than your price'), Hugo pressing on the open ledger, Yusra exposing Hugo's debt, Garreth's blanket confession. Little is settled, but every line carries something underneath."
+  },
+  "J": {
+   "subtext": 6,
+   "change": 5,
+   "voices": 7,
+   "consequence": 7,
+   "coherence": 7,
+   "repetition": 5,
+   "engagement": 7,
+   "best_line": "A second paper costs nothing in wax if its promise is witnessed on the first, my lady.",
+   "main_flaw": "The same filler comes back again and again, 'with grain as dear in Pravend after this poor harvest' about four times.",
+   "coherence_faults": [
+    "Opening paragraph is a copy of a later Ermengarde line"
+   ],
+   "summary": "The money holds up (strongbox plus a 2500 bond on the winter rents, 1900 paid at once and 600 held for Hugo's debt), and Ermengarde cleverly refuses her seal on Hugo's debt but makes him pledge before witnesses. Hugo's 'who put you up to taking the bridge' deflection and Garreth reporting it to the lady give it bite."
+  },
+  "K": {
+   "subtext": 5,
+   "change": 4,
+   "voices": 6,
+   "consequence": 5,
+   "coherence": 2,
+   "repetition": 4,
+   "engagement": 5,
+   "best_line": "Men who mean a thing simply do it. Men who explain it first want something else believed.",
+   "main_flaw": "The money falls apart: the four-thousand ransom becomes a letter for 'five hundred and forty payable to the captain', which everyone accepts.",
+   "coherence_faults": [
+    "Shall we say the letter names five hundred and forty payable to the captain, and the rest I collect from you at harvest",
+    "Five hundred and forty to the captain's hand, and the rest at harvest, as you named it",
+    "Garreth speaks twice in a row with near-identical 'Whatever the whisper was' openings"
+   ],
+   "summary": "Ermengarde's questioning and Hugo's 'who paid your men' are good. The central deal makes no sense and the ending repeats itself."
+  },
+  "L": {
+   "subtext": 6,
+   "change": 4,
+   "voices": 6,
+   "consequence": 5,
+   "coherence": 5,
+   "repetition": 5,
+   "engagement": 6,
+   "best_line": "a lady who plans letters to Ostican before her son is ransomed is planning for more than one ending.",
+   "main_flaw": "Point of view slips into Hugo's first person ('I keep my eyes on Garreth'), and Ermengarde's settled noon counting is redone as prime a few lines later.",
+   "coherence_faults": [
+    "Opening paragraph is a copy of a later Garreth line",
+    "I keep my eyes on Garreth (first person)",
+    "short by a farthing",
+    "weigh that while you feed your prisoner"
+   ],
+   "summary": "Yusra publicly calling in Hugo's dowry debt and Ermengarde's midnight summons to Yusra give it undercurrents. Garreth's suspicion of the lady at the end is a fresh turn, but the middle repeats terms."
+  },
+  "M": {
+   "subtext": 3,
+   "change": 2,
+   "voices": 2,
+   "consequence": 3,
+   "coherence": 6,
+   "repetition": 4,
+   "engagement": 3,
+   "best_line": "I will not pay four thousand denars on a sword and a fever I cannot see.",
+   "main_flaw": "Thin to the point of a sketch: Hugo and Yusra never speak, Garreth talks in five short lines to a silent lady, and 'The fever worsens each night' is said flat out.",
+   "coherence_faults": [
+    "Opening is a leaked header: 'What each carries away (day 100...)'"
+   ],
+   "summary": "Clean but bare; the bargaining moves from 4000 to 3000 with no resistance. Only two of the four people are on the page."
+  },
+  "N": {
+   "subtext": 5,
+   "change": 4,
+   "voices": 4,
+   "consequence": 4,
+   "coherence": 4,
+   "repetition": 6,
+   "engagement": 4,
+   "best_line": "If the fever is real, Captain, you need a physician more than you need better terms.",
+   "main_flaw": "Ermengarde states a falsehood to test him ('a second son with no title of his own'), a flat lie by an NPC about her heir.",
+   "coherence_faults": [
+    "Four thousand is steep for a second son with no title of his own",
+    "Opening paragraph is a copy of a later Hugo line",
+    "Two hundred denars now, on account (odd lowball)"
+   ],
+   "summary": "Short, tidy exchanges and one good lovers' glance ('wait in the passage'). Yusra is a prop, and the trap is built on a lie."
+  }
+ },
+ "key": {
+  "A": "2026-11-30_z-ai_glm-5.2_off.md",
+  "B": "2026-11-30_deepseek_deepseek-v4-pro-0813_off.md",
+  "C": "2026-11-30_deepseek_deepseek-v4-pro-0813_off_run2.md",
+  "D": "2026-11-30_moonshotai_kimi-k2.6_off_run2.md",
+  "E": "2026-11-30_z-ai_glm-5.3-flash_off_run2.md",
+  "F": "2026-11-30_google_gemini-4-argon_off_run2.md",
+  "G": "2026-11-30_z-ai_glm-5.3_off_run2.md",
+  "H": "2026-11-30_moonshotai_kimi-k2.6_off.md",
+  "I": "2026-11-30_z-ai_glm-5.2_off_run2.md",
+  "J": "2026-11-30_google_gemini-4-argon_off.md",
+  "K": "2026-11-30_z-ai_glm-5.3_off.md",
+  "L": "2026-11-30_z-ai_glm-5.3-flash_off.md",
+  "M": "2026-11-30_anthropic_claude-sonnet-4.5_off.md",
+  "N": "2026-11-30_anthropic_claude-sonnet-4.5_off_run2.md"
+ },
+ "docked_coherence_restored": [
+  "A",
+  "D",
+  "H",
+  "J",
+  "L",
+  "M",
+  "N"
+ ]
+}

@@ -19,17 +19,85 @@ the results table and every transcript.
 - It is the test-side simulator, not the game: its prompts are hand-written copies, not the mod's `PromptBuilder`.
   The numbers rank models against each other on one scene; they are not what a game session costs.
 
-## Results
+## Results of 30/11/2026 (mod 791c78f, all reasoning off; about $6.70 spent on OpenRouter)
 
-Grades are 0 to 10, graded blind side by side by Claude Opus. They are comparable only within one grading: when a model
-is added, the whole set is graded again and this table is replaced, not appended to.
-**Pertinence** = coherence (keeps to the sheets, the record and what was said; answers the line in front of it; keeps
-secrets without lying). **Quality** = the mean of subtext, change, voices, consequence, repetition (10 = none) and
-engagement. Cost is the prose model's own (lines + dramaturge), per ten-beat scene; the fixed part (about $0.12) and the
-Grok fallback are given apart. Wait = seconds before each NPC line, judge and inner lives included.
+Grades are 0 to 10, graded blind side by side by Claude Opus (fresh agent, model names stripped by
+`Tools/GroupBench/anonymize.py`, brief `Tools/GroupBench/grader-brief.md`). They compare only within one grading: when a
+model is added, grade the whole set again and replace these tables.
+**Pertinence** = coherence (keeps to the sheets and to what was said; answers the line in front of it; keeps secrets
+without lying; no money nonsense, no modern words). **Quality** = mean of subtext, change, voices, consequence,
+repetition (10 = none) and engagement. **Overall** = (6 x Quality + Pertinence) / 7. Prose $ = the model's own lines,
+dramaturge and composer, per ten-beat scene (the fixed roles add about $0.05 to $0.12). Wait = seconds before each NPC
+line, fixed judge and inner lives included. **Intro refused** = how many of the three composed openings the game's checker
+rejected (the model invented a fact or showed a secret): in the game, a refused opening falls back to the plain one.
 
-| Model (reasoning) | Pertinence | Quality | Prose $/scene | Grok lines ($) | Wait mean / max (s) | Runs |
-|---|---|---|---|---|---|---|
-| DeepSeek V4.1 Flash (off) | not graded yet | not graded yet | 0.017 | 0 ($0) | 5.4 / 9.1 | 1 |
+### First grading: all 25, one scene each
 
-Transcripts: `transcripts/<date>_<model>_<reasoning>.md` (the simulator's own output, unchanged).
+| # | Model | Pertinence | Quality | Overall | Prose $/scene | $ per 1000 lines | Wait mean / max (s) | Intro refused | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | GLM 5.2 | 8 | 7.3 | 7.4 | 0.082 | 2.3 | 6.3 / 10.1 | 1/3 |  |
+| 2 | Gemini 4 Argon | 7 | 7.3 | 7.3 | 0.377 | 9.7 | 10.3 / 17.0 | 3/3 |  |
+| 3 | DeepSeek V4 Pro 0813 | 6 | 7.3 | 7.1 | 0.068 | 1.8 | 6.7 / 9.9 | 0/3 |  |
+| 4 | GLM 5.3 Flash | 6 | 7.0 | 6.9 | 0.015 | 0.5 | 7.8 / 19.8 | 1/3 |  |
+| 5 | GLM 5.3 | 5 | 7.2 | 6.9 | 0.071 | 2.2 | 7.8 / 16.7 | 0/3 |  |
+| 6 | Kimi K2.6 | 7 | 6.5 | 6.6 | 0.044 | 2.4 | 11.6 / 17.1 | 1/3 | scene emptied at beat 5 |
+| 7 | DeepSeek V4.1 Flash 1017 | 6 | 6.3 | 6.3 | 0.015 | 0.4 | 6.7 / 13.7 | 0/3 |  |
+| 8 | MiniMax M3 | 4 | 6.5 | 6.1 | 0.041 | 1.1 | 6.0 / 10.1 | 1/3 |  |
+| 9 | DeepSeek V4.1 Flash (ref.) | 8 | 5.7 | 6.0 | 0.017 | 0.6 | 5.4 / 9.1 | 1/3 |  |
+| 10 | Gemini 3.8 Flash | 6 | 6.0 | 6.0 | 0.093 | 3.1 | 8.7 / 17.1 | 0/3 | scene emptied at beat 9 |
+| 11 | MiMo V2.6 Pro | 4 | 6.2 | 5.9 | 0.048 | 1.6 | 7.2 / 12.5 | 1/3 |  |
+| 12 | Kimi K3 | 5 | 6.0 | 5.9 | 0.433 | 10.1 | 7.0 / 16.7 | 0/3 |  |
+| 13 | MiMo V2.6 Flash | 5 | 5.7 | 5.6 | 0.015 | 0.5 | 6.7 / 12.8 | 0/3 |  |
+| 14 | Claude Haiku 5.5 | 7 | 5.2 | 5.4 | 0.023 | 0.7 | 5.9 / 13.4 | 2/3 |  |
+| 15 | MiniMax M2.7 | 4 | 5.0 | 4.9 | 0.117 | 3.1 | 7.4 / 10.2 | 0/3 |  |
+| 16 | MiniMax M3.1 Flash | 4 | 4.8 | 4.7 | 0.019 | 0.6 | 6.8 / 14.7 | 1/3 |  |
+| 17 | Hy4 Flash | 5 | 4.5 | 4.6 | 0.010 | 0.3 | 9.4 / 19.0 | 0/3 |  |
+| 18 | Gemini 3 Flash Preview | 5 | 4.3 | 4.4 | 0.079 | 2.4 | 6.9 / 14.8 | 3/3 |  |
+| 19 | Hy4 | 5 | 4.0 | 4.1 | 0.107 | 3.1 | 7.4 / 11.0 | 0/3 |  |
+| 20 | GPT-6 Luna | 3 | 3.3 | 3.3 | 0.017 | 0.5 | 5.0 / 7.6 | 0/3 |  |
+| 21 | Claude Sonnet 4.5 | 6 | 2.8 | 3.3 | 0.256 | 12.2 | 5.3 / 6.2 | 1/3 |  |
+| 22 | Cydonia 24B v4.1 | 2 | 3.2 | 3.0 | 0.033 | 1.0 | 7.5 / 14.3 | 1/3 |  |
+| 23 | Hermes 4 405B | 3 | 2.0 | 2.1 | 0.086 | 2.4 | 6.4 / 9.3 | 0/3 |  |
+| 24 | Euryale 70B | 1 | 2.2 | 2.0 | 0.100 | 3.6 | 10.9 / 15.0 | 1/3 | scene emptied at beat 9; 1 line to Grok |
+| 25 | Magnum v4 72B | 0 | 1.0 | 0.9 | 0.750 | 16.7 | 34.9 / 106.0 | 2/3 |  |
+
+### Second grading: the top five and two broken scenes, two scenes each
+
+A fresh grader, the 14 scenes side by side; mean of the two scenes per model. Seven scenes lost a coherence point to a
+bench artifact (the blind copy took the wrong opening line when the composed intro had been refused); the point is
+given back here, and the anonymizer is fixed.
+
+| Model | Pertinence | Quality | Overall | Scene 1 / scene 2 overall |
+|---|---|---|---|---|
+| Gemini 4 Argon | 7.0 | 6.7 | 6.7 | 7.1 / 6.4 |
+| GLM 5.2 | 7.5 | 6.5 | 6.6 | 6.7 / 6.6 |
+| DeepSeek V4 Pro 0813 | 4.5 | 6.1 | 5.9 | 6.1 / 5.6 |
+| GLM 5.3 Flash | 6.0 | 5.4 | 5.5 | 5.6 / 5.4 |
+| Kimi K2.6 | 5.0 | 4.6 | 4.6 | 4.2 / 5.1 |
+| GLM 5.3 | 3.0 | 4.9 | 4.6 | 4.9 / 4.4 |
+| Claude Sonnet 4.5 | 6.0 | 3.7 | 4.0 | 3.4 / 4.6 |
+
+### What the graders saw
+
+- The best scenes surface secrets under pressure (the treasury figure forced out of Hugo, Yusra turning the letter into
+  a lien, the fever given up only when pressed) and let objects carry meaning (the ring, Hugo's keys, the creased bond).
+- Money logic is the commonest pertinence fault: GLM 5.3 settled the 4000 ransom for a "540" letter in BOTH its scenes;
+  DeepSeek V4 Pro booked Hugo's private debt against the castle; GPT-6 Luna had the captor borrow his own ransom.
+- Modern words: "bullets" (Cydonia), "escrow" (Gemini 3.8 Flash), "contract law" (MiniMax M2.7), "farthing" (GLM 5.3 Flash),
+  a weather stamp in degrees (Magnum).
+- Claude Sonnet 4.5 sent Ermengarde and Hugo out to meet a rider in both scenes, leaving Garreth talking to a silent room:
+  the low grade is its own choice, but the bench's handling of departures (the scene goes on while one listener stays
+  silent) makes it look worse than a game would.
+- The roleplay fine-tunes (Magnum, Euryale, Hermes 4, Cydonia) broke the format: speaker labels, inner monologue,
+  lines repeated word for word. Magnum is also the slowest (35 s a line) and the dearest.
+
+### Known limits
+
+- One scene, one simulator (hand-written prompt copies, not the game's PromptBuilder); 25 models graded once, 7 twice.
+- The brief has a flaw: Hugo "burned the steward's letter and sent no answer", yet Yusra "read Hugo's letter to the
+  steward". Same trap for every model; fixing it changes the scene, so a new model added later should be run on the
+  fixed scene together with a re-run of the set it is compared to.
+- Departures: a model may write `leaves:` lines; the scene ends only when nobody is left.
+
+Transcripts: `transcripts/<date>_<model>_<reasoning>[_run2].md`. Run numbers: `runs.tsv`. Grades and keys:
+`grading-2026-11-30/`.

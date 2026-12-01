@@ -16,7 +16,11 @@ import sys
 
 
 def blind(text: str) -> str:
-    setting = next((l for l in text.splitlines() if l.startswith("*") and l.endswith("*") and len(l) > 40), "")
+    # The setting is the first italic line after the header (Render writes it right after the cast line). Searching the whole
+    # file for any italic line picked a debug heading or a later line when the composed opening had been refused (30/11/2026,
+    # the second grading docked seven versions for an "opening" that was the tool's, not the writer's).
+    lines = text.split("## The scene", 1)[0].splitlines()
+    setting = next((l for l in lines if l.startswith("*") and l.endswith("*") and not l.startswith("**")), "")
     scene = text.split("## The scene", 1)[1] if "## The scene" in text else text
     scene = scene.split("## Why each turn", 1)[0]
     scene = scene.replace(" [NSFW model]", "")
