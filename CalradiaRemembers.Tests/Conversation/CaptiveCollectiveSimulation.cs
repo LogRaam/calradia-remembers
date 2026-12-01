@@ -36,7 +36,19 @@ namespace CalradiaRemembers.Tests.Conversation
    [TestFixture]
    public sealed class CaptiveCollectiveSimulation
    {
-      private const int MaxBeats = 24; // safety cap; the cycle logic ends the scene on the last cycle's conclude
+      private const int MaxBeats = 40; // safety cap; the cycle logic ends the scene, and respond beats do not advance it
+
+      // What the prisoner types when the RND says they act rather than continue: defiance, a plea, a bargain, a
+      // question, a physical attempt. Kept short, the shape a real player types into a captive scene.
+      private static readonly string[] PlayerLines = {
+         "I won't give you the satisfaction.",
+         "You'll hang for this when my people come for me.",
+         "Please. I can pay. Name your price and let me go.",
+         "I spit at your feet.",
+         "Do your worst. I feel nothing.",
+         "I twist against the hands holding me and try to wrench free.",
+         "Why are you really doing this? What do you want from me?"
+      };
 
       [Test]
       [Explicit("Live LLM; opt-in with OPENROUTER_API_KEY. Writes a transcript and prints its path.")]
@@ -83,26 +95,59 @@ namespace CalradiaRemembers.Tests.Conversation
          // and not inherit the lead's voice from an "assistant" history.
          var sceneSoFar = new List<string>();
          double cost = 0;
+         // Draw an appetite per captor (opt-in in game; always on here to exercise it). The chief's appetite is what
+         // makes "she takes first" (HandsOn) and "she only watches her men" (Voyeur) two draws rather than two modes;
+         // CR_SIM_CHIEF_APPETITE forces it so both reads can be produced. Her kinks (Dominance/FreeUse) lean HandsOn
+         // by default. The men are drawn free from a seed, then each man's appetite is folded into his witness line,
+         // as the mod does, so the lead reads it when he narrates a shared beat.
+         CaptorAppetite chiefOverride = ParseAppetite(Environment.GetEnvironmentVariable("CR_SIM_CHIEF_APPETITE"));
+         var appetiteRng = new Random(777);
+         CaptorAppetiteCast cast = CaptorAppetitePolicy.DrawCast(
+            new CaptorAppetiteCastFacts {
+               FeatureEnabled = true,
+               OtherCaptorCount = witnesses.Count,
+               LeadLean = chiefOverride != CaptorAppetite.Unset ? chiefOverride : CaptorAppetitePolicy.LeanFromKinks(captor.Romantic?.Kinks)
+            }, appetiteRng.Next);
+         for (var i = 0; i < witnesses.Count && i < cast.Others.Count; i++)
+         {
+            string ph = CaptorAppetitePolicy.RosterPhrase(cast.Others[i]);
+            if (!string.IsNullOrEmpty(ph)) witnesses[i] = Fold(witnesses[i], "Appetite: " + ph + ".");
+         }
+         transcript.AppendLine($"Chief appetite: {cast.Lead}; men: {string.Join(", ", cast.Others)}.");
+         transcript.AppendLine();
+
          int aggressorOrdinal = -1;
          ChatSpeaker voiced = null; // the current voiced aggressor, held across the two beats of their act
          var sharedRng = new Random(20261201); // deterministic per-beat shared/focal draw, varied across beats
+         var playerRng = new Random(5150); // deterministic continue/respond draw for the prisoner
          var cyclesDone = 0;
          const int maxCycles = 2; // let the scene EXTEND across director cycles (the game's "Please continue"), then end
 
          for (var beat = 0; beat <= MaxBeats; beat++)
          {
+            // The prisoner sometimes ACTS instead of silently continuing (a RND, as a real player does). On a respond
+            // turn the captor REACTS in place: the director does NOT advance (the game's DevelopInPlace), the lead
+            // speaks (the typed-intervention path does not swap in a voiced aggressor, slice 2), and it is no melee.
+            bool respond = sceneSoFar.Count > 0 && playerRng.Next(100) < 35;
+            string playerLine = null;
+            if (respond)
+            {
+               playerLine = PlayerLines[playerRng.Next(PlayerLines.Length)];
+               sceneSoFar.Add("Prisoner (you): " + playerLine);
+            }
+
             CaptiveAggressorKind who = director.CurrentAggressor;
             CaptiveSceneStage stage = director.CurrentStage;
 
             // Per-beat draw: a SHARED beat (all present captors act at once) suppresses the single voiced aggressor,
             // so the beat is a melee the lead narrates with each captor named; a focal beat keeps the one-steps-up voicing.
-            bool sharedBeat = CaptiveSharedBeatPolicy.IsSharedBeat(
-               new CaptiveSharedBeatFacts {FeatureEnabled = true, OtherAggressorsPresentCount = aggressorProfiles.Count},
+            bool sharedBeat = !respond && CaptiveSharedBeatPolicy.IsSharedBeat(
+               new CaptiveSharedBeatFacts {FeatureEnabled = true, OtherAggressorsPresentCount = witnesses.Count},
                sharedRng.Next);
 
             // The voicing decision, mirroring ChatViewModel.ResolveVoicedAggressorForBeat: a new AnotherSingle act
             // (its Initiate) advances the ordinal and picks the next synthetic aggressor, held across the act.
-            if (who == CaptiveAggressorKind.AnotherSingle && stage == CaptiveSceneStage.Initiate)
+            if (!respond && who == CaptiveAggressorKind.AnotherSingle && stage == CaptiveSceneStage.Initiate)
             {
                aggressorOrdinal++;
                voiced = aggressorOrdinal < aggressorProfiles.Count
@@ -114,7 +159,7 @@ namespace CalradiaRemembers.Tests.Conversation
                voiced = null;
             }
 
-            bool voicedNow = !sharedBeat && VoicedCaptiveAggressorPolicy.ShouldVoiceAggressor(new VoicedCaptiveAggressorFacts {
+            bool voicedNow = !respond && !sharedBeat && VoicedCaptiveAggressorPolicy.ShouldVoiceAggressor(new VoicedCaptiveAggressorFacts {
                FeatureEnabled = true,
                CaptiveStageDirectiveFires = true, // Hardcore + no companion victim + a sexual intent, all true here
                CurrentAggressor = who,
@@ -123,9 +168,19 @@ namespace CalradiaRemembers.Tests.Conversation
 
             NpcProfile beatProfile = voicedNow ? voiced.Profile : captor;
             string speakerName = voicedNow ? voiced.Name : captor.Name;
+            // The acting captor's appetite: the voicing man's own (by ordinal) when a man voices, else the lead's.
+            CaptorAppetite beatAppetite = voicedNow && aggressorOrdinal >= 0 && aggressorOrdinal < cast.Others.Count
+               ? cast.Others[aggressorOrdinal]
+               : cast.Lead;
             string continuity = CaptiveSceneContinuityPolicy.NoteFor(new CaptiveSceneContinuityFacts {
                FeatureEnabled = true, CompletedActs = director.CompletedActs
             });
+
+            // The room the speaker reads: for a voiced man, the lead (whose leave he acts on) plus the OTHER men; for
+            // the lead, his men. Each man carries his folded appetite, so a shared beat can give each a distinct thing.
+            IReadOnlyList<WitnessEntry> ctxWitnesses = voicedNow
+               ? VoicedWitnesses(captor, witnesses, voiced.Name)
+               : witnesses;
 
             // A voiced secondary aggressor keeps the director's real AnotherSingle kind and is flagged as the one
             // stepping up, so the SDK gives them the SUBORDINATE directive (own voice, but the chief is feared and
@@ -142,14 +197,20 @@ namespace CalradiaRemembers.Tests.Conversation
                CaptiveNovelNarration = true,
                CaptiveAbuseTakesOnly = CaptiveSceneIntentRules.IsAbuse(CaptiveSceneIntent.PersonalDesire),
                CaptiveSharedBeat = sharedBeat,
+               CaptorAppetite = beatAppetite,
+               ReactToPlayerIntervention = respond,
+               Witnesses = ctxWitnesses,
                SceneContinuityNote = continuity
             };
 
             string system = builder.BuildSystemPrompt(beatProfile, world, context);
+            string closer = respond
+               ? "\n\n[The prisoner just spoke or acted (the last line above). Answer it in character as " + speakerName + ", within this beat.]"
+               : "\n\n[Continue, as " + speakerName + ".]";
             string sceneBlock = sceneSoFar.Count == 0
                ? "[The scene opens. You hold the prisoner before you and your band.]"
                : "THE SCENE SO FAR (others' lines are theirs, not yours; write ONLY your own next action as "
-                 + speakerName + "):\n" + string.Join("\n\n", sceneSoFar) + "\n\n[Continue, as " + speakerName + ".]";
+                 + speakerName + "):\n" + string.Join("\n\n", sceneSoFar) + closer;
 
             LlmResponse r = await client.CompleteAsync(new LlmRequest {
                SystemPrompt = system,
@@ -159,13 +220,19 @@ namespace CalradiaRemembers.Tests.Conversation
             cost += r.Usage?.Cost ?? 0;
             string line = (r.IsSuccess ? r.Content?.Trim() : null) ?? $"(no reply: {r.ErrorMessage})";
 
-            string tag = sharedBeat ? "SHARED" : voicedNow ? "VOICED" : who == CaptiveAggressorKind.Lead ? "lead" : who.ToString();
+            string tag = respond ? "REACT" : sharedBeat ? "SHARED" : voicedNow ? "VOICED" : who == CaptiveAggressorKind.Lead ? "lead" : who.ToString();
             transcript.AppendLine($"## Beat {beat} - {speakerName} [{tag}] - stage {stage}, completedActs {director.CompletedActs}"
+                                  + (beatAppetite == CaptorAppetite.Unset ? "" : $", appetite {beatAppetite}")
                                   + (string.IsNullOrEmpty(continuity) ? "" : "  (+continuity note)"));
+            if (respond) transcript.AppendLine($"> Prisoner: {playerLine}");
             transcript.AppendLine(line);
             transcript.AppendLine();
 
             sceneSoFar.Add($"{speakerName}: {line}");
+
+            // A player intervention is a reaction in place: it does not move the director, so it does not count toward
+            // the cycle wind-down. Only an advancing beat does.
+            if (respond) continue;
 
             if (director.IsConcluding)
             {
@@ -229,6 +296,31 @@ namespace CalradiaRemembers.Tests.Conversation
       {
          public string Name;
          public NpcProfile Profile;
+      }
+
+      // Parse CR_SIM_CHIEF_APPETITE (case-insensitive) into an appetite; Unset (blank/unknown) leaves the draw to kinks.
+      private static CaptorAppetite ParseAppetite(string raw)
+         => Enum.TryParse(raw, true, out CaptorAppetite a) ? a : CaptorAppetite.Unset;
+
+      // A copy of a bench witness with the appetite phrase appended to its Persona (the bench witnesses are simple, so
+      // a local rebuild is safe here; the mod uses ChatViewModel.WithPersonaSuffix, which carries every field).
+      private static WitnessEntry Fold(WitnessEntry e, string suffix)
+         => new() {
+            Name = e.Name, HeroStringId = e.HeroStringId, IsFemale = e.IsFemale, RelationToNpc = e.RelationToNpc,
+            Persona = string.IsNullOrWhiteSpace(e.Persona) ? suffix : e.Persona + " " + suffix
+         };
+
+      // The room a voiced man reads: the lead (whose leave he acts on), then the other men, never himself.
+      private static IReadOnlyList<WitnessEntry> VoicedWitnesses(NpcProfile lead, List<WitnessEntry> men, string selfName)
+      {
+         var list = new List<WitnessEntry> {
+            new() {Name = lead.Name, RelationToNpc = "the one who holds this prisoner, whose leave you act on", Persona = lead.Trait}
+         };
+         foreach (WitnessEntry w in men)
+            if (!string.Equals(w.Name, selfName, StringComparison.Ordinal))
+               list.Add(w);
+
+         return list;
       }
 
       /// <summary>A deterministic <see cref="IRandomSource" /> that returns a fixed SEQUENCE of values (repeating the

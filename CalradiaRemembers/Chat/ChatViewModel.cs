@@ -201,6 +201,9 @@ namespace CalradiaRemembers.Chat
       private bool _awaitingOpener; // true while an NPC-led OPENER is generating (captive/audience) — hide the input
 
       private int _captiveBeatCount;
+      // The appetite drawn for each captor at scene start (opt-in): the lead's shapes "takes first" vs "only
+      // watches", each man's shapes his own beat and his line in the roster. Null/Unset when the switch is off.
+      private Logic.Captivity.CaptorAppetiteCast _captiveCast;
       private CaptiveSceneIntent _captiveEncounterIntent;
       private bool _captiveEncounterIsBandit; // captor is a faceless brigand, not a lord
       private bool _captiveEncounterIsCollective;
@@ -1388,6 +1391,7 @@ namespace CalradiaRemembers.Chat
          _voicedAggressorSpeaker = null;
 
          AssignBanditWitnessPortraits(captorIsBandit);
+         DrawCaptorAppetites();
 
          // Start the harm tracker fresh: a guaranteed body toll lands at scene close for a
          // forced sexual scene only if the captor's own narration never wounded the player.

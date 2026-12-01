@@ -7,8 +7,8 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 707 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1869 types in 63 namespaces, 14 without a summary
-- **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 307 types in 17 namespaces, 9 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1872 types in 63 namespaces, 14 without a summary
+- **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 308 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
 
@@ -2010,7 +2010,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SkirmishMemoryText` | public static class | Pure: the folded "small fights" memory a companion keeps of the skirmishes shared with the player. |
 | `TalliedFoe` | public class | One foe a hero put out of the fight, with the campaign's verdict on them afterwards. |
 
-### CalradiaRemembers.Logic.Captivity (39)
+### CalradiaRemembers.Logic.Captivity (42)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2035,6 +2035,9 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `CaptiveSharedBeatPolicy` | public static class | Draws, per beat, whether the present captors act TOGETHER (shared) or one leads alone (focal). |
 | `CaptiveTerm` | public enum | A term a captive may put on the table for her freedom. |
 | `CaptivityRansomPolicy` | public static class | Whether the game's own ransom offer reaches the player. |
+| `CaptorAppetiteCast` | public class | The appetite drawn for each captor in the scene. |
+| `CaptorAppetiteCastFacts` | public class | What the caller knows about a captive scene's cast, to draw a coherent set of appetites. |
+| `CaptorAppetitePolicy` | public static class | Draws a coherent set of captor appetites for a captive scene (see the file header for WHY). |
 | `CaptorAudienceFacts` | public class | Who holds the player, and how things stand between them. |
 | `CaptorAudiencePolicy` | public static class | When a captor sends for the player, and what he wants of the talk. |
 | `CaptorOathTaken` | public class | An oath a captive takes to a captor's realm: the captor, the realm, its name, and the day. |
@@ -3436,7 +3439,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `MemoryRecall` | public static class | Which memories carry a short code, and which of them a character has already discussed with the player. |
 | `SharedRecall` | public class | What a character may be shown to REMEMBER in front of others: their own memories, minus anything held in confidence, folded to a bounded recall. |
 
-### NpcMemoryService.Core.Models (91)
+### NpcMemoryService.Core.Models (92)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -3446,6 +3449,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `CaptiveSceneIntent` | public enum | The captor's intent in a captive encounter. |
 | `CaptiveSceneIntentRules` | public static class | What KIND of scene a captive intent opens, as distinct from the fact of captivity. |
 | `CaptiveSceneStage` | public enum | The dramatic beats of a captive scene, walked by the host's scene director. |
+| `CaptorAppetite` | public enum | What a captor WANTS from a captive scene, shaping how (and whether) they act. |
 | `ChatSession` | public class | Holds the in-progress conversation history for a single dialogue session. |
 | `CommonsKnowledge` | public class | Settlement-level knowledge injected into a commoner's slim system prompt. |
 | `CompanionAudienceReason` | public enum | Why one of the player's own companions asked for a private audience (the popup's "Let us speak of it" opened a real conversation). |

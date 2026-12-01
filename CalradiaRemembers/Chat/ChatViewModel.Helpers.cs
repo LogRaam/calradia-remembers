@@ -306,6 +306,84 @@ namespace CalradiaRemembers.Chat
             },
             max => MBRandomSource.Instance.Next(max));
 
+      /// <summary>The captor's MEN who can take a turn: the synthetic (heroless) aggressors, never the bound victim.</summary>
+      private List<WitnessEntry> AggressorMen()
+         => _witnesses.Where(w => w != null && !w.IsCaptiveVictim && string.IsNullOrEmpty(w.HeroStringId)).ToList();
+
+      /// <summary>
+      ///   Draws, ONCE at scene start, an appetite for the lead and each man (Gabriel 01/12/2026, "enrichir chaque
+      ///   NPC [...] un caractere propre qui influencera leurs actions"). The lead's kinks lean the draw; the men are
+      ///   drawn free (a faceless brigand has no kinks). Drawn jointly so the cast is coherent (the lead leads, at
+      ///   most one voyeur, someone always acts). It survives a "Please continue" director restart on purpose: it is
+      ///   the same people. Then each man's appetite is folded into his witness line so the lead can narrate a shared
+      ///   beat with each man doing his own thing. Opt-in; with the switch off every captor is Unset and nothing changes.
+      /// </summary>
+      private void DrawCaptorAppetites()
+      {
+         _captiveCast = CaptorAppetitePolicy.DrawCast(
+            new CaptorAppetiteCastFacts {
+               FeatureEnabled = ModSettings.VoicedCaptiveAggressors,
+               OtherCaptorCount = AggressorMen().Count,
+               LeadLean = CaptorAppetitePolicy.LeanFromKinks(_captiveEncounterProfile?.Romantic?.Kinks)
+            },
+            max => MBRandomSource.Instance.Next(max));
+
+         ApplyCaptorAppetitesToWitnesses();
+      }
+
+      /// <summary>Folds each man's drawn appetite into his witness Persona, so the lead who narrates a shared beat reads it.</summary>
+      private void ApplyCaptorAppetitesToWitnesses()
+      {
+         if (_captiveCast?.Others == null || _captiveCast.Others.Count == 0) return;
+
+         List<WitnessEntry> men = AggressorMen();
+         for (var i = 0; i < men.Count && i < _captiveCast.Others.Count; i++)
+         {
+            string phrase = CaptorAppetitePolicy.RosterPhrase(_captiveCast.Others[i]);
+            if (string.IsNullOrEmpty(phrase)) continue;
+
+            int idx = _witnesses.IndexOf(men[i]);
+            if (idx >= 0) _witnesses[idx] = WithPersonaSuffix(men[i], "Appetite: " + phrase + ".");
+         }
+      }
+
+      /// <summary>
+      ///   The acting captor's appetite for this beat: the voicing man's own (by his act ordinal) when a man voices,
+      ///   otherwise the lead's (a lead beat or a shared beat the lead narrates). Unset with the switch off.
+      /// </summary>
+      private CaptorAppetite CaptorAppetiteForBeat(ChatSpeaker voiceSpeaker)
+      {
+         if (!ModSettings.VoicedCaptiveAggressors || _captiveCast == null) return CaptorAppetite.Unset;
+
+         if (voiceSpeaker != null && _captiveCast.Others != null
+             && _voicedAggressorActOrdinal >= 0 && _voicedAggressorActOrdinal < _captiveCast.Others.Count)
+            return _captiveCast.Others[_voicedAggressorActOrdinal];
+
+         return _captiveCast.Lead;
+      }
+
+      /// <summary>A copy of <paramref name="e" /> with <paramref name="suffix" /> appended to its Persona. Every field
+      /// must be carried or it is silently dropped (cf. <see cref="WithWitnessMemory" />, where Gear once was).</summary>
+      private static WitnessEntry WithPersonaSuffix(WitnessEntry e, string suffix)
+      {
+         string persona = string.IsNullOrWhiteSpace(e.Persona) ? suffix : e.Persona + " " + suffix;
+
+         return new WitnessEntry {
+            Name = e.Name,
+            RelationToNpc = e.RelationToNpc,
+            Standing = e.Standing,
+            IsPlayerCompanion = e.IsPlayerCompanion,
+            IsFemale = e.IsFemale,
+            IsCaptiveVictim = e.IsCaptiveVictim,
+            IsBroughtCaptive = e.IsBroughtCaptive,
+            HeroStringId = e.HeroStringId,
+            Persona = persona,
+            PresenceStatus = e.PresenceStatus,
+            Memory = e.Memory,
+            Gear = e.Gear
+         };
+      }
+
       /// <summary>
       ///   Tells the speaker of the turn who each person present is to them: kin and rank (fearente, Nexus, 29/10/2026).
       ///   Last, so every copy made before it cannot drop it, and from the speaker's own side of the room.

@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-863 rules read 632 facts.
+865 rules read 632 facts.
 
 ## Facts read by more than one rule
 
@@ -173,6 +173,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `PartyBelongedToAsPrisoner.MobileParty` (4) | `CaptiveEncounterPolicy.BanditCollectiveParticipantCap`, `CaptiveEncounterPolicy.BanditWitnessCount`, `CaptiveEncounterPolicy.ShouldBanditSceneBeCollective`, `CompanionScenePolicy.ShouldTargetCompanion` |
 | `PlayerEncounter.InsideSettlement` (4) | `DuelStagingSupport.CanHoldATownDuel`, `DuelVenuePolicy.Choose`, `LandfallFacts`, `MapEncounterCloseFacts` |
 | `Provider.SelectedValue` (4) | `ProviderRolePolicy.ParseKind`, `ProviderRolePolicy.ResolveRoleKind`, `ReasoningWirePolicy.UsesEffortString`, `RoleSettings` |
+| `Romantic.Kinks` (4) | `CaptiveEncounterPolicy.EncounterProbability`, `CaptiveEncounterPolicy.SelectIntent`, `CaptorAppetiteCastFacts`, `CaptorAppetitePolicy.LeanFromKinks` |
 | `StringComparer.OrdinalIgnoreCase` (4) | `MentionCandidate`, `RealmFaceFacts`, `SpeakerNamesakePolicy.IsMerelyANamesake`, `WomenInRanksTable` |
 | `Target.IsFemale` (4) | `KillAttemptPolicy.FallbackNarration`, `KillAttemptPolicy.NarratorTask`, `KillAttemptPolicy.ReactionHint`, `KillNarrationFacts` |
 | `Vec2.Distance` (4) | `AssemblyDistanceTiers.Of`, `AssemblyInvitationFacts`, `CourierStuckPolicy.HasMoved`, `GeographyDescriber.Bearing` |
@@ -218,6 +219,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `MobileParty.Position` (3) | `AuthoredQuestPrompt.Narrator`, `CouncilSceneImagePolicy.Resolve`, `SceneSurroundingsFacts` |
 | `ModSettings.AllowKillingCharacters` (3) | `KillAttemptResult`, `ViolencePolicy.IsPermitted`, `ViolencePolicy.Resolve` |
 | `ModSettings.CompanionAudienceCadence` (3) | `CompanionAudiencePacingRules.CooldownDays`, `CompanionAudiencePacingRules.DailyChancePercent`, `CompanionAudiencePacingRules.IsOff` |
+| `ModSettings.VoicedCaptiveAggressors` (3) | `CaptiveSceneContinuityFacts`, `CaptiveSharedBeatFacts`, `CaptorAppetiteCastFacts` |
 | `ModSettings.WarLevyScale` (3) | `StandingAim`, `SummonsFacts`, `WarLevyFacts` |
 | `ModSettings.YourDescriptionReplaces` (3) | `AppearanceComposer.Compose`, `AppearanceComposer.WithOutsideLines`, `CharacterTextComposer.Append` |
 | `Mother.IsDead` (3) | `MattersMostFacts`, `MattersMostPolicy.Resolve`, `MattersMostPolicy.StillKnown` |
@@ -336,7 +338,6 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `ModSettings.NsfwReasoningEffort` (2) | `OnOffReasoningPolicy.ForModel`, `RoleSettings` |
 | `ModSettings.ReasoningEffort` (2) | `OnOffReasoningPolicy.ForModel`, `RoleSettings` |
 | `ModSettings.SelfEsteemClimb` (2) | `SelfEsteemClimb`, `SelfEsteemPolicy.Record` |
-| `ModSettings.VoicedCaptiveAggressors` (2) | `CaptiveSceneContinuityFacts`, `CaptiveSharedBeatFacts` |
 | `ModSettings.WarDutyWindowDays` (2) | `WarDutyLive`, `WarDutyPolicy.Decide` |
 | `ModSettings.WorldInitiative` (2) | `InitiativeGrant`, `WorldInitiativePolicy.Decide` |
 | `Models.MapDistanceModel` (2) | `CourierGateFacts`, `EscortCostPolicy.EscortPremium` |
@@ -357,7 +358,6 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `Romance.GetCourtedHeroInOtherClan` (2) | `LeaveHouseFacts`, `LeaveHouseForRulerPolicy.WhyNot` |
 | `Romantic.AttractionToPlayer` (2) | `LoveAffinityFacts`, `LoveConfessionLetterPolicy.IsStillHeartfelt` |
 | `Romantic.IsSecretLover` (2) | `SecretAffectionFacts`, `SecretBondEligibility.IsEligible` |
-| `Romantic.Kinks` (2) | `CaptiveEncounterPolicy.EncounterProbability`, `CaptiveEncounterPolicy.SelectIntent` |
 | `Romantic.LoverKnownToPlayer` (2) | `AffairDiscoveryPolicy.IsDiscovered`, `MattersMostPageFacts` |
 | `Scan.Strength` (2) | `AudienceCandidate`, `TravellingAudiencePolicy.Choose` |
 | `Sender.Name` (2) | `LetterWaitNotice.Opening`, `LetterWaitNotice.Reminder` |
@@ -487,6 +487,8 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `CaptiveOfferFacts`: `AgeModel.HeroComesOfAge`, `Clan.Kingdom`, `Clan.Leader`, `Hero.Age`, `Hero.Clan`, `Hero.GetTraitLevel`, `Hero.Gold`, `Hero.IsFemale`, `Kingdom.RulingClan`, `ModSettings.AdultContentLevel`, `Romantic.IsCompatibleWith`
 - `CaptiveSceneContinuityFacts`: `ModSettings.VoicedCaptiveAggressors`
 - `CaptiveSharedBeatFacts`: `ModSettings.VoicedCaptiveAggressors`
+- `CaptorAppetiteCastFacts`: `ModSettings.VoicedCaptiveAggressors`, `Romantic.Kinks`
+- `CaptorAppetitePolicy.LeanFromKinks`: `Romantic.Kinks`
 - `CaptorAudienceFacts`: `Clan.Tier`, `Hero.GetTraitLevel`
 - `CaptorAudiencePolicy.HardcoreShare`: `Clan.Tier`, `Hero.CurrentSettlement`, `Hero.GetTraitLevel`, `Hero.PartyBelongedToAsPrisoner`, `MobileParty.IsBandit`, `MobileParty.LeaderHero`, `PartyBase.MobileParty`, `PartyBase.Settlement`, `Settlement.Owner`
 - `CaptorAudiencePolicy.Select`: `Clan.Tier`, `Hero.CurrentSettlement`, `Hero.GetTraitLevel`, `Hero.PartyBelongedToAsPrisoner`, `MobileParty.IsBandit`, `MobileParty.LeaderHero`, `PartyBase.MobileParty`, `PartyBase.Settlement`, `Settlement.Owner`

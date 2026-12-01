@@ -200,6 +200,7 @@ namespace CalradiaRemembers.Chat
                speakerIsSteppingUpAggressor: voiceSpeaker != null,
                leadCaptorName: _npcName,
                captiveSharedBeat: sharedBeat,
+               captiveCaptorAppetite: CaptorAppetiteForBeat(voiceSpeaker),
                sceneContinuityNote: SceneContinuityNoteNow(),
                captiveNovelNarration: ModSettings.VoicedCaptiveAggressors,
                captiveAbuseTakesOnly: ModSettings.VoicedCaptiveAggressors && CaptiveSceneIntentRules.IsAbuse(_captiveEncounterIntent),
@@ -925,6 +926,7 @@ namespace CalradiaRemembers.Chat
                captiveNovelNarration: IsCaptiveEncounter && ModSettings.VoicedCaptiveAggressors,
                captiveAbuseTakesOnly: IsCaptiveEncounter && ModSettings.VoicedCaptiveAggressors && CaptiveSceneIntentRules.IsAbuse(_captiveEncounterIntent),
                captiveSharedBeat: IsCaptiveEncounter && SharedBeatNow(),
+               captiveCaptorAppetite: IsCaptiveEncounter ? CaptorAppetiteForBeat(null) : NpcMemoryService.Core.Models.CaptorAppetite.Unset,
                reactToPlayerIntervention: _director?.ReactToIntervention ?? false,
                captiveVictimName: IsCaptiveEncounter
                   ? _captiveVictimName
