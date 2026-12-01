@@ -231,6 +231,7 @@ namespace CalradiaRemembers.Mapping
          string captiveVictimName = null,
          bool playerCoercedAgainstCompanion = false,
          bool captiveVictimIsFemale = false,
+         bool captiveVictimBond = false,
          string captiveSceneFocus = null,
          string captiveSceneStyle = null,
          CompanionAudienceReason companionAudience = CompanionAudienceReason.None,
@@ -536,6 +537,7 @@ namespace CalradiaRemembers.Mapping
             CaptiveVictimName = captiveVictimName,
             PlayerCoercedAgainstCompanion = playerCoercedAgainstCompanion,
             CaptiveVictimIsFemale = captiveVictimIsFemale,
+            CaptiveVictimBond = captiveVictimBond,
             CompanionAudience = companionAudience,
             AudienceRetirementIsLanded = audienceRetirementIsLanded,
             // HakiTakiUmba (09/10/2026): the player's family asks for a word too, and speaks as kin.

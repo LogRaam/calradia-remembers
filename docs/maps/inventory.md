@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 707 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1876 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1878 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 308 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2010,7 +2010,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SkirmishMemoryText` | public static class | Pure: the folded "small fights" memory a companion keeps of the skirmishes shared with the player. |
 | `TalliedFoe` | public class | One foe a hero put out of the fight, with the campaign's verdict on them afterwards. |
 
-### CalradiaRemembers.Logic.Captivity (46)
+### CalradiaRemembers.Logic.Captivity (48)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2047,6 +2047,8 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `CaptureMemoryText` | public static class | The captor's memory of the capture. |
 | `CaptureNorm` | public static class | The framing of a lord taken captive by the player. |
 | `CaptureStake` | public enum | What the captive is to the one who hears of the capture. |
+| `CompanionBondFacts` | public class | What the caller knows about the companion-victim's bond with the captive player. |
+| `CompanionBondPolicy` | public static class | Decides whether the companion-victim has a bond with the player worth playing on (see the file header). |
 | `ExecutionReprievePolicy` | public static class | The memory a spared lord keeps. |
 | `ExecutionReprieveTracker` | public class | Follows the game's execution dialogue for one conversation partner and tells when a lord was spared. |
 | `ParoleFightFacts` | public class | A fight the player took part in, against an oath of parole. |

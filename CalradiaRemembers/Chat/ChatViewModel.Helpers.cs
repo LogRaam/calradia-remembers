@@ -306,6 +306,27 @@ namespace CalradiaRemembers.Chat
             },
             max => MBRandomSource.Instance.Next(max));
 
+      /// <summary>
+      ///   True when the captive companion-victim is BONDED to the player (deep regard or an intimacy memory in her
+      ///   own profile), read through the pure <see cref="CompanionBondPolicy" />. Feeds EncounterContext.CaptiveVictimBond
+      ///   so the scene turns personal (her fear is FOR the player, the captors weaponize the bond). Opt-in; false with
+      ///   the switch off or no companion-victim, so a stock scene is unchanged.
+      /// </summary>
+      private bool CaptiveVictimBondNow()
+      {
+         if (!ModSettings.VoicedCaptiveAggressors || string.IsNullOrEmpty(_captiveVictimName)) return false;
+
+         WitnessEntry victim = _witnesses.FirstOrDefault(w => w != null && w.IsCaptiveVictim && !string.IsNullOrEmpty(w.HeroStringId));
+         NpcProfile vp = victim != null ? NpcMemoryCampaignBehavior.Instance?.Store?.Get(victim.HeroStringId) : null;
+         if (vp == null) return false;
+
+         return CompanionBondPolicy.HasBond(new CompanionBondFacts {
+            FeatureEnabled = true,
+            RegardWithPlayer = vp.ReputationWithPlayer,
+            HasIntimateHistory = vp.Events?.Any(e => e != null && e.type == NotableEventType.Intimacy) ?? false
+         });
+      }
+
       /// <summary>The captor's MEN who can take a turn: the synthetic (heroless) aggressors, never the bound victim.</summary>
       private List<WitnessEntry> AggressorMen()
          => _witnesses.Where(w => w != null && !w.IsCaptiveVictim && string.IsNullOrEmpty(w.HeroStringId)).ToList();

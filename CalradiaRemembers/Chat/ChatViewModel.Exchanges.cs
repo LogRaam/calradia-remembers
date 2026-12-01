@@ -205,6 +205,7 @@ namespace CalradiaRemembers.Chat
                captiveNovelNarration: ModSettings.VoicedCaptiveAggressors,
                captiveAbuseTakesOnly: ModSettings.VoicedCaptiveAggressors && CaptiveSceneIntentRules.IsAbuse(_captiveEncounterIntent),
                captiveVictimName: _captiveVictimName,
+               captiveVictimBond: CaptiveVictimBondNow(),
                playerCoercedAgainstCompanion: _captivePlayerCoerced,
                captiveVictimIsFemale: _captiveVictimIsFemale,
                hideGeneratedDepth: GeneratedDepthHidden(beatProfile));
@@ -507,6 +508,7 @@ namespace CalradiaRemembers.Chat
                captorIsBandit: _captiveEncounterIsBandit,
                sceneStage: CaptiveSceneStage.Conclude, // the escape beat is the scene's end
                captiveVictimName: _captiveVictimName,
+               captiveVictimBond: CaptiveVictimBondNow(),
                playerCoercedAgainstCompanion: _captivePlayerCoerced,
                captiveVictimIsFemale: _captiveVictimIsFemale,
                hideGeneratedDepth: GeneratedDepthHidden(profile));
@@ -931,6 +933,7 @@ namespace CalradiaRemembers.Chat
                captiveVictimName: IsCaptiveEncounter
                   ? _captiveVictimName
                   : null,
+               captiveVictimBond: IsCaptiveEncounter && CaptiveVictimBondNow(),
                playerCoercedAgainstCompanion: IsCaptiveEncounter && _captivePlayerCoerced,
                captiveVictimIsFemale: IsCaptiveEncounter && _captiveVictimIsFemale,
                captiveSceneFocus: IsCaptiveEncounter
@@ -2679,6 +2682,7 @@ namespace CalradiaRemembers.Chat
                   captiveVictimName: IsCaptiveEncounter
                      ? _captiveVictimName
                      : null,
+                  captiveVictimBond: IsCaptiveEncounter && CaptiveVictimBondNow(),
                   playerCoercedAgainstCompanion: IsCaptiveEncounter && _captivePlayerCoerced,
                   captiveVictimIsFemale: IsCaptiveEncounter && _captiveVictimIsFemale,
                   captiveSceneFocus: IsCaptiveEncounter

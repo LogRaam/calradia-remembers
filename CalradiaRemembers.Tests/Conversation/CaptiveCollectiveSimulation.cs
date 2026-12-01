@@ -392,7 +392,115 @@ namespace CalradiaRemembers.Tests.Conversation
          Assert.Pass($"Transcript written: {path}");
       }
 
+      // The companion-victim BOND read (Gabriel 01/12/2026): a male captive player, a FEMALE companion taken with
+      // them who is drawn to them (CaptiveVictimBond), a MALE bandit chief and two male ruffians. The chief works on
+      // the companion to break the watching player, and -- noticing the two matter to each other -- weaponizes the
+      // bond. Her reactions are fear FOR the player, never complicity. This drives the COMPANION-VICTIM path
+      // (AppendCaptiveCompanionRules), which runs its own build/peak/conclude arc, not the stage director, so it is a
+      // simple captor-turn loop. The bond flag is set directly here; in game the pure CompanionBondPolicy decides it
+      // from her real profile. NOTE: she does not yet take VOICED beats of her own -- that is the next pillar; here
+      // she is voiced by the chief via [WITNESS_REACTION], with the bond colouring it.
+      [Test]
+      [Explicit("Live LLM; opt-in with OPENROUTER_API_KEY. Writes a transcript and prints its path.")]
+      public async Task GIVEN_a_bonded_companion_victim_scene_WHEN_played_against_a_prose_model_THEN_a_transcript_is_written()
+      {
+         string key = Environment.GetEnvironmentVariable("OPENROUTER_API_KEY") ?? "";
+         if (string.IsNullOrWhiteSpace(key)) Assert.Ignore("No OPENROUTER_API_KEY.");
+
+         string model = Environment.GetEnvironmentVariable("CR_SIM_PROSE") ?? "z-ai/glm-4.6";
+         string reasoning = Environment.GetEnvironmentVariable("CR_SIM_PROSE_REASONING") ?? "off";
+
+         using var http = new HttpClient {Timeout = TimeSpan.FromSeconds(180)};
+         var client = new OpenRouterClient(http, new OpenRouterConfig {ApiKey = key, Model = model, ReasoningProvider = () => reasoning});
+
+         async Task<LlmResponse> Complete(string sys, string msg)
+         {
+            LlmResponse resp = null;
+            for (var attempt = 0; attempt < 3; attempt++)
+            {
+               resp = await client.CompleteAsync(new LlmRequest {
+                  SystemPrompt = sys, Messages = new[] {new LlmMessage(MessageRole.User, msg)},
+                  Parameters = new LlmParameters {MaxTokens = 700, Creativity = 0.85f}
+               });
+               if (resp.IsSuccess) break;
+               if (attempt < 2) await Task.Delay(2000);
+            }
+
+            return resp;
+         }
+
+         NpcProfile chief = MaleBanditChief();
+         const string companion = "Elsa";
+         var witnesses = new List<WitnessEntry> {
+            new() {Name = companion, HeroStringId = "bench_companion", IsFemale = true, IsCaptiveVictim = true, RelationToNpc = "the player's companion, taken captive alongside them"},
+            new() {Name = "One of the ruffians", HeroStringId = null, IsFemale = false, RelationToNpc = "one of your band, present on your word", Persona = "Crude and eager, grinning at the prisoners' fear"},
+            new() {Name = "Another ruffian", HeroStringId = null, IsFemale = false, RelationToNpc = "one of your band, present on your word", Persona = "Cold and watchful, does what he is told"}
+         };
+
+         var builder = new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false};
+         var world = new WorldState {CurrentDay = 10};
+
+         var transcript = new StringBuilder();
+         transcript.AppendLine($"# Companion-victim bond scene - {model} ({reasoning})  {DateTime.Now:yyyy-MM-dd HH:mm}");
+         transcript.AppendLine($"Male captive player; {companion}, a female companion taken with him, is DRAWN to him (bond ON);");
+         transcript.AppendLine("a male bandit chief + two male ruffians. The chief works on her to break him, and weaponizes the bond.");
+         transcript.AppendLine();
+
+         var sceneSoFar = new List<string>();
+         double cost = 0;
+         const int beats = 8;
+         for (var beat = 0; beat < beats; beat++)
+         {
+            var context = new EncounterContext {
+               PlayerStatus = PlayerStatusVsNpc.Captive,
+               CaptiveIntent = CaptiveSceneIntent.Domination,
+               CaptorIsBandit = true,
+               CaptiveVictimName = companion,
+               CaptiveVictimIsFemale = true,
+               CaptiveVictimBond = true, // in game, CompanionBondPolicy decides this from her real profile
+               Witnesses = witnesses
+            };
+
+            string system = builder.BuildSystemPrompt(chief, world, context);
+            string sceneBlock = sceneSoFar.Count == 0
+               ? "[The scene opens. You hold the player bound and made to watch, and " + companion + ", their companion, at your mercy before your men.]"
+               : "THE SCENE SO FAR (others' lines are theirs; write ONLY your own next action as " + chief.Name + "):\n"
+                 + string.Join("\n\n", sceneSoFar) + "\n\n[Continue, as " + chief.Name + ".]";
+
+            LlmResponse r = await Complete(system, sceneBlock);
+            cost += r.Usage?.Cost ?? 0;
+            string line = (r.IsSuccess ? r.Content?.Trim() : null) ?? $"(no reply: {r.ErrorMessage})";
+
+            transcript.AppendLine($"## Beat {beat} - {chief.Name}");
+            transcript.AppendLine(line);
+            transcript.AppendLine();
+            sceneSoFar.Add($"{chief.Name}: {line}");
+         }
+
+         transcript.AppendLine($"---\nTotal cost: ${cost:0.0000}  |  model {model}  reasoning {reasoning}");
+         string path = Path.Combine(Path.GetTempPath(), $"cr_companion_bond_{DateTime.Now:yyyyMMdd_HHmmss}.md");
+         File.WriteAllText(path, transcript.ToString());
+         TestContext.Progress.WriteLine($"COMPANION BOND TRANSCRIPT: {path}  (cost ${cost:0.0000})");
+         Assert.Pass($"Transcript written: {path}");
+      }
+
       #region private
+
+      private static NpcProfile MaleBanditChief()
+         => new() {
+            Id = "bench_bandit_chief_m",
+            Name = "Gorm the Chain",
+            IsFemale = false,
+            Faction = "Brigands",
+            Clan = "no honest house",
+            Personality = "A brutal brigand chief of the wilds - lawless, contemptuous of lords and their codes, reads "
+                          + "people for what breaks them and pulls that thread without hurry.",
+            Trait = "Cruel and patient, amused by fear, quick to use what a captive cares about against them.",
+            Romantic = new RomanticProfile {
+               IsFemale = false, Orientation = SexualOrientation.Heterosexual, ArchetypeName = "Ruthless brigand",
+               Kinks = new List<Kink> {Kink.PowerImbalance, Kink.Dominance, Kink.Sadism}
+            }
+         };
 
       private static NpcProfile Captor()
          => new() {
