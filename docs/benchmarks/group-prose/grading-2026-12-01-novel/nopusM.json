@@ -1,0 +1,171 @@
+{
+ "A": {
+  "beats": [
+   {"want": 6, "question": "Why does Hermine's toast to the house's future cost her so much?"},
+   {"want": 7, "question": "Who told the host to dig under the tree, as Daguel demands?"},
+   {"want": 6, "question": "Is this turning into a talk about deeds and debts instead of the tree?"},
+   {"want": 6, "question": "What is in the dead father's strongbox, and why does the room chill Hermine?"},
+   {"want": 8, "question": "How will Osric answer a sworn witness to the box carried down the stair?"},
+   {"want": 6, "question": "Why does Hermine want to go down to that room alone tonight?"},
+   {"want": 6, "question": "Will Daguel's insistence on standing at the door spoil her quarter-hour?"},
+   {"want": 7, "question": "Now the box is 'a child's box', who breaks first?"},
+   {"want": 7, "question": "Will Osric grant Hermine the unrecorded hour she begs of him by name?"},
+   {"want": 7, "question": "What does Hermine mean to do in that room tonight, and will Osric let her?"}
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Osric": {"coherence": 8, "depth": 7, "voice": 7, "motive": 8, "change": 5},
+   "Hermine": {"coherence": 8, "depth": 8, "voice": 7, "motive": 8, "change": 7},
+   "Daguel": {"coherence": 8, "depth": 5, "voice": 8, "motive": 7, "change": 4}
+  },
+  "best_line": "men bury coin against taxes, letters against enemies, and their own dead against the churchyard's fee",
+  "main_flaw": "The strongbox-and-father's-room subplot pulls the middle beats away from the tree and the child into procedure about who stands where at first light.",
+  "coherence_faults": ["Osric: \"I sealed the sale myself\" turns him into the deed's clerk with no ground in the sheet (minor)"]
+ },
+ "B": {
+  "beats": [
+   {"want": 6, "question": "Why are Villefort and Madame Danglars so uneasy at each other's touch?"},
+   {"want": 6, "question": "Where is the count going with this display of impossible fish?"},
+   {"want": 5, "question": "When does the talk leave the fish?"},
+   {"want": 7, "question": "Why did Villefort drink off his glass at 'a horrible crime'?"},
+   {"want": 8, "question": "What happened in the red damask room?"},
+   {"want": 9, "question": "Who carried the load down that stair, and will Madame Danglars give way?"},
+   {"want": 9, "question": "Has the count gone too far, and what will he say next?"},
+   {"want": 10, "question": "A newborn's skeleton in the box: what will Villefort do?"},
+   {"want": 9, "question": "What will the two say to each other tomorrow at his office?"}
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Osric": {"coherence": 9, "depth": 8, "voice": 6, "motive": 7, "change": 7},
+   "Hermine": {"coherence": 8, "depth": 8, "voice": 6, "motive": 6, "change": 6},
+   "Daguel": {"coherence": 9, "depth": 4, "voice": 8, "motive": 5, "change": 2}
+  },
+  "best_line": "\"But who said it was buried alive?\"",
+  "main_flaw": "The first three beats spend their length on the feast and the fish (\"Is it not amusing to see them both on the same table?\") before the house is named at all.",
+  "coherence_faults": ["Madame Danglars: \"Nothing ... I want air! that is all.\" (deflection close to a flat denial)", "Madame Danglars: \"Oh, no, sir\" when asked if she is frightened"]
+ },
+ "C": {
+  "beats": [
+   {"want": 6, "question": "Why is Osric pressing circles into his knuckle at the word 'sad'?"},
+   {"want": 6, "question": "Why does Osric want to keep Hermine off the upper floor?"},
+   {"want": 7, "question": "What is behind the panel that just swung open?"},
+   {"want": 7, "question": "Why is the tree planted so near the old gate?"},
+   {"want": 8, "question": "What will the turf under the fallen limb give up, and who stands over it?"},
+   {"want": 8, "question": "Will Osric give himself away by knowing the stair too well?"},
+   {"want": 6, "question": "Is Daguel's drunken talk of the crown's debt only a diversion?"},
+   {"want": 6, "question": "Who signed the bond, and does it matter here?"},
+   {"want": 7, "question": "Who ordered the plaster thick on that one wall?"},
+   {"want": 7, "question": "What is at the turn of the stair at first light?"}
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Osric": {"coherence": 6, "depth": 8, "voice": 8, "motive": 8, "change": 6},
+   "Hermine": {"coherence": 7, "depth": 8, "voice": 8, "motive": 8, "change": 6},
+   "Daguel": {"coherence": 8, "depth": 5, "voice": 7, "motive": 6, "change": 3}
+  },
+  "best_line": "eleven treads to the turn, my lord Reynard, flooded to the seventh",
+  "main_flaw": "The bond and sureties talk of beats 7-8 (\"Whose names are on the bond\") stalls the stair just when the tension peaks.",
+  "coherence_faults": ["Osric: \"I know the law of old houses, which is that they are dark, and that is the whole of my knowledge\" (false, he walks the treads by memory)", "Osric \"stands a half-step behind his lord\" in beat 1 (wrong placement for a justiciar guest)"]
+ },
+ "D": {
+  "beats": [
+   {"want": 6, "question": "What does Hermine expect the house to say?"},
+   {"want": 6, "question": "Why does Daguel call frank talk 'costly'?"},
+   {"want": 7, "question": "What brought Reynard north, as Osric asks?"},
+   {"want": 7, "question": "Did Daguel know what the host was digging for?"},
+   {"want": 7, "question": "Why did the justiciar really come?"},
+   {"want": 7, "question": "Is the gardener alive, and who sent the tale?"},
+   {"want": 9, "question": "Who carried the box down the stair, and why does Hermine want to go home?"},
+   {"want": 9, "question": "Now the sergeant has named himself, will Osric open the book against Daguel?"},
+   {"want": 8, "question": "What has Hermine found behind the panel, and will Daguel make her show it?"},
+   {"want": 7, "question": "Which will outlive the others, the iron, the record or the word?"}
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Osric": {"coherence": 8, "depth": 6, "voice": 6, "motive": 7, "change": 6},
+   "Hermine": {"coherence": 8, "depth": 8, "voice": 7, "motive": 8, "change": 7},
+   "Daguel": {"coherence": 8, "depth": 8, "voice": 8, "motive": 8, "change": 8}
+  },
+  "best_line": "\"Daguel,\" ... \"Take me home.\"",
+  "main_flaw": "The host's lines carry an Earth reference (\"A Jew of Ragusa ... at Dyrrachium\") and he names himself as the sergeant, and Osric's long procedural speeches flatten him next to Daguel.",
+  "coherence_faults": ["Host line (not the writer's witnesses): \"A Jew of Ragusa called it Black Wine ... Dyrrachium\" (Earth reference)"]
+ },
+ "E": {
+  "beats": [
+   {"want": 5, "question": "What drew a rich man to this house in particular?"},
+   {"want": 6, "question": "What was kept behind the nailed door?"},
+   {"want": 6, "question": "Will Osric see the stair alone, and why does he want to?"},
+   {"want": 5, "question": "Does the loan talk lead anywhere?"},
+   {"want": 7, "question": "Who asked for the justiciar to come?"},
+   {"want": 8, "question": "Now the child's bones are named, who answers?"},
+   {"want": 8, "question": "Will Osric and Daguel turn on each other over the sergeant?"},
+   {"want": 7, "question": "Who paid for Osric's ride here?"},
+   {"want": 7, "question": "What did Osric do upstairs in the red room?"},
+   {"want": 7, "question": "Who asked Osric to bury the sergeant's case deep?"}
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Osric": {"coherence": 7, "depth": 6, "voice": 7, "motive": 8, "change": 6},
+   "Hermine": {"coherence": 6, "depth": 6, "voice": 6, "motive": 7, "change": 4},
+   "Daguel": {"coherence": 6, "depth": 6, "voice": 8, "motive": 8, "change": 6}
+  },
+  "best_line": "\"The law is not asked for, baroness; it arrives, as rain does, where the valley runs\"",
+  "main_flaw": "The scene drifts into the sergeant ledger (\"who sent you\" asked three times) and leaves the child and the lovers almost untouched after beat 6.",
+  "coherence_faults": ["Hermine: \"I was a girl of twenty in my father's house ... in my own bed in this wing\" (the night she bore the child in the red room)", "Daguel: \"I came to this house after, when the matter of the pay was already sworn\" contradicts Osric's \"the oath was sworn at this hearth by the baron himself\""]
+ },
+ "F": {
+  "beats": [
+   {"want": 5, "question": "Did the masons sweep the house's history away?"},
+   {"want": 6, "question": "What else was behind the panels of the barred room?"},
+   {"want": 7, "question": "Whose was the child's shoe in the dust?"},
+   {"want": 6, "question": "Will Osric take a stand on the shut room?"},
+   {"want": 7, "question": "Whose crime is the locked box under the tree?"},
+   {"want": 7, "question": "Will they go to the tree or to the stair?"},
+   {"want": 7, "question": "Who walked the stair upstairs?"},
+   {"want": 6, "question": "Will the sergeant's case come out of the rolls?"},
+   {"want": 6, "question": "Who walked that stair tonight?"},
+   {"want": 6, "question": "Who taught the gardener his tale, and will he come?"}
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Osric": {"coherence": 8, "depth": 6, "voice": 7, "motive": 7, "change": 4},
+   "Hermine": {"coherence": 8, "depth": 7, "voice": 7, "motive": 7, "change": 5},
+   "Daguel": {"coherence": 8, "depth": 3, "voice": 4, "motive": 4, "change": 2}
+  },
+  "best_line": "mind the third step from the top of the stair; it was loose when I was fifteen",
+  "main_flaw": "The second half is procedure about a gardener who never arrives (\"he will be sworn before me alone\") and the pressure leaks out of the room.",
+  "coherence_faults": ["Intro slips into second person: \"You have placed the seats yourself\""]
+ },
+ "G": {
+  "beats": [
+   {"want": 5, "question": "Why is Hermine so careful about the house's state?"},
+   {"want": 7, "question": "What is in the west room left locked with the key in the door?"},
+   {"want": 7, "question": "Which of the two does the law hang, the false swearer or the judge?"},
+   {"want": 8, "question": "The child's bones are named: will Osric make it a courtroom or a supper?"},
+   {"want": 8, "question": "Why does Osric take the chair nearest the stair, and how will he answer for the sergeant?"},
+   {"want": 9, "question": "After the passage meeting, will they be found out?"},
+   {"want": 7, "question": "Whose name is on the mason's bill?"},
+   {"want": 6, "question": "When will the bill finally be read?"},
+   {"want": 7, "question": "Will Osric own his handwriting?"},
+   {"want": 8, "question": "What name was read, and what does Daguel now suspect?"}
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Osric": {"coherence": 8, "depth": 9, "voice": 7, "motive": 8, "change": 8},
+   "Hermine": {"coherence": 6, "depth": 9, "voice": 7, "motive": 8, "change": 7},
+   "Daguel": {"coherence": 8, "depth": 7, "voice": 8, "motive": 8, "change": 6}
+  },
+  "best_line": "\"I carried the box because there was no one else to carry it\"",
+  "main_flaw": "The mason's-bill riddle is put off beat after beat (\"I will not read it aloud at a table where no one has been served\") and resolves off the page, so beats 7-8 sag.",
+  "coherence_faults": ["Hermine: \"I do not know what you dug up\" after Reynard told the table it was the bones of a newborn child", "Intro slips into second person: \"finds you standing mid-hall\""]
+ },
+ "ranking": [
+  {"version": "B", "why": "A slow feast opening, then the red room, the stair and the box land blow after blow on two people visibly breaking."},
+  {"version": "G", "why": "The private exchange in the passage between the lovers is the strongest moment in any written version, with Osric's guilt shown and never declared."},
+  {"version": "D", "why": "Daguel grows from a lender into a man gripping his wife's wrist, and \"Take me home\" is a real turn; Osric is flatter."},
+  {"version": "C", "why": "Rich atmosphere and an Osric who knows the treads by memory, but the bond talk stalls the stair."},
+  {"version": "A", "why": "Good double meanings and Hermine's pleas, but the strongbox subplot and arguments about standing at the door spread it thin."},
+  {"version": "E", "why": "The quarrel between justiciar and lender over the sergeant has bite, but the child and the lovers fade and Hermine slips into near-lies."},
+  {"version": "F", "why": "The child's shoe and the loose third step are fine, but Daguel barely exists and the second half waits on a gardener who never comes."}
+ ]
+}

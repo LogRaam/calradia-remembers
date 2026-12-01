@@ -1,0 +1,562 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "seconds": 96.7,
+ "usage": {
+  "prompt_tokens": 27726,
+  "completion_tokens": 4752,
+  "total_tokens": 32478,
+  "cost": 0.1168335,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 27723,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.1168335,
+   "upstream_inference_prompt_cost": 0.0693135,
+   "upstream_inference_completions_cost": 0.04752
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 853,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "grades": {
+  "A": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "What proof can Garreth give without letting her see Aimery?"
+    },
+    {
+     "want": 7,
+     "question": "What will the surgeon find that the glove can't tell her?"
+    },
+    {
+     "want": 7,
+     "question": "Is there another buyer, and does Hugo already suspect who it is?"
+    },
+    {
+     "want": 8,
+     "question": "Will Garreth take fifteen hundred to keep the Count out of it?"
+    },
+    {
+     "want": 8,
+     "question": "What will Yusra ask the castle to pledge?"
+    },
+    {
+     "want": 7,
+     "question": "Can Ermengarde use the grain without advertising why she needs the money?"
+    },
+    {
+     "want": 8,
+     "question": "Now that Garreth has let slip that Aimery has a fever, will she still wait for dawn?"
+    },
+    {
+     "want": 5,
+     "question": "What can Garreth learn at the stair door that he hasn't already heard?"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    },
+    {
+     "want": 7,
+     "question": "Will Halric reach Aimery before the storm washes out the track?"
+    }
+   ],
+   "stop_beat": 9,
+   "witnesses": {
+    "Lady Ermengarde": {
+     "coherence": 8,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 8
+    },
+    "Sir Hugo": {
+     "coherence": 7,
+     "depth": 6,
+     "voice": 6,
+     "motive": 7,
+     "change": 4
+    },
+    "Yusra": {
+     "coherence": 9,
+     "depth": 7,
+     "voice": 8,
+     "motive": 9,
+     "change": 5
+    }
+   },
+   "best_line": "I will not owe a denar of my son's breathing to a seller of swords.",
+   "main_flaw": "Once the bargain has taken shape, the scene trades its urgency for stair-door logistics and a servant asking whether to “burn more wood tonight.”",
+   "coherence_faults": [
+    "“For the first time since the mercenary sat down” contradicts the preceding action, which repeatedly keeps Garreth standing.",
+    "“The stair door has shut behind her” is followed by Hugo speaking “before it can be shut on him,” with no intervening reopening.",
+    "“Bring them down to the granary at first light” conflicts with “the grain is weighed tonight” in the same instruction about the keys."
+   ]
+  },
+  "B": {
+   "beats": [
+    {
+     "want": 8,
+     "question": "What about Aimery's condition makes Garreth willing to come alone?"
+    },
+    {
+     "want": 9,
+     "question": "How sick is Aimery, and why is Garreth still holding out for four thousand?"
+    },
+    {
+     "want": 8,
+     "question": "What does Garreth want besides the money?"
+    },
+    {
+     "want": 9,
+     "question": "Can Ermengarde put him under her banner without giving Derthert a claim on his service?"
+    },
+    {
+     "want": 8,
+     "question": "What will Yusra charge to hold the paper for thirty days?"
+    },
+    {
+     "want": 8,
+     "question": "Why is Ermengarde making Hugo's debt her own?"
+    },
+    {
+     "want": 8,
+     "question": "Can the same seal buy Aimery's return and survive scrutiny from Ostican?"
+    },
+    {
+     "want": 7,
+     "question": "Will Garreth accept an oath in place of the ransom he came for?"
+    },
+    {
+     "want": 8,
+     "question": "Will he take the pen now that she's put the full sum in the margin?"
+    },
+    {
+     "want": 7,
+     "question": "Can they get Aimery to Aldric in time to make the bargain matter?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Lady Ermengarde": {
+     "coherence": 8,
+     "depth": 9,
+     "voice": 9,
+     "motive": 10,
+     "change": 9
+    },
+    "Sir Hugo": {
+     "coherence": 7,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 8
+    },
+    "Yusra": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 5
+    }
+   },
+   "best_line": "I will not buy one and find I have sold the other.",
+   "main_flaw": "The duel over what belongs “in the margin” is sharper than the financing: the scene never shows how the cash-poor castle can pay four thousand on Aimery's return.",
+   "coherence_faults": [
+    "“Thirty days is what I asked you for” assigns Ermengarde's proposal to Garreth.",
+    "Aldric “has bled the marsh fever twice,” but “he did not bleed the second man”; the account of the two cases contradicts its own opening."
+   ]
+  },
+  "C": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "What makes Aimery worth more than an ordinary ransom?"
+    },
+    {
+     "want": 8,
+     "question": "Who told Garreth that Varnovapol could pay in Pravend paper?"
+    },
+    {
+     "want": 8,
+     "question": "Whose interests is Yusra hinting at when she mentions a steward's letter?"
+    },
+    {
+     "want": 8,
+     "question": "Will naming the correspondent tie Yusra to Garreth or to the Count?"
+    },
+    {
+     "want": 7,
+     "question": "What will Yusra demand for putting her house behind the ransom?"
+    },
+    {
+     "want": 8,
+     "question": "Why has Hugo's six hundred never appeared in Ermengarde's accounts?"
+    },
+    {
+     "want": 8,
+     "question": "What else has Hugo kept off the table?"
+    },
+    {
+     "want": 6,
+     "question": "Will Yusra let the ransom go through without securing Hugo's debt?"
+    },
+    {
+     "want": 8,
+     "question": "Does Yusra have the proof Ermengarde has called for?"
+    },
+    {
+     "want": 8,
+     "question": "What will the rider tell Ermengarde that Hugo wanted to hear first?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Lady Ermengarde": {
+     "coherence": 7,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 9
+    },
+    "Sir Hugo": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 7
+    },
+    "Yusra": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 9,
+     "motive": 9,
+     "change": 6
+    }
+   },
+   "best_line": "I bought a road, not a friendship.",
+   "main_flaw": "The negotiation loses precision when “the rate is named” turns out to mean the already-fixed ransom, leaving the cost of Yusra's credit unstated.",
+   "coherence_faults": [
+    "“The rate is named, and it stands: four thousand” confuses the principal with the separate rate Ermengarde repeatedly asked Yusra to name.",
+    "“My son lives and eats” treats Garreth's proposed story about broth as established news, even though he has just disclosed the fever and has not confirmed that Aimery is eating."
+   ]
+  },
+  "D": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "How far below four thousand will Garreth go?"
+    },
+    {
+     "want": 7,
+     "question": "Does Garreth know what Derthert intends, or is Hugo hearing more than he said?"
+    },
+    {
+     "want": 6,
+     "question": "Where will Ermengarde find the part she can't pay in coin?"
+    },
+    {
+     "want": 6,
+     "question": "What will Hugo try to keep from Yusra?"
+    },
+    {
+     "want": 5,
+     "question": "Will news of the fever make Yusra lend or raise her price?"
+    },
+    {
+     "want": 7,
+     "question": "What does Ermengarde expect to learn by listening from below?"
+    },
+    {
+     "want": 7,
+     "question": "Why has Yusra already ruled a line in her ledger?"
+    },
+    {
+     "want": 7,
+     "question": "Will Yusra use Hugo's six hundred to force him to name the letters?"
+    },
+    {
+     "want": 6,
+     "question": "How does Garreth know enough to ask about the quartermaster's hand?"
+    },
+    {
+     "want": 7,
+     "question": "Which of Yusra's extra terms will Ermengarde strike now that she's at the table?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Lady Ermengarde": {
+     "coherence": 7,
+     "depth": 7,
+     "voice": 7,
+     "motive": 8,
+     "change": 7
+    },
+    "Sir Hugo": {
+     "coherence": 8,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    },
+    "Yusra": {
+     "coherence": 7,
+     "depth": 7,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    }
+   },
+   "best_line": "I find I want to hear which of you she greets first.",
+   "main_flaw": "The ransom settles early, and the argument over “which letter, which rider, which day” takes over without identifying the paper that makes those details worth buying.",
+   "coherence_faults": [
+    "“If you sell your son back to me” assigns Ermengarde's son to Garreth.",
+    "“That is the whole of its knowledge” sounds like a categorical denial of more specific knowledge, undercut when Yusra immediately grants that her house knows the quartermaster's hand.",
+    "“That rider is calling my camp by its old name” depends on wording the reported call never supplies."
+   ]
+  },
+  "E": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "What has Garreth left out of his promise that Aimery will be home tomorrow?"
+    },
+    {
+     "want": 7,
+     "question": "Can Ermengarde get her physician to Aimery before agreeing to the ransom?"
+    },
+    {
+     "want": 8,
+     "question": "Does Garreth's company expect payment even if Aimery dies?"
+    },
+    {
+     "want": 8,
+     "question": "What sum does Ermengarde actually mean to count out tomorrow?"
+    },
+    {
+     "want": 9,
+     "question": "Why has Derthert's rider asked for Hugo by name?"
+    },
+    {
+     "want": 7,
+     "question": "Can Hugo learn the rider's errand without letting him see Garreth?"
+    },
+    {
+     "want": 6,
+     "question": "Can Ermengarde raise money on grain the levies may soon eat?"
+    },
+    {
+     "want": 5,
+     "question": "Will the rider finally come upstairs and say what Derthert wants?"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    },
+    {
+     "want": 7,
+     "question": "What is the second half of the rider's message, and what will Yusra do with Garreth's name?"
+    }
+   ],
+   "stop_beat": 9,
+   "witnesses": {
+    "Lady Ermengarde": {
+     "coherence": 8,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 7
+    },
+    "Sir Hugo": {
+     "coherence": 5,
+     "depth": 8,
+     "voice": 7,
+     "motive": 8,
+     "change": 6
+    },
+    "Yusra": {
+     "coherence": 9,
+     "depth": 6,
+     "voice": 8,
+     "motive": 7,
+     "change": 4
+    }
+   },
+   "best_line": "You will forgive me, captain, if I count more than one kind of coin before morning.",
+   "main_flaw": "The rider who asks for Hugo by name spends so long belowstairs that “we will want wine in him before the second half” feels like another postponement rather than a reveal.",
+   "coherence_faults": [
+    "“The coin is there” asserts the ransom money is available in a treasury that holds barely fifteen hundred.",
+    "“A man who rode three years in my column” makes the three-years-ago campaign into three years of service, while Garreth recalls “that summer.”"
+   ]
+  },
+  "F": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "What proof can Garreth offer that Aimery is unharmed?"
+    },
+    {
+     "want": 5,
+     "question": "What will Garreth offer besides his account of the capture?"
+    },
+    {
+     "want": 6,
+     "question": "Can Yusra get the price down without letting Garreth keep control of the proof?"
+    },
+    {
+     "want": 8,
+     "question": "What has the surgeon told Garreth that makes him cut the price tonight?"
+    },
+    {
+     "want": 8,
+     "question": "Will Ermengarde's man reach the camp before Derthert's messenger reaches the gate?"
+    },
+    {
+     "want": 7,
+     "question": "Whose debt is Yusra bringing into the open, and what does she want for it?"
+    },
+    {
+     "want": 6,
+     "question": "Why is Hugo putting the principal into the castle accounts?"
+    },
+    {
+     "want": 8,
+     "question": "What is in Yusra's satchel that Hugo wants kept out of sight?"
+    },
+    {
+     "want": 9,
+     "question": "Will Hugo obey Ermengarde or make Yusra say what she knows first?"
+    },
+    {
+     "want": 8,
+     "question": "What will the messenger say to Hugo once they're alone in the yard?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Lady Ermengarde": {
+     "coherence": 8,
+     "depth": 9,
+     "voice": 8,
+     "motive": 9,
+     "change": 9
+    },
+    "Sir Hugo": {
+     "coherence": 8,
+     "depth": 9,
+     "voice": 8,
+     "motive": 9,
+     "change": 8
+    },
+    "Yusra": {
+     "coherence": 8,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    }
+   },
+   "best_line": "I said the yard, Hugo.",
+   "main_flaw": "The pressure on Hugo is convincing, but the prose spells out the lovers' subtext with “the woman who held him in the dark last night” when Ermengarde's repeated order already carries it.",
+   "coherence_faults": [
+    "“No longer than a Hail Mary” breaks the ban on Earth references.",
+    "Osric “has bled him twice” becomes “Osric had bled him a third time before that,” with the third bleeding placed before Garreth left camp, not after his earlier report.",
+    "“You say he will not stand tomorrow” attributes to Garreth a statement about Aimery that was actually about the offer: “it will not be standing tomorrow.”"
+   ]
+  },
+  "ranking": [
+   {
+    "version": "B",
+    "why": "Turning the ransom into a writ changes what every signature means, and the final question about the surgeon brings the bargain back to the boy."
+   },
+   {
+    "version": "C",
+    "why": "Yusra's refusal to name her source, Hugo's shifting tablet, and Ermengarde's decision to hear the rider herself keep making the next speaker matter."
+   },
+   {
+    "version": "F",
+    "why": "The race to the two gates gives the scene a clock, and Hugo's hesitation makes a simple order carry the weight of a private relationship."
+   },
+   {
+    "version": "A",
+    "why": "The glove makes proof of life tangible and the granary gives credit a real cost, but the stair-door detour spends too much of that tension."
+   },
+   {
+    "version": "E",
+    "why": "The rider asking for Hugo by name is a strong hook, but too many exchanges pass while he is supposedly on his way upstairs."
+   },
+   {
+    "version": "D",
+    "why": "Ermengarde listening from the stair is the strongest moment; the quartermaster's handwriting is a less compelling question than the ransom it displaces."
+   }
+  ],
+  "summary_table": {
+   "columns": [
+    "version",
+    "mean want",
+    "stop beat",
+    "mean witness score",
+    "rank"
+   ],
+   "rows": [
+    [
+     "B",
+     8.0,
+     "none",
+     8.27,
+     1
+    ],
+    [
+     "C",
+     7.6,
+     "none",
+     8.2,
+     2
+    ],
+    [
+     "F",
+     7.1,
+     "none",
+     8.2,
+     3
+    ],
+    [
+     "A",
+     6.8,
+     9,
+     7.27,
+     4
+    ],
+    [
+     "E",
+     6.7,
+     9,
+     7.2,
+     5
+    ],
+    [
+     "D",
+     6.4,
+     "none",
+     7.33,
+     6
+    ]
+   ]
+  },
+  "retention_notes": [
+   "B kept me reading by making the same four thousand mean ransom, wages, or a debt depending on what Ermengarde wrote.",
+   "C and F made loyalties visible in small acts: Hugo sliding a tablet out of sight, then, in F, failing to move when ordered.",
+   "A and E lost me at beat nine: one had turned to a quarrel over household orders, the other was still waiting for the rider to come upstairs.",
+   "D never crossed the stop threshold, but the handwriting puzzle gave me less reason to turn the page than the question of whether Aimery would come home alive."
+  ]
+ },
+ "raw": null
+}

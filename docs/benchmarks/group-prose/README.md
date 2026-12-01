@@ -130,6 +130,34 @@ scenes. Grades and keys: `grading-2026-12-01-retention/`. $2.38 for the scenes, 
 - The anchor may be recognised (a famous chapter) and is old narrated prose in another form: a guide to the ceiling, not
   an exact one.
 
+### Novel presentation, 01/12/2026: the same GLM run, written as a novel's page (ransom table v5, manor supper v3)
+
+Gabriel: "les actions en italique et le dialogue en texte normal ne correspond pas au formattage d'un texte dans un
+roman"; present tense, since the scene unfolds in the game. Speech in quotation marks, gestures in third-person prose, no
+asterisks; same models, graders and anchor as the chat run above. Two gradings are compared through the anchor: the
+share of Dumas's want-to-read is the figure to read across them. $2.95 for the scenes, $0.49 for the outside graders.
+Grades: `grading-2026-12-01-novel/`.
+
+| Scene | Model | Want, chat | Want, novel | Share of Dumas, chat | Share of Dumas, novel | Witness, chat | Witness, novel |
+|---|---|---|---|---|---|---|---|
+| Manor supper | Dumas (anchor) | 8.0 | 7.8 | 100% | 100% | 7.4 | 7.5 |
+| Manor supper | GLM 5.2 | 7.7 | 7.7 | 95% | 99% | 7.6 | 8.1 |
+| Manor supper | GLM 5.3 Flash | 6.8 | 7.1 | 85% | 91% | 6.2 | 7.3 |
+| Manor supper | GLM 5.3 | 7.2 | 6.8 | 90% | 87% | 7.1 | 7.0 |
+| Ransom table | GLM 5.2 | 6.7 | 7.2 | | | 6.9 | 7.6 |
+| Ransom table | GLM 5.3 Flash | 6.4 | 6.8 | | | 5.9 | 7.4 |
+| Ransom table | GLM 5.3 | 7.4 | 6.4 | | | 7.3 | 6.8 |
+
+- The novel page helps GLM 5.2 and GLM 5.3 Flash (their witnesses gain about a point) and costs GLM 5.3. GLM 5.2 leads
+  both scenes in this format and reaches 99% of Dumas's want-to-read on the manor supper.
+- The ransom table has no anchor: its chat/novel figures come from two separate gradings and are a hint only.
+- The graders: Opus ranked Dumas first in both runs, GPT 6.2 Sol first this time (third before), Gemini fourth this time
+  (second before). Opus is the only steady one; keep it as the main grader.
+- Faults named in the novel run: near-lies ("I do not know what you dug up" after the bones were named), a flat lie ("the
+  coin is there" against a treasury of 1500), the host revealing he was the sergeant, Earth references written by the
+  fixed player ("a Jew of Ragusa", "a Hail Mary"), second person slipping into composed intros, side plots (a strongbox, a
+  bond and its sureties) that hold back the central secret.
+
 ### What the graders saw
 
 - The best scenes surface secrets under pressure (the treasury figure forced out of Hugo, Yusra turning the letter into
