@@ -389,6 +389,13 @@ namespace CalradiaRemembers.Foundation
       /// </summary>
       public static bool ComposedOpening => CrSettings.Instance?.ComposedOpening ?? false;
 
+      /// <summary>
+      ///   MCM "Voiced captive aggressors" (Gabriel, 30/11/2026): in a collective captive scene a stepped-up
+      ///   secondary aggressor performs his own beat in his own voice, instead of the lead captor narrating him.
+      ///   Off by default; with no MCM, off.
+      /// </summary>
+      public static bool VoicedCaptiveAggressors => CrSettings.Instance?.VoicedCaptiveAggressors ?? false;
+
       /// <summary>Whether a reply recalls the words of earlier talks (Goeth, 17/11/2026). Off by default; with no MCM, off.</summary>
       public static bool LongMemory => CrSettings.Instance?.LongMemory ?? false;
 

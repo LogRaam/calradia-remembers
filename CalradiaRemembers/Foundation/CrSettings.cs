@@ -774,6 +774,16 @@ namespace CalradiaRemembers.Foundation
       [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
       public bool ComposedOpening { get; set; } = false;
 
+      // Voiced captive aggressors (Gabriel, 30/11/2026): in a collective captive scene a stepped-up secondary man
+      // (a brigand, a soldier) performs his beat in his OWN voice, instead of the lead captor narrating a faceless
+      // "another of the band". Off by default, as every new switch; off, the scene is exactly today's. Hardcore
+      // sexual scenes only (it rides the existing stage-directive gate), and no extra model call: his call replaces
+      // the lead's for that beat.
+      [SettingPropertyBool("{=CR_MCM_VoicedCaptiveAggressors}Voiced captive aggressors", RequireRestart = false, Order = 3,
+         HintText = "{=CR_MCM_VoicedCaptiveAggressors_Hint}Off (default): the lead captor speaks for his men. On: in a collective captive scene, a brigand or soldier who steps up performs his own beat in his own voice and face. Hardcore scenes only; no extra model call.")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
+      public bool VoicedCaptiveAggressors { get; set; } = false;
+
       // Goeth (Discord, 17/11/2026): long memory, the actual words of earlier talks. Gabriel (17/11/2026): off by default;
       // the story is kept either way, this decides only what is sent ("pour epargner des tokens").
       [SettingPropertyBool("{=CR_MCM_LongMemory}Long Memory", RequireRestart = false, Order = 4,

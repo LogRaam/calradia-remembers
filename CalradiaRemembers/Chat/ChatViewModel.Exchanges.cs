@@ -154,12 +154,21 @@ namespace CalradiaRemembers.Chat
             // stimulus only nudges the model to perform it and not restart or repeat.
             _director?.AdvanceStory();
 
+            // Voiced captive aggressor (opt-in): when a secondary man steps up (AnotherSingle) and the toggle is
+            // on, HE performs this beat in his own voice. voiceSpeaker is null on every other beat, so the lead
+            // captor keeps the turn exactly as before. The lead stays the scene's speaker (_scenePauseSpeaker, and
+            // the conclude/summary paths below, which must write the lead's profile); only this beat's call, render
+            // and transcript line belong to the stepped-up man.
+            ChatSpeaker voiceSpeaker = ResolveVoicedAggressorForBeat(_captiveEncounterIsBandit);
+            ChatSpeaker beatSpeaker = voiceSpeaker ?? speaker;
+            NpcProfile beatProfile = voiceSpeaker?.Profile ?? profile;
+
             string stimulus = CaptiveSceneText.BuildContinuationStimulus();
             ModLog.Info($"[SCENE] continuation {_sceneContinuations} → {behavior.LlmServices.ModelId} " +
                         $"(scene {LlmServices.ActiveSceneKind})...");
 
             if (!await EnsureTranscriptCompressedAsync()) return;
-            ChatSession session = BuildSessionFor(speaker);
+            ChatSession session = BuildSessionFor(beatSpeaker);
             var world = new WorldState {
                CurrentDay = behavior.GameStateBridge.GetCurrentGameDay(),
                Season = behavior.GameStateBridge.GetCalendarDate(),
@@ -169,21 +178,28 @@ namespace CalradiaRemembers.Chat
                Rumors = ""
             };
             EncounterContext context = EncounterContextBuilder.Build(
-               speaker.Hero, profile, behavior.GameStateBridge,
+               beatSpeaker.Hero, beatProfile, behavior.GameStateBridge,
                null,
-               BuildContextWitnesses(speaker),
+               voiceSpeaker != null
+                  ? BuildVoicedAggressorWitnesses(voiceSpeaker)
+                  : BuildContextWitnesses(speaker),
                isCollectiveCaptiveScene: _captiveEncounterIsCollective,
                playerStatusOverride: PlayerStatusVsNpc.Captive,
                captiveIntent: _captiveEncounterIntent,
                captorIsBandit: _captiveEncounterIsBandit,
                sceneStage: _director?.CurrentStage ?? CaptiveSceneStage.Intensify,
-               aggressorKind: _director?.CurrentAggressor ?? CaptiveAggressorKind.Lead,
+               // From the stepped-up man's own POV HE is the one acting, so he reads the Lead "you act now" beat
+               // directive (AggressorKind's only reader is PromptBuilder's stage directive), never "another steps
+               // up and you narrate him". Every other beat keeps the director's real aggressor kind.
+               aggressorKind: voiceSpeaker != null
+                  ? CaptiveAggressorKind.Lead
+                  : _director?.CurrentAggressor ?? CaptiveAggressorKind.Lead,
                captiveVictimName: _captiveVictimName,
                playerCoercedAgainstCompanion: _captivePlayerCoerced,
                captiveVictimIsFemale: _captiveVictimIsFemale,
-               hideGeneratedDepth: GeneratedDepthHidden(profile));
+               hideGeneratedDepth: GeneratedDepthHidden(beatProfile));
 
-            ChatMessageViewModel placeholder = MakeSpeakerMessage(speaker, PlaceholderText);
+            ChatMessageViewModel placeholder = MakeSpeakerMessage(beatSpeaker, PlaceholderText);
             _messages.Add(placeholder);
             ChatManager.ScrollToBottom();
 
@@ -194,7 +210,7 @@ namespace CalradiaRemembers.Chat
                {
                   result = await Task.Run(() =>
                                         behavior.LlmServices.ChatService.ChatAsync(
-                                           profile, world, session, stimulus, context, cts.Token))
+                                           beatProfile, world, session, stimulus, context, cts.Token))
                                      .ConfigureAwait(false);
                }
                catch (Exception netEx)
@@ -210,7 +226,7 @@ namespace CalradiaRemembers.Chat
 
             if (!result.IsSuccess)
             {
-               ReplacePlaceholder(placeholder, "(The moment passes.)", speaker);
+               ReplacePlaceholder(placeholder, "(The moment passes.)", beatSpeaker);
                ModLog.Error($"[SCENE] continuation {_sceneContinuations} failed: {result.ErrorMessage}");
 
                return;
@@ -232,7 +248,7 @@ namespace CalradiaRemembers.Chat
             // the placeholder silently removed and the player staring at nothing with no log trail.
             if (string.IsNullOrWhiteSpace(npcLine) && string.IsNullOrWhiteSpace(result.Response?.Narration))
             {
-               ReplacePlaceholder(placeholder, "(The moment passes.)", speaker);
+               ReplacePlaceholder(placeholder, "(The moment passes.)", beatSpeaker);
                ModLog.Error($"[SCENE] continuation {_sceneContinuations}: the model returned an empty beat " +
                             "(no dialogue, no narration).");
 
@@ -247,11 +263,11 @@ namespace CalradiaRemembers.Chat
             if (narrationFirst)
                AppendNarration(result.Response.Narration, placeholder);
 
-            npcLine = RenderNpcTurn(placeholder, speaker, result.Response);
+            npcLine = RenderNpcTurn(placeholder, beatSpeaker, result.Response);
             _captiveBeatCount++;
             if (!string.IsNullOrEmpty(npcLine))
             {
-               RecordTranscript(false, speaker.Name, speaker.Hero?.StringId, npcLine);
+               RecordTranscript(false, beatSpeaker.Name, beatSpeaker.Hero?.StringId, npcLine);
             }
 
             if (!narrationFirst && !string.IsNullOrWhiteSpace(result.Response?.Narration))
@@ -278,7 +294,9 @@ namespace CalradiaRemembers.Chat
 
             LogVramSample("scene");
 
-            if (result.Response?.Actions != null)
+            // A voiced secondary aggressor speaks prose only: his [ACTION] tags never run, so he cannot end a
+            // scene the director alone owns. The lead's own beats keep the end_conversation handling below.
+            if (voiceSpeaker == null && result.Response?.Actions != null)
                foreach (GameAction action in result.Response.Actions)
                {
                   if (!string.Equals(action.Type, "end_conversation",

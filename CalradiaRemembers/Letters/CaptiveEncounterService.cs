@@ -385,6 +385,55 @@ namespace CalradiaRemembers.Letters
       }
 
       /// <summary>
+      ///   Builds the heroless profile a stepped-up secondary aggressor needs to PERFORM his own beat in a
+      ///   collective captive scene (opt-in; <see cref="CalradiaRemembers.Logic.Captivity.VoicedCaptiveAggressorPolicy" />).
+      ///   Seeded from the <see cref="WitnessEntry" /> the scene already built for him -- his name, his relation
+      ///   to the lead, and his agenda/persona -- so he sounds like himself and not the chief. No Hero and no
+      ///   store: his lines are transient, attributed to him by name in the transcript
+      ///   (<c>SessionHistoryComposer</c> claims nothing for an empty id) and never folded into the lead
+      ///   captor's record. Male by default, matching the "his own appetite" / "one of your men" framing the
+      ///   witness entries already carry.
+      /// </summary>
+      internal static NpcProfile BuildAggressorWitnessProfile(WitnessEntry witness, bool captorIsBandit)
+      {
+         string persona = string.IsNullOrWhiteSpace(witness?.Persona)
+            ? ""
+            : witness.Persona.Trim();
+         string baseManner = captorIsBandit
+            ? "One of the band, crowding in for his own pleasure -- lawless, rough, contemptuous of a captive's dignity."
+            : "One of the captor's men, acting on his lord's leave -- cold, hard, and used to taking what he is allowed.";
+         string key = string.IsNullOrWhiteSpace(witness?.Name)
+            ? "unnamed"
+            : witness.Name.Trim().Replace(' ', '_').ToLowerInvariant();
+
+         return new NpcProfile {
+            Id = $"captive_aggressor_{key}",
+            Name = string.IsNullOrWhiteSpace(witness?.Name)
+               ? "One of them"
+               : witness.Name,
+            IsFemale = false,
+            Faction = captorIsBandit
+               ? "Brigands"
+               : "Soldiers",
+            Clan = "no honest house",
+            Personality = string.IsNullOrEmpty(persona)
+               ? baseManner
+               : baseManner + " " + persona,
+            Trait = string.IsNullOrEmpty(persona)
+               ? baseManner
+               : persona,
+            Romantic = new RomanticProfile {
+               IsFemale = false,
+               Orientation = SexualOrientation.Heterosexual,
+               ArchetypeName = captorIsBandit
+                  ? "Ruthless brigand"
+                  : "Hardened soldier",
+               Kinks = new List<Kink> {Kink.PowerImbalance, Kink.Dominance, Kink.FreeUse}
+            }
+         };
+      }
+
+      /// <summary>
       ///   Resolves a real bandit-troop <see cref="CharacterObject" /> to stand in as the face of
       ///   a synthesized brigand captor (who has no Hero). Picks the strongest troop in the capturing
       ///   party — a sea raider, forest brigand, etc., matching their faction — and falls back to a

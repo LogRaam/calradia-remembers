@@ -11,7 +11,7 @@ player says "I turned it off and it still happens", the readers listed here are 
 it is missing from the list. Read from syntax; blind spots in the header of `SettingsReadersMap.cs` (a value handed
 on to the SDK or a helper shows only where it is read).
 
-129 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
+130 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
 and so are the setup guides that set a setting (they write it, they do not obey it).
 
 ## Read by one member only
@@ -70,6 +70,7 @@ Fine when the setting governs one thing. Worth a look when its hint promises mor
 | Show secret memories (`ShowSecretMemories`) | `ChatViewModel.PanelShow` |
 | Story Log (`StoryLogging`) | `StoryLog.IsEnabled` |
 | Strategic Assessment (AI) (`EnableStrategicAssessment`) | `StrategicAssessmentService.Populate` |
+| Voiced captive aggressors (`VoicedCaptiveAggressors`) | `ChatViewModel.ResolveVoicedAggressorForBeat` |
 | War duty window (days) (`WarDutyWindowDays`) | `WarDutyBehavior.Live` |
 | War levy scale (%) (`WarLevyScalePercent`) | `WarDutyBehavior.Open` |
 | Witness Density (`WitnessDensity`) | `WitnessResolver.ResolveAutoWitnesses` |
@@ -107,7 +108,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 
 | Setting | Readers in play | Set by a setup guide | cr.test / console |
 |---|---|---|---|
-| Adult Content Level (`AdultContentLevel`) | `AppreciationBehavior.ScanCandidates`, `AuthoredQuestBehavior.FactsFor`, `AuthoredQuestBehavior.StopIfContentLowered`, `BannerlordGameStateBridge.ExecuteChangeRelation`, `BannerlordGameStateBridge.ExecuteExecutePlayer`, `BannerlordGameStateBridge.ExecuteHarmPrisoner`, `BannerlordGameStateBridge.ExecuteImpregnationRisk`, `CaptiveEncounterService.CheckAndTrigger`, `CaptiveEncounterService.TryCaptorAudience`, `ChatViewModel.RecordCaptiveConquestChronicleIfNeeded`, `ChatViewModel.RunLlmExchangeAsync`, `CompanionAffectionBehavior.EligibilityOf`, `CompanionAffectionBehavior.OnWeeklyTick`, `CrContent.AdultContentLevel`, `CrRomance.RecordSharedIntimacy`, `CrRomance.WouldAcceptIntimacy`, `EncounterContextBuilder.ResolveCaptiveOffer`, `EncounterContextBuilder.ResolveCaptorMayExecutePlayer`, `EncounterContextBuilder.ResolveHeldSecretHushRecentlyPaid`, `EncounterContextBuilder.ResolveHeldSecretLoverSubject`, `EncounterContextBuilder.SecretBondFactsFor`, `HeartPageReader.LinesFor`, `HiddenAffairBehavior.Enabled`, `HiddenAffairBehavior.PromptFor`, `IntimacyBargainEligibility.IsEligible`, `IntimateActApplier.Apply`, `IntimateActApplier.ReaderBlock`, `LetterTriggerEvaluator.CollectLoveConfessions`, `LlmServices.BuildChatService`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `LoveConfessionReader.RegisterOf`, `ManualActionMenuController.ResolveFacts`, `MisdeedsPageReader.LinesFor`, `PregnancyService.RecordConceptionChronicleIfNeeded`, `SecretExposure.HeldFor`, `TraumaPageReader.LinesFor`, `VanillaCaptivityPatch.Prefix` | Adult guide | 28 |
+| Adult Content Level (`AdultContentLevel`) | `AppreciationBehavior.ScanCandidates`, `AuthoredQuestBehavior.FactsFor`, `AuthoredQuestBehavior.StopIfContentLowered`, `BannerlordGameStateBridge.ExecuteChangeRelation`, `BannerlordGameStateBridge.ExecuteExecutePlayer`, `BannerlordGameStateBridge.ExecuteHarmPrisoner`, `BannerlordGameStateBridge.ExecuteImpregnationRisk`, `CaptiveEncounterService.CheckAndTrigger`, `CaptiveEncounterService.TryCaptorAudience`, `ChatViewModel.RecordCaptiveConquestChronicleIfNeeded`, `ChatViewModel.ResolveVoicedAggressorForBeat`, `ChatViewModel.RunLlmExchangeAsync`, `CompanionAffectionBehavior.EligibilityOf`, `CompanionAffectionBehavior.OnWeeklyTick`, `CrContent.AdultContentLevel`, `CrRomance.RecordSharedIntimacy`, `CrRomance.WouldAcceptIntimacy`, `EncounterContextBuilder.ResolveCaptiveOffer`, `EncounterContextBuilder.ResolveCaptorMayExecutePlayer`, `EncounterContextBuilder.ResolveHeldSecretHushRecentlyPaid`, `EncounterContextBuilder.ResolveHeldSecretLoverSubject`, `EncounterContextBuilder.SecretBondFactsFor`, `HeartPageReader.LinesFor`, `HiddenAffairBehavior.Enabled`, `HiddenAffairBehavior.PromptFor`, `IntimacyBargainEligibility.IsEligible`, `IntimateActApplier.Apply`, `IntimateActApplier.ReaderBlock`, `LetterTriggerEvaluator.CollectLoveConfessions`, `LlmServices.BuildChatService`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `LoveConfessionReader.RegisterOf`, `ManualActionMenuController.ResolveFacts`, `MisdeedsPageReader.LinesFor`, `PregnancyService.RecordConceptionChronicleIfNeeded`, `SecretExposure.HeldFor`, `TraumaPageReader.LinesFor`, `VanillaCaptivityPatch.Prefix` | Adult guide | 28 |
 | Allow Captor Executions (`AllowCaptorExecutions`) | `BannerlordGameStateBridge.ExecuteExecutePlayer`, `EncounterContextBuilder.ResolveCaptorMayExecutePlayer` | Adult guide | 0 |
 | Allow Fief And Marriage Quest Rewards (`AllowFiefAndMarriageQuestRewards`) | `BannerlordGameStateBridge.ExecuteGrantFief`, `BannerlordGameStateBridge.GrantFiefReward`, `BannerlordGameStateBridge.GrantMarriageRewardDirect`, `EncounterContextBuilder.Build`, `QuestFactory.ResolveReward` | World guide | 1 |
 | Ask Which Companions Come Along (`AskCompanionsAtStart`) | `WitnessResolver.ShowCompanionPickerIfNeeded` | Conversations guide | 0 |
@@ -147,6 +148,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Scene Narration (`SceneNarration`) | `ChatViewModel.AppendModelNarration`, `ChatViewModel.ApplyDramaturgeReading`, `ChatViewModel.ComposedOpeningFactsFor`, `ChatViewModel.NarrateReactionAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | Connection or Chat setup, Conversations guide | 3 |
 | Strategic Assessment (AI) (`EnableStrategicAssessment`) | `StrategicAssessmentService.Populate` | World guide | 0 |
 | Unasked Letters (`UnaskedLetters`) | `LetterBox.IsSilenced`, `LetterTriggerEvaluator.EvaluateDaily`, `StanceConsequenceBehavior.TryWrite` | Letters guide | 2 |
+| Voiced captive aggressors (`VoicedCaptiveAggressors`) | `ChatViewModel.ResolveVoicedAggressorForBeat` | (none) | 0 |
 | Witness Density (`WitnessDensity`) | `WitnessResolver.ResolveAutoWitnesses` | Conversations guide | 1 |
 | Women In The Ranks (`WomenInRanks`) | `WomenInRanksPatch.Postfix` | World guide | 0 |
 | Write Letters on Arrival (`WriteLettersOnArrival`) | `LetterBox.Receive` | Letters guide | 0 |

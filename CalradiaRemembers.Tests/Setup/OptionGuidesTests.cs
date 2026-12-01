@@ -27,7 +27,8 @@ namespace CalradiaRemembers.Tests.Setup
       // Settings no guide covers yet, by property. Remove a name when its theme is written: the test fails while a guided
       // setting is still listed, so the list cannot hide a gap it no longer has.
       // PromptProfile: a Dropdown<string> filled at run time from the profile files, which the guides cannot list yet.
-      private static readonly HashSet<string> NotYetGuided = new();
+      // VoicedCaptiveAggressors: ships with the voiced captive aggressor increment (Gabriel, 30/11/2026); its setup guide is a later step.
+      private static readonly HashSet<string> NotYetGuided = new() {"VoicedCaptiveAggressors"};
 
       private sealed class MenuSetting
       {

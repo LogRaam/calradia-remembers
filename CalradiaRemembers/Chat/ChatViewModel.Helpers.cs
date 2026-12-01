@@ -189,6 +189,99 @@ namespace CalradiaRemembers.Chat
       }
 
       /// <summary>
+      ///   Resolves the stepped-up secondary aggressor who should VOICE this captive beat himself, or null to
+      ///   leave the beat to the lead captor (today's behaviour). Opt-in; only ever on an AnotherSingle beat whose
+      ///   captive stage directive actually fires. A new AnotherSingle act is detected on its Initiate beat: the
+      ///   act ordinal advances and the Nth act maps to the Nth synthetic (heroless) aggressor witness, built once
+      ///   and reused across the act's two beats. The decision itself is the pure
+      ///   <see cref="VoicedCaptiveAggressorPolicy" />.
+      /// </summary>
+      private ChatSpeaker ResolveVoicedAggressorForBeat(bool captorIsBandit)
+      {
+         if (!ModSettings.VoicedCaptiveAggressors) return null;
+
+         CaptiveAggressorKind who = _director?.CurrentAggressor ?? CaptiveAggressorKind.Lead;
+         CaptiveSceneStage stage = _director?.CurrentStage ?? CaptiveSceneStage.Intensify;
+
+         if (who == CaptiveAggressorKind.AnotherSingle && stage == CaptiveSceneStage.Initiate)
+         {
+            _voicedAggressorActOrdinal++;
+            _voicedAggressorSpeaker = BuildVoicedAggressorSpeaker(_voicedAggressorActOrdinal, captorIsBandit);
+         }
+         else if (who != CaptiveAggressorKind.AnotherSingle)
+         {
+            _voicedAggressorSpeaker = null; // any non-AnotherSingle beat reverts to the lead
+         }
+
+         // The continuation path is always the player-captive scene (never a captor scene, PlayerStatus = Captive),
+         // so the stage-directive gate reduces to: Hardcore, no companion victim, a sexual intent. Mirrors
+         // PromptBuilder.ShouldAppendCaptiveStageDirective, the one reader of the beat directive the man performs.
+         var facts = new VoicedCaptiveAggressorFacts {
+            FeatureEnabled = true,
+            CaptiveStageDirectiveFires = ModSettings.AdultContentLevel >= AdultContentLevel.Hardcore
+                                         && string.IsNullOrEmpty(_captiveVictimName)
+                                         && CaptiveSceneIntentRules.IsSexual(_captiveEncounterIntent),
+            CurrentAggressor = who,
+            AggressorWitnessIsVoiceable = _voicedAggressorSpeaker != null
+         };
+
+         return VoicedCaptiveAggressorPolicy.ShouldVoiceAggressor(facts)
+            ? _voicedAggressorSpeaker
+            : null;
+      }
+
+      /// <summary>
+      ///   Builds the heroless speaker for the Nth AnotherSingle act: the Nth synthetic (heroless) aggressor
+      ///   witness. Returns null when the ordinal runs past the synthetic men (a real-hero lord witness is
+      ///   deferred, so his act falls back to the lead narrating). Carries his own troop face so his beat does not
+      ///   render under the chief's portrait.
+      /// </summary>
+      private ChatSpeaker BuildVoicedAggressorSpeaker(int ordinal, bool captorIsBandit)
+      {
+         List<WitnessEntry> men = _witnesses
+                                  .Where(w => w != null && !w.IsCaptiveVictim && string.IsNullOrEmpty(w.HeroStringId))
+                                  .ToList();
+
+         if (ordinal < 0 || ordinal >= men.Count) return null;
+
+         WitnessEntry witness = men[ordinal];
+         _witnessPortraits.TryGetValue(witness.Name, out CharacterObject face);
+
+         return new ChatSpeaker {
+            IsMain = false,
+            Hero = null,
+            Name = witness.Name,
+            Profile = CaptiveEncounterService.BuildAggressorWitnessProfile(witness, captorIsBandit),
+            PortraitCharacter = face ?? CaptiveEncounterService.ResolveBanditTroop(null)
+         };
+      }
+
+      /// <summary>
+      ///   The room as the stepped-up man reads it: the lead captor whose leave he acts on (synthesized, because a
+      ///   bandit chief has no Hero to become a witness entry), plus the other men and the victim companion, never
+      ///   himself. Replaces <see cref="BuildContextWitnesses" /> for his turn, whose !IsMain branch excludes by
+      ///   hero id and so would mishandle a room of heroless men.
+      /// </summary>
+      private IReadOnlyList<WitnessEntry> BuildVoicedAggressorWitnesses(ChatSpeaker voiceSpeaker)
+      {
+         var list = new List<WitnessEntry> {
+            new() {
+               Name = _npcName,
+               HeroStringId = _npcHero?.StringId,
+               RelationToNpc = "the one who holds this prisoner, whose leave you act on",
+               IsPlayerCompanion = false,
+               Persona = _captiveEncounterProfile?.Trait ?? ""
+            }
+         };
+
+         foreach (WitnessEntry w in _witnesses)
+            if (w != null && !string.Equals(w.Name, voiceSpeaker.Name, StringComparison.Ordinal))
+               list.Add(w);
+
+         return list;
+      }
+
+      /// <summary>
       ///   Tells the speaker of the turn who each person present is to them: kin and rank (fearente, Nexus, 29/10/2026).
       ///   Last, so every copy made before it cannot drop it, and from the speaker's own side of the room.
       /// </summary>
@@ -803,6 +896,12 @@ namespace CalradiaRemembers.Chat
 
       private ChatMessageViewModel MakeSpeakerMessage(ChatSpeaker speaker, string text)
       {
+         // A voiced secondary aggressor (collective captive scene) is heroless but carries his OWN troop face, so
+         // his beat does not render under the lead captor's portrait (the DISPLAY rule). Checked first, before the
+         // heroless-main fallback below, which would otherwise hand him the lead's face.
+         if (speaker.PortraitCharacter != null && speaker.Hero?.CharacterObject == null)
+            return new ChatMessageViewModel(speaker.PortraitCharacter, speaker.Name, text, false);
+
          // A heroless main speaker (synthesized bandit captor) renders from the fallback troop face.
          if (speaker.IsMain && speaker.Hero?.CharacterObject == null && _npcPortraitCharacter != null)
             return new ChatMessageViewModel(_npcPortraitCharacter, speaker.Name, text, false);

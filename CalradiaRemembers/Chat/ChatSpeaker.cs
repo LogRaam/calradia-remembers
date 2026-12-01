@@ -21,6 +21,11 @@ namespace CalradiaRemembers.Chat
       public Hero Hero;
       public bool IsMain;
       public string Name;
+
+      // An explicit troop face for a HEROLESS speaker who must not borrow the lead captor's portrait: a voiced
+      // secondary aggressor in a collective captive scene carries his own here, so his beat renders under his
+      // own avatar (MakeSpeakerMessage prefers it). Null for every ordinary speaker.
+      public CharacterObject PortraitCharacter;
       public NpcProfile Profile;
    }
 }

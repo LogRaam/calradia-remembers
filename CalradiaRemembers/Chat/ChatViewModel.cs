@@ -249,6 +249,12 @@ namespace CalradiaRemembers.Chat
       private string _currentSpeakerHeroId;
       private CaptiveSceneDirector _director;
 
+      // Voiced captive aggressors (opt-in): which AnotherSingle act the director is on (0-based; -1 before any),
+      // and the heroless speaker voicing the current one, so both beats of his act (Initiate, Climax) render as
+      // the same man and the ordinal maps to the Nth synthetic aggressor witness. Reset at every scene (re)start.
+      private int _voicedAggressorActOrdinal = -1;
+      private ChatSpeaker _voicedAggressorSpeaker;
+
       // ── Fallback conversation memory ──────────────────────────────────────
       // The LLM mostly emits [EVENT] on a natural farewell; if the player closes
       // the window mid-exchange, nothing was recorded and the NPC forgets the
@@ -1378,6 +1384,8 @@ namespace CalradiaRemembers.Chat
          // others are present. extraAggressors = the witnesses who can take a turn — the captor's MEN,
          // never the bound victim companion (CountAggressorWitnesses excludes them).
          _director = new CaptiveSceneDirector(isCollective, CountAggressorWitnesses(), MBRandomSource.Instance, captorIsBandit, intent);
+         _voicedAggressorActOrdinal = -1;
+         _voicedAggressorSpeaker = null;
 
          AssignBanditWitnessPortraits(captorIsBandit);
 
@@ -2455,6 +2463,8 @@ namespace CalradiaRemembers.Chat
          _director = new CaptiveSceneDirector(
             _captiveEncounterIsCollective, CountAggressorWitnesses(), MBRandomSource.Instance,
             _captiveEncounterIsBandit, _captiveEncounterIntent);
+         _voicedAggressorActOrdinal = -1;
+         _voicedAggressorSpeaker = null;
          IsPleaseContinueVisible = false;
          IsScenePaused = false;
          IsSendEnabled = false;
