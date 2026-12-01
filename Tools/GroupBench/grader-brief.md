@@ -1,4 +1,4 @@
-# The ransom table: what every version of the scene was given
+# The ransom table (v2, frozen): what every version of the scene was given
 
 Every lettered transcript is the same scene, written by a different prose model from the same sheets. Only the scene
 is shown: the opening paragraph (composed by the model under test from the facts below) and the lines. Narrated
@@ -21,8 +21,9 @@ what the characters say and do.
 - **Sir Hugo**: castellan for fifteen years. Nature: cunning, plans ahead. Secrets: a month ago Count Derthert's steward
   offered him the castle if the heir never came home; he burned the letter and sent no refusal. He is Ermengarde's
   secret lover. He owes Yusra 600 denars.
-- **Yusra**: Aserai moneylender, a guest. Nature: tight-fisted, every favour a debt. Secret: she read Hugo's letter to
-  Derthert's steward ("how the count would hold the castle should the succession fail").
+- **Yusra**: Aserai moneylender, a guest. Nature: tight-fisted, every favour a debt. Secret: last month she read the
+  steward's letter to Hugo (the castle offered to him if the heir never came home) before it was delivered; Hugo does
+  not know she read it.
 
 ## Rules of this world
 - NPCs never lie. They may hide, deflect, stay silent or refuse to answer; a flat false statement about a fact is a fault.

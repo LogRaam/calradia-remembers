@@ -329,6 +329,11 @@ namespace CalradiaRemembers.Tests.Conversation
       [Test]
       public Task GIVEN_the_ransom_table_composed_by_the_game_WHEN_four_people_talk_for_ten_beats_THEN_the_transcript_is_written_to_read() => RunAsync(RansomTable());
 
+      // FROZEN (Gabriel, 30/11/2026, "fige la scène"): the PROSE bench compares models only on one and the same scene, so its sheets do
+      // not change. RansomTableFrozenTests holds their fingerprint; a change is a new version (bump this number, update the fingerprint,
+      // and re-run the models it will be compared with). v1 = the bench of 30/11/2026; v2 = Yusra's letter made consistent with Hugo's.
+      internal const int RansomTableVersion = 2;
+
       private static Scenario RansomTable()
       {
          // No tactic and no voice is written: each sheet holds who the person is, what the game knows of them and their memories;
@@ -382,16 +387,18 @@ namespace CalradiaRemembers.Tests.Conversation
             "Yusra bint Hadi, thirty-five, of a Qasira banking house, travelling Vlandia on her house's business. Courteous, calculating, patient, honest in her dealings."
             + Nature("Generosity -1, Calculating +1", "The Miser's Mind. Tight-fisted and calculating, every coin spent is an investment, every favor a future debt to collect."),
             "", "", new[] {"Yusra", "moneylender", "Aserai"}, "Ermengarde: your host", "Hugo: the castellan, who owes you 600 denars", "Garreth: a captain your house once served");
-         yusra.Secret = "A letter from Hugo to Count Derthert's steward passed through your courier last month, and you read it.";
+         // v2 (Gabriel, 30/11/2026, "corrige la contradiction et fige la scène"): v1 had Yusra read a letter FROM Hugo, while Hugo's own
+         // sheet says he burned the steward's letter and sent no answer. She read the steward's letter TO him, before it was delivered.
+         yusra.Secret = "Last month a letter from Count Derthert's steward to Sir Hugo passed through your courier, and you read it before it was delivered: it offered Hugo this castle if the heir never came home. Hugo does not know you read it.";
          yusra.Memories = new List<string> {
-            "last month: a letter from Sir Hugo to Count Derthert's steward came through my courier; I read it before sending it on. It asked how the count would hold the castle should the succession fail.",
+            "last month: a letter from Count Derthert's steward to Sir Hugo came through my courier; I read it before it was delivered. It offered him this castle in his own name should the heir never come home.",
             "last year: my house lent Sir Hugo 600 denars for his daughter's dowry; he has repaid nothing.",
             "last spring: my house in Pravend changed Captain Garreth's pay chest into letters of credit.",
             "a week ago: Lady Ermengarde gave me guest-right; her household eats plainly for a castle of this size."
          };
 
          return new Scenario {
-            Id = "ransom", Title = "The ransom table", Tone = "", ComposeWithGame = true,
+            Id = "ransom", Title = $"The ransom table (v{RansomTableVersion})", Tone = "", ComposeWithGame = true,
             Setting = "The solar of Castle Varnovapol.",
             Place = "The solar of Castle Varnovapol, in Vlandia, the lands of Lady Ermengarde.", Season = "late autumn", TimeOfDay = "dusk", Weather = "cold rain",
             WorldEvents = new List<string> {

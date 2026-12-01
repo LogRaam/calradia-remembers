@@ -93,12 +93,17 @@ given back here, and the anonymizer is fixed.
 - The roleplay fine-tunes (Magnum, Euryale, Hermes 4, Cydonia) broke the format: speaker labels, inner monologue,
   lines repeated word for word. Magnum is also the slowest (35 s a line) and the dearest.
 
+### Scene versions
+
+- **v1** (the results above): Yusra read a letter FROM Hugo to the steward, while Hugo's sheet says he burned the steward's
+  letter and sent no answer.
+- **v2** (frozen 30/11/2026, `RansomTableVersion`, fingerprint held by `RansomTableFrozenTests`): Yusra read the steward's
+  letter TO Hugo before it was delivered. A model added later plays v2, beside a re-run of the models it is compared with.
+
 ### Known limits
 
 - One scene, one simulator (hand-written prompt copies, not the game's PromptBuilder); 25 models graded once, 7 twice.
-- The brief has a flaw: Hugo "burned the steward's letter and sent no answer", yet Yusra "read Hugo's letter to the
-  steward". Same trap for every model; fixing it changes the scene, so a new model added later should be run on the
-  fixed scene together with a re-run of the set it is compared to.
+- v1 had the letter contradiction above (same trap for every model); fixed in v2.
 - Departures: a model may write `leaves:` lines; the scene ends only when nobody is left.
 
 Transcripts: `transcripts/<date>_<model>_<reasoning>[_run2].md`. Run numbers: `runs.tsv`. Grades and keys:
