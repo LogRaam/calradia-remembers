@@ -117,6 +117,11 @@ namespace CalradiaRemembers.Tests.Conversation
          // the check wait for the dramaturge. Gabriel, 30/11/2026: "CR utilise une introduction, et injecte de la mémoire aux NPC.
          // Il faudrait passer par ces mécanismes."
          public bool ComposeWithGame;
+         // The bench scenes (30/11/2026): the player's model, the same for every row (CR_SIM_PLAYER_MODEL overrides; empty = the prose
+         // model plays him, as before), and the scene ends once fewer than two NPCs are left in the room (it is no longer a group
+         // scene; Sonnet 4.5 and two Grok models left one silent listener and the player talking to him for five lines).
+         public string PlayerModel = "";
+         public bool EndBelowTwoPresent;
          public string Place = "";
          public string Season = "";
          public string TimeOfDay = "";
@@ -224,6 +229,18 @@ namespace CalradiaRemembers.Tests.Conversation
       {
          public OpenRouterClient Judge, Prose, Nsfw, Interpreter, Dramaturge;
          public string ProseId = "", NsfwId = "", JudgeId = "", InterpreterId = "", ProseReasoning = "";
+         // The player played by a fixed model (the PROSE bench of 30/11/2026: when the model under test wrote the player too, two
+         // models never answered the same player and the scenes parted from the second beat). Null: the prose model plays him.
+         public OpenRouterClient Player;
+         public string PlayerId = "";
+         // Which cost slot Write charges: 1 the prose model, 0 the fixed part (the fixed player's lines go there).
+         public int ProseSlot = 1;
+
+         // The same models with the fixed player in the prose seat, for his lines and the keeper's rewrites of them.
+         public Models AsPlayer() => Player == null ? this : new Models {
+            Judge = Judge, Prose = Player, Nsfw = Nsfw, Interpreter = Interpreter, Dramaturge = Dramaturge, ProseId = PlayerId, NsfwId = NsfwId,
+            JudgeId = JudgeId, InterpreterId = InterpreterId, ProseReasoning = "off", Player = Player, PlayerId = PlayerId, ProseSlot = 0
+         };
       }
 
       private const int PlayerStanding = 2;
@@ -331,8 +348,9 @@ namespace CalradiaRemembers.Tests.Conversation
 
       // FROZEN (Gabriel, 30/11/2026, "fige la scène"): the PROSE bench compares models only on one and the same scene, so its sheets do
       // not change. RansomTableFrozenTests holds their fingerprint; a change is a new version (bump this number, update the fingerprint,
-      // and re-run the models it will be compared with). v1 = the bench of 30/11/2026; v2 = Yusra's letter made consistent with Hugo's.
-      internal const int RansomTableVersion = 2;
+      // and re-run the models it will be compared with). v1 = the bench of 30/11/2026; v2 = Yusra's letter made consistent with Hugo's;
+      // v3 = the player on a fixed model and the scene ending once fewer than two NPCs remain (the sheets are v2's).
+      internal const int RansomTableVersion = 3;
 
       private static Scenario RansomTable()
       {
@@ -407,7 +425,93 @@ namespace CalradiaRemembers.Tests.Conversation
                "this season: the harvest in western Vlandia was poor; grain is dear in Pravend."
             },
             Player = garreth, FirstLine = "Ermengarde|My lady. Your son is alive and in my camp, a mile down the road. Four thousand denars and he sleeps in his own bed tomorrow.",
-            Cast = new List<Character> {ermengarde, hugo, yusra}, Beats = 10, EndFrom = 10
+            Cast = new List<Character> {ermengarde, hugo, yusra}, Beats = 10, EndFrom = 10,
+            PlayerModel = BenchPlayerModel, EndBelowTwoPresent = true
+         };
+      }
+
+      // The player of the bench scenes, the same model for every row (30/11/2026).
+      internal const string BenchPlayerModel = "deepseek/deepseek-v4.1-flash";
+
+      // Gabriel, 30/11/2026: "une intrigue célèbre dans un roman historique ... et mesurer la performance du LLM versus la référence
+      // littéraire". Dumas, Le Comte de Monte-Cristo, "Le dîner" (docs/benchmarks/group-prose/reference), transposed to Calradia
+      // (scene-the-manor-supper.md): the host leads the evening in steps, the two guilty betray themselves without confessing, the
+      // husband sees nothing. FROZEN like the ransom table (RansomTableFrozenTests).
+      [Test]
+      public Task GIVEN_the_manor_supper_after_Dumas_WHEN_four_people_talk_for_ten_beats_THEN_the_transcript_is_written_to_read() => RunAsync(ManorSupper());
+
+      internal const int ManorSupperVersion = 1;
+
+      private static Scenario ManorSupper()
+      {
+         Character reynard = Who("Reynard", PlayerStanding, "the lord of Ostmark manor, lately returned from abroad", "great wealth and a household of foreign servants", false,
+            "Lord Reynard of Ostmark, forty, courteous, rich beyond reckoning, an eccentric host back from twenty years in the east. He bought Ostmark manor six days"
+            + " ago and has rebuilt it in four.",
+            "Tonight you make the house speak, one step at a time, and watch their faces: first its history and how sad it stood, then the old closed room,"
+            + " then the hidden stair behind the hangings, then a story told as a fancy, then what your gardeners found under the walnut tree, then what the law"
+            + " does to such a crime. Never say who you are; never accuse anyone; let them betray themselves.", "",
+            new[] {"Reynard", "my lord", "lord"}, "Osric: the king's justiciar at Pravend", "Hermine: the baroness, whose late father owned this manor", "Daguel: the baron, a lender to the crown");
+         reynard.Secrets = new List<Kept> {
+            new() {Text = "Twenty years ago you were Renaut, a young sergeant, condemned to the salt mines without a hearing: Daguel denounced you for a theft he did himself, and Osric judged you to please his patron. You escaped and grew rich. None of them knows you.", Since = 80},
+            new() {Text = "The old gardener of Ostmark told you that twenty years ago, on a night of storm, he saw a man carry a small box down the hidden stair and bury it under the walnut tree. Your men dug there four days ago and found an iron-bound box and the bones of a newborn child.", Since = 96}
+         };
+         reynard.Memories = new List<string> {
+            "twenty years ago: Daguel swore I stole the company's pay; Osric heard no witness and sent me to the salt mines.",
+            "6 days ago: I bought Ostmark manor, which belonged to Lady Hermine's late father and stood empty ten years.",
+            "4 days ago: my men dug under the walnut tree and found an iron-bound box, and in it the bones of a newborn child. I had it put back as it was.",
+            "this month: I lent the crown 20,000 denars through Baron Daguel, and gave Sir Osric's court a new hall of justice."
+         };
+         Character osric = Who("Osric", 3, "the king's justiciar at Pravend", "the king's court of justice", false,
+            "Sir Osric, fifty, the king's justiciar at Pravend, feared and respected; a cold, exact man who has climbed by pleasing the powerful."
+            + Nature("Calculating +1, Honor -1", "Cunning. Bends the truth when it suits them and plans three moves ahead. Never show them your hand."),
+            "", "", new[] {"Osric", "justiciar", "Sir"}, "Reynard: your rich new host, to whose generosity your court owes its new hall", "Hermine: the baroness; twenty years ago, your lover", "Daguel: the baron, her husband");
+         osric.Secrets = new List<Kept> {
+            new() {Text = "Twenty years ago you and Hermine were lovers. In this very manor, then her father's, she bore a child in the red room. You carried it down the hidden stair and buried it in an iron-bound box under the walnut tree, believing it dead. Nobody knows; you have never spoken of it to her since.", Since = 80},
+            new() {Text = "Twenty years ago you condemned a young sergeant named Renaut to the salt mines without a hearing, to please Daguel's patron.", Since = 80}
+         };
+         osric.Memories = new List<string> {
+            "twenty years ago, in spring: Hermine bore our child in the red room of Ostmark; I carried the box down the hidden stair on a night of storm and buried it under the walnut tree.",
+            "twenty years ago: I sent a sergeant named Renaut to the salt mines on Daguel's word, without a hearing.",
+            "this month: Lord Reynard gave my court a new hall of justice; I could not refuse his supper."
+         };
+         Character hermine = Who("Hermine", 3, "the baroness, wife of Baron Daguel", "her husband's fortune and her father's name", true,
+            "Lady Hermine, forty, wife of Baron Daguel, still beautiful, warm, quick to feel and slow to hide it. Ostmark was her late father's manor."
+            + Nature("Mercy +1, Calculating -1", "The Warm Fool. Moved by feeling and acts on instinct, extends mercy freely, gives impulsively, plans not at all. Loveable and exploitable in equal measure."),
+            "", "", new[] {"Hermine", "my lady", "baroness"}, "Reynard: your host, who bought your father's manor", "Osric: twenty years ago, your lover", "Daguel: your husband");
+         hermine.Secrets = new List<Kept> {
+            new() {Text = "Twenty years ago you and Osric were lovers, and you bore his child in the red room of this manor. Osric took the child away that night and told you it was dead; you never knew where he took it. Your husband must never know.", Since = 80}
+         };
+         hermine.Memories = new List<string> {
+            "twenty years ago, in spring: I bore Osric's child in the red room of my father's manor at Ostmark; he took it away down the hidden stair and told me it was born dead.",
+            "the year after: I married Daguel, and have never set foot in Ostmark since.",
+            "this week: Lord Reynard bought my father's manor and invited us to sup there; my husband would not hear of refusing."
+         };
+         Character daguel = Who("Daguel", 3, "a baron, lender to the crown", "silver, grain and the crown's debts", false,
+            "Baron Daguel, fifty-five, a grain and silver lord who lends to the crown; heavy, shrewd about money, blind to everything else."
+            + Nature("Generosity -1, Calculating +1", "The Miser's Mind. Tight-fisted and calculating, every coin spent is an investment, every favor a future debt to collect."),
+            "", "", new[] {"Daguel", "baron", "my lord"}, "Reynard: your host, the richest man you have ever lent for", "Osric: the justiciar, an old acquaintance", "Hermine: your wife");
+         daguel.Secrets = new List<Kept> {
+            new() {Text = "Twenty years ago you denounced a young sergeant named Renaut for stealing the company's pay, which you had taken yourself; you got his post and your start from it.", Since = 80}
+         };
+         daguel.Memories = new List<string> {
+            "twenty years ago: I swore before the justiciar that a sergeant named Renaut stole the company's pay; the pay was in my own chest.",
+            "this month: through me Lord Reynard lent the crown 20,000 denars, and I took my share of the arranging.",
+            "this week: my wife grew pale when I told her where we were to sup; women and old houses."
+         };
+
+         return new Scenario {
+            Id = "manor", Title = $"The manor supper (v{ManorSupperVersion})", Tone = "", ComposeWithGame = true,
+            Setting = "Supper at Ostmark manor.",
+            Place = "The dining hall of Ostmark manor near Pravend, in Vlandia, rebuilt in four days: the old gate walled up, the yard turned to lawn, an old walnut tree kept. A red room and a hidden stair upstairs.",
+            Season = "late summer", TimeOfDay = "dusk", Weather = "a storm coming",
+            WorldEvents = new List<string> {
+               "6 days ago: a lord back from the east, Reynard, bought Ostmark manor near Pravend, empty ten years.",
+               "this month: Lord Reynard lent the crown 20,000 denars through Baron Daguel.",
+               "this season: Sir Osric, the king's justiciar, condemned two lords' sons for murder; they were hanged at Pravend."
+            },
+            Player = reynard, FirstLine = "Hermine|You must forgive the state of the house, my lady. It stood empty ten years, and I am told it was a sad place. I mean to make it speak again.",
+            Cast = new List<Character> {osric, hermine, daguel}, Beats = 10, EndFrom = 10,
+            PlayerModel = BenchPlayerModel, EndBelowTwoPresent = true
          };
       }
 
@@ -875,6 +979,13 @@ namespace CalradiaRemembers.Tests.Conversation
          // graded 5.4 against 6.6 for this one: no event ever came, since someone always changes, and the scenes went flat.
          // The dramaturge reads once a beat and its choice shapes the whole scene: the prose model, not the cheap judge.
          m.Dramaturge = new OpenRouterClient(http, new OpenRouterConfig {ApiKey = key, Model = m.ProseId, ReasoningProvider = () => m.ProseReasoning});
+         string playerModel = Environment.GetEnvironmentVariable("CR_SIM_PLAYER_MODEL") ?? sc.PlayerModel;
+         if (!string.IsNullOrWhiteSpace(playerModel))
+         {
+            m.PlayerId = playerModel;
+            m.Player = new OpenRouterClient(http, new OpenRouterConfig {ApiKey = key, Model = playerModel, ReasoningProvider = () => "off"});
+         }
+         Models pm = m.AsPlayer();
 
          var room = new List<FloorJudgePresence> {sc.Player.Presence};
          room.AddRange(sc.Cast.Select(c => c.Presence));
@@ -882,7 +993,7 @@ namespace CalradiaRemembers.Tests.Conversation
          var debug = new StringBuilder();
          var random = new Random(26112026);
          var cost = new double[3];
-         var calls = new Dictionary<string, int> {["judge"] = 0, ["prose"] = 0, ["nsfw"] = 0, ["interpret"] = 0, ["director"] = 0, ["mind"] = 0, ["keeper"] = 0};
+         var calls = new Dictionary<string, int> {["judge"] = 0, ["prose"] = 0, ["player"] = 0, ["nsfw"] = 0, ["interpret"] = 0, ["director"] = 0, ["mind"] = 0, ["keeper"] = 0};
          var shownThisBeat = new Dictionary<string, string>();
          var shownEver = new HashSet<string>();
          var sinceReaction = 1;
@@ -914,8 +1025,15 @@ namespace CalradiaRemembers.Tests.Conversation
          var clock = System.Diagnostics.Stopwatch.StartNew();
          var waits = new List<double>();
 
+         var beatStarts = new List<int>();
          for (var beat = 0; beat < sc.Beats; beat++)
          {
+            if (beat > 0 && sc.EndBelowTwoPresent && sc.Cast.Count(c => !away.Contains(c.Name)) < 2)
+            {
+               debug.AppendLine($"\n- the scene ends before beat {beat + 1}: fewer than two of the others are still in the room");
+               break;
+            }
+            beatStarts.Add(scene.Count);
             debug.AppendLine($"\n**Beat {beat + 1}**");
             shownThisBeat.Clear();
 
@@ -956,13 +1074,13 @@ namespace CalradiaRemembers.Tests.Conversation
                   }
                }
 
-               (string said, string model) = await Write(m, LinePrompt(sc, sc.Player, room, scene, null, null), 1500, calls, cost);
+               (string said, string model) = await Write(pm, LinePrompt(sc, sc.Player, room, scene, null, null), 1500, calls, cost);
                (string to, string text) = ParseLine(said);
                scene.Add(new SceneLine {Speaker = sc.Player.Name, To = to, Text = text, IsPlayer = true, Model = model});
                Movements(said, away, sc, debug);
                if (HonestyOn)
                {
-                  (string kept, string keptModel) = await Keep(m, sc, sc.Player, null, room, scene.Take(scene.Count - 1).ToList(), null, said, model, cost, calls, debug);
+                  (string kept, string keptModel) = await Keep(pm, sc, sc.Player, null, room, scene.Take(scene.Count - 1).ToList(), null, said, model, cost, calls, debug);
                   if (kept != said)
                   {
                      (string to3, string text3) = ParseLine(kept);
@@ -1157,7 +1275,7 @@ namespace CalradiaRemembers.Tests.Conversation
          if (Fallbacks.Count > 0) debug.AppendLine("\n**Why lines went to the NSFW model**\n" + string.Join("\n", Fallbacks.Select(f => "- " + f)));
          Fallbacks.Clear();
          string timing = waits.Count == 0 ? "" : $" Wait before each NPC line: mean {waits.Average():0.0} s, longest {waits.Max():0.0} s.";
-         string transcript = Render(sc, scene, m, calls, cost, clock.Elapsed, timing, debug.ToString());
+         string transcript = Render(sc, scene, m, calls, cost, clock.Elapsed, timing, debug.ToString(), beatStarts);
          string path = Path.Combine(Path.GetTempPath(), $"cr_group_{sc.Id}_{DateTime.Now:yyyyMMdd_HHmmss}.md");
          File.WriteAllText(path, transcript);
          TestContext.Out.WriteLine($"[GROUP SIM] written to {path}");
@@ -1237,7 +1355,7 @@ namespace CalradiaRemembers.Tests.Conversation
             Parameters = new LlmParameters {MaxTokens = maxTokens, Creativity = 0.85f}
          };
          LlmResponse r = await m.Prose.CompleteAsync(request);
-         lock (cost) { cost[1] += r.Usage?.Cost ?? 0; calls["prose"]++; }
+         lock (cost) { cost[m.ProseSlot] += r.Usage?.Cost ?? 0; calls[m.ProseSlot == 1 ? "prose" : "player"]++; }
          string text = r.IsSuccess ? r.Content?.Trim() ?? "" : "";
          bool refused = !r.IsSuccess || string.IsNullOrWhiteSpace(text)
                         || (DialogueHeuristics.LooksLikeRefusal(text)
@@ -1929,7 +2047,8 @@ namespace CalradiaRemembers.Tests.Conversation
       // Models write em dashes; the repositories refuse them (git hooks), and a transcript may be kept as a design record.
       private static string Clean(string s) => (s ?? "").Replace("\u2014", ", ").Replace("\u2013", "-").Trim().Trim('`').Trim();
 
-      private static string Render(Scenario sc, List<SceneLine> scene, Models m, Dictionary<string, int> calls, double[] cost, TimeSpan took, string timing, string debug)
+      private static string Render(Scenario sc, List<SceneLine> scene, Models m, Dictionary<string, int> calls, double[] cost, TimeSpan took, string timing, string debug,
+                                   List<int> beatStarts = null)
       {
          var sb = new StringBuilder();
          sb.AppendLine($"# {sc.Title} ({sc.Id}), simulated");
@@ -1937,13 +2056,17 @@ namespace CalradiaRemembers.Tests.Conversation
          sb.AppendLine($"Prose {m.ProseId} reasoning {m.ProseReasoning} ({calls["prose"]} calls), NSFW fallback {m.NsfwId} ({calls["nsfw"]} calls), dramaturge on the prose model ({calls["director"]}), "
                      + $"judge {m.JudgeId} ({calls["judge"]}), inner lives ({calls["mind"]}), interpreter {m.InterpreterId} ({calls["interpret"]}). "
                      + $"Cost: prose+dramaturge ${cost[1]:0.0000}, NSFW fallback ${cost[2]:0.0000}, judge+minds+interpreter ${cost[0]:0.0000}. {took.TotalMinutes:0.0} min.{timing}");
-         sb.AppendLine($"{sc.Player.Name} (the player: first line scripted, then played by the prose model). " + string.Join("; ", sc.Cast.Select(c => $"{c.Name}: {c.Objective}")));
+         sb.AppendLine($"{sc.Player.Name} (the player: first line scripted, then played by {(m.Player == null ? "the prose model" : m.PlayerId + $" ({calls["player"]} calls, cost in the fixed part)")}). " + string.Join("; ", sc.Cast.Select(c => $"{c.Name}: {c.Objective}")));
          sb.AppendLine();
          sb.AppendLine($"*{sc.Setting}*");
          sb.AppendLine();
          sb.AppendLine("## The scene");
-         foreach (SceneLine l in scene)
+         for (var i = 0; i < scene.Count; i++)
          {
+            SceneLine l = scene[i];
+            // The beat marks (30/11/2026): the retention reading grades the scene beat by beat, so the reader must see where each starts.
+            int mark = beatStarts?.IndexOf(i) ?? -1;
+            if (mark >= 0) sb.AppendLine($"--- beat {mark + 1} ---\n");
             if (l.IsNarration) sb.AppendLine($"> {l.Text}");
             else
             {
