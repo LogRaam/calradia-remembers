@@ -114,7 +114,8 @@ namespace CalradiaRemembers.Tests.Conversation
             + "-- is a STRONG escalation, not an ending. So CONTINUE whenever a captor who has not acted would bring a new "
             + "turn or that hand-off; CONCLUDE only when every remaining act would merely repeat what already happened, or "
             + "the prisoner has already been used by everyone present. Answer with EXACTLY one line: 'CONCLUDE' to end now, "
-            + "or 'NEXT: <name>' to continue with that named captor.";
+            + "'NEXT: <name>' to continue with that one named captor, or 'TOGETHER' to throw the prisoner to ALL the "
+            + "remaining men AT ONCE (a group hand-off), when that is the stronger beat.";
          var servedNames = new HashSet<string>(StringComparer.Ordinal);
 
          // The cast, hand-built (a net10 test cannot call the mod's builders): a female brigand chief and two of her
@@ -127,13 +128,16 @@ namespace CalradiaRemembers.Tests.Conversation
          };
          var aggressorProfiles = new List<NpcProfile> {AggressorProfile(witnesses[0]), AggressorProfile(witnesses[1])};
 
-         // Deterministic rng [30, 60, 60, 60]: the arc draw (30) lands in the SlowBurn band for a bandit
-         // (Classic[0,25) / SlowBurn[25,35) / Sudden[35,90)), so the lead's opening act gets the full build-up
-         // (Intro, RisingTension, Initiate, Intensify, Climax -- climax at beat 4, not beat 2 as Sudden gave); then
-         // the QueueOthers rolls (60) skip GroupTogether (>= 50) and enqueue both others as sequential AnotherSingle
-         // (< 70), so each secondary takes their own voiced act. The real game draws the arc at random (a brigand
-         // leans Sudden), so a short opening still happens in play; SlowBurn is forced here for a richer read.
-         var director = new CaptiveSceneDirector(true, 2, new SeqRandom(30, 60, 60, 60), true, CaptiveSceneIntent.PersonalDesire);
+         // Deterministic rng. SEQUENTIAL (default) [30, 60, 60, 60]: arc 30 is the SlowBurn band for a bandit
+         // (Classic[0,25) / SlowBurn[25,35) / Sudden[35,90)) so the lead gets the full build-up; the QueueOthers roll
+         // 60 skips GroupTogether (>= 50) and enqueues both others as sequential AnotherSingle (< 70), each taking
+         // their own voiced act. TOGETHER (CR_SIM_TOGETHER=1) [30, 30, 60]: arc 30 SlowBurn, the QueueOthers roll 30
+         // (< 50) takes the GroupTogether branch so the remaining men take the prisoner AT ONCE after the lead, then
+         // the post-group roll 60 (>= ContinueChance(2)=35) concludes. The real game draws the arc at random and the
+         // together/sequential split 50/50; both are forced here only for a clean read.
+         bool together = Environment.GetEnvironmentVariable("CR_SIM_TOGETHER") == "1";
+         int[] seq = together ? new[] {30, 30, 60} : new[] {30, 60, 60, 60};
+         var director = new CaptiveSceneDirector(true, 2, new SeqRandom(seq), true, CaptiveSceneIntent.PersonalDesire);
          var builder = new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false};
          var world = new WorldState {CurrentDay = 10};
 
@@ -147,6 +151,9 @@ namespace CalradiaRemembers.Tests.Conversation
          transcript.AppendLine(closeJudge
             ? $"Close judge ON ({judgeModel}): after each climax it decides CONCLUDE or continue with another captor."
             : "Close judge OFF: the director drains its queue as today (CR_SIM_CLOSE_JUDGE=1 to enable).");
+         transcript.AppendLine(together
+            ? "Men take the prisoner TOGETHER (GroupTogether forced): the remaining men act at once after the lead."
+            : "Men take the prisoner SEQUENTIALLY (default): each takes their own turn.");
          transcript.AppendLine();
 
          // A heroless captor scene threads the whole scene as ATTRIBUTED lines, never as the speaker's own assistant
@@ -333,21 +340,32 @@ namespace CalradiaRemembers.Tests.Conversation
                   FeatureEnabled = true, CompletedActs = director.CompletedActs, MaxActs = 3,
                   UnservedCaptors = unserved, JudgeReply = jreply
                });
-               string picked = decision.Action == SceneCloseAction.Continue && !string.IsNullOrEmpty(decision.NextCaptor)
-                  ? $" ({decision.NextCaptor})"
+               string picked = decision.Action == SceneCloseAction.Continue
+                  ? decision.Together ? " (together)"
+                  : !string.IsNullOrEmpty(decision.NextCaptor) ? $" ({decision.NextCaptor})" : ""
                   : "";
                transcript.AppendLine($"> [close-judge] completedActs {director.CompletedActs}, unserved [{string.Join(", ", unserved)}]"
                                      + $" -> reply \"{jreply}\" -> {decision.Action}{picked}");
                transcript.AppendLine();
 
-               // The judge chose a specific captor to take the prisoner next: force that act to be VOICED by him (the
-               // hand-off "thrown to the others"), not a chief-narrated shared beat. An unnamed continue leaves the
-               // shared/focal draw as today.
-               forceFocalAct = decision.Action == SceneCloseAction.Continue && !string.IsNullOrEmpty(decision.NextCaptor);
+               // The judge chose ONE specific captor to take the prisoner next: force that act to be VOICED by him (the
+               // sequential hand-off "thrown to the others"), not a chief-narrated shared beat. A group hand-off or an
+               // unnamed continue does not force voicing (the group act is narrated by the lead).
+               forceFocalAct = decision.Action == SceneCloseAction.Continue && !decision.Together && !string.IsNullOrEmpty(decision.NextCaptor);
 
                if (decision.Action == SceneCloseAction.Conclude)
                {
                   director.ConcludeAfterClimax();
+
+                  continue;
+               }
+
+               if (decision.Together)
+               {
+                  // Throw the prisoner to ALL the remaining men at once: fold them into one GroupTogether act and mark
+                  // them used, so the scene concludes after it.
+                  foreach (string n in unserved) servedNames.Add(n);
+                  director.ContinueTogether();
 
                   continue;
                }
@@ -359,7 +377,7 @@ namespace CalradiaRemembers.Tests.Conversation
                if (cyclesDone >= maxCycles) break; // end on this cycle's conclude (the real wind-down)
                // The game's "Please continue": the director restarts a fresh cycle (new arc, aggressors re-queued),
                // so a scene extends instead of cutting off at the first conclude.
-               director = new CaptiveSceneDirector(true, 2, new SeqRandom(30, 60, 60, 60), true, CaptiveSceneIntent.PersonalDesire);
+               director = new CaptiveSceneDirector(true, 2, new SeqRandom(seq), true, CaptiveSceneIntent.PersonalDesire);
                aggressorOrdinal = -1;
                voiced = null;
                continue;

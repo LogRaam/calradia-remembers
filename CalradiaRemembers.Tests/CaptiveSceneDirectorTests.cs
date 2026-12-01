@@ -384,6 +384,29 @@ namespace CalradiaRemembers.Tests
          judged.IsConcluding.Should().BeTrue();
       }
 
+      // Scene-close judge, the "together" lever (Gabriel 01/12/2026: the remaining men take the prisoner at once after
+      // the chief, "jetee aux autres ensemble"). ContinueTogether folds the still-queued sequential turns into one
+      // GroupTogether sub-act, so the men act simultaneously instead of one after another.
+      [Test]
+      public void GIVEN_a_climax_with_men_queued_WHEN_ContinueTogether_THEN_the_next_act_is_the_group_at_once()
+      {
+         // Returning(60): QueueOthers skips the GroupTogether branch (60 >= 50) and enqueues two SEQUENTIAL turns
+         // (60 < 70), so the lever is what makes the remaining men act together instead of one after another.
+         var director = new CaptiveSceneDirector(true, 2, StubRandomSource.Returning(60), false, CaptiveSceneIntent.Interrogation);
+
+         var guard = 0;
+         while (!(director.CurrentStage == CaptiveSceneStage.Climax && director.CurrentAggressor == CaptiveAggressorKind.Lead) && guard++ < 10)
+            director.AdvanceStory();
+         director.CurrentStage.Should().Be(CaptiveSceneStage.Climax);
+         director.CurrentAggressor.Should().Be(CaptiveAggressorKind.Lead);
+
+         director.ContinueTogether();
+
+         director.CurrentAggressor.Should().Be(CaptiveAggressorKind.GroupTogether);
+         director.CurrentStage.Should().Be(CaptiveSceneStage.Initiate);
+         director.IsConcluding.Should().BeFalse();
+      }
+
       private static void AdvancePastLeadArc(CaptiveSceneDirector director)
       {
          director.AdvanceStory(); // Initiate

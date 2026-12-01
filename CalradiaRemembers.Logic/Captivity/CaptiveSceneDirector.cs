@@ -125,6 +125,33 @@ namespace CalradiaRemembers.Logic.Captivity
          SetConclude();
       }
 
+      /// <summary>
+      ///   The scene-close judge decided the remaining captors take the prisoner ALL AT ONCE after this climax (the
+      ///   "thrown to the others, together" hand-off). The still-queued sequential turns are folded into a single
+      ///   GroupTogether sub-act (Initiate/Intensify/Climax), so the men act at once instead of one after another.
+      ///   Only meaningful right after a climax; a no-op once winding down. Pairs with <see cref="ConcludeAfterClimax" />
+      ///   as the other lever a judge uses in place of the director draining its queue (<see cref="SceneCloseJudgePolicy" />).
+      /// </summary>
+      public void ContinueTogether()
+      {
+         if (CurrentStage == CaptiveSceneStage.Aftermath || CurrentStage == CaptiveSceneStage.Conclude) return;
+
+         _completedActs++; // this act just finished; the group hand-off is the next one (mirrors DecideNextAct)
+
+         if (_completedActs >= MaxActs)
+         {
+            SetConclude();
+
+            return;
+         }
+
+         _pendingOthers.Clear(); // the remaining men are folded into one group act, not taken one by one
+         CurrentAggressor = CaptiveAggressorKind.GroupTogether;
+         _actStages = new[] {CaptiveSceneStage.Initiate, CaptiveSceneStage.Intensify, CaptiveSceneStage.Climax};
+         _stageIndex = 0;
+         Sync();
+      }
+
       #region private
 
       // The lead's opening act only (the sole act that carries an Intro, and, for SlowBurn, a

@@ -45,6 +45,30 @@ namespace CalradiaRemembers.Tests
          d.NextCaptor.Should().Be("A woman of the band");
       }
 
+      // Stake: Gabriel's "jetee aux autres... ensemble" -- the judge may throw the prisoner to all the remaining men
+      // AT ONCE, not only one at a time. "Together"/"both" is read as a group hand-off, ahead of any single name.
+      [Test]
+      public void GIVEN_the_judge_says_together_WHEN_resolving_THEN_it_continues_as_a_group()
+      {
+         SceneCloseDecision d = SceneCloseJudgePolicy.Resolve(Facts("TOGETHER: throw him to both of them at once"));
+
+         d.Action.Should().Be(SceneCloseAction.Continue);
+         d.Together.Should().BeTrue();
+      }
+
+      // Stake: a group hand-off needs at least two captors left; with only one unserved, "together" is meaningless and
+      // falls through to that one captor, so the scene does not claim a group that is not there.
+      [Test]
+      public void GIVEN_only_one_unserved_WHEN_the_judge_says_together_THEN_it_is_not_a_group()
+      {
+         SceneCloseDecision d = SceneCloseJudgePolicy.Resolve(
+            Facts("NEXT: A woman of the band, together now", unserved: new[] {"A woman of the band"}));
+
+         d.Together.Should().BeFalse();
+         d.Action.Should().Be(SceneCloseAction.Continue);
+         d.NextCaptor.Should().Be("A woman of the band");
+      }
+
       // Stake: the hard cap is the backstop. A judge that always says "continue" must never run the scene past the
       // director's limit, so at the cap the scene concludes whatever the judge replied.
       [Test]

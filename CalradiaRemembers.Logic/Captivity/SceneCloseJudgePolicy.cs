@@ -54,12 +54,19 @@ namespace CalradiaRemembers.Logic.Captivity
 
       /// <summary>On Continue, the captor the judge chose to act next (one of the unserved), or "" for the director's own order.</summary>
       public string NextCaptor { get; init; } = "";
+
+      /// <summary>On Continue, true when the judge chose the remaining captors to take the prisoner ALL AT ONCE (a group hand-off) rather than one next.</summary>
+      public bool Together { get; init; }
    }
 
    /// <summary>Validates a scene-close judge's answer against what is actually possible (see the file header for WHY).</summary>
    public static class SceneCloseJudgePolicy
    {
       private static readonly string[] ConcludeWords = {"conclude", "end", "stop", "done", "enough", "close", "finish"};
+
+      // A group hand-off: the remaining captors take the prisoner all at once. Checked before a single name, so "both"
+      // or "together" wins over any one captor's name that also appears in the reply.
+      private static readonly string[] TogetherWords = {"together", "at once", "both", "the rest", "all of", "all at", "group"};
 
       /// <summary>
       ///   Resolves the judge's free-text answer. The hard cap and an empty roster force Conclude; a named, unserved
@@ -79,6 +86,10 @@ namespace CalradiaRemembers.Logic.Captivity
          string reply = (facts.JudgeReply ?? "").Trim();
          string lower = reply.ToLowerInvariant();
 
+         // A GROUP hand-off: the remaining captors take the prisoner all at once. Only meaningful with 2+ unserved, and
+         // checked before a single name so "both"/"together" wins over any one captor's name that also appears.
+         if (unserved.Count >= 2 && TogetherWords.Any(w => lower.Contains(w))) return ContinueTogether();
+
          // A named, still-unserved captor the judge chose: honour it (the judge may continue with another NPC).
          string chosen = unserved.FirstOrDefault(n => lower.Contains(n.ToLowerInvariant()));
          if (chosen != null) return Continue(chosen);
@@ -91,5 +102,6 @@ namespace CalradiaRemembers.Logic.Captivity
 
       private static SceneCloseDecision Conclude() => new() {Action = SceneCloseAction.Conclude};
       private static SceneCloseDecision Continue(string next) => new() {Action = SceneCloseAction.Continue, NextCaptor = next};
+      private static SceneCloseDecision ContinueTogether() => new() {Action = SceneCloseAction.Continue, Together = true};
    }
 }
