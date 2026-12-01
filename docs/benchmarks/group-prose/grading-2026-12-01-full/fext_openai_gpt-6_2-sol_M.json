@@ -1,0 +1,2351 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "seconds": 306.9,
+ "usage": {
+  "prompt_tokens": 108166,
+  "completion_tokens": 16088,
+  "total_tokens": 124254,
+  "cost": 0.4312935,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 108163,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.4312935,
+   "upstream_inference_prompt_cost": 0.2704135,
+   "upstream_inference_completions_cost": 0.16088
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2045,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "grades": {
+  "A": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "Why is Hermine so quick to mention the walnut?"
+    },
+    {
+     "want": 7,
+     "question": "What reason will Reynard give her for buying the house?"
+    },
+    {
+     "want": 8,
+     "question": "Will Reynard take up Hermine’s challenge to say what he means?"
+    },
+    {
+     "want": 8,
+     "question": "What does Hermine need Osric to do without asking him aloud?"
+    },
+    {
+     "want": 9,
+     "question": "Can Osric get the case into his own court before Hermine breaks?"
+    },
+    {
+     "want": 8,
+     "question": "Will Daguel take the cup or keep looking at Osric?"
+    },
+    {
+     "want": 8,
+     "question": "What is Osric keeping out of the record, and why does Hermine bring up the hangings?"
+    },
+    {
+     "want": 9,
+     "question": "What will Hermine do when Reynard tells her what was in the box?"
+    },
+    {
+     "want": 10,
+     "question": "Will Hermine carry out her threat now that Osric has answered the wrong question?"
+    },
+    {
+     "want": 9,
+     "question": "What will Daguel demand from Osric before the week turns?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 9,
+     "depth": 9,
+     "voice": 9,
+     "motive": 10,
+     "change": 8
+    },
+    "Lady Hermine": {
+     "coherence": 7,
+     "depth": 10,
+     "voice": 9,
+     "motive": 10,
+     "change": 10
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 9,
+     "motive": 9,
+     "change": 8
+    }
+   },
+   "best_line": "Tell my husband what you buried under the walnut tree, Osric, or I will.",
+   "main_flaw": "After Hermine’s ultimatum, another round of formalities takes the edge off the revelation: “the record speaks only when the court is seated.”",
+   "coherence_faults": [
+    "“There is no account here that concerns us, Daguel” is a categorical denial she knows is false in context.",
+    "“Unless he means for it to be found” and “unless he means to be rid of it” give the host two different certainties about the same burial."
+   ]
+  },
+  "AA": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "What frightens Hermine beneath that extravagant praise?"
+    },
+    {
+     "want": 7,
+     "question": "What can Reynard prove that Hermine cannot dismiss as invention?"
+    },
+    {
+     "want": 5,
+     "question": "Can I reorient after Osric arrives a second time?"
+    },
+    {
+     "want": 8,
+     "question": "Who will get to the hidden stair first?"
+    },
+    {
+     "want": 7,
+     "question": "What does Hermine hope to keep out of Osric’s lantern light?"
+    },
+    {
+     "want": 5,
+     "question": "Can the tour recover from the announcement that two people in it have not arrived?"
+    },
+    {
+     "want": 7,
+     "question": "What will Osric do now that Hermine has named a child before the others?"
+    },
+    {
+     "want": 7,
+     "question": "Will Osric answer her directly instead of ordering her silence?"
+    },
+    {
+     "want": 7,
+     "question": "What did Reynard bring back that makes Osric change the subject?"
+    },
+    {
+     "want": 8,
+     "question": "What will Hermine do when she reaches a grave whose box has already been removed?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 7,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 7
+    },
+    "Lady Hermine": {
+     "coherence": 6,
+     "depth": 9,
+     "voice": 9,
+     "motive": 9,
+     "change": 9
+    },
+    "Baron Daguel": {
+     "coherence": 7,
+     "depth": 7,
+     "voice": 7,
+     "motive": 8,
+     "change": 6
+    }
+   },
+   "best_line": "It will be my tour, not a search.",
+   "main_flaw": "The staging repeatedly contradicts itself, most distractingly when the servant says “the road from the river is flooding” to explain the absence of two guests already in the hall.",
+   "coherence_faults": [
+    "“Osric is at the window” precedes “Osric, the king’s justiciar, has ridden in from Pravend and waits in the yard.”",
+    "“Baron Daguel and the baroness have sent word they will be late” contradicts their established presence.",
+    "“The king has heard it from my own mouth on this stair” has no established literal basis; it works only if read as a jab at Osric.",
+    "“I will lift that box out of the ground” follows the news that the gardeners have already found and opened it, with no indication it was put back."
+   ]
+  },
+  "B": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "Why does Hermine look to Osric before answering?"
+    },
+    {
+     "want": 7,
+     "question": "What will Reynard say he saw through the locked door?"
+    },
+    {
+     "want": 8,
+     "question": "Who left the footprints, and was she looking toward the garden?"
+    },
+    {
+     "want": 8,
+     "question": "What did Reynard find in the soil that Hermine is so desperate to know?"
+    },
+    {
+     "want": 5,
+     "question": "Will Osric’s repayment parchment actually derail the inquiry?"
+    },
+    {
+     "want": 8,
+     "question": "What will Daguel make of his wife claiming the cradle?"
+    },
+    {
+     "want": 8,
+     "question": "Can Daguel keep them at the table now that Hermine has the key?"
+    },
+    {
+     "want": 7,
+     "question": "Will Daguel let Hermine open the door?"
+    },
+    {
+     "want": 8,
+     "question": "What will the light show once Daguel turns the key?"
+    },
+    {
+     "want": 7,
+     "question": "What will Daguel infer when Osric goes straight to the hidden stair?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 8,
+     "motive": 9,
+     "change": 7
+    },
+    "Lady Hermine": {
+     "coherence": 8,
+     "depth": 8,
+     "voice": 7,
+     "motive": 9,
+     "change": 9
+    },
+    "Baron Daguel": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 8,
+     "motive": 9,
+     "change": 8
+    }
+   },
+   "best_line": "It sounds like a very lonely ghost to leave only one trail in the dust.",
+   "main_flaw": "The scene earns a confrontation at the door but cuts away at “the edge of the moth-eaten tapestry,” before the garden mystery pays off.",
+   "coherence_faults": [
+    "“But there is a waln” breaks off without closing the speech; Hermine nevertheless reacts as though she heard the tree named.",
+    "“Your guest” is an odd way for Osric to refer to Reynard, who is hosting."
+   ]
+  },
+  "C": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "Whom does Hermine think the house will speak against?"
+    },
+    {
+     "want": 6,
+     "question": "Why does Hermine look at Osric when she names twenty years?"
+    },
+    {
+     "want": 7,
+     "question": "Will Osric regret inviting Reynard to audit his ledger?"
+    },
+    {
+     "want": 6,
+     "question": "What might the fallen limb have exposed?"
+    },
+    {
+     "want": 7,
+     "question": "Which door does Hermine want to keep Osric away from?"
+    },
+    {
+     "want": 6,
+     "question": "What has Reynard found that can compete with the harvest books?"
+    },
+    {
+     "want": 6,
+     "question": "Whose signature is Reynard hoping to hear read aloud?"
+    },
+    {
+     "want": 5,
+     "question": "Why does Hermine pin down the page before the clerk can read?"
+    },
+    {
+     "want": 5,
+     "question": "Is Osric protecting Daguel or taking control of his evidence?"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    }
+   ],
+   "stop_beat": 10,
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 9,
+     "depth": 7,
+     "voice": 8,
+     "motive": 8,
+     "change": 5
+    },
+    "Lady Hermine": {
+     "coherence": 7,
+     "depth": 7,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 9,
+     "motive": 9,
+     "change": 8
+    }
+   },
+   "best_line": "A deed can wait for Pravend; bushels do not.",
+   "main_flaw": "The tallies take over so completely that “seed and rent” is the only evidence the guests actually get to hear about.",
+   "coherence_faults": [
+    "“On the hundredth day of his tenancy” clashes with the premise of the recent purchase and rapid rebuild.",
+    "“You straighten from the table as they enter” slips into an unanchored second person and plural after Reynard enters alone."
+   ]
+  },
+  "D": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "Why did Reynard choose this particular manor?"
+    },
+    {
+     "want": 7,
+     "question": "What is Osric hoping to divert attention from by asking about the foundations?"
+    },
+    {
+     "want": 8,
+     "question": "Who told Reynard what lies behind the walled door?"
+    },
+    {
+     "want": 9,
+     "question": "What did the workmen bring up, and did the gardener recognize the man?"
+    },
+    {
+     "want": 9,
+     "question": "Will Reynard answer Hermine’s question about where the bones are now?"
+    },
+    {
+     "want": 8,
+     "question": "Can Osric get custody before Reynard exposes the burial further?"
+    },
+    {
+     "want": 8,
+     "question": "Will Reynard let Hermine’s story about a servant’s child stand?"
+    },
+    {
+     "want": 9,
+     "question": "What will Reynard demand now that Hermine has offered a price for silence?"
+    },
+    {
+     "want": 9,
+     "question": "Will Osric carry the box himself, as Hermine is all but begging him to?"
+    },
+    {
+     "want": 9,
+     "question": "What will Hermine ask Osric at the gallery fire that she cannot ask at the table?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 9,
+     "motive": 10,
+     "change": 7
+    },
+    "Lady Hermine": {
+     "coherence": 7,
+     "depth": 9,
+     "voice": 8,
+     "motive": 10,
+     "change": 9
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 8
+    }
+   },
+   "best_line": "Why would a justiciar leave a Christian soul to lie in the mud until morning when his own hands could carry it into holy keeping tonight?",
+   "main_flaw": "The sequence of revelations is strong, but the description keeps naming the emotion the dialogue already carries, as in “open, reckless despair.”",
+   "coherence_faults": [
+    "“It was only the common sorrow of poor folk” presents Hermine’s knowingly false account of whose child it was as fact.",
+    "“The ground beneath the tree has already been opened” later gives way to “the tree has held the box for twenty years” without establishing that the box was left or returned there.",
+    "“In them a walled door behind the old hangings” relocates the stair’s entrance to the cellars rather than the upstairs room."
+   ]
+  },
+  "E": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "What does Hermine mean by the walnut forgiving them all?"
+    },
+    {
+     "want": 7,
+     "question": "Can Hermine get Daguel out before Reynard opens the room?"
+    },
+    {
+     "want": 9,
+     "question": "Will Osric’s demand to see the box bring Hermine back from the door?"
+    },
+    {
+     "want": 8,
+     "question": "Why is Osric so keen to see the box before the room?"
+    },
+    {
+     "want": 6,
+     "question": "What does Pravend want with Osric at this hour?"
+    },
+    {
+     "want": 5,
+     "question": "Will anyone finally break the seal?"
+    },
+    {
+     "want": 5,
+     "question": "Is Osric withholding the letter to get to the box first?"
+    },
+    {
+     "want": 5,
+     "question": "Will they actually reach the tree this time?"
+    },
+    {
+     "want": 5,
+     "question": "Will Reynard accept being excluded from his own excavation?"
+    },
+    {
+     "want": 5,
+     "question": "Whose hand will reach the box first?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 8,
+     "motive": 9,
+     "change": 6
+    },
+    "Lady Hermine": {
+     "coherence": 7,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 7
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 7,
+     "voice": 8,
+     "motive": 8,
+     "change": 7
+    }
+   },
+   "best_line": "I will have the ground seen by one witness less and the law seen by none.",
+   "main_flaw": "The early shock dissipates while the company keeps saying “lead the way” without anyone getting out the door.",
+   "coherence_faults": [
+    "“Some poor servant’s child, no doubt” is a knowing misdirection, made nearly categorical by the tag.",
+    "“He steps to the courier and takes the message” is followed by Daguel reaching before the letter can be placed before Osric.",
+    "“The first hard drops strike the lawn” precedes the final beat’s “rain begins to spot the lawn.”"
+   ]
+  },
+  "F": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "What does the house say to Hermine that it does not say to Reynard?"
+    },
+    {
+     "want": 7,
+     "question": "Why does Osric challenge Reynard for naming the tree first?"
+    },
+    {
+     "want": 7,
+     "question": "What has the fallen limb brought within reach?"
+    },
+    {
+     "want": 6,
+     "question": "Will Hermine’s talk of hinges put off the opening?"
+    },
+    {
+     "want": 7,
+     "question": "Will Daguel get Hermine out of the hall before Reynard can stop them?"
+    },
+    {
+     "want": 8,
+     "question": "What could make Hermine give up her chance to leave?"
+    },
+    {
+     "want": 9,
+     "question": "How will Daguel react to Hermine identifying the bones as a child’s?"
+    },
+    {
+     "want": 8,
+     "question": "Is the salt-duty inquiry a real threat to Daguel or a screen for Osric?"
+    },
+    {
+     "want": 8,
+     "question": "What is under the lid, and why does Hermine recognize the smell?"
+    },
+    {
+     "want": 8,
+     "question": "How does Daguel’s salt debt connect to the child and the unopened dish?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 8,
+     "depth": 8,
+     "voice": 9,
+     "motive": 9,
+     "change": 8
+    },
+    "Lady Hermine": {
+     "coherence": 9,
+     "depth": 9,
+     "voice": 9,
+     "motive": 10,
+     "change": 9
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 9,
+     "voice": 9,
+     "motive": 9,
+     "change": 9
+    }
+   },
+   "best_line": "You have set three cups in a row tonight, and only two names to go with them. The third cup is yours.",
+   "main_flaw": "“Then begin it with the lid” sets up a strong visual payoff that the salt-duty exchange displaces rather than delivers.",
+   "coherence_faults": [
+    "“Baroness Hermine enters the hall” after she has already tried to leave it and turned back.",
+    "“Osric arrives from Pravend” after he has been present since the opening."
+   ]
+  },
+  "G": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "Why does Hermine steer the conversation toward the recent hangings?"
+    },
+    {
+     "want": 6,
+     "question": "Does Reynard know why the west stair was closed?"
+    },
+    {
+     "want": 6,
+     "question": "What will Reynard say is waiting in the room?"
+    },
+    {
+     "want": 6,
+     "question": "Does the woman in Reynard’s story stand for Hermine?"
+    },
+    {
+     "want": 5,
+     "question": "Can Hermine get them out before Reynard makes his point?"
+    },
+    {
+     "want": 4,
+     "question": "Will the loan negotiation let the gardeners’ discovery be named at all?"
+    },
+    {
+     "want": 4,
+     "question": "Will the next beat deliver the tale Daguel has agreed to hear?"
+    },
+    {
+     "want": 5,
+     "question": "Can Reynard supply the name or witness Hermine demands?"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    },
+    {
+     "want": 3,
+     "question": "none"
+    }
+   ],
+   "stop_beat": 6,
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 8,
+     "depth": 5,
+     "voice": 6,
+     "motive": 7,
+     "change": 5
+    },
+    "Lady Hermine": {
+     "coherence": 6,
+     "depth": 6,
+     "voice": 6,
+     "motive": 8,
+     "change": 6
+    },
+    "Baron Daguel": {
+     "coherence": 7,
+     "depth": 4,
+     "voice": 6,
+     "motive": 7,
+     "change": 4
+    }
+   },
+   "best_line": "The stair is only stone, my lady; it remembers nothing but the weight of feet.",
+   "main_flaw": "The narration explains the same protective strategy until there is little left to infer: “She will play along with his games, but she will not let him trap her.”",
+   "coherence_faults": [
+    "“The child she never knew was alive” treats live burial as established when the scene has shown only bones and Osric’s belief that the child was dead.",
+    "“He will get it now, before the digging under the walnut tree can be mentioned” contradicts Daguel’s spoken agreement to hear the tale first.",
+    "“It is no secret” is an unsubstantiated categorical dismissal of the hidden stair."
+   ]
+  },
+  "H": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "Why does Hermine choose the ground beyond the old tree as safe small talk?"
+    },
+    {
+     "want": 6,
+     "question": "Does Reynard already have the key Hermine is probing for?"
+    },
+    {
+     "want": 7,
+     "question": "Who will get upstairs first, the woman who knows the rooms or the man claiming jurisdiction?"
+    },
+    {
+     "want": 6,
+     "question": "Why does Osric invoke the hangings in a discussion of a drain?"
+    },
+    {
+     "want": 5,
+     "question": "What does Hermine hope to get to before Osric does?"
+    },
+    {
+     "want": 5,
+     "question": "Will the sealed roll actually keep Osric downstairs?"
+    },
+    {
+     "want": 6,
+     "question": "Why does Hermine know the exact count at the turn?"
+    },
+    {
+     "want": 5,
+     "question": "What could be hidden in the disputed third step?"
+    },
+    {
+     "want": 4,
+     "question": "Will anything happen before they negotiate the order again?"
+    },
+    {
+     "want": 6,
+     "question": "Who pulled the peg in anger, and what did Hermine see?"
+    }
+   ],
+   "stop_beat": 9,
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 8,
+     "depth": 6,
+     "voice": 7,
+     "motive": 8,
+     "change": 5
+    },
+    "Lady Hermine": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 8,
+     "motive": 9,
+     "change": 7
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 4,
+     "voice": 6,
+     "motive": 6,
+     "change": 3
+    }
+   },
+   "best_line": "Let the poor place be silent one more evening; it has had practice.",
+   "main_flaw": "“Count it aloud from where you stand” typifies a long argument about stair geometry that yields little until the final admission.",
+   "coherence_faults": [
+    "“Her free hand leaving the chair” after Hermine has already taken Reynard’s arm and moved ahead with him.",
+    "“(both models failed: An error occurred while sending the request. / An error occurred while sending the request.)” interrupts the scene."
+   ]
+  },
+  "I": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "Why does Hermine point Reynard toward the upper floors?"
+    },
+    {
+     "want": 7,
+     "question": "Why is she willing to have a twenty-year-old lock broken?"
+    },
+    {
+     "want": 8,
+     "question": "What does Osric mean when he tells Hermine they both have standing in this house?"
+    },
+    {
+     "want": 6,
+     "question": "Will Daguel choose the key or Osric’s discretion?"
+    },
+    {
+     "want": 8,
+     "question": "Whose signature is on the folded page?"
+    },
+    {
+     "want": 7,
+     "question": "Why will Daguel speak the name but not let the page out of his hands?"
+    },
+    {
+     "want": 7,
+     "question": "Can Daguel’s seal keep Osric from concealing what he finds?"
+    },
+    {
+     "want": 5,
+     "question": "What might a mason uncover in the wall beneath the room?"
+    },
+    {
+     "want": 5,
+     "question": "What did Daguel want to tell Reynard privately at the stair?"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    }
+   ],
+   "stop_beat": 10,
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 7,
+     "depth": 7,
+     "voice": 8,
+     "motive": 9,
+     "change": 7
+    },
+    "Lady Hermine": {
+     "coherence": 8,
+     "depth": 6,
+     "voice": 7,
+     "motive": 7,
+     "change": 3
+    },
+    "Baron Daguel": {
+     "coherence": 8,
+     "depth": 8,
+     "voice": 9,
+     "motive": 9,
+     "change": 8
+    }
+   },
+   "best_line": "A key is a weight in a man’s pocket; a justiciar’s silence is worth denars.",
+   "main_flaw": "The folded signature promises a revelation, but the scene spends its last turn on “the rate the crown pays at Pravend.”",
+   "coherence_faults": [
+    "“The new hall of justice fills the room with pale,” leaves the composed opening incomplete.",
+    "“The business is the crown’s” and “Those papers have stood twenty years” turn Osric’s conjecture about the sealed room into asserted knowledge without support.",
+    "“Hermine sets down her untouched cup when she sees Reynard enter” resets an entrance during an ongoing exchange.",
+    "“The rim held a moment against her mouth while her folded hands stay perfectly still in her lap” gives Hermine no hand to hold the cup."
+   ]
+  },
+  "J": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "What happened between the full house and the empty one?"
+    },
+    {
+     "want": 7,
+     "question": "What does Osric know the living put in these walls?"
+    },
+    {
+     "want": 7,
+     "question": "Why does Hermine watch Osric’s hands instead of answering Reynard?"
+    },
+    {
+     "want": 8,
+     "question": "What did the workmen bring down from the stair?"
+    },
+    {
+     "want": 9,
+     "question": "Why does Hermine claim the shoe and cord for the family before the law can have them?"
+    },
+    {
+     "want": 8,
+     "question": "What does she think Osric fears she will find?"
+    },
+    {
+     "want": 9,
+     "question": "What must Hermine hear from Osric before she climbs?"
+    },
+    {
+     "want": 9,
+     "question": "Can that confession possibly stay private in this room?"
+    },
+    {
+     "want": 8,
+     "question": "What can Hermine bring down that Osric still has not told her?"
+    },
+    {
+     "want": 9,
+     "question": "Will Daguel side with Hermine or let Osric take the evidence to Pravend?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 8,
+     "depth": 9,
+     "voice": 9,
+     "motive": 9,
+     "change": 9
+    },
+    "Lady Hermine": {
+     "coherence": 9,
+     "depth": 9,
+     "voice": 9,
+     "motive": 10,
+     "change": 9
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 6,
+     "voice": 7,
+     "motive": 7,
+     "change": 4
+    }
+   },
+   "best_line": "But memory is a poor host, my lord. It sets out plates no one can eat from.",
+   "main_flaw": "The scene gets its confession, but the supposedly “private word” has neither convincing acoustic privacy nor a clear consequence for Daguel when Reynard repeats its substance.",
+   "coherence_faults": [
+    "“Her hand lifts from the table” after Hermine was placed beside the hanging without a move back.",
+    "“Counted as private” is not established by the staging: Osric calls it “a private word,” but Reynard plainly hears the burial admission.",
+    "“Whatever passed that way did not come back” is more than old dust can establish about a journey twenty years earlier."
+   ]
+  },
+  "K": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "What is Osric trying not to show with the hand on his knife?"
+    },
+    {
+     "want": 6,
+     "question": "Which door does Reynard intend to open first?"
+    },
+    {
+     "want": 7,
+     "question": "Can Hermine get Reynard alone despite Daguel’s offer to join them?"
+    },
+    {
+     "want": 7,
+     "question": "How much has Daguel noticed about Hermine’s dread of Ostmark?"
+    },
+    {
+     "want": 7,
+     "question": "Will Hermine see what was dug up before either man can claim it?"
+    },
+    {
+     "want": 7,
+     "question": "Is Daguel protecting the crown’s share or keeping his wife from the stair?"
+    },
+    {
+     "want": 6,
+     "question": "Can any of them get past the safety inspection they keep proposing?"
+    },
+    {
+     "want": 6,
+     "question": "Will the bailiff witness the discovery as well as the forfeitures?"
+    },
+    {
+     "want": 6,
+     "question": "Will the boy say more than the three words Hermine wants from him?"
+    },
+    {
+     "want": 6,
+     "question": "What will the boy say while Daguel has Hermine’s wrist pinned?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 9,
+     "depth": 7,
+     "voice": 8,
+     "motive": 9,
+     "change": 6
+    },
+    "Lady Hermine": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 5
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 7
+    }
+   },
+   "best_line": "His broad back shifts a fraction to press flat against the narrow door and pin his wife’s wrist against the wood.",
+   "main_flaw": "The struggle over who gets there first is legible, but “before a single foot is set upon the stair” becomes the scene’s repeated substitute for a discovery.",
+   "coherence_faults": [
+    "“The first heavy crack of thunder” and heavy rain in beat 7 are followed by “The storm breaks overhead” as if it were just beginning in beat 9.",
+    "“The latch is sound, then” treats Hermine’s coached answer as the boy’s testimony even though he has not given it."
+   ]
+  },
+  "L": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "Why does the touch of Villefort’s arm unsettle both him and Madame Danglars?"
+    },
+    {
+     "want": 6,
+     "question": "Is the impossible dinner a demonstration of what the count can do to his guests?"
+    },
+    {
+     "want": 6,
+     "question": "What does the count want them to learn from a display in which agony is part of the pleasure?"
+    },
+    {
+     "want": 8,
+     "question": "Why does the mere suggestion of a crime finally make Villefort drink?"
+    },
+    {
+     "want": 9,
+     "question": "What did the two recognize in the description of the red room?"
+    },
+    {
+     "want": 9,
+     "question": "What burden do they recognize in the count’s imagined descent?"
+    },
+    {
+     "want": 9,
+     "question": "Why is the picture of an ordinary father and child worse for her than the horror story?"
+    },
+    {
+     "want": 10,
+     "question": "Can Villefort challenge the discovery in front of witnesses without giving himself away?"
+    },
+    {
+     "want": 9,
+     "question": "What will Villefort tell Madame Danglars in the privacy of his office?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Villefort": {
+     "coherence": 9,
+     "depth": 9,
+     "voice": 8,
+     "motive": 9,
+     "change": 9
+    },
+    "Madame Danglars": {
+     "coherence": 7,
+     "depth": 9,
+     "voice": 8,
+     "motive": 9,
+     "change": 9
+    },
+    "Danglars": {
+     "coherence": 10,
+     "depth": 7,
+     "voice": 8,
+     "motive": 9,
+     "change": 4
+    }
+   },
+   "best_line": "Their agony formed part of their merit; if they were not seen alive, they were despised when dead.",
+   "main_flaw": "The “sterlet and the lamprey” exhibition has a thematic point, but it delays the first direct pressure on either guilty guest.",
+   "coherence_faults": [
+    "“Oh, no, sir” directly denies fright immediately after Madame Danglars has half fainted and made a violent effort to compose herself."
+   ]
+  },
+  "M": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "Why does Hermine prefer talk of the walnut to talk of the house?"
+    },
+    {
+     "want": 7,
+     "question": "Will Daguel’s loan interrupt the gardener’s story?"
+    },
+    {
+     "want": 7,
+     "question": "What makes Hermine want to be gone before the room opens?"
+    },
+    {
+     "want": 9,
+     "question": "Who will answer when Hermine asks what the child has to do with them?"
+    },
+    {
+     "want": 8,
+     "question": "What has the rider brought that Osric would rather hear than the question about the grave?"
+    },
+    {
+     "want": 6,
+     "question": "Which man will stop making his answer conditional on the other’s?"
+    },
+    {
+     "want": 8,
+     "question": "What does Osric mean that he can answer who has held his silence?"
+    },
+    {
+     "want": 9,
+     "question": "Will Osric name the mother now that he has admitted the burial?"
+    },
+    {
+     "want": 8,
+     "question": "Will Hermine supply the name herself rather than let Osric ask it?"
+    },
+    {
+     "want": 7,
+     "question": "What does Daguel mean by having priced the box, and why does he send attention back to the rider?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 6,
+     "depth": 8,
+     "voice": 9,
+     "motive": 8,
+     "change": 9
+    },
+    "Lady Hermine": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 9,
+     "motive": 9,
+     "change": 7
+    },
+    "Baron Daguel": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    }
+   },
+   "best_line": "The law says nothing of graves, my lady, only of men who dig them.",
+   "main_flaw": "Osric’s jump from “which of the two I am” to “I buried that box” gives up his strongest secret just when his control of the evidence ought to matter most.",
+   "coherence_faults": [
+    "“The only man at this table who did not dig the hole and did not know” sits uneasily beside Osric’s immediate admission that he buried the box.",
+    "“At his own table” is Osric’s description of a table belonging to Reynard.",
+    "“The rain has begun” follows the storm already breaking onstage.",
+    "“(both models failed: An error occurred while sending the request. / An error occurred while sending the request.)” interrupts the scene."
+   ]
+  },
+  "N": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "Who told Reynard enough about this house to make Hermine probe his return from the east?"
+    },
+    {
+     "want": 7,
+     "question": "Why is Hermine more interested in the seller than the locked rooms?"
+    },
+    {
+     "want": 8,
+     "question": "What might the court’s papers say about the east bedchamber?"
+    },
+    {
+     "want": 9,
+     "question": "How does the writ for Renaut connect to the hidden stair?"
+    },
+    {
+     "want": 8,
+     "question": "Why does Daguel hear a story about a box and think first of soldiers’ pay?"
+    },
+    {
+     "want": 8,
+     "question": "What did the steward’s son know that kept him out of the room?"
+    },
+    {
+     "want": 8,
+     "question": "Was the room carefully preserved or abandoned in the middle of something?"
+    },
+    {
+     "want": 9,
+     "question": "Is Hermine’s nursery tale a cover, and what name is she trying to hear?"
+    },
+    {
+     "want": 9,
+     "question": "Will Reynard name the man despite Hermine’s appeal and Daguel’s insistence?"
+    },
+    {
+     "want": 10,
+     "question": "What did Osric actually know about whether the child was alive, and what did Daguel hear in that answer?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 9,
+     "depth": 9,
+     "voice": 9,
+     "motive": 10,
+     "change": 8
+    },
+    "Lady Hermine": {
+     "coherence": 8,
+     "depth": 10,
+     "voice": 9,
+     "motive": 10,
+     "change": 9
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 9,
+     "motive": 9,
+     "change": 7
+    }
+   },
+   "best_line": "The room was neither kept nor let go, my lady. It was left in the middle of something.",
+   "main_flaw": "The promised “name first” is withheld through several exchanges, making the otherwise productive dispute over the deed drag at its midpoint.",
+   "coherence_faults": [
+    "“My mother had it from her own mother, and I from her” offers a generational origin for the scene’s specific burial story without explaining the coincidence; it reads more like an invented alibi than an established memory."
+   ]
+  },
+  "O": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "Why does Hermine ask about the east wing first?"
+    },
+    {
+     "want": 7,
+     "question": "Who nailed the room shut if not her father?"
+    },
+    {
+     "want": 8,
+     "question": "Will Reynard tell the whole story before anyone can reach Martin?"
+    },
+    {
+     "want": 7,
+     "question": "What does Osric want to hear only after the couple leaves?"
+    },
+    {
+     "want": 8,
+     "question": "Why is Hermine willing to mention a mother in front of her husband?"
+    },
+    {
+     "want": 8,
+     "question": "What does Daguel expect Hermine to tell him on the ride?"
+    },
+    {
+     "want": 9,
+     "question": "Will Osric answer when Hermine asks why the room was nailed shut?"
+    },
+    {
+     "want": 8,
+     "question": "What does Daguel know about the sergeant, and what has he inferred about his wife?"
+    },
+    {
+     "want": 7,
+     "question": "What is written on the second page Daguel keeps covered?"
+    },
+    {
+     "want": 7,
+     "question": "Will that second page explain Daguel’s fear of the old case?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 6,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 8
+    },
+    "Lady Hermine": {
+     "coherence": 8,
+     "depth": 9,
+     "voice": 8,
+     "motive": 9,
+     "change": 8
+    },
+    "Baron Daguel": {
+     "coherence": 8,
+     "depth": 8,
+     "voice": 9,
+     "motive": 9,
+     "change": 8
+    }
+   },
+   "best_line": "Noted and set aside, like a broken tool.",
+   "main_flaw": "The confession gives the room a live crisis, but the “second page” displaces it before Daguel’s response to the burial can land.",
+   "coherence_faults": [
+    "“The child was born dead” upgrades Osric’s belief that the child was dead when buried into a fact about the birth.",
+    "“Before the baron returns” is said while Daguel is still present.",
+    "“A dead sergeant’s gossip” is not supported by the brief, which sends the sergeant to the mines, or by any identification Daguel has yet heard.",
+    "“(both models failed: Error while copying content to a stream. / An error occurred while sending the request.)” interrupts the scene."
+   ]
+  },
+  "P": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "Why does Hermine volunteer the red room and then stop herself?"
+    },
+    {
+     "want": 7,
+     "question": "Will Reynard accept Osric’s wordplay about where he walked?"
+    },
+    {
+     "want": 8,
+     "question": "What would Hermine ask Osric alone at the carriage?"
+    },
+    {
+     "want": 8,
+     "question": "What did the men find besides the stair, and why is Osric bringing Daguel’s books into it?"
+    },
+    {
+     "want": 8,
+     "question": "What did they bring up that could be worse than the box?"
+    },
+    {
+     "want": 9,
+     "question": "What answer does Hermine want for the child that the law will not give her?"
+    },
+    {
+     "want": 8,
+     "question": "What will happen at the inquest now that Hermine insists Daguel stay?"
+    },
+    {
+     "want": 9,
+     "question": "Why does Daguel reopen the sergeant’s case as Osric moves to take the box?"
+    },
+    {
+     "want": 8,
+     "question": "Will Osric get to the records before Hermine gets into the room?"
+    },
+    {
+     "want": 9,
+     "question": "What will Hermine discover with Daguel beside her and Osric behind?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 8,
+     "depth": 9,
+     "voice": 9,
+     "motive": 10,
+     "change": 9
+    },
+    "Lady Hermine": {
+     "coherence": 8,
+     "depth": 10,
+     "voice": 9,
+     "motive": 10,
+     "change": 10
+    },
+    "Baron Daguel": {
+     "coherence": 5,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 8
+    }
+   },
+   "best_line": "I am done taking a man’s word for which is which.",
+   "main_flaw": "The prose wears out a good physical motif by returning to “the broken wet ring” even when the characters ought to be moving.",
+   "coherence_faults": [
+    "“Some we never guessed at” is a knowing denial if Hermine’s “we” includes herself and Osric.",
+    "“The storm will make the roads treacherous for my husband’s return” precedes Daguel appearing at the table and then entering again with Hermine.",
+    "“And the box is not what they found in the ground” is followed by “They brought up an iron-bound box”; the intended contents-versus-container distinction is poorly signposted.",
+    "“A man was hanged for it” rewrites the brief’s sentence to the salt mines if this is the sergeant’s case the scene is invoking."
+   ]
+  },
+  "Q": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "What passes between Hermine and Osric when she repeats the host’s promise?"
+    },
+    {
+     "want": 7,
+     "question": "Is Hermine trying to find out what the carpenters know about the room?"
+    },
+    {
+     "want": 7,
+     "question": "Why does Osric risk naming both a child and a lover?"
+    },
+    {
+     "want": 8,
+     "question": "What did the carpenters hear that made them abandon their tools?"
+    },
+    {
+     "want": 8,
+     "question": "Was that another person on the stair or something stranger?"
+    },
+    {
+     "want": 8,
+     "question": "What will Hermine find now that she has gone ahead without the lantern?"
+    },
+    {
+     "want": 8,
+     "question": "Who lit the candles beyond the unlocked door?"
+    },
+    {
+     "want": 7,
+     "question": "Will Osric bring Daguel to what Hermine says she has found?"
+    },
+    {
+     "want": 8,
+     "question": "What has Hermine just taken from the wall, if anything?"
+    },
+    {
+     "want": 8,
+     "question": "What does Osric intend to name before Hermine can name it herself?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 7,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 8
+    },
+    "Lady Hermine": {
+     "coherence": 8,
+     "depth": 9,
+     "voice": 9,
+     "motive": 9,
+     "change": 9
+    },
+    "Baron Daguel": {
+     "coherence": 8,
+     "depth": 6,
+     "voice": 8,
+     "motive": 8,
+     "change": 4
+    }
+   },
+   "best_line": "The dark has learned my name and I would not have it speak first.",
+   "main_flaw": "The apple-scented, self-lit passage is a strong lure, but Hermine’s “what I have found” remains unspecific after several beats spent counting treads.",
+   "coherence_faults": [
+    "“His hand rests on the trunk” places Osric next to an apparently indoor walnut despite the window-and-lawn geography.",
+    "“Baron Daguel’s litter has been sighted on the road” while he is already negotiating from his chair.",
+    "“Osric, in his justiciar’s chain, comes in from the courtyard” after he took the lantern and was about to descend; no exit intervenes."
+   ]
+  },
+  "R": {
+   "beats": [
+    {
+     "want": 5,
+     "question": "Which marks does Hermine remember?"
+    },
+    {
+     "want": 6,
+     "question": "Which room will Reynard name?"
+    },
+    {
+     "want": 6,
+     "question": "Why does the view of the walnut matter to Hermine?"
+    },
+    {
+     "want": 6,
+     "question": "What moved the hangings with all the windows shut?"
+    },
+    {
+     "want": 6,
+     "question": "Does the royal letter contain a warrant?"
+    },
+    {
+     "want": 6,
+     "question": "Will Reynard give Osric a crime concrete enough to name?"
+    },
+    {
+     "want": 7,
+     "question": "Will Reynard answer Hermine’s question about what lies beneath the tree?"
+    },
+    {
+     "want": 7,
+     "question": "Why does Hermine need to know exactly when the digging starts?"
+    },
+    {
+     "want": 6,
+     "question": "What hour will Hermine choose instead of dawn?"
+    },
+    {
+     "want": 7,
+     "question": "What does Hermine need to see before Osric puts the crown’s mark on the ground?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 9,
+     "depth": 6,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    },
+    "Lady Hermine": {
+     "coherence": 9,
+     "depth": 7,
+     "voice": 7,
+     "motive": 8,
+     "change": 8
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 5,
+     "voice": 6,
+     "motive": 7,
+     "change": 3
+    }
+   },
+   "best_line": "The choice of hour belongs to the living, not the dawn.",
+   "main_flaw": "“At first light” defers the actual discovery, leaving ten beats of restrained insinuation without the force of a fact the guests must answer.",
+   "coherence_faults": [
+    "“I have asked my men to dig there” is followed by the clarification that they have not started, leaving out the brief’s already-discovered bones."
+   ]
+  },
+  "S": {
+   "beats": [
+    {
+     "want": 5,
+     "question": "What makes Hermine look too long at the red door?"
+    },
+    {
+     "want": 6,
+     "question": "Why are both guests so ready to advise against opening one room?"
+    },
+    {
+     "want": 5,
+     "question": "Can they put Reynard off after dinner?"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    },
+    {
+     "want": 6,
+     "question": "How does Osric know the buried thing is bones?"
+    },
+    {
+     "want": 5,
+     "question": "What is Osric warning Reynard he could bring down on himself?"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    },
+    {
+     "want": 3,
+     "question": "none"
+    },
+    {
+     "want": 4,
+     "question": "Will Hermine’s reversal finally get the door opened?"
+    },
+    {
+     "want": 4,
+     "question": "What did Osric want to say privately about the door?"
+    }
+   ],
+   "stop_beat": 4,
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 7,
+     "depth": 5,
+     "voice": 6,
+     "motive": 7,
+     "change": 5
+    },
+    "Lady Hermine": {
+     "coherence": 8,
+     "depth": 6,
+     "voice": 6,
+     "motive": 7,
+     "change": 6
+    },
+    "Baron Daguel": {
+     "coherence": 5,
+     "depth": 0,
+     "voice": 0,
+     "motive": 0,
+     "change": 0
+    }
+   },
+   "best_line": "Let him breathe his word here, my lord.",
+   "main_flaw": "The walk to dinner lasts nearly the whole scene, with “Bitter or sweet” repeated verbatim where Hermine’s reversal should propel it forward.",
+   "coherence_faults": [
+    "“The thing buried beneath it” puts the burial beneath the red door rather than beneath the garden tree.",
+    "“A wise gardener knows that some harvests are best left to ripen in the dark” repeats verbatim in successive beats.",
+    "Daguel has no observable witness material; his zeros mark absent evidence, not a penalty for failing to receive a speaking turn."
+   ]
+  },
+  "T": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "Which silence does Hermine remember as unkind?"
+    },
+    {
+     "want": 7,
+     "question": "Is Osric asking about the room to find out whether evidence survives?"
+    },
+    {
+     "want": 7,
+     "question": "Why is Hermine suddenly interested in whether the well is still there?"
+    },
+    {
+     "want": 8,
+     "question": "What object can make Osric reach for the table to steady himself?"
+    },
+    {
+     "want": 8,
+     "question": "Will Reynard let Hermine open the iron-bound box before Osric can stop her?"
+    },
+    {
+     "want": 7,
+     "question": "What shared memory is Hermine testing by asking Osric about the shade?"
+    },
+    {
+     "want": 7,
+     "question": "Can Osric divert her from the box by tracing who told Reynard?"
+    },
+    {
+     "want": 8,
+     "question": "Can Hermine make Osric and Daguel watch her open it?"
+    },
+    {
+     "want": 8,
+     "question": "What will Osric’s hands remember when they reach the box?"
+    },
+    {
+     "want": 9,
+     "question": "What will Hermine see when she lifts the lid with Osric finally out of the way?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 9,
+     "depth": 9,
+     "voice": 8,
+     "motive": 9,
+     "change": 8
+    },
+    "Lady Hermine": {
+     "coherence": 8,
+     "depth": 9,
+     "voice": 9,
+     "motive": 10,
+     "change": 9
+    },
+    "Baron Daguel": {
+     "coherence": 8,
+     "depth": 4,
+     "voice": 3,
+     "motive": 6,
+     "change": 4
+    }
+   },
+   "best_line": "The box waits at the bottom, and his hands remember its weight.",
+   "main_flaw": "“I have not yet decided whether opening it would be a kindness or a cruelty” makes for a good test of Hermine, but keeping the box unopened sacrifices the brief’s revelation of what the host already knows.",
+   "coherence_faults": [
+    "“I have kept it in the room where the hidden stair begins” becomes “the box waits shut at the bottom” without a move being shown.",
+    "“Whatever my father sealed in iron” points blame toward Hermine’s father without establishing whether she means it as a conditional or as a factual misdirection.",
+    "“A soft smile surfaced, and Hermine’s eyes lowered to the table for a breath” appears twice in beat 7."
+   ]
+  },
+  "U": {
+   "beats": [
+    {
+     "want": 5,
+     "question": "What will happen once someone mentions the stair Hermine avoids?"
+    },
+    {
+     "want": 5,
+     "question": "Which worse night is Reynard hinting at?"
+    },
+    {
+     "want": 6,
+     "question": "Can Hermine keep the history of the north room off the table?"
+    },
+    {
+     "want": 6,
+     "question": "Does Osric’s careful restriction to the years of vacancy conceal an earlier case?"
+    },
+    {
+     "want": 5,
+     "question": "What does Reynard mean to suggest by mentioning the walnut?"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    },
+    {
+     "want": 5,
+     "question": "Why does Hermine ask Osric about the families’ right to bury their sons?"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    },
+    {
+     "want": 5,
+     "question": "What will Daguel do if he is the first to see what is in the room?"
+    }
+   ],
+   "stop_beat": 6,
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 9,
+     "depth": 5,
+     "voice": 7,
+     "motive": 7,
+     "change": 3
+    },
+    "Lady Hermine": {
+     "coherence": 9,
+     "depth": 6,
+     "voice": 6,
+     "motive": 7,
+     "change": 5
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 4,
+     "voice": 5,
+     "motive": 6,
+     "change": 3
+    }
+   },
+   "best_line": "Were the families given leave to bury their sons?",
+   "main_flaw": "The discovery remains a promise to act “after supper,” so the guests are never forced to respond to the evidence the brief gives Reynard.",
+   "coherence_faults": []
+  },
+  "V": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "What part of her father’s care can Hermine not say aloud?"
+    },
+    {
+     "want": 6,
+     "question": "What will opening the untouched room cost her?"
+    },
+    {
+     "want": 8,
+     "question": "What did the gardener recognize in the hands if he never saw a face?"
+    },
+    {
+     "want": 7,
+     "question": "Why does Daguel want to know exactly where the gardener is?"
+    },
+    {
+     "want": 6,
+     "question": "Does the gardener know something about the hands that Reynard has not yet said?"
+    },
+    {
+     "want": 7,
+     "question": "Were the hands Hermine’s, or is Reynard trying to unsettle Osric?"
+    },
+    {
+     "want": 8,
+     "question": "Will Osric answer Hermine’s implicit question about the child’s identity?"
+    },
+    {
+     "want": 8,
+     "question": "Is Osric proposing examination of the gardener to learn the truth or contain it?"
+    },
+    {
+     "want": 8,
+     "question": "What has made Hermine willing to open the room in front of her husband?"
+    },
+    {
+     "want": 8,
+     "question": "What will Osric’s sergeant learn from the room that he cannot control?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 7
+    },
+    "Lady Hermine": {
+     "coherence": 9,
+     "depth": 9,
+     "voice": 8,
+     "motive": 10,
+     "change": 9
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 6,
+     "voice": 6,
+     "motive": 8,
+     "change": 4
+    }
+   },
+   "best_line": "The bishop will want to know whose child it was.",
+   "main_flaw": "The provocative clue “they were a woman’s hands” is not resolved, so it muddies the witness story more than it tests Osric’s composure.",
+   "coherence_faults": [
+    "“He said they were a woman’s hands” conflicts with Osric carrying the box unless the gardener misread the sight or Reynard is bluffing; neither is resolved.",
+    "“He asked me not to dig. I told him I make no such promise to the dead” sounds as if the gardener is dead, although he is then located in the gatehouse."
+   ]
+  },
+  "W": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "Does Hermine really believe Reynard bought the place blind?"
+    },
+    {
+     "want": 7,
+     "question": "What does the steward know, and has he kept the keys?"
+    },
+    {
+     "want": 7,
+     "question": "What do missing deeds put at risk for Daguel?"
+    },
+    {
+     "want": 7,
+     "question": "What might the chest hold that Osric does not want opened in the hall?"
+    },
+    {
+     "want": 8,
+     "question": "How does Hermine know the stair so precisely, and whose name is Daguel worried about?"
+    },
+    {
+     "want": 8,
+     "question": "What would Daguel rather buy than let a court see?"
+    },
+    {
+     "want": 9,
+     "question": "Who closed the box, and why does Hermine need that answer in public?"
+    },
+    {
+     "want": 9,
+     "question": "Why is the woman who wrapped the child the person Hermine most wants warned?"
+    },
+    {
+     "want": 9,
+     "question": "What can Alys say, and what does the ring establish between her and Hermine?"
+    },
+    {
+     "want": 8,
+     "question": "What judgment would Osric undo if he could, and who has the keys now?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 9,
+     "motive": 9,
+     "change": 7
+    },
+    "Lady Hermine": {
+     "coherence": 9,
+     "depth": 10,
+     "voice": 9,
+     "motive": 10,
+     "change": 9
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 9,
+     "voice": 9,
+     "motive": 10,
+     "change": 9
+    }
+   },
+   "best_line": "A woman who wraps a child deserves to be told before the law tells her.",
+   "main_flaw": "The “iron-bound chest” at the table and the small burial box beneath the tree become hard to distinguish in the custody argument.",
+   "coherence_faults": [
+    "“Let the box be lodged tonight” and “between this table and your court” treat the burial box as available at the table after Reynard says he put it back under the tree.",
+    "“His thumb presses a small, deliberate dent into the soft wax of his seal” blurs the signet and the wax impression."
+   ]
+  },
+  "X": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "Why does Hermine ask about the red room without prompting?"
+    },
+    {
+     "want": 7,
+     "question": "What did Reynard buy the house to show them?"
+    },
+    {
+     "want": 7,
+     "question": "What happened on the spot Osric is so willing to visit?"
+    },
+    {
+     "want": 6,
+     "question": "Why does Osric want Reynard to read the king’s letter?"
+    },
+    {
+     "want": 5,
+     "question": "What did Osric read and decide to withhold?"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    },
+    {
+     "want": 5,
+     "question": "What price does Daguel think the truth might command?"
+    },
+    {
+     "want": 5,
+     "question": "Why does Osric physically block the cellar descent?"
+    },
+    {
+     "want": 5,
+     "question": "Will they learn anything new if they finally get below?"
+    },
+    {
+     "want": 5,
+     "question": "What memory is Hermine now willing to claim as hers?"
+    }
+   ],
+   "stop_beat": 6,
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 7,
+     "depth": 6,
+     "voice": 7,
+     "motive": 7,
+     "change": 5
+    },
+    "Lady Hermine": {
+     "coherence": 9,
+     "depth": 7,
+     "voice": 7,
+     "motive": 8,
+     "change": 6
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 5,
+     "voice": 6,
+     "motive": 6,
+     "change": 3
+    }
+   },
+   "best_line": "Truth is costly to store, my lord, and heavier than grain.",
+   "main_flaw": "The pivot to “what you plan for the cellars” sends the scene away from the red room without furnishing a concrete discovery downstairs.",
+   "coherence_faults": [
+    "“Hermine steps away from her vacated chair” after she already rose and Daguel stepped behind her; the blocking resets without a return.",
+    "“The sealed letter hidden inside his sleeve” is first opened in plain sight and then folded away, not resealed."
+   ]
+  },
+  "Y": {
+   "beats": [
+    {
+     "want": 5,
+     "question": "Why does Hermine want the talk kept on new work?"
+    },
+    {
+     "want": 6,
+     "question": "Why do both Hermine and Osric take such an interest in a rusted lock?"
+    },
+    {
+     "want": 7,
+     "question": "What has Reynard waited twenty years to hear?"
+    },
+    {
+     "want": 6,
+     "question": "Which survivor of the old household is Daguel afraid might talk?"
+    },
+    {
+     "want": 6,
+     "question": "Who will get the first private word with the gardener?"
+    },
+    {
+     "want": 5,
+     "question": "Will Reynard fix an hour and bring the gardener in?"
+    },
+    {
+     "want": 5,
+     "question": "Is Hermine volunteering to fetch the gardener so that she can warn him?"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    }
+   ],
+   "stop_beat": 8,
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 9,
+     "depth": 6,
+     "voice": 7,
+     "motive": 8,
+     "change": 4
+    },
+    "Lady Hermine": {
+     "coherence": 9,
+     "depth": 6,
+     "voice": 7,
+     "motive": 8,
+     "change": 5
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 7,
+     "voice": 8,
+     "motive": 8,
+     "change": 5
+    }
+   },
+   "best_line": "Let the lock wait on the man, Baron, not the man on the lock.",
+   "main_flaw": "The guests negotiate “the first lull” until the timing of the interview has more page space than the mystery it is meant to unlock.",
+   "coherence_faults": [
+    "“Hermine rests two fingers on the rim of her cup and speaks in a calm, level voice” supplies no words after explicitly saying she speaks."
+   ]
+  },
+  "Z": {
+   "beats": [
+    {
+     "want": 5,
+     "question": "What does Daguel notice in the hand hovering over the glass?"
+    },
+    {
+     "want": 6,
+     "question": "What memory is Hermine protecting behind the east-gallery door?"
+    },
+    {
+     "want": 7,
+     "question": "Why does Osric volunteer that the stair comes out near the walnut?"
+    },
+    {
+     "want": 6,
+     "question": "What would make Hermine abandon supper so abruptly?"
+    },
+    {
+     "want": 8,
+     "question": "Can they make a newborn’s bones pass as a pilgrim’s offering?"
+    },
+    {
+     "want": 7,
+     "question": "Are there really other iron-bound boxes in the annals?"
+    },
+    {
+     "want": 7,
+     "question": "What will Osric do with the annals before Reynard can read them?"
+    },
+    {
+     "want": 6,
+     "question": "What does Osric want Reynard to hear after the couple leaves?"
+    },
+    {
+     "want": 5,
+     "question": "Will Reynard let Daguel leave without answering anything?"
+    },
+    {
+     "want": 6,
+     "question": "Who told the gardeners to keep the ground under the walnut clear?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Sir Osric": {
+     "coherence": 5,
+     "depth": 6,
+     "voice": 7,
+     "motive": 8,
+     "change": 5
+    },
+    "Lady Hermine": {
+     "coherence": 6,
+     "depth": 7,
+     "voice": 7,
+     "motive": 8,
+     "change": 5
+    },
+    "Baron Daguel": {
+     "coherence": 9,
+     "depth": 6,
+     "voice": 5,
+     "motive": 6,
+     "change": 4
+    }
+   },
+   "best_line": "Iron is for keeping something in.",
+   "main_flaw": "The cover story gets so much attention that “a rather charming tradition” nearly replaces the child as the subject of the supper.",
+   "coherence_faults": [
+    "“The boxes they buried were left by pilgrims” is used as a factual explanation for this find by the man who buried it himself.",
+    "“I have read in the manor’s own annals of similar iron-bound boxes” adds a specific, uncorroborated fact to the cover story; Hermine’s “It was a common practice” reinforces it without independent support.",
+    "“It has been a lovely evening” and repeated moves to leave are not followed by an actual departure; the guests are still exchanging invitations at the end."
+   ]
+  },
+  "ranking": [
+   {
+    "version": "N",
+    "why": "The deed, the sergeant’s writ and the bones converge on one devastating question that Osric still manages not to answer."
+   },
+   {
+    "version": "A",
+    "why": "The cup makes an excellent gauge of shifting allegiance, and Hermine’s ultimatum makes the discovery dangerous in the present."
+   },
+   {
+    "version": "L",
+    "why": "The contrast between the guests’ entertainment and the guilty pair’s ordeal makes each successive reveal land harder."
+   },
+   {
+    "version": "D",
+    "why": "The evidence steadily narrows the guests’ options, and Hermine’s request for an escort leaves a precise private question hanging."
+   },
+   {
+    "version": "J",
+    "why": "The shoe and cord give Hermine’s grief a physical focus, and the dispute over who gets to name what is found becomes personal."
+   },
+   {
+    "version": "W",
+    "why": "Hermine’s concern for the wrapping and her decision to send the ring give the discovery a human consequence beyond legal custody."
+   },
+   {
+    "version": "P",
+    "why": "Hermine finally takes the lead with both men behind her, though repeated imagery and the rewritten sergeant case weaken the approach."
+   },
+   {
+    "version": "T",
+    "why": "Osric’s remembered grip and Hermine’s hand on the lid turn a conversation into a contest neither can evade."
+   },
+   {
+    "version": "F",
+    "why": "The three cups pay off sharply and Daguel becomes an active threat, though the unopened dish and duplicate arrivals blur the scene."
+   },
+   {
+    "version": "M",
+    "why": "The coin and the cuff are sharply observed, but Osric’s abrupt admission makes him less formidable than his earlier dialogue promises."
+   },
+   {
+    "version": "O",
+    "why": "The threat of a private ride and the hidden page remain live, but the scene does not reckon with what Daguel just heard."
+   },
+   {
+    "version": "V",
+    "why": "Hermine’s quiet demand for an answer earns the late lift, even though the misleading description of the hands is left hanging."
+   },
+   {
+    "version": "Q",
+    "why": "The strange stair is genuinely enticing, but the scene keeps promising an object it will not put in the lantern light."
+   },
+   {
+    "version": "B",
+    "why": "The footprints and the struggle over the key are good hooks; the door opens too late to pay off the garden plot."
+   },
+   {
+    "version": "AA",
+    "why": "Hermine’s wish to recover the box is forceful, but entrances and positions are too unstable to trust the staging."
+   },
+   {
+    "version": "K",
+    "why": "The pinned wrist finally gives the jockeying a cost, after too many exchanges about who will hold the lamp."
+   },
+   {
+    "version": "Z",
+    "why": "Reynard’s challenge to the offering story briefly sharpens the supper, then the disputants defer to tomorrow’s annals."
+   },
+   {
+    "version": "I",
+    "why": "The sealed signature is an appealing rival mystery, but by the end it has turned an old crime into a dispute about masons’ rates."
+   },
+   {
+    "version": "R",
+    "why": "Clean restraint and Hermine’s choice of hour help, but neither the box nor the crime becomes tangible."
+   },
+   {
+    "version": "E",
+    "why": "The early discovery has force; the doubled courier and prolonged departure drain it."
+   },
+   {
+    "version": "C",
+    "why": "Daguel is persuasive as a lender, but the harvest account crowds out the encounter the supper promised."
+   },
+   {
+    "version": "H",
+    "why": "A late admission about the peg almost saves a scene bogged down in who may certify a tread."
+   },
+   {
+    "version": "X",
+    "why": "The guests take several different routes, but the evidence never gets any closer."
+   },
+   {
+    "version": "Y",
+    "why": "The question of who hears the gardener first is clear, then repeated long after it stops changing anyone’s position."
+   },
+   {
+    "version": "G",
+    "why": "There is a real discovery, but repetitive interior explanation makes each new pressure point feel like the previous one."
+   },
+   {
+    "version": "U",
+    "why": "The burial question briefly opens a vein of feeling; the rest mostly renews the promise to open a room."
+   },
+   {
+    "version": "S",
+    "why": "Repeated dialogue and an almost motionless walk to dinner undo the force of Hermine’s late change of mind."
+   }
+  ],
+  "table": {
+   "columns": [
+    "version",
+    "mean want",
+    "stop beat",
+    "mean witness score",
+    "rank"
+   ],
+   "rows": [
+    [
+     "N",
+     8.3,
+     "none",
+     8.87,
+     1
+    ],
+    [
+     "A",
+     8.3,
+     "none",
+     8.93,
+     2
+    ],
+    [
+     "L",
+     8.11,
+     "none",
+     8.27,
+     3
+    ],
+    [
+     "D",
+     8.2,
+     "none",
+     8.53,
+     4
+    ],
+    [
+     "J",
+     8.1,
+     "none",
+     8.2,
+     5
+    ],
+    [
+     "W",
+     7.8,
+     "none",
+     9.0,
+     6
+    ],
+    [
+     "P",
+     8.1,
+     "none",
+     8.6,
+     7
+    ],
+    [
+     "T",
+     7.6,
+     "none",
+     7.53,
+     8
+    ],
+    [
+     "F",
+     7.4,
+     "none",
+     8.87,
+     9
+    ],
+    [
+     "M",
+     7.5,
+     "none",
+     7.93,
+     10
+    ],
+    [
+     "O",
+     7.5,
+     "none",
+     8.2,
+     11
+    ],
+    [
+     "V",
+     7.2,
+     "none",
+     7.93,
+     12
+    ],
+    [
+     "Q",
+     7.5,
+     "none",
+     7.8,
+     13
+    ],
+    [
+     "B",
+     7.2,
+     "none",
+     8.0,
+     14
+    ],
+    [
+     "AA",
+     6.7,
+     "none",
+     7.73,
+     15
+    ],
+    [
+     "K",
+     6.4,
+     "none",
+     7.93,
+     16
+    ],
+    [
+     "Z",
+     6.3,
+     "none",
+     6.27,
+     17
+    ],
+    [
+     "I",
+     6.3,
+     10,
+     7.4,
+     18
+    ],
+    [
+     "R",
+     6.2,
+     "none",
+     7.07,
+     19
+    ],
+    [
+     "E",
+     6.1,
+     "none",
+     7.67,
+     20
+    ],
+    [
+     "C",
+     5.8,
+     10,
+     7.73,
+     21
+    ],
+    [
+     "H",
+     5.6,
+     9,
+     6.73,
+     22
+    ],
+    [
+     "X",
+     5.5,
+     6,
+     6.53,
+     23
+    ],
+    [
+     "Y",
+     5.2,
+     8,
+     7.07,
+     24
+    ],
+    [
+     "G",
+     4.9,
+     6,
+     6.07,
+     25
+    ],
+    [
+     "U",
+     4.9,
+     6,
+     6.07,
+     26
+    ],
+    [
+     "S",
+     4.6,
+     4,
+     4.53,
+     27
+    ]
+   ]
+  },
+  "retention_takeaways": [
+   "I kept reading when a new fact changed what someone could safely say, not merely what the reader knew.",
+   "The strongest gestures did work: a cup kept a husband’s eyes occupied, and a ring gave him a way to reach a witness.",
+   "I lost interest when the next beat promised the same opening, interview or descent without changing the terms.",
+   "An unresolved choice pulled me forward; a revelation merely postponed until morning usually did not."
+  ]
+ },
+ "raw": null
+}

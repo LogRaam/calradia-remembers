@@ -178,7 +178,63 @@ Same scene and prose model (GLM 5.2 off, novel presentation); only the player (R
   because the reveal turns the husband on the judge. Pro 0813 builds slowly (carriages, a chandler's stair, a drain-pipe)
   and loses want for Opus and GPT, but Gemini ranks it second with the best witnesses. Sonnet's trap ("you said 'chest'
   before I had named one") was judged a stretch by GPT and makes the unaware husband look like an accomplice for Opus.
-- Kept: DeepSeek V4.1 Flash stays the fixed player for now.
+- Kept at first: DeepSeek V4.1 Flash. Then Gabriel chose DeepSeek V4 Pro 0813 for the full run below (ransom v6, manor v4).
+
+### Full run, 01/12/2026: 26 models, both scenes, player on DeepSeek V4 Pro 0813 (ransom table v6, manor supper v4)
+
+Gabriel's 24 models of 30/11 plus the three Grok, minus Euryale (no longer served by OpenRouter), one scene of each, novel
+presentation, reasoning off. 52 scenes, $14.70; grading $2.20 external plus two Opus agents (`grading-2026-12-01-full/`).
+Graded blind by Opus, GPT 6.2 Sol and Gemini 4 Argon, one grading per scene (26 versions; the manor also holds Dumas).
+**Pull** = mean "want to read on" (0-10, per beat) over the two scenes and three graders. **Witnesses** = mean of the
+five witness scores. **Pert** (pertinence) = the witness coherence score alone. **Score** = mean of pull and witnesses over
+both scenes. Prose $ = the model's own lines, dramaturge and composer per scene (the fixed roles add about $0.10 to $0.23).
+Wait = seconds before each NPC line. Dumas on the manor: pull 7.96, witnesses 7.6, coherence 8.7 (Opus and Gemini rank him
+1st, GPT 3rd).
+
+| # | Model | Score | Pull | Witnesses | Pert | Manor share of Dumas | Prose $ | Wait s |
+|---|---|---|---|---|---|---|---|---|
+| 1 | GLM 5.2 | 8.2 | 8.1 | 8.3 | 8.2 | 101% | 0.097 | 6.2 |
+| 2 | Kimi K2.6 | 7.7 | 7.8 | 7.6 | 6.8 | 93% | 0.194 | 12.3 |
+| 3 | DeepSeek V4.1 Flash 1017 | 7.6 | 7.6 | 7.6 | 7.6 | 95% | 0.018 | 7.0 |
+| 4 | GLM 5.3 | 7.4 | 7.4 | 7.5 | 7.2 | 90% | 0.062 | 8.2 |
+| 5 | Kimi K3 | 7.1 | 7.0 | 7.2 | 7.8 | 98% | 0.225 | 5.5 |
+| 6 | GLM 5.3 Flash | 6.8 | 6.5 | 7.1 | 7.7 | 67% | 0.023 | 6.4 |
+| 7 | DeepSeek V4 Pro 0813 | 6.8 | 6.9 | 6.6 | 6.9 | 95% | 0.072 | 6.2 |
+| 8 | Gemini 3.8 Flash | 6.7 | 6.8 | 6.6 | 7.1 | 93% | 0.127 | 11.1 |
+| 9 | Claude Sonnet 4.5 | 6.6 | 7.0 | 6.2 | 7.2 | 88% | 0.488 | 6.3 |
+| 10 | MiniMax M3.1 Flash | 6.6 | 6.4 | 6.8 | 7.0 | 72% | 0.029 | 10.4 |
+| 11 | MiniMax M2.7 | 6.5 | 6.8 | 6.3 | 6.7 | 92% | 0.122 | 8.2 |
+| 12 | MiniMax M3 | 6.5 | 6.5 | 6.5 | 6.7 | 89% | 0.043 | 6.5 |
+| 13 | Hy4 Flash | 6.2 | 6.0 | 6.5 | 7.6 | 72% | 0.011 | 8.1 |
+| 14 | MiMo V2.6 Pro | 6.2 | 6.1 | 6.3 | 6.9 | 87% | 0.059 | 8.8 |
+| 15 | MiMo V2.6 Flash | 6.1 | 6.3 | 5.9 | 6.4 | 87% | 0.017 | 7.9 |
+| 16 | Gemini 4 Argon | 5.9 | 5.6 | 6.3 | 7.7 | 75% | 0.793 | 11.1 |
+| 17 | Claude Haiku 5.5 | 5.8 | 6.1 | 5.6 | 5.8 | 77% | 0.031 | 6.7 |
+| 18 | Gemini 3 Flash Preview | 5.8 | 5.3 | 6.2 | 6.5 | 75% | 0.145 | 10.8 |
+| 19 | Hy4 | 5.6 | 5.6 | 5.7 | 7.1 | 63% | 0.112 | 7.0 |
+| 20 | Grok 4.3 | 5.5 | 5.7 | 5.4 | 6.0 | 74% | 0.141 | 5.6 |
+| 21 | Hermes 4 405B | 5.4 | 5.5 | 5.2 | 6.5 | 51% | 0.124 | 7.5 |
+| 22 | Grok 4.5 | 5.0 | 4.9 | 5.2 | 6.1 | 61% | 0.342 | 11.3 |
+| 23 | Grok 4.20 | 5.0 | 5.1 | 4.9 | 7.1 | 64% | 0.129 | 5.0 |
+| 24 | Cydonia 24B v4.1 | 4.8 | 5.0 | 4.6 | 4.9 | 68% | 0.038 | 8.2 |
+| 25 | GPT-6 Luna | 4.7 | 4.7 | 4.7 | 7.0 | 59% | 0.012 | 7.2 |
+| 26 | Magnum v4 72B | 4.2 | 4.2 | 4.2 | 4.1 | 54% | 0.469 | 23.4 |
+
+- GLM 5.2 is the only clear result: 1st on the ransom table for all three graders, 2nd on the manor for all three, at
+  101% of Dumas's pull. Every other gap needs care: one scene per model, and two scenes of the same model and player
+  differed by 0.6 in the player trial above, so neighbours a few tenths apart are not ranked.
+- Cheap and good: DeepSeek V4.1 Flash 1017 (3rd, $0.018 a scene). GLM 5.3 Flash is strong on the ransom table (ranked 2nd
+  to 6th) but fell on the manor (67%); Hermes 4 splits the same way (ransom 2nd to 9th, manor last), Kimi K3 the other
+  way (manor 1st to 5th, ransom 11th to 14th). One scene per model cannot say which side is the model.
+- Gemini 4 Argon, tied 1st on 30/11, is 16th here at the highest price ($0.79 a scene); the three Grok sit at 20 to 23 as
+  prose models (Grok 4.20 stays the NSFW fallback, which this bench does not judge).
+- DeepSeek V4 Pro 0813 plays the player too, so in its own row it plays against itself: 7th, no visible home advantage.
+- Machinery leaks, not the models' fault: a network error left one "(both models failed...)" line in Hy4 and MiMo V2.6
+  Flash (manor), GLM 5.3 (manor) and Cydonia (ransom); graders docked them. Gemini left Claude Haiku 5.5 (ransom) and
+  Hermes 4 (manor) out of its ranking, though it scored them.
+- Faults the graders named most: waiting several beats for a rider or a gardener who never comes; bookkeeping (grain,
+  rates, weighing beams); Ermengarde promising 3000 to 4000 against a treasury of 1500; the guilty confessing aloud in
+  front of the unaware husband, who then reacts as if he heard nothing; servants "arriving" who are already in the room.
 
 ### What the graders saw
 

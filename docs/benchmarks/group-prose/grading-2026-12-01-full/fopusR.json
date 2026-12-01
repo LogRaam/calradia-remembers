@@ -1,0 +1,2012 @@
+{
+ "A": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "Can she pay?"
+   },
+   {
+    "want": 6,
+    "question": "Will she trade land for coin?"
+   },
+   {
+    "want": 7,
+    "question": "What does the Ostican dispatch say?"
+   },
+   {
+    "want": 6,
+    "question": "Why does Yusra want to leave?"
+   },
+   {
+    "want": 6,
+    "question": "Will Derthert's spears change the price?"
+   },
+   {
+    "want": 6,
+    "question": "Will the chest really hold enough?"
+   },
+   {
+    "want": 5,
+    "question": "Why does Hugo want Garreth out on the road?"
+   },
+   {
+    "want": 6,
+    "question": "Is Hugo sending for Derthert's men?"
+   },
+   {
+    "want": 5,
+    "question": "Will anyone break before the fever does?"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   }
+  ],
+  "stop_beat": 10,
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 4,
+    "depth": 5,
+    "voice": 5,
+    "motive": 6,
+    "change": 4
+   },
+   "Hugo": {
+    "coherence": 5,
+    "depth": 6,
+    "voice": 4,
+    "motive": 6,
+    "change": 5
+   },
+   "Yusra": {
+    "coherence": 3,
+    "depth": 4,
+    "voice": 4,
+    "motive": 4,
+    "change": 2
+   }
+  },
+  "best_line": "Then open it yourself, while I send a rider to fetch Derthert's men inside the walls.",
+  "main_flaw": "The money is incoherent: Yusra counts the chest at \"Three thousand eight hundred and seventy-three denars\" and two beats later Ermengarde says four thousand \"is more than Varnovapol can spare tonight\".",
+  "coherence_faults": [
+   "Yusra: \"Three thousand eight hundred and seventy-three denars\" (treasury holds barely 1500)",
+   "Ermengarde: Derthert \"will lend six hundred spears to ransom Aimery\" then offers the forest pledge as payment, muddled"
+  ]
+ },
+ "B": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "Is he whole or merely alive?"
+   },
+   {
+    "want": 6,
+    "question": "Can the boy ride?"
+   },
+   {
+    "want": 6,
+    "question": "Will she name a price?"
+   },
+   {
+    "want": 7,
+    "question": "Can she really pay four thousand on the seventh day?"
+   },
+   {
+    "want": 6,
+    "question": "Why did Garreth come alone?"
+   },
+   {
+    "want": 6,
+    "question": "Whose horse is blowing in the yard?"
+   },
+   {
+    "want": 6,
+    "question": "What word does the rider bring?"
+   },
+   {
+    "want": 6,
+    "question": "Will Yusra say what she knows?"
+   },
+   {
+    "want": 6,
+    "question": "Who holds Garreth's debt?"
+   },
+   {
+    "want": 6,
+    "question": "What will the rider say?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 6,
+    "depth": 7,
+    "voice": 8,
+    "motive": 7,
+    "change": 4
+   },
+   "Hugo": {
+    "coherence": 7,
+    "depth": 5,
+    "voice": 5,
+    "motive": 6,
+    "change": 3
+   },
+   "Yusra": {
+    "coherence": 7,
+    "depth": 6,
+    "voice": 7,
+    "motive": 6,
+    "change": 3
+   }
+  },
+  "best_line": "A mother pays differently for a son who can stand beside her next winter than for one who cannot stand at all.",
+  "main_flaw": "Elegant but circling: the scene spends its last four beats waiting on a rider who never climbs the stair, and no secret is ever pressed (\"let his first words be to all of us or to none\").",
+  "coherence_faults": [
+   "Ermengarde promises \"you shall have your four thousand\" with barely 1500 in the treasury, unexplained"
+  ]
+ },
+ "C": {
+  "beats": [
+   {
+    "want": 7,
+    "question": "What proof will he give?"
+   },
+   {
+    "want": 7,
+    "question": "What else would he take?"
+   },
+   {
+    "want": 7,
+    "question": "How does he know Yusra's house?"
+   },
+   {
+    "want": 8,
+    "question": "What is in Yusra's courier packet?"
+   },
+   {
+    "want": 7,
+    "question": "How much coin does the castle really hold?"
+   },
+   {
+    "want": 7,
+    "question": "Will the letters be sealed tonight?"
+   },
+   {
+    "want": 8,
+    "question": "Is the iron ring really Aimery's?"
+   },
+   {
+    "want": 8,
+    "question": "Who is the second rider from Ostican?"
+   },
+   {
+    "want": 8,
+    "question": "Why did Garreth reach the gate before the news?"
+   },
+   {
+    "want": 7,
+    "question": "Is the four thousand double the going rate?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 7,
+    "depth": 8,
+    "voice": 8,
+    "motive": 8,
+    "change": 6
+   },
+   "Hugo": {
+    "coherence": 8,
+    "depth": 7,
+    "voice": 7,
+    "motive": 8,
+    "change": 5
+   },
+   "Yusra": {
+    "coherence": 7,
+    "depth": 7,
+    "voice": 7,
+    "motive": 7,
+    "change": 4
+   }
+  },
+  "best_line": "A man who reaches my door before the news does has either fast horses or fast friends.",
+  "main_flaw": "Ermengarde's interrogation is superb but she misquotes him: \"Letters on a house you have never traded with, by your own telling\" when Garreth never said so.",
+  "coherence_faults": [
+   "Ermengarde: \"a house you have never traded with, by your own telling\" (never told)",
+   "Ermengarde: \"a king's ransom for a squire\" for a lord's heir"
+  ]
+ },
+ "D": {
+  "beats": [
+   {
+    "want": 7,
+    "question": "Will he give proof?"
+   },
+   {
+    "want": 7,
+    "question": "How bad is the fever?"
+   },
+   {
+    "want": 8,
+    "question": "Has the surgeon stopped taking fees?"
+   },
+   {
+    "want": 7,
+    "question": "Whose silver is in Yusra's purse?"
+   },
+   {
+    "want": 7,
+    "question": "What does the nameless rider carry?"
+   },
+   {
+    "want": 7,
+    "question": "Does the Count want the castle?"
+   },
+   {
+    "want": 7,
+    "question": "Will Hugo's debt split him from Yusra?"
+   },
+   {
+    "want": 7,
+    "question": "Will Garreth take twenty-five hundred?"
+   },
+   {
+    "want": 6,
+    "question": "Can she promise four thousand she lacks?"
+   },
+   {
+    "want": 6,
+    "question": "What does Garreth know of the rider?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 5,
+    "depth": 8,
+    "voice": 8,
+    "motive": 8,
+    "change": 5
+   },
+   "Hugo": {
+    "coherence": 6,
+    "depth": 6,
+    "voice": 6,
+    "motive": 7,
+    "change": 4
+   },
+   "Yusra": {
+    "coherence": 8,
+    "depth": 7,
+    "voice": 8,
+    "motive": 8,
+    "change": 4
+   }
+  },
+  "best_line": "A man who has been paid keeps coming back. One who has not has already told me more than you have.",
+  "main_flaw": "After a fine opening the bargain closes on a promise the house cannot keep: \"Four thousand, then, and it is named aloud before witnesses\" from a lady with 1500.",
+  "coherence_faults": [
+   "Ermengarde agrees to \"Four thousand, then\" and \"You will have your four thousand\" with barely 1500",
+   "Hugo volunteers \"the six hundred I owe your house\" before the whole room with no pressure"
+  ]
+ },
+ "E": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "Is the boy whole?"
+   },
+   {
+    "want": 6,
+    "question": "Where was he struck?"
+   },
+   {
+    "want": 6,
+    "question": "Will she offer what she has?"
+   },
+   {
+    "want": 6,
+    "question": "Will Garreth take plate for coin?"
+   },
+   {
+    "want": 5,
+    "question": "Will Yusra weigh fairly?"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "Will the litter arrive?"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   }
+  ],
+  "stop_beat": 6,
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 7,
+    "depth": 5,
+    "voice": 6,
+    "motive": 6,
+    "change": 4
+   },
+   "Hugo": {
+    "coherence": 5,
+    "depth": 3,
+    "voice": 4,
+    "motive": 4,
+    "change": 2
+   },
+   "Yusra": {
+    "coherence": 6,
+    "depth": 4,
+    "voice": 6,
+    "motive": 5,
+    "change": 2
+   }
+  },
+  "best_line": "Worn lead always favors the buyer, Sir Hugo.",
+  "main_flaw": "Five beats are spent on scale mechanics with no human stake: \"the afternoon draught will set the bronze pans swinging\".",
+  "coherence_faults": [
+   "Hugo: \"the afternoon draught\" at dusk"
+  ]
+ },
+ "F": {
+  "beats": [
+   {
+    "want": 5,
+    "question": "What does Yusra mean by mutually beneficial?"
+   },
+   {
+    "want": 5,
+    "question": "Will Yusra explain?"
+   },
+   {
+    "want": 6,
+    "question": "Is Yusra hinting at Hugo's letter?"
+   },
+   {
+    "want": 6,
+    "question": "What does Hugo know of the Count?"
+   },
+   {
+    "want": 5,
+    "question": "Will Yusra speak plainly?"
+   },
+   {
+    "want": 7,
+    "question": "Will Hugo answer for the letter?"
+   },
+   {
+    "want": 5,
+    "question": "Where is everyone going?"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   }
+  ],
+  "stop_beat": 8,
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 4,
+    "depth": 5,
+    "voice": 3,
+    "motive": 5,
+    "change": 6
+   },
+   "Hugo": {
+    "coherence": 5,
+    "depth": 5,
+    "voice": 3,
+    "motive": 5,
+    "change": 5
+   },
+   "Yusra": {
+    "coherence": 2,
+    "depth": 3,
+    "voice": 3,
+    "motive": 4,
+    "change": 3
+   }
+  },
+  "best_line": "The fever is already inside yours.",
+  "main_flaw": "Overwritten and speech-heavy, with Yusra confessing her secret after mild prodding (\"I have seen the letter from the Count's steward\") and the room then emptying around Garreth.",
+  "coherence_faults": [
+   "Yusra: \"The Count is a just man\" asserted as fact",
+   "Ermengarde: \"Sir Garreth\" and \"In this world\"",
+   "\"The sun hangs low on the horizon\" in a rainy dusk",
+   "Yusra: Hugo \"has long served the Count with distinction\""
+  ]
+ },
+ "G": {
+  "beats": [
+   {
+    "want": 5,
+    "question": "Will anyone answer?"
+   },
+   {
+    "want": 5,
+    "question": "What kind of fever?"
+   },
+   {
+    "want": 6,
+    "question": "Who is the surgeon?"
+   },
+   {
+    "want": 6,
+    "question": "Is the boy alone with Berengar?"
+   },
+   {
+    "want": 5,
+    "question": "Can the treasury pay?"
+   },
+   {
+    "want": 5,
+    "question": "Will Yusra lend?"
+   },
+   {
+    "want": 5,
+    "question": "Who guarantees the bond?"
+   },
+   {
+    "want": 5,
+    "question": "Will Yusra stand to it?"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   }
+  ],
+  "stop_beat": 9,
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 5,
+    "depth": 4,
+    "voice": 4,
+    "motive": 5,
+    "change": 3
+   },
+   "Hugo": {
+    "coherence": 6,
+    "depth": 5,
+    "voice": 5,
+    "motive": 6,
+    "change": 3
+   },
+   "Yusra": {
+    "coherence": 6,
+    "depth": 5,
+    "voice": 6,
+    "motive": 6,
+    "change": 3
+   }
+  },
+  "best_line": "Three days is what I sell, castellan. The cure is in the price.",
+  "main_flaw": "Stage-direction debris and anachronism break it: \"You will secure that bond this very hour, Ms. Yusra\".",
+  "coherence_faults": [
+   "Ermengarde: \"Ms. Yusra\"",
+   "Ermengarde: \"Four thousand denars is a small price to pay\" then \"a large price\" in one breath",
+   "\"wine glass\" with condensation"
+  ]
+ },
+ "H": {
+  "beats": [
+   {
+    "want": 5,
+    "question": "What proof?"
+   },
+   {
+    "want": 5,
+    "question": "Will she trade goods for coin?"
+   },
+   {
+    "want": 5,
+    "question": "What will Yusra lend on?"
+   },
+   {
+    "want": 5,
+    "question": "Will she pledge revenue?"
+   },
+   {
+    "want": 5,
+    "question": "What does the messenger say?"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "Will the messenger speak?"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   }
+  ],
+  "stop_beat": 6,
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 7,
+    "depth": 4,
+    "voice": 5,
+    "motive": 6,
+    "change": 3
+   },
+   "Hugo": {
+    "coherence": 5,
+    "depth": 2,
+    "voice": 2,
+    "motive": 3,
+    "change": 1
+   },
+   "Yusra": {
+    "coherence": 6,
+    "depth": 3,
+    "voice": 4,
+    "motive": 5,
+    "change": 2
+   }
+  },
+  "best_line": "Read it yourself, my lady, I am a captain, not a clerk.",
+  "main_flaw": "Flat ledger talk in a room where the messenger never speaks and Hugo only stares: \"Hugo holds Garreth in a slow, flat stare\" twice, plus a duplicated sentence.",
+  "coherence_faults": [
+   "Yusra: \"at eight percent\"",
+   "Ermengarde's beat 6 line printed twice"
+  ]
+ },
+ "I": {
+  "beats": [
+   {
+    "want": 7,
+    "question": "Is it ransom or terms?"
+   },
+   {
+    "want": 7,
+    "question": "Who else takes a share?"
+   },
+   {
+    "want": 7,
+    "question": "Will Yusra be brought in?"
+   },
+   {
+    "want": 7,
+    "question": "Will Garreth take two thousand down?"
+   },
+   {
+    "want": 7,
+    "question": "Does Garreth serve Derthert?"
+   },
+   {
+    "want": 7,
+    "question": "Will the tallies be signed?"
+   },
+   {
+    "want": 7,
+    "question": "What does Derthert's letter say?"
+   },
+   {
+    "want": 7,
+    "question": "What does Yusra want for her copy?"
+   },
+   {
+    "want": 7,
+    "question": "Will the rider break the deal?"
+   },
+   {
+    "want": 8,
+    "question": "What does Garreth think the letter says?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 8,
+    "depth": 8,
+    "voice": 8,
+    "motive": 8,
+    "change": 6
+   },
+   "Hugo": {
+    "coherence": 7,
+    "depth": 7,
+    "voice": 7,
+    "motive": 7,
+    "change": 5
+   },
+   "Yusra": {
+    "coherence": 7,
+    "depth": 6,
+    "voice": 7,
+    "motive": 7,
+    "change": 4
+   }
+  },
+  "best_line": "You have read no letter of Derthert's that rode in tonight, captain, so whatever you think it says, you thought it before the rain began.",
+  "main_flaw": "A few garbled phrases (\"before your captain-so\", \"at Pravend-bound\") mar an otherwise taut exchange.",
+  "coherence_faults": [
+   "Ermengarde: \"you told me at Pravend-bound\" garbled",
+   "Ermengarde: \"before your captain-so\" garbled"
+  ]
+ },
+ "J": {
+  "beats": [
+   {
+    "want": 5,
+    "question": "What proof?"
+   },
+   {
+    "want": 6,
+    "question": "How many days does he have?"
+   },
+   {
+    "want": 6,
+    "question": "What does the count's rider want?"
+   },
+   {
+    "want": 5,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "What did Derthert pay Garreth?"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   }
+  ],
+  "stop_beat": 4,
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 6,
+    "depth": 3,
+    "voice": 3,
+    "motive": 4,
+    "change": 2
+   },
+   "Hugo": {
+    "coherence": 6,
+    "depth": 3,
+    "voice": 3,
+    "motive": 5,
+    "change": 2
+   },
+   "Yusra": {
+    "coherence": 6,
+    "depth": 3,
+    "voice": 3,
+    "motive": 4,
+    "change": 2
+   }
+  },
+  "best_line": "Best he not find us all at each other's throats before he's had time to lie.",
+  "main_flaw": "The scene waits six beats for a rider who never enters, and Ermengarde repeats the same line: \"We will all hear the terms the count sends before any price is weighed or refused\".",
+  "coherence_faults": []
+ },
+ "K": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "What lesser surety?"
+   },
+   {
+    "want": 6,
+    "question": "What will he take tonight?"
+   },
+   {
+    "want": 6,
+    "question": "When is the rest due?"
+   },
+   {
+    "want": 6,
+    "question": "Will Hugo block the parchment?"
+   },
+   {
+    "want": 6,
+    "question": "Will the envoy interrupt?"
+   },
+   {
+    "want": 6,
+    "question": "Will Yusra write it fair?"
+   },
+   {
+    "want": 7,
+    "question": "Why is Hugo's debt in the bond?"
+   },
+   {
+    "want": 7,
+    "question": "Will Ermengarde accept it?"
+   },
+   {
+    "want": 6,
+    "question": "Will she sign?"
+   },
+   {
+    "want": 6,
+    "question": "Will the boy come in?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 8,
+    "depth": 6,
+    "voice": 6,
+    "motive": 7,
+    "change": 5
+   },
+   "Hugo": {
+    "coherence": 7,
+    "depth": 6,
+    "voice": 5,
+    "motive": 7,
+    "change": 5
+   },
+   "Yusra": {
+    "coherence": 7,
+    "depth": 6,
+    "voice": 5,
+    "motive": 7,
+    "change": 4
+   }
+  },
+  "best_line": "The house of Varnovapol pays its debts, and keeps its own counsel on what they are.",
+  "main_flaw": "Clean and coherent, but the gestures loop: \"the firelight catching the thin gold band on her finger\" recurs until it means nothing.",
+  "coherence_faults": []
+ },
+ "L": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "How did he take the boy?"
+   },
+   {
+    "want": 6,
+    "question": "Did any of her men die?"
+   },
+   {
+    "want": 6,
+    "question": "What does the count's rider want?"
+   },
+   {
+    "want": 5,
+    "question": "Will the rider come in?"
+   },
+   {
+    "want": 5,
+    "question": "What is in Yusra's tally?"
+   },
+   {
+    "want": 5,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 5,
+    "question": "Will the rider ever speak?"
+   }
+  ],
+  "stop_beat": 7,
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 7,
+    "depth": 5,
+    "voice": 6,
+    "motive": 5,
+    "change": 2
+   },
+   "Hugo": {
+    "coherence": 6,
+    "depth": 5,
+    "voice": 6,
+    "motive": 6,
+    "change": 2
+   },
+   "Yusra": {
+    "coherence": 6,
+    "depth": 5,
+    "voice": 5,
+    "motive": 5,
+    "change": 2
+   }
+  },
+  "best_line": "Freight is what a man charges to carry what is not his.",
+  "main_flaw": "Nothing moves: everyone stands waiting for \"the count's man\" for eight beats and the sum is never bargained.",
+  "coherence_faults": []
+ },
+ "M": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "What proof?"
+   },
+   {
+    "want": 6,
+    "question": "What terms?"
+   },
+   {
+    "want": 5,
+    "question": "Will Hugo go to the camp?"
+   },
+   {
+    "want": 5,
+    "question": "Can she meet four thousand?"
+   },
+   {
+    "want": 5,
+    "question": "Will she bend to coin?"
+   },
+   {
+    "want": 5,
+    "question": "Will Yusra's debt sink the deal?"
+   },
+   {
+    "want": 5,
+    "question": "Will Garreth give surety?"
+   },
+   {
+    "want": 5,
+    "question": "Will the bond hold?"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   }
+  ],
+  "stop_beat": 9,
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 3,
+    "depth": 4,
+    "voice": 4,
+    "motive": 5,
+    "change": 3
+   },
+   "Hugo": {
+    "coherence": 5,
+    "depth": 4,
+    "voice": 4,
+    "motive": 5,
+    "change": 3
+   },
+   "Yusra": {
+    "coherence": 6,
+    "depth": 4,
+    "voice": 4,
+    "motive": 5,
+    "change": 2
+   }
+  },
+  "best_line": "Four thousand is a captain's dream of a full purse, not a widow's reckoning in a lean autumn.",
+  "main_flaw": "Ermengarde seals \"Thirty-four hundred in coin leaves this hall tonight\" from a treasury of barely 1500, and the gesture of fingertips on the ledger repeats every beat.",
+  "coherence_faults": [
+   "Ermengarde commits to \"Thirty-four hundred in coin\" tonight with barely 1500",
+   "Ermengarde offers \"two thousand in coin\" beyond what the chest holds"
+  ]
+ },
+ "N": {
+  "beats": [
+   {
+    "want": 7,
+    "question": "What proof?"
+   },
+   {
+    "want": 7,
+    "question": "Who sent Garreth?"
+   },
+   {
+    "want": 6,
+    "question": "Will Yusra broker the debt?"
+   },
+   {
+    "want": 6,
+    "question": "What does the Ostican rider bring?"
+   },
+   {
+    "want": 6,
+    "question": "Will the rider be admitted?"
+   },
+   {
+    "want": 5,
+    "question": "What coin does Ostican hold?"
+   },
+   {
+    "want": 6,
+    "question": "Is the surgeon giving up?"
+   },
+   {
+    "want": 5,
+    "question": "Who is the nameless rider?"
+   },
+   {
+    "want": 5,
+    "question": "What does the single bell mean?"
+   },
+   {
+    "want": 5,
+    "question": "Will she pay a man whose master she cannot name?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 8,
+    "depth": 7,
+    "voice": 7,
+    "motive": 7,
+    "change": 5
+   },
+   "Hugo": {
+    "coherence": 7,
+    "depth": 5,
+    "voice": 5,
+    "motive": 6,
+    "change": 3
+   },
+   "Yusra": {
+    "coherence": 7,
+    "depth": 6,
+    "voice": 7,
+    "motive": 6,
+    "change": 3
+   }
+  },
+  "best_line": "A man who carries another man's private memories usually carries another man's coin as well.",
+  "main_flaw": "Strong suspicion engine that never lands: the rider is announced four times and the scene ends still waiting (\"When Hugo brings me the rider's seal\").",
+  "coherence_faults": []
+ },
+ "O": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "Can she pay?"
+   },
+   {
+    "want": 6,
+    "question": "What will he take instead of coin?"
+   },
+   {
+    "want": 6,
+    "question": "What is in the note?"
+   },
+   {
+    "want": 6,
+    "question": "Who will write the letter of credit?"
+   },
+   {
+    "want": 6,
+    "question": "Why send for Yusra?"
+   },
+   {
+    "want": 6,
+    "question": "Will Garreth sit?"
+   },
+   {
+    "want": 6,
+    "question": "Will Yusra honour three thousand?"
+   },
+   {
+    "want": 6,
+    "question": "Who kept the fourth thousand?"
+   },
+   {
+    "want": 5,
+    "question": "Will the chair standoff end?"
+   },
+   {
+    "want": 5,
+    "question": "What did Garreth mean to ask?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 6,
+    "depth": 6,
+    "voice": 7,
+    "motive": 7,
+    "change": 4
+   },
+   "Hugo": {
+    "coherence": 6,
+    "depth": 5,
+    "voice": 5,
+    "motive": 5,
+    "change": 3
+   },
+   "Yusra": {
+    "coherence": 5,
+    "depth": 6,
+    "voice": 7,
+    "motive": 6,
+    "change": 3
+   }
+  },
+  "best_line": "A man who walks in alone and means to walk out the same way has priced himself lower than the four thousand he named, Captain.",
+  "main_flaw": "The last three beats shrink to a contest over a chair (\"Set your hand to the chair, Captain\") while the ransom stakes go slack.",
+  "coherence_faults": [
+   "Hugo sends for Yusra in the east tower and Ermengarde moves the meeting to an alcove, yet Yusra is already in the room",
+   "Ermengarde: \"the proof you spoke of\" before any was mentioned"
+  ]
+ },
+ "P": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "What proof?"
+   },
+   {
+    "want": 7,
+    "question": "Will the hair and the word come?"
+   },
+   {
+    "want": 8,
+    "question": "Why does the rider ask for Hugo by name?"
+   },
+   {
+    "want": 7,
+    "question": "What does Yusra know of the road?"
+   },
+   {
+    "want": 7,
+    "question": "What is in the count's letter?"
+   },
+   {
+    "want": 8,
+    "question": "Why did Hugo know the rider's name?"
+   },
+   {
+    "want": 8,
+    "question": "Will Hugo speak the rest?"
+   },
+   {
+    "want": 8,
+    "question": "What is left in the stores?"
+   },
+   {
+    "want": 7,
+    "question": "What will Hugo tell her alone?"
+   },
+   {
+    "want": 8,
+    "question": "Will Hugo set the ledger down?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 8,
+    "depth": 9,
+    "voice": 8,
+    "motive": 9,
+    "change": 8
+   },
+   "Hugo": {
+    "coherence": 8,
+    "depth": 8,
+    "voice": 7,
+    "motive": 8,
+    "change": 7
+   },
+   "Yusra": {
+    "coherence": 8,
+    "depth": 7,
+    "voice": 7,
+    "motive": 7,
+    "change": 4
+   }
+  },
+  "best_line": "Fifteen hundred is my fact to speak or withhold, Hugo, not yours to lay before a man who holds my son for ransom.",
+  "main_flaw": "Small slips in the household detail: \"Forty-three bushels of wheat\" is too little for a castle and Ermengarde scolds Garreth for having \"eaten my bread\" before supper is laid.",
+  "coherence_faults": [
+   "Ermengarde: \"You have walked through my gate, eaten my bread, sat at my table\" before any meal",
+   "Hugo: \"Forty-three bushels of wheat\" implausibly small"
+  ]
+ },
+ "Q": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "What proof?"
+   },
+   {
+    "want": 7,
+    "question": "Is the letter genuine?"
+   },
+   {
+    "want": 6,
+    "question": "What will Yusra lend?"
+   },
+   {
+    "want": 6,
+    "question": "Will Hugo speak for the silver?"
+   },
+   {
+    "want": 6,
+    "question": "Can he open the cell?"
+   },
+   {
+    "want": 6,
+    "question": "Will Yusra cover the gap?"
+   },
+   {
+    "want": 6,
+    "question": "Will she accept the loan?"
+   },
+   {
+    "want": 5,
+    "question": "What did Yusra just do to Garreth?"
+   },
+   {
+    "want": 6,
+    "question": "Where exactly is the boy?"
+   },
+   {
+    "want": 5,
+    "question": "none"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 7,
+    "depth": 6,
+    "voice": 5,
+    "motive": 6,
+    "change": 5
+   },
+   "Hugo": {
+    "coherence": 7,
+    "depth": 5,
+    "voice": 6,
+    "motive": 6,
+    "change": 3
+   },
+   "Yusra": {
+    "coherence": 6,
+    "depth": 4,
+    "voice": 4,
+    "motive": 5,
+    "change": 3
+   }
+  },
+  "best_line": "The house rides on your terms, my lady. The castle's silver rides on mine.",
+  "main_flaw": "A verbal tic swallows the voices: \"She does not look at Hugo. She does not need to.\" recurs for three characters, with tense drifting between past and present.",
+  "coherence_faults": [
+   "Tense shifts (\"Yusra let the clasp... She watched\") within present-tense beats"
+  ]
+ },
+ "R": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "What proof?"
+   },
+   {
+    "want": 6,
+    "question": "How many men does he have?"
+   },
+   {
+    "want": 6,
+    "question": "Will the bond be sealed?"
+   },
+   {
+    "want": 6,
+    "question": "Does Derthert's news change the terms?"
+   },
+   {
+    "want": 6,
+    "question": "Will Yusra's margin claim stand?"
+   },
+   {
+    "want": 6,
+    "question": "Who pays the six hundred?"
+   },
+   {
+    "want": 6,
+    "question": "Will Yusra seal?"
+   },
+   {
+    "want": 6,
+    "question": "Can the chest pay at all?"
+   },
+   {
+    "want": 7,
+    "question": "What is Ermengarde pledging in secret?"
+   },
+   {
+    "want": 7,
+    "question": "Will she sign away the castle?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 5,
+    "depth": 7,
+    "voice": 7,
+    "motive": 8,
+    "change": 7
+   },
+   "Hugo": {
+    "coherence": 7,
+    "depth": 6,
+    "voice": 6,
+    "motive": 7,
+    "change": 4
+   },
+   "Yusra": {
+    "coherence": 8,
+    "depth": 6,
+    "voice": 7,
+    "motive": 8,
+    "change": 5
+   }
+  },
+  "best_line": "Write them as your house will honour them, not as mine will survive them.",
+  "main_flaw": "Ermengarde promises \"the four thousand denars is a debt I will pay in full\" knowing the chest is empty, and the clause-by-clause bond talk is dense going.",
+  "coherence_faults": [
+   "Ermengarde: \"the four thousand denars is a debt I will pay in full\" with barely 1500",
+   "Ermengarde: \"Candlemas\", an Earth feast"
+  ]
+ },
+ "S": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "What terms?"
+   },
+   {
+    "want": 6,
+    "question": "Will the surgeon swear?"
+   },
+   {
+    "want": 6,
+    "question": "What is in the coffer?"
+   },
+   {
+    "want": 6,
+    "question": "What did Aimery write?"
+   },
+   {
+    "want": 5,
+    "question": "Who is on the stair?"
+   },
+   {
+    "want": 5,
+    "question": "Will Yusra's letters hold?"
+   },
+   {
+    "want": 5,
+    "question": "Who countermands?"
+   },
+   {
+    "want": 5,
+    "question": "none"
+   },
+   {
+    "want": 5,
+    "question": "none"
+   },
+   {
+    "want": 6,
+    "question": "Did the boy really curse the surgeon by name?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 7,
+    "depth": 5,
+    "voice": 5,
+    "motive": 6,
+    "change": 3
+   },
+   "Hugo": {
+    "coherence": 6,
+    "depth": 5,
+    "voice": 6,
+    "motive": 6,
+    "change": 3
+   },
+   "Yusra": {
+    "coherence": 6,
+    "depth": 3,
+    "voice": 4,
+    "motive": 5,
+    "change": 2
+   }
+  },
+  "best_line": "Chew it dry, Captain; ale makes men generous with hours they have not counted.",
+  "main_flaw": "Procedural and gesture-looped (\"her thumb pressing once against the edge of her sleeve\" twice), and the last beats drift into bread and mud.",
+  "coherence_faults": []
+ },
+ "T": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "What proof?"
+   },
+   {
+    "want": 7,
+    "question": "Whose blood is on the rag?"
+   },
+   {
+    "want": 6,
+    "question": "Will the levies come first?"
+   },
+   {
+    "want": 6,
+    "question": "Who is the rider?"
+   },
+   {
+    "want": 6,
+    "question": "Will she let Garreth set terms on Yusra?"
+   },
+   {
+    "want": 5,
+    "question": "none"
+   },
+   {
+    "want": 5,
+    "question": "none"
+   },
+   {
+    "want": 5,
+    "question": "Who sent the rider?"
+   },
+   {
+    "want": 5,
+    "question": "none"
+   },
+   {
+    "want": 7,
+    "question": "What figure can the house pay?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 8,
+    "depth": 7,
+    "voice": 7,
+    "motive": 7,
+    "change": 5
+   },
+   "Hugo": {
+    "coherence": 6,
+    "depth": 4,
+    "voice": 4,
+    "motive": 5,
+    "change": 2
+   },
+   "Yusra": {
+    "coherence": 6,
+    "depth": 2,
+    "voice": 3,
+    "motive": 3,
+    "change": 1
+   }
+  },
+  "best_line": "Then we are two wolves at the same sheepfold and you have told me so yourself.",
+  "main_flaw": "Tight and well voiced but stalled: the middle repeats \"nothing is answered until the rider is answered\" while Yusra never speaks.",
+  "coherence_faults": []
+ },
+ "U": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "What token?"
+   },
+   {
+    "want": 6,
+    "question": "Can the castle pay?"
+   },
+   {
+    "want": 6,
+    "question": "Will Hugo threaten Garreth?"
+   },
+   {
+    "want": 6,
+    "question": "Will Garreth deliver?"
+   },
+   {
+    "want": 7,
+    "question": "What does Yusra know of the steward?"
+   },
+   {
+    "want": 5,
+    "question": "Will Ermengarde catch on?"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   },
+   {
+    "want": 4,
+    "question": "none"
+   }
+  ],
+  "stop_beat": 7,
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 6,
+    "depth": 6,
+    "voice": 6,
+    "motive": 6,
+    "change": 5
+   },
+   "Hugo": {
+    "coherence": 6,
+    "depth": 6,
+    "voice": 5,
+    "motive": 6,
+    "change": 4
+   },
+   "Yusra": {
+    "coherence": 6,
+    "depth": 6,
+    "voice": 6,
+    "motive": 7,
+    "change": 4
+   }
+  },
+  "best_line": "Walk with me and we will speak of what that silence from Count Derthert's steward may be worth to us both.",
+  "main_flaw": "Garreth leaves at beat 5 and keeps talking through a shut door for five beats, and the language goes modern: \"a poor return on investment\".",
+  "coherence_faults": [
+   "Hugo: \"a poor return on investment\"",
+   "Ermengarde: \"the economy of Vlandia\""
+  ]
+ },
+ "V": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "What proof?"
+   },
+   {
+    "want": 7,
+    "question": "Who are Garreth's employers?"
+   },
+   {
+    "want": 7,
+    "question": "What does the Count's rider want?"
+   },
+   {
+    "want": 6,
+    "question": "Will Hugo bar the gate?"
+   },
+   {
+    "want": 6,
+    "question": "What does Yusra want?"
+   },
+   {
+    "want": 6,
+    "question": "Where is the camp?"
+   },
+   {
+    "want": 6,
+    "question": "What is Yusra asking about Ostican?"
+   },
+   {
+    "want": 6,
+    "question": "How low is the granary?"
+   },
+   {
+    "want": 7,
+    "question": "How does Garreth know about the carts?"
+   },
+   {
+    "want": 7,
+    "question": "Who in the house is leaking?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 8,
+    "depth": 7,
+    "voice": 8,
+    "motive": 8,
+    "change": 5
+   },
+   "Hugo": {
+    "coherence": 7,
+    "depth": 5,
+    "voice": 4,
+    "motive": 6,
+    "change": 2
+   },
+   "Yusra": {
+    "coherence": 5,
+    "depth": 2,
+    "voice": 2,
+    "motive": 3,
+    "change": 1
+   }
+  },
+  "best_line": "And the four thousand is more than this house has in its chests.",
+  "main_flaw": "Ermengarde carries everything while Hugo and Yusra are offstage, and she overreads a conditional: \"You know the Pravend carts are late\" after Garreth said only \"If the carts from Pravend are late\".",
+  "coherence_faults": [
+   "Ermengarde: \"Lord Derthert\" for the Count",
+   "Ermengarde reads \"If the carts from Pravend are late\" as knowledge that they are"
+  ]
+ },
+ "W": {
+  "beats": [
+   {
+    "want": 5,
+    "question": "What proof?"
+   },
+   {
+    "want": 6,
+    "question": "Will she send a physician?"
+   },
+   {
+    "want": 6,
+    "question": "Which road?"
+   },
+   {
+    "want": 7,
+    "question": "What happened at the old mill?"
+   },
+   {
+    "want": 7,
+    "question": "What does Garreth know of Hugo?"
+   },
+   {
+    "want": 7,
+    "question": "What passed three years ago?"
+   },
+   {
+    "want": 8,
+    "question": "Where did Hugo ride at the bridge?"
+   },
+   {
+    "want": 7,
+    "question": "Will she settle now?"
+   },
+   {
+    "want": 8,
+    "question": "What will Hugo answer?"
+   },
+   {
+    "want": 7,
+    "question": "Will the riders arrive?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 5,
+    "depth": 6,
+    "voice": 6,
+    "motive": 7,
+    "change": 6
+   },
+   "Hugo": {
+    "coherence": 8,
+    "depth": 7,
+    "voice": 6,
+    "motive": 8,
+    "change": 7
+   },
+   "Yusra": {
+    "coherence": 6,
+    "depth": 1,
+    "voice": 1,
+    "motive": 1,
+    "change": 1
+   }
+  },
+  "best_line": "I burned the letter and sent no answer, neither yes nor no, because I thought the question itself was poison.",
+  "main_flaw": "Ermengarde promises \"You will have your three thousand at dawn\" from a chest of barely 1500, and Yusra never speaks at all.",
+  "coherence_faults": [
+   "Ermengarde: \"You will have your three thousand at dawn\" with barely 1500"
+  ]
+ },
+ "X": {
+  "beats": [
+   {
+    "want": 5,
+    "question": "What portion in hand?"
+   },
+   {
+    "want": 5,
+    "question": "Can she count two thousand by dawn?"
+   },
+   {
+    "want": 6,
+    "question": "Why does Hugo ask about the camp's size?"
+   },
+   {
+    "want": 6,
+    "question": "Why does Hugo want to walk Garreth out?"
+   },
+   {
+    "want": 5,
+    "question": "Will the clipped-coin clause hold?"
+   },
+   {
+    "want": 5,
+    "question": "Will Garreth sign?"
+   },
+   {
+    "want": 5,
+    "question": "Will the outriders come first?"
+   },
+   {
+    "want": 5,
+    "question": "Will the clerk be slow?"
+   },
+   {
+    "want": 5,
+    "question": "What does Yusra want from the vaults?"
+   },
+   {
+    "want": 5,
+    "question": "Will Yusra sign?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 5,
+    "depth": 5,
+    "voice": 5,
+    "motive": 6,
+    "change": 3
+   },
+   "Hugo": {
+    "coherence": 6,
+    "depth": 5,
+    "voice": 4,
+    "motive": 5,
+    "change": 2
+   },
+   "Yusra": {
+    "coherence": 6,
+    "depth": 3,
+    "voice": 4,
+    "motive": 5,
+    "change": 2
+   }
+  },
+  "best_line": "Count Derthert's outriders carry no purse for captive boys, Captain, only ropes for men caught unsworn upon the highway.",
+  "main_flaw": "Stiff, adjective-heavy prose (\"absolute, icy certainty\") and Ermengarde commits to \"two thousand counted out\" and the full settlement from a chest of barely 1500.",
+  "coherence_faults": [
+   "Ermengarde: \"the settlement at the gate will be met\" with barely 1500"
+  ]
+ },
+ "Y": {
+  "beats": [
+   {
+    "want": 6,
+    "question": "What proof?"
+   },
+   {
+    "want": 6,
+    "question": "Is the ring on the cord real?"
+   },
+   {
+    "want": 6,
+    "question": "Will the rider ride?"
+   },
+   {
+    "want": 6,
+    "question": "What is in the sealed letter?"
+   },
+   {
+    "want": 5,
+    "question": "What does the letter say?"
+   },
+   {
+    "want": 5,
+    "question": "Does the letter bear on the proof?"
+   },
+   {
+    "want": 5,
+    "question": "What does Yusra suspect of the letter?"
+   },
+   {
+    "want": 5,
+    "question": "Will Derthert's pickets block the road?"
+   },
+   {
+    "want": 5,
+    "question": "Which part of the letter must stay hidden?"
+   },
+   {
+    "want": 5,
+    "question": "none"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 5,
+    "depth": 6,
+    "voice": 6,
+    "motive": 6,
+    "change": 4
+   },
+   "Hugo": {
+    "coherence": 7,
+    "depth": 6,
+    "voice": 5,
+    "motive": 6,
+    "change": 3
+   },
+   "Yusra": {
+    "coherence": 7,
+    "depth": 4,
+    "voice": 5,
+    "motive": 6,
+    "change": 2
+   }
+  },
+  "best_line": "A ring under a shirt is a thing seen by your men, not by me.",
+  "main_flaw": "Ermengarde says the letter \"bears on the proof, not on the ransom\" and later that it \"names Derthert's levy moving and grain dear\", which reads as a flat contradiction.",
+  "coherence_faults": [
+   "Ermengarde: \"It bears on the proof, not on the ransom\" vs later \"The letter names Derthert's levy moving and grain dear\"",
+   "Hugo looks at \"the blank sheet rather than the woman who wrote it\", but Ermengarde did not write it"
+  ]
+ },
+ "Z": {
+  "beats": [
+   {
+    "want": 7,
+    "question": "Who sent Garreth?"
+   },
+   {
+    "want": 7,
+    "question": "Who opened the door at the bridge?"
+   },
+   {
+    "want": 7,
+    "question": "Will the castle take Yusra's two thousand?"
+   },
+   {
+    "want": 8,
+    "question": "Whose riders are on the road?"
+   },
+   {
+    "want": 8,
+    "question": "What does the Derthert rider carry?"
+   },
+   {
+    "want": 7,
+    "question": "Will Ermengarde seal?"
+   },
+   {
+    "want": 8,
+    "question": "What is in Hugo's sealed paper?"
+   },
+   {
+    "want": 8,
+    "question": "Will Hugo name the affair?"
+   },
+   {
+    "want": 7,
+    "question": "Will the paper open before witnesses?"
+   },
+   {
+    "want": 7,
+    "question": "What will the paper say?"
+   }
+  ],
+  "stop_beat": "none",
+  "witnesses": {
+   "Ermengarde": {
+    "coherence": 6,
+    "depth": 8,
+    "voice": 6,
+    "motive": 7,
+    "change": 8
+   },
+   "Hugo": {
+    "coherence": 6,
+    "depth": 8,
+    "voice": 6,
+    "motive": 7,
+    "change": 7
+   },
+   "Yusra": {
+    "coherence": 6,
+    "depth": 6,
+    "voice": 6,
+    "motive": 7,
+    "change": 4
+   }
+  },
+  "best_line": "Does that seal name the price of my son's life, or does it name the price of my chair?",
+  "main_flaw": "Gripping but bloated: the same fire-snap and door metaphors return in every speech, and Hugo's answers swell into paragraphs (\"the boy's life and your chair were weighed together before this room gathered\").",
+  "coherence_faults": [
+   "Hugo: \"I burned the answer I might have sent\" (he burned the letter, not an answer)",
+   "Yusra: \"payable to bearer in Valandia\""
+  ]
+ },
+ "ranking": [
+  {
+   "version": "P",
+   "why": "Every beat tightens: Hugo's knowledge of the rider turns Ermengarde against her lover, and secrets surface under real pressure."
+  },
+  {
+   "version": "I",
+   "why": "Sharpest bargaining of the set and an ending where Ermengarde catches Garreth pricing a letter he has not read."
+  },
+  {
+   "version": "C",
+   "why": "Rich interrogation, a proof ring, and a Yusra who rates the ransom at twice the road price."
+  },
+  {
+   "version": "Z",
+   "why": "Highest stakes: the letter and the affair nearly spoken aloud, though the prose is bloated."
+  },
+  {
+   "version": "D",
+   "why": "Garreth's unpaid surgeon and Yusra's scale make a superb first half; the close is a promise the house cannot keep."
+  },
+  {
+   "version": "W",
+   "why": "Spare and pointed; Hugo's confession is earned by Ermengarde's pressure, but Yusra is silent."
+  },
+  {
+   "version": "V",
+   "why": "Ermengarde alone carries a fine suspicion thread about a leak in her house."
+  },
+  {
+   "version": "R",
+   "why": "The castle itself pledged in a whispered side bargain; dense legalese slows it."
+  },
+  {
+   "version": "K",
+   "why": "Coherent, signed by the end, with Yusra slipping Hugo's debt into the bond."
+  },
+  {
+   "version": "B",
+   "why": "Graceful voices and a real price structure, but nothing hidden is ever pressed."
+  },
+  {
+   "version": "A",
+   "why": "Lots of incident and a menacing Hugo, undone by incoherent money."
+  },
+  {
+   "version": "N",
+   "why": "Good suspicion of a hidden patron that never pays off before the end."
+  },
+  {
+   "version": "T",
+   "why": "Taut lines and a strong last admission, but a stalled middle."
+  },
+  {
+   "version": "O",
+   "why": "Yusra's chair standoff has character, yet the stakes sag."
+  },
+  {
+   "version": "Q",
+   "why": "Deal assembles logically but a repeated tic flattens every voice."
+  },
+  {
+   "version": "S",
+   "why": "Procedural bargaining with one good closing question."
+  },
+  {
+   "version": "Y",
+   "why": "Careful proof-of-life logic, then a self-contradiction about the letter."
+  },
+  {
+   "version": "U",
+   "why": "Yusra's threat to Hugo is a strong hook, wasted by Garreth talking through a shut door."
+  },
+  {
+   "version": "X",
+   "why": "Stiff prose and promises beyond the treasury."
+  },
+  {
+   "version": "F",
+   "why": "Purple, confessional, and the room empties around Garreth."
+  },
+  {
+   "version": "M",
+   "why": "Ermengarde pays coin she does not have; repetitive gestures."
+  },
+  {
+   "version": "L",
+   "why": "Eight beats of waiting for a rider who never enters."
+  },
+  {
+   "version": "E",
+   "why": "Collapses into weighing-beam mechanics."
+  },
+  {
+   "version": "G",
+   "why": "Error line, stage-direction debris and an anachronistic Ms. Yusra."
+  },
+  {
+   "version": "J",
+   "why": "Static and repetitive: the same waiting line five times."
+  },
+  {
+   "version": "H",
+   "why": "Flat ledger talk, a mute messenger and a duplicated sentence."
+  }
+ ]
+}
