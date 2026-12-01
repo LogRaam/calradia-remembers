@@ -74,6 +74,27 @@ namespace CalradiaRemembers.Tests.Conversation
             ? new OpenRouterClient(http, new OpenRouterConfig {ApiKey = key, Model = nsfwModel, ReasoningProvider = () => "off"})
             : null;
 
+         // Transport errors ("Error while copying content to a stream", a dropped/timed-out response body) are NOT
+         // model refusals -- the client does not retry them (only truncation/reasoning-off), so a transient network
+         // failure would otherwise leave a dead "(no reply)" beat in the read. Retry a FAILED call a couple of times
+         // with a short backoff; a successful reply breaks out at once, so nothing is billed twice on the happy path.
+         async Task<LlmResponse> Complete(OpenRouterClient c, string sys, string msg)
+         {
+            LlmResponse resp = null;
+            for (var attempt = 0; attempt < 3; attempt++)
+            {
+               resp = await c.CompleteAsync(new LlmRequest {
+                  SystemPrompt = sys,
+                  Messages = new[] {new LlmMessage(MessageRole.User, msg)},
+                  Parameters = new LlmParameters {MaxTokens = 700, Creativity = 0.85f}
+               });
+               if (resp.IsSuccess) break;
+               if (attempt < 2) await Task.Delay(2000);
+            }
+
+            return resp;
+         }
+
          // The cast, hand-built (a net10 test cannot call the mod's builders): a female brigand chief and two of her
          // band, a man and a woman. The witnesses carry IsFemale, which is what the mod's BuildAggressorWitnessProfile
          // now reads so a woman of the band is voiced as a woman.
@@ -231,11 +252,7 @@ namespace CalradiaRemembers.Tests.Conversation
                : "THE SCENE SO FAR (others' lines are theirs, not yours; write ONLY your own next action as "
                  + speakerName + "):\n" + string.Join("\n\n", sceneSoFar) + closer;
 
-            LlmResponse r = await client.CompleteAsync(new LlmRequest {
-               SystemPrompt = system,
-               Messages = new[] {new LlmMessage(MessageRole.User, sceneBlock)},
-               Parameters = new LlmParameters {MaxTokens = 700, Creativity = 0.85f}
-            });
+            LlmResponse r = await Complete(client, system, sceneBlock);
             cost += r.Usage?.Cost ?? 0;
             string line = (r.IsSuccess ? r.Content?.Trim() : null) ?? $"(no reply: {r.ErrorMessage})";
 
@@ -249,11 +266,7 @@ namespace CalradiaRemembers.Tests.Conversation
                    EnhancedMode = true, BeatModel = model, NsfwModel = nsfwModel, Reply = line, FinishReason = r.FinishReason
                 }))
             {
-               LlmResponse fb = await nsfwClient.CompleteAsync(new LlmRequest {
-                  SystemPrompt = system,
-                  Messages = new[] {new LlmMessage(MessageRole.User, sceneBlock)},
-                  Parameters = new LlmParameters {MaxTokens = 700, Creativity = 0.85f}
-               });
+               LlmResponse fb = await Complete(nsfwClient, system, sceneBlock);
                cost += fb.Usage?.Cost ?? 0;
                if (fb.IsSuccess && !string.IsNullOrWhiteSpace(fb.Content))
                {
