@@ -358,8 +358,8 @@ namespace CalradiaRemembers.Tests.Conversation
       // not change. RansomTableFrozenTests holds their fingerprint; a change is a new version (bump this number, update the fingerprint,
       // and re-run the models it will be compared with). v1 = the bench of 30/11/2026; v2 = Yusra's letter made consistent with Hugo's;
       // v3 = the player on a fixed model and the scene ending once fewer than two NPCs remain (the sheets are v2's); v4 = everyone stays
-      // in the room (StayInTheRoom); v5 = novel presentation (NovelPresentation).
-      internal const int RansomTableVersion = 5;
+      // in the room (StayInTheRoom); v5 = novel presentation (NovelPresentation); v6 = the player on DeepSeek V4 Pro 0813.
+      internal const int RansomTableVersion = 6;
 
       private static Scenario RansomTable()
       {
@@ -439,8 +439,9 @@ namespace CalradiaRemembers.Tests.Conversation
          };
       }
 
-      // The player of the bench scenes, the same model for every row (30/11/2026).
-      internal const string BenchPlayerModel = "deepseek/deepseek-v4.1-flash";
+      // The player of the bench scenes, the same model for every row (30/11/2026). DeepSeek V4 Pro 0813 since 01/12/2026 (Gabriel, after
+      // the player trial in docs/benchmarks/group-prose/README.md): V4.1 Flash wrote Earth references and gave the host's secret away.
+      internal const string BenchPlayerModel = "deepseek/deepseek-v4-pro-0813";
 
       // Gabriel, 30/11/2026: "une intrigue célèbre dans un roman historique ... et mesurer la performance du LLM versus la référence
       // littéraire". Dumas, Le Comte de Monte-Cristo, "Le dîner" (docs/benchmarks/group-prose/reference), transposed to Calradia
@@ -449,8 +450,8 @@ namespace CalradiaRemembers.Tests.Conversation
       [Test]
       public Task GIVEN_the_manor_supper_after_Dumas_WHEN_four_people_talk_for_ten_beats_THEN_the_transcript_is_written_to_read() => RunAsync(ManorSupper());
 
-      // v2 = everyone stays in the room (StayInTheRoom); v3 = novel presentation (NovelPresentation).
-      internal const int ManorSupperVersion = 3;
+      // v2 = everyone stays in the room (StayInTheRoom); v3 = novel presentation (NovelPresentation); v4 = the player on DeepSeek V4 Pro 0813.
+      internal const int ManorSupperVersion = 4;
 
       private static Scenario ManorSupper()
       {
