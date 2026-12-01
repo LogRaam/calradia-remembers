@@ -34,6 +34,10 @@ def run(model: str, reasoning: str) -> dict:
         return {"error": "no transcript; " + tail.replace("\n", " ")}
     src = m.group(1).strip()
     text = open(src, encoding="utf-8").read().replace(chr(0x2014), ", ")
+    # 01/12/2026: the key's monthly limit ran out mid-sweep and 27 "ok" scenes were empty refusals (HTTP 403) at $0. A key or credit
+    # refusal ruins every later run as well, so it stops the sweep and the transcript is not kept.
+    if re.search(r"HTTP 40[123]\b", text):
+        return {"error": "the API key was refused (HTTP 401/402/403: key limit, credits or key)", "fatal": True}
     h = HEADER.search(text)
     if not h:
         return {"error": "header not read: " + text[:300]}
@@ -74,6 +78,9 @@ def main() -> None:
             d = {"error": "timed out after 30 min"}
         if "error" in d:
             print(f"  FAILED: {d['error'][:600]}", flush=True)
+            if d.get("fatal"):
+                print("STOPPED: fix the key or its limit on OpenRouter, then re-run the models not done.", flush=True)
+                break
             continue
         cost = float(d["prose"]) + float(d["nsfw"]) + float(d["fixed"])
         spent += cost
