@@ -159,7 +159,11 @@ namespace CalradiaRemembers.Chat
             // captor keeps the turn exactly as before. The lead stays the scene's speaker (_scenePauseSpeaker, and
             // the conclude/summary paths below, which must write the lead's profile); only this beat's call, render
             // and transcript line belong to the stepped-up man.
-            ChatSpeaker voiceSpeaker = ResolveVoicedAggressorForBeat(_captiveEncounterIsBandit);
+            // Per-beat draw: a SHARED beat (the present captors all act at once) suppresses the single voiced
+            // aggressor, so the beat is a melee narrated by the lead with every captor named; a focal beat keeps the
+            // one-steps-up voicing.
+            bool sharedBeat = SharedBeatNow();
+            ChatSpeaker voiceSpeaker = sharedBeat ? null : ResolveVoicedAggressorForBeat(_captiveEncounterIsBandit);
             ChatSpeaker beatSpeaker = voiceSpeaker ?? speaker;
             NpcProfile beatProfile = voiceSpeaker?.Profile ?? profile;
 
@@ -195,6 +199,7 @@ namespace CalradiaRemembers.Chat
                aggressorKind: _director?.CurrentAggressor ?? CaptiveAggressorKind.Lead,
                speakerIsSteppingUpAggressor: voiceSpeaker != null,
                leadCaptorName: _npcName,
+               captiveSharedBeat: sharedBeat,
                sceneContinuityNote: SceneContinuityNoteNow(),
                captiveNovelNarration: ModSettings.VoicedCaptiveAggressors,
                captiveAbuseTakesOnly: ModSettings.VoicedCaptiveAggressors && CaptiveSceneIntentRules.IsAbuse(_captiveEncounterIntent),
@@ -919,6 +924,7 @@ namespace CalradiaRemembers.Chat
                sceneContinuityNote: SceneContinuityNoteNow(),
                captiveNovelNarration: IsCaptiveEncounter && ModSettings.VoicedCaptiveAggressors,
                captiveAbuseTakesOnly: IsCaptiveEncounter && ModSettings.VoicedCaptiveAggressors && CaptiveSceneIntentRules.IsAbuse(_captiveEncounterIntent),
+               captiveSharedBeat: IsCaptiveEncounter && SharedBeatNow(),
                reactToPlayerIntervention: _director?.ReactToIntervention ?? false,
                captiveVictimName: IsCaptiveEncounter
                   ? _captiveVictimName

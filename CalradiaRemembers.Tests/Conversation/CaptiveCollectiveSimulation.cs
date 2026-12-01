@@ -36,7 +36,7 @@ namespace CalradiaRemembers.Tests.Conversation
    [TestFixture]
    public sealed class CaptiveCollectiveSimulation
    {
-      private const int MaxBeats = 12;
+      private const int MaxBeats = 24; // safety cap; the cycle logic ends the scene on the last cycle's conclude
 
       [Test]
       [Explicit("Live LLM; opt-in with OPENROUTER_API_KEY. Writes a transcript and prints its path.")]
@@ -85,11 +85,20 @@ namespace CalradiaRemembers.Tests.Conversation
          double cost = 0;
          int aggressorOrdinal = -1;
          ChatSpeaker voiced = null; // the current voiced aggressor, held across the two beats of their act
+         var sharedRng = new Random(20261201); // deterministic per-beat shared/focal draw, varied across beats
+         var cyclesDone = 0;
+         const int maxCycles = 2; // let the scene EXTEND across director cycles (the game's "Please continue"), then end
 
          for (var beat = 0; beat <= MaxBeats; beat++)
          {
             CaptiveAggressorKind who = director.CurrentAggressor;
             CaptiveSceneStage stage = director.CurrentStage;
+
+            // Per-beat draw: a SHARED beat (all present captors act at once) suppresses the single voiced aggressor,
+            // so the beat is a melee the lead narrates with each captor named; a focal beat keeps the one-steps-up voicing.
+            bool sharedBeat = CaptiveSharedBeatPolicy.IsSharedBeat(
+               new CaptiveSharedBeatFacts {FeatureEnabled = true, OtherAggressorsPresentCount = aggressorProfiles.Count},
+               sharedRng.Next);
 
             // The voicing decision, mirroring ChatViewModel.ResolveVoicedAggressorForBeat: a new AnotherSingle act
             // (its Initiate) advances the ordinal and picks the next synthetic aggressor, held across the act.
@@ -105,7 +114,7 @@ namespace CalradiaRemembers.Tests.Conversation
                voiced = null;
             }
 
-            bool voicedNow = VoicedCaptiveAggressorPolicy.ShouldVoiceAggressor(new VoicedCaptiveAggressorFacts {
+            bool voicedNow = !sharedBeat && VoicedCaptiveAggressorPolicy.ShouldVoiceAggressor(new VoicedCaptiveAggressorFacts {
                FeatureEnabled = true,
                CaptiveStageDirectiveFires = true, // Hardcore + no companion victim + a sexual intent, all true here
                CurrentAggressor = who,
@@ -132,6 +141,7 @@ namespace CalradiaRemembers.Tests.Conversation
                LeadCaptorName = captor.Name,
                CaptiveNovelNarration = true,
                CaptiveAbuseTakesOnly = CaptiveSceneIntentRules.IsAbuse(CaptiveSceneIntent.PersonalDesire),
+               CaptiveSharedBeat = sharedBeat,
                SceneContinuityNote = continuity
             };
 
@@ -149,7 +159,7 @@ namespace CalradiaRemembers.Tests.Conversation
             cost += r.Usage?.Cost ?? 0;
             string line = (r.IsSuccess ? r.Content?.Trim() : null) ?? $"(no reply: {r.ErrorMessage})";
 
-            string tag = voicedNow ? "VOICED" : (who == CaptiveAggressorKind.Lead ? "lead" : who.ToString());
+            string tag = sharedBeat ? "SHARED" : voicedNow ? "VOICED" : who == CaptiveAggressorKind.Lead ? "lead" : who.ToString();
             transcript.AppendLine($"## Beat {beat} - {speakerName} [{tag}] - stage {stage}, completedActs {director.CompletedActs}"
                                   + (string.IsNullOrEmpty(continuity) ? "" : "  (+continuity note)"));
             transcript.AppendLine(line);
@@ -157,7 +167,17 @@ namespace CalradiaRemembers.Tests.Conversation
 
             sceneSoFar.Add($"{speakerName}: {line}");
 
-            if (director.IsConcluding) break;
+            if (director.IsConcluding)
+            {
+               cyclesDone++;
+               if (cyclesDone >= maxCycles) break; // end on this cycle's conclude (the real wind-down)
+               // The game's "Please continue": the director restarts a fresh cycle (new arc, aggressors re-queued),
+               // so a scene extends instead of cutting off at the first conclude.
+               director = new CaptiveSceneDirector(true, 2, new SeqRandom(30, 60, 60, 60), true, CaptiveSceneIntent.PersonalDesire);
+               aggressorOrdinal = -1;
+               voiced = null;
+               continue;
+            }
             director.AdvanceStory();
          }
 

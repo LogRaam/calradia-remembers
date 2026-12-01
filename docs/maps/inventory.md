@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 707 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1867 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1869 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 307 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2010,7 +2010,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SkirmishMemoryText` | public static class | Pure: the folded "small fights" memory a companion keeps of the skirmishes shared with the player. |
 | `TalliedFoe` | public class | One foe a hero put out of the fight, with the campaign's verdict on them afterwards. |
 
-### CalradiaRemembers.Logic.Captivity (37)
+### CalradiaRemembers.Logic.Captivity (39)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2031,6 +2031,8 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `CaptiveSceneContinuityFacts` | public class | The facts of a captive beat that decide whether the prompt carries a scene-continuity note. |
 | `CaptiveSceneContinuityPolicy` | public static class | Builds the scene-continuity note the captive prompt carries so a repeat act does not restart the approach. |
 | `CaptiveSceneDirector` | public class | The "director" of a captive scene: a small state machine that owns the dramatic structure so the model never has to (and never loops a beat). |
+| `CaptiveSharedBeatFacts` | public class | The facts of a captive beat that decide whether it is a shared beat (all present captors act at once). |
+| `CaptiveSharedBeatPolicy` | public static class | Draws, per beat, whether the present captors act TOGETHER (shared) or one leads alone (focal). |
 | `CaptiveTerm` | public enum | A term a captive may put on the table for her freedom. |
 | `CaptivityRansomPolicy` | public static class | Whether the game's own ransom offer reaches the player. |
 | `CaptorAudienceFacts` | public class | Who holds the player, and how things stand between them. |

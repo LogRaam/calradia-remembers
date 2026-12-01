@@ -147,7 +147,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Scene Narration (`SceneNarration`) | `ChatViewModel.AppendModelNarration`, `ChatViewModel.ApplyDramaturgeReading`, `ChatViewModel.ComposedOpeningFactsFor`, `ChatViewModel.NarrateReactionAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | Connection or Chat setup, Conversations guide | 3 |
 | Strategic Assessment (AI) (`EnableStrategicAssessment`) | `StrategicAssessmentService.Populate` | World guide | 0 |
 | Unasked Letters (`UnaskedLetters`) | `LetterBox.IsSilenced`, `LetterTriggerEvaluator.EvaluateDaily`, `StanceConsequenceBehavior.TryWrite` | Letters guide | 2 |
-| Voiced captive aggressors (`VoicedCaptiveAggressors`) | `ChatViewModel.ResolveVoicedAggressorForBeat`, `ChatViewModel.RunCaptiveSceneContinuationAsync`, `ChatViewModel.RunLlmExchangeAsync`, `ChatViewModel.SceneContinuityNoteNow` | (none) | 0 |
+| Voiced captive aggressors (`VoicedCaptiveAggressors`) | `ChatViewModel.ResolveVoicedAggressorForBeat`, `ChatViewModel.RunCaptiveSceneContinuationAsync`, `ChatViewModel.RunLlmExchangeAsync`, `ChatViewModel.SceneContinuityNoteNow`, `ChatViewModel.SharedBeatNow` | (none) | 0 |
 | Witness Density (`WitnessDensity`) | `WitnessResolver.ResolveAutoWitnesses` | Conversations guide | 1 |
 | Women In The Ranks (`WomenInRanks`) | `WomenInRanksPatch.Postfix` | World guide | 0 |
 | Write Letters on Arrival (`WriteLettersOnArrival`) | `LetterBox.Receive` | Letters guide | 0 |

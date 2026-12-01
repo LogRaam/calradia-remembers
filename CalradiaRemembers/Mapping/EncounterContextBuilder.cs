@@ -225,6 +225,7 @@ namespace CalradiaRemembers.Mapping
          bool captiveAbuseTakesOnly = false,
          bool speakerIsSteppingUpAggressor = false,
          string leadCaptorName = null,
+         bool captiveSharedBeat = false,
          bool reactToPlayerIntervention = false,
          string captiveVictimName = null,
          bool playerCoercedAgainstCompanion = false,
@@ -559,6 +560,7 @@ namespace CalradiaRemembers.Mapping
             CaptiveAbuseTakesOnly = captiveAbuseTakesOnly,
             SpeakerIsSteppingUpAggressor = speakerIsSteppingUpAggressor,
             LeadCaptorName = leadCaptorName,
+            CaptiveSharedBeat = captiveSharedBeat,
             ReactToPlayerIntervention = reactToPlayerIntervention,
             CaptorIsBandit = captorIsBandit,
             // A brigand by station: a faceless bandit, OR a named nemesis who still belongs to a bandit clan.

@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-862 rules read 632 facts.
+863 rules read 632 facts.
 
 ## Facts read by more than one rule
 
@@ -336,6 +336,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `ModSettings.NsfwReasoningEffort` (2) | `OnOffReasoningPolicy.ForModel`, `RoleSettings` |
 | `ModSettings.ReasoningEffort` (2) | `OnOffReasoningPolicy.ForModel`, `RoleSettings` |
 | `ModSettings.SelfEsteemClimb` (2) | `SelfEsteemClimb`, `SelfEsteemPolicy.Record` |
+| `ModSettings.VoicedCaptiveAggressors` (2) | `CaptiveSceneContinuityFacts`, `CaptiveSharedBeatFacts` |
 | `ModSettings.WarDutyWindowDays` (2) | `WarDutyLive`, `WarDutyPolicy.Decide` |
 | `ModSettings.WorldInitiative` (2) | `InitiativeGrant`, `WorldInitiativePolicy.Decide` |
 | `Models.MapDistanceModel` (2) | `CourierGateFacts`, `EscortCostPolicy.EscortPremium` |
@@ -485,6 +486,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `CaptiveNameMatch.Best`: `Character.HeroObject`, `Clan.Settlements`, `MobileParty.PrisonRoster`, `Party.PrisonRoster`, `TroopRoster.GetTroopRoster`
 - `CaptiveOfferFacts`: `AgeModel.HeroComesOfAge`, `Clan.Kingdom`, `Clan.Leader`, `Hero.Age`, `Hero.Clan`, `Hero.GetTraitLevel`, `Hero.Gold`, `Hero.IsFemale`, `Kingdom.RulingClan`, `ModSettings.AdultContentLevel`, `Romantic.IsCompatibleWith`
 - `CaptiveSceneContinuityFacts`: `ModSettings.VoicedCaptiveAggressors`
+- `CaptiveSharedBeatFacts`: `ModSettings.VoicedCaptiveAggressors`
 - `CaptorAudienceFacts`: `Clan.Tier`, `Hero.GetTraitLevel`
 - `CaptorAudiencePolicy.HardcoreShare`: `Clan.Tier`, `Hero.CurrentSettlement`, `Hero.GetTraitLevel`, `Hero.PartyBelongedToAsPrisoner`, `MobileParty.IsBandit`, `MobileParty.LeaderHero`, `PartyBase.MobileParty`, `PartyBase.Settlement`, `Settlement.Owner`
 - `CaptorAudiencePolicy.Select`: `Clan.Tier`, `Hero.CurrentSettlement`, `Hero.GetTraitLevel`, `Hero.PartyBelongedToAsPrisoner`, `MobileParty.IsBandit`, `MobileParty.LeaderHero`, `PartyBase.MobileParty`, `PartyBase.Settlement`, `Settlement.Owner`

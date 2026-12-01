@@ -294,6 +294,19 @@ namespace CalradiaRemembers.Chat
          });
 
       /// <summary>
+      ///   Draws, per beat, whether this captive beat is SHARED (the present captors all act on the prisoner at
+      ///   once) or focal (one leads). Opt-in, and only when there is another captor to join in; a shared beat
+      ///   suppresses the single voiced aggressor so the beat is a melee narrated with every captor named.
+      /// </summary>
+      private bool SharedBeatNow()
+         => CaptiveSharedBeatPolicy.IsSharedBeat(
+            new CaptiveSharedBeatFacts {
+               FeatureEnabled = ModSettings.VoicedCaptiveAggressors,
+               OtherAggressorsPresentCount = CountAggressorWitnesses()
+            },
+            max => MBRandomSource.Instance.Next(max));
+
+      /// <summary>
       ///   Tells the speaker of the turn who each person present is to them: kin and rank (fearente, Nexus, 29/10/2026).
       ///   Last, so every copy made before it cannot drop it, and from the speaker's own side of the room.
       /// </summary>
