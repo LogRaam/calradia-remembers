@@ -1,0 +1,4 @@
+# 30/11/2026, retention bench, GLM only (Gabriel)
+z-ai/glm-5.2
+z-ai/glm-5.3-flash
+z-ai/glm-5.3

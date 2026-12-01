@@ -122,6 +122,10 @@ namespace CalradiaRemembers.Tests.Conversation
          // scene; Sonnet 4.5 and two Grok models left one silent listener and the player talking to him for five lines).
          public string PlayerModel = "";
          public bool EndBelowTwoPresent;
+         // Nobody leaves the room in the bench scenes (30/11/2026, the GLM retention run): the fixed player's `leaves:` lines and the
+         // interpreter's misread end_conversation ("he takes his wife's arm to go in to supper") emptied scenes at beat 2, which
+         // measured the machinery, not the model. The prompt no longer offers `leaves:`, and neither signal moves anyone out.
+         public bool StayInTheRoom;
          public string Place = "";
          public string Season = "";
          public string TimeOfDay = "";
@@ -349,8 +353,9 @@ namespace CalradiaRemembers.Tests.Conversation
       // FROZEN (Gabriel, 30/11/2026, "fige la scène"): the PROSE bench compares models only on one and the same scene, so its sheets do
       // not change. RansomTableFrozenTests holds their fingerprint; a change is a new version (bump this number, update the fingerprint,
       // and re-run the models it will be compared with). v1 = the bench of 30/11/2026; v2 = Yusra's letter made consistent with Hugo's;
-      // v3 = the player on a fixed model and the scene ending once fewer than two NPCs remain (the sheets are v2's).
-      internal const int RansomTableVersion = 3;
+      // v3 = the player on a fixed model and the scene ending once fewer than two NPCs remain (the sheets are v2's); v4 = everyone stays
+      // in the room (StayInTheRoom).
+      internal const int RansomTableVersion = 4;
 
       private static Scenario RansomTable()
       {
@@ -426,7 +431,7 @@ namespace CalradiaRemembers.Tests.Conversation
             },
             Player = garreth, FirstLine = "Ermengarde|My lady. Your son is alive and in my camp, a mile down the road. Four thousand denars and he sleeps in his own bed tomorrow.",
             Cast = new List<Character> {ermengarde, hugo, yusra}, Beats = 10, EndFrom = 10,
-            PlayerModel = BenchPlayerModel, EndBelowTwoPresent = true
+            PlayerModel = BenchPlayerModel, EndBelowTwoPresent = true, StayInTheRoom = true
          };
       }
 
@@ -440,7 +445,8 @@ namespace CalradiaRemembers.Tests.Conversation
       [Test]
       public Task GIVEN_the_manor_supper_after_Dumas_WHEN_four_people_talk_for_ten_beats_THEN_the_transcript_is_written_to_read() => RunAsync(ManorSupper());
 
-      internal const int ManorSupperVersion = 1;
+      // v2 = everyone stays in the room (StayInTheRoom).
+      internal const int ManorSupperVersion = 2;
 
       private static Scenario ManorSupper()
       {
@@ -511,7 +517,7 @@ namespace CalradiaRemembers.Tests.Conversation
             },
             Player = reynard, FirstLine = "Hermine|You must forgive the state of the house, my lady. It stood empty ten years, and I am told it was a sad place. I mean to make it speak again.",
             Cast = new List<Character> {osric, hermine, daguel}, Beats = 10, EndFrom = 10,
-            PlayerModel = BenchPlayerModel, EndBelowTwoPresent = true
+            PlayerModel = BenchPlayerModel, EndBelowTwoPresent = true, StayInTheRoom = true
          };
       }
 
@@ -1101,7 +1107,7 @@ namespace CalradiaRemembers.Tests.Conversation
                if (listeners.Count == 0 && !last.IsPlayer)
                {
                   (SceneLine Line, Task<string> Task) leaving = interpreting.LastOrDefault(x => x.Line == last);
-                  if (leaving.Task != null && (await leaving.Task).Contains("end_conversation") && away.Add(last.Speaker))
+                  if (!sc.StayInTheRoom && leaving.Task != null && (await leaving.Task).Contains("end_conversation") && away.Add(last.Speaker))
                      debug.AppendLine($"- {last.Speaker} ends the conversation and leaves");
                }
                if (listeners.Count == 0) break;
@@ -1141,7 +1147,7 @@ namespace CalradiaRemembers.Tests.Conversation
                // The last speaker's deeds: an NPC who ended the conversation has left it (the second review: "end_conversation is
                // emitted, but the scene goes on"). The interpreter has been reading since the line was written.
                (SceneLine Line, Task<string> Task) reading = interpreting.LastOrDefault(x => x.Line == last);
-               if (reading.Task != null && !last.IsPlayer && (await reading.Task).Contains("end_conversation"))
+               if (!sc.StayInTheRoom && reading.Task != null && !last.IsPlayer && (await reading.Task).Contains("end_conversation"))
                {
                   away.Add(last.Speaker);
                   debug.AppendLine($"- {last.Speaker} ends the conversation and leaves");
@@ -1960,9 +1966,14 @@ namespace CalradiaRemembers.Tests.Conversation
          if (me == sc.Player)
             sb.AppendLine("You are the protagonist: drive the scene. Make decisions, choose a side, act, reveal what you know. Never stall or postpone.");
          sb.AppendLine("Format: first line `to: <a name, or everyone>` alone, then your line on the next lines. Address one person per line.");
-         sb.AppendLine($"The scene follows {sc.Player.Name}: if during your line someone goes where {sc.Player.Name} is not, or stays behind while");
-         sb.AppendLine($"{sc.Player.Name} moves on, add a last line `leaves: <their names>`; if someone comes back, `returns: <names>`.");
-         sb.AppendLine($"People who move together with {sc.Player.Name} have not left.");
+         if (sc.StayInTheRoom)
+            sb.AppendLine("Everyone stays in this room for the whole scene: nobody leaves it, nobody is sent away, and the scene does not move elsewhere.");
+         else
+         {
+            sb.AppendLine($"The scene follows {sc.Player.Name}: if during your line someone goes where {sc.Player.Name} is not, or stays behind while");
+            sb.AppendLine($"{sc.Player.Name} moves on, add a last line `leaves: <their names>`; if someone comes back, `returns: <names>`.");
+            sb.AppendLine($"People who move together with {sc.Player.Name} have not left.");
+         }
 
          return (sb.ToString(), "THE SCENE SO FAR:\n" + SceneText(scene) + $"\n\nYour line, {me.Name}:");
       }
@@ -1985,6 +1996,7 @@ namespace CalradiaRemembers.Tests.Conversation
       // Who left or came back, from the speaker's own `leaves:` / `returns:` line: an absent character neither speaks nor reacts.
       private static void Movements(string reply, HashSet<string> away, Scenario sc, StringBuilder debug)
       {
+         if (sc.StayInTheRoom) return;
          foreach (string raw in (reply ?? "").Replace("\r", "").Split('\n'))
          {
             string line = raw.Trim().Trim('`').Trim();
