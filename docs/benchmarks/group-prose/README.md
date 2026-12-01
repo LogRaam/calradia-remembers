@@ -98,7 +98,7 @@ Graded blind together by a fresh Opus grader (`grading-2026-11-30/grades-v2-grok
 - The Grok models came last: Grok 4.20 sent Hugo out on his second line and the others kept talking to him; Grok 4.3
   looped the same beats ("The herald speaks first") with nothing happening; Grok 4.5 sent two people out at once and
   followed Garreth across the yard. One scene each.
-- Grok 4.20 is also the NSFW fallback: it writes well enough as a fallback for a refused line, but not as the prose model here.
+- Grok 4.20 is also the bench's NSFW fallback; that role was not measured (no line fell back to it in these scenes).
 
 ### What the graders saw
 
