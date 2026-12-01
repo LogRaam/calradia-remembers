@@ -33,7 +33,7 @@ def run(model: str, reasoning: str) -> dict:
         tail = (p.stdout + p.stderr)[-1500:]
         return {"error": "no transcript; " + tail.replace("\n", " ")}
     src = m.group(1).strip()
-    text = open(src, encoding="utf-8").read().replace("2014", ", ")
+    text = open(src, encoding="utf-8").read().replace(chr(0x2014), ", ")
     h = HEADER.search(text)
     if not h:
         return {"error": "header not read: " + text[:300]}
