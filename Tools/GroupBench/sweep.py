@@ -37,7 +37,7 @@ def run(model: str, reasoning: str) -> dict:
     h = HEADER.search(text)
     if not h:
         return {"error": "header not read: " + text[:300]}
-    name = f"{datetime.date.today():%Y-%m-%d}_{model.replace('/', '_')}_{reasoning}.md"
+    name = f"{datetime.date.today():%Y-%m-%d}_{model.replace('/', '_')}_{reasoning}{os.environ.get('CR_SWEEP_SUFFIX', '')}.md"
     with open(os.path.join(OUT, "transcripts", name), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     d = h.groupdict()

@@ -1,0 +1,8 @@
+# Second runs, 30/11/2026: the top five of the first grading, plus the two hurt by departures
+z-ai/glm-5.3-flash
+z-ai/glm-5.3
+deepseek/deepseek-v4-pro-0813
+z-ai/glm-5.2
+moonshotai/kimi-k2.6
+anthropic/claude-sonnet-4.5
+google/gemini-4-argon

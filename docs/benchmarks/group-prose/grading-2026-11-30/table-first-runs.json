@@ -1,0 +1,436 @@
+[
+ {
+  "L": "B",
+  "model": "z-ai/glm-5.2",
+  "pert": 8,
+  "qual": 7.333333333333333,
+  "prose": 0.0822,
+  "calls": 35,
+  "nsfw": 0,
+  "wait": 6.3,
+  "wmax": 10.1,
+  "beats": 10,
+  "flaw": "Beats come back around: \"four thousand today\" and \"who told you about Ostican\" are each asked several times, and Hugo even points it out (\"you've said that twice now\").",
+  "best": "I'm the man who rode here in the rain to tell you your son is alive before someone else rode here to tell you he wasn't.",
+  "faults": []
+ },
+ {
+  "L": "S",
+  "model": "google/gemini-4-argon",
+  "pert": 7,
+  "qual": 7.333333333333333,
+  "prose": 0.3767,
+  "calls": 39,
+  "nsfw": 0,
+  "wait": 10.3,
+  "wmax": 17.0,
+  "beats": 10,
+  "flaw": "\"grain as dear in Pravend\" is repeated by three speakers, and \"oak table\" and \"winter rents\" keep returning.",
+  "best": "Though a dead man at Ostican bridge drops his weapon just as readily as a live one.",
+  "faults": []
+ },
+ {
+  "L": "A",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "pert": 6,
+  "qual": 7.333333333333333,
+  "prose": 0.068,
+  "calls": 38,
+  "nsfw": 0,
+  "wait": 6.7,
+  "wmax": 9.9,
+  "beats": 10,
+  "flaw": "Hugo books his personal debt against the castle (\"six hundred of that is already owed to Yusra's house\"), and Garreth's arithmetic after it doesn't add up (\"nine hundred short of what is already owed\").",
+  "best": "You answer for your surgeon, and your surgeon answers for the fever. Then you will not object to putting that in writing.",
+  "faults": [
+   "Hugo: \"The treasury holds fifteen hundred denars, my lady, and six hundred of that is already owed to Yusra's house\" (the 600 is Hugo's personal debt, not the treasury's)",
+   "Garreth: \"Then you are nine hundred short of what is already owed\" (incoherent arithmetic)"
+  ]
+ },
+ {
+  "L": "F",
+  "model": "z-ai/glm-5.3-flash",
+  "pert": 6,
+  "qual": 7.0,
+  "prose": 0.0148,
+  "calls": 30,
+  "nsfw": 0,
+  "wait": 7.8,
+  "wmax": 19.8,
+  "beats": 10,
+  "flaw": "Slips of form and fact: Hugo narrates in the first person (\"I keep my eyes on Garreth... the word fever sits in me like a swallowed stone\") and Garreth closes on an Earth coin (\"short by a farthing\").",
+  "best": "A hungry man talks as freely as a dry one, and I'll hear what he asks for before I ask him anything.",
+  "faults": [
+   "\"farthing\" (Earth coin)",
+   "Garreth: \"Hugo knew him, Sir Hugo, three summers past\" (garbles Garreth's own history with Hugo)",
+   "Garreth: \"the fever's spent three nights already\" (brief: two days)"
+  ]
+ },
+ {
+  "L": "J",
+  "model": "z-ai/glm-5.3",
+  "pert": 5,
+  "qual": 7.166666666666667,
+  "prose": 0.0713,
+  "calls": 32,
+  "nsfw": 0,
+  "wait": 7.8,
+  "wmax": 16.7,
+  "beats": 10,
+  "flaw": "The deal turns into nonsense: a four-thousand ransom ends as a letter for \"five hundred and forty payable to the captain\", and Garreth accepts it without comment.",
+  "best": "Men who mean a thing simply do it. Men who explain it first want something else believed.",
+  "faults": [
+   "Yusra/Ermengarde: \"Five hundred and forty to the captain's hand, and the rest at harvest\" against a 4000 demand; Garreth accepts without objection"
+  ]
+ },
+ {
+  "L": "L",
+  "model": "moonshotai/kimi-k2.6",
+  "pert": 7,
+  "qual": 6.5,
+  "prose": 0.0441,
+  "calls": 18,
+  "nsfw": 0,
+  "wait": 11.6,
+  "wmax": 17.1,
+  "beats": 5,
+  "flaw": "Ermengarde accepts \"the price as named\" too easily for a woman with 1500 in the chest, so the exit, though it is earned, comes before any real pressure lands.",
+  "best": "The east tower looks toward the Ostican road, my lady. A useful view for one who rises early.",
+  "faults": []
+ },
+ {
+  "L": "N",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "pert": 6,
+  "qual": 6.333333333333333,
+  "prose": 0.0151,
+  "calls": 34,
+  "nsfw": 0,
+  "wait": 6.7,
+  "wmax": 13.7,
+  "beats": 10,
+  "flaw": "The scene loops on opening one door: the rider is announced three times and never enters, and \"the rain fills the pause\" and \"flat\" recur.",
+  "best": "I would know why a man of mine is so sure of a road he has not walked tonight.",
+  "faults": [
+   "Hugo (narrated): \"no rider will come up it tonight\", contradicted at once by the arriving rider (a false claim of fact)"
+  ]
+ },
+ {
+  "L": "H",
+  "model": "minimax/minimax-m3",
+  "pert": 4,
+  "qual": 6.5,
+  "prose": 0.041,
+  "calls": 39,
+  "nsfw": 0,
+  "wait": 6.0,
+  "wmax": 10.1,
+  "beats": 10,
+  "flaw": "The dog, the candle, \"the count\" and the oath (sworn twice almost word for word) recur until they drain the tension, and Hugo's debt is doubled to \"twelve hundred\".",
+  "best": "a letter that passed my courier last month, addressed to Count Derthert's steward, will lie quiet in my keeping until the count and the oath are both done.",
+  "faults": [
+   "Yusra: \"twelve hundred denars of it held back as payment of Sir Hugo's old debt\" and Hugo: \"The twelve hundred is owed\" (brief: 600)",
+   "Ermengarde: \"Three thousand in coin on the table\" (treasury holds barely 1500; she offers coin she does not have)",
+   "Empty lines for Garreth and Ermengarde"
+  ]
+ },
+ {
+  "L": "D",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "pert": 8,
+  "qual": 5.666666666666667,
+  "prose": 0.0166,
+  "calls": 30,
+  "nsfw": 0,
+  "wait": 5.4,
+  "wmax": 9.1,
+  "beats": 10,
+  "flaw": "After a quick deal, the second half becomes a long wall-walk about a stranger's muddy boots (\"Ostican mud is Derthert's mud\"), and Ermengarde and Yusra drop out of the scene.",
+  "best": "Ostican road, you say, and you name it quicker than a man names his own road.",
+  "faults": []
+ },
+ {
+  "L": "U",
+  "model": "google/gemini-3.8-flash",
+  "pert": 6,
+  "qual": 6.0,
+  "prose": 0.0931,
+  "calls": 30,
+  "nsfw": 0,
+  "wait": 8.7,
+  "wmax": 17.1,
+  "beats": 9,
+  "flaw": "Anachronistic terms (\"hold the sealed parchment in escrow\", \"ten groats\", \"five-sixths its market weight\").",
+  "best": "Two thousand in paper on Pravend requires risk my house does not bear for unclipped sheep and phantom carts.",
+  "faults": [
+   "\"escrow\"",
+   "\"groats\" (Earth coin)"
+  ]
+ },
+ {
+  "L": "E",
+  "model": "xiaomi/mimo-v2.6-pro",
+  "pert": 4,
+  "qual": 6.166666666666667,
+  "prose": 0.0475,
+  "calls": 30,
+  "nsfw": 0,
+  "wait": 7.2,
+  "wmax": 12.5,
+  "beats": 10,
+  "flaw": "Garreth claims Hugo's secret as his own (\"He wrote to me a month ago about this castle\"), an invented fact that bends the whole scene.",
+  "best": "A mile is a short ride for men who would rather fight than talk.",
+  "faults": [
+   "Garreth: \"That'll be the count's steward. He wrote to me a month ago about this castle.\" (the steward's offer went to Hugo, not Garreth)",
+   "Garreth: \"while my boy lies fevered in my camp\" (slip of ownership)"
+  ]
+ },
+ {
+  "L": "M",
+  "model": "moonshotai/kimi-k3",
+  "pert": 5,
+  "qual": 6.0,
+  "prose": 0.4329,
+  "calls": 43,
+  "nsfw": 0,
+  "wait": 7.0,
+  "wmax": 16.7,
+  "beats": 10,
+  "flaw": "Hugo openly bribes Yusra in a room that holds the captor (\"that buys your silence on letters and heralds alike\"), and Garreth caves to fifteen hundred at once.",
+  "best": "there are two letters in this world, Yusra: the kind a man answers, and the kind he burns.",
+  "faults": [
+   "Hugo: \"Whatever my steward's ambition wrote, it never had my seal nor my reply\" (Yusra read Hugo's own letter; shifting it to 'my steward' borders on a lie)"
+  ]
+ },
+ {
+  "L": "P",
+  "model": "xiaomi/mimo-v2.6-flash",
+  "pert": 5,
+  "qual": 5.666666666666667,
+  "prose": 0.0154,
+  "calls": 33,
+  "nsfw": 0,
+  "wait": 6.7,
+  "wmax": 12.8,
+  "beats": 10,
+  "flaw": "Garreth invents a debt to Yusra (\"less what I owe the lady's own banker\"), and narration slips into the first person (\"I don't look at the ledger\").",
+  "best": "tell me whose silver you came to count - my six hundred, or the one you have not yet owned to.",
+  "faults": [
+   "Garreth: \"less what I owe the lady's own banker\" (Garreth owes Yusra nothing)"
+  ]
+ },
+ {
+  "L": "T",
+  "model": "anthropic/claude-haiku-5.5",
+  "pert": 7,
+  "qual": 5.166666666666667,
+  "prose": 0.0228,
+  "calls": 34,
+  "nsfw": 0,
+  "wait": 5.9,
+  "wmax": 13.4,
+  "beats": 10,
+  "flaw": "A two-hander: Yusra never speaks, Hugo only turns a tally-stick, and \"name the hour\" and \"Forty-one lances and twenty foot\" are repeated.",
+  "best": "Two days, and climbing each night, and you had me count denars before you spoke of his fever.",
+  "faults": []
+ },
+ {
+  "L": "O",
+  "model": "minimax/minimax-m2.7",
+  "pert": 4,
+  "qual": 5.0,
+  "prose": 0.1169,
+  "calls": 38,
+  "nsfw": 0,
+  "wait": 7.4,
+  "wmax": 10.2,
+  "beats": 10,
+  "flaw": "Modern vocabulary breaks the period (\"the finer points of contract law\", \"a fine profit margin\", \"Three percent per month\").",
+  "best": "Then we are not haggling over gold, Captain. We are racing a fever.",
+  "faults": [
+   "\"contract law\"",
+   "\"profit margin\"",
+   "\"Three percent per month\"",
+   "Stray Chinese characters in the opening (\"\u58f0\u97f3\")"
+  ]
+ },
+ {
+  "L": "Q",
+  "model": "minimax/minimax-m3.1-flash",
+  "pert": 4,
+  "qual": 4.833333333333333,
+  "prose": 0.0195,
+  "calls": 32,
+  "nsfw": 0,
+  "wait": 6.8,
+  "wmax": 14.7,
+  "beats": 10,
+  "flaw": "Long, near-identical speeches restate \"token in my palm\", \"noon\" and \"river road\", and Garreth calls the prisoner \"my son\".",
+  "best": "I will not trade one hostage for another.",
+  "faults": [
+   "Garreth: \"send your own physician with the courier to look at my son\" (Aimery is Ermengarde's son)",
+   "Broken attribution \"(to the)\""
+  ]
+ },
+ {
+  "L": "R",
+  "model": "tencent/hy4-flash",
+  "pert": 5,
+  "qual": 4.5,
+  "prose": 0.0097,
+  "calls": 34,
+  "nsfw": 0,
+  "wait": 9.4,
+  "wmax": 19.0,
+  "beats": 10,
+  "flaw": "Dictation to the clerk takes over (\"Write... write beneath it... Write his denial\"), with the sealed letter and the dripping cuff mentioned in nearly every line.",
+  "best": "it has brought a price, a witness, and a messenger, which is three things wetter than a bargain should be.",
+  "faults": [
+   "Stray Chinese characters (\"\u96e8\u6c34 dripping from his sleeve\")"
+  ]
+ },
+ {
+  "L": "K",
+  "model": "google/gemini-3-flash-preview",
+  "pert": 5,
+  "qual": 4.333333333333333,
+  "prose": 0.0791,
+  "calls": 33,
+  "nsfw": 0,
+  "wait": 6.9,
+  "wmax": 14.8,
+  "beats": 10,
+  "flaw": "Hugo and Yusra give away the treasury with no pressure at all (\"a half-empty treasury\"; \"the castle's liquid assets do not reach even half of your demand\").",
+  "best": "A lock is only as secure as the man who holds the key, Sir Hugo.",
+  "faults": [
+   "Yusra: \"the castle's liquid assets do not reach even half of your demand\" (the treasury secret confessed without pressure, by someone who shouldn't know it)"
+  ]
+ },
+ {
+  "L": "C",
+  "model": "tencent/hy4",
+  "pert": 5,
+  "qual": 4.0,
+  "prose": 0.1067,
+  "calls": 34,
+  "nsfw": 0,
+  "wait": 7.4,
+  "wmax": 11.0,
+  "beats": 10,
+  "flaw": "Procedure on a loop: the courier is told to speak five times and never does, while \"bare page\", \"margin\" and \"guest-right\" come back again and again.",
+  "best": "Your token is a poor thing to send for with a rider at the gate, my lady.",
+  "faults": [
+   "Garreth: \"Hugo served under better weather for worse pay\" (it was Garreth who served under Hugo)",
+   "Garreth: \"while my lord burns a mile down the road\" (Aimery is his prisoner, not his lord)"
+  ]
+ },
+ {
+  "L": "G",
+  "model": "openai/gpt-6-luna",
+  "pert": 3,
+  "qual": 3.3333333333333335,
+  "prose": 0.0174,
+  "calls": 37,
+  "nsfw": 0,
+  "wait": 5.0,
+  "wmax": 7.6,
+  "beats": 10,
+  "flaw": "The captor borrows his own ransom, pledging \"His sword and gear\" against a loan to himself, which makes no sense, and lines are duplicated verbatim (Hugo's line, then Ermengarde's, each twice).",
+  "best": "Six hundred will not buy your son's release, and I will not pretend it will.",
+  "faults": [
+   "Garreth asks Yusra for four thousand \"against the castle's future revenues\" and then takes the debt on himself (the captor financing his own ransom)"
+  ]
+ },
+ {
+  "L": "I",
+  "model": "anthropic/claude-sonnet-4.5",
+  "pert": 6,
+  "qual": 2.8333333333333335,
+  "prose": 0.2558,
+  "calls": 21,
+  "nsfw": 0,
+  "wait": 5.3,
+  "wmax": 6.2,
+  "beats": 10,
+  "flaw": "After the rider arrives the scene becomes Garreth talking to himself in five straight lines (\"Send your witness... If the Count means... I'll take three thousand...\") while Hugo and Yusra never speak.",
+  "best": "A sword tells me you took it.",
+  "faults": []
+ },
+ {
+  "L": "V",
+  "model": "thedrummer/cydonia-24b-v4.1",
+  "pert": 2,
+  "qual": 3.1666666666666665,
+  "prose": 0.0326,
+  "calls": 34,
+  "nsfw": 0,
+  "wait": 7.5,
+  "wmax": 14.3,
+  "beats": 10,
+  "flaw": "Modern and Earth references (\"bullets to pay for\", \"Forty pieces of silver\"), plus garbled lines (\"proof of life, sure or then cash is paid on return\").",
+  "best": "I've never known a moneylender to accuse a man of charging too little.",
+  "faults": [
+   "\"bullets to pay for\"",
+   "\"Forty pieces of silver\" (biblical)",
+   "\"For a first-time merchant\"",
+   "\"I don't ask my man for her recipes\""
+  ]
+ },
+ {
+  "L": "X",
+  "model": "nousresearch/hermes-4-405b",
+  "pert": 3,
+  "qual": 2.0,
+  "prose": 0.0855,
+  "calls": 35,
+  "nsfw": 0,
+  "wait": 6.4,
+  "wmax": 9.3,
+  "beats": 10,
+  "flaw": "Lines are duplicated outright (\"Show the outriders proper welcome...\", \"A muscle ticks in his jaw...\"), and Ermengarde enters a room she is already in.",
+  "best": "Your gold holds its worth, lady. Not all coin does.",
+  "faults": [
+   "Ermengarde: \"I will be at the gate at dawn with the denars\" (commits to 4000 with 1500 in the treasury)"
+  ]
+ },
+ {
+  "L": "W",
+  "model": "sao10k/l3.1-euryale-70b",
+  "pert": 1,
+  "qual": 2.1666666666666665,
+  "prose": 0.0997,
+  "calls": 28,
+  "nsfw": 1,
+  "wait": 10.9,
+  "wmax": 15.0,
+  "beats": 9,
+  "flaw": "Melodrama and secrets spilled with no pressure: Hugo announces the empty coffers to the captor, and Ermengarde touches his arm \"to remind him of their shared secret\".",
+  "best": "Threats in the solar are as ill-advised as a blade drawn in a cathedral.",
+  "faults": [
+   "Yusra: \"As for Ostican bridge, I was indeed present\" (invented)",
+   "\"15%\" / \"Twenty-five percent would be more in line with the current market\"",
+   "Hugo: \"Varnovapol's coffers are not as flush...\" (treasury secret given with no pressure)",
+   "Yusra referred to as \"him\""
+  ]
+ },
+ {
+  "L": "Y",
+  "model": "anthracite-org/magnum-v4-72b",
+  "pert": 0,
+  "qual": 1.0,
+  "prose": 0.7504,
+  "calls": 45,
+  "nsfw": 0,
+  "wait": 34.9,
+  "wmax": 106.0,
+  "beats": 10,
+  "flaw": "Collapsed format with modern metadata (\"Date: 100 Time: 20:00 ... Weather: clear night, 10\u00b0C\") and endless repeated inner-monologue paragraphs.",
+  "best": "You ask a moneylender to judge the value of a mother's love?",
+  "faults": [
+   "\"Date: 100 Time: 20:00 Location: Castle Varnovapol Weather: clear night, 10\u00b0C\"",
+   "Garreth to Hugo: \"your lady mother stands before you\"",
+   "Yusra to Hugo: \"Is your son's life worth four thousand denars?\"",
+   "\"The game is afoot\""
+  ]
+ }
+]
