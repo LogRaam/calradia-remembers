@@ -188,13 +188,16 @@ namespace CalradiaRemembers.Chat
                captiveIntent: _captiveEncounterIntent,
                captorIsBandit: _captiveEncounterIsBandit,
                sceneStage: _director?.CurrentStage ?? CaptiveSceneStage.Intensify,
-               // From the stepped-up man's own POV HE is the one acting, so he reads the Lead "you act now" beat
-               // directive (AggressorKind's only reader is PromptBuilder's stage directive), never "another steps
-               // up and you narrate him". Every other beat keeps the director's real aggressor kind.
-               aggressorKind: voiceSpeaker != null
-                  ? CaptiveAggressorKind.Lead
-                  : _director?.CurrentAggressor ?? CaptiveAggressorKind.Lead,
+               // A voiced secondary aggressor speaks in their OWN voice as a SUBORDINATE: keep the director's real
+               // AnotherSingle kind and flag the speaker as the one stepping up, so the SDK gives them the
+               // subordinate directive (own appetite, but the lead is feared and never displaced) rather than the
+               // lead narrating them.
+               aggressorKind: _director?.CurrentAggressor ?? CaptiveAggressorKind.Lead,
+               speakerIsSteppingUpAggressor: voiceSpeaker != null,
+               leadCaptorName: _npcName,
                sceneContinuityNote: SceneContinuityNoteNow(),
+               captiveNovelNarration: ModSettings.VoicedCaptiveAggressors,
+               captiveAbuseTakesOnly: ModSettings.VoicedCaptiveAggressors && CaptiveSceneIntentRules.IsAbuse(_captiveEncounterIntent),
                captiveVictimName: _captiveVictimName,
                playerCoercedAgainstCompanion: _captivePlayerCoerced,
                captiveVictimIsFemale: _captiveVictimIsFemale,
@@ -914,6 +917,8 @@ namespace CalradiaRemembers.Chat
                sceneStage: _director?.CurrentStage ?? CaptiveSceneStage.Intro,
                aggressorKind: _director?.CurrentAggressor ?? CaptiveAggressorKind.Lead,
                sceneContinuityNote: SceneContinuityNoteNow(),
+               captiveNovelNarration: IsCaptiveEncounter && ModSettings.VoicedCaptiveAggressors,
+               captiveAbuseTakesOnly: IsCaptiveEncounter && ModSettings.VoicedCaptiveAggressors && CaptiveSceneIntentRules.IsAbuse(_captiveEncounterIntent),
                reactToPlayerIntervention: _director?.ReactToIntervention ?? false,
                captiveVictimName: IsCaptiveEncounter
                   ? _captiveVictimName

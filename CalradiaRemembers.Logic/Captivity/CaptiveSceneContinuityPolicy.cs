@@ -42,10 +42,14 @@ namespace CalradiaRemembers.Logic.Captivity
       {
          if (facts == null || !facts.FeatureEnabled || facts.CompletedActs < 1) return null;
 
-         return "EARLIER THIS SCENE (true): a full act has already taken place. The prisoner is already stripped "
-                + "and at least one release has already passed. Do NOT undress them again, do NOT reintroduce "
-                + "yourself or restart the approach, and do NOT act as though nothing has happened yet. Continue "
-                + "from where the scene now stands and carry it further.";
+         // States only what is always true of a repeat act (an earlier act happened, the scene is under way); it does
+         // NOT assert a specific physical fact such as "already stripped" or "a release has passed", which an act the
+         // model played as menace may not have reached -- asserting it would make the beat state something false
+         // (the mod's never-lie rule). Gabriel/Finding 2, 01/12/2026.
+         return "EARLIER THIS SCENE (true): an earlier act has already taken place and the scene is well under way. "
+                + "Do NOT reintroduce yourself, re-establish who you are, or restart the approach from the beginning, "
+                + "and do NOT act as though nothing has happened yet. Continue from where the scene now stands, taking "
+                + "into account what has already been done, and carry it further.";
       }
    }
 }

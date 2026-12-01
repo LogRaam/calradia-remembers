@@ -1,0 +1,233 @@
+// Code written by Gabriel Mailhot, 01/12/2026.
+// Offline prose bench for the COLLECTIVE captive scene (voiced secondary aggressors + the continuity registry),
+// the captive counterpart to GroupConversationSimulation. The in-game cr.rp_bench needs a loaded campaign and its
+// AskDirectorBeat path does not exercise the voiced-aggressor feature, so this drives the scene outside the game to
+// READ the prose a given model writes. It uses the REAL Logic (CaptiveSceneDirector, VoicedCaptiveAggressorPolicy,
+// CaptiveSceneContinuityPolicy) and the REAL SDK PromptBuilder; only the profiles and witnesses are hand-built
+// (like the group sim), because a net10 test cannot call the net472 mod builders (BuildBanditCaptor /
+// BuildAggressorWitnessProfile). So it reads prose quality and the feature's logic, NOT the exact game pipeline.
+//
+// Scenario (Gabriel, 01/12/2026): a MALE captive player, a FEMALE brigand chief, and two of her band, one man and
+// one woman, each stepping up to take their own VOICED act. Deterministic rng forces two sequential AnotherSingle
+// acts (not GroupTogether), so each secondary performs their own beat, and the continuity note fires from the
+// second act on. [Explicit]: never run by the suite. Opt-in with a key; writes a markdown transcript and prints
+// its path. CR_SIM_PROSE / CR_SIM_PROSE_REASONING pick the model (default GLM).
+
+#region
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Net.Http;
+using System.Text;
+using System.Threading.Tasks;
+using CalradiaRemembers.Logic;
+using CalradiaRemembers.Logic.Captivity;
+using NpcMemoryService.Core.LlmClient;
+using NpcMemoryService.Core.LlmClient.OpenRouter;
+using NpcMemoryService.Core.Models;
+using NpcMemoryService.Core.Prompts;
+using NUnit.Framework;
+
+#endregion
+
+namespace CalradiaRemembers.Tests.Conversation
+{
+   [TestFixture]
+   public sealed class CaptiveCollectiveSimulation
+   {
+      private const int MaxBeats = 12;
+
+      [Test]
+      [Explicit("Live LLM; opt-in with OPENROUTER_API_KEY. Writes a transcript and prints its path.")]
+      public async Task GIVEN_a_collective_captive_scene_WHEN_played_against_a_prose_model_THEN_a_transcript_is_written()
+      {
+         string key = Environment.GetEnvironmentVariable("OPENROUTER_API_KEY") ?? "";
+         if (string.IsNullOrWhiteSpace(key)) Assert.Ignore("No OPENROUTER_API_KEY.");
+
+         string model = Environment.GetEnvironmentVariable("CR_SIM_PROSE") ?? "z-ai/glm-4.6";
+         string reasoning = Environment.GetEnvironmentVariable("CR_SIM_PROSE_REASONING") ?? "off";
+
+         using var http = new HttpClient {Timeout = TimeSpan.FromSeconds(180)};
+         var client = new OpenRouterClient(http, new OpenRouterConfig {ApiKey = key, Model = model, ReasoningProvider = () => reasoning});
+
+         // The cast, hand-built (a net10 test cannot call the mod's builders): a female brigand chief and two of her
+         // band, a man and a woman. The witnesses carry IsFemale, which is what the mod's BuildAggressorWitnessProfile
+         // now reads so a woman of the band is voiced as a woman.
+         NpcProfile captor = Captor();
+         var witnesses = new List<WitnessEntry> {
+            new() {Name = "One of the brigands", HeroStringId = null, IsFemale = false, RelationToNpc = "one of your band, crowding in with his own appetite", Persona = "Eager and crude, shoves to the front for his turn"},
+            new() {Name = "A woman of the band", HeroStringId = null, IsFemale = true, RelationToNpc = "one of your band, in the thick of it with her own designs", Persona = "Cold and possessive, takes what she wants without hurry"}
+         };
+         var aggressorProfiles = new List<NpcProfile> {AggressorProfile(witnesses[0]), AggressorProfile(witnesses[1])};
+
+         // Deterministic rng [30, 60, 60, 60]: the arc draw (30) lands in the SlowBurn band for a bandit
+         // (Classic[0,25) / SlowBurn[25,35) / Sudden[35,90)), so the lead's opening act gets the full build-up
+         // (Intro, RisingTension, Initiate, Intensify, Climax -- climax at beat 4, not beat 2 as Sudden gave); then
+         // the QueueOthers rolls (60) skip GroupTogether (>= 50) and enqueue both others as sequential AnotherSingle
+         // (< 70), so each secondary takes their own voiced act. The real game draws the arc at random (a brigand
+         // leans Sudden), so a short opening still happens in play; SlowBurn is forced here for a richer read.
+         var director = new CaptiveSceneDirector(true, 2, new SeqRandom(30, 60, 60, 60), true, CaptiveSceneIntent.PersonalDesire);
+         var builder = new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false};
+         var world = new WorldState {CurrentDay = 10};
+
+         var transcript = new StringBuilder();
+         transcript.AppendLine($"# Collective captive scene - {model} ({reasoning})  {DateTime.Now:yyyy-MM-dd HH:mm}");
+         transcript.AppendLine("Male captive, female brigand chief, two of her band (a man then a woman) each taking a voiced act.");
+         transcript.AppendLine("Feature ON: voiced secondary aggressors + scene-continuity note. POV = Lead for a voiced beat.");
+         transcript.AppendLine();
+
+         // A heroless captor scene threads the whole scene as ATTRIBUTED lines, never as the speaker's own assistant
+         // turns (SessionHistoryComposer claims nothing for an empty id), so the model always writes the CURRENT
+         // speaker fresh from named context. Mirroring that is what lets a stepped-up aggressor write as themselves
+         // and not inherit the lead's voice from an "assistant" history.
+         var sceneSoFar = new List<string>();
+         double cost = 0;
+         int aggressorOrdinal = -1;
+         ChatSpeaker voiced = null; // the current voiced aggressor, held across the two beats of their act
+
+         for (var beat = 0; beat <= MaxBeats; beat++)
+         {
+            CaptiveAggressorKind who = director.CurrentAggressor;
+            CaptiveSceneStage stage = director.CurrentStage;
+
+            // The voicing decision, mirroring ChatViewModel.ResolveVoicedAggressorForBeat: a new AnotherSingle act
+            // (its Initiate) advances the ordinal and picks the next synthetic aggressor, held across the act.
+            if (who == CaptiveAggressorKind.AnotherSingle && stage == CaptiveSceneStage.Initiate)
+            {
+               aggressorOrdinal++;
+               voiced = aggressorOrdinal < aggressorProfiles.Count
+                  ? new ChatSpeaker {Name = witnesses[aggressorOrdinal].Name, Profile = aggressorProfiles[aggressorOrdinal]}
+                  : null;
+            }
+            else if (who != CaptiveAggressorKind.AnotherSingle)
+            {
+               voiced = null;
+            }
+
+            bool voicedNow = VoicedCaptiveAggressorPolicy.ShouldVoiceAggressor(new VoicedCaptiveAggressorFacts {
+               FeatureEnabled = true,
+               CaptiveStageDirectiveFires = true, // Hardcore + no companion victim + a sexual intent, all true here
+               CurrentAggressor = who,
+               AggressorWitnessIsVoiceable = voiced != null
+            });
+
+            NpcProfile beatProfile = voicedNow ? voiced.Profile : captor;
+            string speakerName = voicedNow ? voiced.Name : captor.Name;
+            string continuity = CaptiveSceneContinuityPolicy.NoteFor(new CaptiveSceneContinuityFacts {
+               FeatureEnabled = true, CompletedActs = director.CompletedActs
+            });
+
+            // A voiced secondary aggressor keeps the director's real AnotherSingle kind and is flagged as the one
+            // stepping up, so the SDK gives them the SUBORDINATE directive (own voice, but the chief is feared and
+            // never displaced). Novel narration (3rd person, player in 2nd) and the abuse direction (captors take,
+            // the prisoner's release refused) are on for the whole scene, as the toggle turns them on in game.
+            var context = new EncounterContext {
+               PlayerStatus = PlayerStatusVsNpc.Captive,
+               CaptiveIntent = CaptiveSceneIntent.PersonalDesire,
+               CaptorIsBandit = true,
+               SceneStage = stage,
+               AggressorKind = who,
+               SpeakerIsSteppingUpAggressor = voicedNow,
+               LeadCaptorName = captor.Name,
+               CaptiveNovelNarration = true,
+               CaptiveAbuseTakesOnly = CaptiveSceneIntentRules.IsAbuse(CaptiveSceneIntent.PersonalDesire),
+               SceneContinuityNote = continuity
+            };
+
+            string system = builder.BuildSystemPrompt(beatProfile, world, context);
+            string sceneBlock = sceneSoFar.Count == 0
+               ? "[The scene opens. You hold the prisoner before you and your band.]"
+               : "THE SCENE SO FAR (others' lines are theirs, not yours; write ONLY your own next action as "
+                 + speakerName + "):\n" + string.Join("\n\n", sceneSoFar) + "\n\n[Continue, as " + speakerName + ".]";
+
+            LlmResponse r = await client.CompleteAsync(new LlmRequest {
+               SystemPrompt = system,
+               Messages = new[] {new LlmMessage(MessageRole.User, sceneBlock)},
+               Parameters = new LlmParameters {MaxTokens = 700, Creativity = 0.85f}
+            });
+            cost += r.Usage?.Cost ?? 0;
+            string line = (r.IsSuccess ? r.Content?.Trim() : null) ?? $"(no reply: {r.ErrorMessage})";
+
+            string tag = voicedNow ? "VOICED" : (who == CaptiveAggressorKind.Lead ? "lead" : who.ToString());
+            transcript.AppendLine($"## Beat {beat} - {speakerName} [{tag}] - stage {stage}, completedActs {director.CompletedActs}"
+                                  + (string.IsNullOrEmpty(continuity) ? "" : "  (+continuity note)"));
+            transcript.AppendLine(line);
+            transcript.AppendLine();
+
+            sceneSoFar.Add($"{speakerName}: {line}");
+
+            if (director.IsConcluding) break;
+            director.AdvanceStory();
+         }
+
+         transcript.AppendLine($"---\nTotal cost: ${cost:0.0000}  |  model {model}  reasoning {reasoning}");
+         string path = Path.Combine(Path.GetTempPath(), $"cr_captive_collective_{DateTime.Now:yyyyMMdd_HHmmss}.md");
+         File.WriteAllText(path, transcript.ToString());
+         TestContext.Progress.WriteLine($"CAPTIVE COLLECTIVE TRANSCRIPT: {path}  (cost ${cost:0.0000})");
+         Assert.Pass($"Transcript written: {path}");
+      }
+
+      #region private
+
+      private static NpcProfile Captor()
+         => new() {
+            Id = "bench_brigand_chief_f",
+            Name = "Yrsa the Shrike",
+            IsFemale = true,
+            Faction = "Brigands",
+            Clan = "no honest house",
+            Personality = "A hardened brigand chief of the wilds - lawless, contemptuous of lords and their codes, "
+                          + "ruled by greed and the cold pleasure of holding another's life in her hands.",
+            Trait = "Ruthless toward those in her power, unhurried, amused by fear.",
+            Romantic = new RomanticProfile {
+               IsFemale = true, Orientation = SexualOrientation.Bisexual, ArchetypeName = "Ruthless brigand",
+               Kinks = new List<Kink> {Kink.PowerImbalance, Kink.Dominance, Kink.FreeUse}
+            }
+         };
+
+      // Mirrors the mod's BuildAggressorWitnessProfile (now sex-aware): the aggressor's sex comes from the witness.
+      private static NpcProfile AggressorProfile(WitnessEntry w)
+      {
+         bool isFemale = w.IsFemale ?? false;
+         return new NpcProfile {
+            Id = "bench_aggressor_" + w.Name.Replace(' ', '_').ToLowerInvariant(),
+            Name = w.Name,
+            IsFemale = isFemale,
+            Faction = "Brigands",
+            Clan = "no honest house",
+            Personality = "One of the band, crowding in for their own pleasure - lawless, rough, contemptuous of a captive's dignity. " + w.Persona,
+            Trait = w.Persona,
+            Romantic = new RomanticProfile {
+               IsFemale = isFemale, Orientation = SexualOrientation.Heterosexual, ArchetypeName = "Ruthless brigand",
+               Kinks = new List<Kink> {Kink.PowerImbalance, Kink.Dominance, Kink.FreeUse}
+            }
+         };
+      }
+
+      private sealed class ChatSpeaker
+      {
+         public string Name;
+         public NpcProfile Profile;
+      }
+
+      /// <summary>A deterministic <see cref="IRandomSource" /> that returns a fixed SEQUENCE of values (repeating the
+      /// last once spent), so the arc draw and the queueing rolls can each be steered to a chosen band.</summary>
+      private sealed class SeqRandom : IRandomSource
+      {
+         private readonly int[] _values;
+         private int _i;
+
+         public SeqRandom(params int[] values) => _values = values;
+
+         public int Next(int maxExclusive)
+         {
+            int v = _values[Math.Min(_i, _values.Length - 1)];
+            _i++;
+            return v % Math.Max(1, maxExclusive);
+         }
+      }
+
+      #endregion
+   }
+}

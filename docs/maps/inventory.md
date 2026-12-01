@@ -24,8 +24,8 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | 4000+ | Mod | `Chat/ChatViewModel.cs` |
 | 3000+ | Mod | `Chat/ChatViewModel.Exchanges.cs` |
 | 2500+ | Mod | `Chat/CouncilLift.cs` |
+| 2500+ | Sdk | `Models/EncounterContext.cs` |
 | 2500+ | Mod | `Quests/AuthoredQuestBehavior.cs` |
-| 2000+ | Sdk | `Models/EncounterContext.cs` |
 | 1500+ | Sdk | `Actions/ActionBenchCatalog.cs` |
 | 1500+ | Mod | `Chat/ChatManager.cs` |
 | 1500+ | Mod | `Chat/ChatViewModel.Helpers.cs` |

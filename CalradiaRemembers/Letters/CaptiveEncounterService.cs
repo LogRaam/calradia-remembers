@@ -388,20 +388,23 @@ namespace CalradiaRemembers.Letters
       ///   Builds the heroless profile a stepped-up secondary aggressor needs to PERFORM his own beat in a
       ///   collective captive scene (opt-in; <see cref="CalradiaRemembers.Logic.Captivity.VoicedCaptiveAggressorPolicy" />).
       ///   Seeded from the <see cref="WitnessEntry" /> the scene already built for him -- his name, his relation
-      ///   to the lead, and his agenda/persona -- so he sounds like himself and not the chief. No Hero and no
-      ///   store: his lines are transient, attributed to him by name in the transcript
+      ///   to the lead, and its agenda/persona -- so it sounds like itself and not the chief. No Hero and no
+      ///   store: its lines are transient, attributed to it by name in the transcript
       ///   (<c>SessionHistoryComposer</c> claims nothing for an empty id) and never folded into the lead
-      ///   captor's record. Male by default, matching the "his own appetite" / "one of your men" framing the
-      ///   witness entries already carry.
+      ///   captor's record. The aggressor's SEX comes from the witness entry (<see cref="WitnessEntry.IsFemale" />),
+      ///   so a woman of the band is voiced as a woman; it defaults to male when the entry leaves it unset, which
+      ///   is how the game's own synthetic bandit/soldier witnesses are built today.
       /// </summary>
       internal static NpcProfile BuildAggressorWitnessProfile(WitnessEntry witness, bool captorIsBandit)
       {
+         bool isFemale = witness?.IsFemale ?? false;
          string persona = string.IsNullOrWhiteSpace(witness?.Persona)
             ? ""
             : witness.Persona.Trim();
+         // Sex-neutral manner text (the profile's IsFemale drives the prose's pronouns); the persona sharpens it.
          string baseManner = captorIsBandit
-            ? "One of the band, crowding in for his own pleasure -- lawless, rough, contemptuous of a captive's dignity."
-            : "One of the captor's men, acting on his lord's leave -- cold, hard, and used to taking what he is allowed.";
+            ? "One of the band, crowding in for their own pleasure -- lawless, rough, contemptuous of a captive's dignity."
+            : "One of the captor's own, acting on the captor's leave -- cold, hard, and used to taking what is allowed.";
          string key = string.IsNullOrWhiteSpace(witness?.Name)
             ? "unnamed"
             : witness.Name.Trim().Replace(' ', '_').ToLowerInvariant();
@@ -411,7 +414,7 @@ namespace CalradiaRemembers.Letters
             Name = string.IsNullOrWhiteSpace(witness?.Name)
                ? "One of them"
                : witness.Name,
-            IsFemale = false,
+            IsFemale = isFemale,
             Faction = captorIsBandit
                ? "Brigands"
                : "Soldiers",
@@ -423,7 +426,7 @@ namespace CalradiaRemembers.Letters
                ? baseManner
                : persona,
             Romantic = new RomanticProfile {
-               IsFemale = false,
+               IsFemale = isFemale,
                Orientation = SexualOrientation.Heterosexual,
                ArchetypeName = captorIsBandit
                   ? "Ruthless brigand"

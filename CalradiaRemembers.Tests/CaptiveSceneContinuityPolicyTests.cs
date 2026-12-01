@@ -29,17 +29,29 @@ namespace CalradiaRemembers.Tests
          CaptiveSceneContinuityPolicy.NoteFor(Facts(completedActs: 0)).Should().BeNull();
       }
 
-      // The bug itself: a second act re-strips an already-naked prisoner and acts as though nothing has happened.
-      // Pins that from the first repeat act the beat is told the prior state and told not to restart.
+      // The bug itself: a second act acts as though nothing has happened and restarts the approach. Pins that from
+      // the first repeat act the beat is told the scene is under way and told not to restart or reintroduce.
       [Test]
       public void GIVEN_a_repeat_act_WHEN_building_the_note_THEN_it_tells_the_beat_not_to_restart()
       {
          string note = CaptiveSceneContinuityPolicy.NoteFor(Facts(completedActs: 1));
 
          note.Should().NotBeNullOrEmpty();
-         note.Should().ContainEquivalentOf("already stripped");
-         note.Should().ContainEquivalentOf("do not undress them again");
+         note.Should().ContainEquivalentOf("an earlier act has already taken place");
+         note.Should().ContainEquivalentOf("restart the approach");
          note.Should().ContainEquivalentOf("continue from where the scene");
+      }
+
+      // Finding 2 (01/12/2026): the note must NOT assert a specific physical fact (a strip, a release) the scene may
+      // not have reached -- an act the model played as menace has no release, and asserting one would make the beat
+      // state something false (the never-lie rule). It states only that an earlier act happened.
+      [Test]
+      public void GIVEN_a_repeat_act_WHEN_building_the_note_THEN_it_asserts_no_specific_act_like_a_release()
+      {
+         string note = CaptiveSceneContinuityPolicy.NoteFor(Facts(completedActs: 1));
+
+         note.Should().NotContainEquivalentOf("release");
+         note.Should().NotContainEquivalentOf("stripped");
       }
 
       // A later act (third and beyond) is still a repeat: the note must keep firing, not just on the second act.
