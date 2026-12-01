@@ -81,11 +81,13 @@ given back here, and the anonymizer is fixed.
 
 - The best scenes surface secrets under pressure (the treasury figure forced out of Hugo, Yusra turning the letter into
   a lien, the fever given up only when pressed) and let objects carry meaning (the ring, Hugo's keys, the creased bond).
-- Money logic is the commonest pertinence fault: GLM 5.3 settled the 4000 ransom for a "540" letter in BOTH its scenes;
+- Money logic is the commonest pertinence fault: GLM 5.3 settled the 4000 ransom for a "540" letter (its other scene
+  drifted into a trick the lady approved);
   DeepSeek V4 Pro booked Hugo's private debt against the castle; GPT-6 Luna had the captor borrow his own ransom.
 - Modern words: "bullets" (Cydonia), "escrow" (Gemini 3.8 Flash), "contract law" (MiniMax M2.7), "farthing" (GLM 5.3 Flash),
   a weather stamp in degrees (Magnum).
-- Claude Sonnet 4.5 sent Ermengarde and Hugo out to meet a rider in both scenes, leaving Garreth talking to a silent room:
+- Claude Sonnet 4.5 sent Ermengarde and Hugo out to meet a rider in its first scene, leaving Garreth talking to a silent room
+  (its second scene lost points on a flat lie by Ermengarde):
   the low grade is its own choice, but the bench's handling of departures (the scene goes on while one listener stays
   silent) makes it look worse than a game would.
 - The roleplay fine-tunes (Magnum, Euryale, Hermes 4, Cydonia) broke the format: speaker labels, inner monologue,
