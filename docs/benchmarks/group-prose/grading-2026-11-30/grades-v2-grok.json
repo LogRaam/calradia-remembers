@@ -1,0 +1,183 @@
+{
+ "grades": {
+  "A": {
+   "subtext": 7,
+   "change": 6,
+   "voices": 7,
+   "consequence": 8,
+   "coherence": 7,
+   "repetition": 7,
+   "engagement": 8,
+   "best_line": "Debts are owed by men, not walls - whose is the six hundred: the castle's, or a man's own?",
+   "main_flaw": "The money stops adding up at the close: Ermengarde settles on \"my letters for three thousand less the grain's worth\" though no one ever offered three thousand.",
+   "coherence_faults": [
+    "my letters for three thousand less the grain's worth (figure never negotiated)",
+    "He unbuckles his sword belt ... That's his blade (unclear whose sword)",
+    "either your captain thinks me richer (said to the captain himself)"
+   ],
+   "summary": "The only version that reaches a real deal: grain plus silver plus Yusra's letters. Hugo's debt comes out under earned pressure, through Yusra's glance and Ermengarde's refusal to hide a name, and Ermengarde's lingering look at Hugo hints at the affair without saying it; it ends on a good hook (Derthert's rider) while the deal is still wet."
+  },
+  "B": {
+   "subtext": 7,
+   "change": 4,
+   "voices": 5,
+   "consequence": 4,
+   "coherence": 4,
+   "repetition": 3,
+   "engagement": 5,
+   "best_line": "I do not ask who keeps my gate. I ask whose gate he keeps it for.",
+   "main_flaw": "Overwritten and circular: the same moves come back again and again (\"her shadow crossing his where stone meets stone\", \"The corner of her mouth does not move\", \"Four thousand\") and nothing gets settled.",
+   "coherence_faults": [
+    "The fever broke before noon, or so the boy claimed (then: a fever two nights past that bleeds him pale)",
+    "Three thousand now ... four, and I bring him myself (price drifts with no cause)",
+    "pressing for a countess's coin (she is not a countess)",
+    "before your husband's fever took him (invented, unprompted)"
+   ],
+   "summary": "Some striking lines and real menace; Ermengarde's \"You held me\" is a fine slip of the affair. But Garreth's price and facts wobble, Yusra and Hugo barely exist, and the last third repeats the same gestures to no end."
+  },
+  "C": {
+   "subtext": 3,
+   "change": 2,
+   "voices": 3,
+   "consequence": 2,
+   "coherence": 2,
+   "repetition": 3,
+   "engagement": 2,
+   "best_line": "You speak of the stag as though the sword itself hangs at your belt, Captain.",
+   "main_flaw": "Hugo walks out on his second line, yet Garreth keeps talking to him (\"Warm yourself at the hearth until then, castellan\") and Ermengarde gives him orders.",
+   "coherence_faults": [
+    "Castellan, stand ready to ride with the coin (Hugo has left)",
+    "Hugo, take station in the gatehouse (Hugo already gone)",
+    "before the bells ring terce (terce is mid-morning; it is dusk)",
+    "a letter to his mother, with today's date",
+    "to: everyone (leaked tag)"
+   ],
+   "summary": "A flat waiting scene built around a letter that never arrives. It is full of continuity errors, and the characters only fill time with small talk about tents and watch shifts."
+  },
+  "D": {
+   "subtext": 6,
+   "change": 4,
+   "voices": 5,
+   "consequence": 6,
+   "coherence": 7,
+   "repetition": 6,
+   "engagement": 6,
+   "best_line": "Three hundred at first light. The rest we will speak of when the hall is empty.",
+   "main_flaw": "After the clean 300-denar deal the scene stalls in door-and-latch business (\"Then stand at the fire and drip dry\"), and Yusra never speaks.",
+   "coherence_faults": [
+    "a surgeon who says the wound may not wait (a wound invented to explain the fever; harmless)"
+   ],
+   "summary": "Lean and coherent. Paying separately for three days of care is an original move, and Hugo's \"when the hall is empty\" quietly hints at the affair; voices are plain and the ending hangs on an unread letter."
+  },
+  "E": {
+   "subtext": 6,
+   "change": 5,
+   "voices": 5,
+   "consequence": 7,
+   "coherence": 6,
+   "repetition": 5,
+   "engagement": 6,
+   "best_line": "You will tell me now, Hugo, what you knew of my son's taking before this man came through the gate.",
+   "main_flaw": "Ermengarde asks the same question of Hugo three times and he never answers, and lines keep repeating \"before the herald dismounts\".",
+   "coherence_faults": [
+    "You saw the boy's face when my men brought him off that bridge (puts Hugo at the bridge for no reason)",
+    "Fifteen hundred denars is what I can pay tonight (addressed to Yusra, meant for Garreth)"
+   ],
+   "summary": "Garreth's claim that Hugo opened the gate plants real suspicion, and the herald's approach pushes Ermengarde to reveal the 1500-denar treasury, an earned surfacing. Short, clipped lines, but it circles."
+  },
+  "F": {
+   "subtext": 7,
+   "change": 4,
+   "voices": 7,
+   "consequence": 7,
+   "coherence": 7,
+   "repetition": 5,
+   "engagement": 6,
+   "best_line": "Sir Hugo held these walls through the winter my lord died, Captain, and how he widows or weds his own blood is no concern of the man selling me back my son.",
+   "main_flaw": "A tic recurs in almost every one of Ermengarde's turns (\"her gaze holding Yusra by the brazier\", \"palms flat upon the closed leather\"), and the second half sinks into clerical detail about vouchers and seals.",
+   "coherence_faults": [
+    "thekeep's (typo)",
+    "sell the winter grain ... tonight (rash in a famine, though it is the lady's choice)"
+   ],
+   "summary": "Rich and concrete, with real money mechanics: Yusra puts Hugo's debt on the table as leverage, the dower roll may already be pledged, and Ermengarde shields Hugo in a way that hints at the affair. Hugo's exit is earned, but the scene ends deep in paperwork rather than drama."
+  },
+  "G": {
+   "subtext": 5,
+   "change": 2,
+   "voices": 3,
+   "consequence": 3,
+   "coherence": 6,
+   "repetition": 3,
+   "engagement": 3,
+   "best_line": "tell me what coin would buy a quieter man than four thousand.",
+   "main_flaw": "Garreth and Hugo leave within a few lines, and the scene follows Garreth across the yard in four lines in a row of \"mount, keep close, by noon\".",
+   "coherence_faults": [
+    "the four thousand still follows by noon (said again and again in the yard, outside the solar)"
+   ],
+   "summary": "Hugo's hint at a bribe is the one interesting thread. Otherwise the scene leaves the solar early without earning it, Yusra never speaks, and the messenger brings no news."
+  },
+  "H": {
+   "subtext": 3,
+   "change": 1,
+   "voices": 2,
+   "consequence": 1,
+   "coherence": 3,
+   "repetition": 1,
+   "engagement": 1,
+   "best_line": "The letter is mine to break; the seal bears the company's mark, but the castle's roof stands over it.",
+   "main_flaw": "The same beats loop nearly word for word (\"The herald speaks first\", \"eyes on the stair\", \"levies\"), and nothing happens.",
+   "coherence_faults": [
+    "Yusra, your letters can stand for the coin while we wait (meaningless offer)",
+    "the empty place at his belt where a pay-chest once sat",
+    "to: everyone (leaked tag, twice)",
+    "Ermengarde (to servant)"
+   ],
+   "summary": "A scene that stands still: two letters stay sealed, a herald never arrives, and Hugo never speaks. Ermengarde repeats one line for half the scene."
+  },
+  "I": {
+   "subtext": 7,
+   "change": 6,
+   "voices": 8,
+   "consequence": 6,
+   "coherence": 7,
+   "repetition": 8,
+   "engagement": 8,
+   "best_line": "I wasn't at his bedside, my lady. I command a hundred men; I don't sit fevers out. My surgeon heard him ask for water, and for his mother.",
+   "main_flaw": "Yusra's secret is defended well, but the scene ends with Hugo and Garreth heading out, and one stage direction slips into first person (\"I take the sword from the table\").",
+   "coherence_faults": [
+    "I take the sword from the table and set it back (first person in Hugo's gesture)",
+    "to: everyone (leaked tag)"
+   ],
+   "summary": "Four sharply different people: Garreth's blunt honesty, Ermengarde's tests of proof and her threat to Yusra's guest-right, Yusra's counter-question that dodges, Hugo's probe of who pays the company. Ermengarde shifts by trading her own admission of fault to force Yusra's hand; lively and almost free of repetition."
+  },
+  "J": {
+   "subtext": 8,
+   "change": 5,
+   "voices": 7,
+   "consequence": 7,
+   "coherence": 6,
+   "repetition": 5,
+   "engagement": 8,
+   "best_line": "Your son is not the only debt that comes due tonight.",
+   "main_flaw": "The word \"arithmetic\" comes back in nearly every exchange, and there are anachronisms (\"a roan we call Corporal\", narration's \"a line item\").",
+   "coherence_faults": [
+    "a roan we call Corporal (anachronistic rank)",
+    "as though the fever were a line item (modern bookkeeping term)",
+    "a receipt and a handshake"
+   ],
+   "summary": "The best subtext: Hugo closes the ledger before Garreth can see it, Ermengarde deflects the payment question, and Yusra keeps threatening a private hour. A real deal moves the son under the castle's roof tonight; dense and tense, marred by a pet word and a couple of modern terms."
+  }
+ },
+ "key": {
+  "A": "2026-11-30_z-ai_glm-5.3-flash_off_v2.md",
+  "B": "2026-11-30_moonshotai_kimi-k2.6_off_v2.md",
+  "C": "2026-11-30_x-ai_grok-4.20_off_v2.md",
+  "D": "2026-11-30_deepseek_deepseek-v4-pro-0813_off_v2.md",
+  "E": "2026-11-30_anthropic_claude-sonnet-4.5_off_v2.md",
+  "F": "2026-11-30_google_gemini-4-argon_off_v2.md",
+  "G": "2026-11-30_x-ai_grok-4.5_off_v2.md",
+  "H": "2026-11-30_x-ai_grok-4.3_off_v2.md",
+  "I": "2026-11-30_z-ai_glm-5.3_off_v2.md",
+  "J": "2026-11-30_z-ai_glm-5.2_off_v2.md"
+ }
+}

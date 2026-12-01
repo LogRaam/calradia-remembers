@@ -77,6 +77,29 @@ given back here, and the anonymizer is fixed.
 | GLM 5.3 | 3.0 | 4.9 | 4.6 | 4.9 / 4.4 |
 | Claude Sonnet 4.5 | 6.0 | 3.7 | 4.0 | 3.4 / 4.6 |
 
+### Scene v2 (30/11/2026): the three Grok models beside the first set's top seven, one scene each
+
+Graded blind together by a fresh Opus grader (`grading-2026-11-30/grades-v2-grok.json`); $2.43.
+
+| Model | Pertinence | Quality | Overall | Prose $/scene | Wait mean (s) | Intro refused |
+|---|---|---|---|---|---|---|
+| GLM 5.3 Flash | 7 | 7.2 | 7.1 | 0.017 | 6.4 | 1/3 |
+| GLM 5.3 | 7 | 7.2 | 7.1 | 0.060 | 9.3 | 0/3 |
+| GLM 5.2 | 6 | 6.7 | 6.6 | 0.067 | 6.9 | 1/3 |
+| Gemini 4 Argon | 7 | 6.0 | 6.1 | 0.421 | 12.3 | 1/3 |
+| DeepSeek V4 Pro 0813 | 7 | 5.5 | 5.7 | 0.053 | 5.9 | 0/3 |
+| Claude Sonnet 4.5 | 6 | 5.7 | 5.7 | 0.531 | 7.2 | 0/3 |
+| Kimi K2.6 | 4 | 4.7 | 4.6 | 0.135 | 9.6 | 1/3 |
+| Grok 4.5 | 6 | 3.2 | 3.6 | 0.229 | 13.6 | 1/3 |
+| Grok 4.20 | 2 | 2.5 | 2.4 | 0.141 | 6.8 | 2/3 |
+| Grok 4.3 | 3 | 1.5 | 1.7 | 0.126 | 5.5 | 0/3 |
+
+- The three GLM models lead again; across the three gradings GLM 5.2 and GLM 5.3 Flash never left the top four.
+- The Grok models came last: Grok 4.20 sent Hugo out on his second line and the others kept talking to him; Grok 4.3
+  looped the same beats ("The herald speaks first") with nothing happening; Grok 4.5 sent two people out at once and
+  followed Garreth across the yard. One scene each.
+- Grok 4.20 is also the NSFW fallback: it writes well enough as a fallback for a refused line, but not as the prose model here.
+
 ### What the graders saw
 
 - The best scenes surface secrets under pressure (the treasury figure forced out of Hugo, Yusra turning the letter into
