@@ -1,0 +1,95 @@
+// Code written by Gabriel Mailhot, 01/12/2026.
+// WHY: Gabriel 01/12/2026, reading the collective captive bench: a scene "aurait du se terminer au beat 8 [...] le
+// meilleur moment pour fermer la scene", and he asked for a mechanism that DETECTS the best moment to close. Today
+// the director drains its queue blindly: every present man takes his act before the scene concludes, so a scene can
+// overrun the natural close. This policy is the pure half of a "scene-close judge": after an act's climax, a cheap
+// model reads the scene and says CONCLUDE or who should act NEXT; this policy VALIDATES that free-text answer against
+// what is actually possible (the hard-act cap, the captors still unserved) so the model can never conclude a capped
+// scene by accident, invent an actor, or (on a garbage reply) gut the collective scene. The LLM call lives in the
+// caller (the bench prototype, later the director); only this decision is pure and unit-tested.
+
+#region
+
+using System.Collections.Generic;
+using System.Linq;
+
+#endregion
+
+namespace CalradiaRemembers.Logic.Captivity
+{
+   /// <summary>What the caller knows when it asks the judge whether to close a captive scene after a climax.</summary>
+   public sealed class SceneCloseFacts
+   {
+      /// <summary>The opt-in switch is on. False: the judge is not consulted and the scene proceeds as today.</summary>
+      public bool FeatureEnabled { get; init; }
+
+      /// <summary>Acts fully finished so far (each ends on a climax). The lead's opening act done is 1.</summary>
+      public int CompletedActs { get; init; }
+
+      /// <summary>The director's hard cap on acts. At or past it the scene MUST conclude, whatever the judge says.</summary>
+      public int MaxActs { get; init; }
+
+      /// <summary>The captors present who have NOT yet had their act, by name; the only ones the judge may pick next.</summary>
+      public IReadOnlyList<string> UnservedCaptors { get; init; }
+
+      /// <summary>The judge model's raw reply (expected "CONCLUDE" or "NEXT: &lt;name&gt;").</summary>
+      public string JudgeReply { get; init; }
+   }
+
+   /// <summary>Whether the scene closes now, or continues with another captor.</summary>
+   public enum SceneCloseAction
+   {
+      /// <summary>Continue the scene (bring in <see cref="SceneCloseDecision.NextCaptor" /> if named, else the director's own next).</summary>
+      Continue,
+
+      /// <summary>Wind the scene down now: this climax was a good close, skip any still-queued acts.</summary>
+      Conclude
+   }
+
+   /// <summary>The resolved close decision.</summary>
+   public sealed class SceneCloseDecision
+   {
+      /// <summary>Conclude now, or continue.</summary>
+      public SceneCloseAction Action { get; init; }
+
+      /// <summary>On Continue, the captor the judge chose to act next (one of the unserved), or "" for the director's own order.</summary>
+      public string NextCaptor { get; init; } = "";
+   }
+
+   /// <summary>Validates a scene-close judge's answer against what is actually possible (see the file header for WHY).</summary>
+   public static class SceneCloseJudgePolicy
+   {
+      private static readonly string[] ConcludeWords = {"conclude", "end", "stop", "done", "enough", "close", "finish"};
+
+      /// <summary>
+      ///   Resolves the judge's free-text answer. The hard cap and an empty roster force Conclude; a named, unserved
+      ///   captor is honoured; an explicit conclude word concludes; anything else (garbage, empty, an error) leaves
+      ///   the scene to CONTINUE as it would today, so a bad judge reply never cuts a scene short by accident.
+      /// </summary>
+      public static SceneCloseDecision Resolve(SceneCloseFacts facts)
+      {
+         if (facts == null || !facts.FeatureEnabled) return Continue("");
+
+         if (facts.CompletedActs >= facts.MaxActs) return Conclude();
+
+         List<string> unserved = (facts.UnservedCaptors ?? new List<string>())
+                                 .Where(n => !string.IsNullOrWhiteSpace(n)).ToList();
+         if (unserved.Count == 0) return Conclude();
+
+         string reply = (facts.JudgeReply ?? "").Trim();
+         string lower = reply.ToLowerInvariant();
+
+         // A named, still-unserved captor the judge chose: honour it (the judge may continue with another NPC).
+         string chosen = unserved.FirstOrDefault(n => lower.Contains(n.ToLowerInvariant()));
+         if (chosen != null) return Continue(chosen);
+
+         // No captor named: an explicit conclude word closes; anything else leaves the scene to proceed as today.
+         if (ConcludeWords.Any(w => lower.Contains(w))) return Conclude();
+
+         return Continue("");
+      }
+
+      private static SceneCloseDecision Conclude() => new() {Action = SceneCloseAction.Conclude};
+      private static SceneCloseDecision Continue(string next) => new() {Action = SceneCloseAction.Continue, NextCaptor = next};
+   }
+}

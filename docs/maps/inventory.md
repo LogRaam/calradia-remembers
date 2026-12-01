@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 707 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1872 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1876 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 308 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2010,7 +2010,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SkirmishMemoryText` | public static class | Pure: the folded "small fights" memory a companion keeps of the skirmishes shared with the player. |
 | `TalliedFoe` | public class | One foe a hero put out of the fight, with the campaign's verdict on them afterwards. |
 
-### CalradiaRemembers.Logic.Captivity (42)
+### CalradiaRemembers.Logic.Captivity (46)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2054,6 +2054,10 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `RansomOfferFacts` | public class | Who holds the player when the game is about to offer a ransom. |
 | `ReprieveWay` | public enum | How a condemned lord was spared. |
 | `SceneArc` | public enum | Which named dramatic arc the lead captor's opening act follows this scene: NOT just varied content, but a varied STRUCTURE, so the same captor does not run the identical pacing every time (replayability). |
+| `SceneCloseAction` | public enum | Whether the scene closes now, or continues with another captor. |
+| `SceneCloseDecision` | public class | The resolved close decision. |
+| `SceneCloseFacts` | public class | What the caller knows when it asks the judge whether to close a captive scene after a climax. |
+| `SceneCloseJudgePolicy` | public static class | Validates a scene-close judge's answer against what is actually possible (see the file header for WHY). |
 | `VoicedCaptiveAggressorFacts` | public class | The facts of a captive beat that decide whether a secondary aggressor voices it himself. |
 | `VoicedCaptiveAggressorPolicy` | public static class | Decides, for one captive beat, whether a stepped-up secondary aggressor PERFORMS it in his own voice instead of the lead captor narrating him. |
 

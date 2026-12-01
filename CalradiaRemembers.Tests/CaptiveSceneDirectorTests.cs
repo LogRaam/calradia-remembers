@@ -353,6 +353,37 @@ namespace CalradiaRemembers.Tests
       #region private
 
       /// <summary>Walks the four beats of the lead's opening act and then triggers the next-act decision.</summary>
+      // Scene-close judge lever (Gabriel 01/12/2026): a collective scene normally drains its queue -- every present
+      // captor acts before Conclude. ConcludeAfterClimax lets a judge end the scene at a climax it reads as the best
+      // close, skipping the still-queued men, so the scene can end "at beat 8" instead of dragging to the last man.
+      // The hard cap and the Aftermath come-down beat are preserved, so the close is a proper wind-down, not a cut.
+      [Test]
+      public void GIVEN_a_climax_with_men_still_queued_WHEN_ConcludeAfterClimax_THEN_it_winds_down_and_skips_them()
+      {
+         // Control: left to the director, the lead's climax is followed by a queued captor's turn, not a conclusion.
+         var control = new CaptiveSceneDirector(true, 2, StubRandomSource.AlwaysLow, false, CaptiveSceneIntent.Interrogation);
+         control.AdvanceStory(); // Initiate
+         control.AdvanceStory(); // Intensify
+         control.AdvanceStory(); // Climax
+         control.CurrentStage.Should().Be(CaptiveSceneStage.Climax);
+         control.AdvanceStory(); // the director continues with a queued captor
+         control.IsConcluding.Should().BeFalse();
+
+         // The judge says this climax is the close: wind down now; the queued men do not act.
+         var judged = new CaptiveSceneDirector(true, 2, StubRandomSource.AlwaysLow, false, CaptiveSceneIntent.Interrogation);
+         judged.AdvanceStory();
+         judged.AdvanceStory();
+         judged.AdvanceStory();
+         judged.CurrentStage.Should().Be(CaptiveSceneStage.Climax);
+
+         judged.ConcludeAfterClimax();
+
+         judged.CurrentStage.Should().Be(CaptiveSceneStage.Aftermath); // a real come-down beat, not a cut
+         judged.CurrentAggressor.Should().Be(CaptiveAggressorKind.Lead);
+         judged.AdvanceStory();
+         judged.IsConcluding.Should().BeTrue();
+      }
+
       private static void AdvancePastLeadArc(CaptiveSceneDirector director)
       {
          director.AdvanceStory(); // Initiate

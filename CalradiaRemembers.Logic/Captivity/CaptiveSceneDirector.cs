@@ -111,6 +111,20 @@ namespace CalradiaRemembers.Logic.Captivity
          ReactToIntervention = true;
       }
 
+      /// <summary>
+      ///   The scene-close judge decided this climax is a good place to end: wind the scene DOWN now, skipping any
+      ///   acts still queued (the remaining men do not act). The scene moves to its single Aftermath come-down beat;
+      ///   the next <see cref="AdvanceStory" /> then reaches Conclude, exactly as a natural wind-down would. A no-op
+      ///   once already winding down. This is the lever that lets a judge close at the best moment instead of the
+      ///   director draining its queue blindly (<see cref="SceneCloseJudgePolicy" />).
+      /// </summary>
+      public void ConcludeAfterClimax()
+      {
+         if (CurrentStage == CaptiveSceneStage.Aftermath || CurrentStage == CaptiveSceneStage.Conclude) return;
+
+         SetConclude();
+      }
+
       #region private
 
       // The lead's opening act only (the sole act that carries an Intro, and, for SlowBurn, a

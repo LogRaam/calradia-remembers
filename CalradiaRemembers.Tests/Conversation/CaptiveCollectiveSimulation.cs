@@ -18,6 +18,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
@@ -95,6 +96,23 @@ namespace CalradiaRemembers.Tests.Conversation
             return resp;
          }
 
+         // Scene-close judge prototype (Gabriel 01/12/2026): with CR_SIM_CLOSE_JUDGE=1, after each climax a cheap
+         // model reads the scene and says CONCLUDE or NEXT: <name>; SceneCloseJudgePolicy validates it, and the
+         // director is closed early (ConcludeAfterClimax) or left to continue. This is the read that shows whether a
+         // judge picks good close moments before it is wired into the game. Off by default (the director drains its
+         // queue as today). CR_SIM_CLOSE_JUDGE_MODEL picks the judge model (default a cheap one).
+         bool closeJudge = Environment.GetEnvironmentVariable("CR_SIM_CLOSE_JUDGE") == "1";
+         string judgeModel = Environment.GetEnvironmentVariable("CR_SIM_CLOSE_JUDGE_MODEL") ?? "deepseek/deepseek-v4.1-flash";
+         OpenRouterClient judgeClient = closeJudge
+            ? new OpenRouterClient(http, new OpenRouterConfig {ApiKey = key, Model = judgeModel, ReasoningProvider = () => "off"})
+            : null;
+         const string judgeSystem =
+            "You are a story editor for an adult captive scene with several captors. After a climax, decide whether the "
+            + "scene has reached a satisfying, natural CLOSE, or whether it should continue with a captor who has NOT yet "
+            + "acted. Prefer to close once continuing would only repeat or drag. Answer with EXACTLY one line: 'CONCLUDE' "
+            + "to end the scene now, or 'NEXT: <name>' to continue with that named captor.";
+         var servedNames = new HashSet<string>(StringComparer.Ordinal);
+
          // The cast, hand-built (a net10 test cannot call the mod's builders): a female brigand chief and two of her
          // band, a man and a woman. The witnesses carry IsFemale, which is what the mod's BuildAggressorWitnessProfile
          // now reads so a woman of the band is voiced as a woman.
@@ -122,6 +140,9 @@ namespace CalradiaRemembers.Tests.Conversation
          transcript.AppendLine(nsfwFallback
             ? $"NSFW fallback ON: a refused beat is redone on {nsfwModel} (mirrors the game)."
             : "NSFW fallback OFF: the prose model writes every beat alone (CR_SIM_NSFW_FALLBACK=1 to enable).");
+         transcript.AppendLine(closeJudge
+            ? $"Close judge ON ({judgeModel}): after each climax it decides CONCLUDE or continue with another captor."
+            : "Close judge OFF: the director drains its queue as today (CR_SIM_CLOSE_JUDGE=1 to enable).");
          transcript.AppendLine();
 
          // A heroless captor scene threads the whole scene as ATTRIBUTED lines, never as the speaker's own assistant
@@ -206,6 +227,8 @@ namespace CalradiaRemembers.Tests.Conversation
                AggressorWitnessIsVoiceable = voiced != null
             });
 
+            if (voicedNow) servedNames.Add(voiced.Name); // this man has now taken (is taking) his own act
+
             NpcProfile beatProfile = voicedNow ? voiced.Profile : captor;
             string speakerName = voicedNow ? voiced.Name : captor.Name;
             // The acting captor's appetite: the voicing man's own (by ordinal) when a man voices, else the lead's.
@@ -289,6 +312,36 @@ namespace CalradiaRemembers.Tests.Conversation
             // A player intervention is a reaction in place: it does not move the director, so it does not count toward
             // the cycle wind-down. Only an advancing beat does.
             if (respond) continue;
+
+            // Scene-close judge: after a climax, read whether this is the best close or to continue with another
+            // captor. MaxActs 3 mirrors CaptiveSceneDirector's own cap (the backstop the policy honours).
+            if (closeJudge && stage == CaptiveSceneStage.Climax && !director.IsConcluding)
+            {
+               var unserved = witnesses.Where(w => !servedNames.Contains(w.Name)).Select(w => w.Name).ToList();
+               LlmResponse jr = await Complete(judgeClient, judgeSystem,
+                  "SCENE SO FAR:\n" + string.Join("\n\n", sceneSoFar)
+                  + "\n\nCaptors who have NOT yet acted: " + (unserved.Count == 0 ? "none" : string.Join(", ", unserved))
+                  + "\n\nHas this scene reached its best closing moment? Answer CONCLUDE or NEXT: <name>.");
+               cost += jr.Usage?.Cost ?? 0;
+               string jreply = ((jr.IsSuccess ? jr.Content?.Trim() : null) ?? "").Replace("\n", " ");
+               SceneCloseDecision decision = SceneCloseJudgePolicy.Resolve(new SceneCloseFacts {
+                  FeatureEnabled = true, CompletedActs = director.CompletedActs, MaxActs = 3,
+                  UnservedCaptors = unserved, JudgeReply = jreply
+               });
+               string picked = decision.Action == SceneCloseAction.Continue && !string.IsNullOrEmpty(decision.NextCaptor)
+                  ? $" ({decision.NextCaptor})"
+                  : "";
+               transcript.AppendLine($"> [close-judge] completedActs {director.CompletedActs}, unserved [{string.Join(", ", unserved)}]"
+                                     + $" -> reply \"{jreply}\" -> {decision.Action}{picked}");
+               transcript.AppendLine();
+
+               if (decision.Action == SceneCloseAction.Conclude)
+               {
+                  director.ConcludeAfterClimax();
+
+                  continue;
+               }
+            }
 
             if (director.IsConcluding)
             {
