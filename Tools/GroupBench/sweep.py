@@ -38,6 +38,9 @@ def run(model: str, reasoning: str) -> dict:
     # refusal ruins every later run as well, so it stops the sweep and the transcript is not kept.
     if re.search(r"HTTP 40[123]\b", text):
         return {"error": "the API key was refused (HTTP 401/402/403: key limit, credits or key)", "fatal": True}
+    # A model OpenRouter no longer serves answers 404 and the NSFW fallback writes the whole scene (Euryale, 01/12/2026): not its scene.
+    if "no longer available on OpenRouter" in text:
+        return {"error": f"{model} is no longer served by OpenRouter (HTTP 404); the scene was the fallback's"}
     h = HEADER.search(text)
     if not h:
         return {"error": "header not read: " + text[:300]}

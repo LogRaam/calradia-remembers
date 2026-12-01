@@ -36,7 +36,10 @@ def main() -> None:
     order = sources[:]
     random.SystemRandom().shuffle(order)
     key = {}
-    for letter, src in zip(string.ascii_uppercase, order):
+    # A to Z, then AA, AB...: zip over the 26 letters alone silently dropped the 27th version (01/12/2026, the full bench with Dumas).
+    labels = list(string.ascii_uppercase) + [x + y for x in string.ascii_uppercase for y in string.ascii_uppercase]
+    assert len(order) <= len(labels)
+    for letter, src in zip(labels, order):
         with open(src, encoding="utf-8") as f:
             text = f.read()
         with open(os.path.join(out, f"{letter}.md"), "w", encoding="utf-8", newline="\n") as f:
