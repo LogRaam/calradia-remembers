@@ -1,0 +1,113 @@
+<title>Group PROSE bench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work
+   IDEA a planning office's ruled league table, verdict in the margin
+   PICTURE overall score per model as ruled HTML bars, price dot beside
+   COLOUR stone ground, black ink, brick accent for the pick, white panels; night #171513
+   TYPE Schibsted Grotesk 700 + Schibsted Grotesk
+   LAYOUT laptop: finding + key figures across the top, the bar table full width under it; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#eeeae4);--soft:light-dark(#5c5750,#a8a198);--rule:light-dark(#c9c4bc,#3a3632);--panel:light-dark(#ffffff,#211e1b);--brick:light-dark(#c8371e,#ff6a4d);--bar:light-dark(#3d3a36,#8d877f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:700;max-width:22ch}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 14px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.figs div{background:var(--panel);padding:14px 16px}
+.figs b{display:block;font-size:30px;line-height:1.1;white-space:nowrap}
+.figs span{font-size:13px;color:var(--soft)}
+.pick b{color:var(--brick)}
+.board{background:var(--panel);border:1px solid var(--rule);margin-top:28px}
+.row{display:grid;grid-template-columns:2.2em minmax(9em,15em) minmax(0,1fr) 4.2em 4.6em 4.2em;gap:12px;align-items:center;padding:7px 14px;border-top:1px solid var(--rule)}
+.row.head{border-top:0;font-size:13px;color:var(--soft);padding-block:10px}
+.row .n{color:var(--soft);font-variant-numeric:tabular-nums;font-size:14px}
+.row .m{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.track{height:14px;background:color-mix(in srgb,var(--rule) 45%,transparent);position:relative}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--bar)}
+.row.lead .fill{background:var(--brick)}
+.row.lead .m{color:var(--brick)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+ul{padding-left:20px;margin:0}
+li{margin-bottom:8px}
+.msg{background:var(--panel);border:1px solid var(--rule);margin-bottom:18px}
+.msg header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--rule);font-weight:600}
+.msg button{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.msg button:hover{background:var(--ink);color:var(--bg)}
+.msg pre{margin:0;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,Consolas,monospace;max-height:340px;overflow:auto}
+@media(max-width:860px){.top,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:1.6em minmax(0,1fr) 3.4em 3.8em;gap:8px;padding:8px 10px}.row .track,.row .w{display:none}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>GLM 5.2 writes the best group scene for the money</h1>
+      <p class="lede">24 PROSE models played the same four-person scene in Dramaturge mode, ten beats, graded blind by Claude Opus. GLM 5.2 came first in the first grading and tied Gemini 4 Argon in the second, at a fifth of Argon's price.</p>
+    </div>
+    <div class="figs">
+      <div class="pick"><b>7.4</b><span>GLM 5.2 overall, first grading</span></div>
+      <div><b>$0.08</b><span>GLM 5.2 prose per scene</span></div>
+      <div><b>$0.015</b><span>GLM 5.3 Flash, the cheap pick (6.9)</span></div>
+      <div><b>$6.70</b><span>whole bench, 32 scenes</span></div>
+    </div>
+  </div>
+
+  <div class="board" role="table" aria-label="Overall score per model">
+    <div class="row head" role="row"><span>#</span><span>Model</span><span class="w">Overall (0 to 10)</span><span class="num">Overall</span><span class="num">$/scene</span><span class="num">Wait s</span></div>
+    <div id="rows"></div>
+  </div>
+  <p class="note">Overall = (6 x Quality + Pertinence) / 7. Pertinence = coherence; Quality = mean of subtext, change, voices, consequence, repetition, engagement. $/scene = the prose model's own cost for a ten-beat scene. Wait = seconds before each NPC line. One scene per model in this grading.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div>
+    <h2>Two scenes each: Argon and GLM 5.2 hold the top</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th class="r">Pert.</th><th class="r">Quality</th><th class="r">Overall</th></tr></thead>
+      <tbody id="two"></tbody>
+    </table></div>
+    <p class="note">A second, fresh grader read the top five and the two broken scenes, two scenes each, side by side. Grades compare only within one grading.</p>
+  </div>
+  <div>
+    <h2>What separated them</h2>
+    <ul>
+      <li>The best scenes force secrets out under pressure and let objects carry meaning: the treasury figure dragged out of Hugo, the creased bond, Hugo's keys.</li>
+      <li>Money logic is the commonest slip: GLM 5.3 settled a 4000 ransom for a "540" letter.</li>
+      <li>Claude Sonnet 4.5 sent two NPCs out in one scene and left the captain talking alone; Kimi K2.6 emptied its scene at beat 5.</li>
+      <li>The roleplay fine-tunes (Magnum, Euryale, Hermes 4, Cydonia) broke the format: speaker labels, inner monologue, repeated lines, modern words.</li>
+      <li>Limits: one scene in the test simulator, not the game; 17 of the 24 models played it once.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>The Discord post, ready to paste</h2>
+  <div id="msgs"></div>
+</div></section>
+
+<script>
+{
+const rows=[["GLM 5.2", 8, 7.3, 7.4, 0.082, 6.3], ["Gemini 4 Argon", 7, 7.3, 7.3, 0.377, 10.3], ["DeepSeek V4 Pro 0813", 6, 7.3, 7.1, 0.068, 6.7], ["GLM 5.3 Flash", 6, 7.0, 6.9, 0.015, 7.8], ["GLM 5.3", 5, 7.2, 6.9, 0.071, 7.8], ["Kimi K2.6", 7, 6.5, 6.6, 0.044, 11.6], ["DeepSeek V4.1 Flash 1017", 6, 6.3, 6.3, 0.015, 6.7], ["MiniMax M3", 4, 6.5, 6.1, 0.041, 6.0], ["DeepSeek V4.1 Flash (reference)", 8, 5.7, 6.0, 0.017, 5.4], ["Gemini 3.8 Flash", 6, 6.0, 6.0, 0.093, 8.7], ["MiMo V2.6 Pro", 4, 6.2, 5.9, 0.048, 7.2], ["Kimi K3", 5, 6.0, 5.9, 0.433, 7.0], ["MiMo V2.6 Flash", 5, 5.7, 5.6, 0.015, 6.7], ["Claude Haiku 5.5", 7, 5.2, 5.4, 0.023, 5.9], ["MiniMax M2.7", 4, 5.0, 4.9, 0.117, 7.4], ["MiniMax M3.1 Flash", 4, 4.8, 4.7, 0.019, 6.8], ["Hy4 Flash", 5, 4.5, 4.6, 0.01, 9.4], ["Gemini 3 Flash Preview", 5, 4.3, 4.4, 0.079, 6.9], ["Hy4", 5, 4.0, 4.1, 0.107, 7.4], ["GPT-6 Luna", 3, 3.3, 3.3, 0.017, 5.0], ["Claude Sonnet 4.5", 6, 2.8, 3.3, 0.256, 5.3], ["Cydonia 24B v4.1", 2, 3.2, 3.0, 0.033, 7.5], ["Hermes 4 405B", 3, 2.0, 2.1, 0.086, 6.4], ["Euryale 70B", 1, 2.2, 2.0, 0.1, 10.9], ["Magnum v4 72B", 0, 1.0, 0.9, 0.75, 34.9]];
+const two=[["Gemini 4 Argon",7.0,6.7,6.7],["GLM 5.2",7.5,6.5,6.6],["DeepSeek V4 Pro 0813",4.5,6.1,5.9],["GLM 5.3 Flash",6.0,5.4,5.5],["Kimi K2.6",5.0,4.6,4.6],["GLM 5.3",3.0,4.9,4.6],["Claude Sonnet 4.5",6.0,3.7,4.0]];
+const msgs=["**PROSE model bench: a four-person group scene in Dramaturge mode** (30/11/2026)\n\nWhich model writes the best group scene? I ran 24 prose models through the same scene: the player and three NPCs, ten beats.\n\n**The scene, \"The ransom table\":** a mercenary captain (the player's character, played by the model too) brings the ransom terms for a young lord to his mother, Lady Ermengarde. Her castellan Sir Hugo and an Aserai moneylender, Yusra, are in the room. Each NPC has game traits, dated memories, shared history and secrets: an empty treasury, an offer from a rival count, a debt, a hidden love affair. The game's own composer writes each NPC's opening and proposes events; after that nothing is scripted.\n\n**Fixed for everyone:** floor judge, inner lives, scene keeper and action interpreter on DeepSeek V4.1 Flash; NSFW fallback on Grok 4.20; the dramaturge runs on the prose model under test. Reasoning off for all.\n\n**Scored** blind (model names stripped) by Claude Opus on 7 criteria: subtext, change, voices, consequence, coherence, repetition, engagement.\n**Pertinence** = coherence. **Quality** = the mean of the other six.", "**Results** (first grading, one scene each; prose $ per ten-beat scene; wait = seconds before each NPC line)\n```\n#  Model                  Pert Qual  $/scene  Wait\n1  GLM 5.2                  8  7.3   0.082    6.3\n2  Gemini 4 Argon           7  7.3   0.377   10.3\n3  DeepSeek V4 Pro 0813     6  7.3   0.068    6.7\n4  GLM 5.3 Flash            6  7.0   0.015    7.8\n5  GLM 5.3                  5  7.2   0.071    7.8\n6  Kimi K2.6                7  6.5   0.044   11.6\n7  DeepSeek V4.1 Flash 1017 6  6.3   0.015    6.7\n8  MiniMax M3               4  6.5   0.041    6.0\n9  Gemini 3.8 Flash         6  6.0   0.093    8.7\n10 MiMo V2.6 Pro            4  6.2   0.048    7.2\n11 Kimi K3                  5  6.0   0.433    7.0\n12 MiMo V2.6 Flash          5  5.7   0.015    6.7\n13 Claude Haiku 5.5         7  5.2   0.023    5.9\n14 MiniMax M2.7             4  5.0   0.117    7.4\n15 MiniMax M3.1 Flash       4  4.8   0.019    6.8\n16 Hy4 Flash                5  4.5   0.010    9.4\n17 Gemini 3 Flash Preview   5  4.3   0.079    6.9\n18 Hy4                      5  4.0   0.107    7.4\n19 GPT-6 Luna               3  3.3   0.017    5.0\n20 Claude Sonnet 4.5        6  2.8   0.256    5.3\n21 Cydonia 24B v4.1         2  3.2   0.033    7.5\n22 Hermes 4 405B            3  2.0   0.086    6.4\n23 Euryale 70B              1  2.2   0.100   10.9\n24 Magnum v4 72B            0  1.0   0.750   34.9\n```\nThe top five and two broken scenes got a second scene each. On two scenes: Gemini 4 Argon 6.7 and GLM 5.2 6.6 overall, then DeepSeek V4 Pro 5.9, GLM 5.3 Flash 5.5.", "**What it means**\n- **GLM 5.2 is the pick:** first in the first grading and tied with Gemini 4 Argon in the second, at a fifth of Argon's price, and faster.\n- **Cheap and good: GLM 5.3 Flash and DeepSeek V4.1 Flash 1017**, about $0.015 a scene.\n- **Gemini 4 Argon** writes as well as GLM 5.2, but costs about 5x more and is slower.\n- **GLM 5.3 lost the thread.** In one scene a 4000 ransom was settled for a \"540\" letter; in the other the deal drifted into a trick the lady approved at her own gate.\n- **Claude Sonnet 4.5** sent two NPCs out of the room in its first scene and left the captain talking alone; in its second, Ermengarde told a flat lie. **Kimi K2.6** emptied its scene too.\n- **The roleplay fine-tunes (Magnum, Euryale, Hermes 4, Cydonia) broke the format.** They mixed up speaker labels, wrote inner monologue, repeated lines and dropped in modern words like \"bullets\" and \"degrees\".\n\n**Limits:** this is one scene in the test simulator, not the game, and 17 of the 24 models played it only once. Grades only compare within one grading. Treat this as a guide, not a verdict. The bench cost about $6.70."];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("rows").innerHTML=rows.map((r,i)=>`<div class="row${r[0]==="GLM 5.2"?" lead":""}" role="row"><span class="n">${i+1}</span><span class="m">${esc(r[0])}</span><span class="track w"><span class="fill" style="width:${r[3]*10}%"></span></span><span class="num">${r[3].toFixed(1)}</span><span class="num">${r[4].toFixed(3)}</span><span class="num">${r[5].toFixed(1)}</span></div>`).join("");
+document.getElementById("two").innerHTML=two.map(r=>`<tr><td>${esc(r[0])}</td><td class="r">${r[1].toFixed(1)}</td><td class="r">${r[2].toFixed(1)}</td><td class="r">${r[3].toFixed(1)}</td></tr>`).join("");
+document.getElementById("msgs").innerHTML=msgs.map((m,i)=>`<div class="msg"><header><span>Message ${i+1} of ${msgs.length} (${m.length} characters)</span><button type="button" data-i="${i}">Copy</button></header><pre>${esc(m)}</pre></div>`).join("");
+document.getElementById("msgs").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{await navigator.clipboard.writeText(msgs[+b.dataset.i]);b.textContent="Copied"}catch(_){b.textContent="Select the text and copy"}setTimeout(()=>b.textContent="Copy",2000)});
+}
+</script>
