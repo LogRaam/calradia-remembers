@@ -26,7 +26,7 @@ HEADER = re.compile(
 def run(model: str, reasoning: str) -> dict:
     env = dict(os.environ, CR_SIM_PROSE=model, CR_SIM_PROSE_REASONING=reasoning)
     cmd = ["dotnet", "test", "CalradiaRemembers.Tests/CalradiaRemembers.Tests.csproj", "-p:NCrunch=1", "--no-build",
-           "--filter", "FullyQualifiedName~ransom_table", "--logger", "console;verbosity=normal", "--", "NUnit.DefaultTimeout=0"]
+           "--filter", "FullyQualifiedName~ransom_table_composed_by_the_game", "--logger", "console;verbosity=normal", "--", "NUnit.DefaultTimeout=0"]
     p = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800)
     m = re.search(r"\[GROUP SIM\] written to (.+?\.md)", p.stdout)
     if not m:
