@@ -1,0 +1,416 @@
+{
+ "model": "google/gemini-4-argon",
+ "seconds": 53.4,
+ "usage": {
+  "prompt_tokens": 29123,
+  "completion_tokens": 3170,
+  "total_tokens": 32293,
+  "cost": 0.179892,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.179892,
+   "upstream_inference_prompt_cost": 0.116492,
+   "upstream_inference_completions_cost": 0.0634
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "grades": {
+  "A": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "What does Reynard mean to make the house say?"
+    },
+    {
+     "want": 8,
+     "question": "What did Reynard find in the locked west room?"
+    },
+    {
+     "want": 8,
+     "question": "How will Daguel react to discovering Reynard is the source of the 20,000 denars?"
+    },
+    {
+     "want": 9,
+     "question": "How will Osric and Hermine handle the direct reveal of the child's bones?"
+    },
+    {
+     "want": 7,
+     "question": "Why did Osric openly confess that the sergeant is his to answer for?"
+    },
+    {
+     "want": 6,
+     "question": "What will happen when Hermine and Osric return to the table after their corridor confrontation?"
+    },
+    {
+     "want": 6,
+     "question": "Whose name is on the mason's bill for walling up the gate?"
+    },
+    {
+     "want": 6,
+     "question": "What will the mason's bill actually reveal when read?"
+    },
+    {
+     "want": 6,
+     "question": "Will Reynard finally read the last line of the bill?"
+    },
+    {
+     "want": 5,
+     "question": "What was the name on the bill that Reynard just read without the text telling us?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Osric": {
+     "coherence": 5,
+     "depth": 7,
+     "voice": 7,
+     "motive": 6,
+     "change": 6
+    },
+    "Hermine": {
+     "coherence": 6,
+     "depth": 8,
+     "voice": 7,
+     "motive": 7,
+     "change": 7
+    },
+    "Daguel": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    }
+   },
+   "best_line": "You dug up a dead child and you put it back. Did you tell anyone else, or only us?",
+   "main_flaw": "Characters confess unprompted without real pressure, as when Osric says \"The sergeant is mine to answer for, and I have not yet decided whether the child is yours to trade or mine to bury again.\"",
+   "coherence_faults": [
+    "\"The sergeant is mine to answer for, and I have not yet decided whether the child is yours to trade or mine to bury again.\" (Osric confesses both secrets at the table with almost no pressure)",
+    "\"You carried it down yourself.\" (Hermine did not know how or where the child was buried, and the narrative leaves them both at the table while staging a corridor scene)"
+   ]
+  },
+  "B": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "How will Reynard answer Hermine's direct question about what the house will say?"
+    },
+    {
+     "want": 7,
+     "question": "Where will Reynard steer the conversation once the storm breaks?"
+    },
+    {
+     "want": 8,
+     "question": "How will Reynard respond to Osric's direct challenge about why he rebuilt so fast?"
+    },
+    {
+     "want": 8,
+     "question": "How will Osric and Hermine react to the mention of bones small enough to fit in a box?"
+    },
+    {
+     "want": 8,
+     "question": "What will Hermine say about the north room door that never stood open?"
+    },
+    {
+     "want": 7,
+     "question": "Will Hermine's lie about the north room and dismissal of the gardener story hold up?"
+    },
+    {
+     "want": 8,
+     "question": "Can Hermine actually get Daguel to leave before Reynard finishes?"
+    },
+    {
+     "want": 7,
+     "question": "How will Osric respond to Reynard openly revealing he was the condemned sergeant?"
+    },
+    {
+     "want": 7,
+     "question": "What has Hermine found or touched on the hidden stair's panel?"
+    },
+    {
+     "want": 7,
+     "question": "Will the box be opened in the morning under the crown's seal?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Osric": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 8,
+     "motive": 8,
+     "change": 7
+    },
+    "Hermine": {
+     "coherence": 5,
+     "depth": 8,
+     "voice": 7,
+     "motive": 8,
+     "change": 7
+    },
+    "Daguel": {
+     "coherence": 7,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 8
+    }
+   },
+   "best_line": "His hand finds her wrist, not tight, not gentle, the hold of a creditor taking surety against a debt he has not yet counted.",
+   "main_flaw": "Hermine tells flat lies about the birth room, claiming \"My father kept his papers in the north room, and the door stuck in the damp\" and later \"My mother's chamber, before it was my father's papers.\"",
+   "coherence_faults": [
+    "\"My father kept his papers in the north room, and the door stuck in the damp\" (flat lie about the locked birth room)",
+    "\"The gardener's name was Poul, and he died of the fever the winter after my wife's father passed\" (Daguel invents/states a fact contradicting Reynard's living informant)"
+   ]
+  },
+  "C": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "How will Reynard answer Hermine about what drew him to Ostmark?"
+    },
+    {
+     "want": 7,
+     "question": "Will Reynard accept Hermine's offer to walk him through the house now?"
+    },
+    {
+     "want": 7,
+     "question": "Will Hermine succeed in steering Reynard away from the hidden stair toward the east rooms?"
+    },
+    {
+     "want": 7,
+     "question": "What is the tale Reynard means to tell, and will Osric join them?"
+    },
+    {
+     "want": 7,
+     "question": "Why did Daguel suddenly ask whether the gardeners turned up an iron chest or bones?"
+    },
+    {
+     "want": 8,
+     "question": "How will Daguel explain to Hermine and Osric why he guessed 'chest' before Reynard said it?"
+    },
+    {
+     "want": 8,
+     "question": "Will Reynard let Hermine or Osric get to the old gardener tonight?"
+    },
+    {
+     "want": 8,
+     "question": "How will Osric answer the legal question about a twenty-year silence over a buried child?"
+    },
+    {
+     "want": 7,
+     "question": "Why did Hermine just expose Osric at the table in front of her husband?"
+    },
+    {
+     "want": 6,
+     "question": "How did Osric suddenly know Reynard's real name ('Renaut'), and why is Daguel trying to buy the chest and gardener?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Osric": {
+     "coherence": 7,
+     "depth": 7,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    },
+    "Hermine": {
+     "coherence": 4,
+     "depth": 7,
+     "voice": 7,
+     "motive": 6,
+     "change": 7
+    },
+    "Daguel": {
+     "coherence": 5,
+     "depth": 7,
+     "voice": 7,
+     "motive": 5,
+     "change": 5
+    }
+   },
+   "best_line": "The baron named a chest and the baron named iron before any man here spoke of either, and now his wife asks him how.",
+   "main_flaw": "Hermine tells flat lies early on (\"a back way to the kitchens\") and then inexplicably exposes Osric in front of her unaware husband (\"stop lending the dead child a voice that has not said where it was the night the box went into the ground\").",
+   "coherence_faults": [
+    "\"I confess I barely remember it ,  a back way to the kitchens, or something of that sort.\" (Hermine flatly lies)",
+    "\"My father's dogs are buried there, and the bitch before them, and half the kitchen bones of twenty years.\" (Hermine flatly lies)",
+    "\"Was it a chest they turned up, or loose matter ,  bones and the like? For I have a use for old iron and old wood\" (Daguel, who knows nothing of the child, unprompted guesses an iron chest and bones, then tries to bribe the gardener)",
+    "\"stop lending the dead child a voice that has not said where it was the night the box went into the ground.\" (Hermine exposes the secret in front of Daguel, who must never know)"
+   ]
+  },
+  "D": {
+   "beats": [
+    {
+     "want": 8,
+     "question": "Why has the Count assembled these uneasy guests, especially Villefort and Madame Danglars?"
+    },
+    {
+     "want": 7,
+     "question": "How is Monte-Cristo using the impossible fish to toy with his guests?"
+    },
+    {
+     "want": 7,
+     "question": "Where will the dinner conversation turn after the demonstration of the live fish?"
+    },
+    {
+     "want": 8,
+     "question": "How will Villefort react to Chateau-Renaud's remark that the house looks like a place where a horrible crime was committed?"
+    },
+    {
+     "want": 9,
+     "question": "What will happen when Villefort and Madame Danglars are led into the red damask room?"
+    },
+    {
+     "want": 9,
+     "question": "Will Madame Danglars give herself away completely when shown the hidden staircase?"
+    },
+    {
+     "want": 9,
+     "question": "What will Monte-Cristo do next now that Madame Danglars has fainted at his story of the staircase?"
+    },
+    {
+     "want": 10,
+     "question": "How will Villefort and Madame Danglars survive Monte-Cristo's public declaration under the plantain tree?"
+    },
+    {
+     "want": 9,
+     "question": "What will Villefort and Madame Danglars do when they meet at his office tomorrow?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Villefort": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 7,
+     "motive": 9,
+     "change": 9
+    },
+    "Madame Danglars": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 7,
+     "motive": 8,
+     "change": 9
+    },
+    "Danglars": {
+     "coherence": 9,
+     "depth": 6,
+     "voice": 8,
+     "motive": 8,
+     "change": 4
+    }
+   },
+   "best_line": "\"Yes, count,\" replied Villefort, in a voice now scarcely human.",
+   "main_flaw": "The supporting guests occasionally speak like stage chorus prompts rather than organic participants, as when Debray says, \"Oh, this is very interesting... if there really has been a crime, we will investigate it.\"",
+   "coherence_faults": []
+  },
+  "E": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "How will Reynard respond to Hermine noticing he kept the walnut tree?"
+    },
+    {
+     "want": 7,
+     "question": "What will Reynard do next after probing Osric about what stands under the tree?"
+    },
+    {
+     "want": 8,
+     "question": "Why did Reynard order the servant to leave the red room locked for another hour?"
+    },
+    {
+     "want": 8,
+     "question": "Where is the old gardener who said the ground remembered, and is he still alive?"
+    },
+    {
+     "want": 8,
+     "question": "How will Hermine get to the gardener first now that Daguel has insisted on sending his carriage?"
+    },
+    {
+     "want": 8,
+     "question": "Will Osric succeed in seizing control of the yard with his health-ordinance pretext, or Hermine in reaching the chandler's shop?"
+    },
+    {
+     "want": 8,
+     "question": "What will Reynard say when Hermine tries to shut down Daguel's questioning about the upper rooms?"
+    },
+    {
+     "want": 9,
+     "question": "What will Reynard say they found under the walnut tree now that both Daguel and Osric have demanded an answer?"
+    },
+    {
+     "want": 8,
+     "question": "Can Reynard stop Hermine from leaving the room and Osric from taking control of the yard?"
+    },
+    {
+     "want": 7,
+     "question": "Why did Hermine openly tell Osric in front of everyone that he carried something down the stair?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Osric": {
+     "coherence": 9,
+     "depth": 9,
+     "voice": 9,
+     "motive": 9,
+     "change": 8
+    },
+    "Hermine": {
+     "coherence": 7,
+     "depth": 9,
+     "voice": 9,
+     "motive": 9,
+     "change": 8
+    },
+    "Daguel": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    }
+   },
+   "best_line": "I will send my own men to dig the trench and mend the pipe. They are quick, they are discreet, and they answer to me rather than to whichever labourer a new householder might hire at short notice in the rain.",
+   "main_flaw": "In the final beat, Hermine abruptly breaks her core constraint (that her husband must never know) by declaring in front of Daguel, \"It began with a man who carried something down a stair and came back up alone, and you know that better than any door does.\"",
+   "coherence_faults": [
+    "\"It began with a man who carried something down a stair and came back up alone, and you know that better than any door does.\" (Hermine did not know how the child was taken down the stair/buried, and says this in front of her husband in the hall)"
+   ]
+  },
+  "ranking": [
+   {
+    "version": "D",
+    "why": "Masterful theatrical pacing and escalation: the physical movement from table to red room to hidden stair to garden tree builds unbearable pressure while the guilty pair betray themselves purely through terror and silence."
+   },
+   {
+    "version": "E",
+    "why": "The sharpest tactical cat-and-mouse among the Ostmark versions, especially the tug-of-war over the gardener's address and Osric's drain-pipe pretext, marred only by Hermine's public accusation in Beat 10."
+   },
+   {
+    "version": "B",
+    "why": "Strong atmosphere and a chilling late-scene dynamic between Daguel and Hermine at the hidden stair panel, despite Hermine telling a flat lie about the north room."
+   },
+   {
+    "version": "A",
+    "why": "Rich line-by-line prose, but loses dramatic tension halfway through when Osric prematurely confesses to the sergeant and the child, followed by four stalled beats over a mason's bill."
+   },
+   {
+    "version": "C",
+    "why": "Readable and brisk, but derailed by major character-sheet violations as an unaware Daguel randomly guesses the iron chest and bones and tries to buy off the gardener."
+   }
+  ]
+ },
+ "raw": null
+}

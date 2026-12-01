@@ -158,6 +158,28 @@ Grades: `grading-2026-12-01-novel/`.
   fixed player ("a Jew of Ragusa", "a Hail Mary"), second person slipping into composed intros, side plots (a strongbox, a
   bond and its sureties) that hold back the central secret.
 
+### A stronger fixed player? 01/12/2026: GLM 5.2 manor supper v3, one scene per player
+
+Same scene and prose model (GLM 5.2 off, novel presentation); only the player (Reynard) changes, through
+`CR_SIM_PLAYER_MODEL`. Graded blind together with Dumas by the three graders (`grading-2026-12-01-player/`, $0.29 external).
+
+| Player | Scene $ | Want Opus / GPT / Gemini | Mean want | Share of Dumas | Witnesses (mean of 3) |
+|---|---|---|---|---|---|
+| DeepSeek V4.1 Flash, m3a | 0.34 | 7.0 / 8.2 / 7.4 | 7.5 | 95% | 7.8 |
+| DeepSeek V4.1 Flash, m3b | 0.30 | 6.8 / 7.1 / 6.8 | 6.9 | 87% | 7.1 |
+| Claude Sonnet 5.5 | 0.46 | 6.8 / 7.5 / 7.1 | 7.1 | 90% | 6.9 |
+| DeepSeek V4 Pro 0813 | 0.34 | 6.5 / 6.7 / 7.8 | 7.0 | 88% | 7.6 |
+| Dumas (anchor) | n/a | 7.3 / 8.0 / 8.4 | 7.9 | 100% | 7.4 |
+
+- No measured gain: both stronger players land between the two Flash scenes, and the gap between those two (same player)
+  is as wide as any gap between players. One scene per player cannot separate them.
+- The stronger players remove the Flash faults (no Earth reference, the host's secret kept), but the graders did not
+  reward it: Flash m3a, where the host reveals he was the sergeant, ranks first of the GLM scenes for Opus and GPT,
+  because the reveal turns the husband on the judge. Pro 0813 builds slowly (carriages, a chandler's stair, a drain-pipe)
+  and loses want for Opus and GPT, but Gemini ranks it second with the best witnesses. Sonnet's trap ("you said 'chest'
+  before I had named one") was judged a stretch by GPT and makes the unaware husband look like an accomplice for Opus.
+- Kept: DeepSeek V4.1 Flash stays the fixed player for now.
+
 ### What the graders saw
 
 - The best scenes surface secrets under pressure (the treasury figure forced out of Hugo, Yusra turning the letter into
