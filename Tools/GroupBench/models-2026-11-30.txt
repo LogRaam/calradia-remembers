@@ -1,0 +1,25 @@
+# Gabriel's list of 30/11/2026, cheapest first (estimated prose $/scene from OpenRouter prices), all reasoning off.
+z-ai/glm-5.3-flash
+minimax/minimax-m3.1-flash
+tencent/hy4-flash
+anthropic/claude-haiku-5.5
+openai/gpt-6-luna
+xiaomi/mimo-v2.6-flash
+z-ai/glm-5.3
+deepseek/deepseek-v4.1-flash-1017
+thedrummer/cydonia-24b-v4.1
+minimax/minimax-m3
+tencent/hy4
+z-ai/glm-5.2
+deepseek/deepseek-v4-pro-0813
+minimax/minimax-m2.7
+google/gemini-3-flash-preview
+sao10k/l3.1-euryale-70b
+xiaomi/mimo-v2.6-pro
+moonshotai/kimi-k2.6
+google/gemini-3.8-flash
+nousresearch/hermes-4-405b
+moonshotai/kimi-k3
+google/gemini-4-argon
+anthracite-org/magnum-v4-72b
+anthropic/claude-sonnet-4.5
