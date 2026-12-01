@@ -1,0 +1,143 @@
+<title>Group PROSE bench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work
+   IDEA a planning office's ruled league table, verdict in the margin
+   PICTURE overall score per model as ruled HTML bars, price dot beside
+   COLOUR stone ground, black ink, brick accent for the pick, white panels; night #171513
+   TYPE Schibsted Grotesk 700 + Schibsted Grotesk
+   LAYOUT laptop: finding + key figures across the top, the bar table full width under it; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#eeeae4);--soft:light-dark(#5c5750,#a8a198);--rule:light-dark(#c9c4bc,#3a3632);--panel:light-dark(#ffffff,#211e1b);--brick:light-dark(#c8371e,#ff6a4d);--bar:light-dark(#3d3a36,#8d877f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:700;max-width:22ch}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 14px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.figs div{background:var(--panel);padding:14px 16px}
+.figs b{display:block;font-size:30px;line-height:1.1;white-space:nowrap}
+.figs span{font-size:13px;color:var(--soft)}
+.pick b{color:var(--brick)}
+.board{background:var(--panel);border:1px solid var(--rule);margin-top:28px}
+.row{display:grid;grid-template-columns:2.2em minmax(9em,15em) minmax(0,1fr) 4.2em 4.6em 4.2em;gap:12px;align-items:center;padding:7px 14px;border-top:1px solid var(--rule)}
+.row.head{border-top:0;font-size:13px;color:var(--soft);padding-block:10px}
+.row .n{color:var(--soft);font-variant-numeric:tabular-nums;font-size:14px}
+.row .m{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.track{height:14px;background:color-mix(in srgb,var(--rule) 45%,transparent);position:relative}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--bar)}
+.row.lead .fill{background:var(--brick)}
+.row.lead .m{color:var(--brick)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+ul{padding-left:20px;margin:0}
+li{margin-bottom:8px}
+.msg{background:var(--panel);border:1px solid var(--rule);margin-bottom:18px}
+.msg header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--rule);font-weight:600}
+.msg button{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.msg button:hover{background:var(--ink);color:var(--bg)}
+.msg pre{margin:0;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,Consolas,monospace;max-height:340px;overflow:auto}
+@media(max-width:860px){.top,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:1.6em minmax(0,1fr) 3.4em 3.8em;gap:8px;padding:8px 10px}.row .track,.row .w{display:none}table{font-size:13px}th,td{padding:6px 4px}}
+.row.dumas .m{font-style:italic}.row.dumas .fill{background:transparent;border:2px dashed var(--soft)}
+.setup li b{font-weight:600}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>GLM 5.2 keeps readers turning pages as well as Dumas</h1>
+      <p class="lede">26 PROSE models played two four-person scenes in Dramaturge mode, ten beats each, written as a novel's page. Three AI graders from three companies read them blind, with the real Dumas chapter hidden among them. GLM 5.2 came first, and nothing else is close at its price.</p>
+    </div>
+    <div class="figs">
+      <div class="pick"><b>8.2</b><span>GLM 5.2 score, 1st of 26</span></div>
+      <div class="pick"><b>101%</b><span>of Dumas's pull, GLM 5.2 on the supper</span></div>
+      <div><b>$0.018</b><span>DeepSeek V4.1 Flash 1017 per scene, the cheap pick (3rd)</span></div>
+      <div><b>$16.90</b><span>52 scenes plus grading</span></div>
+    </div>
+  </div>
+
+  <div class="board" role="table" aria-label="Score per model">
+    <div class="row head" role="row"><span>#</span><span>Model</span><span class="w">Score (0 to 10)</span><span class="num">Score</span><span class="num">$/scene</span><span class="num">Wait s</span></div>
+    <div id="rows"></div>
+  </div>
+  <p class="note">Score = mean of Pull (how much the grader wants to read on, beat by beat) and Witnesses (coherence, depth, voice, motive and change for each NPC), over both scenes and three graders. The dashed row is Dumas on the supper only. $/scene = the PROSE model's own cost per ten-beat scene (the fixed roles add about $0.10 to $0.23). Wait = seconds before each NPC line. One scene of each, so models a few tenths apart are a tie.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div class="setup">
+    <h2>The setup</h2>
+    <p><b>The ransom table:</b> a mercenary captain brings a ransom demand to Lady Ermengarde, with her castellan and a moneylender in the room: an empty treasury, a rival's offer, a debt, a hidden love affair. <b>The manor supper:</b> Dumas's "The Dinner" (The Count of Monte Cristo) moved to Calradia, a manor where something was buried twenty years ago.</p>
+    <p><b>On the model being tested (PROSE):</b></p>
+    <ul>
+      <li><b>The NPCs' lines:</b> every word the three NPCs say and do.</li>
+      <li><b>The composer:</b> the game's own opening composer writes each NPC's opening from their traits, dated memories and secrets, and proposes events built from true facts.</li>
+      <li><b>The dramaturge:</b> reads the scene once a beat and brings one of those events when it stalls.</li>
+      <li><b>Rewrites:</b> a line the scene keeper refuses is written again by the PROSE model.</li>
+    </ul>
+    <p style="margin-top:12px"><b>Fixed for every model:</b></p>
+    <ul>
+      <li><b>Floor judge</b> (who speaks next, to whom): DeepSeek V4.1 Flash.</li>
+      <li><b>Inner lives</b> (each NPC's private state, every beat): DeepSeek V4.1 Flash.</li>
+      <li><b>Scene keeper</b> (flat lies, repeats, invented facts) and the composer's fact checker: DeepSeek V4.1 Flash.</li>
+      <li><b>Interpreter</b> (game actions in each line, as in the mod): DeepSeek V4.1 Flash.</li>
+      <li><b>The player's character:</b> DeepSeek V4 Pro 0813.</li>
+      <li><b>NSFW fallback:</b> Grok 4.20, only when the PROSE model refuses.</li>
+    </ul>
+    <p class="note">Reasoning off for every model. Nobody leaves the room; ten beats; present tense, speech in quotes, no asterisks. Test simulator, not the game.</p>
+  </div>
+  <div>
+    <h2>What separated them</h2>
+    <ul>
+      <li><b>GLM 5.2</b> is 1st on the ransom table for all three graders and 2nd on the supper for all three, behind Dumas for two of them.</li>
+      <li><b>DeepSeek V4.1 Flash 1017</b> is 3rd at $0.018 a scene. GLM 5.3 Flash is cheap too but uneven: strong on the ransom, weak on the supper.</li>
+      <li><b>Price is not quality:</b> Gemini 4 Argon, tied 1st on 30/11, is 16th here at the highest price. The Grok models land 20th to 23rd as prose writers; Grok 4.20's NSFW fallback role is not judged here.</li>
+      <li><b>What held readers:</b> secrets forced out under pressure, guilty people betraying themselves through objects (a cup, a candle, a shutter), lines with two meanings.</li>
+      <li><b>What lost them:</b> waiting beats for someone who never arrives; bookkeeping; promising 3000 to 4000 against a treasury of 1500; confessing aloud in front of the one person who must not know.</li>
+      <li><b>DeepSeek V4 Pro 0813</b> plays the player too, so in its own row it plays against itself: 7th, no visible advantage.</li>
+      <li><b>Limits:</b> one scene of each per model; a network error left one failed line in four scenes (Hy4, MiMo V2.6 Flash, GLM 5.3, Cydonia).</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>The detail: pull, witnesses, pertinence</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>#</th><th>Model</th><th class="r">Score</th><th class="r">Pull</th><th class="r">Witnesses</th><th class="r">Pert.</th><th class="r">Supper, share of Dumas</th><th class="r">$/scene</th><th class="r">Wait s</th></tr></thead>
+    <tbody id="detail"></tbody>
+  </table></div>
+  <p class="note">Pert. (pertinence) = the witnesses' coherence score: keeps to the sheet, memories and what was said, keeps secrets without lying. Share of Dumas = the model's pull on the supper over Dumas's pull (7.96), graded in the same set. All transcripts and the graders' notes: docs/benchmarks/group-prose in the mod repo.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>The Discord post, ready to paste</h2>
+  <div id="msgs"></div>
+</div></section>
+
+<script>
+{
+const rows=[["GLM 5.2", 8.2, 8.1, 8.3, 8.2, 101, 0.097, 6.2], ["Kimi K2.6", 7.7, 7.8, 7.6, 6.8, 93, 0.194, 12.3], ["DeepSeek V4.1 Flash 1017", 7.6, 7.6, 7.6, 7.6, 95, 0.018, 7.0], ["GLM 5.3", 7.4, 7.4, 7.5, 7.2, 90, 0.062, 8.2], ["Kimi K3", 7.1, 7.0, 7.2, 7.8, 98, 0.225, 5.5], ["GLM 5.3 Flash", 6.8, 6.5, 7.1, 7.7, 67, 0.023, 6.4], ["DeepSeek V4 Pro 0813", 6.8, 6.9, 6.6, 6.9, 95, 0.072, 6.2], ["Gemini 3.8 Flash", 6.7, 6.8, 6.6, 7.1, 93, 0.127, 11.1], ["Claude Sonnet 4.5", 6.6, 7.0, 6.2, 7.2, 88, 0.488, 6.3], ["MiniMax M3.1 Flash", 6.6, 6.4, 6.8, 7.0, 72, 0.029, 10.4], ["MiniMax M2.7", 6.5, 6.8, 6.3, 6.7, 92, 0.122, 8.2], ["MiniMax M3", 6.5, 6.5, 6.5, 6.7, 89, 0.043, 6.5], ["Hy4 Flash", 6.2, 6.0, 6.5, 7.6, 72, 0.011, 8.1], ["MiMo V2.6 Pro", 6.2, 6.1, 6.3, 6.9, 87, 0.059, 8.8], ["MiMo V2.6 Flash", 6.1, 6.3, 5.9, 6.4, 87, 0.017, 7.9], ["Gemini 4 Argon", 5.9, 5.6, 6.3, 7.7, 75, 0.793, 11.1], ["Claude Haiku 5.5", 5.8, 6.1, 5.6, 5.8, 77, 0.031, 6.7], ["Gemini 3 Flash Preview", 5.8, 5.3, 6.2, 6.5, 75, 0.145, 10.8], ["Hy4", 5.6, 5.6, 5.7, 7.1, 63, 0.112, 7.0], ["Grok 4.3", 5.5, 5.7, 5.4, 6.0, 74, 0.141, 5.6], ["Hermes 4 405B", 5.4, 5.5, 5.2, 6.5, 51, 0.124, 7.5], ["Grok 4.5", 5.0, 4.9, 5.2, 6.1, 61, 0.342, 11.3], ["Grok 4.20", 5.0, 5.1, 4.9, 7.1, 64, 0.129, 5.0], ["Cydonia 24B v4.1", 4.8, 5.0, 4.6, 4.9, 68, 0.038, 8.2], ["GPT-6 Luna", 4.7, 4.7, 4.7, 7.0, 59, 0.012, 7.2], ["Magnum v4 72B", 4.2, 4.2, 4.2, 4.1, 54, 0.469, 23.4]];
+const dumas=7.8;
+const msgs=["**PROSE model bench: group scenes written like a novel** (01/12/2026)\n\nCan a model make a four-person scene you *want to keep reading*? 26 prose models, two scenes each, ten beats, the player plus three NPCs, written as a novel's page in the present tense.\n\n**The scenes**\n- **The ransom table:** a mercenary captain brings a ransom demand to Lady Ermengarde, with her castellan and a moneylender in the room. Empty treasury, a rival's offer, a debt, a hidden love affair.\n- **The manor supper:** Dumas's \"The Dinner\" (The Count of Monte Cristo) moved to Calradia. A new lord hosts a baron, his wife and the king's justiciar in a manor where something was buried twenty years ago. **The real Dumas chapter is graded blind among the models**, as a yardstick.\n\n**Graded blind** by three AIs from three companies (Claude Opus, GPT 6.2, Gemini 4 Argon), beat by beat: \"how much do you want to read on?\" (**Pull**), plus five scores per NPC: coherence, depth, voice, motive, change (**Witnesses**). Model names are stripped before grading.", "**The setup** (Calradia Remembers' group scene engine in Dramaturge mode, run outside the game)\n\n**On the model being tested (PROSE):**\n- **The NPCs' lines:** every word the three NPCs say and do.\n- **The composer:** before the scene, the game's own opening composer writes each NPC's opening, what they want and what worries them, from their traits, dated memories and secrets, and proposes events built only from true facts.\n- **The dramaturge:** reads the scene once a beat and brings one of those events when it stalls (a servant, a storm, a letter).\n- **Rewrites:** when the scene keeper refuses a line, the PROSE model writes it again.\n\n**Fixed for every model:**\n- **Floor judge** (who speaks next, to whom): DeepSeek V4.1 Flash.\n- **Inner lives** (each NPC's private state, updated every beat: what they feel, suspect, want): DeepSeek V4.1 Flash.\n- **Scene keeper** (catches a flat lie, a repeat or an invented fact and sends the line back) and the composer's fact checker: DeepSeek V4.1 Flash.\n- **Interpreter** (reads each line for game actions, as in the mod): DeepSeek V4.1 Flash.\n- **The player's character:** played by DeepSeek V4 Pro 0813, the same for everyone.\n- **NSFW fallback:** Grok 4.20 writes a line only when the PROSE model refuses.\n\nReasoning is off for every model. Nobody leaves the room, the scene always runs ten beats, and the text is a novel's page: present tense, speech in quotes, no asterisks.", "**Results** (Score = mean of Pull and Witnesses; Pert = coherence; $ = the model's own cost per scene; Wait = seconds before each NPC line)\n```\n#  Model                  Score Pull Witn Pert  $/scene Wait\n1  GLM 5.2                 8.2  8.1  8.3  8.2   0.097   6.2\n2  Kimi K2.6               7.7  7.8  7.6  6.8   0.194  12.3\n3  DeepSeek V4.1 Fl. 1017  7.6  7.6  7.6  7.6   0.018   7.0\n4  GLM 5.3                 7.4  7.4  7.5  7.2   0.062   8.2\n5  Kimi K3                 7.1  7.0  7.2  7.8   0.225   5.5\n6  GLM 5.3 Flash           6.8  6.5  7.1  7.7   0.023   6.4\n7  DeepSeek V4 Pro 0813    6.8  6.9  6.6  6.9   0.072   6.2\n8  Gemini 3.8 Flash        6.7  6.8  6.6  7.1   0.127  11.1\n9  Claude Sonnet 4.5       6.6  7.0  6.2  7.2   0.488   6.3\n10 MiniMax M3.1 Flash      6.6  6.4  6.8  7.0   0.029  10.4\n11 MiniMax M2.7            6.5  6.8  6.3  6.7   0.122   8.2\n12 MiniMax M3              6.5  6.5  6.5  6.7   0.043   6.5\n13 Hy4 Flash               6.2  6.0  6.5  7.6   0.011   8.1\n14 MiMo V2.6 Pro           6.2  6.1  6.3  6.9   0.059   8.8\n15 MiMo V2.6 Flash         6.1  6.3  5.9  6.4   0.017   7.9\n16 Gemini 4 Argon          5.9  5.6  6.3  7.7   0.793  11.1\n17 Claude Haiku 5.5        5.8  6.1  5.6  5.8   0.031   6.7\n18 Gemini 3 Flash Preview  5.8  5.3  6.2  6.5   0.145  10.8\n19 Hy4                     5.6  5.6  5.7  7.1   0.112   7.0\n20 Grok 4.3                5.5  5.7  5.4  6.0   0.141   5.6\n21 Hermes 4 405B           5.4  5.5  5.2  6.5   0.124   7.5\n22 Grok 4.5                5.0  4.9  5.2  6.1   0.342  11.3\n23 Grok 4.20               5.0  5.1  4.9  7.1   0.129   5.0\n24 Cydonia 24B v4.1        4.8  5.0  4.6  4.9   0.038   8.2\n25 GPT-6 Luna              4.7  4.7  4.7  7.0   0.012   7.2\n26 Magnum v4 72B           4.2  4.2  4.2  4.1   0.469  23.4\n```\nDumas himself: Pull 8.0, Witnesses 7.6.", "**What it says**\n- **GLM 5.2 wins clearly:** 1st on the ransom table for all three graders, 2nd on the supper for all three, and it matches Dumas's pull (101%) for under $0.10 a scene. My pick for PROSE.\n- **Best cheap pick: DeepSeek V4.1 Flash 1017**, 3rd at $0.018 a scene. GLM 5.3 Flash is also cheap but uneven: strong on the ransom table, weak on the supper.\n- **Price is not quality:** Gemini 4 Argon is the dearest model here ($0.79 a scene) and finishes 16th. The Grok models land 20th to 23rd as prose writers; Grok 4.20 stays fine as the NSFW fallback, which this test does not judge.\n- **Read with care:** each model played each scene once, so models a few tenths apart are a tie. Only gaps of a point or more mean something.\n- **What loses readers:** waiting for someone who never arrives, bookkeeping, promising money the treasury does not have, and confessing a secret aloud in front of the one person who must not know.\n\nFull table, all 52 transcripts and the graders' notes are in the repo, under docs/benchmarks/group-prose."];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bar=(cls,n,name,score,cost,wait)=>`<div class="row${cls}" role="row"><span class="n">${n}</span><span class="m">${esc(name)}</span><span class="track w"><span class="fill" style="width:${score*10}%"></span></span><span class="num">${score.toFixed(1)}</span><span class="num">${cost}</span><span class="num">${wait}</span></div>`;
+let html="",placed=false;
+rows.forEach((r,i)=>{if(!placed&&r[1]<dumas){html+=bar(" dumas","","Dumas, The Dinner (supper only)",dumas,"n/a","n/a");placed=true}
+  html+=bar(r[0]==="GLM 5.2"?" lead":"",i+1,r[0],r[1],r[6].toFixed(3),r[7].toFixed(1))});
+document.getElementById("rows").innerHTML=html;
+document.getElementById("detail").innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r[0])}</td><td class="r">${r[1].toFixed(1)}</td><td class="r">${r[2].toFixed(1)}</td><td class="r">${r[3].toFixed(1)}</td><td class="r">${r[4].toFixed(1)}</td><td class="r">${r[5]}%</td><td class="r">${r[6].toFixed(3)}</td><td class="r">${r[7].toFixed(1)}</td></tr>`).join("");
+document.getElementById("msgs").innerHTML=msgs.map((m,i)=>`<div class="msg"><header><span>Message ${i+1} of ${msgs.length} (${m.length} characters)</span><button type="button" data-i="${i}">Copy</button></header><pre>${esc(m)}</pre></div>`).join("");
+document.getElementById("msgs").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{await navigator.clipboard.writeText(msgs[+b.dataset.i]);b.textContent="Copied"}catch(_){b.textContent="Select the text and copy"}setTimeout(()=>b.textContent="Copy",2000)});
+}
+</script>
