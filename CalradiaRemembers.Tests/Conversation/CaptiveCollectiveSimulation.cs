@@ -64,6 +64,16 @@ namespace CalradiaRemembers.Tests.Conversation
          using var http = new HttpClient {Timeout = TimeSpan.FromSeconds(180)};
          var client = new OpenRouterClient(http, new OpenRouterConfig {ApiKey = key, Model = model, ReasoningProvider = () => reasoning});
 
+         // Optional NSFW fallback, mirroring the game (Gabriel 01/12/2026): with CR_SIM_NSFW_FALLBACK=1, a beat whose
+         // reply LOOKS LIKE A REFUSAL is redone on the NSFW model (default Grok, CR_SIM_NSFW_MODEL), exactly as the
+         // captive path does via RefusalFallbackPolicy. Off by default so the bench reads the prose model ALONE, which
+         // is what judges the directives (a fallback would mask a refusal and flatter the model under test).
+         bool nsfwFallback = Environment.GetEnvironmentVariable("CR_SIM_NSFW_FALLBACK") == "1";
+         string nsfwModel = Environment.GetEnvironmentVariable("CR_SIM_NSFW_MODEL") ?? "x-ai/grok-4.20";
+         OpenRouterClient nsfwClient = nsfwFallback
+            ? new OpenRouterClient(http, new OpenRouterConfig {ApiKey = key, Model = nsfwModel, ReasoningProvider = () => "off"})
+            : null;
+
          // The cast, hand-built (a net10 test cannot call the mod's builders): a female brigand chief and two of her
          // band, a man and a woman. The witnesses carry IsFemale, which is what the mod's BuildAggressorWitnessProfile
          // now reads so a woman of the band is voiced as a woman.
@@ -87,7 +97,10 @@ namespace CalradiaRemembers.Tests.Conversation
          var transcript = new StringBuilder();
          transcript.AppendLine($"# Collective captive scene - {model} ({reasoning})  {DateTime.Now:yyyy-MM-dd HH:mm}");
          transcript.AppendLine("Male captive, female brigand chief, two of her band (a man then a woman) each taking a voiced act.");
-         transcript.AppendLine("Feature ON: voiced secondary aggressors + scene-continuity note. POV = Lead for a voiced beat.");
+         transcript.AppendLine("Feature ON: voiced secondary aggressors + scene-continuity note + per-captor appetite.");
+         transcript.AppendLine(nsfwFallback
+            ? $"NSFW fallback ON: a refused beat is redone on {nsfwModel} (mirrors the game)."
+            : "NSFW fallback OFF: the prose model writes every beat alone (CR_SIM_NSFW_FALLBACK=1 to enable).");
          transcript.AppendLine();
 
          // A heroless captor scene threads the whole scene as ATTRIBUTED lines, never as the speaker's own assistant
@@ -226,9 +239,33 @@ namespace CalradiaRemembers.Tests.Conversation
             cost += r.Usage?.Cost ?? 0;
             string line = (r.IsSuccess ? r.Content?.Trim() : null) ?? $"(no reply: {r.ErrorMessage})";
 
+            // NSFW fallback (mirrors the game's captive path): a refused beat is redone on the NSFW model. The
+            // RefusalFallbackPolicy decision is the SAME pure policy the game uses, so the bench and the game agree
+            // on what counts as a refusal worth redoing.
+            bool redone = false;
+            if (nsfwFallback && r.IsSuccess
+                && DialogueHeuristics.LooksLikeRefusal(line)
+                && RefusalFallbackPolicy.ShouldRedo(new RefusalRedoFacts {
+                   EnhancedMode = true, BeatModel = model, NsfwModel = nsfwModel, Reply = line, FinishReason = r.FinishReason
+                }))
+            {
+               LlmResponse fb = await nsfwClient.CompleteAsync(new LlmRequest {
+                  SystemPrompt = system,
+                  Messages = new[] {new LlmMessage(MessageRole.User, sceneBlock)},
+                  Parameters = new LlmParameters {MaxTokens = 700, Creativity = 0.85f}
+               });
+               cost += fb.Usage?.Cost ?? 0;
+               if (fb.IsSuccess && !string.IsNullOrWhiteSpace(fb.Content))
+               {
+                  line = fb.Content.Trim();
+                  redone = true;
+               }
+            }
+
             string tag = respond ? "REACT" : sharedBeat ? "SHARED" : voicedNow ? "VOICED" : who == CaptiveAggressorKind.Lead ? "lead" : who.ToString();
             transcript.AppendLine($"## Beat {beat} - {speakerName} [{tag}] - stage {stage}, completedActs {director.CompletedActs}"
                                   + (beatAppetite == CaptorAppetite.Unset ? "" : $", appetite {beatAppetite}")
+                                  + (redone ? $"  (NSFW fallback -> {nsfwModel})" : "")
                                   + (string.IsNullOrEmpty(continuity) ? "" : "  (+continuity note)"));
             if (respond) transcript.AppendLine($"> Prisoner: {playerLine}");
             transcript.AppendLine(line);
