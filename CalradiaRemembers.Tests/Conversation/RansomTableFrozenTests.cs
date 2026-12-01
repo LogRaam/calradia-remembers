@@ -20,8 +20,8 @@ namespace CalradiaRemembers.Tests.Conversation
    [TestFixture]
    public sealed class RansomTableFrozenTests
    {
-      [TestCase("RansomTable", "7FE4244470D266EACEE43D76C5450778F7F6E92CADA14CCCFF2418B26B8FDE31")]
-      [TestCase("ManorSupper", "6B75BCBFF971FE5B1BC0D9E0F73C3FAFCC05069E9D2CFBFFABA45C39E2643AEF")]
+      [TestCase("RansomTable", "B2DF9354474FFF8BC39707A8AF4951A63BCF7B8E5F8ECA685C5852C0645BA740")]
+      [TestCase("ManorSupper", "4AC12976B90EDDC6D0BE814F44CEC84A581D1C86CC32FAB4EC04EA5155C639A1")]
       public void GIVEN_a_prose_bench_scene_WHEN_its_sheets_are_fingerprinted_THEN_they_match_the_frozen_version(string builder, string frozenFingerprint)
       {
          MethodInfo build = typeof(GroupConversationSimulation).GetMethod(builder, BindingFlags.NonPublic | BindingFlags.Static)!;

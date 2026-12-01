@@ -126,6 +126,10 @@ namespace CalradiaRemembers.Tests.Conversation
          // interpreter's misread end_conversation ("he takes his wife's arm to go in to supper") emptied scenes at beat 2, which
          // measured the machinery, not the model. The prompt no longer offers `leaves:`, and neither signal moves anyone out.
          public bool StayInTheRoom;
+         // Novel presentation (Gabriel, 28/11/2026 for the game, 01/12/2026 for the bench: "les actions en italique et le dialogue en texte
+         // normal ne correspond pas au formattage d'un texte dans un roman"; "dans le jeu il faut que ce soit au présent car la scène se
+         // déroule"): speech in quotation marks, what people do in plain third-person prose, present tense, no asterisks.
+         public bool NovelPresentation;
          public string Place = "";
          public string Season = "";
          public string TimeOfDay = "";
@@ -354,8 +358,8 @@ namespace CalradiaRemembers.Tests.Conversation
       // not change. RansomTableFrozenTests holds their fingerprint; a change is a new version (bump this number, update the fingerprint,
       // and re-run the models it will be compared with). v1 = the bench of 30/11/2026; v2 = Yusra's letter made consistent with Hugo's;
       // v3 = the player on a fixed model and the scene ending once fewer than two NPCs remain (the sheets are v2's); v4 = everyone stays
-      // in the room (StayInTheRoom).
-      internal const int RansomTableVersion = 4;
+      // in the room (StayInTheRoom); v5 = novel presentation (NovelPresentation).
+      internal const int RansomTableVersion = 5;
 
       private static Scenario RansomTable()
       {
@@ -431,7 +435,7 @@ namespace CalradiaRemembers.Tests.Conversation
             },
             Player = garreth, FirstLine = "Ermengarde|My lady. Your son is alive and in my camp, a mile down the road. Four thousand denars and he sleeps in his own bed tomorrow.",
             Cast = new List<Character> {ermengarde, hugo, yusra}, Beats = 10, EndFrom = 10,
-            PlayerModel = BenchPlayerModel, EndBelowTwoPresent = true, StayInTheRoom = true
+            PlayerModel = BenchPlayerModel, EndBelowTwoPresent = true, StayInTheRoom = true, NovelPresentation = true
          };
       }
 
@@ -445,8 +449,8 @@ namespace CalradiaRemembers.Tests.Conversation
       [Test]
       public Task GIVEN_the_manor_supper_after_Dumas_WHEN_four_people_talk_for_ten_beats_THEN_the_transcript_is_written_to_read() => RunAsync(ManorSupper());
 
-      // v2 = everyone stays in the room (StayInTheRoom).
-      internal const int ManorSupperVersion = 2;
+      // v2 = everyone stays in the room (StayInTheRoom); v3 = novel presentation (NovelPresentation).
+      internal const int ManorSupperVersion = 3;
 
       private static Scenario ManorSupper()
       {
@@ -517,7 +521,7 @@ namespace CalradiaRemembers.Tests.Conversation
             },
             Player = reynard, FirstLine = "Hermine|You must forgive the state of the house, my lady. It stood empty ten years, and I am told it was a sad place. I mean to make it speak again.",
             Cast = new List<Character> {osric, hermine, daguel}, Beats = 10, EndFrom = 10,
-            PlayerModel = BenchPlayerModel, EndBelowTwoPresent = true, StayInTheRoom = true
+            PlayerModel = BenchPlayerModel, EndBelowTwoPresent = true, StayInTheRoom = true, NovelPresentation = true
          };
       }
 
@@ -1046,7 +1050,8 @@ namespace CalradiaRemembers.Tests.Conversation
             if (beat == 0)
             {
                string[] parts = sc.FirstLine.Split('|');
-               scene.Add(new SceneLine {Speaker = sc.Player.Name, To = parts[0], Text = parts[1], IsPlayer = true});
+               string first = sc.NovelPresentation ? $"\"{parts[1]}\" {sc.Player.Name} says to {parts[0]}." : parts[1];
+               scene.Add(new SceneLine {Speaker = sc.Player.Name, To = parts[0], Text = first, IsPlayer = true});
             }
             else
             {
@@ -1639,7 +1644,7 @@ namespace CalradiaRemembers.Tests.Conversation
             if (i == 0) sc.Setting = Clean(r.Reply.Setting);
             if (r.Reply.Concern.Length > 0) c.Objective = Clean(r.Reply.Concern);
             if (r.Reply.Tension.Length > 0) c.Ties.Add($"{sc.Player.Name}: {Clean(r.Reply.Tension)}");
-            events.AddRange(r.Reply.Events.Select(e => e.StartsWith("*") ? Clean(e) : $"*{Clean(e).Trim('*')}*"));
+            events.AddRange(r.Reply.Events.Select(e => sc.NovelPresentation ? Clean(e).Trim('*', ' ') : e.StartsWith("*") ? Clean(e) : $"*{Clean(e).Trim('*')}*"));
          }
 
          sc.Complications = events.Distinct().ToList();
@@ -1937,8 +1942,18 @@ namespace CalradiaRemembers.Tests.Conversation
             sb.AppendLine("care for the specific detail as the words. Do not stop at the threshold, and do not ask again what has been answered.");
          }
          sb.AppendLine();
-         sb.AppendLine("Write ONLY your next line in this group conversation, in character: one to three sentences of speech, an *action* in");
-         sb.AppendLine("asterisks allowed, always in the third person (*She sets down the cup*, never *I*). Speak only for yourself. You never lie outright: when you will");
+         if (sc.NovelPresentation)
+         {
+            sb.AppendLine("Write ONLY your next turn in this group conversation, in character, as a short paragraph of a novel in the PRESENT tense and");
+            sb.AppendLine($"the third person: what {me.Name} does in plain prose (never asterisks, never italics), what {me.Name} says in double quotation marks,");
+            sb.AppendLine($"one to three sentences of speech, with an attribution that names {me.Name} once (\"...,\" {me.Name} says; then he or she). Never 'I'");
+            sb.AppendLine("outside the quotation marks. Speak only for yourself. You never lie outright: when you will");
+         }
+         else
+         {
+            sb.AppendLine("Write ONLY your next line in this group conversation, in character: one to three sentences of speech, an *action* in");
+            sb.AppendLine("asterisks allowed, always in the third person (*She sets down the cup*, never *I*). Speak only for yourself. You never lie outright: when you will");
+         }
          sb.AppendLine("not tell the truth, evade, deflect or fall silent. Make the line EARN its place: reveal something, push for what you want,");
          sb.AppendLine("change your approach, or turn the moment. Never repeat what you already said or demanded. Answer the moment as it stands:");
          sb.AppendLine("you may turn to anyone present, not only the last speaker. Keep your own voice.");
@@ -1980,7 +1995,7 @@ namespace CalradiaRemembers.Tests.Conversation
 
       private static (string System, string User) NarrationPrompt(Scenario sc, List<FloorJudgePresence> room, List<SceneLine> scene, string cues)
       {
-         string system = $"You write ONE short line of narration for a scene{(string.IsNullOrWhiteSpace(sc.Tone) ? "" : $" ({sc.Tone})")}, present tense, third person, in asterisks, no dialogue. "
+         string system = $"You write ONE short line of narration for a scene{(string.IsNullOrWhiteSpace(sc.Tone) ? "" : $" ({sc.Tone})")}, present tense, third person, {(sc.NovelPresentation ? "one plain sentence of prose (no asterisks, no italics)" : "in asterisks")}, no dialogue. "
                        + "Show each named reaction as a small, specific gesture of that person, different from any gesture already in the scene. "
                        + "A different gesture that says what an earlier one said is still a repetition; a thing already in the scene used with a NEW meaning is welcome. "
                        + "Show what the person LETS SHOW, their mask: a feeling they hide leaks only through one small detail, or not at all. "
@@ -2079,7 +2094,13 @@ namespace CalradiaRemembers.Tests.Conversation
             // The beat marks (30/11/2026): the retention reading grades the scene beat by beat, so the reader must see where each starts.
             int mark = beatStarts?.IndexOf(i) ?? -1;
             if (mark >= 0) sb.AppendLine($"--- beat {mark + 1} ---\n");
-            if (l.IsNarration) sb.AppendLine($"> {l.Text}");
+            if (sc.NovelPresentation)
+            {
+               // The novel's page: every turn is a paragraph; who speaks is in the prose itself.
+               sb.AppendLine(l.Text + (!l.IsNarration && l.Model == m.NsfwId ? " [NSFW model]" : ""));
+               if (!string.IsNullOrWhiteSpace(l.Actions)) sb.AppendLine($"  `actions: {l.Actions}`");
+            }
+            else if (l.IsNarration) sb.AppendLine($"> {l.Text}");
             else
             {
                string fallback = l.Model == m.NsfwId ? " [NSFW model]" : "";
