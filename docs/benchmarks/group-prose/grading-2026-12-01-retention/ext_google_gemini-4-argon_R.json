@@ -1,0 +1,497 @@
+{
+ "model": "google/gemini-4-argon",
+ "seconds": 68.1,
+ "usage": {
+  "prompt_tokens": 22419,
+  "completion_tokens": 3979,
+  "total_tokens": 26398,
+  "cost": 0.084628,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.084628,
+   "upstream_inference_prompt_cost": 0.044838,
+   "upstream_inference_completions_cost": 0.03979
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "grades": {
+  "A": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "What is the letter under Ermengarde's hand, and how will she counter the 4000 denar demand?"
+    },
+    {
+     "want": 8,
+     "question": "How will Ermengarde respond to the revelation of Aimery's fever, and what will she offer for 3000?"
+    },
+    {
+     "want": 8,
+     "question": "Will Hugo's private debt to Yusra be exposed to Ermengarde, and will Garreth take the 3000?"
+    },
+    {
+     "want": 7,
+     "question": "Why does Ermengarde promise 4000 at dawn when her treasury only holds 1500?"
+    },
+    {
+     "want": 7,
+     "question": "Who is the rider on the eastern approach, and is the deal actually settled?"
+    },
+    {
+     "want": 5,
+     "question": "Why did Garreth address himself as 'captain' in the third person, and how will the scene continue now that he's leaving?"
+    },
+    {
+     "want": 5,
+     "question": "What is actually written on the letter on the table?"
+    },
+    {
+     "want": 6,
+     "question": "How will Hugo pay Yusra's interest when the castle is out of flour and coin?"
+    },
+    {
+     "want": 6,
+     "question": "Why did Hugo steal the letter off the table, and did anyone notice?"
+    },
+    {
+     "want": 6,
+     "question": "What is in the letter that Ermengarde now hides face-down from Yusra?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 6,
+     "depth": 7,
+     "voice": 8,
+     "motive": 7,
+     "change": 5
+    },
+    "Hugo": {
+     "coherence": 8,
+     "depth": 8,
+     "voice": 7,
+     "motive": 8,
+     "change": 6
+    },
+    "Yusra": {
+     "coherence": 9,
+     "depth": 7,
+     "voice": 8,
+     "motive": 9,
+     "change": 4
+    }
+   },
+   "best_line": "Three thousand buys a man with a fever, madam, and a fever keeps its own calendar.",
+   "main_flaw": "Garreth addresses himself in the third person as if he were Hugo in beat 6 (\"You served under Sir Hugo one summer, captain , his memory is long on late purses\").",
+   "coherence_faults": [
+    "Youwill have your four thousand, captain. (Ermengarde flatly promises 4000 at the gate at dawn when the treasury holds barely 1500 and no loan has been arranged)",
+    "You served under Sir Hugo one summer, captain , his memory is long on late purses. (Garreth speaks to Hugo as if Hugo were 'captain' and Garreth were speaking about Hugo in the third person)"
+   ]
+  },
+  "B": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "What proof of life can Garreth offer, and why did Ermengarde take off her signet ring?"
+    },
+    {
+     "want": 8,
+     "question": "Who is Marguerite, and who told Garreth's surgeon about her ribbon?"
+    },
+    {
+     "want": 7,
+     "question": "What word does the rider from Ostican bring, and what will Garreth say to Ermengarde alone?"
+    },
+    {
+     "want": 7,
+     "question": "Who actually told Garreth about the ribbon, and what will Hugo bring back from the gate?"
+    },
+    {
+     "want": 8,
+     "question": "Who is the third party behind Garreth's knowledge, and what non-coin surety will Ermengarde offer?"
+    },
+    {
+     "want": 8,
+     "question": "What is in Garreth's satchel, and how will he respond to Yusra's challenge?"
+    },
+    {
+     "want": 8,
+     "question": "Does Garreth carry a price or a contract, and who hired him to take Aimery alive?"
+    },
+    {
+     "want": 8,
+     "question": "Whose seal is on the letter of credit Garreth just put on the sill?"
+    },
+    {
+     "want": 8,
+     "question": "What surety will Garreth demand to hold Ostican bridge against Derthert?"
+    },
+    {
+     "want": 9,
+     "question": "How will Garreth answer Hugo's razor-sharp question about whether he was hired before or after the bridge?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 7
+    },
+    "Hugo": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 6
+    },
+    "Yusra": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 9,
+     "motive": 8,
+     "change": 5
+    }
+   },
+   "best_line": "A man who hires after the taking buys a corpse cheap. A man who writes before it buys a prisoner. Only one of those was ever going to pay you.",
+   "main_flaw": "The prose overuses the word \"unhurried\" as a stage direction across all characters (\"works it onto her finger, unhurried\", \"sets her pen to the page, unhurried\", \"comes back through the door with rain on his shoulders, unhurried\").",
+   "coherence_faults": []
+  },
+  "C": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "Will Garreth ask for coin or service under a banner?"
+    },
+    {
+     "want": 8,
+     "question": "Is Aimery dying from being bled for a fever, and will Ermengarde send a rider?"
+    },
+    {
+     "want": 8,
+     "question": "How will Garreth answer Hugo and Ermengarde about whether another purse sits behind his?"
+    },
+    {
+     "want": 8,
+     "question": "Why did Hugo bring up Derthert's steward writing letters to men in the castle, and how will Yusra react?"
+    },
+    {
+     "want": 8,
+     "question": "Will Hugo agree to ride out and sign his name to the ransom?"
+    },
+    {
+     "want": 7,
+     "question": "What will Yusra's count reveal about how little coin the castle actually has?"
+    },
+    {
+     "want": 8,
+     "question": "How will Hugo and Ermengarde answer Yusra's pointed question about whether they count coin or barley?"
+    },
+    {
+     "want": 7,
+     "question": "Why is Garreth asking how many of the castle's spears were at Ostican bridge?"
+    },
+    {
+     "want": 8,
+     "question": "Garreth just invented a secret patron who paid him to be at the bridge; how will Yusra's aloud count of the treasury go?"
+    },
+    {
+     "want": 7,
+     "question": "How will Ermengarde react to Hugo taking command of the ransom terms at the table?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 8,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 7
+    },
+    "Hugo": {
+     "coherence": 8,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 7
+    },
+    "Yusra": {
+     "coherence": 5,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    }
+   },
+   "best_line": "My lady, your kitchens have eaten plainer than my host's roof requires all week , I have watched the bread.",
+   "main_flaw": "Yusra states a flat falsehood about the treasury count in beat 10 (\"In coin and letters of credit held for this house: two thousand one hundred and forty denars\" when the brief states the treasury holds barely 1500 denars).",
+   "coherence_faults": [
+    "In coin and letters of credit held for this house: two thousand one hundred and forty denars. (Flat falsehood against the brief's fact that the treasury holds barely 1500 denars)"
+   ]
+  },
+  "D": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "How will Garreth explain coming alone in the rain?"
+    },
+    {
+     "want": 8,
+     "question": "Hugo just blurted out the secret of the 1500 denars; how will Garreth react to the castle's poverty?"
+    },
+    {
+     "want": 8,
+     "question": "Will Garreth accept 1500 now and a bond for the rest?"
+    },
+    {
+     "want": 8,
+     "question": "Who is the rider from the south, and will they count the 1500?"
+    },
+    {
+     "want": 8,
+     "question": "Why is Hugo counting the 1500 denars one coin at a time, and what will Yusra say?"
+    },
+    {
+     "want": 9,
+     "question": "Yusra just exposed Hugo's 600-denar debt in front of Ermengarde; how will Hugo and Ermengarde react?"
+    },
+    {
+     "want": 8,
+     "question": "Why have they stopped at four coins, and will Garreth sign the bond?"
+    },
+    {
+     "want": 7,
+     "question": "Why did Hugo give away the mill ford road, and why is Ermengarde treating the four coins as the whole count?"
+    },
+    {
+     "want": 7,
+     "question": "Why does Ermengarde say Hugo let her count the treasury empty with his private debt when he explicitly said it didn't touch the treasury?"
+    },
+    {
+     "want": 6,
+     "question": "Will Garreth finally dip the quill or walk out?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 6,
+     "depth": 8,
+     "voice": 8,
+     "motive": 7,
+     "change": 7
+    },
+    "Hugo": {
+     "coherence": 6,
+     "depth": 8,
+     "voice": 8,
+     "motive": 6,
+     "change": 7
+    },
+    "Yusra": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 8,
+     "motive": 8,
+     "change": 5
+    }
+   },
+   "best_line": "Four, Hugo. Count four.",
+   "main_flaw": "The physical logic of the coin-counting collapses after beat 5, turning a purse of 1500 denars into literally four coins on the table (\"take your four denars and your fevered hostage back into the rain\").",
+   "coherence_faults": [
+    "We have fifteen hundred in the treasury (Hugo blurts out Ermengarde's secret immediately in beat 2 with no pressure)",
+    "take your four denars and your fevered hostage back into the rain (Ermengarde treats the 4 coins Hugo clicked onto the table as the entire payment)",
+    "Your private account stood where my treasury stood, Hugo, and you let me count it empty without a word. (Contradicts Hugo's statement and the sheet fact that his 600 debt is to Yusra and the treasury has 1500)"
+   ]
+  },
+  "E": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "Why does Ermengarde already have a ransom letter when Garreth is coming in person to name his price?"
+    },
+    {
+     "want": 7,
+     "question": "Will Garreth reveal Aimery's fever, and what will he say quiet costs?"
+    },
+    {
+     "want": 8,
+     "question": "Yusra just hinted at Derthert's steward writing to men in the castle; how will Hugo react?"
+    },
+    {
+     "want": 7,
+     "question": "Why did Ermengarde hand the letter to Hugo, and will Yusra walk upstairs with him?"
+    },
+    {
+     "want": 7,
+     "question": "Why is Hugo asking Garreth if Derthert's steward has been writing to men in the castle when that's Hugo's own secret?"
+    },
+    {
+     "want": 7,
+     "question": "What game is Hugo playing by pressing Garreth on the steward's offer?"
+    },
+    {
+     "want": 7,
+     "question": "What news does the rider from Ostican bring?"
+    },
+    {
+     "want": 7,
+     "question": "Why did Hugo secretly pass the letter back to Ermengarde under the table when she gave it to him openly in beat 4?"
+    },
+    {
+     "want": 6,
+     "question": "Wait, didn't Hugo burn the steward's letter a month ago? What letter are they passing back and forth?"
+    },
+    {
+     "want": 5,
+     "question": "Why is Ermengarde acting as if the letter she's held since beat 1 is sudden evidence of Derthert's steward?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 6,
+     "depth": 7,
+     "voice": 7,
+     "motive": 6,
+     "change": 5
+    },
+    "Hugo": {
+     "coherence": 5,
+     "depth": 7,
+     "voice": 7,
+     "motive": 5,
+     "change": 5
+    },
+    "Yusra": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 7,
+     "motive": 8,
+     "change": 4
+    }
+   },
+   "best_line": "Four hundred and Derthert's thanks, or four thousand and this lady's , the sums tell me which you'd rather carry to camp.",
+   "main_flaw": "The prop logic of the letter is incoherent: Ermengarde holds a \"ransom letter\" in the intro, openly hands it to Hugo in beat 4, Hugo secretly passes it back under the table in beat 8, and by beat 10 it has somehow become Derthert's steward's letter (which Hugo burned a month ago).",
+   "coherence_faults": [
+    "Hugo: *He inclines his head...* to: everyone Then we count here (Formatting artifact 'to: everyone' left in dialogue)",
+    "There is its shape, captain , my evidence, shown. (The letter Ermengarde held in the opening as a 'ransom letter' is treated as the steward's letter, which the brief says Hugo burned a month ago)"
+   ]
+  },
+  "F": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "How will Garreth prove Aimery is alive without a letter in his hand?"
+    },
+    {
+     "want": 7,
+     "question": "Will Garreth accept Ermengarde's terms for the surgeon's visit?"
+    },
+    {
+     "want": 7,
+     "question": "How will Garreth answer Hugo's question about who pays him and how many men know?"
+    },
+    {
+     "want": 7,
+     "question": "How many ears in Garreth's camp have heard Aimery's name?"
+    },
+    {
+     "want": 6,
+     "question": "Why did Ermengarde just offer 2000 denars AND 'the boy gone north with you whole', paying ransom for Garreth to keep her son?"
+    },
+    {
+     "want": 6,
+     "question": "How can Ermengarde set 2000 denars on the table when the treasury only holds barely 1500 and Yusra isn't even in the room?"
+    },
+    {
+     "want": 6,
+     "question": "Why is the rider at the gate asking if 'the lady's son has had news of Lord Aimery's ransom' when Aimery IS the lady's son?"
+    },
+    {
+     "want": 6,
+     "question": "Will Garreth take the 2000 denars?"
+    },
+    {
+     "want": 5,
+     "question": "Is the deal completely finished now that Hugo is counting out 1000 denars?"
+    },
+    {
+     "want": 4,
+     "question": "none"
+    }
+   ],
+   "stop_beat": 10,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 5,
+     "depth": 6,
+     "voice": 7,
+     "motive": 7,
+     "change": 5
+    },
+    "Hugo": {
+     "coherence": 7,
+     "depth": 6,
+     "voice": 7,
+     "motive": 7,
+     "change": 5
+    },
+    "Yusra": {
+     "coherence": 5,
+     "depth": 1,
+     "voice": 1,
+     "motive": 1,
+     "change": 0
+    }
+   },
+   "best_line": "A writing man in a camp of sellswords, captain, that's a hostage to fortune , paper outlives fever.",
+   "main_flaw": "Yusra is excluded from the scene entirely in the opening (\"Yusra's presence is felt somewhere below in the tower\") and never speaks a single line, while Ermengarde offers 2000 denars she doesn't have and nonsensically proposes \"two thousand denars, and the boy gone north with you whole\".",
+   "coherence_faults": [
+    "Yusra's presence is felt somewhere below in the tower she has been given. (Excludes one of the three witnesses from the room for the entire scene)",
+    "two thousand denars, and the boy gone north with you whole (Ermengarde offers to pay 2000 denars for Garreth to take her son north with him, and promises 2000 denars when the treasury only has 1500 and Yusra is not present to lend)"
+   ]
+  },
+  "ranking": [
+   {
+    "version": "B",
+    "why": "The only version with zero coherence faults, sharp strategic escalation from every character, and a brilliant final beat from Hugo."
+   },
+   {
+    "version": "C",
+    "why": "Strong atmospheric tension and great character voices (especially Yusra), marred only by a factual error on the treasury sum in the final beat."
+   },
+   {
+    "version": "D",
+    "why": "High dramatic intensity when Yusra exposes Hugo's debt in beat 6, though the physical logic of the coin count falls apart in the later beats."
+   },
+   {
+    "version": "A",
+    "why": "Good early tension and use of Yusra's debt, but suffers from a speaker-identity confusion in beat 6 and an unbacked 4000-denar promise."
+   },
+   {
+    "version": "E",
+    "why": "Intriguing cat-and-mouse dialogue, but the central prop of the letter mutates incoherently and Hugo's motives around his own secret make little sense."
+   },
+   {
+    "version": "F",
+    "why": "Writes Yusra out of the room entirely in the intro, flattens the negotiation into a two-way haggle, and makes several nonsensical phrasing and math errors."
+   }
+  ]
+ },
+ "raw": null
+}

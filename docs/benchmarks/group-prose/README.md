@@ -100,6 +100,36 @@ Graded blind together by a fresh Opus grader (`grading-2026-11-30/grades-v2-grok
   followed Garreth across the yard. One scene each.
 - Grok 4.20 is also the bench's NSFW fallback; that role was not measured (no line fell back to it in these scenes).
 
+### Retention run, 01/12/2026: GLM only, ransom table v4 and manor supper v2, two scenes each
+
+Gabriel: measure whether the reader wants the next beat. The player on a fixed model (DeepSeek V4.1 Flash), everyone in
+the room for ten beats, three blind graders (a fresh Claude Opus, GPT 6.2 Sol and Gemini 4 Argon through
+`Tools/GroupBench/grade_external.py`), each reading beat by beat (`grader-retention.md`). For the manor supper, Dumas's
+"The Dinner" (1888 English text) was graded blind among the scenes. Want = mean wish to read the next beat (0-10);
+witness = mean of coherence, depth, voice, motive and change over the three NPCs; means over the three graders and the two
+scenes. Grades and keys: `grading-2026-12-01-retention/`. $2.38 for the scenes, $0.43 for the two outside graders.
+
+| Scene | Model | Want | Witness | Share of Dumas (want) |
+|---|---|---|---|---|
+| Manor supper | Dumas, "The Dinner" (anchor) | 8.0 | 7.4 | 100% |
+| Manor supper | GLM 5.2 | 7.7 | 7.6 | 95% |
+| Manor supper | GLM 5.3 | 7.2 | 7.1 | 90% |
+| Manor supper | GLM 5.3 Flash | 6.8 | 6.2 | 85% |
+| Ransom table | GLM 5.3 | 7.4 | 7.3 | |
+| Ransom table | GLM 5.2 | 6.7 | 6.9 | |
+| Ransom table | GLM 5.3 Flash | 6.4 | 5.9 | |
+
+- No grader would have put any of the twelve scenes down early, except one ransom scene of GLM 5.3 Flash (Opus, after
+  beat 9). GLM 5.3 Flash wrote the last-ranked scene of both settings for all three graders.
+- Two scenes per model leave wide swings: one grader ranked GLM 5.2's two manor scenes 2nd and 6th of seven.
+- The graders: only Opus ranked Dumas first; Gemini put him second, GPT 6.2 Sol third. GPT also grades highest across the
+  board (witness 8+), so it separates least. Opus is the most discriminating; Gemini the better second grader.
+- Faults the graders named: the husband who suddenly knows the secret, a guilty woman accusing aloud with no reaction,
+  secrets stated with no pressure (the treasury in beat 2), sums promised that do not exist, a scene that settles into
+  drafting a contract, a character placed elsewhere by the composed opening and never heard.
+- The anchor may be recognised (a famous chapter) and is old narrated prose in another form: a guide to the ceiling, not
+  an exact one.
+
 ### What the graders saw
 
 - The best scenes surface secrets under pressure (the treasury figure forced out of Hugo, Yusra turning the letter into
