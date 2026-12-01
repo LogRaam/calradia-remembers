@@ -108,9 +108,13 @@ namespace CalradiaRemembers.Tests.Conversation
             : null;
          const string judgeSystem =
             "You are a story editor for an adult captive scene with several captors. After a climax, decide whether the "
-            + "scene has reached a satisfying, natural CLOSE, or whether it should continue with a captor who has NOT yet "
-            + "acted. Prefer to close once continuing would only repeat or drag. Answer with EXACTLY one line: 'CONCLUDE' "
-            + "to end the scene now, or 'NEXT: <name>' to continue with that named captor.";
+            + "scene has reached a satisfying, natural CLOSE, or whether it should CONTINUE with a captor who has NOT yet "
+            + "acted. A captive scene gains power from the prisoner being USED and then DISCARDED: after the lead captor "
+            + "takes their own pleasure, handing the spent prisoner to the waiting men -- used, then thrown to the others "
+            + "-- is a STRONG escalation, not an ending. So CONTINUE whenever a captor who has not acted would bring a new "
+            + "turn or that hand-off; CONCLUDE only when every remaining act would merely repeat what already happened, or "
+            + "the prisoner has already been used by everyone present. Answer with EXACTLY one line: 'CONCLUDE' to end now, "
+            + "or 'NEXT: <name>' to continue with that named captor.";
          var servedNames = new HashSet<string>(StringComparer.Ordinal);
 
          // The cast, hand-built (a net10 test cannot call the mod's builders): a female brigand chief and two of her
@@ -176,6 +180,7 @@ namespace CalradiaRemembers.Tests.Conversation
          ChatSpeaker voiced = null; // the current voiced aggressor, held across the two beats of their act
          var sharedRng = new Random(20261201); // deterministic per-beat shared/focal draw, varied across beats
          var playerRng = new Random(5150); // deterministic continue/respond draw for the prisoner
+         bool forceFocalAct = false; // the close judge chose a specific captor to act next: that act is voiced (the hand-off), not a chief-narrated shared beat
          var cyclesDone = 0;
          // ONE full director arc: the scene runs to the chief's own wind-down and ends when she disposes of the
          // prisoner (Gabriel 01/12/2026: two cycles was too long; "ca devrait se terminer lorsque la cheffe dispose du
@@ -202,7 +207,7 @@ namespace CalradiaRemembers.Tests.Conversation
 
             // Per-beat draw: a SHARED beat (all present captors act at once) suppresses the single voiced aggressor,
             // so the beat is a melee the lead narrates with each captor named; a focal beat keeps the one-steps-up voicing.
-            bool sharedBeat = !respond && CaptiveSharedBeatPolicy.IsSharedBeat(
+            bool sharedBeat = !respond && !forceFocalAct && CaptiveSharedBeatPolicy.IsSharedBeat(
                new CaptiveSharedBeatFacts {FeatureEnabled = true, OtherAggressorsPresentCount = witnesses.Count},
                sharedRng.Next);
 
@@ -334,6 +339,11 @@ namespace CalradiaRemembers.Tests.Conversation
                transcript.AppendLine($"> [close-judge] completedActs {director.CompletedActs}, unserved [{string.Join(", ", unserved)}]"
                                      + $" -> reply \"{jreply}\" -> {decision.Action}{picked}");
                transcript.AppendLine();
+
+               // The judge chose a specific captor to take the prisoner next: force that act to be VOICED by him (the
+               // hand-off "thrown to the others"), not a chief-narrated shared beat. An unnamed continue leaves the
+               // shared/focal draw as today.
+               forceFocalAct = decision.Action == SceneCloseAction.Continue && !string.IsNullOrEmpty(decision.NextCaptor);
 
                if (decision.Action == SceneCloseAction.Conclude)
                {
