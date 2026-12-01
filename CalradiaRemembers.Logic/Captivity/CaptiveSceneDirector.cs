@@ -67,6 +67,14 @@ namespace CalradiaRemembers.Logic.Captivity
       /// <summary>True once the structure is exhausted and the scene should close.</summary>
       public bool IsConcluding => CurrentStage == CaptiveSceneStage.Conclude;
 
+      /// <summary>
+      ///   How many acts have fully finished (each ends on a Climax). Zero through the lead's opening act, 1 once
+      ///   it has climaxed and a second act begins, and so on. A beat with <see cref="CompletedActs" /> &gt;= 1 is a
+      ///   repeat act: an earlier act already stripped and climaxed, so the scene must continue from there rather
+      ///   than restart the approach (see <see cref="CalradiaRemembers.Logic.Captivity.CaptiveSceneContinuityPolicy" />).
+      /// </summary>
+      public int CompletedActs => _completedActs;
+
       /// <summary>True when the captor should react to a just-made player intervention this beat.</summary>
       public bool ReactToIntervention { get; private set; }
 

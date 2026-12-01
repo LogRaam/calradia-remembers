@@ -282,6 +282,18 @@ namespace CalradiaRemembers.Chat
       }
 
       /// <summary>
+      ///   The scene-continuity note for this captive beat, or null. Non-null only on a REPEAT act with the switch
+      ///   on (the lead's own repeat act too, not just a voiced aggressor's), so the beat continues from where the
+      ///   scene stands instead of restarting the approach. Fed to the captive context; the prompt renders it only
+      ///   when set, so with the switch off nothing changes.
+      /// </summary>
+      private string SceneContinuityNoteNow()
+         => CaptiveSceneContinuityPolicy.NoteFor(new CaptiveSceneContinuityFacts {
+            FeatureEnabled = ModSettings.VoicedCaptiveAggressors,
+            CompletedActs = _director?.CompletedActs ?? 0
+         });
+
+      /// <summary>
       ///   Tells the speaker of the turn who each person present is to them: kin and rank (fearente, Nexus, 29/10/2026).
       ///   Last, so every copy made before it cannot drop it, and from the speaker's own side of the room.
       /// </summary>

@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-861 rules read 631 facts.
+862 rules read 632 facts.
 
 ## Facts read by more than one rule
 
@@ -484,6 +484,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `CaptiveKinDescriber.Marker`: `Hero.IsPrisoner`
 - `CaptiveNameMatch.Best`: `Character.HeroObject`, `Clan.Settlements`, `MobileParty.PrisonRoster`, `Party.PrisonRoster`, `TroopRoster.GetTroopRoster`
 - `CaptiveOfferFacts`: `AgeModel.HeroComesOfAge`, `Clan.Kingdom`, `Clan.Leader`, `Hero.Age`, `Hero.Clan`, `Hero.GetTraitLevel`, `Hero.Gold`, `Hero.IsFemale`, `Kingdom.RulingClan`, `ModSettings.AdultContentLevel`, `Romantic.IsCompatibleWith`
+- `CaptiveSceneContinuityFacts`: `ModSettings.VoicedCaptiveAggressors`
 - `CaptorAudienceFacts`: `Clan.Tier`, `Hero.GetTraitLevel`
 - `CaptorAudiencePolicy.HardcoreShare`: `Clan.Tier`, `Hero.CurrentSettlement`, `Hero.GetTraitLevel`, `Hero.PartyBelongedToAsPrisoner`, `MobileParty.IsBandit`, `MobileParty.LeaderHero`, `PartyBase.MobileParty`, `PartyBase.Settlement`, `Settlement.Owner`
 - `CaptorAudiencePolicy.Select`: `Clan.Tier`, `Hero.CurrentSettlement`, `Hero.GetTraitLevel`, `Hero.PartyBelongedToAsPrisoner`, `MobileParty.IsBandit`, `MobileParty.LeaderHero`, `PartyBase.MobileParty`, `PartyBase.Settlement`, `Settlement.Owner`

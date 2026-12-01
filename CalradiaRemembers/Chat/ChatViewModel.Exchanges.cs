@@ -194,6 +194,7 @@ namespace CalradiaRemembers.Chat
                aggressorKind: voiceSpeaker != null
                   ? CaptiveAggressorKind.Lead
                   : _director?.CurrentAggressor ?? CaptiveAggressorKind.Lead,
+               sceneContinuityNote: SceneContinuityNoteNow(),
                captiveVictimName: _captiveVictimName,
                playerCoercedAgainstCompanion: _captivePlayerCoerced,
                captiveVictimIsFemale: _captiveVictimIsFemale,
@@ -912,6 +913,7 @@ namespace CalradiaRemembers.Chat
                captorIsBandit: IsCaptiveEncounter && _captiveEncounterIsBandit,
                sceneStage: _director?.CurrentStage ?? CaptiveSceneStage.Intro,
                aggressorKind: _director?.CurrentAggressor ?? CaptiveAggressorKind.Lead,
+               sceneContinuityNote: SceneContinuityNoteNow(),
                reactToPlayerIntervention: _director?.ReactToIntervention ?? false,
                captiveVictimName: IsCaptiveEncounter
                   ? _captiveVictimName

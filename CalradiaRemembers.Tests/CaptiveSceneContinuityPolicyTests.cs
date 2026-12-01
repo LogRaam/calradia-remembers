@@ -1,0 +1,67 @@
+// Code written by Gabriel Mailhot, 30/11/2026.
+// Captive scenes, "do not restart the scene on a second act": this policy turns the director's act count into a
+// short continuity note the prompt carries, so a repeat act continues from where the scene stands instead of
+// re-stripping an already-naked prisoner and saying "I haven't even begun" moments after a climax (the exact flaw
+// the 2026-08-14 rp_bench scene 4 showed, directorConcluded=no). Its answer is read by the captive turn
+// composition in ChatViewModel and written into the SDK stage directive. The note is opt-in behind the same switch
+// as the voiced aggressors, so with it off the prompt is unchanged (Gabriel 30/11/2026: "un toggle pour ne pas
+// briser le systeme actuel"). If this is wrong, either a repeat act keeps restarting the approach (the bug), or a
+// note fires on the opening act and forbids the very undressing and first approach that belong there.
+
+#region
+
+using CalradiaRemembers.Logic.Captivity;
+using FluentAssertions;
+using NUnit.Framework;
+
+#endregion
+
+namespace CalradiaRemembers.Tests
+{
+   [TestFixture]
+   public sealed class CaptiveSceneContinuityPolicyTests
+   {
+      // The opening act IS where undressing and the first approach belong; a continuity note there would forbid
+      // them and break the scene's start. Pins that no note fires until at least one act has finished.
+      [Test]
+      public void GIVEN_the_opening_act_WHEN_building_the_note_THEN_there_is_none()
+      {
+         CaptiveSceneContinuityPolicy.NoteFor(Facts(completedActs: 0)).Should().BeNull();
+      }
+
+      // The bug itself: a second act re-strips an already-naked prisoner and acts as though nothing has happened.
+      // Pins that from the first repeat act the beat is told the prior state and told not to restart.
+      [Test]
+      public void GIVEN_a_repeat_act_WHEN_building_the_note_THEN_it_tells_the_beat_not_to_restart()
+      {
+         string note = CaptiveSceneContinuityPolicy.NoteFor(Facts(completedActs: 1));
+
+         note.Should().NotBeNullOrEmpty();
+         note.Should().ContainEquivalentOf("already stripped");
+         note.Should().ContainEquivalentOf("do not undress them again");
+         note.Should().ContainEquivalentOf("continue from where the scene");
+      }
+
+      // A later act (third and beyond) is still a repeat: the note must keep firing, not just on the second act.
+      [Test]
+      public void GIVEN_a_third_act_WHEN_building_the_note_THEN_it_still_fires()
+      {
+         CaptiveSceneContinuityPolicy.NoteFor(Facts(completedActs: 2)).Should().NotBeNullOrEmpty();
+      }
+
+      // The safety guarantee: with the switch off, the prompt must be exactly as before, so no note is ever built
+      // even deep into a scene with several finished acts.
+      [Test]
+      public void GIVEN_the_switch_off_WHEN_building_the_note_on_a_repeat_act_THEN_there_is_none()
+      {
+         CaptiveSceneContinuityPolicy.NoteFor(Facts(completedActs: 2, featureEnabled: false)).Should().BeNull();
+      }
+
+      #region private
+
+      private static CaptiveSceneContinuityFacts Facts(int completedActs, bool featureEnabled = true)
+         => new() {FeatureEnabled = featureEnabled, CompletedActs = completedActs};
+
+      #endregion
+   }
+}

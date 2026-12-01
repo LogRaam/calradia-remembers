@@ -144,6 +144,31 @@ namespace CalradiaRemembers.Tests
          director.CurrentStage.Should().Be(CaptiveSceneStage.Initiate); // a fresh act carries no Intro
       }
 
+      // CompletedActs is the signal the scene-continuity note keys on (CaptiveSceneContinuityPolicy): it must read
+      // 0 through the whole opening act and only rise to 1 once that act has climaxed and a repeat act begins. If it
+      // rose early, the opening act would be told not to undress; if it never rose, a repeat act would restart the
+      // scene (the re-stripping / "I haven't even begun" bug the note exists to stop).
+      [Test]
+      public void GIVEN_the_opening_act_then_a_repeat_WHEN_counting_completed_acts_THEN_it_is_zero_then_one()
+      {
+         //Arrange: always rolls "continue", so a repeat lead act opens after the first climaxes.
+         var director = new CaptiveSceneDirector(false, 0, StubRandomSource.AlwaysLow, false, CaptiveSceneIntent.Interrogation);
+
+         //Assert: nothing has finished through the opening act (Intro, Initiate, Intensify, Climax).
+         director.CompletedActs.Should().Be(0);
+         director.AdvanceStory(); // Initiate
+         director.AdvanceStory(); // Intensify
+         director.AdvanceStory(); // Climax
+         director.CompletedActs.Should().Be(0, "the opening act has not finished until the decide step");
+
+         //Act: the decide step after Climax finishes the act and opens a repeat.
+         director.AdvanceStory();
+
+         //Assert
+         director.CurrentStage.Should().Be(CaptiveSceneStage.Initiate);
+         director.CompletedActs.Should().Be(1, "one act has finished; this beat is a repeat, not the opening");
+      }
+
       // ── Concluding after the lead act ──────────────────────────────────────
 
       // Pins that "stop" lands on Aftermath first, not straight on Conclude: skipping the come-down beat would

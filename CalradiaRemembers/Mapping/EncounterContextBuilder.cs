@@ -220,6 +220,7 @@ namespace CalradiaRemembers.Mapping
          bool captorIsBandit = false,
          CaptiveSceneStage sceneStage = CaptiveSceneStage.Intro,
          CaptiveAggressorKind aggressorKind = CaptiveAggressorKind.Lead,
+         string sceneContinuityNote = null,
          bool reactToPlayerIntervention = false,
          string captiveVictimName = null,
          bool playerCoercedAgainstCompanion = false,
@@ -549,6 +550,7 @@ namespace CalradiaRemembers.Mapping
             IsFinalSceneBeat = isFinalSceneBeat,
             SceneStage = sceneStage,
             AggressorKind = aggressorKind,
+            SceneContinuityNote = sceneContinuityNote,
             ReactToPlayerIntervention = reactToPlayerIntervention,
             CaptorIsBandit = captorIsBandit,
             // A brigand by station: a faceless bandit, OR a named nemesis who still belongs to a bandit clan.

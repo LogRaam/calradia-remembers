@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 707 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1865 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1867 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 307 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2010,7 +2010,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SkirmishMemoryText` | public static class | Pure: the folded "small fights" memory a companion keeps of the skirmishes shared with the player. |
 | `TalliedFoe` | public class | One foe a hero put out of the fight, with the campaign's verdict on them afterwards. |
 
-### CalradiaRemembers.Logic.Captivity (35)
+### CalradiaRemembers.Logic.Captivity (37)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2028,6 +2028,8 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `CaptiveOfferFacts` | public class | What decides a captive's offer. |
 | `CaptiveOfferPolicy` | public static class | Decides a captive's offer. |
 | `CaptiveSceneArcPolicy` | public static class | Picks the lead captor's opening arc as a WEIGHTED draw over SceneArc, mirroring CaptiveEncounterPolicy.SelectIntent's draw style: context LEANS the odds rather than gating them, and every arc keeps a floor weight so it c... |
+| `CaptiveSceneContinuityFacts` | public class | The facts of a captive beat that decide whether the prompt carries a scene-continuity note. |
+| `CaptiveSceneContinuityPolicy` | public static class | Builds the scene-continuity note the captive prompt carries so a repeat act does not restart the approach. |
 | `CaptiveSceneDirector` | public class | The "director" of a captive scene: a small state machine that owns the dramatic structure so the model never has to (and never loops a beat). |
 | `CaptiveTerm` | public enum | A term a captive may put on the table for her freedom. |
 | `CaptivityRansomPolicy` | public static class | Whether the game's own ransom offer reaches the player. |
