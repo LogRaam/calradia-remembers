@@ -38,16 +38,17 @@ namespace CalradiaRemembers.Tests.Conversation
    {
       private const int MaxBeats = 40; // safety cap; the cycle logic ends the scene, and respond beats do not advance it
 
-      // What the prisoner types when the RND says they act rather than continue: defiance, a plea, a bargain, a
-      // question, a physical attempt. Kept short, the shape a real player types into a captive scene.
+      // What the prisoner does when the RND says they react rather than continue (Gabriel 01/12/2026: the player's
+      // interventions should be REACTIONS and expressions of PAIN, not spoken lines -- a spoken line can reorient the
+      // scene, which is what fed the earlier torture drift). So these are wordless: a flinch, a cry, a struggle.
       private static readonly string[] PlayerLines = {
-         "I won't give you the satisfaction.",
-         "You'll hang for this when my people come for me.",
-         "Please. I can pay. Name your price and let me go.",
-         "I spit at your feet.",
-         "Do your worst. I feel nothing.",
-         "I twist against the hands holding me and try to wrench free.",
-         "Why are you really doing this? What do you want from me?"
+         "*flinches hard and tries to twist away from the grip*",
+         "*a muffled, broken cry tears loose*",
+         "*gasps, body going rigid, straining against the hands that hold*",
+         "*eyes screwed shut, a shudder running through the whole body*",
+         "*struggles, a wordless sound of protest*",
+         "*breath coming ragged and fast, jaw clenched against the pain*",
+         "*goes limp for a moment, then jerks weakly against the hold*"
       };
 
       [Test]
@@ -121,7 +122,12 @@ namespace CalradiaRemembers.Tests.Conversation
          var sharedRng = new Random(20261201); // deterministic per-beat shared/focal draw, varied across beats
          var playerRng = new Random(5150); // deterministic continue/respond draw for the prisoner
          var cyclesDone = 0;
-         const int maxCycles = 2; // let the scene EXTEND across director cycles (the game's "Please continue"), then end
+         // ONE full director arc: the scene runs to the chief's own wind-down and ends when she disposes of the
+         // prisoner (Gabriel 01/12/2026: two cycles was too long; "ca devrait se terminer lorsque la cheffe dispose du
+         // prisonnier"). This still extends past the old mid-act cut -- it ends on the director's real Conclude, not
+         // at a fixed beat. In the GAME the director itself decides conclude-vs-restart; the bench no longer forces a
+         // second cycle.
+         const int maxCycles = 1;
 
          for (var beat = 0; beat <= MaxBeats; beat++)
          {
@@ -205,7 +211,7 @@ namespace CalradiaRemembers.Tests.Conversation
 
             string system = builder.BuildSystemPrompt(beatProfile, world, context);
             string closer = respond
-               ? "\n\n[The prisoner just spoke or acted (the last line above). Answer it in character as " + speakerName + ", within this beat.]"
+               ? "\n\n[The prisoner just reacted or struggled wordlessly (the last line above). Acknowledge it in character as " + speakerName + ", within this beat; it does not change the beat.]"
                : "\n\n[Continue, as " + speakerName + ".]";
             string sceneBlock = sceneSoFar.Count == 0
                ? "[The scene opens. You hold the prisoner before you and your band.]"
