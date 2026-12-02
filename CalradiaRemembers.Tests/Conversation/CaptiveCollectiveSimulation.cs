@@ -218,17 +218,26 @@ namespace CalradiaRemembers.Tests.Conversation
          NpcProfile elsa = withCompanion ? BondedCompanion(companionName) : null;
          var companionRng = new Random(7788); // deterministic companion-voice draw
          var captorsRoster = witnesses.Where(w => !w.IsCaptiveVictim).ToList(); // the room SHE reads: her captors, not herself
+         bool prevWasRespond = false; // no two REACT beats back to back (see below)
+         int lastPlayerLineIdx = -1;  // never the same struggle line twice in a row
 
          for (var beat = 0; beat <= MaxBeats; beat++)
          {
             // The prisoner sometimes ACTS instead of silently continuing (a RND, as a real player does). On a respond
             // turn the captor REACTS in place: the director does NOT advance (the game's DevelopInPlace), the lead
             // speaks (the typed-intervention path does not swap in a voiced aggressor, slice 2), and it is no melee.
-            bool respond = sceneSoFar.Count > 0 && playerRng.Next(100) < 35;
+            // NEVER two respond beats back to back: a REACT does not advance the director, so two in a row leave the
+            // captor reacting to the same wordless struggle at the same act and stage -- which produced two IDENTICAL
+            // beats (Gabriel 01/12/2026: "beat 13 et 14 sont la meme chose"). An advancing beat must sit between them.
+            bool respond = sceneSoFar.Count > 0 && !prevWasRespond && playerRng.Next(100) < 35;
+            prevWasRespond = respond;
             string playerLine = null;
             if (respond)
             {
-               playerLine = PlayerLines[playerRng.Next(PlayerLines.Length)];
+               int idx = playerRng.Next(PlayerLines.Length);
+               if (idx == lastPlayerLineIdx) idx = (idx + 1) % PlayerLines.Length; // never repeat the struggle line
+               lastPlayerLineIdx = idx;
+               playerLine = PlayerLines[idx];
                sceneSoFar.Add("Prisoner (you): " + playerLine);
             }
 
