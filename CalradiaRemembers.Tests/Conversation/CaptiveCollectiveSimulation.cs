@@ -439,10 +439,15 @@ namespace CalradiaRemembers.Tests.Conversation
          var builder = new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false};
          var world = new WorldState {CurrentDay = 10};
 
+         bool open = Environment.GetEnvironmentVariable("CR_SIM_OPEN") == "1";
+
          var transcript = new StringBuilder();
          transcript.AppendLine($"# Companion-victim bond scene - {model} ({reasoning})  {DateTime.Now:yyyy-MM-dd HH:mm}");
          transcript.AppendLine($"Male captive player; {companion}, a female companion taken with him, is DRAWN to him (she voices her own beats);");
          transcript.AppendLine("a male bandit chief + two male ruffians. The chief is NOT told the bond -- he must READ it from her behaviour and seize it.");
+         transcript.AppendLine(open
+            ? "OPEN scene: both prisoners available, the chief chooses the target freely (player / companion / both)."
+            : "DIRECTED scene: the chief works on the companion to break the player (CR_SIM_OPEN=1 for the open scene).");
          transcript.AppendLine();
 
          var sceneSoFar = new List<string>();
@@ -468,7 +473,10 @@ namespace CalradiaRemembers.Tests.Conversation
                   CaptorIsBandit = true,
                   CaptiveVictimName = companion,
                   CaptiveVictimIsFemale = true,
-                  // The chief is deliberately NOT told the bond: it is emergent (READ YOUR PRISONERS always-on).
+                  // CR_SIM_OPEN=1: the OPEN scene -- both prisoners available, the chief chooses the target freely
+                  // (player / companion / both). Off: the directed scene (chief works on the companion). The chief is
+                  // never told the bond either way: it is emergent (READ YOUR PRISONERS).
+                  CaptiveOpenBothTargets = open,
                   Witnesses = witnesses
                };
 
