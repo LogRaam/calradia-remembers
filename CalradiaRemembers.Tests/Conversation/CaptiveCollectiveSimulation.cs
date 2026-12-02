@@ -128,6 +128,18 @@ namespace CalradiaRemembers.Tests.Conversation
          };
          var aggressorProfiles = new List<NpcProfile> {AggressorProfile(witnesses[0]), AggressorProfile(witnesses[1])};
 
+         // CR_SIM_COMPANION=1: add a female companion, taken WITH the player and bonded to them, as a participant in
+         // the SAME calibrated collective scene (Gabriel 01/12/2026: don't build a different scene -- add her here, and
+         // the director / appetites / shared / voiced / close-judge all apply). She is present and targetable (the open
+         // framing, CaptiveOpenBothTargets); the bond is emergent. Added AFTER the two men so the aggressor indices hold.
+         bool withCompanion = Environment.GetEnvironmentVariable("CR_SIM_COMPANION") == "1";
+         const string companionName = "Elsa";
+         if (withCompanion)
+            witnesses.Add(new WitnessEntry {
+               Name = companionName, HeroStringId = "bench_companion", IsFemale = true, IsCaptiveVictim = true,
+               RelationToNpc = "the player's companion, taken captive alongside them, bound at your mercy"
+            });
+
          // Deterministic rng. SEQUENTIAL (default) [30, 60, 60, 60]: arc 30 is the SlowBurn band for a bandit
          // (Classic[0,25) / SlowBurn[25,35) / Sudden[35,90)) so the lead gets the full build-up; the QueueOthers roll
          // 60 skips GroupTogether (>= 50) and enqueues both others as sequential AnotherSingle (< 70), each taking
@@ -275,6 +287,12 @@ namespace CalradiaRemembers.Tests.Conversation
                CaptorAppetite = beatAppetite,
                ReactToPlayerIntervention = respond,
                Witnesses = ctxWitnesses,
+               // Open companion scene (CR_SIM_COMPANION): the companion is present and targetable, inside the full
+               // collective machinery; the bond is emergent (READ YOUR PRISONERS). Off: the stock collective scene.
+               CaptiveVictimName = withCompanion ? companionName : null,
+               CaptiveVictimIsFemale = withCompanion,
+               CaptiveOpenBothTargets = withCompanion,
+               CaptiveVictimBond = withCompanion,
                SceneContinuityNote = continuity
             };
 
