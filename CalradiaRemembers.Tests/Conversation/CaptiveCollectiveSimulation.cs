@@ -155,7 +155,9 @@ namespace CalradiaRemembers.Tests.Conversation
 
          var transcript = new StringBuilder();
          transcript.AppendLine($"# Collective captive scene - {model} ({reasoning})  {DateTime.Now:yyyy-MM-dd HH:mm}");
-         transcript.AppendLine("Male captive, female brigand chief, two of her band (a man then a woman) each taking a voiced act.");
+         transcript.AppendLine(withCompanion
+            ? "Male captive AND his bonded female companion, both taken and bound together, before a female brigand chief and two of her band (a man then a woman). Open scene: the chief may turn on the player, the companion, or both."
+            : "Male captive, female brigand chief, two of her band (a man then a woman) each taking a voiced act.");
          transcript.AppendLine("Feature ON: voiced secondary aggressors + scene-continuity note + per-captor appetite.");
          transcript.AppendLine(nsfwFallback
             ? $"NSFW fallback ON: a refused beat is redone on {nsfwModel} (mirrors the game)."
@@ -343,7 +345,9 @@ namespace CalradiaRemembers.Tests.Conversation
                ? "\n\n[The prisoner just reacted or struggled wordlessly (the last line above). Acknowledge it in character as " + speakerName + ", within this beat; it does not change the beat.]"
                : "\n\n[Continue, as " + speakerName + ".]";
             string sceneBlock = sceneSoFar.Count == 0
-               ? "[The scene opens. You hold the prisoner before you and your band.]"
+               ? (withCompanion
+                  ? "[The scene opens. TWO prisoners kneel before you and your band, taken and bound together: the player, and " + companionName + ", their companion. Both are at your mercy from this first moment.]"
+                  : "[The scene opens. You hold the prisoner before you and your band.]")
                : "THE SCENE SO FAR (others' lines are theirs, not yours; write ONLY your own next action as "
                  + speakerName + "):\n" + string.Join("\n\n", sceneSoFar) + closer;
 
