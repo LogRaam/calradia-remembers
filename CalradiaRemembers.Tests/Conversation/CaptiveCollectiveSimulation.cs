@@ -208,6 +208,15 @@ namespace CalradiaRemembers.Tests.Conversation
          // second cycle.
          const int maxCycles = 1;
 
+         // CR_SIM_COMPANION: the companion is not only present and targetable (the open framing) -- she VOICES her own
+         // beats inside the collective loop, like any second-plane NPC taking the lead (Gabriel 01/12/2026: "le compagnon
+         // peut parler en witness, mais aussi prendre le lead"). When her beat fires she speaks from the victim POV
+         // (CaptiveVictimVoicing + the emergent bond), the director does NOT advance (a reaction in place, like a respond
+         // turn), and her beat is woven among the chief's and the ruffians' -- not a rigid alternation.
+         NpcProfile elsa = withCompanion ? BondedCompanion(companionName) : null;
+         var companionRng = new Random(7788); // deterministic companion-voice draw
+         var captorsRoster = witnesses.Where(w => !w.IsCaptiveVictim).ToList(); // the room SHE reads: her captors, not herself
+
          for (var beat = 0; beat <= MaxBeats; beat++)
          {
             // The prisoner sometimes ACTS instead of silently continuing (a RND, as a real player does). On a respond
@@ -219,6 +228,39 @@ namespace CalradiaRemembers.Tests.Conversation
             {
                playerLine = PlayerLines[playerRng.Next(PlayerLines.Length)];
                sceneSoFar.Add("Prisoner (you): " + playerLine);
+            }
+
+            // The companion VOICES her own beat, like any second-plane NPC taking the lead: she speaks from the victim
+            // POV (drawn to the player, afraid FOR them, never a willing party -- AppendVoicedVictimDirective), the
+            // director does NOT advance (a reaction in place, like a respond turn), and her beat is woven among the
+            // chief's and ruffians' turns, not in rigid alternation. Not on a respond turn (the player just acted) nor
+            // on the opening beat (the chief sets the scene first). She gets the voiced-victim directive, NOT the captor
+            // stage directive (her context leaves CaptiveOpenBothTargets off, so the stage directive stays excluded).
+            bool companionVoices = withCompanion && !respond && sceneSoFar.Count > 0 && companionRng.Next(100) < 30;
+            if (companionVoices)
+            {
+               var herContext = new EncounterContext {
+                  PlayerStatus = PlayerStatusVsNpc.Captive,
+                  CaptiveIntent = CaptiveSceneIntent.PersonalDesire,
+                  CaptorIsBandit = true,
+                  SceneStage = director.CurrentStage,
+                  CaptiveVictimVoicing = true,
+                  CaptiveVictimBond = true,
+                  CaptiveVictimName = companionName,
+                  CaptiveVictimIsFemale = true,
+                  Witnesses = captorsRoster
+               };
+               string herSystem = builder.BuildSystemPrompt(elsa, world, herContext);
+               string herBlock = "THE SCENE SO FAR (others' lines are theirs, not yours; write ONLY your own next action as "
+                  + companionName + "):\n" + string.Join("\n\n", sceneSoFar) + "\n\n[Continue, as " + companionName + ".]";
+               LlmResponse hr = await Complete(client, herSystem, herBlock);
+               cost += hr.Usage?.Cost ?? 0;
+               string hline = (hr.IsSuccess ? hr.Content?.Trim() : null) ?? $"(no reply: {hr.ErrorMessage})";
+               transcript.AppendLine($"## Beat {beat} - {companionName} [VICTIM VOICED] - stage {director.CurrentStage}, completedActs {director.CompletedActs}");
+               transcript.AppendLine(hline);
+               transcript.AppendLine();
+               sceneSoFar.Add($"{companionName}: {hline}");
+               continue; // a reaction in place: the director does not advance
             }
 
             CaptiveAggressorKind who = director.CurrentAggressor;
