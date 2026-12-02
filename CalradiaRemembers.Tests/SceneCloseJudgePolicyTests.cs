@@ -19,6 +19,25 @@ namespace CalradiaRemembers.Tests
    [TestFixture]
    public class SceneCloseJudgePolicyTests
    {
+      // Stake: the companion / open captive scene has no act structure (prompt-arc driven), so its close is a simple
+      // CONCLUDE-or-continue read. It must close when the judge says so OR at the hard cap (no scene cut mid-act, no
+      // infinite scene), and otherwise continue; with the switch off it never closes on the judge's account.
+      [Test]
+      public void GIVEN_the_binary_close_WHEN_the_judge_says_conclude_THEN_it_concludes()
+         => SceneCloseJudgePolicy.ShouldConclude(new SceneCloseBinaryFacts {FeatureEnabled = true, BeatsSoFar = 5, MaxBeats = 14, JudgeReply = "CONCLUDE"}).Should().BeTrue();
+
+      [Test]
+      public void GIVEN_the_binary_close_WHEN_the_judge_says_continue_THEN_it_continues()
+         => SceneCloseJudgePolicy.ShouldConclude(new SceneCloseBinaryFacts {FeatureEnabled = true, BeatsSoFar = 5, MaxBeats = 14, JudgeReply = "CONTINUE"}).Should().BeFalse();
+
+      [Test]
+      public void GIVEN_the_binary_close_WHEN_the_cap_is_reached_THEN_it_concludes_despite_continue()
+         => SceneCloseJudgePolicy.ShouldConclude(new SceneCloseBinaryFacts {FeatureEnabled = true, BeatsSoFar = 14, MaxBeats = 14, JudgeReply = "CONTINUE"}).Should().BeTrue();
+
+      [Test]
+      public void GIVEN_the_binary_close_WHEN_the_switch_is_off_THEN_it_never_concludes_on_the_judge()
+         => SceneCloseJudgePolicy.ShouldConclude(new SceneCloseBinaryFacts {FeatureEnabled = false, BeatsSoFar = 5, MaxBeats = 14, JudgeReply = "CONCLUDE"}).Should().BeFalse();
+
       private static SceneCloseFacts Facts(string reply, IReadOnlyList<string> unserved = null, int completed = 1, int max = 3, bool on = true)
          => new() {
             FeatureEnabled = on,

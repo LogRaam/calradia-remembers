@@ -59,6 +59,22 @@ namespace CalradiaRemembers.Logic.Captivity
       public bool Together { get; init; }
    }
 
+   /// <summary>Facts for the binary conclude-or-continue close of a scene with no act/captor structure.</summary>
+   public sealed class SceneCloseBinaryFacts
+   {
+      /// <summary>The opt-in switch is on. False: never conclude on the judge's account (the scene runs as today).</summary>
+      public bool FeatureEnabled { get; init; }
+
+      /// <summary>How many beats have played so far.</summary>
+      public int BeatsSoFar { get; init; }
+
+      /// <summary>The hard beat cap: at or past it the scene concludes whatever the judge says (backstop, no infinite scene).</summary>
+      public int MaxBeats { get; init; }
+
+      /// <summary>The judge model's raw reply (expected "CONCLUDE" or "CONTINUE").</summary>
+      public string JudgeReply { get; init; }
+   }
+
    /// <summary>Validates a scene-close judge's answer against what is actually possible (see the file header for WHY).</summary>
    public static class SceneCloseJudgePolicy
    {
@@ -98,6 +114,21 @@ namespace CalradiaRemembers.Logic.Captivity
          if (ConcludeWords.Any(w => lower.Contains(w))) return Conclude();
 
          return Continue("");
+      }
+
+      /// <summary>
+      ///   The simple CONCLUDE-or-continue decision for a scene with no act/captor structure (the companion-victim and
+      ///   open captive scenes, which are prompt-arc-driven, not director-driven): the judge reads the scene and says
+      ///   conclude, a hard beat cap is the backstop, and anything else continues. True = conclude now.
+      /// </summary>
+      public static bool ShouldConclude(SceneCloseBinaryFacts facts)
+      {
+         if (facts == null || !facts.FeatureEnabled) return false;
+         if (facts.BeatsSoFar >= facts.MaxBeats) return true;
+
+         string lower = (facts.JudgeReply ?? "").ToLowerInvariant();
+
+         return ConcludeWords.Any(w => lower.Contains(w));
       }
 
       private static SceneCloseDecision Conclude() => new() {Action = SceneCloseAction.Conclude};

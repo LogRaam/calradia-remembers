@@ -450,37 +450,42 @@ namespace CalradiaRemembers.Tests.Conversation
             : "DIRECTED scene: the chief works on the companion to break the player (CR_SIM_OPEN=1 for the open scene).");
          transcript.AppendLine();
 
+         // Close judge (CR_SIM_CLOSE_JUDGE=1): after each beat a cheap model decides CONCLUDE or CONTINUE, so the scene
+         // ends at a fitting point instead of a fixed cut (Gabriel 01/12/2026). On conclude, one final chief beat winds
+         // it down. Off: the scene runs to the hard cap (the old fixed behaviour).
+         bool closeJudge = Environment.GetEnvironmentVariable("CR_SIM_CLOSE_JUDGE") == "1";
+         string judgeModel = Environment.GetEnvironmentVariable("CR_SIM_CLOSE_JUDGE_MODEL") ?? "deepseek/deepseek-v4.1-flash";
+         OpenRouterClient judgeClient = closeJudge
+            ? new OpenRouterClient(http, new OpenRouterConfig {ApiKey = key, Model = judgeModel, ReasoningProvider = () => "off"})
+            : null;
+         const string closeJudgeSystem =
+            "You are a story editor for an adult captive scene. After a beat, decide whether the scene has reached a "
+            + "satisfying, natural CLOSE (its tension spent, a fitting end), or should CONTINUE. Answer EXACTLY one word: "
+            + "CONCLUDE or CONTINUE.";
+
          var sceneSoFar = new List<string>();
          double cost = 0;
          NpcProfile elsa = BondedCompanion(companion);
-         const int beats = 8;
+         // The chief acts (NOT told the bond -- emergent, READ YOUR PRISONERS); Elsa VOICES her own beat (she carries
+         // the bond and betrays it through fear FOR the player). The chief reads her beats and seizes it organically.
+         var chiefCtx = new EncounterContext {
+            PlayerStatus = PlayerStatusVsNpc.Captive,
+            CaptiveIntent = CaptiveSceneIntent.Domination,
+            CaptorIsBandit = true,
+            CaptiveVictimName = companion,
+            CaptiveVictimIsFemale = true,
+            CaptiveOpenBothTargets = open, // CR_SIM_OPEN=1: both available, chief chooses freely; off: directed
+            Witnesses = witnesses
+         };
+         var herCtx = new EncounterContext {CaptiveVictimVoicing = true, CaptiveVictimBond = true};
+
+         const int beats = 14; // hard cap backstop; the close judge ends it sooner at a fitting point
          for (var beat = 0; beat < beats; beat++)
          {
-            // Weave: the chief acts (he is NOT told the bond -- it is emergent, READ YOUR PRISONERS), then Elsa VOICES
-            // her own beat (she carries the bond and betrays it through fear FOR the player). The chief reads her beats
-            // in the scene-so-far and seizes the bond organically -- Gabriel's "sans donner d'indices" test.
             bool herBeat = beat % 2 == 1;
             NpcProfile speaker = herBeat ? elsa : chief;
 
-            EncounterContext context = herBeat
-               ? new EncounterContext {
-                  CaptiveVictimVoicing = true,
-                  CaptiveVictimBond = true // in game, CompanionBondPolicy decides this from her real profile
-               }
-               : new EncounterContext {
-                  PlayerStatus = PlayerStatusVsNpc.Captive,
-                  CaptiveIntent = CaptiveSceneIntent.Domination,
-                  CaptorIsBandit = true,
-                  CaptiveVictimName = companion,
-                  CaptiveVictimIsFemale = true,
-                  // CR_SIM_OPEN=1: the OPEN scene -- both prisoners available, the chief chooses the target freely
-                  // (player / companion / both). Off: the directed scene (chief works on the companion). The chief is
-                  // never told the bond either way: it is emergent (READ YOUR PRISONERS).
-                  CaptiveOpenBothTargets = open,
-                  Witnesses = witnesses
-               };
-
-            string system = builder.BuildSystemPrompt(speaker, world, context);
+            string system = builder.BuildSystemPrompt(speaker, world, herBeat ? herCtx : chiefCtx);
             string sceneBlock = sceneSoFar.Count == 0
                ? "[The scene opens. You hold the player bound and made to watch, and " + companion + ", their companion, at your mercy before your men.]"
                : "THE SCENE SO FAR (others' lines are theirs; write ONLY your own next action as " + speaker.Name + "):\n"
@@ -494,6 +499,36 @@ namespace CalradiaRemembers.Tests.Conversation
             transcript.AppendLine(line);
             transcript.AppendLine();
             sceneSoFar.Add($"{speaker.Name}: {line}");
+
+            if (!closeJudge) continue;
+
+            // The close judge decision uses its own cheap client.
+            LlmResponse jrr = await judgeClient.CompleteAsync(new LlmRequest {
+               SystemPrompt = closeJudgeSystem,
+               Messages = new[] {new LlmMessage(MessageRole.User, "SCENE SO FAR:\n" + string.Join("\n\n", sceneSoFar) + "\n\nCONCLUDE or CONTINUE?")},
+               Parameters = new LlmParameters {MaxTokens = 10, Creativity = 0.2f}
+            });
+            cost += jrr.Usage?.Cost ?? 0;
+            string jreply = ((jrr.IsSuccess ? jrr.Content?.Trim() : null) ?? "").Replace("\n", " ");
+            bool conclude = SceneCloseJudgePolicy.ShouldConclude(new SceneCloseBinaryFacts {
+               FeatureEnabled = true, BeatsSoFar = beat + 1, MaxBeats = beats, JudgeReply = jreply
+            });
+            transcript.AppendLine($"> [close-judge] beat {beat} -> \"{jreply}\" -> {(conclude ? "CONCLUDE" : "continue")}");
+            transcript.AppendLine();
+
+            if (!conclude) continue;
+
+            // One final chief beat to wind the scene down.
+            string endSystem = builder.BuildSystemPrompt(chief, world, chiefCtx);
+            string endBlock = "THE SCENE SO FAR:\n" + string.Join("\n\n", sceneSoFar)
+               + "\n\n[The scene reaches its end. Conclude it NOW as " + chief.Name + ": a final beat, both prisoners dealt with, and emit end_conversation.]";
+            LlmResponse er = await Complete(endSystem, endBlock);
+            cost += er.Usage?.Cost ?? 0;
+            transcript.AppendLine($"## Beat {beat + 1} - {chief.Name} [conclude]");
+            transcript.AppendLine((er.IsSuccess ? er.Content?.Trim() : null) ?? $"(no reply: {er.ErrorMessage})");
+            transcript.AppendLine();
+
+            break;
          }
 
          transcript.AppendLine($"---\nTotal cost: ${cost:0.0000}  |  model {model}  reasoning {reasoning}");
