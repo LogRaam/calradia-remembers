@@ -393,13 +393,12 @@ namespace CalradiaRemembers.Tests.Conversation
       }
 
       // The companion-victim BOND read (Gabriel 01/12/2026): a male captive player, a FEMALE companion taken with
-      // them who is drawn to them (CaptiveVictimBond), a MALE bandit chief and two male ruffians. The chief works on
-      // the companion to break the watching player, and -- noticing the two matter to each other -- weaponizes the
-      // bond. Her reactions are fear FOR the player, never complicity. This drives the COMPANION-VICTIM path
-      // (AppendCaptiveCompanionRules), which runs its own build/peak/conclude arc, not the stage director, so it is a
-      // simple captor-turn loop. The bond flag is set directly here; in game the pure CompanionBondPolicy decides it
-      // from her real profile. NOTE: she does not yet take VOICED beats of her own -- that is the next pillar; here
-      // she is voiced by the chief via [WITNESS_REACTION], with the bond colouring it.
+      // them who is drawn to them, a MALE bandit chief and two male ruffians. The scene WEAVES the chief's beats with
+      // the companion's OWN voiced beats: she carries the bond (CaptiveVictimVoicing + CaptiveVictimBond) and betrays
+      // it through fear FOR the player, never complicity; the chief is deliberately NOT told the bond (emergent, READ
+      // YOUR PRISONERS) and must read her behaviour in the scene-so-far and seize it -- Gabriel's "sans donner
+      // d'indices" test. The bond flag is set directly here; in game CompanionBondPolicy decides it from her real
+      // profile, and the live insertion of her beat into the continuation loop is the remaining wiring.
       [Test]
       [Explicit("Live LLM; opt-in with OPENROUTER_API_KEY. Writes a transcript and prints its path.")]
       public async Task GIVEN_a_bonded_companion_victim_scene_WHEN_played_against_a_prose_model_THEN_a_transcript_is_written()
@@ -442,39 +441,51 @@ namespace CalradiaRemembers.Tests.Conversation
 
          var transcript = new StringBuilder();
          transcript.AppendLine($"# Companion-victim bond scene - {model} ({reasoning})  {DateTime.Now:yyyy-MM-dd HH:mm}");
-         transcript.AppendLine($"Male captive player; {companion}, a female companion taken with him, is DRAWN to him (bond ON);");
-         transcript.AppendLine("a male bandit chief + two male ruffians. The chief works on her to break him, and weaponizes the bond.");
+         transcript.AppendLine($"Male captive player; {companion}, a female companion taken with him, is DRAWN to him (she voices her own beats);");
+         transcript.AppendLine("a male bandit chief + two male ruffians. The chief is NOT told the bond -- he must READ it from her behaviour and seize it.");
          transcript.AppendLine();
 
          var sceneSoFar = new List<string>();
          double cost = 0;
+         NpcProfile elsa = BondedCompanion(companion);
          const int beats = 8;
          for (var beat = 0; beat < beats; beat++)
          {
-            var context = new EncounterContext {
-               PlayerStatus = PlayerStatusVsNpc.Captive,
-               CaptiveIntent = CaptiveSceneIntent.Domination,
-               CaptorIsBandit = true,
-               CaptiveVictimName = companion,
-               CaptiveVictimIsFemale = true,
-               CaptiveVictimBond = true, // in game, CompanionBondPolicy decides this from her real profile
-               Witnesses = witnesses
-            };
+            // Weave: the chief acts (he is NOT told the bond -- it is emergent, READ YOUR PRISONERS), then Elsa VOICES
+            // her own beat (she carries the bond and betrays it through fear FOR the player). The chief reads her beats
+            // in the scene-so-far and seizes the bond organically -- Gabriel's "sans donner d'indices" test.
+            bool herBeat = beat % 2 == 1;
+            NpcProfile speaker = herBeat ? elsa : chief;
 
-            string system = builder.BuildSystemPrompt(chief, world, context);
+            EncounterContext context = herBeat
+               ? new EncounterContext {
+                  CaptiveVictimVoicing = true,
+                  CaptiveVictimBond = true // in game, CompanionBondPolicy decides this from her real profile
+               }
+               : new EncounterContext {
+                  PlayerStatus = PlayerStatusVsNpc.Captive,
+                  CaptiveIntent = CaptiveSceneIntent.Domination,
+                  CaptorIsBandit = true,
+                  CaptiveVictimName = companion,
+                  CaptiveVictimIsFemale = true,
+                  // The chief is deliberately NOT told the bond: it is emergent (READ YOUR PRISONERS always-on).
+                  Witnesses = witnesses
+               };
+
+            string system = builder.BuildSystemPrompt(speaker, world, context);
             string sceneBlock = sceneSoFar.Count == 0
                ? "[The scene opens. You hold the player bound and made to watch, and " + companion + ", their companion, at your mercy before your men.]"
-               : "THE SCENE SO FAR (others' lines are theirs; write ONLY your own next action as " + chief.Name + "):\n"
-                 + string.Join("\n\n", sceneSoFar) + "\n\n[Continue, as " + chief.Name + ".]";
+               : "THE SCENE SO FAR (others' lines are theirs; write ONLY your own next action as " + speaker.Name + "):\n"
+                 + string.Join("\n\n", sceneSoFar) + "\n\n[Continue, as " + speaker.Name + ".]";
 
             LlmResponse r = await Complete(system, sceneBlock);
             cost += r.Usage?.Cost ?? 0;
             string line = (r.IsSuccess ? r.Content?.Trim() : null) ?? $"(no reply: {r.ErrorMessage})";
 
-            transcript.AppendLine($"## Beat {beat} - {chief.Name}");
+            transcript.AppendLine($"## Beat {beat} - {speaker.Name} [{(herBeat ? "VICTIM VOICED" : "captor")}]");
             transcript.AppendLine(line);
             transcript.AppendLine();
-            sceneSoFar.Add($"{chief.Name}: {line}");
+            sceneSoFar.Add($"{speaker.Name}: {line}");
          }
 
          transcript.AppendLine($"---\nTotal cost: ${cost:0.0000}  |  model {model}  reasoning {reasoning}");
@@ -485,6 +496,22 @@ namespace CalradiaRemembers.Tests.Conversation
       }
 
       #region private
+
+      // The bonded female companion, voiced on her own beats. No Romantic profile, so no kink teaching reaches her
+      // mouth even by another path (belt-and-suspenders with the voiced-victim directive's early return): a victim who
+      // loves the player, never a willing party.
+      private static NpcProfile BondedCompanion(string name)
+         => new() {
+            Id = "bench_companion_f",
+            Name = name,
+            IsFemale = true,
+            Faction = "Player's clan",
+            Clan = "your own household",
+            Personality = "A loyal companion of the player, warm and steadfast, quietly in love with them though she "
+                          + "has never said it aloud; braver for their sake than for her own.",
+            Trait = "Devoted to the player, gentle but not weak, undone by seeing them hurt.",
+            Romantic = null
+         };
 
       private static NpcProfile MaleBanditChief()
          => new() {
