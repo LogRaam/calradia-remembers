@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 723 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1913 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1914 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 308 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2689,10 +2689,11 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `LegendPolicy` | public static class | Which battles pass into legend, who has heard of them, and how each tells it. |
 | `LegendTellerFacts` | public class | What ties one character to a legend. |
 
-### CalradiaRemembers.Logic.Letters (49)
+### CalradiaRemembers.Logic.Letters (50)
 
 | Type | Kind | What it is |
 |---|---|---|
+| `AwaitingReplyPolicy` | public static class | How long a sweetheart or a spouse waits for an answer to a love letter before writing that the silence weighs on them. tashmetu relayed a player's report (03/12/2026): his wife's letters filled with unanswered letters an... |
 | `CourierDispatchPolicy` | public static class | Pure gate for the reply-courier dispatch: whether a sender already has a courier on the road. |
 | `CourierHirePlace` | public enum | The kind of place the player stands in. |
 | `CourierHirePlacePolicy` | public static class | Where the courier is offered from the settlement's own menu. |

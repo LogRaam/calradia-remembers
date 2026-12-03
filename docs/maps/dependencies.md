@@ -158,7 +158,7 @@ Used by the most: `CalradiaRemembers.Logic` (80), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Logic.Interception` | 1 | 2 |
 | `CalradiaRemembers.Logic.Items` | 4 | 8 |
 | `CalradiaRemembers.Logic.Legends` | 0 | 3 |
-| `CalradiaRemembers.Logic.Letters` | 3 | 8 |
+| `CalradiaRemembers.Logic.Letters` | 4 | 8 |
 | `CalradiaRemembers.Logic.Marriage` | 4 | 10 |
 | `CalradiaRemembers.Logic.Narrative` | 1 | 2 |
 | `CalradiaRemembers.Logic.Nemesis` | 2 | 4 |
@@ -224,7 +224,7 @@ Used by the most: `CalradiaRemembers.Logic` (80), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.WorldAlmanac` | 17 | 2 |
 | `CalradiaRemembers.WorldEvents` | 25 | 32 |
 | `NpcMemoryService.Core.Actions` | 4 | 8 |
-| `NpcMemoryService.Core.Calendar` | 0 | 15 |
+| `NpcMemoryService.Core.Calendar` | 0 | 16 |
 | `NpcMemoryService.Core.Captivity` | 4 | 2 |
 | `NpcMemoryService.Core.Compression` | 3 | 3 |
 | `NpcMemoryService.Core.Extension` | 0 | 5 |
@@ -1041,7 +1041,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 
 ### CalradiaRemembers.Logic.Letters
 
-- uses: `CalradiaRemembers.Logic`, `NpcMemoryService.Core.Models`, `NpcMemoryService.Core.Standing`
+- uses: `CalradiaRemembers.Logic`, `NpcMemoryService.Core.Calendar`, `NpcMemoryService.Core.Models`, `NpcMemoryService.Core.Standing`
 - used by: `CalradiaRemembers`, `CalradiaRemembers.Behaviors`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Encyclopedia`, `CalradiaRemembers.Letters`, `CalradiaRemembers.Logic.Marriage`, `CalradiaRemembers.Map`, `CalradiaRemembers.Stance`
 
 ### CalradiaRemembers.Logic.Marriage
@@ -1372,7 +1372,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 ### NpcMemoryService.Core.Calendar
 
 - uses: nothing
-- used by: `CalradiaRemembers.Behaviors`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Commoners`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.GameState`, `CalradiaRemembers.Grudges`, `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.AuthoredQuests`, `CalradiaRemembers.Logic.Nemesis`, `CalradiaRemembers.Logic.Rescue`, `CalradiaRemembers.Logic.War`, `CalradiaRemembers.Lore`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Stance`, `NpcMemoryService.Core.Prompts`
+- used by: `CalradiaRemembers.Behaviors`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Commoners`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.GameState`, `CalradiaRemembers.Grudges`, `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.AuthoredQuests`, `CalradiaRemembers.Logic.Letters`, `CalradiaRemembers.Logic.Nemesis`, `CalradiaRemembers.Logic.Rescue`, `CalradiaRemembers.Logic.War`, `CalradiaRemembers.Lore`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Stance`, `NpcMemoryService.Core.Prompts`
 
 ### NpcMemoryService.Core.Captivity
 

@@ -15,6 +15,7 @@ Fixed
 - As a ruler, your vassals no longer write to tell you about a war you declared or a peace you made. (Thank you, Kamen.)
 - A people named in races.json is named that way everywhere: among the bystanders, in the council and in group conversations ("an elf woman"). (Thank you, CatWithFourEyes.)
 - The Providers guide asks only about the providers you use.
+- A sweetheart or a spouse now waits half a year before writing that your silence weighs on them, instead of five days: letters in Calradia travel slowly. (Thank you, tashmetu, and the player who told him.)
 
 Changed
 

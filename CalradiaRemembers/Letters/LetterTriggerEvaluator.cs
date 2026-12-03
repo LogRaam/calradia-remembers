@@ -382,7 +382,7 @@ namespace CalradiaRemembers.Letters
 
       /// <summary>
       ///   Checks for romantic letters that were delivered but never answered. When the player has gone
-      ///   silent for five days after reading an NPC's romantic letter, that NPC becomes a candidate for a
+      ///   silent for half a game year (AwaitingReplyPolicy) after reading an NPC's romantic letter, that NPC becomes a candidate for a
       ///   single impatient follow-up. The <see cref="PendingLetter.FollowUpSent" /> WRITE only happens inside
       ///   the release closure now (not here): an unanswered letter whose candidate is NOT chosen today must
       ///   stay eligible tomorrow, not be silently marked as already followed-up.
@@ -406,7 +406,7 @@ namespace CalradiaRemembers.Letters
             if (hero.IsPrisoner) continue; // M15: this follow-up bypasses the shared cadence gate, so guard the prisoner case here too.
             if (IsWithPlayer(hero)) continue;
 
-            // Find a delivered romantic letter with no player reply after 5 days.
+            // Find a delivered romantic letter with no player reply after half a year (AwaitingReplyPolicy).
             PendingLetter unanswered = null;
             foreach (PendingLetter l in profile.SentLetters)
             {
@@ -416,7 +416,7 @@ namespace CalradiaRemembers.Letters
                // 2.3: measure the silence from the REAL delivery day (a slow courier used to make "your silence
                // weighs on me" fire the day after a late arrival). EffectiveDeliveredDay falls back to DeliveryDay
                // on old saves.
-               if (today - l.EffectiveDeliveredDay < 5) continue;
+               if (!AwaitingReplyPolicy.SilenceIsLongEnough(today, l.EffectiveDeliveredDay)) continue;
 
                unanswered = l;
 
