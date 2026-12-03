@@ -65,7 +65,7 @@ namespace CalradiaRemembers.Chat
          // a player guessing "check your model and endpoint" at what was really a timeout on a long prompt.
          string detail = string.IsNullOrWhiteSpace(reason) ? "" : $" ({reason.Trim()})";
          InformationManager.DisplayMessage(new InformationMessage(
-            CrText.T("{=CR_CHAT_LlmFailed}Calradia Remembers: the AI did not respond, an LLM call failed.{DETAIL} Check your model and endpoint; for a small local model, raise its context length and max output tokens. Enable Logging (Mod Options -> Calradia Remembers) for the exact error.", ("DETAIL", detail)),
+            CrText.T("{=CR_CHAT_LlmFailed}Calradia Remembers: the AI did not respond, an LLM call failed.{DETAIL} Check your model and endpoint; for a small local model, raise its context length and max output tokens. Enable File Logging (Mod Options -> Calradia Remembers) for the exact error.", ("DETAIL", detail)),
             Colors.Red));
       }
 

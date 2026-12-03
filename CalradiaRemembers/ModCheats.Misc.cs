@@ -381,7 +381,7 @@ namespace CalradiaRemembers
 
       /// <summary>
       ///   cr.lore_status
-      ///   On-demand diagnosis for character_overrides.json, independent of the "Enable Logging" MCM toggle
+      ///   On-demand diagnosis for character_overrides.json, independent of the "Enable File Logging" MCM toggle
       ///   (that switch gates ModLog.Info/Error, so a player editing the file with logging off otherwise gets
       ///   zero feedback). Reports whether custom traits are on, which path the loader looked at and whether
       ///   it existed, how many entries loaded and the last parse error (if any), and for each authored entry

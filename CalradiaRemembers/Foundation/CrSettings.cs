@@ -980,7 +980,7 @@ namespace CalradiaRemembers.Foundation
 
       [SettingPropertyBool("{=CR_MCM_VerboseLogging}Verbose Logging", RequireRestart = false, Order = 1,
          HintText = "{=CR_MCM_VerboseLogging_Hint}Logs the full system prompt and NPC reply on every exchange. Turn on only to capture a bug " +
-                    "report: it floods the log. Requires Enable Logging.")]
+                    "report: it floods the log. Requires Enable File Logging.")]
       [SettingPropertyGroup("{=CR_MCM_Group_Diagnostics}Diagnostics", GroupOrder = 8)]
       public bool VerboseLogging { get; set; } = false;
 

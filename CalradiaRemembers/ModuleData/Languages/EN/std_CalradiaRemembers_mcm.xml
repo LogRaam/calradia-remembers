@@ -339,7 +339,7 @@
     <string id="CR_MCM_CustomFolderPath" text="Custom Folder Path" />
     <string id="CR_MCM_CustomFolderPath_Hint" text="Where your edited prompts and styles are read from. Blank = the mod's own ModuleData/Custom. An absolute path keeps them outside the mod so an update never wipes them (re-enter it afterwards). Applies on the next campaign or cr.reload_lore." />
     <string id="CR_MCM_VerboseLogging" text="Verbose Logging" />
-    <string id="CR_MCM_VerboseLogging_Hint" text="Logs the full system prompt and NPC reply on every exchange. Turn on only to capture a bug report: it floods the log. Requires Enable Logging." />
+    <string id="CR_MCM_VerboseLogging_Hint" text="Logs the full system prompt and NPC reply on every exchange. Turn on only to capture a bug report: it floods the log. Requires Enable File Logging." />
     <string id="CR_MCM_WitnessDensity" text="Witness Density" />
     <string id="CR_MCM_WitnessDensity_Hint" text="How many bystanders a conversation gathers. Sparse thins the room fast; Normal is a middle ground; Bustling (default) is the full room; None gathers no one. Never touches companions you bring yourself. Applies on your next conversation." />
     <string id="CR_MCM_WitnessDensity_Sparse" text="Sparse" />
