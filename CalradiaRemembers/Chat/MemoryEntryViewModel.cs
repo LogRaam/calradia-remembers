@@ -2,6 +2,7 @@
 
 #region
 
+using CalradiaRemembers.Foundation;
 using TaleWorlds.Library;
 
 #endregion
@@ -61,6 +62,10 @@ namespace CalradiaRemembers.Chat
         public bool HasPicture => !string.IsNullOrEmpty(Memory?.ImageFile);
 
         internal void PictureChanged() => OnPropertyChanged(nameof(HasPicture));
+
+        /// <summary>The words of that mark. They live here: inside the row's template a binding reaches the row, not the chat.</summary>
+        [DataSourceProperty]
+        public string PictureMarkLabel => CrText.T("{=CR_CHAT_PictureMark}(picture)");
 
         [DataSourceProperty]
         public string Meta

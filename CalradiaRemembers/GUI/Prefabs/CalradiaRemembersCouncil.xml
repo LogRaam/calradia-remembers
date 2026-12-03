@@ -469,7 +469,7 @@
 
                             <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                         MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                        Brush.TextHorizontalAlignment="Left" Text="Background"
+                                        Brush.TextHorizontalAlignment="Left" Text="@DossierBackgroundLabel"
                                         IsVisible="@ShowPanelBackground" IsDisabled="true" />
                             <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                             MarginTop="2" Brush="Default" Brush.FontSize="15" Brush.FontColor="#d8c8a8FF"
@@ -478,7 +478,7 @@
 
                             <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                         MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                        Brush.TextHorizontalAlignment="Left" Text="Character"
+                                        Brush.TextHorizontalAlignment="Left" Text="@DossierCharacterLabel"
                                         IsVisible="@ShowPanelCharacter" IsDisabled="true" />
                             <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                             MarginTop="2" Brush="Default" Brush.FontSize="15" Brush.FontColor="#d8c8a8FF"
@@ -487,7 +487,7 @@
 
                             <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                         MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                        Brush.TextHorizontalAlignment="Left" Text="Appearance"
+                                        Brush.TextHorizontalAlignment="Left" Text="@DossierAppearanceLabel"
                                         IsVisible="@ShowPanelAppearance" IsDisabled="true" />
                             <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                             MarginTop="2" Brush="Default" Brush.FontSize="15" Brush.FontColor="#d8c8a8FF"
@@ -496,7 +496,7 @@
 
                             <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                         MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                        Brush.TextHorizontalAlignment="Left" Text="What you have learned"
+                                        Brush.TextHorizontalAlignment="Left" Text="@DossierLearnedLabel"
                                         IsVisible="@ShowPanelDiscoveries" IsDisabled="true" />
                             <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                             MarginTop="2" Brush="Encyclopedia.Stat.ValueText" Brush.FontSize="15"
@@ -505,7 +505,7 @@
 
                             <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                         MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                        Brush.TextHorizontalAlignment="Left" Text="Heart"
+                                        Brush.TextHorizontalAlignment="Left" Text="@DossierHeartLabel"
                                         IsVisible="@ShowPanelHeart" IsDisabled="true" />
                             <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                             MarginTop="2" Brush="Encyclopedia.Stat.ValueText" Brush.FontSize="15"
@@ -514,7 +514,7 @@
 
                             <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                         MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                        Brush.TextHorizontalAlignment="Left" Text="Kindnesses"
+                                        Brush.TextHorizontalAlignment="Left" Text="@DossierKindnessesLabel"
                                         IsVisible="@ShowPanelKindnesses" IsDisabled="true" />
                             <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                             MarginTop="2" Brush="Encyclopedia.Stat.ValueText" Brush.FontSize="15"
@@ -523,7 +523,7 @@
 
                             <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                         MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                        Brush.TextHorizontalAlignment="Left" Text="Grievances"
+                                        Brush.TextHorizontalAlignment="Left" Text="@DossierGrievancesLabel"
                                         IsVisible="@ShowPanelGrievances" IsDisabled="true" />
                             <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                             MarginTop="2" Brush="Encyclopedia.Stat.ValueText" Brush.FontSize="15"
@@ -532,7 +532,7 @@
 
                             <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                         MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                        Brush.TextHorizontalAlignment="Left" Text="Standing accords"
+                                        Brush.TextHorizontalAlignment="Left" Text="@DossierAccordsLabel"
                                         IsVisible="@ShowPanelAccords" IsDisabled="true" />
                             <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                             MarginTop="2" Brush="Encyclopedia.Stat.ValueText" Brush.FontSize="15"
@@ -550,7 +550,7 @@
 
                             <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                         MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                        Brush.TextHorizontalAlignment="Left" Text="Trauma"
+                                        Brush.TextHorizontalAlignment="Left" Text="@DossierTraumaLabel"
                                         IsVisible="@ShowPanelTrauma" IsDisabled="true" />
                             <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                             MarginTop="2" Brush="Encyclopedia.Stat.ValueText" Brush.FontSize="15"
@@ -579,7 +579,7 @@
               <Children>
                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
                             HorizontalAlignment="Center" VerticalAlignment="Center"
-                            Brush="Popup.Button.Text" Brush.FontSize="18" Text="Close" />
+                            Brush="Popup.Button.Text" Brush.FontSize="18" Text="@CloseLabel" />
               </Children>
             </ButtonWidget>
 

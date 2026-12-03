@@ -188,6 +188,14 @@ namespace CalradiaRemembers.GameState
         /// </summary>
         public string Shown { get; private set; }
 
+        /// <summary>The same, from text already rendered.</summary>
+        public ActionOutcome Showing(string shown)
+        {
+            Shown = shown;
+
+            return this;
+        }
+
         /// <summary>Sets the on-screen rendering (see <see cref="Shown" />); returns this outcome so a bridge can write it in the return.</summary>
         public ActionOutcome Showing(TaleWorlds.Localization.TextObject shown)
         {

@@ -198,21 +198,37 @@
     <string id="CR_CAPTIVE_YourCaptor" text="your captor" />
     <!-- CHAT -->
     <string id="CR_CHAT_ACommoner" text="a commoner" />
+    <string id="CR_CHAT_Action" text="Action" />
     <string id="CR_CHAT_AnswerHim" text="Answer him" />
     <string id="CR_CHAT_AnswerThem" text="Answer them" />
     <string id="CR_CHAT_AskThis" text="Ask this of them" />
     <string id="CR_CHAT_BreakForIt" text="Break for it" />
     <string id="CR_CHAT_ChallengeHangs" text="{NAME} lets the challenge hang, and will not take it up." />
+    <string id="CR_CHAT_ClosePreview" text="Close Preview" />
     <string id="CR_CHAT_ContentFilter" text="The model host's own content filter cut this reply short. This is the provider, not the mod; another attempt, model, or provider usually passes." />
+    <string id="CR_CHAT_Continue" text="Continue" />
     <string id="CR_CHAT_Copied" text="Conversation copied to the clipboard ({COUNT} messages)." />
     <string id="CR_CHAT_Done" text="Done" />
+    <string id="CR_CHAT_DossierAccords" text="Standing accords" />
+    <string id="CR_CHAT_DossierAppearance" text="Appearance" />
+    <string id="CR_CHAT_DossierBackground" text="Background" />
+    <string id="CR_CHAT_DossierCharacter" text="Character" />
+    <string id="CR_CHAT_DossierGrievances" text="Grievances" />
+    <string id="CR_CHAT_DossierHeart" text="Heart" />
+    <string id="CR_CHAT_DossierHowTheySeem" text="How they seem" />
+    <string id="CR_CHAT_DossierKindnesses" text="Kindnesses" />
+    <string id="CR_CHAT_DossierLearned" text="What you have learned" />
+    <string id="CR_CHAT_DossierTrauma" text="Trauma" />
     <string id="CR_CHAT_DuelAccepted" text="{NAME} takes up your challenge. Close this conversation to take the field." />
     <string id="CR_CHAT_DuelBrawlAccepted" text="{NAME} takes you up on it. Close this conversation to settle it with fists." />
     <string id="CR_CHAT_DuelBrawlCalledOut" text="{NAME} calls you out to settle it with fists. Close this conversation to answer." />
     <string id="CR_CHAT_DuelDemanded" text="{NAME} demands satisfaction of you. Close this conversation to take the field." />
+    <string id="CR_CHAT_Encyclopedia" text="Encyclopedia" />
     <string id="CR_CHAT_End" text="End" />
     <string id="CR_CHAT_EndConversation" text="End conversation" />
+    <string id="CR_CHAT_GiveGold" text="Give Gold" />
     <string id="CR_CHAT_HasEnded" text="{NAME} has ended the conversation." />
+    <string id="CR_CHAT_HelpText" text="Type anything you like and the character answers in their own voice. The whole conversation stays on screen, not just their last line.&#10;&#10;Buttons:&#10;- The portrait: left-click to open a panel about this character (their look and what you know of them); right-click to open their full encyclopedia page, without leaving the chat.&#10;- Memories: everything this character remembers of you, dated, oldest first.&#10;- The review panel (the left arrow by the text box): read your whole message back before you send it.&#10;- Quill (styles): choose the narrative voice the AI writes in.&#10;- Bag (give item) and Give Gold: hand over goods or coin, as a gift or to settle a deal.&#10;- Actions: emit an action by hand (give gold, free a prisoner, appoint a governor, and so on) when you want to be explicit, or the character missed what you meant.&#10;- Request Private: ask the character to clear any onlookers so you can speak alone.&#10;- The gear: game options. The Model label beside it cycles how replies are written: Enhanced uses two models for the best result (a writer plus a separate action reader), Roleplay uses one lighter model, and NSFW uses the explicit model. Roleplay and NSFW are a single call with no action reader, so use Actions to emit an action by hand in those modes.&#10;- Leave / End: close the conversation.&#10;&#10;In a captive or paced scene: Continue advances the moment, Try something lets you act in your own words, and Please continue nudges a stalled scene forward.&#10;&#10;What you say has real weight: relations shift, coin changes hands, and promises can become quests. The character remembers all of it next time you meet." />
     <string id="CR_CHAT_HelpTitle" text="How the chat window works" />
     <string id="CR_CHAT_Humiliation" text="Word of this will spread. Your standing suffers: renown -{RENOWN}, influence -{INFLUENCE}." />
     <string id="CR_CHAT_InviteAccept" text="Invite" />
@@ -225,6 +241,10 @@
     <string id="CR_CHAT_KillChance" text="Chance: {CHANCE} in 100" />
     <string id="CR_CHAT_KillDead" text="{NAME} is dead. There is no one left to speak with." />
     <string id="CR_CHAT_KillReasons" text="{REASONS} This cannot be undone, and the realm will answer for it." />
+    <string id="CR_CHAT_KillRollFailure" text="FAILURE" />
+    <string id="CR_CHAT_KillRollStay" text="Stay your hand" />
+    <string id="CR_CHAT_KillRollStrike" text="Strike" />
+    <string id="CR_CHAT_KillRollSuccess" text="SUCCESS" />
     <string id="CR_CHAT_KillStay" text="You stay your hand. {NAME} lives." />
     <string id="CR_CHAT_KillTitle" text="Take the life of {NAME}?" />
     <string id="CR_CHAT_LeaveSceneText" text="The scene ends here, and the tale moves on with what you found. You cannot come back to it." />
@@ -232,25 +252,36 @@
     <string id="CR_CHAT_LlmFailed" text="Calradia Remembers: the AI did not respond, an LLM call failed.{DETAIL} Check your model and endpoint; for a small local model, raise its context length and max output tokens. Enable Logging (Mod Options -&gt; Calradia Remembers) for the exact error." />
     <string id="CR_CHAT_LongSceneSummary" text="Time slips away. Whatever your captors mean to do, they tire of it eventually (the threats, the handling, the long dragging hours) and at last they leave you bound and spent, the ordeal blurring into exhaustion behind you, over for now." />
     <string id="CR_CHAT_MarriageUnsealed" text="({NAME} spoke of a marriage that was never actually sealed, no wedding took place. Run cr.marry_check {NAME} to see why.)" />
+    <string id="CR_CHAT_Memories" text="Memories" />
     <string id="CR_CHAT_MessageRestored" text="Your message did not reach the AI. It has been restored below. Press Send to try again." />
     <string id="CR_CHAT_ModelMode" text="Model: {MODE}" />
     <string id="CR_CHAT_NoOneToInvite" text="No one travelling with you or standing here can be brought in." />
+    <string id="CR_CHAT_NoPictureYet" text="No picture yet." />
     <string id="CR_CHAT_NoStyles" text="No narrative styles found. Add a .txt file to {FOLDER}." />
     <string id="CR_CHAT_NothingToCopy" text="Nothing to copy yet." />
+    <string id="CR_CHAT_Options" text="Options" />
     <string id="CR_CHAT_OrdealToll" text="The ordeal leaves its mark: you lose {LOST} health." />
     <string id="CR_CHAT_OrderOthersOut" text="You order the others out. You are alone with your prisoner." />
     <string id="CR_CHAT_OutOfEarshot" text="The others are out of earshot. You are alone with {NAME}." />
     <string id="CR_CHAT_ParticipantsFootnote" text="Click a name to speak to them. A witness you speak to joins the conversation; at most {MAX} speak at once." />
     <string id="CR_CHAT_PeopleStepAway" text="Your people step away. You are alone with {NAME}." />
+    <string id="CR_CHAT_PictureMark" text="(picture)" />
+    <string id="CR_CHAT_PleaseContinue" text="Please continue" />
     <string id="CR_CHAT_PrivateWord" text="A private word" />
     <string id="CR_CHAT_RefusalClosing" text="When they have finally had their fill, you are hauled up by the arms and dragged, bound and spent, back into the dark. The ordeal is over, for now." />
     <string id="CR_CHAT_RejoinName" text="Rejoin {NAME}" />
+    <string id="CR_CHAT_Report" text="Report" />
+    <string id="CR_CHAT_ReportProblem" text="Report a problem" />
+    <string id="CR_CHAT_RequestPrivate" text="Request Private" />
     <string id="CR_CHAT_RetireWithBlessing" text="{NAME} will retire from your service, with your blessing." />
     <string id="CR_CHAT_RoleCompanion" text="companion" />
     <string id="CR_CHAT_RoleHere" text="here" />
     <string id="CR_CHAT_RolePrisoner" text="your prisoner" />
     <string id="CR_CHAT_RoleTravellingLord" text="riding with you" />
+    <string id="CR_CHAT_RoundTable" text="Round Table" />
     <string id="CR_CHAT_Say" text="Say" />
+    <string id="CR_CHAT_SceneClose" text="The scene has come to its close. Close this conversation to continue..." />
+    <string id="CR_CHAT_ScrollMoreHint" text="scroll down to read more..." />
     <string id="CR_CHAT_Send" text="Send" />
     <string id="CR_CHAT_SetYouFree" text="{NAME} has set you free." />
     <string id="CR_CHAT_SharedMemories" text="Shared memories" />
@@ -273,6 +304,7 @@
     <string id="CR_CHAT_TakeTheField" text="Take the field" />
     <string id="CR_CHAT_TakenLeave" text="{NAME} has taken their leave. You may close the conversation." />
     <string id="CR_CHAT_TearFree" text="You tear free and escape into the night. (The actual release applies as you leave.)" />
+    <string id="CR_CHAT_TrySomethingElse" text="Try something else" />
     <string id="CR_CHAT_WhatRemembers" text="What {NAME} remembers" />
     <string id="CR_CHAT_WhoIsHere" text="Who Is Here" />
     <string id="CR_CHAT_WitnessLeaves" text="{NAME} leaves the conversation." />
@@ -996,20 +1028,34 @@
     <!-- OFFER -->
     <string id="CR_OFFER_ACaptive" text="a captive" />
     <string id="CR_OFFER_APrisoner" text="A prisoner" />
+    <string id="CR_OFFER_AcceptsGoods" text="{NAME} accepts your goods." />
+    <string id="CR_OFFER_AcceptsWithThanks" text="{NAME} accepts your {GOODS} with thanks." />
     <string id="CR_OFFER_Ask" text="Ask" />
     <string id="CR_OFFER_AskHowMany" text="How many denars do you ask for {NAMED}? (Worth {VALUE}.)" />
     <string id="CR_OFFER_BackToPurse" text="Back to the purse" />
+    <string id="CR_OFFER_CannotHonor" text="({NAME} cannot honor that bargain; your goods are returned.)" />
+    <string id="CR_OFFER_GiveGoldPrompt" text="How many denars? (You carry {CARRIED}.)&#10;&#10;This writes your offer into the conversation: no coin moves yet. If they accept, you are asked to confirm, and the coin changes hands only then." />
+    <string id="CR_OFFER_GiveGoldTitle" text="Give Gold" />
     <string id="CR_OFFER_GiveIt" text="Give it" />
     <string id="CR_OFFER_GiveOrSell" text="Give or sell?" />
     <string id="CR_OFFER_GiveThem" text="Give them" />
     <string id="CR_OFFER_GoodsOrGold" text="Goods or gold" />
     <string id="CR_OFFER_LearnMore" text="Learn more..." />
+    <string id="CR_OFFER_LearnMoreText" text="HOW IT WORKS&#10;1. The purse (or your own words) makes the offer in the conversation. Nothing has changed hands yet, even if the character's words already say they took it.&#10;2. The character answers as themself: they may accept, refuse or ask for something else.&#10;3. When they accept, a line asks you to confirm, such as &quot;Give Lady Arwa 1000 coins? [Y/n]&quot;. Answering yes is the payment. Answering no keeps your coin, and the line says it was not carried out.&#10;&#10;Offering an item or a captive from the bag works the same way: the bag writes the offer, the character decides.&#10;&#10;DID IT WORK?&#10;- Done: a notice names what changed hands, and your purse or inventory shows it.&#10;- Declined: you answered no at the confirmation. Offer again if you meant yes.&#10;- Refused: a line in brackets names what the game would not allow, and why.&#10;- Only words: the character spoke of it, but no confirmation came and nothing changed. Make the offer again, plainly.&#10;&#10;LOOKS LIKE A BUG?&#10;If a confirmation you accepted changed nothing, or one came for something already paid: turn on logging in the mod options, then send the lines marked [ACTION] and [CONFIRM] from that conversation (Documents\Mount and Blade II Bannerlord\Logs\CalradiaRemembers.log) with a screenshot." />
+    <string id="CR_OFFER_LearnMoreTitle" text="Giving to a character" />
     <string id="CR_OFFER_NamedWorth" text="{NAMED} (worth {VALUE} denars)" />
+    <string id="CR_OFFER_NothingChanged" text="Nothing changed hands." />
     <string id="CR_OFFER_PrisonerText" text="Which captive do you hand over?" />
     <string id="CR_OFFER_PrisonerTitle" text="Offer a Prisoner" />
     <string id="CR_OFFER_SellIt" text="Sell it for a price" />
     <string id="CR_OFFER_SellThem" text="Sell them for one price" />
+    <string id="CR_OFFER_SupplyKept" text="({NAME} asked for {ASKED} {GOODS}; you carry {HELD}, so you keep them until you have them all.)" />
+    <string id="CR_OFFER_SupplyShort" text="({NAME}: that is only {COUNT} of the {ASKED} {GOODS} I asked for. Bring more.)" />
+    <string id="CR_OFFER_TaleAwaits" text="({NAME} awaits {ASKED} {GOODS}; you carry {HELD}, so you keep them until you have them all.)" />
+    <string id="CR_OFFER_TaleHanded" text="You hand {ASKED} {GOODS} to {NAME}." />
+    <string id="CR_OFFER_TaleOnlyOf" text="{NAME}: that is only {OFFERED} of the {ASKED} {GOODS} I asked for." />
     <string id="CR_OFFER_WhatOffer" text="What do you offer?" />
+    <string id="CR_OFFER_WorthShort" text="({NAME}: these goods are worth about {TOTAL} denars, and I asked for {ASKED}. Bring more.)" />
     <string id="CR_OFFER_YourPrice" text="Your price" />
     <!-- OPENLOVER -->
     <string id="CR_OPENLOVER_GrownClose" text="Word reaches you that {NAME} has grown close to {LOVER}, as is her right under your open terms." />
@@ -1020,11 +1066,17 @@
     <string id="CR_QUEST_GarrisonProgress" text="{DELIVERED} of the {REQUIRED} soldiers {GIVER} asked for stand on the walls of {PLACE}; {OWED} still owed." />
     <string id="CR_QUEST_GoOn" text="Go on" />
     <string id="CR_QUEST_LairDirection" text="The lair lies to the {DIRECTION}." />
+    <string id="CR_QUEST_NewStep" text="New step: {LINE}" />
+    <string id="CR_QUEST_NewStepBegins" text="A new step begins." />
     <string id="CR_QUEST_ReceiveItem" text="You receive {ITEM}." />
     <string id="CR_QUEST_ReceiveItems" text="You receive {ITEM} x{COUNT}." />
+    <string id="CR_QUEST_StepComplete" text="Tale: {TITLE}. Step complete." />
     <string id="CR_QUEST_TakeItOn" text="Take it on" />
+    <string id="CR_QUEST_TaleFreeAgain" text="You are free to take this tale up again." />
     <string id="CR_QUEST_TaleTitle" text="Tale: {TITLE}" />
+    <string id="CR_QUEST_TaleWaits" text="This tale waits: other matters hold you for now." />
     <string id="CR_QUEST_WillYouTakeItOn" text="Will you take it on?" />
+    <string id="CR_QUEST_WoodBy" text="The wood by {PLACE}" />
     <!-- SAVE -->
     <string id="CR_SAVE_RepairedThisSave" text="Calradia Remembers repaired this save: {COUNT} data block(s) too large for the game to load were left empty (likely CR's relation ledger or memories). Save now to keep this campaign loadable." />
     <string id="CR_SAVE_StoreTooLarge" text="Calradia Remembers: the store '{KEY}' grew too large to save safely and was left out of this save. Please report it with your log." />

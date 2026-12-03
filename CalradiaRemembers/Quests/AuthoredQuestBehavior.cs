@@ -1232,7 +1232,7 @@ namespace CalradiaRemembers.Quests
          string sceneStage = AuthoredQuestEngine.Current(_run, q)?.Id;
          var over = false;
          ChatManager.OpenForExploration(new ExplorationSession {
-            Title = !string.IsNullOrWhiteSpace(title) ? TaleWords.Of(_run, TaleTextIds.SceneTitle(q.Id, sceneStage), title) : place != null ? $"The wood by {place}" : TaleWords.Title(q),
+            Title = !string.IsNullOrWhiteSpace(title) ? TaleWords.Of(_run, TaleTextIds.SceneTitle(q.Id, sceneStage), title) : place != null ? CrText.T("{=CR_QUEST_WoodBy}The wood by {PLACE}", ("PLACE", place)) : TaleWords.Title(q),
             BuildPrompt = () => AuthoredQuestPrompt.Narrator(_run, q, Surroundings(), ScenePlayer(q.PartyMayJoin)),
             Apply = markers => ApplyMarkers(q, markers, () => over = true),
             IsOver = () => over,
@@ -1528,7 +1528,7 @@ namespace CalradiaRemembers.Quests
                PickPoolImage(q);
                MeetIfSummoned(q);
                foreach ((string id, string english) in AuthoredQuestEngine.JournalEntries(_run, q)) journal?.Log(TaleWords.Of(_run, id, english));
-               AnnounceStage(AuthoredStageNotice.Text(TaleWords.Title(q), CurrentStageLine(q)));
+               AnnounceStage(StageNotice(TaleWords.Title(q), CurrentStageLine(q)));
                ModLog.Info($"[TALE] '{q.Id}': {step.FromStage} -> {step.ToStage}{taken}.");
                // tashmetu (15/10/2026): a stage's on_enter, carried out before the stage is announced to scenarios and mods,
                // so both see an elopement the stage carried out as done.
@@ -1870,7 +1870,7 @@ namespace CalradiaRemembers.Quests
          TalePause.Pause(_run, (int) CampaignTime.Now.ToDays);
          _paused = _run;
          _run = null;
-         Journal(_paused.QuestId)?.Log("This tale waits: other matters hold you for now.");
+         Journal(_paused.QuestId)?.Log(CrText.T("{=CR_QUEST_TaleWaits}This tale waits: other matters hold you for now."));
          ModLog.Info($"[TALE] '{_paused.QuestId}' set aside at stage {_paused.StageId} while another tale plays.");
       }
 
@@ -1883,8 +1883,22 @@ namespace CalradiaRemembers.Quests
          _paused = null;
          ModLog.Info($"[TALE] '{_run.QuestId}' taken up again at stage {_run.StageId}.");
          if (!_quests.TryGetValue(_run.QuestId, out AuthoredQuest q)) return;
-         Journal(q.Id)?.Log("You are free to take this tale up again.");
-         AnnounceStage(AuthoredStageNotice.Text(TaleWords.Title(q), CurrentStageLine(q)));
+         Journal(q.Id)?.Log(CrText.T("{=CR_QUEST_TaleFreeAgain}You are free to take this tale up again."));
+         AnnounceStage(StageNotice(TaleWords.Title(q), CurrentStageLine(q)));
+      }
+
+      /// <summary>
+      ///   <see cref="AuthoredStageNotice.Text" /> in the player's language: the frame is translatable, the title and the stage's
+      ///   journal line already arrive in it.
+      /// </summary>
+      private static string StageNotice(string title, string nextJournal)
+      {
+         string head = CrText.T("{=CR_QUEST_StepComplete}Tale: {TITLE}. Step complete.", ("TITLE", title?.Trim()));
+         string line = AuthoredStageNotice.Line(nextJournal);
+
+         return line == null
+            ? head + " " + CrText.T("{=CR_QUEST_NewStepBegins}A new step begins.")
+            : head + " " + CrText.T("{=CR_QUEST_NewStep}New step: {LINE}", ("LINE", line));
       }
 
       /// <summary>The journal line of the stage under way, in the player's language, names filled (null when the stage has none).</summary>
@@ -2442,9 +2456,13 @@ namespace CalradiaRemembers.Quests
       ///   asked leaves the party and the tale takes the way the `bring` leads, or, short of it, nothing leaves and the tale
       ///   waits (gating before declaration: the tale never says he brought what he did not). Says what happened.
       /// </summary>
-      internal bool HandOver(Hero hero, IReadOnlyList<GameState.ItemOffer> offers, out string message)
+      internal bool HandOver(Hero hero, IReadOnlyList<GameState.ItemOffer> offers, out string message) => HandOver(hero, offers, out message, out _);
+
+      /// <summary>The hand-over, with the same line in the player's language for the chat window (<paramref name="shown" />; the English one is what is recorded).</summary>
+      internal bool HandOver(Hero hero, IReadOnlyList<GameState.ItemOffer> offers, out string message, out string shown)
       {
          message = null;
+         shown = null;
          ItemRoster roster = MobileParty.MainParty?.ItemRoster;
          if (roster == null || !TryDeliveryFor(hero, out string key, out int asked) || !_quests.TryGetValue(_run.QuestId, out AuthoredQuest q)) return false;
 
@@ -2462,6 +2480,7 @@ namespace CalradiaRemembers.Quests
          if (TaleItemPolicy.Taken(offered, asked) == 0)
          {
             message = $"{hero.Name}: that is only {offered} of the {asked} {label} I asked for.";
+            shown = CrText.T("{=CR_OFFER_TaleOnlyOf}{NAME}: that is only {OFFERED} of the {ASKED} {GOODS} I asked for.", ("NAME", hero.Name), ("OFFERED", offered), ("ASKED", asked), ("GOODS", label));
 
             return false;
          }
@@ -2476,6 +2495,7 @@ namespace CalradiaRemembers.Quests
          }
 
          message = $"You hand {asked} {label} to {hero.Name}.";
+         shown = CrText.T("{=CR_OFFER_TaleHanded}You hand {ASKED} {GOODS} to {NAME}.", ("ASKED", asked), ("GOODS", label), ("NAME", hero.Name));
          ModLog.Info($"[TALE] '{q.Id}': {asked} {label} handed to {hero.Name} ({key}).");
          Apply(q, AuthoredQuestEngine.Delivered(_run, q, hero.StringId, (int) CampaignTime.Now.ToDays));
 
@@ -2499,16 +2519,17 @@ namespace CalradiaRemembers.Quests
       }
 
       /// <summary>The tale's goods handed over from all the party carries of them, the item named first (a worded hand-over).</summary>
-      internal bool HandOverHeld(Hero hero, string itemId, out string message)
+      internal bool HandOverHeld(Hero hero, string itemId, out string message, out string shown)
       {
          message = null;
+         shown = null;
          if (!TryDeliveryFor(hero, out string key, out _)) return false;
          List<GameState.ItemOffer> offers = MobileParty.MainParty?.ItemRoster?
                                                        .Where(e => e.EquipmentElement.Item != null && e.Amount > 0 && Items.SupplyItemMatcher.Matches(e.EquipmentElement.Item, key))
                                                        .OrderByDescending(e => e.EquipmentElement.Item.StringId == Logic.Character.RosterItemKey.ItemIdOf(itemId))
                                                        .Select(e => new GameState.ItemOffer(Items.RosterGoods.KeyOf(e.EquipmentElement), e.Amount)).ToList();
 
-         return HandOver(hero, offers, out message);
+         return HandOver(hero, offers, out message, out shown);
       }
 
       /// <summary>An `item` consequence: the item the file names, given to the player's party (tashmetu, 20/10/2026).</summary>

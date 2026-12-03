@@ -14,13 +14,24 @@ namespace CalradiaRemembers.Logic.AuthoredQuests
       public static string Text(string title, string nextJournal)
       {
          string head = $"Tale: {title?.Trim()}. Step complete.";
+         string line = Line(nextJournal);
+
+         return line == null ? head + " A new step begins." : $"{head} New step: {line}";
+      }
+
+      /// <summary>
+      ///   The new stage's journal line as the notice closes it (a full stop added when it ends on none), or null when the
+      ///   stage has none. The display builds the notice's frame in the player's language around this line.
+      /// </summary>
+      public static string Line(string nextJournal)
+      {
          string line = nextJournal?.Trim();
-         if (string.IsNullOrEmpty(line)) return head + " A new step begins.";
+         if (string.IsNullOrEmpty(line)) return null;
 
          char last = line[line.Length - 1];
          if (last != '.' && last != '!' && last != '?') line += ".";
 
-         return $"{head} New step: {line}";
+         return line;
       }
    }
 }

@@ -30,9 +30,9 @@ namespace CalradiaRemembers.Tests.Maps
       /// <summary>
       ///   Raw English handed to the screen on 02/12/2026, the day the count started (display calls and prefab literals; see
       ///   untranslated-text.md for what it cannot see). A baseline of the work left, not a standard: lower it as surfaces
-      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B; 227 after batch C (the generator now also reads AudienceInquiry.Show, which added 4); 204 after batch D; 230 after batch E, which also started reading [DataSourceProperty] strings (count rose from 204 to 291 before conversion); 229 after batch E3 (a batch E4 conversion of Logic-built English leaves the count as it is); 80 after batch G1 (the C# of the chat and council windows).
+      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B; 227 after batch C (the generator now also reads AudienceInquiry.Show, which added 4); 204 after batch D; 230 after batch E, which also started reading [DataSourceProperty] strings (count rose from 204 to 291 before conversion); 229 after batch E3 (a batch E4 conversion of Logic-built English leaves the count as it is); 80 after batch G1 (the C# of the chat and council windows); 21 after batch G2 (the chat and council prefab labels bound to view model properties, which took 66 off, while the generator now follows a const or static readonly string passed straight to a display call, which found 7 dialogue lines it could not see before).
       /// </summary>
-      private const int RawTextsOn2December = 80;
+      private const int RawTextsOn2December = 21;
 
       // STAKE: a translator writes one text per id; one id carrying two English texts would show one of them in both places.
       [Test]
@@ -284,6 +284,12 @@ namespace CalradiaRemembers.Tests.Maps
       [TestCase("public string Label => \"Balance of power\";", 0)]
       [TestCase("[DataSourceProperty] public int Count => 3; string Other { get; set; } void F(){ Other = \"Nothing to show.\"; }", 0)]
       [TestCase("void F(){ Dialog.Show(\"Words that are not a sink.\"); }", 0)]
+      [TestCase("const string Notice = \"The scene is over.\"; void F(){ AppendSystemNotice(Notice); }", 1)]
+      [TestCase("static readonly string Notice = \"The scene is over.\"; void F(){ AppendSystemNotice(Notice); }", 1)]
+      [TestCase("string Notice = \"The scene is over.\"; void F(){ AppendSystemNotice(Notice); }", 0)]
+      [TestCase("const string Notice = \"{=CR_X_Over}The scene is over.\"; void F(){ AppendSystemNotice(Notice); }", 0)]
+      [TestCase("const string Key = \"scene_over\"; void F(){ AppendSystemNotice(Key); }", 0)]
+      [TestCase("const string Notice = \"The scene is over.\"; void F(){ ModLog.Info(Notice); }", 0)]
       public void GIVEN_a_planted_display_call_WHEN_scanned_THEN_its_raw_english_is_counted_exactly(string body, int expected)
       {
          var file = new SourceFile(Layer.Mod, "Planted/Planted.cs", "namespace Planted { class P { " + body + " } }");

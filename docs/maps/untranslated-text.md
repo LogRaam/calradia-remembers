@@ -13,83 +13,23 @@ prefab `Text` written in place (Gauntlet never translates those: bind them to a 
 **Also read:** a `[DataSourceProperty]` string property's getter and initializer, and every `Prop = "..."` assigned to it in
 its type (what a prefab binding shows as written).
 
-**Blind spots.** Text kept in a field or a constant and handed over later (a local of the same method is followed;
-a backing field is not); text written by a Logic formatter (encyclopedia lines);
+**Blind spots.** Text kept in a field and handed over later (a local of the same method is followed, and so is a
+`const` or `static readonly` string of the same type passed straight to a display call; a writable or backing field is not); text written by a Logic formatter (encyclopedia lines);
 quest JSON. Diagnostics and the console are left out on purpose: support reads them in English. Display calls read:
 `AddDialogLine`, `AddGameMenu`, `AddGameMenuOption`, `AddPlayerLine`, `AddQuickInformation`, `AddWaitGameMenu`, `AppendNarration`, `AppendOocMessage`, `AppendSystemMessage`, `AppendSystemNotice`, `Notify`, `ShowAcknowledgement`, `ShowComingSoon`, `ShowResult`, `AudienceInquiry.Show`; constructors of
 `InformationMessage`, `InquiryData`, `InquiryElement`, `MultiSelectionInquiryData`, `TextInquiryData`, `TextObject`.
 
-**80 raw texts** in 7 places; **1022 texts tagged** so far.
+**21 raw texts** in 9 places; **1074 texts tagged** so far.
 
-## (prefabs) (67)
+## (prefabs) (1)
 
-- `CalradiaRemembersChat.KillRollFailure`: FAILURE
-- `CalradiaRemembersChat.KillRollSuccess`: SUCCESS
-- `CalradiaRemembersChat.MemoryPictureMark`: (picture)
-- `CalradiaRemembersChat.TextWidget`: Action
-- `CalradiaRemembersChat.TextWidget`: Appearance
-- `CalradiaRemembersChat.TextWidget`: Background
-- `CalradiaRemembersChat.TextWidget`: Character
-- `CalradiaRemembersChat.TextWidget`: Close
-- `CalradiaRemembersChat.TextWidget`: Close Preview
-- `CalradiaRemembersChat.TextWidget`: Continue
-- `CalradiaRemembersChat.TextWidget`: Encyclopedia
-- `CalradiaRemembersChat.TextWidget`: Give Gold
-- `CalradiaRemembersChat.TextWidget`: Grievances
-- `CalradiaRemembersChat.TextWidget`: Heart
-- `CalradiaRemembersChat.TextWidget`: How they seem
-- `CalradiaRemembersChat.TextWidget`: Invite
-- `CalradiaRemembersChat.TextWidget`: Kindnesses
-- `CalradiaRemembersChat.TextWidget`: Memories
-- `CalradiaRemembersChat.TextWidget`: No picture yet.
-- `CalradiaRemembersChat.TextWidget`: Options
-- `CalradiaRemembersChat.TextWidget`: Please continue
-- `CalradiaRemembersChat.TextWidget`: Report
-- `CalradiaRemembersChat.TextWidget`: Request Private
-- `CalradiaRemembersChat.TextWidget`: Round Table
-- `CalradiaRemembersChat.TextWidget`: Standing accords
-- `CalradiaRemembersChat.TextWidget`: Stay your hand
-- `CalradiaRemembersChat.TextWidget`: Strike
-- `CalradiaRemembersChat.TextWidget`: Trauma
-- `CalradiaRemembersChat.TextWidget`: Try something else
-- `CalradiaRemembersChat.TextWidget`: What you have learned
-- `CalradiaRemembersChat.TextWidget`: scroll down to read more...
-- `CalradiaRemembersChat_Manuscript.KillRollFailure`: FAILURE
-- `CalradiaRemembersChat_Manuscript.KillRollSuccess`: SUCCESS
-- `CalradiaRemembersChat_Manuscript.MemoryPictureMark`: (picture)
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Appearance
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Background
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Character
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Close Preview
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Continue
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Grievances
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Heart
-- `CalradiaRemembersChat_Manuscript.TextWidget`: How they seem
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Invite
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Kindnesses
-- `CalradiaRemembersChat_Manuscript.TextWidget`: No picture yet.
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Please continue
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Report a problem
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Request Private
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Round Table
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Standing accords
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Stay your hand
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Strike
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Trauma
-- `CalradiaRemembersChat_Manuscript.TextWidget`: Try something else
-- `CalradiaRemembersChat_Manuscript.TextWidget`: What you have learned
-- `CalradiaRemembersChat_Manuscript.TextWidget`: scroll down to read more...
-- `CalradiaRemembersCouncil.TextWidget`: Appearance
-- `CalradiaRemembersCouncil.TextWidget`: Background
-- `CalradiaRemembersCouncil.TextWidget`: Character
-- `CalradiaRemembersCouncil.TextWidget`: Close
-- `CalradiaRemembersCouncil.TextWidget`: Grievances
-- `CalradiaRemembersCouncil.TextWidget`: Heart
-- `CalradiaRemembersCouncil.TextWidget`: Kindnesses
-- `CalradiaRemembersCouncil.TextWidget`: Standing accords
-- `CalradiaRemembersCouncil.TextWidget`: Trauma
-- `CalradiaRemembersCouncil.TextWidget`: What you have learned
 - `CalradiaRemembersPortraitSpike.TextWidget`: Runtime Portrait Spike
+
+## CalradiaRemembers.Dialogue (3)
+
+- `LlmDialogFlow.BriefCompanionsOptionText`: Grant me a moment first, to speak with my own people.
+- `LlmDialogFlow.BriefCompanionsReplyText`: Of course. Take what time you need.
+- `LlmDialogFlow.OpenChatOptionText`: A word with you.
 
 ## CalradiaRemembers.Foundation (3)
 
@@ -100,6 +40,13 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 ## CalradiaRemembers.GameState (1)
 
 - `PregnancyService.GetOrCreateUnknownFather`: Unknown
+
+## CalradiaRemembers.Nemesis (4)
+
+- `NemesisBountyDialogFlow.OfferOptionText`: Word reaches me of a bandit chief who still troubles these lands. Would you take up the hunt for coin?
+- `NemesisPrisonerDialogFlow.OpenCaptorSceneGenericOptionText`: You are mine now, and these chains are yours. Let us have a word, you and I.
+- `NemesisPrisonerDialogFlow.OpenCaptorSceneOptionText`: The hunt between us is over, for now. Let us speak, now that you are the one in chains.
+- `NemesisTavernRumorDialogFlow.AskOptionText`: Heard any talk of trouble on the roads lately?
 
 ## CalradiaRemembers.Portraits (1)
 

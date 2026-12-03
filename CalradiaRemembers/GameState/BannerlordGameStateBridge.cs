@@ -866,8 +866,13 @@ namespace CalradiaRemembers.GameState
             }
 
             if (total < quest.RequiredItemValue)
-               return ActionOutcome.Refused(
+            {
+               ActionOutcome tooLittle = ActionOutcome.Refused(
                   $"({giverHero?.Name}: these goods are worth about {total} denars — I asked for " + $"{quest.RequiredItemValue}. Bring more.)");
+
+               return tooLittle.Showing(CrText.Of("{=CR_OFFER_WorthShort}({NAME}: these goods are worth about {TOTAL} denars, and I asked for {ASKED}. Bring more.)",
+                                                  ("NAME", giverHero?.Name), ("TOTAL", total), ("ASKED", quest.RequiredItemValue)));
+            }
 
             // Value met: hand the goods over, then honor the favor.
             foreach ((EquipmentElement item, int count) in toRemove)
@@ -890,10 +895,12 @@ namespace CalradiaRemembers.GameState
 
                ModLog.Info($"[BARGAIN] {giverHero?.Name}: reward '{quest.Reward}' refused after tally; goods returned to the player.");
 
-               return grant ?? ActionOutcome.Refused($"({giverHero?.Name} cannot honor that bargain; your goods are returned.)");
+               return grant ?? ActionOutcome.Refused($"({giverHero?.Name} cannot honor that bargain; your goods are returned.)")
+                                             .Showing(CrText.Of("{=CR_OFFER_CannotHonor}({NAME} cannot honor that bargain; your goods are returned.)", ("NAME", giverHero?.Name)));
             }
 
-            return grant ?? new ActionOutcome($"{giverHero?.Name} accepts your goods.", true);
+            return grant ?? new ActionOutcome($"{giverHero?.Name} accepts your goods.", true)
+                                .Showing(CrText.Of("{=CR_OFFER_AcceptsGoods}{NAME} accepts your goods.", ("NAME", giverHero?.Name)));
          }
          catch (Exception ex)
          {
@@ -934,7 +941,9 @@ namespace CalradiaRemembers.GameState
                return SettleSupplyQuest(giver, giverHero, supply, offers);
             case SupplyGiftReading.Short:
                return ActionOutcome.Refused($"({giverHero?.Name} asked for {supply.RequiredItemCount} {SupplyItemMatcher.Label(supply.RequiredItemCategory)}; "
-                                            + $"you carry {held}, so you keep them until you have them all.)");
+                                            + $"you carry {held}, so you keep them until you have them all.)")
+                                   .Showing(CrText.Of("{=CR_OFFER_SupplyKept}({NAME} asked for {ASKED} {GOODS}; you carry {HELD}, so you keep them until you have them all.)",
+                                                      ("NAME", giverHero?.Name), ("ASKED", supply.RequiredItemCount), ("GOODS", SupplyItemMatcher.Label(supply.RequiredItemCategory)), ("HELD", held)));
             default:
                return null;
          }
@@ -979,7 +988,9 @@ namespace CalradiaRemembers.GameState
             }
 
             if (count < quest.RequiredItemCount)
-               return ActionOutcome.Refused($"({giverHero?.Name}: that is only {count} of the {quest.RequiredItemCount} {label} I asked for. Bring more.)");
+               return ActionOutcome.Refused($"({giverHero?.Name}: that is only {count} of the {quest.RequiredItemCount} {label} I asked for. Bring more.)")
+                                   .Showing(CrText.Of("{=CR_OFFER_SupplyShort}({NAME}: that is only {COUNT} of the {ASKED} {GOODS} I asked for. Bring more.)",
+                                                      ("NAME", giverHero?.Name), ("COUNT", count), ("ASKED", quest.RequiredItemCount), ("GOODS", label)));
 
             // A good asked for a town that lacks it goes into that town's market, not the giver's cellar (fkasad,
             // 01/10/2026), and costs the town nothing: it bypasses the market's purchase.
@@ -1020,7 +1031,8 @@ namespace CalradiaRemembers.GameState
 
             ModLog.Info($"[QUEST] ProvideGoods completed: {giverHero?.Name} received {quest.RequiredItemCount} {label}.");
 
-            return reward ?? new ActionOutcome($"{giverHero?.Name} accepts your {label} with thanks.", true);
+            return reward ?? new ActionOutcome($"{giverHero?.Name} accepts your {label} with thanks.", true)
+                                .Showing(CrText.Of("{=CR_OFFER_AcceptsWithThanks}{NAME} accepts your {GOODS} with thanks.", ("NAME", giverHero?.Name), ("GOODS", label)));
          }
          catch (Exception ex)
          {
@@ -2384,11 +2396,14 @@ namespace CalradiaRemembers.GameState
          switch (TaleItemPolicy.ReadGift(taleAsked, taleHeld))
          {
             case TaleGiftReading.HandOver:
-               return tales.HandOverHeld(npcHero, giftId, out string handed)
-                  ? new ActionOutcome(handed, false)
-                  : ActionOutcome.Refused($"({handed ?? "Nothing changed hands."})");
+               return tales.HandOverHeld(npcHero, giftId, out string handed, out string handedShown)
+                  ? new ActionOutcome(handed, false).Showing(handedShown)
+                  : ActionOutcome.Refused($"({handed ?? "Nothing changed hands."})")
+                                 .Showing("(" + (handedShown ?? CrText.T("{=CR_OFFER_NothingChanged}Nothing changed hands.")) + ")");
             case TaleGiftReading.Short:
-               return ActionOutcome.Refused($"({npcHero?.Name} awaits {taleAsked} {taleLabel}; you carry {taleHeld}, so you keep them until you have them all.)");
+               return ActionOutcome.Refused($"({npcHero?.Name} awaits {taleAsked} {taleLabel}; you carry {taleHeld}, so you keep them until you have them all.)")
+                                   .Showing(CrText.Of("{=CR_OFFER_TaleAwaits}({NAME} awaits {ASKED} {GOODS}; you carry {HELD}, so you keep them until you have them all.)",
+                                                      ("NAME", npcHero?.Name), ("ASKED", taleAsked), ("GOODS", taleLabel), ("HELD", taleHeld)));
          }
 
          // froggyluv (26/10/2026): goods a supply task asks of this person, handed over in words or through the Give

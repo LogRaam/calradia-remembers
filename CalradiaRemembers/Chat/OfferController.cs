@@ -285,8 +285,9 @@ namespace CalradiaRemembers.Chat
          // window says the purse writes an offer; "Learn more" opens how a transaction works (Gabriel, same day). The engine's
          // text window has two buttons, so Cancel lives in the Info window (Close), which Back returns from.
          InformationManager.ShowTextInquiry(new TextInquiryData(
-            Logic.Chat.PurseOfferText.AmountTitle,
-            Logic.Chat.PurseOfferText.AmountPrompt(carried),
+            CrText.T("{=CR_OFFER_GiveGoldTitle}Give Gold"),
+            CrText.T("{=CR_OFFER_GiveGoldPrompt}How many denars? (You carry {CARRIED}.)\n\nThis writes your offer into the conversation: no coin moves yet. If they accept, you are asked to confirm, "
+                     + "and the coin changes hands only then.", ("CARRIED", carried.ToString("N0", System.Globalization.CultureInfo.InvariantCulture))),
             true, true,
             CrText.T("{=CR_ITEM_Give}Give"), CrText.T("{=CR_OFFER_LearnMore}Learn more..."),
             amountText =>
@@ -302,8 +303,23 @@ namespace CalradiaRemembers.Chat
       /// <summary>How a transaction with a character works, and how to tell a refusal from a bug; Back reopens the purse.</summary>
       private void ShowGivingInfo(IOfferHost host)
          => InformationManager.ShowInquiry(new InquiryData(
-            Logic.Chat.PurseOfferText.LearnMoreTitle,
-            Logic.Chat.PurseOfferText.LearnMore(),
+            CrText.T("{=CR_OFFER_LearnMoreTitle}Giving to a character"),
+            CrText.T("{=CR_OFFER_LearnMoreText}HOW IT WORKS\n"
+                     + "1. The purse (or your own words) makes the offer in the conversation. Nothing has changed hands yet, even if the "
+                     + "character's words already say they took it.\n"
+                     + "2. The character answers as themself: they may accept, refuse or ask for something else.\n"
+                     + "3. When they accept, a line asks you to confirm, such as \"Give Lady Arwa 1000 coins? [Y/n]\". Answering yes is the "
+                     + "payment. Answering no keeps your coin, and the line says it was not carried out.\n\n"
+                     + "Offering an item or a captive from the bag works the same way: the bag writes the offer, the character decides.\n\n"
+                     + "DID IT WORK?\n"
+                     + "- Done: a notice names what changed hands, and your purse or inventory shows it.\n"
+                     + "- Declined: you answered no at the confirmation. Offer again if you meant yes.\n"
+                     + "- Refused: a line in brackets names what the game would not allow, and why.\n"
+                     + "- Only words: the character spoke of it, but no confirmation came and nothing changed. Make the offer again, plainly.\n\n"
+                     + "LOOKS LIKE A BUG?\n"
+                     + "If a confirmation you accepted changed nothing, or one came for something already paid: turn on logging in the mod "
+                     + "options, then send the lines marked [ACTION] and [CONFIRM] from that conversation (Documents\\Mount and Blade II "
+                     + "Bannerlord\\Logs\\CalradiaRemembers.log) with a screenshot."),
             true, true,
             CrText.T("{=CR_OFFER_BackToPurse}Back to the purse"), CrText.T("{=CR_COMMON_Close}Close"),
             () => PromptGoldOffer(host),
@@ -356,10 +372,10 @@ namespace CalradiaRemembers.Chat
       {
          try
          {
-            string message = null;
-            bool done = AuthoredQuestBehavior.Instance != null && AuthoredQuestBehavior.Instance.HandOver(host.Npc, offers, out message);
+            string message = null, shown = null;
+            bool done = AuthoredQuestBehavior.Instance != null && AuthoredQuestBehavior.Instance.HandOver(host.Npc, offers, out message, out shown);
             if (message == null) return;
-            host.AppendSystemMessageLine(message, done);
+            host.AppendSystemMessageLine(shown ?? message, done);
             if (done) host.NotifyOfferItemVisibilityChanged();
          }
          catch (Exception ex) { ModLog.Error($"[TALE] HandOverForTale failed: {ex.Message}"); }
@@ -382,7 +398,7 @@ namespace CalradiaRemembers.Chat
             ActionOutcome outcome = behavior.GameStateBridge.SettleSupplyQuest(giver, host.Npc, supply, offers);
             if (outcome == null) return;
 
-            host.AppendSystemMessageLine(outcome.Message, outcome.IsPositive);
+            host.AppendSystemMessageLine(outcome.Shown ?? outcome.Message, outcome.IsPositive);
             if (outcome.IsPositive) host.NotifyOfferItemVisibilityChanged();
          }
          catch (Exception ex) { ModLog.Error($"[QUEST] SettleSupply failed: {ex.Message}"); }
@@ -415,7 +431,7 @@ namespace CalradiaRemembers.Chat
             // Short offer: the deal didn't close; nothing was removed. Keep the plain line.
             if (!outcome.IsPositive)
             {
-               host.AppendSystemMessageLine(outcome.Message, false);
+               host.AppendSystemMessageLine(outcome.Shown ?? outcome.Message, false);
 
                return;
             }
@@ -431,7 +447,7 @@ namespace CalradiaRemembers.Chat
             // confirmation when the LLM is unavailable so the player still sees the result.
             if (behavior.LlmServices is not {IsAvailable: true})
             {
-               host.AppendSystemMessageLine(outcome.Message, true);
+               host.AppendSystemMessageLine(outcome.Shown ?? outcome.Message, true);
 
                return;
             }

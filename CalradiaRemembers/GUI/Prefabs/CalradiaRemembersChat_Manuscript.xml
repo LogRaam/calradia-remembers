@@ -254,7 +254,7 @@
                                 <!-- How they seem (the perceived image: self-esteem and the mood of the day, one sentence) -->
                                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                             MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                            Brush.TextHorizontalAlignment="Left" Text="How they seem"
+                                            Brush.TextHorizontalAlignment="Left" Text="@DossierHowTheySeemLabel"
                                             IsVisible="@ShowPanelBearing" IsDisabled="true" />
                                 <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                                 MarginTop="2" Brush="Default" Brush.FontSize="15" Brush.FontColor="#d8c8a8FF"
@@ -264,7 +264,7 @@
                                 <!-- Background (vanilla encyclopedia) -->
                                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                             MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                            Brush.TextHorizontalAlignment="Left" Text="Background"
+                                            Brush.TextHorizontalAlignment="Left" Text="@DossierBackgroundLabel"
                                             IsVisible="@ShowPanelBackground" IsDisabled="true" />
                                 <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                                 MarginTop="2" Brush="Default" Brush.FontSize="15" Brush.FontColor="#d8c8a8FF"
@@ -274,7 +274,7 @@
                                 <!-- Character (authored backstory) -->
                                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                             MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                            Brush.TextHorizontalAlignment="Left" Text="Character"
+                                            Brush.TextHorizontalAlignment="Left" Text="@DossierCharacterLabel"
                                             IsVisible="@ShowPanelCharacter" IsDisabled="true" />
                                 <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                                 MarginTop="2" Brush="Default" Brush.FontSize="15" Brush.FontColor="#d8c8a8FF"
@@ -284,7 +284,7 @@
                                 <!-- Appearance -->
                                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                             MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                            Brush.TextHorizontalAlignment="Left" Text="Appearance"
+                                            Brush.TextHorizontalAlignment="Left" Text="@DossierAppearanceLabel"
                                             IsVisible="@ShowPanelAppearance" IsDisabled="true" />
                                 <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                                 MarginTop="2" Brush="Default" Brush.FontSize="15" Brush.FontColor="#d8c8a8FF"
@@ -294,7 +294,7 @@
                                 <!-- What you have learned (discovered traits / kinks) -->
                                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                             MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                            Brush.TextHorizontalAlignment="Left" Text="What you have learned"
+                                            Brush.TextHorizontalAlignment="Left" Text="@DossierLearnedLabel"
                                             IsVisible="@ShowPanelDiscoveries" IsDisabled="true" />
                                 <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                                 MarginTop="2" Brush="Encyclopedia.Stat.ValueText" Brush.FontSize="15"
@@ -303,7 +303,7 @@
 
                                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                             MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                            Brush.TextHorizontalAlignment="Left" Text="Heart"
+                                            Brush.TextHorizontalAlignment="Left" Text="@DossierHeartLabel"
                                             IsVisible="@ShowPanelHeart" IsDisabled="true" />
                                 <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                                 MarginTop="2" Brush="Encyclopedia.Stat.ValueText" Brush.FontSize="15"
@@ -312,7 +312,7 @@
 
                                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                             MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                            Brush.TextHorizontalAlignment="Left" Text="Kindnesses"
+                                            Brush.TextHorizontalAlignment="Left" Text="@DossierKindnessesLabel"
                                             IsVisible="@ShowPanelKindnesses" IsDisabled="true" />
                                 <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                                 MarginTop="2" Brush="Encyclopedia.Stat.ValueText" Brush.FontSize="15"
@@ -322,7 +322,7 @@
                                 <!-- Grievances -->
                                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                             MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                            Brush.TextHorizontalAlignment="Left" Text="Grievances"
+                                            Brush.TextHorizontalAlignment="Left" Text="@DossierGrievancesLabel"
                                             IsVisible="@ShowPanelGrievances" IsDisabled="true" />
                                 <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                                 MarginTop="2" Brush="Encyclopedia.Stat.ValueText" Brush.FontSize="15"
@@ -331,7 +331,7 @@
 
                                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                             MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                            Brush.TextHorizontalAlignment="Left" Text="Standing accords"
+                                            Brush.TextHorizontalAlignment="Left" Text="@DossierAccordsLabel"
                                             IsVisible="@ShowPanelAccords" IsDisabled="true" />
                                 <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                                 MarginTop="2" Brush="Encyclopedia.Stat.ValueText" Brush.FontSize="15"
@@ -349,7 +349,7 @@
 
                                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26"
                                             MarginTop="14" Brush="Encyclopedia.Stat.DefinitionText" Brush.FontSize="18"
-                                            Brush.TextHorizontalAlignment="Left" Text="Trauma"
+                                            Brush.TextHorizontalAlignment="Left" Text="@DossierTraumaLabel"
                                             IsVisible="@ShowPanelTrauma" IsDisabled="true" />
                                 <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                                 MarginTop="2" Brush="Encyclopedia.Stat.ValueText" Brush.FontSize="15"
@@ -536,7 +536,7 @@
                         <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
                                     HorizontalAlignment="Center" VerticalAlignment="Center"
                                     Brush="Default" Brush.FontSize="15" Brush.FontColor="#c8a878FF"
-                                    Brush.TextHorizontalAlignment="Center" Text="Request Private" IsDisabled="true" />
+                                    Brush.TextHorizontalAlignment="Center" Text="@RequestPrivateLabel" IsDisabled="true" />
                       </Children>
                     </ButtonWidget>
 
@@ -559,7 +559,7 @@
                         <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
                                     HorizontalAlignment="Center" VerticalAlignment="Center"
                                     Brush="Default" Brush.FontSize="15" Brush.FontColor="#c8a878FF"
-                                    Brush.TextHorizontalAlignment="Center" Text="Invite" IsDisabled="true" />
+                                    Brush.TextHorizontalAlignment="Center" Text="@InviteLabel" IsDisabled="true" />
                       </Children>
                     </ButtonWidget>
                   </Children>
@@ -577,7 +577,7 @@
                   <Children>
                     <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
                                 HorizontalAlignment="Center" VerticalAlignment="Center"
-                                Brush="Popup.Button.Text" Brush.FontSize="14" Text="Round Table" />
+                                Brush="Popup.Button.Text" Brush.FontSize="14" Text="@RoundTableLabel" />
                   </Children>
                 </ButtonWidget>
                 <ButtonWidget Id="CouncilVoiceButton"
@@ -777,7 +777,7 @@
                                     HorizontalAlignment="Center" VerticalAlignment="Center"
                                     MarginLeft="14" MarginRight="14" MarginTop="3" MarginBottom="3"
                                     Brush="Default" Brush.FontSize="16" Brush.FontColor="#e8d8b8FF"
-                                    Brush.TextHorizontalAlignment="Center" Text="scroll down to read more..." />
+                                    Brush.TextHorizontalAlignment="Center" Text="@ScrollMoreHintLabel" />
                       </Children>
                     </Widget>
 
@@ -897,7 +897,7 @@
                     <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
                                 HorizontalAlignment="Left" VerticalAlignment="Center"
                                 Brush="CR.Link.Grey.12"
-                                Brush.TextHorizontalAlignment="Left" Text="Report a problem" />
+                                Brush.TextHorizontalAlignment="Left" Text="@ReportProblemLabel" />
                   </Children>
                 </ButtonWidget>
                 <!-- Options (fifth tile, the gear): opens the game menu. Transparent hit-box over the page-art
@@ -973,7 +973,7 @@
                       <Children>
                         <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
                                     HorizontalAlignment="Center" VerticalAlignment="Center"
-                                    Brush="Popup.Button.Text" Brush.FontSize="18" Text="Continue" />
+                                    Brush="Popup.Button.Text" Brush.FontSize="18" Text="@ContinueLabel" />
                       </Children>
                     </ButtonWidget>
                     <ButtonWidget Id="TrySomethingButton"
@@ -986,7 +986,7 @@
                       <Children>
                         <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
                                     HorizontalAlignment="Center" VerticalAlignment="Center"
-                                    Brush="Popup.Button.Text" Brush.FontSize="18" Text="Try something else" />
+                                    Brush="Popup.Button.Text" Brush.FontSize="18" Text="@TrySomethingLabel" />
                       </Children>
                     </ButtonWidget>
 
@@ -1005,7 +1005,7 @@
                   <Children>
                     <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
                                 HorizontalAlignment="Center" VerticalAlignment="Center"
-                                Brush="Popup.Button.Text" Brush.FontSize="18" Text="Please continue" />
+                                Brush="Popup.Button.Text" Brush.FontSize="18" Text="@PleaseContinueLabel" />
                   </Children>
                 </ButtonWidget>
 
@@ -1193,7 +1193,7 @@
               <Children>
                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
                             HorizontalAlignment="Center" VerticalAlignment="Center"
-                            Brush="Popup.Button.Text" Brush.FontSize="20" Text="Close Preview" />
+                            Brush="Popup.Button.Text" Brush.FontSize="20" Text="@ClosePreviewLabel" />
               </Children>
             </ButtonWidget>
           </Children>
@@ -1285,7 +1285,7 @@
                                                 WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
                                                 HorizontalAlignment="Left" MarginLeft="8"
                                                 Brush="CR.Letter.Body.Plain" Brush.FontSize="14" Brush.FontColor="#8B6B3AFF"
-                                                Brush.TextHorizontalAlignment="Left" Text="(picture)"
+                                                Brush.TextHorizontalAlignment="Left" Text="@PictureMarkLabel"
                                                 IsVisible="@HasPicture" IsDisabled="true" />
                                   </Children>
                                 </ListPanel>
@@ -1362,7 +1362,7 @@
                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
                             Brush="CR.Letter.Body.Plain" Brush.FontSize="18" Brush.FontColor="#6b5a45FF"
                             Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center"
-                            Text="No picture yet." IsDisabled="true" />
+                            Text="@NoPictureYetLabel" IsDisabled="true" />
               </Children>
             </Widget>
             <ButtonWidget Id="MemoryPaintButton"
@@ -1471,7 +1471,7 @@
                             IsVisible="@IsKillRollSucceeded"
                             Brush="CR.Letter.Body" Brush.FontSize="46" Brush.FontColor="#2F5D1FFF"
                             Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center"
-                            Text="SUCCESS" />
+                            Text="@KillRollSuccessLabel" />
 
                 <TextWidget Id="KillRollFailure"
                             WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="76"
@@ -1479,7 +1479,7 @@
                             IsVisible="@IsKillRollFailed"
                             Brush="CR.Letter.Body" Brush.FontSize="46" Brush.FontColor="#8E1C14FF"
                             Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center"
-                            Text="FAILURE" />
+                            Text="@KillRollFailureLabel" />
 
                 <Widget Id="KillRollButtons"
                         WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
@@ -1495,7 +1495,7 @@
                         <CrButtonArtWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" ArtStem="@KillRollStrikeArt" />
                         <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="84" MarginRight="23"
                                     Brush="CR.Letter.Body" Brush.FontSize="22" Brush.FontColor="#33231AFF"
-                                    Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="Strike" />
+                                    Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="@KillRollStrikeLabel" />
                       </Children>
                     </ButtonWidget>
                     <ButtonWidget Id="KillRollStay"
@@ -1507,7 +1507,7 @@
                         <CrButtonArtWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" ArtStem="@KillRollStayArt" />
                         <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="84" MarginRight="23"
                                     Brush="CR.Letter.Body" Brush.FontSize="22" Brush.FontColor="#33231AFF"
-                                    Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="Stay your hand" />
+                                    Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="@KillRollStayLabel" />
                       </Children>
                     </ButtonWidget>
                   </Children>

@@ -2681,8 +2681,8 @@ namespace CalradiaRemembers.Chat
 
       // A player asked for tooltips on the chat buttons; a single "?" popup was preferred over per-button hints
       // that get repetitive with use. One place to explain the whole window, opened only when the player wants it.
-      private static readonly string HelpText =
-         "Type anything you like and the character answers in their own voice. The whole conversation stays on "
+      private static string HelpText()
+         => CrText.T("{=CR_CHAT_HelpText}Type anything you like and the character answers in their own voice. The whole conversation stays on "
        + "screen, not just their last line.\n\n"
        + "Buttons:\n"
        + "- The portrait: left-click to open a panel about this character (their look and what you know of "
@@ -2702,7 +2702,7 @@ namespace CalradiaRemembers.Chat
        + "In a captive or paced scene: Continue advances the moment, Try something lets you act in your own "
        + "words, and Please continue nudges a stalled scene forward.\n\n"
        + "What you say has real weight: relations shift, coin changes hands, and promises can become quests. "
-       + "The character remembers all of it next time you meet.";
+       + "The character remembers all of it next time you meet.");
 
       /// <summary>Opens the "?" help popup that explains the chat window, so the buttons need no per-button tooltips.</summary>
       /// <summary>Whether the "report a problem" button shows (MCM, Diagnostics).</summary>
@@ -2728,7 +2728,7 @@ namespace CalradiaRemembers.Chat
          try
          {
             InformationManager.ShowInquiry(new InquiryData(
-               CrText.T("{=CR_CHAT_HelpTitle}How the chat window works"), HelpText,
+               CrText.T("{=CR_CHAT_HelpTitle}How the chat window works"), HelpText(),
                true, false,
                CrText.T("{=CR_COMMON_Close}Close"), null,
                () => { }, null), false);

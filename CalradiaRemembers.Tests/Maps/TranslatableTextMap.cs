@@ -11,8 +11,9 @@
 //     prefab Text attributes written in place. Gauntlet never translates a prefab literal (TextWidget.Text shows the
 //     value as given, decompiled 1.5.7), so a prefab's words must come from its view model. A ratchet holds the count.
 //
-// Blind spots, named so the count is not read as complete: text kept in a field or a constant and handed over later
-// (a view model property assigned from a field is followed only when the literal is assigned to the property itself),
+// Blind spots, named so the count is not read as complete: text kept in a field and handed over later (a const or
+// static readonly string of the same type passed straight to a display call is followed; a writable field, a field of
+// another type or a view model property assigned from a field is not, only a literal assigned to the property itself),
 // text a Logic formatter writes (encyclopedia lines), quest JSON. Diagnostics and the console stay English on purpose (support reads them), and so do prompts.
 
 #region
@@ -216,8 +217,8 @@ namespace CalradiaRemembers.Tests.Maps
          sb.AppendLine("**Also read:** a `[DataSourceProperty]` string property's getter and initializer, and every `Prop = \"...\"` assigned to it in");
          sb.AppendLine("its type (what a prefab binding shows as written).");
          sb.AppendLine();
-         sb.AppendLine("**Blind spots.** Text kept in a field or a constant and handed over later (a local of the same method is followed;");
-         sb.AppendLine("a backing field is not); text written by a Logic formatter (encyclopedia lines);");
+         sb.AppendLine("**Blind spots.** Text kept in a field and handed over later (a local of the same method is followed, and so is a");
+         sb.AppendLine("`const` or `static readonly` string of the same type passed straight to a display call; a writable or backing field is not); text written by a Logic formatter (encyclopedia lines);");
          sb.AppendLine("quest JSON. Diagnostics and the console are left out on purpose: support reads them in English. Display calls read:");
          sb.AppendLine($"{string.Join(", ", DisplayCalls.OrderBy(x => x, StringComparer.Ordinal).Select(x => $"`{x}`"))}, `AudienceInquiry.Show`; constructors of");
          sb.AppendLine($"{string.Join(", ", DisplayTypes.OrderBy(x => x, StringComparer.Ordinal).Select(x => $"`{x}`"))}.");
@@ -313,8 +314,40 @@ namespace CalradiaRemembers.Tests.Maps
             else if (node is InterpolatedStringExpressionSyntax s && node.Parent is not InterpolationSyntax && IsRawWords(Flatten(s)))
                yield return s;
             else if (node is IdentifierNameSyntax id && node.Parent is ArgumentSyntax)
+            {
                foreach (ExpressionSyntax given in LocalValues(id))
                   yield return given;
+               foreach (ExpressionSyntax given in FieldValues(id))
+                  yield return given;
+            }
+         }
+      }
+
+      /// <summary>
+      ///   The words of a <c>const string</c> or <c>static readonly string</c> field of the same type (same file) handed straight to
+      ///   a display call: <c>AppendSystemNotice(SceneCloseNotice)</c> showed raw English and no rule saw it (02/12/2026). A
+      ///   writable field or a field of another file stays a blind spot.
+      /// </summary>
+      private static IEnumerable<ExpressionSyntax> FieldValues(IdentifierNameSyntax id)
+      {
+         TypeDeclarationSyntax type = id.Ancestors().OfType<TypeDeclarationSyntax>().FirstOrDefault();
+         if (type == null) yield break;
+         string name = id.Identifier.Text;
+
+         foreach (FieldDeclarationSyntax field in type.Members.OfType<FieldDeclarationSyntax>())
+         {
+            bool fixedText = field.Modifiers.Any(m => m.IsKind(SyntaxKind.ConstKeyword))
+                             || field.Modifiers.Any(m => m.IsKind(SyntaxKind.StaticKeyword)) && field.Modifiers.Any(m => m.IsKind(SyntaxKind.ReadOnlyKeyword));
+            if (!fixedText || field.Declaration.Type.ToString() != "string") continue;
+
+            foreach (VariableDeclaratorSyntax v in field.Declaration.Variables.Where(v => v.Identifier.Text == name && v.Initializer != null))
+            foreach (SyntaxNode node in v.Initializer!.Value.DescendantNodesAndSelf(n => n is not AnonymousFunctionExpressionSyntax && !IsLogCall(n) && !IsCrTextCall(n)))
+            {
+               if (node is LiteralExpressionSyntax l && l.IsKind(SyntaxKind.StringLiteralExpression) && IsRawWords(l.Token.ValueText))
+                  yield return l;
+               else if (node is InterpolatedStringExpressionSyntax s && node.Parent is not InterpolationSyntax && IsRawWords(Flatten(s)))
+                  yield return s;
+            }
          }
       }
 
