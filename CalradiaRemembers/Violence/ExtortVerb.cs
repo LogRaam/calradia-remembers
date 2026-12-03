@@ -59,13 +59,15 @@ namespace CalradiaRemembers.Violence
             Hero npc = ctx?.Npc;
             ExtortionBehavior behavior = ExtortionBehavior.Instance;
             ExtortionHold hold = behavior?.HoldOver(npc);
-            if (hold == null) return ActionOutcome.Refused($"(You hold nothing over {npc?.Name} that could make them pay today.)");
+            if (hold == null) return ActionOutcome.Refused($"(You hold nothing over {npc?.Name} that could make them pay today.)")
+               .Showing(CrText.Of("{=CR_OUTCOME_YouHoldNothingOverThat}(You hold nothing over {NAME} that could make them pay today.)", ("NAME", npc?.Name)));
 
             if (!hold.Yields)
             {
                behavior.Settle(npc, hold.Lever, 0);
 
-               return new ActionOutcome($"{npc.Name} will not be bled, and will remember that you tried.", false);
+               return new ActionOutcome($"{npc.Name} will not be bled, and will remember that you tried.", false)
+                  .Showing(CrText.Of("{=CR_OUTCOME_WillNotBeBledAnd}{NAME} will not be bled, and will remember that you tried.", ("NAME", npc.Name)));
             }
 
             int take = ExtortionPolicy.Take(ParseAmount(action), npc.Gold);
@@ -74,7 +76,8 @@ namespace CalradiaRemembers.Violence
 
             string terms = hold.Lever == ExtortionLever.Lands ? $" You have given your word to leave their lands be for {ExtortionPolicy.DaysOfTheBargain} days." : "";
 
-            return new ActionOutcome($"{npc.Name} pays you {take} denars under your threat (purse: {Hero.MainHero.Gold}).{terms}", false);
+            return new ActionOutcome($"{npc.Name} pays you {take} denars under your threat (purse: {Hero.MainHero.Gold}).{terms}", false)
+               .Showing(CrText.Of("{=CR_OUTCOME_PaysYouDenarsUnderYour}{NAME} pays you {TAKE} denars under your threat (purse: {GOLD}).{TERMS}", ("NAME", npc.Name), ("TAKE", take), ("GOLD", Hero.MainHero.Gold), ("TERMS", terms)));
          }
          catch (Exception ex)
          {

@@ -56,7 +56,8 @@ namespace CalradiaRemembers.Verbs
             try
             {
                 if (!Pending(ctx, out InformalQuest quest, out Settlement place))
-                    return ActionOutcome.Refused("(No garrison task of theirs is waiting here; nothing is handed over.)");
+                    return ActionOutcome.Refused("(No garrison task of theirs is waiting here; nothing is handed over.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_NoGarrisonTaskOfTheirs}(No garrison task of theirs is waiting here; nothing is handed over.)"));
 
                 MobileParty playerParty = MobileParty.MainParty;
                 int healthy = playerParty?.MemberRoster?.GetTroopRoster()
@@ -65,7 +66,8 @@ namespace CalradiaRemembers.Verbs
 
                 int owed = Owed(quest);
                 if (!ReinforceGarrisonPolicy.CanHandOver(healthy, owed))
-                    return ActionOutcome.Refused($"(You have {healthy} fit soldiers; {ctx.Npc.Name} still needs {owed}. Bring more men.)");
+                    return ActionOutcome.Refused($"(You have {healthy} fit soldiers; {ctx.Npc.Name} still needs {owed}. Bring more men.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_YouHaveFitSoldiersStill}(You have {HEALTHY} fit soldiers; {NAME} still needs {OWED}. Bring more men.)", ("HEALTHY", healthy), ("NAME", ctx.Npc.Name), ("OWED", owed)));
 
                 int moved = CourtActionResolver.MoveLowestTierTroops(playerParty, place.Town.GarrisonParty, owed);
                 ModLog.Info($"[ACTION] reinforce_garrison: {moved} of the player's soldiers onto the walls of {place.Name} for {ctx.Npc.Name}.");

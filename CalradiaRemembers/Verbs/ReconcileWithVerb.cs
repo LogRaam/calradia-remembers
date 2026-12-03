@@ -67,7 +67,8 @@ namespace CalradiaRemembers.Verbs
             {
                ModLog.Info($"[PEACE] reconcile_with refused: '{targetName}' is not in {speaker.Name}'s conversation.");
 
-               return ActionOutcome.Refused($"(No one called {targetName} sits in this conversation; {speaker.Name} makes peace with no one.)");
+               return ActionOutcome.Refused($"(No one called {targetName} sits in this conversation; {speaker.Name} makes peace with no one.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_NoOneCalledSitsIn}(No one called {TARGET_NAME} sits in this conversation; {NAME} makes peace with no one.)", ("TARGET_NAME", targetName), ("NAME", speaker.Name)));
             }
 
             var today = (int) CampaignTime.Now.ToDays;
@@ -75,13 +76,15 @@ namespace CalradiaRemembers.Verbs
             if (peace == null) return null;
 
             if (PairPeacePolicy.IsRepeat(peace.PeaceDay(speaker.StringId, target.StringId), today))
-               return new ActionOutcome($"{speaker.Name} has already made peace with {target.Name}.", true);
+               return new ActionOutcome($"{speaker.Name} has already made peace with {target.Name}.", true)
+                  .Showing(CrText.Of("{=CR_OUTCOME_HasAlreadyMadePeaceWith}{NAME} has already made peace with {TARGET}.", ("NAME", speaker.Name), ("TARGET", target.Name)));
 
             if (!PairRegardReader.HoldsPardonableAgainst(speaker, target))
             {
                ModLog.Info($"[PEACE] reconcile_with: {speaker.Name} holds nothing against {target.Name} that peace can lay to rest.");
 
-               return ActionOutcome.Refused($"({speaker.Name} holds nothing against {target.Name} that words can lay to rest.)");
+               return ActionOutcome.Refused($"({speaker.Name} holds nothing against {target.Name} that words can lay to rest.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_HoldsNothingAgainstThatWords}({NAME} holds nothing against {TARGET} that words can lay to rest.)", ("NAME", speaker.Name), ("TARGET", target.Name)));
             }
 
             peace.Record(speaker.StringId, target.StringId, today);
@@ -95,7 +98,8 @@ namespace CalradiaRemembers.Verbs
 
             ModLog.Info($"[PEACE] reconcile_with: {speaker.Name} made peace with {target.Name} (grudges laid to rest: {grudges}).");
 
-            return new ActionOutcome($"{speaker.Name} makes peace with {target.Name}.", true);
+            return new ActionOutcome($"{speaker.Name} makes peace with {target.Name}.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_MakesPeaceWith}{NAME} makes peace with {TARGET}.", ("NAME", speaker.Name), ("TARGET", target.Name)));
          }
          catch (Exception ex)
          {

@@ -107,16 +107,19 @@ namespace CalradiaRemembers.Verbs
                 if (LevyTroops(npcHero).Men > 0)
                 {
                     LevyTroopTake taken = WarLevyDesk.TakeTroops?.Invoke(npcHero) ?? new LevyTroopTake();
-                    if (taken.Men <= 0) return ActionOutcome.Refused($"({npcHero.Name} has no room for more soldiers just now.)");
+                    if (taken.Men <= 0) return ActionOutcome.Refused($"({npcHero.Name} has no room for more soldiers just now.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_HasNoRoomForMore}({NAME} has no room for more soldiers just now.)", ("NAME", npcHero.Name)));
 
                     int stillOwed = WarLevyDesk.Owed(npcHero);
                     ModLog.Info($"[ACTION] give_troops: {taken.Men} soldiers (worth {taken.Value}) to {npcHero.Name} toward the levy.");
 
-                    return new ActionOutcome($"{npcHero.Name} takes {taken.Men} soldiers from your ranks toward the levy, counted at {taken.Value} denars.{WarLevyDesk.AfterPayment(stillOwed)}", true);
+                    return new ActionOutcome($"{npcHero.Name} takes {taken.Men} soldiers from your ranks toward the levy, counted at {taken.Value} denars.{WarLevyDesk.AfterPayment(stillOwed)}", true)
+                        .Showing(CrText.Of("{=CR_OUTCOME_TakesSoldiersFromYourRanks}{NAME} takes {MEN} soldiers from your ranks toward the levy, counted at {TAKEN} denars.{AFTER_PAYMENT}", ("NAME", npcHero.Name), ("MEN", taken.Men), ("TAKEN", taken.Value), ("AFTER_PAYMENT", (WarLevyDesk.AfterPayment(stillOwed)))));
                 }
 
                 if (!CourtActionResolver.TryGiveTroops(npcHero, profile, out int count))
-                    return ActionOutcome.Refused($"({npcHero.Name} has no room or need for more soldiers just now.)");
+                    return ActionOutcome.Refused($"({npcHero.Name} has no room or need for more soldiers just now.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_HasNoRoomOrNeed}({NAME} has no room or need for more soldiers just now.)", ("NAME", npcHero.Name)));
 
                 MobileParty npcParty = npcHero.PartyBelongedTo;
                 MobileParty playerParty = MobileParty.MainParty;
@@ -125,7 +128,8 @@ namespace CalradiaRemembers.Verbs
 
                 int moved = CourtActionResolver.MoveLowestTierTroops(playerParty, npcParty, count);
 
-                if (moved <= 0) return ActionOutcome.Refused($"({npcHero.Name} has no room or need for more soldiers just now.)");
+                if (moved <= 0) return ActionOutcome.Refused($"({npcHero.Name} has no room or need for more soldiers just now.)")
+                    .Showing(CrText.Of("{=CR_OUTCOME_HasNoRoomOrNeed}({NAME} has no room or need for more soldiers just now.)", ("NAME", npcHero.Name)));
 
                 var today = (int) CampaignTime.Now.ToDays;
                 profile.Events.Add(new NotableEvent(today, NotableEventType.Collaboration,
@@ -138,7 +142,8 @@ namespace CalradiaRemembers.Verbs
 
                 ModLog.Info($"[ACTION] give_troops: {npcHero.Name} accepted {moved} troops from the player.");
 
-                return new ActionOutcome($"{npcHero.Name} accepts {moved} soldiers from your ranks.", true);
+                return new ActionOutcome($"{npcHero.Name} accepts {moved} soldiers from your ranks.", true)
+                    .Showing(CrText.Of("{=CR_OUTCOME_AcceptsSoldiersFromYourRanks}{NAME} accepts {MOVED} soldiers from your ranks.", ("NAME", npcHero.Name), ("MOVED", moved)));
             }
             catch (Exception ex)
             {

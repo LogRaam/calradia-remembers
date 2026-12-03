@@ -52,7 +52,8 @@ namespace CalradiaRemembers.Verbs
             try
             {
                 if (!Pending(ctx, out InformalQuest quest, out MobileParty party))
-                    return ActionOutcome.Refused("(No recruits were asked of you here; nothing is handed over.)");
+                    return ActionOutcome.Refused("(No recruits were asked of you here; nothing is handed over.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_NoRecruitsWereAskedOf}(No recruits were asked of you here; nothing is handed over.)"));
 
                 Func<CharacterObject, bool> counts = Counts(quest);
 
@@ -60,7 +61,8 @@ namespace CalradiaRemembers.Verbs
                 int have = FitRecruits(playerParty, counts);
 
                 if (!ReinforceGarrisonPolicy.CanHandOver(have, quest.RequiredItemCount))
-                    return ActionOutcome.Refused($"(You have {have} fit recruits of {quest.RequiredCultureName ?? "that people"}; {ctx.Npc.Name} asked for {quest.RequiredItemCount}. Bring more.)");
+                    return ActionOutcome.Refused($"(You have {have} fit recruits of {quest.RequiredCultureName ?? "that people"}; {ctx.Npc.Name} asked for {quest.RequiredItemCount}. Bring more.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_YouHaveFitRecruitsOf}(You have {HAVE} fit recruits of {QUEST}; {NAME} asked for {REQUIRED_ITEM_COUNT}. Bring more.)", ("HAVE", have), ("QUEST", (quest.RequiredCultureName ?? "that people")), ("NAME", ctx.Npc.Name), ("REQUIRED_ITEM_COUNT", quest.RequiredItemCount)));
 
                 int moved = CourtActionResolver.MoveMatchingTroops(playerParty, party, quest.RequiredItemCount, counts);
                 string player = Hero.MainHero?.Name?.ToString() ?? "The player";

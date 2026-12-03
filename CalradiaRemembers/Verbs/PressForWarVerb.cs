@@ -75,21 +75,24 @@ namespace CalradiaRemembers.Verbs
 
                 action.Parameters.TryGetValue("target", out string targetName);
                 Kingdom target = ResolveRealm(targetName);
-                if (target == null) return ActionOutcome.Refused("(No realm by that name is known.)");
+                if (target == null) return ActionOutcome.Refused("(No realm by that name is known.)")
+                    .Showing(CrText.Of("{=CR_OUTCOME_NoRealmByThatName}(No realm by that name is known.)"));
 
                 string why = PressForWarPolicy.WhyNot(Facts(npc.Clan, target));
                 if (why != null)
                 {
                     ModLog.Info($"[WARPRESS] press_for_war refused: {npc.Name} against {target.Name}: {why}.");
 
-                    return ActionOutcome.Refused($"({npc.Name} cannot carry a war against {target.Name} to court now: {why}.)");
+                    return ActionOutcome.Refused($"({npc.Name} cannot carry a war against {target.Name} to court now: {why}.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_CannotCarryAWarAgainst}({NAME} cannot carry a war against {TARGET} to court now: {WHY}.)", ("NAME", npc.Name), ("TARGET", target.Name), ("WHY", why)));
                 }
 
                 if (!PressForWarPolicy.PlayerSpokeOfRealm(ctx.ActionContext?.PlayerWordsThisConversation, NamesOf(target)))
                 {
                     ModLog.Info($"[WARPRESS] press_for_war refused: the player never spoke of {target.Name} in this conversation.");
 
-                    return ActionOutcome.Refused($"(Nothing was said of {target.Name} in this conversation; {npc.Name} resolves nothing.)");
+                    return ActionOutcome.Refused($"(Nothing was said of {target.Name} in this conversation; {npc.Name} resolves nothing.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_NothingWasSaidOfIn}(Nothing was said of {TARGET} in this conversation; {NAME} resolves nothing.)", ("TARGET", target.Name), ("NAME", npc.Name)));
                 }
 
                 var today = (int) CampaignTime.Now.ToDays;
@@ -98,7 +101,8 @@ namespace CalradiaRemembers.Verbs
                 profile.Events.Add(new NotableEvent(today, NotableEventType.Collaboration,
                     $"At {player}'s word, resolved to press {npc.MapFaction?.Name} toward war on {target.Name} at court."));
 
-                return new ActionOutcome($"{npc.Name} resolves to carry the case for war on {target.Name} to court.", true);
+                return new ActionOutcome($"{npc.Name} resolves to carry the case for war on {target.Name} to court.", true)
+                    .Showing(CrText.Of("{=CR_OUTCOME_ResolvesToCarryTheCase}{NAME} resolves to carry the case for war on {TARGET} to court.", ("NAME", npc.Name), ("TARGET", target.Name)));
             }
             catch (Exception ex)
             {

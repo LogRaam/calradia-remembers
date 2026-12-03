@@ -97,7 +97,8 @@ namespace CalradiaRemembers.Verbs
                 ctx.Profile?.Events.Add(new NotableEvent(EdictBehavior.Today, NotableEventType.Collaboration,
                     $"{player} decreed {e.Name} for {r.Where} through me: {r.Effect.Describe()}, for {e.EndDay - e.EnactedDay} days."));
 
-                return new ActionOutcome($"{e.Name} is decreed for {r.Where}: {r.Effect.Describe()}, for {e.EndDay - e.EnactedDay} days ({EdictCatalog.InfluenceCost(r.Scope)} influence spent).", true);
+                return new ActionOutcome($"{e.Name} is decreed for {r.Where}: {r.Effect.Describe()}, for {e.EndDay - e.EnactedDay} days ({EdictCatalog.InfluenceCost(r.Scope)} influence spent).", true)
+                    .Showing(CrText.Of("{=CR_OUTCOME_IsDecreedForForDays}{EDICT} is decreed for {WHERE}: {DESCRIBE}, for {DAYS} days ({INFLUENCE_COST} influence spent).", ("EDICT", e.Name), ("WHERE", r.Where), ("DESCRIBE", (r.Effect.Describe())), ("DAYS", (e.EndDay - e.EnactedDay)), ("INFLUENCE_COST", (EdictCatalog.InfluenceCost(r.Scope)))));
             }
             catch (Exception ex)
             {

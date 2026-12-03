@@ -19,7 +19,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 |---|---|---|
 | 31500+ | Mod | `Diagnostics/CrSelfTest.cs` |
 | 10000+ | Sdk | `Prompts/PromptBuilder.cs` |
-| 6000+ | Mod | `GameState/BannerlordGameStateBridge.cs` |
+| 6500+ | Mod | `GameState/BannerlordGameStateBridge.cs` |
 | 4500+ | Mod | `Mapping/EncounterContextBuilder.cs` |
 | 4000+ | Mod | `Chat/ChatViewModel.cs` |
 | 3000+ | Mod | `Chat/ChatViewModel.Exchanges.cs` |

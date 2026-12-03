@@ -34,7 +34,8 @@ namespace CalradiaRemembers.Verbs
 
             if (npcHero == null || profile == null) return null;
             if (!DivorceEligibilityResolver.IsEligible(npcHero, out string reason))
-               return ActionOutcome.Refused($"({npcHero.Name} cannot begin this: {reason}.)");
+               return ActionOutcome.Refused($"({npcHero.Name} cannot begin this: {reason}.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_CannotBeginThis}({NAME} cannot begin this: {REASON}.)", ("NAME", npcHero.Name), ("REASON", reason)));
 
             Hero spouse = npcHero.Spouse;
 
@@ -54,7 +55,8 @@ namespace CalradiaRemembers.Verbs
 
             return new ActionOutcome(
                $"{npcHero.Name} resolves to end the marriage to {spouse.Name}. It will not happen overnight, {spouse.Name} may yet resist.",
-               true);
+               true)
+               .Showing(CrText.Of("{=CR_OUTCOME_ResolvesToEndTheMarriage}{NAME} resolves to end the marriage to {SPOUSE}. It will not happen overnight, {SPOUSE} may yet resist.", ("NAME", npcHero.Name), ("SPOUSE", spouse.Name)));
          }
          catch (Exception ex)
          {

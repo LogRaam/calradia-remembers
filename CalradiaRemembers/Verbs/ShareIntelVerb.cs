@@ -50,7 +50,8 @@ namespace CalradiaRemembers.Verbs
             try
             {
                 Settlement town = Here(ctx);
-                if (town == null) return ActionOutcome.Refused("(Nobody has sent you here for what this one knows; nothing is recorded.)");
+                if (town == null) return ActionOutcome.Refused("(Nobody has sent you here for what this one knows; nothing is recorded.)")
+                    .Showing(CrText.Of("{=CR_OUTCOME_NobodyHasSentYouHere}(Nobody has sent you here for what this one knows; nothing is recorded.)"));
 
                 return ctx.Bridge.SettleScoutTask(ctx.Npc, town);
             }

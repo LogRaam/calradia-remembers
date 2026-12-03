@@ -754,7 +754,8 @@ namespace CalradiaRemembers.GameState
                case RewardGrant.ReleasePrisoner:
                   ModLog.Info($"[GRANT] '{quest.Reward}' not yet supported — declined for {npcHero.Name}.");
 
-                  return ActionOutcome.Refused($"({npcHero.Name} cannot honor that kind of bargain yet.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} cannot honor that kind of bargain yet.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_CannotHonorThatKindOf}({NAME} cannot honor that kind of bargain yet.)", ("NAME", npcHero.Name)));
 
                default:
                   return null;
@@ -1087,7 +1088,8 @@ namespace CalradiaRemembers.GameState
             LetterErrand errand = QuestService.FindOutstandingMatchFor(authorizer, store);
             // A match another mod registered (CrMatches) when no lord sent the player by letter.
             PendingMatchEntry registered = errand == null ? CrMatches.ForDecider(authorizer) : null;
-            if (errand == null && registered == null) return ActionOutcome.Refused("(No match has been asked of you; nothing is promised.)");
+            if (errand == null && registered == null) return ActionOutcome.Refused("(No match has been asked of you; nothing is promised.)")
+               .Showing(CrText.Of("{=CR_OUTCOME_NoMatchHasBeenAsked}(No match has been asked of you; nothing is promised.)"));
 
             string suitorId = errand?.Giver.Id ?? registered.SuitorId;
             string brideId = errand?.Quest.TargetHeroId ?? registered.BrideId;
@@ -1118,7 +1120,22 @@ namespace CalradiaRemembers.GameState
                CrMatches.RaiseSettled(new CrMatchOutcome(registered, refusal == null, refusal));
             }
 
-            if (refusal != null) return ActionOutcome.Refused(refusal);
+            // The same refusals in the player's language, for the chat only (refusal stays English: the modder event and the transcript note read it).
+            TextObject refusalShown = v.Result switch
+            {
+               ArrangeMarriageResult.NoAuthority => playerGives
+                  ? CrText.Of("{=CR_OUTCOME_HandIsNoLongerYoursToGive}({BRIDE}'s hand is no longer yours to give, or {AUTHORIZER} no longer speaks for {SUITOR}.)", ("BRIDE", bride?.Name), ("AUTHORIZER", authorizer.Name), ("SUITOR", suitor?.Name))
+                  : CrText.Of("{=CR_OUTCOME_HasNoSayOverHand}({AUTHORIZER} has no say over {BRIDE}'s hand.)", ("AUTHORIZER", authorizer.Name), ("BRIDE", bride?.Name)),
+               ArrangeMarriageResult.NotSuitable => CrText.Of("{=CR_OUTCOME_AndCannotLawfullyWed}({A} and {B} cannot lawfully wed.)", ("A", suitor?.Name), ("B", bride?.Name)),
+               ArrangeMarriageResult.BlockedByGuard => CrText.Of("{=CR_OUTCOME_AndCannotBeWedNow}({A} and {B} cannot be wed now: not across a war, nor from captivity.)", ("A", suitor?.Name), ("B", bride?.Name)),
+               ArrangeMarriageResult.NotWonOver => CrText.Of("{=CR_OUTCOME_DoesNotYetHoldDearEnough}({BRIDE} does not yet hold {SUITOR} dear enough; she must be won over first.)", ("BRIDE", bride?.Name), ("SUITOR", suitor?.Name)),
+               ArrangeMarriageResult.NotCrossClan => CrText.Of("{=CR_OUTCOME_AreOfOneHouse}({SUITOR} and {BRIDE} are of one house.)", ("SUITOR", suitor?.Name), ("BRIDE", bride?.Name)),
+               ArrangeMarriageResult.RefusedStanding => CrText.Of("{=CR_OUTCOME_WillNotGiveToHouseOnYourWord}({AUTHORIZER} will not give {BRIDE} to {SUITOR}'s house on your word as it stands.)", ("AUTHORIZER", authorizer.Name), ("BRIDE", bride?.Name), ("SUITOR", suitor?.Name)),
+               ArrangeMarriageResult.NoTargetKin => CrText.Of("{=CR_OUTCOME_TheMatchCanNoLongerBeFound}(The match can no longer be found.)"),
+               _ => null
+            };
+
+            if (refusal != null) return ActionOutcome.Refused(refusal).Showing(refusalShown);
 
             var day = (int) CampaignTime.Now.ToDays;
             string player = Hero.MainHero?.Name?.ToString() ?? "the player";
@@ -1138,7 +1155,10 @@ namespace CalradiaRemembers.GameState
 
             return new ActionOutcome(playerGives
                ? $"You give {bride.Name}'s hand: {suitor.Name} and {bride.Name} are wed."
-               : $"{authorizer.Name} consents: {suitor.Name} and {bride.Name} are wed.", true);
+               : $"{authorizer.Name} consents: {suitor.Name} and {bride.Name} are wed.", true)
+               .Showing(playerGives
+                           ? CrText.Of("{=CR_OUTCOME_YouGiveHandAreWed}You give {BRIDE}'s hand: {SUITOR} and {BRIDE} are wed.", ("BRIDE", bride.Name), ("SUITOR", suitor.Name))
+                           : CrText.Of("{=CR_OUTCOME_ConsentsAreWed}{AUTHORIZER} consents: {SUITOR} and {BRIDE} are wed.", ("AUTHORIZER", authorizer.Name), ("SUITOR", suitor.Name), ("BRIDE", bride.Name)));
          }
          catch (Exception ex)
          {
@@ -1162,7 +1182,8 @@ namespace CalradiaRemembers.GameState
          {
             BannerlordNpcMemoryStore store = NpcMemoryCampaignBehavior.Instance?.Store;
             LetterErrand errand = QuestService.FindOutstandingScoutFor(town, store);
-            if (errand == null || informant == null) return ActionOutcome.Refused("(Nobody has sent you here for what this one knows; nothing is recorded.)");
+            if (errand == null || informant == null) return ActionOutcome.Refused("(Nobody has sent you here for what this one knows; nothing is recorded.)")
+               .Showing(CrText.Of("{=CR_OUTCOME_NobodyHasSentYouHere}(Nobody has sent you here for what this one knows; nothing is recorded.)"));
 
             var day = (int) CampaignTime.Now.ToDays;
             string report = ScoutTownPolicy.Report(EncounterContextBuilder.ReadTownAsItsNotablesKnowIt(town), informant.Name?.ToString(), day);
@@ -1178,7 +1199,8 @@ namespace CalradiaRemembers.GameState
 
             ModLog.Info($"[QUEST] scout_town: {informant.Name} told the player about {town.Name} for {errand.Giver.Name}.");
 
-            return new ActionOutcome($"What {informant.Name} told you of {town.Name}: {report.Substring(report.IndexOf(':') + 1).Trim()}.", true);
+            return new ActionOutcome($"What {informant.Name} told you of {town.Name}: {report.Substring(report.IndexOf(':') + 1).Trim()}.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_WhatToldYouOf}What {INFORMANT} told you of {TOWN}: {REPORT}.", ("INFORMANT", informant.Name), ("TOWN", town.Name), ("REPORT", (report.Substring(report.IndexOf(':') + 1).Trim()))));
          }
          catch (Exception ex)
          {
@@ -1302,7 +1324,8 @@ namespace CalradiaRemembers.GameState
       private static ActionOutcome DoJoin(Hero npcHero, int price, string logDetail)
       {
          if (!RecruitmentPricing.IsRecruitable(npcHero))
-            return ActionOutcome.Refused($"({npcHero?.Name} is not free to take service.)");
+            return ActionOutcome.Refused($"({npcHero?.Name} is not free to take service.)")
+               .Showing(CrText.Of("{=CR_OUTCOME_IsNotFreeToTake}({NAME} is not free to take service.)", ("NAME", npcHero?.Name)));
 
          var clan = Clan.PlayerClan;
          int goldBefore = Hero.MainHero.Gold;
@@ -1316,7 +1339,8 @@ namespace CalradiaRemembers.GameState
             ? $"{price} denars — purse: {Hero.MainHero.Gold}"
             : "paid in goods";
 
-         return new ActionOutcome($"{npcHero.Name} joins your party ({note}).", true);
+         return new ActionOutcome($"{npcHero.Name} joins your party ({note}).", true)
+            .Showing(CrText.Of("{=CR_OUTCOME_JoinsYourParty}{NAME} joins your party ({NOTE}).", ("NAME", npcHero.Name), ("NOTE", note)));
       }
 
       /// <summary>
@@ -1338,19 +1362,22 @@ namespace CalradiaRemembers.GameState
             var player = Hero.MainHero;
 
             if (player == null || npcHero == null || npcHero != player.Spouse)
-               return ActionOutcome.Refused(SilentRefusalMessages.DivorceNotFromSpouse());
+               return ActionOutcome.Refused(SilentRefusalMessages.DivorceNotFromSpouse())
+                  .Showing(CrText.Of("{=CR_REFUSED_DivorceNotFromSpouse}(There is no marriage between you and this person to end.)"));
 
             var demands = SpouseDivorceDemandBehavior.Instance;
             bool demanding = demands?.IsDemanding(npcHero.StringId) == true;
             bool estranging = demands?.IsEstranging(npcHero.StringId) == true;
 
             if (demands == null || !demanding && !estranging)
-               return ActionOutcome.Refused(SilentRefusalMessages.DivorceNoDemandPending(npcHero.Name.ToString()));
+               return ActionOutcome.Refused(SilentRefusalMessages.DivorceNoDemandPending(npcHero.Name.ToString()))
+                  .Showing(CrText.Of("{=CR_REFUSED_DivorceNoDemandPending}({NAME} has not pressed you to end the marriage.)", ("NAME", npcHero.Name.ToString())));
 
             int spouseVsPlayerBefore = npcHero.GetRelation(player);
 
             if (!MarriageDissolutionService.TryDissolvePlayerMarriage(npcHero, out string reason))
-               return ActionOutcome.Refused($"(The marriage could not be ended: {reason}.)");
+               return ActionOutcome.Refused($"(The marriage could not be ended: {reason}.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_TheMarriageCouldNotBe}(The marriage could not be ended: {REASON}.)", ("REASON", reason)));
 
             demands.Accept(npcHero.StringId);
             demands.CancelEstrangement(npcHero.StringId);
@@ -1392,7 +1419,8 @@ namespace CalradiaRemembers.GameState
             ModLog.Info($"[ACTION] accept_divorce: player and {npcHero.Name} are no longer wed (mutual consent).");
 
             return new ActionOutcome(
-               $"You and {npcHero.Name} part ways: the marriage is dissolved, by mutual accord.", true);
+               $"You and {npcHero.Name} part ways: the marriage is dissolved, by mutual accord.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_YouAndPartWaysThe}You and {NAME} part ways: the marriage is dissolved, by mutual accord.", ("NAME", npcHero.Name)));
          }
          catch (Exception ex)
          {
@@ -1418,19 +1446,22 @@ namespace CalradiaRemembers.GameState
             // Was a silent no-op that let the model replay a phantom refusal: the named hero is not
             // actually the player's spouse. Mirrors ExecuteAcceptDivorce's identical first check.
             if (player == null || npcHero == null || npcHero != player.Spouse)
-               return ActionOutcome.Refused(SilentRefusalMessages.DivorceNotFromSpouse());
+               return ActionOutcome.Refused(SilentRefusalMessages.DivorceNotFromSpouse())
+                  .Showing(CrText.Of("{=CR_REFUSED_DivorceNotFromSpouse}(There is no marriage between you and this person to end.)"));
 
             var demands = SpouseDivorceDemandBehavior.Instance;
 
             // Was a silent no-op that let the model replay a phantom refusal: no divorce demand was
             // actually pending. Mirrors ExecuteAcceptDivorce's identical second check.
             if (demands == null || !demands.IsDemanding(npcHero.StringId))
-               return ActionOutcome.Refused(SilentRefusalMessages.DivorceNoDemandPending(npcHero.Name.ToString()));
+               return ActionOutcome.Refused(SilentRefusalMessages.DivorceNoDemandPending(npcHero.Name.ToString()))
+                  .Showing(CrText.Of("{=CR_REFUSED_DivorceNoDemandPending}({NAME} has not pressed you to end the marriage.)", ("NAME", npcHero.Name.ToString())));
 
             demands.RegisterRefusal(npcHero, (int) CampaignTime.Now.ToDays);
             ModLog.Info($"[ACTION] decline_divorce: player refused {npcHero.Name}'s divorce demand.");
 
-            return new ActionOutcome($"{npcHero.Name} takes your refusal hard; the wound between you deepens.", false);
+            return new ActionOutcome($"{npcHero.Name} takes your refusal hard; the wound between you deepens.", false)
+               .Showing(CrText.Of("{=CR_OUTCOME_TakesYourRefusalHardThe}{NAME} takes your refusal hard; the wound between you deepens.", ("NAME", npcHero.Name)));
          }
          catch (Exception ex)
          {
@@ -1462,7 +1493,8 @@ namespace CalradiaRemembers.GameState
             var player = Hero.MainHero;
 
             if (player == null || npcHero == null || npcHero != player.Spouse)
-               return ActionOutcome.Refused("(There is no marriage between you and this person to end.)");
+               return ActionOutcome.Refused("(There is no marriage between you and this person to end.)")
+                  .Showing(CrText.Of("{=CR_REFUSED_DivorceNotFromSpouse}(There is no marriage between you and this person to end.)"));
 
             var demands = SpouseDivorceDemandBehavior.Instance;
             bool spouseWasDemanding = demands?.IsDemanding(npcHero.StringId) == true;
@@ -1478,7 +1510,8 @@ namespace CalradiaRemembers.GameState
             });
 
             if (!MarriageDissolutionService.TryDissolvePlayerMarriage(npcHero, out string reason))
-               return ActionOutcome.Refused($"(The marriage could not be ended: {reason}.)");
+               return ActionOutcome.Refused($"(The marriage could not be ended: {reason}.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_TheMarriageCouldNotBe}(The marriage could not be ended: {REASON}.)", ("REASON", reason)));
 
             if (spouseWasDemanding) demands.Accept(npcHero.StringId);
             if (spouseWasEstranging) demands.CancelEstrangement(npcHero.StringId);
@@ -1544,7 +1577,10 @@ namespace CalradiaRemembers.GameState
                mutualConsent
                   ? $"You and {npcHero.Name} part ways: the marriage is dissolved, by mutual accord."
                   : $"You set aside {npcHero.Name}: the marriage is ended, at your own choosing.",
-               mutualConsent);
+               mutualConsent)
+               .Showing(mutualConsent
+                           ? CrText.Of("{=CR_OUTCOME_YouAndPartWaysThe}You and {NAME} part ways: the marriage is dissolved, by mutual accord.", ("NAME", npcHero.Name))
+                           : CrText.Of("{=CR_OUTCOME_YouSetAsideTheMarriageIsEnded}You set aside {NAME}: the marriage is ended, at your own choosing.", ("NAME", npcHero.Name)));
          }
          catch (Exception ex)
          {
@@ -1573,13 +1609,15 @@ namespace CalradiaRemembers.GameState
          {
             if (npcHero == null) return null;
             if (!npcHero.IsPrisoner || npcHero.PartyBelongedToAsPrisoner?.LeaderHero != Hero.MainHero)
-               return ActionOutcome.Refused($"({npcHero.Name} is not yours to execute.)");
+               return ActionOutcome.Refused($"({npcHero.Name} is not yours to execute.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsNotYoursToExecute}({NAME} is not yours to execute.)", ("NAME", npcHero.Name)));
 
             string name = npcHero.Name?.ToString() ?? "the prisoner";
             KillCharacterAction.ApplyByExecution(npcHero, Hero.MainHero);
             ModLog.Info($"[ACTION] execute_prisoner: player executed {name}.");
 
-            return new ActionOutcome($"{name} is executed at your hand.", true);
+            return new ActionOutcome($"{name} is executed at your hand.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_IsExecutedAtYourHand}{NAME} is executed at your hand.", ("NAME", name)));
          }
          catch (Exception ex)
          {
@@ -1637,7 +1675,8 @@ namespace CalradiaRemembers.GameState
                            $"captive={playerIsCaptiveOfThisCaptor}, hardcore={ModSettings.AdultContentLevel == AdultContentLevel.Hardcore}, " +
                            $"deathAllowed={!CampaignOptions.IsLifeDeathCycleDisabled}).");
 
-               return ActionOutcome.Refused("(The game does not allow an execution here, so none took place.)");
+               return ActionOutcome.Refused("(The game does not allow an execution here, so none took place.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_TheGameDoesNotAllow}(The game does not allow an execution here, so none took place.)"));
             }
 
             string npcName = npcHero.Name?.ToString() ?? "your captor";
@@ -1646,7 +1685,8 @@ namespace CalradiaRemembers.GameState
             // SandBox's HeirSelectionCampaignBehavior run the real death (heir screen or game over).
             KillCharacterAction.ApplyByExecution(player, npcHero, showNotification: true, isForced: false);
 
-            return new ActionOutcome($"{npcName} makes good on it. Your story ends here.", false);
+            return new ActionOutcome($"{npcName} makes good on it. Your story ends here.", false)
+               .Showing(CrText.Of("{=CR_OUTCOME_MakesGoodOnItYour}{NPC_NAME} makes good on it. Your story ends here.", ("NPC_NAME", npcName)));
          }
          catch (Exception ex)
          {
@@ -1673,7 +1713,8 @@ namespace CalradiaRemembers.GameState
          {
             if (npcHero == null) return null;
             if (!IsHeldByPlayer(npcHero))
-               return ActionOutcome.Refused($"({npcHero.Name} is not yours to set free.)");
+               return ActionOutcome.Refused($"({npcHero.Name} is not yours to set free.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsNotYoursToSet}({NAME} is not yours to set free.)", ("NAME", npcHero.Name)));
 
             CoercionResult coercion = ResolveFreePrisonerCoercion(npcHero, context);
 
@@ -1737,7 +1778,8 @@ namespace CalradiaRemembers.GameState
             }
             catch (Exception ex) { ModLog.Error($"[ACTION] free_prisoner chronicle record failed: {ex.GetType().Name}: {ex.Message}"); }
 
-            return new ActionOutcome($"You set {npcHero.Name} free.{grudgeTail}", true);
+            return new ActionOutcome($"You set {npcHero.Name} free.{grudgeTail}", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_YouSetFree}You set {NAME} free.{GRUDGE_TAIL}", ("NAME", npcHero.Name), ("GRUDGE_TAIL", grudgeTail)));
          }
          catch (Exception ex)
          {
@@ -1832,7 +1874,8 @@ namespace CalradiaRemembers.GameState
             {
                ActionOutcome serviceOutcome = ExecuteRecruitPrisoner(npcHero, context?.Profile);
                if (serviceOutcome == null || serviceOutcome.WasRefused)
-                  return serviceOutcome ?? ActionOutcome.Refused($"({npcHero.Name}'s service could not be settled after all.)");
+                  return serviceOutcome ?? ActionOutcome.Refused($"({npcHero.Name}'s service could not be settled after all.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_SServiceCouldNotBe}({NAME}'s service could not be settled after all.)", ("NAME", npcHero.Name)));
 
                done.Add($"{possessive} service sworn to your clan");
                freedByService = true;
@@ -1876,7 +1919,8 @@ namespace CalradiaRemembers.GameState
             ModLog.Info($"[ACTION] counter_offer: {npcHero.Name} freed on terms: {recap}.");
 
             return new ActionOutcome($"{npcHero.Name} is set free: {recap}.", true,
-               appliedGoldAmount: ransomApplied > 0 ? (int?) ransomApplied : null);
+               appliedGoldAmount: ransomApplied > 0 ? (int?) ransomApplied : null)
+               .Showing(CrText.Of("{=CR_OUTCOME_IsSetFree}{NAME} is set free: {RECAP}.", ("NAME", npcHero.Name), ("RECAP", recap)));
          }
          catch (Exception ex)
          {
@@ -1952,13 +1996,17 @@ namespace CalradiaRemembers.GameState
                case DispatchMissionResult.NoMissionSystem:
                   return null;
                case DispatchMissionResult.NotACompanion:
-                  return ActionOutcome.Refused($"({npcHero.Name} is not one of your companions to send.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is not one of your companions to send.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsNotOneOfYour}({NAME} is not one of your companions to send.)", ("NAME", npcHero.Name)));
                case DispatchMissionResult.NotInPlayerParty:
-                  return ActionOutcome.Refused($"({npcHero.Name} does not ride in your party, and cannot be sent from it.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} does not ride in your party, and cannot be sent from it.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_DoesNotRideInYour}({NAME} does not ride in your party, and cannot be sent from it.)", ("NAME", npcHero.Name)));
                case DispatchMissionResult.AlreadyAway:
-                  return ActionOutcome.Refused($"({npcHero.Name} is already away on an errand.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is already away on an errand.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsAlreadyAwayOnAn}({NAME} is already away on an errand.)", ("NAME", npcHero.Name)));
                case DispatchMissionResult.NoValidMission:
-                  return ActionOutcome.Refused(SilentRefusalMessages.DispatchMissionMissingErrand());
+                  return ActionOutcome.Refused(SilentRefusalMessages.DispatchMissionMissingErrand())
+                     .Showing(CrText.Of("{=CR_REFUSED_DispatchMissionMissingErrand}(No errand was named, so none was sent.)"));
                case DispatchMissionResult.DispatchFailed:
                   return ActionOutcome.Refused($"({verdict.Message})");
             }
@@ -1986,12 +2034,14 @@ namespace CalradiaRemembers.GameState
             ModLog.Info($"[ACTION] give_gold from {npcHero?.Name} had no parsable amount: ignored.");
 
             // Was a silent no-op that let the model keep narrating a gift that never left anyone's purse.
-            return ActionOutcome.Refused(SilentRefusalMessages.GiveGoldNoValidSum());
+            return ActionOutcome.Refused(SilentRefusalMessages.GiveGoldNoValidSum())
+               .Showing(CrText.Of("{=CR_REFUSED_GiveGoldNoValidSum}(No sum was named, so no coin changed hands.)"));
          }
          if (amount <= 0)
          {
             // Same silent-no-op fault as the unparsable case above, just a non-positive value instead.
-            return ActionOutcome.Refused(SilentRefusalMessages.GiveGoldNoValidSum());
+            return ActionOutcome.Refused(SilentRefusalMessages.GiveGoldNoValidSum())
+               .Showing(CrText.Of("{=CR_REFUSED_GiveGoldNoValidSum}(No sum was named, so no coin changed hands.)"));
          }
          if (npcHero == null || Hero.MainHero == null) return null;
 
@@ -2008,7 +2058,8 @@ namespace CalradiaRemembers.GameState
 
             // Was a silent no-op: the model had already told the player gold was coming, so the player was
             // left checking an unchanged purse with no explanation.
-            return ActionOutcome.Refused(SilentRefusalMessages.GiveGoldGiverInsolvent(npcHero.Name.ToString()));
+            return ActionOutcome.Refused(SilentRefusalMessages.GiveGoldGiverInsolvent(npcHero.Name.ToString()))
+               .Showing(CrText.Of("{=CR_REFUSED_GiveGoldGiverInsolvent}({NAME} has no coin to give, so none changed hands.)", ("NAME", npcHero.Name.ToString())));
          }
 
          if (payable < 1)
@@ -2050,7 +2101,8 @@ namespace CalradiaRemembers.GameState
          });
 
          return new ActionOutcome($"{npcHero.Name} gives you {amount} denars{reduced} (purse: {Hero.MainHero.Gold}).", true,
-            appliedGoldAmount: amount);
+            appliedGoldAmount: amount)
+            .Showing(CrText.Of("{=CR_OUTCOME_GivesYouDenarsPurse}{NAME} gives you {AMOUNT} denars{REDUCED} (purse: {GOLD}).", ("NAME", npcHero.Name), ("AMOUNT", amount), ("REDUCED", reduced), ("GOLD", Hero.MainHero.Gold)));
       }
 
       /// <summary>
@@ -2160,7 +2212,8 @@ namespace CalradiaRemembers.GameState
          try
          {
             if (MobileParty.MainParty?.ItemRoster == null || Hero.MainHero == null) return null;
-            if (npcHero == null) return ActionOutcome.Refused("(No one here has a purse of their own to buy it with.)");
+            if (npcHero == null) return ActionOutcome.Refused("(No one here has a purse of their own to buy it with.)")
+               .Showing(CrText.Of("{=CR_OUTCOME_NoOneHereHasA}(No one here has a purse of their own to buy it with.)"));
 
             // Several kinds laid out in the bag for one price (Gabriel, 09/11/2026): the lot is sold whole, whatever good
             // the model named.
@@ -2187,11 +2240,14 @@ namespace CalradiaRemembers.GameState
             switch (deal.Refusal)
             {
                case ItemSaleRefusal.NoPrice:
-                  return ActionOutcome.Refused("(No price was settled, so nothing was sold.)");
+                  return ActionOutcome.Refused("(No price was settled, so nothing was sold.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_NoPriceWasSettledSo}(No price was settled, so nothing was sold.)"));
                case ItemSaleRefusal.ItemGone:
-                  return ActionOutcome.Refused("(You don't seem to have anything like that to sell.)");
+                  return ActionOutcome.Refused("(You don't seem to have anything like that to sell.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_YouDonTSeemTo}(You don't seem to have anything like that to sell.)"));
                case ItemSaleRefusal.BuyerCannotPay:
-                  return ActionOutcome.Refused($"({npcHero.Name} has no coin to pay for it, so nothing was sold.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} has no coin to pay for it, so nothing was sold.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_HasNoCoinToPay}({NAME} has no coin to pay for it, so nothing was sold.)", ("NAME", npcHero.Name)));
             }
 
             ExchangeService.TakeFromPlayer(ExchangeKind.ItemSale, found.EquipmentElement, count, npcHero);
@@ -2209,7 +2265,8 @@ namespace CalradiaRemembers.GameState
             string equipTail = TryEquipGift(npcHero, found.EquipmentElement);
 
             return new ActionOutcome($"You sell {name} to {npcHero.Name} for {deal.Price} denars{ItemSalePolicy.DifferenceNote(deal, CoinAmount.Parse(priceText))} (purse: {Hero.MainHero.Gold}).{equipTail}", true,
-               appliedGoldAmount: deal.Price);
+               appliedGoldAmount: deal.Price)
+               .Showing(CrText.Of("{=CR_OUTCOME_YouSellToForDenars}You sell {NAME} to {NAME2} for {PRICE} denars{DIFFERENCE_NOTE} (purse: {GOLD}).{EQUIP_TAIL}", ("NAME", name), ("NAME2", npcHero.Name), ("PRICE", deal.Price), ("DIFFERENCE_NOTE", (ItemSalePolicy.DifferenceNote(deal, CoinAmount.Parse(priceText)))), ("GOLD", Hero.MainHero.Gold), ("EQUIP_TAIL", equipTail)));
          }
          catch (Exception ex)
          {
@@ -2246,11 +2303,14 @@ namespace CalradiaRemembers.GameState
          switch (deal.Refusal)
          {
             case ItemSaleRefusal.NoPrice:
-               return ActionOutcome.Refused("(No price was settled, so nothing was sold.)");
+               return ActionOutcome.Refused("(No price was settled, so nothing was sold.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_NoPriceWasSettledSo}(No price was settled, so nothing was sold.)"));
             case ItemSaleRefusal.ItemGone:
-               return ActionOutcome.Refused("(You no longer hold all you laid out, so nothing was sold.)");
+               return ActionOutcome.Refused("(You no longer hold all you laid out, so nothing was sold.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouNoLongerHoldAll}(You no longer hold all you laid out, so nothing was sold.)"));
             case ItemSaleRefusal.BuyerCannotPay:
-               return ActionOutcome.Refused($"({npcHero.Name} has no coin to pay for it, so nothing was sold.)");
+               return ActionOutcome.Refused($"({npcHero.Name} has no coin to pay for it, so nothing was sold.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_HasNoCoinToPay}({NAME} has no coin to pay for it, so nothing was sold.)", ("NAME", npcHero.Name)));
          }
 
          var taken = new List<(EquipmentElement Goods, int Count)>();
@@ -2275,7 +2335,8 @@ namespace CalradiaRemembers.GameState
          ModLog.Info($"[ACTION] sell_item: player sold the lot '{name}' (value {LotValue(goods)}) to {npcHero.Name} for {deal.Price}{(deal.ClampedToPurse ? " (all they had)" : "")}");
 
          return new ActionOutcome($"You sell {name} to {npcHero.Name} for {deal.Price} denars{ItemSalePolicy.DifferenceNote(deal, CoinAmount.Parse(priceText))} (purse: {Hero.MainHero.Gold}).", true,
-            appliedGoldAmount: deal.Price);
+            appliedGoldAmount: deal.Price)
+            .Showing(CrText.Of("{=CR_OUTCOME_YouSellToForDenars2}You sell {NAME} to {NAME2} for {PRICE} denars{DIFFERENCE_NOTE} (purse: {GOLD}).", ("NAME", name), ("NAME2", npcHero.Name), ("PRICE", deal.Price), ("DIFFERENCE_NOTE", (ItemSalePolicy.DifferenceNote(deal, CoinAmount.Parse(priceText)))), ("GOLD", Hero.MainHero.Gold)));
       }
 
       /// <summary>
@@ -2300,7 +2361,8 @@ namespace CalradiaRemembers.GameState
                if (bundle.Handed) return null;
                // A price was asked in the bag (froggyluv, 04/11/2026): the goods leave only through sell_item, paid.
                if (bundle.AskingPrice.HasValue)
-                  return ActionOutcome.Refused($"(You asked {bundle.AskingPrice.Value:N0} denars for it; nothing changes hands until a price is paid.)");
+                  return ActionOutcome.Refused($"(You asked {bundle.AskingPrice.Value:N0} denars for it; nothing changes hands until a price is paid.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_YouAskedDenarsForIt}(You asked {ASKING_PRICE} denars for it; nothing changes hands until a price is paid.)", ("ASKING_PRICE", bundle.AskingPrice.Value.ToString("N0"))));
                bundle.Handed = true;
                if (bundle.Items.Count > 1) return GiveBundle(bundle, npcHero, context);
                bagOne = bundle.Items[0];
@@ -2311,7 +2373,8 @@ namespace CalradiaRemembers.GameState
 
             // Was a silent no-op that let the model replay a phantom gift: no item was named at all.
             if (string.IsNullOrWhiteSpace(itemName) && string.IsNullOrWhiteSpace(itemId))
-               return ActionOutcome.Refused(SilentRefusalMessages.GiveItemNoneNamed());
+               return ActionOutcome.Refused(SilentRefusalMessages.GiveItemNoneNamed())
+                  .Showing(CrText.Of("{=CR_REFUSED_GiveItemNoneNamed}(No item was named, so nothing changed hands.)"));
 
             bool isFreeTextGift = string.IsNullOrWhiteSpace(itemId);
             ItemRosterElement found = ResolveNamedItem(itemName, itemId, out bool fuzzy);
@@ -2321,13 +2384,15 @@ namespace CalradiaRemembers.GameState
                // The fuzzy resolver also found nothing plausible: a softened, generic refusal rather than
                // echoing back the model's possibly odd-reading word.
                if (isFreeTextGift)
-                  return ActionOutcome.Refused("(You don't seem to have anything like that to give.)");
+                  return ActionOutcome.Refused("(You don't seem to have anything like that to give.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_YouDonTSeemTo2}(You don't seem to have anything like that to give.)"));
 
                string label = !string.IsNullOrWhiteSpace(itemName)
                   ? itemName
                   : itemId;
 
-               return ActionOutcome.Refused($"(You don't seem to have '{label}' to give.)");
+               return ActionOutcome.Refused($"(You don't seem to have '{label}' to give.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouDonTSeemTo3}(You don't seem to have '{LABEL}' to give.)", ("LABEL", label)));
             }
 
             if (fuzzy)
@@ -2348,7 +2413,8 @@ namespace CalradiaRemembers.GameState
             }
 
             int count = GiftQuantityPolicy.Resolve(requestedCount, found.Amount);
-            if (count <= 0) return ActionOutcome.Refused("(You don't seem to have any of that left to give.)");
+            if (count <= 0) return ActionOutcome.Refused("(You don't seem to have any of that left to give.)")
+               .Showing(CrText.Of("{=CR_OUTCOME_YouDonTSeemTo4}(You don't seem to have any of that left to give.)"));
 
             ExchangeService.TakeFromPlayer(ExchangeKind.ItemGift, found.EquipmentElement, count, npcHero);
             string actualName = Items.RosterGoods.NameOf(found.EquipmentElement);
@@ -2366,7 +2432,8 @@ namespace CalradiaRemembers.GameState
                int stillOwed = WarLevyDesk.Pay?.Invoke(npcHero, credit) ?? levyOwed;
                ModLog.Info($"[ACTION] give_item: '{gaveDesc}' (value {totalValue}) handed to {npcHero?.Name} toward the levy, {credit} counted.");
 
-               return new ActionOutcome($"You hand {gaveDesc} to {npcHero?.Name} toward the levy; {credit} denars of it are counted.{WarLevyDesk.AfterPayment(stillOwed)}", false);
+               return new ActionOutcome($"You hand {gaveDesc} to {npcHero?.Name} toward the levy; {credit} denars of it are counted.{WarLevyDesk.AfterPayment(stillOwed)}", false)
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouHandToTowardThe}You hand {GAVE_DESC} to {NAME} toward the levy; {CREDIT} denars of it are counted.{AFTER_PAYMENT}", ("GAVE_DESC", gaveDesc), ("NAME", npcHero?.Name), ("CREDIT", credit), ("AFTER_PAYMENT", (WarLevyDesk.AfterPayment(stillOwed)))));
             }
 
             return GiftEffects(npcHero, context, new List<(EquipmentElement Goods, int Count)> {(found.EquipmentElement, count)});
@@ -2463,7 +2530,8 @@ namespace CalradiaRemembers.GameState
 
          if (gifts.Count > 0) notes.Insert(0, GiftEffects(npcHero, context, gifts).Message);
 
-         if (notes.Count == 0) return ActionOutcome.Refused("(You no longer carry what you meant to give.)");
+         if (notes.Count == 0) return ActionOutcome.Refused("(You no longer carry what you meant to give.)")
+            .Showing(CrText.Of("{=CR_OUTCOME_YouNoLongerCarryWhat}(You no longer carry what you meant to give.)"));
 
          return refusedOnly ? ActionOutcome.Refused(string.Join(" ", notes)) : new ActionOutcome(string.Join(" ", notes), false);
       }
@@ -2560,7 +2628,8 @@ namespace CalradiaRemembers.GameState
          // equip actually happened.
          string equipTail = alreadyWorn ?? string.Concat(gifts.Select(g => TryEquipGift(npcHero, g.Goods)));
 
-         return new ActionOutcome($"You give {gaveDesc} to {npcHero?.Name}.{grudgeTail}{equipTail}", false);
+         return new ActionOutcome($"You give {gaveDesc} to {npcHero?.Name}.{grudgeTail}{equipTail}", false)
+            .Showing(CrText.Of("{=CR_OUTCOME_YouGiveTo}You give {GAVE_DESC} to {NAME}.{GRUDGE_TAIL}{EQUIP_TAIL}", ("GAVE_DESC", gaveDesc), ("NAME", npcHero?.Name), ("GRUDGE_TAIL", grudgeTail), ("EQUIP_TAIL", equipTail)));
       }
 
       /// <summary>What an item is, for the war levy: a mount, a weapon, or anything else (never the levy).</summary>
@@ -2713,18 +2782,22 @@ namespace CalradiaRemembers.GameState
 
             // Was a silent no-op that let the model replay a phantom blessing: no one was named to bless.
             if (!action.Parameters.TryGetValue("hero", out string spouseName) || string.IsNullOrWhiteSpace(spouseName))
-               return ActionOutcome.Refused(SilentRefusalMessages.GrantBlessingNoOneNamed());
+               return ActionOutcome.Refused(SilentRefusalMessages.GrantBlessingNoOneNamed())
+                  .Showing(CrText.Of("{=CR_REFUSED_GrantBlessingNoOneNamed}(No one was named to bless, so no blessing was given.)"));
 
             Hero spouse = MarriageProspectResolver.ResolveCandidate(npcHero, spouseName);
 
             if (spouse == null)
-               return ActionOutcome.Refused($"({npcHero.Name} names no one of their house by '{spouseName}'.)");
+               return ActionOutcome.Refused($"({npcHero.Name} names no one of their house by '{spouseName}'.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_NamesNoOneOfTheir}({NAME} names no one of their house by '{SPOUSE_NAME}'.)", ("NAME", npcHero.Name), ("SPOUSE_NAME", spouseName)));
 
             if (!MarriageProspectResolver.HasAuthority(npcHero, spouse))
-               return ActionOutcome.Refused($"({npcHero.Name} has no authority to bless that match.)");
+               return ActionOutcome.Refused($"({npcHero.Name} has no authority to bless that match.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_HasNoAuthorityToBless}({NAME} has no authority to bless that match.)", ("NAME", npcHero.Name)));
 
             if (!MarriageProspectResolver.IsMarriageable(Hero.MainHero, spouse))
-               return ActionOutcome.Refused($"({spouse.Name} is not free to be matched with you.)");
+               return ActionOutcome.Refused($"({spouse.Name} is not free to be matched with you.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsNotFreeToBe}({SPOUSE} is not free to be matched with you.)", ("SPOUSE", spouse.Name)));
 
             // M-B3: a blessing from a dead, imprisoned, at-war, or openly hostile lord is not a blessing. The
             // regard read is the mod's own personal ledger (the number the player builds in chat), per the two-
@@ -2732,7 +2805,8 @@ namespace CalradiaRemembers.GameState
             int blesserRegard = NpcMemoryCampaignBehavior.Instance?.Store?.Get(npcHero.StringId)?.ReputationWithPlayer
                                 ?? npcHero.GetRelation(Hero.MainHero);
             if (!MarriageGuardPolicy.BlessingAllowed(new MarriageGuardPolicy.BlesserFacts {BlesserAlive = npcHero.IsAlive, BlesserPrisoner = npcHero.IsPrisoner, AtWarWithBlesser = IsAtWarWithPlayer(npcHero), BlesserRegard = blesserRegard}))
-               return ActionOutcome.Refused($"({npcHero.Name} is in no position to bless a match with you now.)");
+               return ActionOutcome.Refused($"({npcHero.Name} is in no position to bless a match with you now.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsInNoPositionTo}({NAME} is in no position to bless a match with you now.)", ("NAME", npcHero.Name)));
 
             var day = (int) CampaignTime.Now.ToDays;
             MarriageApprovalBehavior.Instance.Grant(spouse, npcHero, day);
@@ -2776,29 +2850,38 @@ namespace CalradiaRemembers.GameState
 
             // Was a silent no-op that let the model replay a phantom betrothal: a kin name was missing.
             if (string.IsNullOrWhiteSpace(playerKinName) || string.IsNullOrWhiteSpace(targetKinName))
-               return ActionOutcome.Refused(SilentRefusalMessages.ArrangeMarriageMissingKin());
+               return ActionOutcome.Refused(SilentRefusalMessages.ArrangeMarriageMissingKin())
+                  .Showing(CrText.Of("{=CR_REFUSED_ArrangeMarriageMissingKin}(The match was not clear enough to arrange; no betrothal was made.)"));
 
             ArrangeMarriageVerdict verdict = CourtActionResolver.TryArrangeMarriage(playerKinName, targetKinName, npcHero);
 
             switch (verdict.Result)
             {
                case ArrangeMarriageResult.NoPlayerKin:
-                  return ActionOutcome.Refused($"(No unwed kin of your own clan answers to '{playerKinName}'.)");
+                  return ActionOutcome.Refused($"(No unwed kin of your own clan answers to '{playerKinName}'.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_NoUnwedKinOfYour}(No unwed kin of your own clan answers to '{PLAYER_KIN_NAME}'.)", ("PLAYER_KIN_NAME", playerKinName)));
                case ArrangeMarriageResult.PlayerThemself:
                   return ActionOutcome.Refused($"(Arranging a marriage weds one of your kin, never you, so nothing was sealed. A wedding of your own is "
-                                               + $"sealed only when the game can perform it: run cr.marry_check {npcHero.Name} to see what stands in the way.)");
+                                               + $"sealed only when the game can perform it: run cr.marry_check {npcHero.Name} to see what stands in the way.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_ArrangingAMarriageWedsOne}(Arranging a marriage weds one of your kin, never you, so nothing was sealed. A wedding of your own is sealed only when the game can perform it: run cr.marry_check {NAME} to see what stands in the way.)", ("NAME", npcHero.Name)));
                case ArrangeMarriageResult.NoTargetKin:
-                  return ActionOutcome.Refused($"({npcHero.Name} names no one of their house by '{targetKinName}'.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} names no one of their house by '{targetKinName}'.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_NamesNoOneOfTheir2}({NAME} names no one of their house by '{TARGET_KIN_NAME}'.)", ("NAME", npcHero.Name), ("TARGET_KIN_NAME", targetKinName)));
                case ArrangeMarriageResult.NoAuthority:
-                  return ActionOutcome.Refused($"({npcHero.Name} has no authority to promise {verdict.B.Name} in marriage.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} has no authority to promise {verdict.B.Name} in marriage.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_HasNoAuthorityToPromise}({NAME} has no authority to promise {B} in marriage.)", ("NAME", npcHero.Name), ("B", verdict.B.Name)));
                case ArrangeMarriageResult.NotSuitable:
-                  return ActionOutcome.Refused($"({verdict.A.Name} and {verdict.B.Name} cannot lawfully wed.)");
+                  return ActionOutcome.Refused($"({verdict.A.Name} and {verdict.B.Name} cannot lawfully wed.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_AndCannotLawfullyWed}({A} and {B} cannot lawfully wed.)", ("A", verdict.A.Name), ("B", verdict.B.Name)));
                case ArrangeMarriageResult.NotCrossClan:
-                  return ActionOutcome.Refused($"({verdict.B.Name} is already of your own clan.)");
+                  return ActionOutcome.Refused($"({verdict.B.Name} is already of your own clan.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsAlreadyOfYourOwn}({B} is already of your own clan.)", ("B", verdict.B.Name)));
                case ArrangeMarriageResult.RefusedStanding:
-                  return ActionOutcome.Refused($"({npcHero.Name} will not give {verdict.B.Name} to your house on your present standing.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} will not give {verdict.B.Name} to your house on your present standing.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_WillNotGiveToYour}({NAME} will not give {B} to your house on your present standing.)", ("NAME", npcHero.Name), ("B", verdict.B.Name)));
                case ArrangeMarriageResult.BlockedByGuard:
-                  return ActionOutcome.Refused($"({verdict.A.Name} and {verdict.B.Name} cannot be wed now: not across a war, nor from captivity.)");
+                  return ActionOutcome.Refused($"({verdict.A.Name} and {verdict.B.Name} cannot be wed now: not across a war, nor from captivity.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_AndCannotBeWedNow}({A} and {B} cannot be wed now: not across a war, nor from captivity.)", ("A", verdict.A.Name), ("B", verdict.B.Name)));
             }
 
             string msg = $"{npcHero.Name} consents: {verdict.A.Name} of your clan and {verdict.B.Name} of {verdict.B.Clan?.Name} are wed.";
@@ -2844,32 +2927,41 @@ namespace CalradiaRemembers.GameState
             // companion or clan lord). The shared core re-checks the player's leadership, the fief, and the
             // standing floor; this clan-membership check is the 1:1 path's own grounding of WHO is being seated.
             if (npcHero.Clan == null || npcHero.Clan != Clan.PlayerClan)
-               return ActionOutcome.Refused($"({npcHero.Name} is not of your clan, and cannot govern one of its fiefs.)");
+               return ActionOutcome.Refused($"({npcHero.Name} is not of your clan, and cannot govern one of its fiefs.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsNotOfYourClan}({NAME} is not of your clan, and cannot govern one of its fiefs.)", ("NAME", npcHero.Name)));
 
             action.Parameters.TryGetValue("target_fief", out string fiefName);
 
             // Was a silent no-op class this project eliminates: a governorship agreed with no fief named.
             if (string.IsNullOrWhiteSpace(fiefName))
-               return ActionOutcome.Refused(SilentRefusalMessages.AppointGovernorMissingFief());
+               return ActionOutcome.Refused(SilentRefusalMessages.AppointGovernorMissingFief())
+                  .Showing(CrText.Of("{=CR_REFUSED_AppointGovernorMissingFief}(No fief was named, so no governorship was granted.)"));
 
             AppointGovernorVerdict verdict = CourtActionResolver.TryAppointGovernor(npcHero, profile.ReputationWithPlayer, fiefName);
 
             switch (verdict.Result)
             {
                case AppointGovernorResult.AppointeeUnavailable:
-                  return ActionOutcome.Refused($"({npcHero.Name} cannot take a governorship right now.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} cannot take a governorship right now.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_CannotTakeAGovernorshipRight}({NAME} cannot take a governorship right now.)", ("NAME", npcHero.Name)));
                case AppointGovernorResult.PlayerNotClanLeader:
-                  return ActionOutcome.Refused("(You no longer lead your clan, and cannot hand out its governorships.)");
+                  return ActionOutcome.Refused("(You no longer lead your clan, and cannot hand out its governorships.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_YouNoLongerLeadYour}(You no longer lead your clan, and cannot hand out its governorships.)"));
                case AppointGovernorResult.NoSuchFief:
-                  return ActionOutcome.Refused($"(Your clan holds no town or castle called '{fiefName}' with a post to fill.)");
+                  return ActionOutcome.Refused($"(Your clan holds no town or castle called '{fiefName}' with a post to fill.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_YourClanHoldsNoTown}(Your clan holds no town or castle called '{FIEF_NAME}' with a post to fill.)", ("FIEF_NAME", fiefName)));
                case AppointGovernorResult.PostOccupied:
-                  return ActionOutcome.Refused($"({verdict.Fief.Name} already has a governor seated; relieve them first before naming another.)");
+                  return ActionOutcome.Refused($"({verdict.Fief.Name} already has a governor seated; relieve them first before naming another.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_AlreadyHasAGovernorSeated}({FIEF} already has a governor seated; relieve them first before naming another.)", ("FIEF", verdict.Fief.Name)));
                case AppointGovernorResult.AppointeeAlreadyGoverns:
-                  return ActionOutcome.Refused($"({npcHero.Name} already governs {npcHero.GovernorOf?.Name}, and cannot hold a second seat.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} already governs {npcHero.GovernorOf?.Name}, and cannot hold a second seat.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_AlreadyGovernsAndCannotHold}({NAME} already governs {GOVERNOR_OF}, and cannot hold a second seat.)", ("NAME", npcHero.Name), ("GOVERNOR_OF", npcHero.GovernorOf?.Name)));
                case AppointGovernorResult.AppointeeAway:
-                  return ActionOutcome.Refused($"({npcHero.Name} is away on an errand and cannot take up a governorship now.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is away on an errand and cannot take up a governorship now.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsAwayOnAnErrand}({NAME} is away on an errand and cannot take up a governorship now.)", ("NAME", npcHero.Name)));
                case AppointGovernorResult.Declined:
-                  return ActionOutcome.Refused($"({npcHero.Name} does not yet trust you enough to take on governing {verdict.Fief.Name}.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} does not yet trust you enough to take on governing {verdict.Fief.Name}.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_DoesNotYetTrustYou}({NAME} does not yet trust you enough to take on governing {FIEF}.)", ("NAME", npcHero.Name), ("FIEF", verdict.Fief.Name)));
             }
 
             string msg = $"{npcHero.Name} now governs {verdict.Fief.Name} in your name.";
@@ -2907,7 +2999,8 @@ namespace CalradiaRemembers.GameState
 
             // Was a silent no-op class this project eliminates: a post agreed with no role named.
             if (string.IsNullOrWhiteSpace(roleName))
-               return ActionOutcome.Refused(SilentRefusalMessages.AssignPartyRoleMissingRole());
+               return ActionOutcome.Refused(SilentRefusalMessages.AssignPartyRoleMissingRole())
+                  .Showing(CrText.Of("{=CR_REFUSED_AssignPartyRoleMissingRole}(No role was named, so no post was given.)"));
 
             AssignPartyRoleVerdict verdict = CourtActionResolver.TryAssignPartyRole(npcHero, roleName);
 
@@ -2916,9 +3009,11 @@ namespace CalradiaRemembers.GameState
                case AssignPartyRoleResult.ActorUnavailable:
                   return null;
                case AssignPartyRoleResult.NotInPlayerParty:
-                  return ActionOutcome.Refused($"({npcHero.Name} does not ride in your party, and can hold no post in it.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} does not ride in your party, and can hold no post in it.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_DoesNotRideInYour2}({NAME} does not ride in your party, and can hold no post in it.)", ("NAME", npcHero.Name)));
                case AssignPartyRoleResult.NoValidRole:
-                  return ActionOutcome.Refused(SilentRefusalMessages.AssignPartyRoleMissingRole());
+                  return ActionOutcome.Refused(SilentRefusalMessages.AssignPartyRoleMissingRole())
+                     .Showing(CrText.Of("{=CR_REFUSED_AssignPartyRoleMissingRole}(No role was named, so no post was given.)"));
             }
 
             string msg = $"{npcHero.Name} now serves as your {verdict.Role}.";
@@ -2958,13 +3053,17 @@ namespace CalradiaRemembers.GameState
                case RejoinPartyResult.ActorUnavailable:
                   return null;
                case RejoinPartyResult.ActorImprisoned:
-                  return ActionOutcome.Refused($"({npcHero.Name} is held prisoner and cannot travel to you.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is held prisoner and cannot travel to you.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsHeldPrisonerAndCannot}({NAME} is held prisoner and cannot travel to you.)", ("NAME", npcHero.Name)));
                case RejoinPartyResult.NotACompanion:
-                  return ActionOutcome.Refused($"({npcHero.Name} is not one of your companions to recall.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is not one of your companions to recall.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsNotOneOfYour2}({NAME} is not one of your companions to recall.)", ("NAME", npcHero.Name)));
                case RejoinPartyResult.AlreadyInParty:
-                  return ActionOutcome.Refused($"({npcHero.Name} already rides in your party.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} already rides in your party.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_AlreadyRidesInYourParty}({NAME} already rides in your party.)", ("NAME", npcHero.Name)));
                case RejoinPartyResult.LeadsOwnCompany:
-                  return ActionOutcome.Refused($"({npcHero.Name} leads their own company; disband it first.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} leads their own company; disband it first.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_LeadsTheirOwnCompanyDisband}({NAME} leads their own company; disband it first.)", ("NAME", npcHero.Name)));
             }
 
             string msg = verdict.WasGovernor
@@ -3007,7 +3106,8 @@ namespace CalradiaRemembers.GameState
 
             // Was a silent no-op class this project eliminates: an errand agreed with none named.
             if (string.IsNullOrWhiteSpace(missionName))
-               return ActionOutcome.Refused(SilentRefusalMessages.DispatchMissionMissingErrand());
+               return ActionOutcome.Refused(SilentRefusalMessages.DispatchMissionMissingErrand())
+                  .Showing(CrText.Of("{=CR_REFUSED_DispatchMissionMissingErrand}(No errand was named, so none was sent.)"));
 
             // Optional topic the player named ("word of Sturgia" -> Sturgia); the one capability gather_news had that
             // dispatch_mission lacked before the two were merged (2026-08-05). Null when the player left it open.
@@ -3025,17 +3125,22 @@ namespace CalradiaRemembers.GameState
                case DispatchMissionResult.NoMissionSystem:
                   return null;
                case DispatchMissionResult.NotACompanion:
-                  return ActionOutcome.Refused($"({npcHero.Name} is not one of your companions to send.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is not one of your companions to send.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsNotOneOfYour}({NAME} is not one of your companions to send.)", ("NAME", npcHero.Name)));
                case DispatchMissionResult.NotInPlayerParty:
-                  return ActionOutcome.Refused($"({npcHero.Name} does not ride in your party, and cannot be sent from it.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} does not ride in your party, and cannot be sent from it.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_DoesNotRideInYour}({NAME} does not ride in your party, and cannot be sent from it.)", ("NAME", npcHero.Name)));
                case DispatchMissionResult.AlreadyAway:
-                  return ActionOutcome.Refused($"({npcHero.Name} is already away on an errand.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is already away on an errand.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsAlreadyAwayOnAn}({NAME} is already away on an errand.)", ("NAME", npcHero.Name)));
                case DispatchMissionResult.NoValidMission:
-                  return ActionOutcome.Refused(SilentRefusalMessages.DispatchMissionMissingErrand());
+                  return ActionOutcome.Refused(SilentRefusalMessages.DispatchMissionMissingErrand())
+                     .Showing(CrText.Of("{=CR_REFUSED_DispatchMissionMissingErrand}(No errand was named, so none was sent.)"));
                case DispatchMissionResult.DispatchFailed:
                   return ActionOutcome.Refused($"({verdict.Message})");
                case DispatchMissionResult.NoSuchPlace:
-                  return ActionOutcome.Refused($"(No place by that name to patrol: name a real town, castle or village for {npcHero.Name}.)");
+                  return ActionOutcome.Refused($"(No place by that name to patrol: name a real town, castle or village for {npcHero.Name}.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_NoPlaceByThatName}(No place by that name to patrol: name a real town, castle or village for {NAME}.)", ("NAME", npcHero.Name)));
                case DispatchMissionResult.PatrolOrdered:
                   ModLog.Info($"[ACTION] dispatch_mission: {npcHero.Name} takes a patrol order; the troop screen follows on the map.");
 
@@ -3091,7 +3196,8 @@ namespace CalradiaRemembers.GameState
 
             // The verb is scoped to kings/rulers: only a faction leader can commit their whole realm to peace.
             if (!npcHero.IsFactionLeader || npcHero.MapFaction == null)
-               return ActionOutcome.Refused($"({npcHero.Name} speaks for no realm, and cannot be brought to a peace they do not command.)");
+               return ActionOutcome.Refused($"({npcHero.Name} speaks for no realm, and cannot be brought to a peace they do not command.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_SpeaksForNoRealmAnd}({NAME} speaks for no realm, and cannot be brought to a peace they do not command.)", ("NAME", npcHero.Name)));
 
             IFaction leaderFaction = npcHero.MapFaction;
 
@@ -3100,7 +3206,8 @@ namespace CalradiaRemembers.GameState
             // Was a silent no-op class this project eliminates: a peace brokered with no enemy realm named. Since
             // a leader may hold several wars, the model must name WHICH one, so a blank target is refused honestly.
             if (string.IsNullOrWhiteSpace(targetName))
-               return ActionOutcome.Refused($"(Which realm is the peace to be brokered with? {npcHero.Name}'s war has no named enemy here.)");
+               return ActionOutcome.Refused($"(Which realm is the peace to be brokered with? {npcHero.Name}'s war has no named enemy here.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_WhichRealmIsThePeace}(Which realm is the peace to be brokered with? {NAME}'s war has no named enemy here.)", ("NAME", npcHero.Name)));
 
             // Same faction pool CouncilLift.SettleMakePeace/SettleDeclareWar resolve from (live Kingdoms and
             // independent Clans), so the console, the council lift, and this 1:1 verb ground a typed faction name
@@ -3108,14 +3215,17 @@ namespace CalradiaRemembers.GameState
             IFaction target = CalradiaRemembers.Chat.CouncilLift.ResolveFactionByName(targetName);
 
             if (target == null)
-               return ActionOutcome.Refused($"(There is no realm called '{targetName}' for {npcHero.Name} to make peace with.)");
+               return ActionOutcome.Refused($"(There is no realm called '{targetName}' for {npcHero.Name} to make peace with.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_ThereIsNoRealmCalled}(There is no realm called '{TARGET_NAME}' for {NAME} to make peace with.)", ("TARGET_NAME", targetName), ("NAME", npcHero.Name)));
 
             // Guard against brokering a "peace" of a faction with itself (a hallucinated or coaxed self-target).
             if (target == leaderFaction)
-               return ActionOutcome.Refused($"(That is {npcHero.Name}'s own realm; there is no war there to end.)");
+               return ActionOutcome.Refused($"(That is {npcHero.Name}'s own realm; there is no war there to end.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_ThatIsSOwnRealm}(That is {NAME}'s own realm; there is no war there to end.)", ("NAME", npcHero.Name)));
 
             if (!FactionManager.IsAtWarAgainstFaction(leaderFaction, target))
-               return ActionOutcome.Refused($"({leaderFaction.Name} is not at war with {target.Name}, so there is no peace to broker.)");
+               return ActionOutcome.Refused($"({leaderFaction.Name} is not at war with {target.Name}, so there is no peace to broker.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsNotAtWarWith}({LEADER_FACTION} is not at war with {TARGET}, so there is no peace to broker.)", ("LEADER_FACTION", leaderFaction.Name), ("TARGET", target.Name)));
 
             // The mediation gate (the same pure policy the teaching side runs): the leader must lead a realm at war
             // with the target (proven above), the player must carry genuine noble weight, and the leader must hold
@@ -3127,9 +3237,11 @@ namespace CalradiaRemembers.GameState
             switch (PeaceMediationPolicy.Evaluate(true, true, regard, playerTier))
             {
                case PeaceMediationBlock.StatureTooLow:
-                  return ActionOutcome.Refused($"({npcHero.Name} will not be lectured on peace by one of no standing. Raise your house before you presume to broker between realms.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} will not be lectured on peace by one of no standing. Raise your house before you presume to broker between realms.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_WillNotBeLecturedOn}({NAME} will not be lectured on peace by one of no standing. Raise your house before you presume to broker between realms.)", ("NAME", npcHero.Name)));
                case PeaceMediationBlock.RegardTooLow:
-                  return ActionOutcome.Refused($"({npcHero.Name} does not trust you nearly enough to heed your counsel on so grave a matter as ending a war. Earn their deep trust first.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} does not trust you nearly enough to heed your counsel on so grave a matter as ending a war. Earn their deep trust first.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_DoesNotTrustYouNearly}({NAME} does not trust you nearly enough to heed your counsel on so grave a matter as ending a war. Earn their deep trust first.)", ("NAME", npcHero.Name)));
             }
 
             // The diplomacy door (Bellum Civile bridge RFC, 14/11/2026): an authority may refuse or defer the peace.
@@ -3165,31 +3277,40 @@ namespace CalradiaRemembers.GameState
             // other than the player's own. The shared core re-checks the player's rule, the fief, and everything
             // else; this cross-house check is the 1:1 path's own grounding of WHO receives the grant.
             if (npcHero.Clan == null || npcHero.Clan == Clan.PlayerClan)
-               return ActionOutcome.Refused($"({npcHero.Name} is of your own house; a crown fief is granted across houses.)");
+               return ActionOutcome.Refused($"({npcHero.Name} is of your own house; a crown fief is granted across houses.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsOfYourOwnHouse}({NAME} is of your own house; a crown fief is granted across houses.)", ("NAME", npcHero.Name)));
 
             action.Parameters.TryGetValue("target_fief", out string fiefName);
 
             // Was a silent no-op class this project eliminates: a fief granted with none named.
             if (string.IsNullOrWhiteSpace(fiefName))
-               return ActionOutcome.Refused(SilentRefusalMessages.GrantFiefMissingFief());
+               return ActionOutcome.Refused(SilentRefusalMessages.GrantFiefMissingFief())
+                  .Showing(CrText.Of("{=CR_REFUSED_GrantFiefMissingFief}(No fief was named, so nothing was granted.)"));
 
             GrantFiefVerdict verdict = CourtActionResolver.TryGrantFief(npcHero, fiefName);
 
             switch (verdict.Result)
             {
                case GrantFiefResult.RecipientUnavailable:
-                  return ActionOutcome.Refused($"({npcHero.Name} cannot receive a fief right now.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} cannot receive a fief right now.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_CannotReceiveAFiefRight}({NAME} cannot receive a fief right now.)", ("NAME", npcHero.Name)));
                case GrantFiefResult.RecipientNotSeparateHouse:
-                  return ActionOutcome.Refused($"({npcHero.Name} is of your own house; a crown fief is granted across houses.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is of your own house; a crown fief is granted across houses.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsOfYourOwnHouse}({NAME} is of your own house; a crown fief is granted across houses.)", ("NAME", npcHero.Name)));
                case GrantFiefResult.RecipientNotVassal:
-                  return ActionOutcome.Refused($"({npcHero.Name} is not a vassal of your kingdom; a crown fief passes only to a lord sworn to your realm.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is not a vassal of your kingdom; a crown fief passes only to a lord sworn to your realm.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsNotAVassalOf}({NAME} is not a vassal of your kingdom; a crown fief passes only to a lord sworn to your realm.)", ("NAME", npcHero.Name)));
                case GrantFiefResult.PlayerNotKingdomLeader:
                   // Aporo (16/11/2026): a queen promising HIM a castle wrote grant_fief, the sovereign's decree, and he
                   // read "You no longer rule a kingdom" though he never had one. Say what the verb is, and the real way.
                   return ActionOutcome.Refused("(A crown fief is granted by your own decree as a sovereign, and you rule no kingdom."
-                                               + (ModSettings.AllowFiefAndMarriageQuestRewards ? $" A fief {npcHero.Name} gives you comes only as a task's promised reward, paid when the task is done.)" : ")"));
+                                               + (ModSettings.AllowFiefAndMarriageQuestRewards ? $" A fief {npcHero.Name} gives you comes only as a task's promised reward, paid when the task is done.)" : ")"))
+                  .Showing(ModSettings.AllowFiefAndMarriageQuestRewards
+                              ? CrText.Of("{=CR_OUTCOME_CrownFiefByDecreeWithReward}(A crown fief is granted by your own decree as a sovereign, and you rule no kingdom. A fief {NAME} gives you comes only as a task's promised reward, paid when the task is done.)", ("NAME", npcHero.Name))
+                              : CrText.Of("{=CR_OUTCOME_CrownFiefByDecree}(A crown fief is granted by your own decree as a sovereign, and you rule no kingdom.)"));
                case GrantFiefResult.NoSuchFief:
-                  return ActionOutcome.Refused($"(Your clan holds no crown fief called '{fiefName}' to grant.)");
+                  return ActionOutcome.Refused($"(Your clan holds no crown fief called '{fiefName}' to grant.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_YourClanHoldsNoCrown}(Your clan holds no crown fief called '{FIEF_NAME}' to grant.)", ("FIEF_NAME", fiefName)));
             }
 
             string msg = $"{verdict.Fief.Name} passes to {npcHero.Name}'s house by your decree (-{FiefTransferPolicy.GrantInfluenceCost} influence).";
@@ -3228,13 +3349,15 @@ namespace CalradiaRemembers.GameState
             // 1:1 grounding: only a fief of a SEPARATE house can be revoked (a clan's own fiefs already belong to
             // it). The shared core re-checks the player's rule and the fief itself.
             if (npcHero.Clan == null || npcHero.Clan == Clan.PlayerClan)
-               return ActionOutcome.Refused($"({npcHero.Name} holds no separate house whose fief you could revoke.)");
+               return ActionOutcome.Refused($"({npcHero.Name} holds no separate house whose fief you could revoke.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_HoldsNoSeparateHouseWhose}({NAME} holds no separate house whose fief you could revoke.)", ("NAME", npcHero.Name)));
 
             action.Parameters.TryGetValue("target_fief", out string fiefName);
 
             // Was a silent no-op class this project eliminates: a fief revoked with none named.
             if (string.IsNullOrWhiteSpace(fiefName))
-               return ActionOutcome.Refused(SilentRefusalMessages.RevokeFiefMissingFief());
+               return ActionOutcome.Refused(SilentRefusalMessages.RevokeFiefMissingFief())
+                  .Showing(CrText.Of("{=CR_REFUSED_RevokeFiefMissingFief}(No fief was named, so nothing was revoked.)"));
 
             var today = (int) CampaignTime.Now.ToDays;
             RevokeFiefVerdict verdict = CourtActionResolver.TryRevokeFief(npcHero, fiefName, today);
@@ -3244,13 +3367,17 @@ namespace CalradiaRemembers.GameState
                case RevokeFiefResult.VassalUnavailable:
                   return null;
                case RevokeFiefResult.VassalNotSeparateHouse:
-                  return ActionOutcome.Refused($"({npcHero.Name} holds no separate house whose fief you could revoke.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} holds no separate house whose fief you could revoke.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_HoldsNoSeparateHouseWhose}({NAME} holds no separate house whose fief you could revoke.)", ("NAME", npcHero.Name)));
                case RevokeFiefResult.VassalNotInKingdom:
-                  return ActionOutcome.Refused($"({npcHero.Name} is not a vassal of your kingdom; you cannot revoke a fief that lies outside your realm.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is not a vassal of your kingdom; you cannot revoke a fief that lies outside your realm.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsNotAVassalOf2}({NAME} is not a vassal of your kingdom; you cannot revoke a fief that lies outside your realm.)", ("NAME", npcHero.Name)));
                case RevokeFiefResult.PlayerNotKingdomLeader:
-                  return ActionOutcome.Refused("(You rule no kingdom, and cannot revoke a fief in its name.)");
+                  return ActionOutcome.Refused("(You rule no kingdom, and cannot revoke a fief in its name.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_YouRuleNoKingdomAnd}(You rule no kingdom, and cannot revoke a fief in its name.)"));
                case RevokeFiefResult.NoSuchFief:
-                  return ActionOutcome.Refused($"({npcHero.Name} holds no fief called '{fiefName}' to revoke.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} holds no fief called '{fiefName}' to revoke.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_HoldsNoFiefCalledTo}({NAME} holds no fief called '{FIEF_NAME}' to revoke.)", ("NAME", npcHero.Name), ("FIEF_NAME", fiefName)));
             }
 
             string msg = $"{verdict.Fief.Name} is stripped from {npcHero.Name} and returns to the crown.";
@@ -3293,13 +3420,17 @@ namespace CalradiaRemembers.GameState
                case ExpelFromClanResult.ActorUnavailable:
                   return null;
                case ExpelFromClanResult.PlayerNotClanLeader:
-                  return ActionOutcome.Refused("(You no longer lead your clan, and cannot cast anyone out of it.)");
+                  return ActionOutcome.Refused("(You no longer lead your clan, and cannot cast anyone out of it.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_YouNoLongerLeadYour2}(You no longer lead your clan, and cannot cast anyone out of it.)"));
                case ExpelFromClanResult.NotACompanion:
-                  return ActionOutcome.Refused($"({npcHero.Name} is not one of your clan's companions to cast out.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is not one of your clan's companions to cast out.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsNotOneOfYour3}({NAME} is not one of your clan's companions to cast out.)", ("NAME", npcHero.Name)));
                case ExpelFromClanResult.IsSpouse:
-                  return ActionOutcome.Refused($"({npcHero.Name} is your own spouse; that bond can only be ended another way.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is your own spouse; that bond can only be ended another way.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsYourOwnSpouseThat}({NAME} is your own spouse; that bond can only be ended another way.)", ("NAME", npcHero.Name)));
                case ExpelFromClanResult.AwayOnErrand:
-                  return ActionOutcome.Refused($"({npcHero.Name} is away on an errand; recall them before casting them out.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is away on an errand; recall them before casting them out.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsAwayOnAnErrand2}({NAME} is away on an errand; recall them before casting them out.)", ("NAME", npcHero.Name)));
             }
 
             string msg = verdict.WasGovernor
@@ -3342,11 +3473,13 @@ namespace CalradiaRemembers.GameState
             if (npcHero is not {IsAlive: true}) return null;
 
             if (!npcHero.IsPlayerCompanion)
-               return ActionOutcome.Refused($"({npcHero.Name} is not a companion of your clan to keep on a stipend.)");
+               return ActionOutcome.Refused($"({npcHero.Name} is not a companion of your clan to keep on a stipend.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsNotACompanionOf}({NAME} is not a companion of your clan to keep on a stipend.)", ("NAME", npcHero.Name)));
 
             // Was a silent no-op class this project eliminates: a wage agreed with no amount named.
             if (!TryGetInt(action.Parameters, "target_amount", out int amount))
-               return ActionOutcome.Refused(SilentRefusalMessages.GrantStipendMissingAmount());
+               return ActionOutcome.Refused(SilentRefusalMessages.GrantStipendMissingAmount())
+                  .Showing(CrText.Of("{=CR_REFUSED_GrantStipendMissingAmount}(No amount was named, so no stipend was set.)"));
 
             GrantStipendVerdict verdict = CourtActionResolver.TryGrantStipend(npcHero, amount);
 
@@ -3357,9 +3490,11 @@ namespace CalradiaRemembers.GameState
                case GrantStipendResult.NoLedger:
                   return null;
                case GrantStipendResult.NotPlayerCompanion:
-                  return ActionOutcome.Refused($"({npcHero.Name} is not a companion of your clan to keep on a stipend.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is not a companion of your clan to keep on a stipend.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsNotACompanionOf}({NAME} is not a companion of your clan to keep on a stipend.)", ("NAME", npcHero.Name)));
                case GrantStipendResult.AlreadyActive:
-                  return ActionOutcome.Refused($"({npcHero.Name} already draws a stipend from your coffers.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} already draws a stipend from your coffers.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_AlreadyDrawsAStipendFrom}({NAME} already draws a stipend from your coffers.)", ("NAME", npcHero.Name)));
                case GrantStipendResult.CouldNotFund:
                   return ActionOutcome.Refused($"({verdict.FailReason})");
             }
@@ -3403,7 +3538,8 @@ namespace CalradiaRemembers.GameState
 
             // Was a silent no-op class this project eliminates: an oath agreed with no kind named.
             if (string.IsNullOrWhiteSpace(oathKind))
-               return ActionOutcome.Refused(SilentRefusalMessages.SwearOathMissingKind());
+               return ActionOutcome.Refused(SilentRefusalMessages.SwearOathMissingKind())
+                  .Showing(CrText.Of("{=CR_REFUSED_SwearOathMissingKind}(No oath was named, so nothing was sworn.)"));
 
             // The one grounding slot each kind fills differently, mirroring the council's own grounding
             // (OathGroundingCodec over proposal.TargetAmount / proposal.TargetFaction): pay_gold names a sum,
@@ -3423,11 +3559,14 @@ namespace CalradiaRemembers.GameState
                case SwearOathResult.NoLedger:
                   return null;
                case SwearOathResult.AlreadyCommitted:
-                  return ActionOutcome.Refused($"({npcHero.Name} has already given their word on another matter, and will swear no second oath until it is settled.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} has already given their word on another matter, and will swear no second oath until it is settled.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_HasAlreadyGivenTheirWord}({NAME} has already given their word on another matter, and will swear no second oath until it is settled.)", ("NAME", npcHero.Name)));
                case SwearOathResult.UnknownKind:
-                  return ActionOutcome.Refused(SilentRefusalMessages.SwearOathUnknownKind());
+                  return ActionOutcome.Refused(SilentRefusalMessages.SwearOathUnknownKind())
+                     .Showing(CrText.Of("{=CR_REFUSED_SwearOathUnknownKind}(That is not an oath that can be held to account, so nothing was sworn.)"));
                case SwearOathResult.InvalidAmount:
-                  return ActionOutcome.Refused($"({npcHero.Name} named no clear sum to swear to pay.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} named no clear sum to swear to pay.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_NamedNoClearSumTo}({NAME} named no clear sum to swear to pay.)", ("NAME", npcHero.Name)));
                // 3chmidt (Nexus, 06/11/2026): "cannot swear a peace" showed up in a haggle over an axe. A peace sworn by someone
                // who leads no faction is the interpreter's misreading, not a vow the player asked for: logged, never shown.
                case SwearOathResult.CannotSwearPeace:
@@ -3435,9 +3574,11 @@ namespace CalradiaRemembers.GameState
 
                   return null;
                case SwearOathResult.NoSuchFaction:
-                  return ActionOutcome.Refused("(No faction by that name could be found to swear peace with.)");
+                  return ActionOutcome.Refused("(No faction by that name could be found to swear peace with.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_NoFactionByThatName}(No faction by that name could be found to swear peace with.)"));
                case SwearOathResult.OwnFaction:
-                  return ActionOutcome.Refused($"({npcHero.Name} cannot swear to keep the peace with their own house.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} cannot swear to keep the peace with their own house.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_CannotSwearToKeepThe}({NAME} cannot swear to keep the peace with their own house.)", ("NAME", npcHero.Name)));
             }
 
             string msg;
@@ -3475,7 +3616,8 @@ namespace CalradiaRemembers.GameState
                              + "than announced as a battle oath.");
 
                   return ActionOutcome.Refused($"({npcHero.Name} gave their word, but on terms the chronicle "
-                                             + "cannot set down.)");
+                                             + "cannot set down.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_GaveTheirWordButOn}({NAME} gave their word, but on terms the chronicle cannot set down.)", ("NAME", npcHero.Name)));
             }
 
             MBInformationManager.AddQuickInformation(shownOath, 0, npcHero.CharacterObject);
@@ -3623,7 +3765,8 @@ namespace CalradiaRemembers.GameState
             Kingdom kingdom = npcHero.Clan?.Kingdom;
 
             if (kingdom == null)
-               return ActionOutcome.Refused($"({npcHero.Name} does not belong to a kingdom.)");
+               return ActionOutcome.Refused($"({npcHero.Name} does not belong to a kingdom.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_DoesNotBelongToA}({NAME} does not belong to a kingdom.)", ("NAME", npcHero.Name)));
 
             var playerClan = Clan.PlayerClan;
 
@@ -3631,7 +3774,8 @@ namespace CalradiaRemembers.GameState
 
             if (playerClan.Kingdom != null)
                return ActionOutcome.Refused(
-                  $"(Your clan is already sworn to {playerClan.Kingdom.Name}. " + "Settle that obligation first.)");
+                  $"(Your clan is already sworn to {playerClan.Kingdom.Name}. " + "Settle that obligation first.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_YourClanIsAlreadySworn}(Your clan is already sworn to {KINGDOM}. Settle that obligation first.)", ("KINGDOM", playerClan.Kingdom.Name)));
 
             // v1.34.2 governance hardening (finding 4): a realm the player is at war with does not take them on as
             // its hired swords. Re-checked here through the same pure gate the teaching consults, the bridge being
@@ -3640,7 +3784,8 @@ namespace CalradiaRemembers.GameState
                && FactionManager.IsAtWarAgainstFaction(Hero.MainHero.MapFaction, kingdom);
             if (!MercenaryEnlistmentPolicy.CanJoin(playerClan.Kingdom == null, playerAtWarWithKingdom))
                return ActionOutcome.Refused(
-                  $"(You are at war with {kingdom.Name}; they will not take your clan into their service while you fight them.)");
+                  $"(You are at war with {kingdom.Name}; they will not take your clan into their service while you fight them.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouAreAtWarWith}(You are at war with {KINGDOM}; they will not take your clan into their service while you fight them.)", ("KINGDOM", kingdom.Name)));
 
             // The 4th argument is the clan's MercenaryAwardMultiplier: the influence-to-denars CONVERSION
             // RATE of the contract (persisted on Clan.MercenaryAwardMultiplier), NOT a wage scalar. The engine
@@ -3669,7 +3814,8 @@ namespace CalradiaRemembers.GameState
             ModLog.Info($"[ACTION] join_as_mercenary: player clan joined {kingdom.Name} as mercenary (award multiplier {mercenaryAwardMultiplier}, no fixed term).");
 
             return new ActionOutcome(
-               $"Your clan takes service under {kingdom.Name}'s banner as hired swords.", true);
+               $"Your clan takes service under {kingdom.Name}'s banner as hired swords.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_YourClanTakesServiceUnder}Your clan takes service under {KINGDOM}'s banner as hired swords.", ("KINGDOM", kingdom.Name)));
          }
          catch (Exception ex)
          {
@@ -3700,7 +3846,8 @@ namespace CalradiaRemembers.GameState
             if (playerClan == null) return null;
 
             if (!MercenaryReleasePolicy.CanEnd(playerClan.IsUnderMercenaryService))
-               return ActionOutcome.Refused("(You are not serving anyone as a mercenary.)");
+               return ActionOutcome.Refused("(You are not serving anyone as a mercenary.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouAreNotServingAnyone}(You are not serving anyone as a mercenary.)"));
 
             // Read the kingdom name BEFORE the leave call: ApplyByLeaveKingdomAsMercenary clears Clan.Kingdom.
             string kingdomName = playerClan.Kingdom?.Name?.ToString() ?? "your former employer";
@@ -3715,7 +3862,8 @@ namespace CalradiaRemembers.GameState
 
             ModLog.Info($"[ACTION] end_mercenary: player clan's mercenary contract with {kingdomName} dissolved.");
 
-            return new ActionOutcome($"Your mercenary contract with {kingdomName} is dissolved.", true);
+            return new ActionOutcome($"Your mercenary contract with {kingdomName} is dissolved.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_YourMercenaryContractWithIs}Your mercenary contract with {KINGDOM_NAME} is dissolved.", ("KINGDOM_NAME", kingdomName)));
          }
          catch (Exception ex)
          {
@@ -3747,7 +3895,8 @@ namespace CalradiaRemembers.GameState
             Kingdom kingdom = npcHero.Clan?.Kingdom;
 
             if (kingdom == null)
-               return ActionOutcome.Refused($"({npcHero.Name} does not belong to a kingdom.)");
+               return ActionOutcome.Refused($"({npcHero.Name} does not belong to a kingdom.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_DoesNotBelongToA}({NAME} does not belong to a kingdom.)", ("NAME", npcHero.Name)));
 
             var playerClan = Clan.PlayerClan;
 
@@ -3771,20 +3920,26 @@ namespace CalradiaRemembers.GameState
             // opposite road, and no chat verb takes that one. Said as it is, before the sovereign refusal that read as nonsense.
             if (playerClan.Kingdom != null && playerClan.Kingdom.Leader == Hero.MainHero && playerClan.Kingdom != kingdom)
                return ActionOutcome.Refused(
-                  $"(You rule {playerClan.Kingdom.Name} and swear fealty to no one. {npcHero.Name} bringing {(npcHero.IsFemale ? "her" : "his")} house into your realm is not settled in this talk: the game's own conversation, asking {(npcHero.IsFemale ? "her" : "him")} to join your kingdom, is the way.)");
+                  $"(You rule {playerClan.Kingdom.Name} and swear fealty to no one. {npcHero.Name} bringing {(npcHero.IsFemale ? "her" : "his")} house into your realm is not settled in this talk: the game's own conversation, asking {(npcHero.IsFemale ? "her" : "him")} to join your kingdom, is the way.)")
+                  .Showing(npcHero.IsFemale
+                              ? CrText.Of("{=CR_OUTCOME_YouRuleAndSwearFealtyHer}(You rule {KINGDOM} and swear fealty to no one. {NAME} bringing her house into your realm is not settled in this talk: the game's own conversation, asking her to join your kingdom, is the way.)", ("KINGDOM", playerClan.Kingdom.Name), ("NAME", npcHero.Name))
+                              : CrText.Of("{=CR_OUTCOME_YouRuleAndSwearFealtyHim}(You rule {KINGDOM} and swear fealty to no one. {NAME} bringing his house into your realm is not settled in this talk: the game's own conversation, asking him to join your kingdom, is the way.)", ("KINGDOM", playerClan.Kingdom.Name), ("NAME", npcHero.Name)));
 
             if (!VassalageOfferPolicy.CanJoin(new VassalageOfferPolicy.VassalageFacts {NpcIsKingdomRuler = npcIsKingdomRuler, PlayerAlreadyVassal = playerAlreadyVassal, PlayerAtWarWithKingdom = playerAtWarWithKingdom}))
             {
                if (!npcIsKingdomRuler)
                   return ActionOutcome.Refused(
-                     $"({npcHero.Name} does not rule {kingdom.Name}; only the ruler's word can swear your clan to their banner.)");
+                     $"({npcHero.Name} does not rule {kingdom.Name}; only the ruler's word can swear your clan to their banner.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_DoesNotRuleOnlyThe}({NAME} does not rule {KINGDOM}; only the ruler's word can swear your clan to their banner.)", ("NAME", npcHero.Name), ("KINGDOM", kingdom.Name)));
 
                if (playerAtWarWithKingdom)
                   return ActionOutcome.Refused(
-                     $"(You are at war with {kingdom.Name}; you cannot swear fealty to a realm you are fighting.)");
+                     $"(You are at war with {kingdom.Name}; you cannot swear fealty to a realm you are fighting.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_YouAreAtWarWith2}(You are at war with {KINGDOM}; you cannot swear fealty to a realm you are fighting.)", ("KINGDOM", kingdom.Name)));
 
                return ActionOutcome.Refused(
-                  $"(Your clan is already sworn to {playerClan.Kingdom.Name}. Settle that obligation first.)");
+                  $"(Your clan is already sworn to {playerClan.Kingdom.Name}. Settle that obligation first.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_YourClanIsAlreadySworn}(Your clan is already sworn to {KINGDOM}. Settle that obligation first.)", ("KINGDOM", playerClan.Kingdom.Name)));
             }
 
             DiplomacyOutcome door = DiplomacyCommit.Realm(Logic.Diplomacy.DiplomacyChange.ClanJoinsKingdom, "join_as_vassal", playerClan, kingdom, npcHero,
@@ -3796,7 +3951,8 @@ namespace CalradiaRemembers.GameState
             // Aporo (15/11/2026) / Gabriel (16/11/2026): the game's oath rewards, at the player's yes.
             string gift = VassalRewards.Grant(kingdom);
 
-            return new ActionOutcome($"Your clan is sworn as a vassal of {kingdom.Name}." + (gift == null ? "" : " " + gift), true);
+            return new ActionOutcome($"Your clan is sworn as a vassal of {kingdom.Name}." + (gift == null ? "" : " " + gift), true)
+               .Showing(CrText.Of("{=CR_OUTCOME_YourClanIsSwornAs}Your clan is sworn as a vassal of {KINGDOM}.{GIFT}", ("KINGDOM", kingdom.Name), ("GIFT", ((gift == null ? "" : " " + gift)))));
          }
          catch (Exception ex)
          {
@@ -3835,7 +3991,8 @@ namespace CalradiaRemembers.GameState
                return ActionOutcome.Refused($"({npcHero.Name} will not leave their house to join yours — not yet.)");
 
             if (!LordRecruitmentFactsBuilder.RespectsEnoughToJoin(profile))
-               return ActionOutcome.Refused($"({npcHero.Name} does not respect you enough to throw in their lot with you. Earn their esteem first.)");
+               return ActionOutcome.Refused($"({npcHero.Name} does not respect you enough to throw in their lot with you. Earn their esteem first.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_DoesNotRespectYouEnough}({NAME} does not respect you enough to throw in their lot with you. Earn their esteem first.)", ("NAME", npcHero.Name)));
 
             Clan oldClan = npcHero.Clan;
 
@@ -3848,14 +4005,16 @@ namespace CalradiaRemembers.GameState
             // two orphan a clan.
             if (oldClan?.Leader == npcHero)
                return ActionOutcome.Refused(
-                  $"({npcHero.Name} leads the house of {oldClan?.Name?.ToString() ?? "their birth"}; a lord cannot dissolve their own clan into yours with a word.)");
+                  $"({npcHero.Name} leads the house of {oldClan?.Name?.ToString() ?? "their birth"}; a lord cannot dissolve their own clan into yours with a word.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_LeadsTheHouseOfA}({NAME} leads the house of {CLAN}; a lord cannot dissolve their own clan into yours with a word.)", ("NAME", npcHero.Name), ("CLAN", (oldClan?.Name?.ToString() ?? "their birth"))));
 
             npcHero.Clan = playerClan;
 
             ModLog.Info($"[ACTION] join_clan: {npcHero.Name} left {oldClan?.Name?.ToString() ?? "their house"} to join the player's clan.");
 
             return new ActionOutcome(
-               $"{npcHero.Name} forsakes the house of {oldClan?.Name?.ToString() ?? "their birth"} and swears to your clan.", true);
+               $"{npcHero.Name} forsakes the house of {oldClan?.Name?.ToString() ?? "their birth"} and swears to your clan.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_ForsakesTheHouseOfAnd}{NAME} forsakes the house of {CLAN} and swears to your clan.", ("NAME", npcHero.Name), ("CLAN", (oldClan?.Name?.ToString() ?? "their birth"))));
          }
          catch (Exception ex)
          {
@@ -3882,7 +4041,8 @@ namespace CalradiaRemembers.GameState
             if (npcHero == null || Hero.MainHero == null) return null;
 
             if (!npcHero.IsAlive || npcHero.IsPrisoner || npcHero.Occupation != Occupation.Wanderer || npcHero.CompanionOf != null || npcHero.PartyBelongedTo != null)
-               return ActionOutcome.Refused($"({npcHero.Name} is not free to take service.)");
+               return ActionOutcome.Refused($"({npcHero.Name} is not free to take service.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsNotFreeToTake}({NAME} is not free to take service.)", ("NAME", npcHero.Name)));
 
             var clan = Clan.PlayerClan;
 
@@ -3901,7 +4061,8 @@ namespace CalradiaRemembers.GameState
             int price = HireAgreementPolicy.AgreedPrice(proposed, asking);
 
             if (!HireAgreementPolicy.CanAfford(Hero.MainHero.Gold, price))
-               return ActionOutcome.Refused($"(You cannot afford the agreed {price} denars.)");
+               return ActionOutcome.Refused($"(You cannot afford the agreed {price} denars.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouCannotAffordTheAgreed}(You cannot afford the agreed {PRICE} denars.)", ("PRICE", price)));
 
             return DoJoin(npcHero, price,
                $"hired for {price} denars (agreed {proposed}, vanilla asking {asking})");
@@ -3949,18 +4110,21 @@ namespace CalradiaRemembers.GameState
 
             if (!MarriageProspectResolver.IsMarriageable(player, npcHero))
                return ActionOutcome.Refused(
-                  $"({npcHero.Name} cannot be wed to you under the laws of Calradia.)");
+                  $"({npcHero.Name} cannot be wed to you under the laws of Calradia.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_CannotBeWedToYou}({NAME} cannot be wed to you under the laws of Calradia.)", ("NAME", npcHero.Name)));
 
             // RaveN017Mod (26/10/2026): the game weds no two heads of houses, and its Apply would do nothing.
             if (MarriageProspectResolver.HeadsOfTwoHouses(player, npcHero))
                return ActionOutcome.Refused(
-                  $"({npcHero.Name} heads their own house, as you head yours: neither can wed without giving theirs up.)");
+                  $"({npcHero.Name} heads their own house, as you head yours: neither can wed without giving theirs up.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_HeadsTheirOwnHouseAs}({NAME} heads their own house, as you head yours: neither can wed without giving theirs up.)", ("NAME", npcHero.Name)));
 
             // M-B5: vanilla blocks a marriage across an active war or with a captive at its own screen; a chat
             // marriage must honour the same law (the prompt is advice, the bridge is law).
             if (!MarriageGuardPolicy.MarriageAllowed(new MarriageGuardPolicy.MarriageStateFacts {CandidatePrisoner = npcHero.IsPrisoner, PlayerPrisoner = player.IsPrisoner, AtWarWithCandidate = IsAtWarWithPlayer(npcHero)}))
                return ActionOutcome.Refused(
-                  $"(A marriage with {npcHero.Name} cannot be sealed now: not across a war, nor from captivity.)");
+                  $"(A marriage with {npcHero.Name} cannot be sealed now: not across a war, nor from captivity.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_AMarriageWithCannotBe}(A marriage with {NAME} cannot be sealed now: not across a war, nor from captivity.)", ("NAME", npcHero.Name)));
 
             int reputation = context?.Profile?.ReputationWithPlayer ?? 0;
             int vanillaRelation = npcHero.GetRelation(player);
@@ -3984,7 +4148,8 @@ namespace CalradiaRemembers.GameState
             if (forcedUnion && !stolenLoveDivorcee && !(MarriageApprovalBehavior.Instance?.IsApproved(npcHero.StringId) ?? false))
                return ActionOutcome.Refused(
                   $"({npcHero.Name} does not yet hold you dear enough to take this step, " +
-                  "and no family blessing compels them to.)");
+                  "and no family blessing compels them to.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_DoesNotYetHoldYou}({NAME} does not yet hold you dear enough to take this step, and no family blessing compels them to.)", ("NAME", npcHero.Name)));
 
             // "Marry your own companion": a wanderer companion is Occupation.Wanderer, which the engine's own
             // Hero.CanMarry()/IsSuitableForMarriage refuses, so a raw MarriageAction.Apply would silently no-op.
@@ -4003,7 +4168,8 @@ namespace CalradiaRemembers.GameState
                ModLog.Error($"[ACTION] marry: the engine sealed no marriage with {npcHero.Name}; refused.");
 
                return ActionOutcome.Refused(
-                  $"(The marriage with {npcHero.Name} could not be sealed: Calradia's law would not allow it now.)");
+                  $"(The marriage with {npcHero.Name} could not be sealed: Calradia's law would not allow it now.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_TheMarriageWithCouldNot}(The marriage with {NAME} could not be sealed: Calradia's law would not allow it now.)", ("NAME", npcHero.Name)));
             }
 
             // "Marry your own companion": assert the engine actually sealed the union and the ex-companion's
@@ -4020,7 +4186,8 @@ namespace CalradiaRemembers.GameState
                           + $"(spouse={(player.Spouse == npcHero)}, occ={npcHero.Occupation}, companionOf={(npcHero.CompanionOf == null ? "null" : "set")}).");
 
                return ActionOutcome.Refused(
-                  $"(The union with {npcHero.Name} could not be sealed cleanly and was not recorded.)");
+                  $"(The union with {npcHero.Name} could not be sealed cleanly and was not recorded.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_TheUnionWithCouldNot}(The union with {NAME} could not be sealed cleanly and was not recorded.)", ("NAME", npcHero.Name)));
             }
 
             // The political match is sealed, and the bride's unwon heart takes shape as a real, visible,
@@ -4057,7 +4224,8 @@ namespace CalradiaRemembers.GameState
             ModLog.Info($"[ACTION] marry: player wed {npcHero.Name}.");
 
             return new ActionOutcome(
-               $"You and {npcHero.Name} are joined in marriage, bound together before Calradia.", true);
+               $"You and {npcHero.Name} are joined in marriage, bound together before Calradia.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_YouAndAreJoinedIn}You and {NAME} are joined in marriage, bound together before Calradia.", ("NAME", npcHero.Name)));
          }
          catch (Exception ex)
          {
@@ -4189,15 +4357,18 @@ namespace CalradiaRemembers.GameState
             Hero target = CourtActionResolver.ResolvePledgeTarget(targetName, npcHero);
 
             if (target == null)
-               return ActionOutcome.Refused("(No rival by that name is known to pledge against.)");
+               return ActionOutcome.Refused("(No rival by that name is known to pledge against.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_NoRivalByThatName}(No rival by that name is known to pledge against.)"));
 
             if (CourtActionResolver.IsCloseKin(npcHero, target))
-               return ActionOutcome.Refused($"({npcHero.Name} will not move against their own kin.)");
+               return ActionOutcome.Refused($"({npcHero.Name} will not move against their own kin.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_WillNotMoveAgainstTheir}({NAME} will not move against their own kin.)", ("NAME", npcHero.Name)));
 
             var today = (int) CampaignTime.Now.ToDays;
             CourtActionResolver.LaunchPledge(npcHero, target, profile, behavior, today);
 
-            return new ActionOutcome($"{npcHero.Name} pledges to move against {target.Name}.", true);
+            return new ActionOutcome($"{npcHero.Name} pledges to move against {target.Name}.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_PledgesToMoveAgainst}{NAME} pledges to move against {TARGET}.", ("NAME", npcHero.Name), ("TARGET", target.Name)));
          }
          catch (Exception ex)
          {
@@ -4218,7 +4389,8 @@ namespace CalradiaRemembers.GameState
          CompanionHappinessService.ApplyDriver(npcHero, HappinessDriver.WellTreated);
          ModLog.Info($"[ACTION] reassure_companion: {npcHero.Name} is a little more at ease.");
 
-         return new ActionOutcome($"{npcHero.Name} seems a little more at ease in your service.", true);
+         return new ActionOutcome($"{npcHero.Name} seems a little more at ease in your service.", true)
+            .Showing(CrText.Of("{=CR_OUTCOME_SeemsALittleMoreAt}{NAME} seems a little more at ease in your service.", ("NAME", npcHero.Name)));
       }
 
       /// <summary>
@@ -4266,11 +4438,13 @@ namespace CalradiaRemembers.GameState
             if (behavior == null) return null;
 
             if (!behavior.TryStart(npcHero, out string failReason))
-               return ActionOutcome.Refused($"({npcHero.Name} cannot ride with you right now: {failReason})");
+               return ActionOutcome.Refused($"({npcHero.Name} cannot ride with you right now: {failReason})")
+                  .Showing(CrText.Of("{=CR_OUTCOME_CannotRideWithYouRight}({NAME} cannot ride with you right now: {FAIL_REASON})", ("NAME", npcHero.Name), ("FAIL_REASON", failReason)));
 
             ModLog.Info($"[ACTION] follow_me: {npcHero.Name} begins escorting the player.");
 
-            return new ActionOutcome($"{npcHero.Name} will ride with you for a time.", true);
+            return new ActionOutcome($"{npcHero.Name} will ride with you for a time.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_WillRideWithYouFor}{NAME} will ride with you for a time.", ("NAME", npcHero.Name)));
          }
          catch (Exception ex)
          {
@@ -4321,11 +4495,13 @@ namespace CalradiaRemembers.GameState
             if (behavior == null) return null;
 
             if (!behavior.TryDismiss(npcHero, out string failReason))
-               return ActionOutcome.Refused($"({npcHero.Name} is not riding with you: {failReason})");
+               return ActionOutcome.Refused($"({npcHero.Name} is not riding with you: {failReason})")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsNotRidingWithYou}({NAME} is not riding with you: {FAIL_REASON})", ("NAME", npcHero.Name), ("FAIL_REASON", failReason)));
 
             ModLog.Info($"[ACTION] dismiss_escort: {npcHero.Name} breaks off the escort.");
 
-            return new ActionOutcome($"{npcHero.Name} takes leave and turns back to their own business.", true);
+            return new ActionOutcome($"{npcHero.Name} takes leave and turns back to their own business.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_TakesLeaveAndTurnsBack}{NAME} takes leave and turns back to their own business.", ("NAME", npcHero.Name)));
          }
          catch (Exception ex)
          {
@@ -4353,7 +4529,8 @@ namespace CalradiaRemembers.GameState
             // Gate: while the player-facing path is off it is never taught, so an emission here means the model
             // invented it. Refuse plainly rather than silently letting the narration stand.
             if (!RetainerBehavior.Enabled)
-               return ActionOutcome.Refused($"({npcHero.Name} cannot ride in your party right now.)");
+               return ActionOutcome.Refused($"({npcHero.Name} cannot ride in your party right now.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_CannotRideInYourParty}({NAME} cannot ride in your party right now.)", ("NAME", npcHero.Name)));
 
             RetainerBehavior behavior = RetainerBehavior.Instance;
 
@@ -4382,9 +4559,11 @@ namespace CalradiaRemembers.GameState
                // not this verb. Every other block is a plain "not right now" so the model never narrates it done.
                if (leadsParty)
                   return ActionOutcome.Refused(
-                     $"({npcHero.Name} leads their own party; they would ride ALONGSIDE you with follow_me, not inside your party.)");
+                     $"({npcHero.Name} leads their own party; they would ride ALONGSIDE you with follow_me, not inside your party.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_LeadsTheirOwnPartyThey}({NAME} leads their own party; they would ride ALONGSIDE you with follow_me, not inside your party.)", ("NAME", npcHero.Name)));
 
-               return ActionOutcome.Refused($"({npcHero.Name} will not ride in your party right now.)");
+               return ActionOutcome.Refused($"({npcHero.Name} will not ride in your party right now.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_WillNotRideInYour}({NAME} will not ride in your party right now.)", ("NAME", npcHero.Name)));
             }
 
             // Reuse the proven spike take: AddHeroToPartyAction into MobileParty.MainParty, Hero.Clan untouched,
@@ -4392,11 +4571,13 @@ namespace CalradiaRemembers.GameState
             // permanent clan-join (recruit_notable/recruit_prisoner), this is a temporary, clan-preserving
             // arrangement and the close-friend regard was already earned, so there is nothing new to represent.
             if (!behavior.TryTake(npcHero, out string report))
-               return ActionOutcome.Refused($"({npcHero.Name} cannot ride in your party right now: {report})");
+               return ActionOutcome.Refused($"({npcHero.Name} cannot ride in your party right now: {report})")
+                  .Showing(CrText.Of("{=CR_OUTCOME_CannotRideInYourParty2}({NAME} cannot ride in your party right now: {REPORT})", ("NAME", npcHero.Name), ("REPORT", report)));
 
             ModLog.Info($"[ACTION] ride_with_me: {npcHero.Name} joins the player's party as a retainer.");
 
-            return new ActionOutcome($"{npcHero.Name} rides at your side for a time, still of their own house.", true);
+            return new ActionOutcome($"{npcHero.Name} rides at your side for a time, still of their own house.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_RidesAtYourSideFor}{NAME} rides at your side for a time, still of their own house.", ("NAME", npcHero.Name)));
          }
          catch (Exception ex)
          {
@@ -4463,7 +4644,8 @@ namespace CalradiaRemembers.GameState
             if (behavior == null) return null;
 
             if (!behavior.TryRelease(npcHero, out string report))
-               return ActionOutcome.Refused($"({npcHero.Name} is not riding in your party: {report})");
+               return ActionOutcome.Refused($"({npcHero.Name} is not riding in your party: {report})")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsNotRidingInYour}({NAME} is not riding in your party: {REPORT})", ("NAME", npcHero.Name), ("REPORT", report)));
 
             ModLog.Info($"[ACTION] part_ways: {npcHero.Name} leaves the player's party.");
 
@@ -4496,7 +4678,8 @@ namespace CalradiaRemembers.GameState
             string result = SchemeStore.Instance?.PlayerAssists(npcHero);
 
             if (string.IsNullOrEmpty(result))
-               return ActionOutcome.Refused("(There is no plot of theirs you could help with just now.)");
+               return ActionOutcome.Refused("(There is no plot of theirs you could help with just now.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_ThereIsNoPlotOf}(There is no plot of theirs you could help with just now.)"));
 
             // Throwing in together warms the plotter toward the player.
             ChangeRelationAction.ApplyRelationChangeBetweenHeroes(npcHero, Hero.MainHero, 3, false);
@@ -4527,7 +4710,8 @@ namespace CalradiaRemembers.GameState
             string result = SchemeStore.Instance?.TargetHeeds(npcHero);
 
             if (string.IsNullOrEmpty(result))
-               return ActionOutcome.Refused("(There is no plot against them you could warn of just now.)");
+               return ActionOutcome.Refused("(There is no plot against them you could warn of just now.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_ThereIsNoPlotAgainst}(There is no plot against them you could warn of just now.)"));
 
             // Gratitude for the warning warms the target toward the player.
             ChangeRelationAction.ApplyRelationChangeBetweenHeroes(npcHero, Hero.MainHero, 4, false);
@@ -4559,15 +4743,18 @@ namespace CalradiaRemembers.GameState
             NpcProfile profile = context.Profile;
 
             if (profile.Romantic == null)
-               return ActionOutcome.Refused($"({npcHero.Name} has no romantic connection to build upon.)");
+               return ActionOutcome.Refused($"({npcHero.Name} has no romantic connection to build upon.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_HasNoRomanticConnectionTo}({NAME} has no romantic connection to build upon.)", ("NAME", npcHero.Name)));
 
             // M-R1: an ACTIVE intimate bond, not a raw ordinal test. Estranged/Broken sort after Intimate in the
             // enum, so "< Intimate" let a dead romance be taken as consort; IsIntimateOrDeeper excludes them.
             if (!profile.Romantic.Status.IsIntimateOrDeeper())
-               return ActionOutcome.Refused($"({npcHero.Name} is not yet close enough to you for this bond.)");
+               return ActionOutcome.Refused($"({npcHero.Name} is not yet close enough to you for this bond.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsNotYetCloseEnough}({NAME} is not yet close enough to you for this bond.)", ("NAME", npcHero.Name)));
 
             if (profile.Romantic.IsConsort || profile.Romantic.Status == RomanticStatus.Committed)
-               return ActionOutcome.Refused($"(You and {npcHero.Name} are already bound as consorts.)");
+               return ActionOutcome.Refused($"(You and {npcHero.Name} are already bound as consorts.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouAndAreAlreadyBound}(You and {NAME} are already bound as consorts.)", ("NAME", npcHero.Name)));
 
             RomanticStatus before = profile.Romantic.Status;
             profile.Romantic.Status = RomanticStatus.Committed;
@@ -4648,7 +4835,8 @@ namespace CalradiaRemembers.GameState
             ModLog.Info($"[ACTION] take_as_secret_lover: {npcHero.Name} is now the player's secret lover (its existence may, after a while, leak as an anonymous whisper).");
 
             return new ActionOutcome(
-               $"You and {npcHero.Name} share something now, quiet and yours alone, kept from every other eye.", true);
+               $"You and {npcHero.Name} share something now, quiet and yours alone, kept from every other eye.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_YouAndShareSomethingNow}You and {NAME} share something now, quiet and yours alone, kept from every other eye.", ("NAME", npcHero.Name)));
          }
          catch (Exception ex)
          {
@@ -4686,7 +4874,8 @@ namespace CalradiaRemembers.GameState
             PluralAcceptanceFacts facts = PluralAcceptanceFactsFor(npcHero, profile);
 
             if (!PluralAcceptancePolicy.CanBeOffered(facts))
-               return ActionOutcome.Refused($"({npcHero.Name} cannot accept such a household: {PluralAcceptancePolicy.WhyNot(facts)}.)");
+               return ActionOutcome.Refused($"({npcHero.Name} cannot accept such a household: {PluralAcceptancePolicy.WhyNot(facts)}.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_CannotAcceptSuchAHousehold}({NAME} cannot accept such a household: {WHY_NOT}.)", ("NAME", npcHero.Name), ("WHY_NOT", (PluralAcceptancePolicy.WhyNot(facts)))));
 
             profile.Romantic.AcceptsPlayersOtherPartners = true;
             NpcMemoryCampaignBehavior.Instance?.Store?.Set(profile);
@@ -4736,7 +4925,8 @@ namespace CalradiaRemembers.GameState
             NpcProfile profile = context.Profile;
 
             if (profile.Romantic == null)
-               return ActionOutcome.Refused($"({npcHero.Name} has no bond with you to open.)");
+               return ActionOutcome.Refused($"({npcHero.Name} has no bond with you to open.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_HasNoBondWithYou}({NAME} has no bond with you to open.)", ("NAME", npcHero.Name)));
 
             // The bridge is law: only a real committed partner (the player's own spouse, or a consort/committed
             // bond) can hold OPEN terms. A mere flirtation or an intimate-but-uncommitted bond cannot.
@@ -4744,10 +4934,12 @@ namespace CalradiaRemembers.GameState
             bool isCommittedConsort = profile.Romantic.IsConsort || profile.Romantic.Status == RomanticStatus.Committed;
 
             if (!isSpouse && !isCommittedConsort)
-               return ActionOutcome.Refused($"({npcHero.Name} is not a committed partner of yours, so there is no bond to open.)");
+               return ActionOutcome.Refused($"({npcHero.Name} is not a committed partner of yours, so there is no bond to open.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsNotACommittedPartner}({NAME} is not a committed partner of yours, so there is no bond to open.)", ("NAME", npcHero.Name)));
 
             if (profile.Romantic.IsOpenArrangement)
-               return ActionOutcome.Refused($"(You and {npcHero.Name} already hold open terms.)");
+               return ActionOutcome.Refused($"(You and {npcHero.Name} already hold open terms.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouAndAlreadyHoldOpen}(You and {NAME} already hold open terms.)", ("NAME", npcHero.Name)));
 
             profile.Romantic.IsOpenArrangement = true;
             NpcMemoryCampaignBehavior.Instance?.Store?.Set(profile);
@@ -4786,16 +4978,19 @@ namespace CalradiaRemembers.GameState
             NpcProfile profile = context.Profile;
 
             if (profile.Romantic == null)
-               return ActionOutcome.Refused($"({npcHero.Name} has no bond with you to close.)");
+               return ActionOutcome.Refused($"({npcHero.Name} has no bond with you to close.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_HasNoBondWithYou2}({NAME} has no bond with you to close.)", ("NAME", npcHero.Name)));
 
             bool isSpouse = npcHero == Hero.MainHero.Spouse;
             bool isCommittedConsort = profile.Romantic.IsConsort || profile.Romantic.Status == RomanticStatus.Committed;
 
             if (!isSpouse && !isCommittedConsort)
-               return ActionOutcome.Refused($"({npcHero.Name} is not a committed partner of yours, so there are no open terms to revoke.)");
+               return ActionOutcome.Refused($"({npcHero.Name} is not a committed partner of yours, so there are no open terms to revoke.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsNotACommittedPartner2}({NAME} is not a committed partner of yours, so there are no open terms to revoke.)", ("NAME", npcHero.Name)));
 
             if (!profile.Romantic.IsOpenArrangement)
-               return ActionOutcome.Refused($"(You and {npcHero.Name} hold no open terms to revoke.)");
+               return ActionOutcome.Refused($"(You and {npcHero.Name} hold no open terms to revoke.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouAndHoldNoOpen}(You and {NAME} hold no open terms to revoke.)", ("NAME", npcHero.Name)));
 
             profile.Romantic.IsOpenArrangement = false;
             NpcMemoryCampaignBehavior.Instance?.Store?.Set(profile);
@@ -4834,11 +5029,13 @@ namespace CalradiaRemembers.GameState
             NpcProfile profile = context.Profile;
 
             if (profile.Romantic == null || string.IsNullOrEmpty(profile.Romantic.TakenLoverId))
-               return ActionOutcome.Refused($"({npcHero.Name} has no lover to give up.)");
+               return ActionOutcome.Refused($"({npcHero.Name} has no lover to give up.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_HasNoLoverToGive}({NAME} has no lover to give up.)", ("NAME", npcHero.Name)));
 
             // A lord's hidden affair is not the player's to end: only their own partner's lover is, "at my asking".
             if (Mapping.HiddenAffairBehavior.Instance?.IsHidden(npcHero.StringId) == true)
-               return ActionOutcome.Refused($"(That is no affair of yours to end with {npcHero.Name}.)");
+               return ActionOutcome.Refused($"(That is no affair of yours to end with {npcHero.Name}.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_ThatIsNoAffairOf}(That is no affair of yours to end with {NAME}.)", ("NAME", npcHero.Name)));
 
             Hero lover = Hero.FindFirst(h => h.StringId == profile.Romantic.TakenLoverId);
             string loverName = lover?.Name?.ToString() ?? "her lover";
@@ -4876,13 +5073,15 @@ namespace CalradiaRemembers.GameState
          if (!TryGetInt(action.Parameters, "amount", out int amount))
          {
             // Was a silent no-op that let the model keep narrating a payment that never left the player's purse.
-            return ActionOutcome.Refused(SilentRefusalMessages.TakeGoldNoValidSum());
+            return ActionOutcome.Refused(SilentRefusalMessages.TakeGoldNoValidSum())
+               .Showing(CrText.Of("{=CR_REFUSED_TakeGoldNoValidSum}(No sum was named, so no coin changed hands.)"));
          }
          if (Hero.MainHero == null) return null;
          if (amount <= 0)
          {
             // Same silent-no-op fault as the unparsable case above, just a non-positive value instead.
-            return ActionOutcome.Refused(SilentRefusalMessages.TakeGoldNoValidSum());
+            return ActionOutcome.Refused(SilentRefusalMessages.TakeGoldNoValidSum())
+               .Showing(CrText.Of("{=CR_REFUSED_TakeGoldNoValidSum}(No sum was named, so no coin changed hands.)"));
          }
 
          // Never take more than the player actually carries (bandits simply empty the purse).
@@ -4893,7 +5092,8 @@ namespace CalradiaRemembers.GameState
          {
             // Was a silent no-op: the model had already narrated the payment as handed over while the
             // player's purse (empty) never moved.
-            return ActionOutcome.Refused(SilentRefusalMessages.TakeGoldPlayerInsolvent());
+            return ActionOutcome.Refused(SilentRefusalMessages.TakeGoldPlayerInsolvent())
+               .Showing(CrText.Of("{=CR_REFUSED_TakeGoldPlayerInsolvent}(You have no coin to give.)"));
          }
 
          if (npcHero != null)
@@ -4938,7 +5138,8 @@ namespace CalradiaRemembers.GameState
                   : grudgeTail;
 
             return new ActionOutcome($"You give {npcHero.Name} {amount} denars{GoldTransferLimit.CappedNote(asked, amount)} (purse: {Hero.MainHero.Gold}).{tail}", false,
-               appliedGoldAmount: amount);
+               appliedGoldAmount: amount)
+               .Showing(CrText.Of("{=CR_OUTCOME_YouGiveDenarsPurse}You give {NAME} {AMOUNT} denars{CAPPED_NOTE} (purse: {GOLD}).{TAIL}", ("NAME", npcHero.Name), ("AMOUNT", amount), ("CAPPED_NOTE", (GoldTransferLimit.CappedNote(asked, amount))), ("GOLD", Hero.MainHero.Gold), ("TAIL", tail)));
          }
 
          // No hero recipient (e.g. a synthesized bandit captor) — the coin is simply taken.
@@ -4946,7 +5147,8 @@ namespace CalradiaRemembers.GameState
          ModLog.Info($"[ACTION] take_gold: {amount} gold extorted (no hero recipient).");
 
          return new ActionOutcome($"They take {amount} denars from you (purse: {Hero.MainHero.Gold}).", false,
-            appliedGoldAmount: amount);
+            appliedGoldAmount: amount)
+            .Showing(CrText.Of("{=CR_OUTCOME_TheyTakeDenarsFromYou}They take {AMOUNT} denars from you (purse: {GOLD}).", ("AMOUNT", amount), ("GOLD", Hero.MainHero.Gold)));
       }
 
       /// <summary>
@@ -4963,10 +5165,12 @@ namespace CalradiaRemembers.GameState
          int owed = BastardBehavior.Instance.OutstandingDemand(npcHero);
 
          if (owed <= 0)
-            return ActionOutcome.Refused($"({npcHero.Name} holds no demand over you to settle.)");
+            return ActionOutcome.Refused($"({npcHero.Name} holds no demand over you to settle.)")
+               .Showing(CrText.Of("{=CR_OUTCOME_HoldsNoDemandOverYou}({NAME} holds no demand over you to settle.)", ("NAME", npcHero.Name)));
 
          if (Hero.MainHero.Gold < owed)
-            return ActionOutcome.Refused($"You cannot cover the {owed} denars {npcHero.Name} demands for her silence.");
+            return ActionOutcome.Refused($"You cannot cover the {owed} denars {npcHero.Name} demands for her silence.")
+               .Showing(CrText.Of("{=CR_OUTCOME_YouCannotCoverTheDenars}You cannot cover the {OWED} denars {NAME} demands for her silence.", ("OWED", owed), ("NAME", npcHero.Name)));
 
          GiveGoldAction.ApplyBetweenCharacters(Hero.MainHero, npcHero, owed);
          bool silenced = BastardBehavior.Instance.SettleByPayment(npcHero, owed);
@@ -4974,7 +5178,8 @@ namespace CalradiaRemembers.GameState
 
          return new ActionOutcome(
             $"You pay {npcHero.Name} {owed} denars for her silence (purse: {Hero.MainHero.Gold}).{(silenced ? " Her silence is bought, for now." : "")}",
-            false);
+            false)
+            .Showing(CrText.Of("{=CR_OUTCOME_YouPayDenarsForHer}You pay {NAME} {OWED} denars for her silence (purse: {GOLD}).{SILENCED}", ("NAME", npcHero.Name), ("OWED", owed), ("GOLD", Hero.MainHero.Gold), ("SILENCED", ((silenced ? " Her silence is bought, for now." : "")))));
       }
 
       /// <summary>
@@ -4997,12 +5202,14 @@ namespace CalradiaRemembers.GameState
             Hero held = NemesisBehavior.Instance?.PlayerHeldNemesisPrisoner();
 
             if (held == null || held != npcHero)
-               return ActionOutcome.Refused($"({npcHero.Name} is not a nemesis you hold prisoner to turn.)");
+               return ActionOutcome.Refused($"({npcHero.Name} is not a nemesis you hold prisoner to turn.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsNotANemesisYou}({NAME} is not a nemesis you hold prisoner to turn.)", ("NAME", npcHero.Name)));
 
             NpcProfile p = profile ?? NpcMemoryCampaignBehavior.Instance?.Store?.Get(npcHero.StringId);
 
             if (p == null)
-               return ActionOutcome.Refused($"({npcHero.Name} cannot be read well enough to judge whether he would turn.)");
+               return ActionOutcome.Refused($"({npcHero.Name} cannot be read well enough to judge whether he would turn.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_CannotBeReadWellEnough}({NAME} cannot be read well enough to judge whether he would turn.)", ("NAME", npcHero.Name)));
 
             NpcStance stance = StanceService.ToStance(p);
             int honor = TraitLevelOf(npcHero, DefaultTraits.Honor);
@@ -5014,7 +5221,8 @@ namespace CalradiaRemembers.GameState
                new NemesisTurnFacts {Fear = stance.Fear, Respect = stance.Respect, GrudgeMagnitude = grudge, Honor = honor, Valor = valor, Calculating = calculating});
 
             if (!verdict.CanTurn)
-               return ActionOutcome.Refused($"({npcHero.Name} refuses to bend: he {TurnRefusalPhrase(verdict.Refusal)}.)");
+               return ActionOutcome.Refused($"({npcHero.Name} refuses to bend: he {TurnRefusalPhrase(verdict.Refusal)}.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_RefusesToBendHe}({NAME} refuses to bend: he {TURN_REFUSAL_PHRASE}.)", ("NAME", npcHero.Name), ("TURN_REFUSAL_PHRASE", (TurnRefusalPhrase(verdict.Refusal)))));
 
             // He turns. Free him, swear him into the player's clan and party, and close the vendetta.
             Clan oldClan = npcHero.Clan;
@@ -5028,7 +5236,8 @@ namespace CalradiaRemembers.GameState
             ModLog.Info($"[ACTION] turn_nemesis: {npcHero.Name} spared and turned (left {oldClan?.StringId ?? "?"}, sworn to the player's clan).");
 
             return new ActionOutcome(
-               $"{npcHero.Name} bends the knee and swears himself to you. The hunter now rides at your side.", true);
+               $"{npcHero.Name} bends the knee and swears himself to you. The hunter now rides at your side.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_BendsTheKneeAndSwears}{NAME} bends the knee and swears himself to you. The hunter now rides at your side.", ("NAME", npcHero.Name)));
          }
          catch (Exception ex)
          {
@@ -5072,13 +5281,16 @@ namespace CalradiaRemembers.GameState
             {
                case PrisonerRecruitmentBlock.NotHeldByPlayer:
                   return ActionOutcome.Refused(
-                     $"({npcHero.Name} is not a prisoner you hold, and cannot swear to your clan from a cell that is not yours.)");
+                     $"({npcHero.Name} is not a prisoner you hold, and cannot swear to your clan from a cell that is not yours.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsNotAPrisonerYou}({NAME} is not a prisoner you hold, and cannot swear to your clan from a cell that is not yours.)", ("NAME", npcHero.Name)));
                case PrisonerRecruitmentBlock.IsClanLeader:
                   return ActionOutcome.Refused(
-                     $"({npcHero.Name} leads the house of {npcHero.Clan?.Name?.ToString() ?? "their birth"}; a lord cannot dissolve their own clan into yours with a word.)");
+                     $"({npcHero.Name} leads the house of {npcHero.Clan?.Name?.ToString() ?? "their birth"}; a lord cannot dissolve their own clan into yours with a word.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_LeadsTheHouseOfA}({NAME} leads the house of {CLAN}; a lord cannot dissolve their own clan into yours with a word.)", ("NAME", npcHero.Name), ("CLAN", (npcHero.Clan?.Name?.ToString() ?? "their birth"))));
                case PrisonerRecruitmentBlock.RegardTooLow:
                   return ActionOutcome.Refused(
-                     $"({npcHero.Name} does not esteem you nearly enough to turn their coat and join you. Earn their deep trust first.)");
+                     $"({npcHero.Name} does not esteem you nearly enough to turn their coat and join you. Earn their deep trust first.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_DoesNotEsteemYouNearly}({NAME} does not esteem you nearly enough to turn their coat and join you. Earn their deep trust first.)", ("NAME", npcHero.Name)));
             }
 
             // They turn. Free them, swear them into the player's clan, and bring them into the party.
@@ -5090,7 +5302,8 @@ namespace CalradiaRemembers.GameState
             ModLog.Info($"[ACTION] recruit_prisoner: {npcHero.Name} freed from captivity and sworn to the player's clan (left {oldClan?.StringId ?? "?"}).");
 
             return new ActionOutcome(
-               $"{npcHero.Name} forsakes the house of {oldClan?.Name?.ToString() ?? "their birth"} and swears to your clan. The prisoner now rides at your side.", true);
+               $"{npcHero.Name} forsakes the house of {oldClan?.Name?.ToString() ?? "their birth"} and swears to your clan. The prisoner now rides at your side.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_ForsakesTheHouseOfAnd2}{NAME} forsakes the house of {CLAN} and swears to your clan. The prisoner now rides at your side.", ("NAME", npcHero.Name), ("CLAN", (oldClan?.Name?.ToString() ?? "their birth"))));
          }
          catch (Exception ex)
          {
@@ -5221,29 +5434,41 @@ namespace CalradiaRemembers.GameState
                case CompanionServiceTransferBlock.LordUnavailable:
                   return null;
                case CompanionServiceTransferBlock.LordHasNoHouse:
-                  return ActionOutcome.Refused($"({npcHero.Name} holds no household of their own to take anyone into.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} holds no household of their own to take anyone into.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_HoldsNoHouseholdOfTheir}({NAME} holds no household of their own to take anyone into.)", ("NAME", npcHero.Name)));
                case CompanionServiceTransferBlock.LordIsOfThePlayersOwnClan:
-                  return ActionOutcome.Refused($"({npcHero.Name} is of your own clan; nobody would change hands.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} is of your own clan; nobody would change hands.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsOfYourOwnClan}({NAME} is of your own clan; nobody would change hands.)", ("NAME", npcHero.Name)));
                case CompanionServiceTransferBlock.NoCompanionNamed:
                   return ActionOutcome.Refused(candidates.Count > 1
                                                   ? "(Name which of your companions is to take service, and it will be done.)"
-                                                  : "(You have no companion here to give over.)");
+                                                  : "(You have no companion here to give over.)")
+                     .Showing(candidates.Count > 1
+                                 ? CrText.Of("{=CR_OUTCOME_NameWhichCompanionIsToTakeService}(Name which of your companions is to take service, and it will be done.)")
+                                 : CrText.Of("{=CR_OUTCOME_YouHaveNoCompanionHereToGiveOver}(You have no companion here to give over.)"));
                case CompanionServiceTransferBlock.NotYourCompanion:
-                  return ActionOutcome.Refused($"({companion?.Name} is not of your household to give over.)");
+                  return ActionOutcome.Refused($"({companion?.Name} is not of your household to give over.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsNotOfYourHousehold}({COMPANION} is not of your household to give over.)", ("COMPANION", companion?.Name)));
                case CompanionServiceTransferBlock.CompanionLeadsYourHouse:
-                  return ActionOutcome.Refused($"({companion?.Name} leads your house, and is nobody's to give.)");
+                  return ActionOutcome.Refused($"({companion?.Name} leads your house, and is nobody's to give.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_LeadsYourHouseAndIs}({COMPANION} leads your house, and is nobody's to give.)", ("COMPANION", companion?.Name)));
                // "Family", not "your own blood": this now refuses a daughter-in-law too, and telling the player she is
                // their own blood would be the one false sentence in an otherwise correct refusal.
                case CompanionServiceTransferBlock.CompanionIsYourFamily:
-                  return ActionOutcome.Refused($"({companion?.Name} is family; placing kin in another house is not a term of service.)");
+                  return ActionOutcome.Refused($"({companion?.Name} is family; placing kin in another house is not a term of service.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsFamilyPlacingKinIn}({COMPANION} is family; placing kin in another house is not a term of service.)", ("COMPANION", companion?.Name)));
                case CompanionServiceTransferBlock.CompanionUnavailable:
-                  return ActionOutcome.Refused($"({companion?.Name} is in no condition to take service with anyone.)");
+                  return ActionOutcome.Refused($"({companion?.Name} is in no condition to take service with anyone.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsInNoConditionTo}({COMPANION} is in no condition to take service with anyone.)", ("COMPANION", companion?.Name)));
                case CompanionServiceTransferBlock.CompanionIsYourSpouse:
-                  return ActionOutcome.Refused($"({companion?.Name} is your own spouse; a marriage is not a term of service.)");
+                  return ActionOutcome.Refused($"({companion?.Name} is your own spouse; a marriage is not a term of service.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsYourOwnSpouseA}({COMPANION} is your own spouse; a marriage is not a term of service.)", ("COMPANION", companion?.Name)));
                case CompanionServiceTransferBlock.CompanionAwayOnErrand:
-                  return ActionOutcome.Refused($"({companion?.Name} is away on an errand; recall them before giving them over.)");
+                  return ActionOutcome.Refused($"({companion?.Name} is away on an errand; recall them before giving them over.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsAwayOnAnErrand3}({COMPANION} is away on an errand; recall them before giving them over.)", ("COMPANION", companion?.Name)));
                case CompanionServiceTransferBlock.CompanionGovernsAFief:
-                  return ActionOutcome.Refused($"({companion?.Name} governs {companion?.GovernorOf?.Name}; appoint another governor first.)");
+                  return ActionOutcome.Refused($"({companion?.Name} governs {companion?.GovernorOf?.Name}; appoint another governor first.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_GovernsAppointAnotherGovernorFirst}({COMPANION} governs {GOVERNOR_OF}; appoint another governor first.)", ("COMPANION", companion?.Name), ("GOVERNOR_OF", companion?.GovernorOf?.Name)));
             }
 
             // ── the transfer proper ───────────────────────────────────────────────────────────────────
@@ -5395,20 +5620,25 @@ namespace CalradiaRemembers.GameState
             {
                case NotableRecruitmentBlock.NotANotable:
                   return ActionOutcome.Refused(
-                     $"({npcHero.Name} is not a settlement notable, and cannot hand over a post they do not hold.)");
+                     $"({npcHero.Name} is not a settlement notable, and cannot hand over a post they do not hold.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsNotASettlementNotable}({NAME} is not a settlement notable, and cannot hand over a post they do not hold.)", ("NAME", npcHero.Name)));
                case NotableRecruitmentBlock.NotAlive:
                   return null;
                case NotableRecruitmentBlock.IsPrisoner:
                   return ActionOutcome.Refused(
-                     $"({npcHero.Name} is a captive; a prisoner cannot bequeath a post and walk free to your side.)");
+                     $"({npcHero.Name} is a captive; a prisoner cannot bequeath a post and walk free to your side.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_IsACaptiveAPrisoner}({NAME} is a captive; a prisoner cannot bequeath a post and walk free to your side.)", ("NAME", npcHero.Name)));
                case NotableRecruitmentBlock.AlreadyPlayerClan:
-                  return ActionOutcome.Refused($"({npcHero.Name} already rides with your clan.)");
+                  return ActionOutcome.Refused($"({npcHero.Name} already rides with your clan.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_AlreadyRidesWithYourClan}({NAME} already rides with your clan.)", ("NAME", npcHero.Name)));
                case NotableRecruitmentBlock.NoEligibleSuccessor:
                   return ActionOutcome.Refused(
-                     $"({npcHero.Name} will not leave their people leaderless; there is no one here to take up the gang after them.)");
+                     $"({npcHero.Name} will not leave their people leaderless; there is no one here to take up the gang after them.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_WillNotLeaveTheirPeople}({NAME} will not leave their people leaderless; there is no one here to take up the gang after them.)", ("NAME", npcHero.Name)));
                case NotableRecruitmentBlock.RegardTooLow:
                   return ActionOutcome.Refused(
-                     $"({npcHero.Name} does not esteem you nearly enough to give up their standing and follow you. Earn their deep trust first.)");
+                     $"({npcHero.Name} does not esteem you nearly enough to give up their standing and follow you. Earn their deep trust first.)")
+                     .Showing(CrText.Of("{=CR_OUTCOME_DoesNotEsteemYouNearly2}({NAME} does not esteem you nearly enough to give up their standing and follow you. Earn their deep trust first.)", ("NAME", npcHero.Name)));
             }
 
             Occupation role = npcHero.Occupation;
@@ -5416,7 +5646,8 @@ namespace CalradiaRemembers.GameState
             // Succession FIRST: if the role cannot be handed on, the recruit does NOT join (no half-join).
             if (!TryBequeathNotableRole(npcHero, successor, settlement, role))
                return ActionOutcome.Refused(
-                  $"({npcHero.Name} would not leave until their people were provided for, and that could not be arranged.)");
+                  $"({npcHero.Name} would not leave until their people were provided for, and that could not be arranged.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_WouldNotLeaveUntilTheir}({NAME} would not leave until their people were provided for, and that could not be arranged.)", ("NAME", npcHero.Name)));
 
             // Now convert the departing notable and bring them in. Occupation to Wanderer so they read as a
             // companion, not a lingering notable; AddHeroToPartyAction nulls StayingInSettlement, which drops
@@ -5433,7 +5664,8 @@ namespace CalradiaRemembers.GameState
                $"(role {role} -> {successor.Name}) and joined the player's clan + party; starting relation +{NotableRecruitmentPolicy.StartingRelationBonus}.");
 
             return new ActionOutcome(
-               $"{npcHero.Name} hands the gang to {successor.Name} and takes service in your clan, riding at your side.", true);
+               $"{npcHero.Name} hands the gang to {successor.Name} and takes service in your clan, riding at your side.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_HandsTheGangToAnd}{NAME} hands the gang to {SUCCESSOR} and takes service in your clan, riding at your side.", ("NAME", npcHero.Name), ("SUCCESSOR", successor.Name)));
          }
          catch (Exception ex)
          {
@@ -5561,25 +5793,29 @@ namespace CalradiaRemembers.GameState
       private static ActionOutcome GrantMarriageConsent(Hero npcHero, InformalQuest quest)
       {
          if (MarriageApprovalBehavior.Instance == null)
-            return ActionOutcome.Refused($"({npcHero.Name} cannot formalize the betrothal just now.)");
+            return ActionOutcome.Refused($"({npcHero.Name} cannot formalize the betrothal just now.)")
+               .Showing(CrText.Of("{=CR_OUTCOME_CannotFormalizeTheBetrothalJust}({NAME} cannot formalize the betrothal just now.)", ("NAME", npcHero.Name)));
 
          Hero spouse = string.IsNullOrEmpty(quest.MarriageSpouseId)
             ? null
             : Hero.FindFirst(h => h.StringId == quest.MarriageSpouseId);
 
          if (spouse == null)
-            return ActionOutcome.Refused($"({npcHero.Name}: the match can no longer be honored.)");
+            return ActionOutcome.Refused($"({npcHero.Name}: the match can no longer be honored.)")
+               .Showing(CrText.Of("{=CR_OUTCOME_TheMatchCanNoLonger}({NAME}: the match can no longer be honored.)", ("NAME", npcHero.Name)));
 
          // M-B4: the quest may complete long after it was issued. Re-validate at the deed, not just at issue, so a
          // blessing is never recorded on a spouse who has since died or wed another, nor from a blesser who has
          // since died, been captured, or gone to war. The regard read is the mod's own personal ledger.
          if (!MarriageProspectResolver.IsMarriageable(Hero.MainHero, spouse))
-            return ActionOutcome.Refused($"({spouse.Name} can no longer be wed to you.)");
+            return ActionOutcome.Refused($"({spouse.Name} can no longer be wed to you.)")
+               .Showing(CrText.Of("{=CR_OUTCOME_CanNoLongerBeWed}({SPOUSE} can no longer be wed to you.)", ("SPOUSE", spouse.Name)));
 
          int blesserRegard = NpcMemoryCampaignBehavior.Instance?.Store?.Get(npcHero.StringId)?.ReputationWithPlayer
                              ?? npcHero.GetRelation(Hero.MainHero);
          if (!MarriageGuardPolicy.BlessingAllowed(new MarriageGuardPolicy.BlesserFacts {BlesserAlive = npcHero.IsAlive, BlesserPrisoner = npcHero.IsPrisoner, AtWarWithBlesser = IsAtWarWithPlayer(npcHero), BlesserRegard = blesserRegard}))
-            return ActionOutcome.Refused($"({npcHero.Name} can no longer give that blessing.)");
+            return ActionOutcome.Refused($"({npcHero.Name} can no longer give that blessing.)")
+               .Showing(CrText.Of("{=CR_OUTCOME_CanNoLongerGiveThat}({NAME} can no longer give that blessing.)", ("NAME", npcHero.Name)));
 
          var day = (int) CampaignTime.Now.ToDays;
          MarriageApprovalBehavior.Instance.Grant(spouse, npcHero, day);
@@ -5626,7 +5862,8 @@ namespace CalradiaRemembers.GameState
          ChangeOwnerOfSettlementAction.ApplyByKingDecision(Hero.MainHero, fief);
          ModLog.Info($"[GRANT] grant_fief: {fief.Name} passes from {npcHero.Name}'s house to the player (quest reward honored).");
 
-         return new ActionOutcome($"{npcHero.Name} makes good on their word: {fief.Name} passes to you.", true);
+         return new ActionOutcome($"{npcHero.Name} makes good on their word: {fief.Name} passes to you.", true)
+            .Showing(CrText.Of("{=CR_OUTCOME_MakesGoodOnTheirWord}{NAME} makes good on their word: {FIEF} passes to you.", ("NAME", npcHero.Name), ("FIEF", fief.Name)));
       }
 
       /// <summary>
@@ -5656,7 +5893,8 @@ namespace CalradiaRemembers.GameState
          MarriageApprovalBehavior.MarryThroughCr(Hero.MainHero, spouse);
          ModLog.Info($"[GRANT] marriage_reward: player wed {spouse.Name}, sealed on {npcHero.Name}'s own word (quest reward honored).");
 
-         return new ActionOutcome($"{npcHero.Name} keeps their word: you and {spouse.Name} are wed.", true);
+         return new ActionOutcome($"{npcHero.Name} keeps their word: you and {spouse.Name} are wed.", true)
+            .Showing(CrText.Of("{=CR_OUTCOME_KeepsTheirWordYouAnd}{NAME} keeps their word: you and {SPOUSE} are wed.", ("NAME", npcHero.Name), ("SPOUSE", spouse.Name)));
       }
 
       /// <summary>
@@ -5689,7 +5927,8 @@ namespace CalradiaRemembers.GameState
 
          return new ActionOutcome(
             $"({npcHero?.Name} cannot honor the promise of {promiseLabel}: {cause}. They press {compensationGold} " +
-            "denars into your hand as amends, but the debt is not forgotten.)", false);
+            "denars into your hand as amends, but the debt is not forgotten.)", false)
+            .Showing(CrText.Of("{=CR_OUTCOME_CannotHonorThePromiseOf}({NAME} cannot honor the promise of {PROMISE_LABEL}: {CAUSE}. They press {COMPENSATION_GOLD} denars into your hand as amends, but the debt is not forgotten.)", ("NAME", npcHero?.Name), ("PROMISE_LABEL", promiseLabel), ("CAUSE", cause), ("COMPENSATION_GOLD", compensationGold)));
       }
 
       /// <summary>The magnitude of the heaviest LIVE grudge this hero holds against the player, or 0 when none.</summary>
@@ -6022,6 +6261,7 @@ namespace CalradiaRemembers.GameState
 
          return taken != null
             ? new ActionOutcome($"The tale takes a turn: {taken}.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_TheTaleTakesATurn}The tale takes a turn: {TAKEN}.", ("TAKEN", taken)))
             // tashmetu (07/10/2026): the player cannot act on this; it stays in the log ([TALE] ... refused) and the
             // model is still told nothing happened, but no red line is shown.
             : ActionOutcome.Refused("");
@@ -6057,23 +6297,27 @@ namespace CalradiaRemembers.GameState
 
             action.Parameters.TryGetValue("skill", out string skillName);
             if (string.IsNullOrWhiteSpace(skillName))
-               return ActionOutcome.Refused(SilentRefusalMessages.TeachSkillNoSkillNamed());
+               return ActionOutcome.Refused(SilentRefusalMessages.TeachSkillNoSkillNamed())
+                  .Showing(CrText.Of("{=CR_REFUSED_TeachSkillNoSkillNamed}(No skill was named, so no lesson was given.)"));
 
             SkillObject skill = FindSkillByName(skillName);
             if (skill == null)
-               return ActionOutcome.Refused($"(You know no skill called '{skillName}' to teach.)");
+               return ActionOutcome.Refused($"(You know no skill called '{skillName}' to teach.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouKnowNoSkillCalled}(You know no skill called '{SKILL_NAME}' to teach.)", ("SKILL_NAME", skillName)));
 
             string skillLabel = skill.Name?.ToString() ?? skill.StringId;
             int teacherLevel = npcHero.GetSkillValue(skill);
 
             if (!TeachSkillPolicy.CanTeach(teacherLevel))
-               return ActionOutcome.Refused($"({npcHero.Name} is no master of {skillLabel}, and has nothing worth teaching there.)");
+               return ActionOutcome.Refused($"({npcHero.Name} is no master of {skillLabel}, and has nothing worth teaching there.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsNoMasterOfAnd}({NAME} is no master of {SKILL_LABEL}, and has nothing worth teaching there.)", ("NAME", npcHero.Name), ("SKILL_LABEL", skillLabel)));
 
             // The prompt only offers skills the player knows less of, but the prompt is advice and the bridge is
             // law: the model may name a skill from its own sense of the character, and the player's level may
             // have risen since the turn began.
             if (!TeachSkillPolicy.CanTeachPlayer(teacherLevel, Hero.MainHero.GetSkillValue(skill)))
-               return ActionOutcome.Refused($"(You already know more of {skillLabel} than {npcHero.Name} does; there is nothing to learn from them there.)");
+               return ActionOutcome.Refused($"(You already know more of {skillLabel} than {npcHero.Name} does; there is nothing to learn from them there.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouAlreadyKnowMoreOf}(You already know more of {SKILL_LABEL} than {NAME} does; there is nothing to learn from them there.)", ("SKILL_LABEL", skillLabel), ("NAME", npcHero.Name)));
 
             // "Advisory" per the catalog: the LLM may omit amount, or write anything at all. Absent a parsed
             // figure, request comfortably above every possible ceiling (MaxCeiling) so the teacher's OWN
@@ -6085,7 +6329,8 @@ namespace CalradiaRemembers.GameState
                teacherLevel, requested, context.Profile.LastTaughtHour, CampaignTime.Now.ToHours);
 
             if (granted <= 0)
-               return ActionOutcome.Refused($"({npcHero.Name} has taught you a lesson too recently to teach another now.)");
+               return ActionOutcome.Refused($"({npcHero.Name} has taught you a lesson too recently to teach another now.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_HasTaughtYouALesson}({NAME} has taught you a lesson too recently to teach another now.)", ("NAME", npcHero.Name)));
 
             Hero.MainHero.HeroDeveloper.AddSkillXp(skill, granted, false); // predictable: not further discounted by focus factor
             context.Profile.LastTaughtHour = CampaignTime.Now.ToHours;
@@ -6148,7 +6393,8 @@ namespace CalradiaRemembers.GameState
       private static ActionOutcome GiveCaptiveAsGift(GameAction action, Hero npcHero, NpcProfile profile)
       {
          List<Hero> held = BuyPrisonerVerb.PlayerHeldHeroPrisoners();
-         if (held.Count == 0) return ActionOutcome.Refused(SilentRefusalMessages.GivePrisonerNoBargain());
+         if (held.Count == 0) return ActionOutcome.Refused(SilentRefusalMessages.GivePrisonerNoBargain())
+            .Showing(CrText.Of("{=CR_REFUSED_GivePrisonerNoBargain}(There is no such bargain between us; the captive stays with you.)"));
 
          string named = null;
          action?.Parameters?.TryGetValue("target", out named);
@@ -6156,7 +6402,10 @@ namespace CalradiaRemembers.GameState
          if (at < 0)
             return ActionOutcome.Refused(string.IsNullOrWhiteSpace(named)
                ? "(You hold several captives; name the one you give.)"
-               : $"(You hold no captive named {named.Trim()}, or the name fits more than one.)");
+               : $"(You hold no captive named {named.Trim()}, or the name fits more than one.)")
+               .Showing(string.IsNullOrWhiteSpace(named)
+                           ? CrText.Of("{=CR_OUTCOME_YouHoldSeveralCaptivesNameTheOne}(You hold several captives; name the one you give.)")
+                           : CrText.Of("{=CR_OUTCOME_YouHoldNoCaptiveNamed}(You hold no captive named {NAMED}, or the name fits more than one.)", ("NAMED", named.Trim())));
 
          Hero captive = held[at];
          if (BuyPrisonerVerb.IsEchoOfLastTrade(captive, npcHero)) return ActionOutcome.Refused(BuyPrisonerVerb.EchoRefusal(npcHero, captive));
@@ -6166,7 +6415,8 @@ namespace CalradiaRemembers.GameState
          // fkasad's "escaped" of 26/09 again).
          bool goesHome = BuyPrisonerVerb.GoesHomeTo(captive, npcHero);
          PartyBase dest = goesHome ? null : BuyPrisonerVerb.ResolveCaptorPrison(npcHero);
-         if (!goesHome && dest == null) return ActionOutcome.Refused($"({npcHero.Name} has no party or holding to keep {captive.Name} in.)");
+         if (!goesHome && dest == null) return ActionOutcome.Refused($"({npcHero.Name} has no party or holding to keep {captive.Name} in.)")
+            .Showing(CrText.Of("{=CR_OUTCOME_HasNoPartyOrHolding}({NAME} has no party or holding to keep {CAPTIVE} in.)", ("NAME", npcHero.Name), ("CAPTIVE", captive.Name)));
 
          int captiveRegardForPlayer = Mapping.PairBondReader.Points(captive, Hero.MainHero);
          if (goesHome)
@@ -6192,7 +6442,10 @@ namespace CalradiaRemembers.GameState
 
          return new ActionOutcome(goesHome
             ? $"You give {captive.Name} to {npcHero.Name} for nothing, and {captive.Name} goes home free."
-            : $"You give {captive.Name} into {npcHero.Name}'s keeping, asking nothing.", true);
+            : $"You give {captive.Name} into {npcHero.Name}'s keeping, asking nothing.", true)
+            .Showing(goesHome
+                        ? CrText.Of("{=CR_OUTCOME_YouGiveForNothingAndGoesHomeFree}You give {CAPTIVE} to {NAME} for nothing, and {CAPTIVE} goes home free.", ("CAPTIVE", captive.Name), ("NAME", npcHero.Name))
+                        : CrText.Of("{=CR_OUTCOME_YouGiveIntoKeepingAskingNothing}You give {CAPTIVE} into {NAME}'s keeping, asking nothing.", ("CAPTIVE", captive.Name), ("NAME", npcHero.Name)));
       }
 
       /// <summary>
@@ -6219,7 +6472,8 @@ namespace CalradiaRemembers.GameState
                EndCaptivityAction.ApplyByReleasedByChoice(envoysMan, Hero.MainHero);
                ModLog.Info($"[QUEST] ransom_envoy: {envoysMan.Name} handed home to {npcHero.Name}, free.");
 
-               return new ActionOutcome($"{envoysMan.Name} is free, home with {npcHero.Name}.", true);
+               return new ActionOutcome($"{envoysMan.Name} is free, home with {npcHero.Name}.", true)
+                  .Showing(CrText.Of("{=CR_OUTCOME_IsFreeHomeWith}{ENVOYS_MAN} is free, home with {NAME}.", ("ENVOYS_MAN", envoysMan.Name), ("NAME", npcHero.Name)));
             }
 
             // A capture or delivery task whose man escaped after the player beat him may take a lord of his realm in his
@@ -6265,7 +6519,8 @@ namespace CalradiaRemembers.GameState
                }
 
             if (match == null)
-               return ActionOutcome.Refused($"(You do not hold {anyBargain.TargetHeroName ?? "the captive"} I asked for.)");
+               return ActionOutcome.Refused($"(You do not hold {anyBargain.TargetHeroName ?? "the captive"} I asked for.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouDoNotHoldI}(You do not hold {ANY_BARGAIN} I asked for.)", ("ANY_BARGAIN", (anyBargain.TargetHeroName ?? "the captive"))));
 
             InformalQuest quest = match.Quest;
             Hero prisonerHero = held.First(h => h.StringId == match.CaptiveId);
@@ -6284,7 +6539,8 @@ namespace CalradiaRemembers.GameState
             // bargain still paid out (verified state corruption).
             PartyBase dest = BuyPrisonerVerb.ResolveCaptorPrison(npcHero);
             if (dest == null)
-               return ActionOutcome.Refused($"({npcHero.Name} has no party or holding to keep {prisonerHero.Name} in.)");
+               return ActionOutcome.Refused($"({npcHero.Name} has no party or holding to keep {prisonerHero.Name} in.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_HasNoPartyOrHolding2}({NAME} has no party or holding to keep {PRISONER_HERO} in.)", ("NAME", npcHero.Name), ("PRISONER_HERO", prisonerHero.Name)));
 
             // From wherever the captive is actually held, as buy_prisoner already does: a dungeon captive
             // transferred "from the main party" would move nothing and still settle the bargain.
@@ -6325,7 +6581,8 @@ namespace CalradiaRemembers.GameState
             }
             catch (Exception ex) { ModLog.Error($"[ACTION] give_prisoner chronicle record failed: {ex.GetType().Name}: {ex.Message}"); }
 
-            return grant ?? reward ?? new ActionOutcome($"{npcHero.Name} takes custody of {prisonerHero.Name}.", true);
+            return grant ?? reward ?? new ActionOutcome($"{npcHero.Name} takes custody of {prisonerHero.Name}.", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_TakesCustodyOf}{NAME} takes custody of {PRISONER_HERO}.", ("NAME", npcHero.Name), ("PRISONER_HERO", prisonerHero.Name)));
          }
          catch (Exception ex)
          {

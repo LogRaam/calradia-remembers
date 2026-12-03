@@ -60,7 +60,8 @@ namespace CalradiaRemembers.Verbs
 
                 if (npcHero == null || profile == null) return null;
                 if (!CourtActionResolver.TrySpendInfluence(npcHero, profile, out int amount))
-                    return ActionOutcome.Refused($"({npcHero.Name}'s clan has no need of your influence just now.)");
+                    return ActionOutcome.Refused($"({npcHero.Name}'s clan has no need of your influence just now.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_SClanHasNoNeed}({NAME}'s clan has no need of your influence just now.)", ("NAME", npcHero.Name)));
 
                 Clan receiver = npcHero.Clan;
                 if (receiver == null) return null;
@@ -79,7 +80,8 @@ namespace CalradiaRemembers.Verbs
 
                 ModLog.Info($"[ACTION] spend_influence: {npcHero.Name} accepted {amount} influence from the player.");
 
-                return new ActionOutcome($"{npcHero.Name}'s clan accepts {amount} of your influence at court.", true);
+                return new ActionOutcome($"{npcHero.Name}'s clan accepts {amount} of your influence at court.", true)
+                    .Showing(CrText.Of("{=CR_OUTCOME_SClanAcceptsOfYour}{NAME}'s clan accepts {AMOUNT} of your influence at court.", ("NAME", npcHero.Name), ("AMOUNT", amount)));
             }
             catch (Exception ex)
             {

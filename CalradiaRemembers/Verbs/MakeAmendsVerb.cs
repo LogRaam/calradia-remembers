@@ -72,7 +72,8 @@ namespace CalradiaRemembers.Verbs
                 // dominant LIVE grudge happens to be, so an apology can never silently mend a heavier hidden grudge.
                 Grudge grudge = DominantKnownGrudge(npc);
                 if (grudge == null)
-                    return ActionOutcome.Refused($"({npc.Name} has no such grievance to mend right now.)");
+                    return ActionOutcome.Refused($"({npc.Name} has no such grievance to mend right now.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_HasNoSuchGrievanceTo}({NAME} has no such grievance to mend right now.)", ("NAME", npc.Name)));
 
                 var today = (int) CampaignTime.Now.ToDays;
                 GrudgeResolutionAttemptResult result = GrudgeResolutionService.TryResolve(npc, grudge, GrudgeGesture.Amends, 0, today);
@@ -84,15 +85,18 @@ namespace CalradiaRemembers.Verbs
                     case GrudgeResolutionOutcome.Resolved:
                         ModLog.Info($"[ACTION] make_amends: {npc.Name}'s grievance resolved.");
 
-                        return new ActionOutcome($"{npc.Name}'s grievance is mended.", true);
+                        return new ActionOutcome($"{npc.Name}'s grievance is mended.", true)
+                            .Showing(CrText.Of("{=CR_OUTCOME_SGrievanceIsMended}{NAME}'s grievance is mended.", ("NAME", npc.Name)));
                     case GrudgeResolutionOutcome.Softened:
                         ModLog.Info($"[ACTION] make_amends: {npc.Name}'s grievance softened.");
 
-                        return new ActionOutcome($"{npc.Name} softens, but the wound is not fully healed.", true);
+                        return new ActionOutcome($"{npc.Name} softens, but the wound is not fully healed.", true)
+                            .Showing(CrText.Of("{=CR_OUTCOME_SoftensButTheWoundIs}{NAME} softens, but the wound is not fully healed.", ("NAME", npc.Name)));
                     default:
                         ModLog.Info($"[ACTION] make_amends: {npc.Name} was not moved.");
 
-                        return new ActionOutcome($"Words are not enough for {npc.Name}.", false);
+                        return new ActionOutcome($"Words are not enough for {npc.Name}.", false)
+                            .Showing(CrText.Of("{=CR_OUTCOME_WordsAreNotEnoughFor}Words are not enough for {NAME}.", ("NAME", npc.Name)));
                 }
             }
             catch (Exception ex)

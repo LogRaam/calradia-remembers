@@ -71,14 +71,16 @@ namespace CalradiaRemembers.Verbs
 
                 Grudge grudge = DominantUndiscoveredGrudge(npc);
                 if (grudge == null)
-                    return ActionOutcome.Refused($"(There is nothing new to learn from {npc.Name} about this right now.)");
+                    return ActionOutcome.Refused($"(There is nothing new to learn from {npc.Name} about this right now.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_ThereIsNothingNewTo}(There is nothing new to learn from {NAME} about this right now.)", ("NAME", npc.Name)));
 
                 grudge.ResolutionHintDiscovered = true;
 
                 string sentence = HintSentenceFor(grudge.ResolutionKind);
                 ModLog.Info($"[ACTION] grudge_terms: {npc.Name}'s resolution hint revealed ({grudge.ResolutionKind}).");
 
-                return new ActionOutcome($"You now know what it would take to mend this with {npc.Name}: {sentence}.", true);
+                return new ActionOutcome($"You now know what it would take to mend this with {npc.Name}: {sentence}.", true)
+                    .Showing(CrText.Of("{=CR_OUTCOME_YouNowKnowWhatIt}You now know what it would take to mend this with {NAME}: {SENTENCE}.", ("NAME", npc.Name), ("SENTENCE", sentence)));
             }
             catch (Exception ex)
             {

@@ -175,7 +175,8 @@ namespace CalradiaRemembers.Verbs
                 // prisoner of no one (IsPrisoner with no captor party, verified state corruption).
                 PartyBase dest = goesHome ? null : ResolveCaptorPrison(npcHero);
                 if (!goesHome && dest == null)
-                    return ActionOutcome.Refused($"({npcHero.Name} has no party or holding to keep a prisoner in.)");
+                    return ActionOutcome.Refused($"({npcHero.Name} has no party or holding to keep a prisoner in.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_HasNoPartyOrHolding3}({NAME} has no party or holding to keep a prisoner in.)", ("NAME", npcHero.Name)));
 
                 // NPC solvency: GiveGoldAction self-clamps a payment to the payer's purse, so a broke buyer
                 // would otherwise "buy" the captive for its last few denars while the player was told the full
@@ -185,7 +186,8 @@ namespace CalradiaRemembers.Verbs
                 bool limitedByPurse = !gift && npcHero.Gold < price;
                 int payment = gift ? 0 : Math.Min(price, npcHero.Gold);
                 if (!gift && payment < floor)
-                    return ActionOutcome.Refused($"({npcHero.Name} cannot raise a fair price for {captive.Name} and will not take them for a pittance.)");
+                    return ActionOutcome.Refused($"({npcHero.Name} cannot raise a fair price for {captive.Name} and will not take them for a pittance.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_CannotRaiseAFairPrice}({NAME} cannot raise a fair price for {CAPTIVE} and will not take them for a pittance.)", ("NAME", npcHero.Name), ("CAPTIVE", captive.Name)));
 
                 CharacterObject captiveChar = captive.CharacterObject;
 
@@ -214,7 +216,8 @@ namespace CalradiaRemembers.Verbs
                     ExchangeService.Pay(ExchangeKind.CaptiveSaleRefund, Hero.MainHero, npcHero, payment); // refund the failed purchase
                     ModLog.Error($"[ACTION] buy_prisoner transfer failed, payment refunded: {transferEx.GetType().Name}: {transferEx.Message}");
 
-                    return ActionOutcome.Refused($"({captive.Name} could not be handed over, so nothing changed hands; {npcHero.Name}'s payment is returned.)");
+                    return ActionOutcome.Refused($"({captive.Name} could not be handed over, so nothing changed hands; {npcHero.Name}'s payment is returned.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_CouldNotBeHandedOver}({CAPTIVE} could not be handed over, so nothing changed hands; {NAME}'s payment is returned.)", ("CAPTIVE", captive.Name), ("NAME", npcHero.Name)));
                 }
 
                 var today = (int) CampaignTime.Now.ToDays;
@@ -254,7 +257,14 @@ namespace CalradiaRemembers.Verbs
                 string handed = goesHome ? $"and {captive.Name} goes home free" : $"and takes {captive.Name} into their custody";
                 return new ActionOutcome(gift
                     ? $"You give {captive.Name} to {npcHero.Name} for nothing, {(goesHome ? $"and {captive.Name} goes home free" : $"into {npcHero.Name}'s custody")}."
-                    : $"{npcHero.Name} pays you {payment} denars{PrisonerTradePolicy.PriceDifferenceNote(proposed, payment, limitedByPurse, npcHero.Name.ToString())} {handed}.", true);
+                    : $"{npcHero.Name} pays you {payment} denars{PrisonerTradePolicy.PriceDifferenceNote(proposed, payment, limitedByPurse, npcHero.Name.ToString())} {handed}.", true)
+                    .Showing(gift
+                                ? goesHome
+                                    ? CrText.Of("{=CR_OUTCOME_YouGiveForNothingAndGoesHomeFree2}You give {CAPTIVE} to {NAME} for nothing, and {CAPTIVE} goes home free.", ("CAPTIVE", captive.Name), ("NAME", npcHero.Name))
+                                    : CrText.Of("{=CR_OUTCOME_YouGiveForNothingIntoCustody}You give {CAPTIVE} to {NAME} for nothing, into {NAME}'s custody.", ("CAPTIVE", captive.Name), ("NAME", npcHero.Name))
+                                : goesHome
+                                    ? CrText.Of("{=CR_OUTCOME_PaysYouDenarsAndGoesHomeFree}{NAME} pays you {PAYMENT} denars{NOTE} and {CAPTIVE} goes home free.", ("NAME", npcHero.Name), ("PAYMENT", payment), ("NOTE", PrisonerTradePolicy.PriceDifferenceNote(proposed, payment, limitedByPurse, npcHero.Name.ToString())), ("CAPTIVE", captive.Name))
+                                    : CrText.Of("{=CR_OUTCOME_PaysYouDenarsAndTakesIntoCustody}{NAME} pays you {PAYMENT} denars{NOTE} and takes {CAPTIVE} into their custody.", ("NAME", npcHero.Name), ("PAYMENT", payment), ("NOTE", PrisonerTradePolicy.PriceDifferenceNote(proposed, payment, limitedByPurse, npcHero.Name.ToString())), ("CAPTIVE", captive.Name)));
             }
             catch (Exception ex)
             {
@@ -262,7 +272,8 @@ namespace CalradiaRemembers.Verbs
 
                 // A pre-payment failure moved nothing (gold only leaves the buyer after every guard passes),
                 // so surface a refusal rather than vanish as a silent null.
-                return ActionOutcome.Refused("(The sale could not be completed. Nothing happened.)");
+                return ActionOutcome.Refused("(The sale could not be completed. Nothing happened.)")
+                    .Showing(CrText.Of("{=CR_OUTCOME_TheSaleCouldNotBe}(The sale could not be completed. Nothing happened.)"));
             }
         }
 

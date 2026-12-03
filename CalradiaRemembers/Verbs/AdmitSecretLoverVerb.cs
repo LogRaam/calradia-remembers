@@ -65,7 +65,8 @@ namespace CalradiaRemembers.Verbs
 
             var subjects = SecretLoverAdmissionPolicy.SubjectsRevealedTo(gossip.PlayerSecretLoverSubjectIds(), npcHero.StringId);
             if (subjects.Count == 0)
-               return ActionOutcome.Refused($"({npcHero.Name} senses no secret in you to confess.)");
+               return ActionOutcome.Refused($"({npcHero.Name} senses no secret in you to confess.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_SensesNoSecretInYou}({NAME} senses no secret in you to confess.)", ("NAME", npcHero.Name)));
 
             foreach (string subjectId in subjects) gossip.RecordKnows(npcHero, subjectId);
 
@@ -73,7 +74,8 @@ namespace CalradiaRemembers.Verbs
 
             ModLog.Info($"[ACTION] admit_secret_lover: {npcHero.Name} now knows the player's hidden bond ({subjects.Count} subject(s)).");
 
-            return new ActionOutcome($"({npcHero.Name} now knows your secret. What becomes of it rests with them.)", true);
+            return new ActionOutcome($"({npcHero.Name} now knows your secret. What becomes of it rests with them.)", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_NowKnowsYourSecretWhat}({NAME} now knows your secret. What becomes of it rests with them.)", ("NAME", npcHero.Name)));
          }
          catch (Exception ex)
          {

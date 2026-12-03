@@ -101,10 +101,12 @@ namespace CalradiaRemembers.Verbs
                 // Stance mechanical behaviour-gating (increment 2, Trust): re-validated here, never
                 // trusted from the LLM's own framing of the offer.
                 if (!StanceGatePolicy.WillDelegateRisk(new StanceGatePolicy.DelegatedRiskFacts {Trust = StanceService.ToStance(profile).Trust, Relation = profile.ClanRelationWithPlayer ?? 0, Affection = profile.ReputationWithPlayer}))
-                    return ActionOutcome.Refused($"{npcHero.Name} does not yet trust you enough to risk their own standing on your word. Prove yourself first.");
+                    return ActionOutcome.Refused($"{npcHero.Name} does not yet trust you enough to risk their own standing on your word. Prove yourself first.")
+                        .Showing(CrText.Of("{=CR_OUTCOME_DoesNotYetTrustYou2}{NAME} does not yet trust you enough to risk their own standing on your word. Prove yourself first.", ("NAME", npcHero.Name)));
 
                 if (!CourtActionResolver.TryGiveInfluence(npcHero, profile, out int amount))
-                    return ActionOutcome.Refused($"({npcHero.Name} has no influence to spare you just now.)");
+                    return ActionOutcome.Refused($"({npcHero.Name} has no influence to spare you just now.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_HasNoInfluenceToSpare}({NAME} has no influence to spare you just now.)", ("NAME", npcHero.Name)));
 
                 Clan giver = npcHero.Clan;
                 ChangeClanInfluenceAction.Apply(giver, -amount);
@@ -117,7 +119,8 @@ namespace CalradiaRemembers.Verbs
 
                 ModLog.Info($"[ACTION] give_influence: {npcHero.Name} lent the player {amount} influence.");
 
-                return new ActionOutcome($"{npcHero.Name} lends you {amount} influence at court.", true);
+                return new ActionOutcome($"{npcHero.Name} lends you {amount} influence at court.", true)
+                    .Showing(CrText.Of("{=CR_OUTCOME_LendsYouInfluenceAtCourt}{NAME} lends you {AMOUNT} influence at court.", ("NAME", npcHero.Name), ("AMOUNT", amount)));
             }
             catch (Exception ex)
             {

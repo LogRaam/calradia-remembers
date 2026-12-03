@@ -43,12 +43,14 @@ namespace CalradiaRemembers.Verbs
 
             string subjectId = FindHeldSubject(npcHero);
             if (subjectId == null)
-               return ActionOutcome.Refused($"({npcHero.Name} holds nothing over you to buy silence for.)");
+               return ActionOutcome.Refused($"({npcHero.Name} holds nothing over you to buy silence for.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_HoldsNothingOverYouTo}({NAME} holds nothing over you to buy silence for.)", ("NAME", npcHero.Name)));
 
             int price = HushMoneyPolicy.ClampPayment(ParsePrice(action));
 
             if (Hero.MainHero.Gold < price)
-               return ActionOutcome.Refused($"You cannot cover the {price} denars {npcHero.Name} wants for silence.");
+               return ActionOutcome.Refused($"You cannot cover the {price} denars {npcHero.Name} wants for silence.")
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouCannotCoverTheDenars2}You cannot cover the {PRICE} denars {NAME} wants for silence.", ("PRICE", price), ("NAME", npcHero.Name)));
 
             GiveGoldAction.ApplyBetweenCharacters(Hero.MainHero, npcHero, price);
 
@@ -60,7 +62,8 @@ namespace CalradiaRemembers.Verbs
 
             ModLog.Info($"[ACTION] pay_for_silence: player paid {npcHero.Name} {price} to hush their secret.");
 
-            return new ActionOutcome($"You pay {npcHero.Name} {price} denars for their silence (purse: {Hero.MainHero.Gold}).", false);
+            return new ActionOutcome($"You pay {npcHero.Name} {price} denars for their silence (purse: {Hero.MainHero.Gold}).", false)
+               .Showing(CrText.Of("{=CR_OUTCOME_YouPayDenarsForTheir}You pay {NAME} {PRICE} denars for their silence (purse: {GOLD}).", ("NAME", npcHero.Name), ("PRICE", price), ("GOLD", Hero.MainHero.Gold)));
          }
          catch (Exception ex)
          {

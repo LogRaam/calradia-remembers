@@ -71,7 +71,8 @@ namespace CalradiaRemembers.Verbs
                 Hero target = CourtActionResolver.ResolveSwayTarget(targetName, npcHero);
 
                 if (target == null)
-                    return ActionOutcome.Refused("(No one by that name is known to sway an opinion of.)");
+                    return ActionOutcome.Refused("(No one by that name is known to sway an opinion of.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_NoOneByThatName}(No one by that name is known to sway an opinion of.)"));
 
                 // A case about somebody names them (Maifailun, 01/10/2026: "you are most kind my lady" and a bow
                 // turned Lady Bolat against Lady Decantia, whom nobody had named).
@@ -79,11 +80,13 @@ namespace CalradiaRemembers.Verbs
                 {
                     ModLog.Info($"[ACTION] sway_opinion refused: the player never spoke of {target.Name} in this conversation.");
 
-                    return ActionOutcome.Refused($"(Nothing was said of {target.Name} in this conversation; {npcHero.Name}'s regard for them stands.)");
+                    return ActionOutcome.Refused($"(Nothing was said of {target.Name} in this conversation; {npcHero.Name}'s regard for them stands.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_NothingWasSaidOfIn2}(Nothing was said of {TARGET} in this conversation; {NAME}'s regard for them stands.)", ("TARGET", target.Name), ("NAME", npcHero.Name)));
                 }
 
                 if (!CourtActionResolver.SwayCooldownElapsed(profile, target.StringId))
-                    return ActionOutcome.Refused($"({npcHero.Name}'s opinion of {target.Name} was only just moved; give it time.)");
+                    return ActionOutcome.Refused($"({npcHero.Name}'s opinion of {target.Name} was only just moved; give it time.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_SOpinionOfWasOnly}({NAME}'s opinion of {TARGET} was only just moved; give it time.)", ("NAME", npcHero.Name), ("TARGET", target.Name)));
 
                 action.Parameters.TryGetValue("stance", out string stanceRaw);
 
@@ -92,7 +95,8 @@ namespace CalradiaRemembers.Verbs
                 // unrecognized stance is refused outright rather than wounding a third party by accident.
                 SwayStance stance = SwayStanceParser.Parse(stanceRaw);
                 if (stance == SwayStance.Unrecognized)
-                    return ActionOutcome.Refused($"(No clear stance was given for {npcHero.Name}'s opinion of {target.Name}; nothing changes.)");
+                    return ActionOutcome.Refused($"(No clear stance was given for {npcHero.Name}'s opinion of {target.Name}; nothing changes.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_NoClearStanceWasGiven}(No clear stance was given for {NAME}'s opinion of {TARGET}; nothing changes.)", ("NAME", npcHero.Name), ("TARGET", target.Name)));
 
                 bool against = stance == SwayStance.Against;
                 int delta = CourtActionPolicy.SwayDelta(against);
@@ -133,7 +137,10 @@ namespace CalradiaRemembers.Verbs
 
                 ModLog.Info($"[ACTION] sway_opinion: {npcHero.Name} {verb} {target.Name} ({delta:+#;-#;0}).");
 
-                return new ActionOutcome($"{npcHero.Name} {(against ? "turns against" : "warms toward")} {target.Name}. ({delta:+#;-#;0})", true);
+                return new ActionOutcome($"{npcHero.Name} {(against ? "turns against" : "warms toward")} {target.Name}. ({delta:+#;-#;0})", true)
+                    .Showing(against
+                                ? CrText.Of("{=CR_OUTCOME_TurnsAgainst}{NAME} turns against {TARGET}. ({DELTA})", ("NAME", npcHero.Name), ("TARGET", target.Name), ("DELTA", delta.ToString("+#;-#;0")))
+                                : CrText.Of("{=CR_OUTCOME_WarmsToward}{NAME} warms toward {TARGET}. ({DELTA})", ("NAME", npcHero.Name), ("TARGET", target.Name), ("DELTA", delta.ToString("+#;-#;0"))));
             }
             catch (Exception ex)
             {

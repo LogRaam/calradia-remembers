@@ -14,7 +14,8 @@
 // Blind spots, named so the count is not read as complete: text kept in a field and handed over later (a const or
 // static readonly string of the same type passed straight to a display call is followed; a writable field, a field of
 // another type or a view model property assigned from a field is not, only a literal assigned to the property itself),
-// text a Logic formatter writes (encyclopedia lines), quest JSON. Diagnostics and the console stay English on purpose (support reads them), and so do prompts.
+// text a Logic formatter writes (encyclopedia lines), quest JSON. An ActionOutcome built from a variable or a Logic call (not a
+// literal) is not seen either: only its literal words are counted, and only when no .Showing(...) follows. Diagnostics and the console stay English on purpose (support reads them), and so do prompts.
 
 #region
 
@@ -144,7 +145,7 @@ namespace CalradiaRemembers.Tests.Maps
          foreach (SourceFile file in files.Where(InScope))
          {
             var counted = new HashSet<TextSpan>();
-            foreach (SyntaxNode sink in file.Root.DescendantNodes().Where(IsDisplaySink))
+            foreach (SyntaxNode sink in file.Root.DescendantNodes().Where(n => IsDisplaySink(n) || IsUnshownOutcome(n)))
             {
                ArgumentListSyntax args = sink switch {
                   InvocationExpressionSyntax i => i.ArgumentList,
@@ -221,7 +222,9 @@ namespace CalradiaRemembers.Tests.Maps
          sb.AppendLine("`const` or `static readonly` string of the same type passed straight to a display call; a writable or backing field is not); text written by a Logic formatter (encyclopedia lines);");
          sb.AppendLine("quest JSON. Diagnostics and the console are left out on purpose: support reads them in English. Display calls read:");
          sb.AppendLine($"{string.Join(", ", DisplayCalls.OrderBy(x => x, StringComparer.Ordinal).Select(x => $"`{x}`"))}, `AudienceInquiry.Show`; constructors of");
-         sb.AppendLine($"{string.Join(", ", DisplayTypes.OrderBy(x => x, StringComparer.Ordinal).Select(x => $"`{x}`"))}.");
+         sb.AppendLine($"{string.Join(", ", DisplayTypes.OrderBy(x => x, StringComparer.Ordinal).Select(x => $"`{x}`"))}; and the words of an `ActionOutcome`");
+         sb.AppendLine("(`Refused`, `RefusedUnknownVerb`, `new ActionOutcome`) with no `.Showing(...)` after it: the outcome's Message stays English for the model's");
+         sb.AppendLine("transcript note and the story archive, and the chat shows the copy `Showing` sets.");
          sb.AppendLine();
          sb.AppendLine($"**{entries.Count} raw texts** in {entries.Select(e => e.Namespace).Distinct().Count()} places; **{tagged} texts tagged** so far.");
          sb.AppendLine();
@@ -282,6 +285,33 @@ namespace CalradiaRemembers.Tests.Maps
          ObjectCreationExpressionSyntax o => DisplayTypes.Contains(TypeName(o.Type)),
          _ => false
       };
+
+      /// <summary>
+      ///   An ActionOutcome built from words (<c>ActionOutcome.Refused("..."), new ActionOutcome("...", true)</c>) that no <c>.Showing(...)</c>
+      ///   follows: its Message stays English on purpose (the model's transcript note and the story archive read it), so the chat
+      ///   shows the translated copy Showing sets, and an outcome without one shows raw English (02/12/2026).
+      /// </summary>
+      private static bool IsUnshownOutcome(SyntaxNode node)
+      {
+         bool outcome = node switch {
+            InvocationExpressionSyntax i => i.Expression is MemberAccessExpressionSyntax m && m.Expression.ToString() == "ActionOutcome"
+                                            && m.Name.Identifier.Text is "Refused" or "RefusedUnknownVerb",
+            ObjectCreationExpressionSyntax o => TypeName(o.Type) == "ActionOutcome",
+            _ => false
+         };
+         if (!outcome) return false;
+         if (node.Parent is MemberAccessExpressionSyntax { Name.Identifier.Text: "Showing" }) return false;
+
+         // An outcome kept in a local and shown later (var o = ActionOutcome.Refused(...); return o.Showing(...)).
+         if (node.Parent is EqualsValueClauseSyntax { Parent: VariableDeclaratorSyntax v })
+         {
+            SyntaxNode scope = node.Ancestors().OfType<MemberDeclarationSyntax>().FirstOrDefault();
+            if (scope != null && scope.DescendantNodes().OfType<MemberAccessExpressionSyntax>()
+                                      .Any(a => a.Name.Identifier.Text == "Showing" && a.Expression.ToString() == v.Identifier.Text)) return false;
+         }
+
+         return true;
+      }
 
       /// <summary>AudienceInquiry.Show puts a title, a body and two buttons on screen; "Show" alone is too common a name to be a sink.</summary>
       private static bool IsAudienceInquiryShow(InvocationExpressionSyntax i)

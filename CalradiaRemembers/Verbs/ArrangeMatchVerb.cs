@@ -66,7 +66,8 @@ namespace CalradiaRemembers.Verbs
         {
             try
             {
-                if (Pending(ctx) == null) return ActionOutcome.Refused("(No match has been asked of you; nothing is promised.)");
+                if (Pending(ctx) == null) return ActionOutcome.Refused("(No match has been asked of you; nothing is promised.)")
+                    .Showing(CrText.Of("{=CR_OUTCOME_NoMatchHasBeenAsked}(No match has been asked of you; nothing is promised.)"));
 
                 return ctx.Bridge.SettleMatch(ctx.Npc);
             }

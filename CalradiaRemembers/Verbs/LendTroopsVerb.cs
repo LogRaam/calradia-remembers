@@ -105,10 +105,12 @@ namespace CalradiaRemembers.Verbs
                 // Stance mechanical behaviour-gating (increment 2, Trust): re-validated here, never
                 // trusted from the LLM's own framing of the offer.
                 if (!StanceGatePolicy.WillDelegateRisk(new StanceGatePolicy.DelegatedRiskFacts {Trust = StanceService.ToStance(profile).Trust, Relation = profile.ClanRelationWithPlayer ?? 0, Affection = profile.ReputationWithPlayer}))
-                    return ActionOutcome.Refused($"{npcHero.Name} does not yet trust you enough to risk their own men on your word. Prove yourself first.");
+                    return ActionOutcome.Refused($"{npcHero.Name} does not yet trust you enough to risk their own men on your word. Prove yourself first.")
+                        .Showing(CrText.Of("{=CR_OUTCOME_DoesNotYetTrustYou3}{NAME} does not yet trust you enough to risk their own men on your word. Prove yourself first.", ("NAME", npcHero.Name)));
 
                 if (!CourtActionResolver.TryLendTroops(npcHero, profile, out int count))
-                    return ActionOutcome.Refused($"({npcHero.Name} has no soldiers to spare you just now.)");
+                    return ActionOutcome.Refused($"({npcHero.Name} has no soldiers to spare you just now.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_HasNoSoldiersToSpare}({NAME} has no soldiers to spare you just now.)", ("NAME", npcHero.Name)));
 
                 MobileParty npcParty = npcHero.PartyBelongedTo;
                 MobileParty playerParty = MobileParty.MainParty;
@@ -117,7 +119,8 @@ namespace CalradiaRemembers.Verbs
 
                 int moved = CourtActionResolver.MoveLowestTierTroops(npcParty, playerParty, count);
 
-                if (moved <= 0) return ActionOutcome.Refused($"({npcHero.Name} has no soldiers to spare you just now.)");
+                if (moved <= 0) return ActionOutcome.Refused($"({npcHero.Name} has no soldiers to spare you just now.)")
+                    .Showing(CrText.Of("{=CR_OUTCOME_HasNoSoldiersToSpare}({NAME} has no soldiers to spare you just now.)", ("NAME", npcHero.Name)));
 
                 var today = (int) CampaignTime.Now.ToDays;
                 profile.Events.Add(new NotableEvent(today, NotableEventType.Collaboration,
@@ -126,7 +129,8 @@ namespace CalradiaRemembers.Verbs
 
                 ModLog.Info($"[ACTION] lend_troops: {npcHero.Name} gave the player {moved} troops to keep.");
 
-                return new ActionOutcome($"{npcHero.Name} reinforces your party with {moved} of their soldiers.", true);
+                return new ActionOutcome($"{npcHero.Name} reinforces your party with {moved} of their soldiers.", true)
+                    .Showing(CrText.Of("{=CR_OUTCOME_ReinforcesYourPartyWithOf}{NAME} reinforces your party with {MOVED} of their soldiers.", ("NAME", npcHero.Name), ("MOVED", moved)));
             }
             catch (Exception ex)
             {

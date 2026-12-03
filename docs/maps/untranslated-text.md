@@ -17,9 +17,11 @@ its type (what a prefab binding shows as written).
 `const` or `static readonly` string of the same type passed straight to a display call; a writable or backing field is not); text written by a Logic formatter (encyclopedia lines);
 quest JSON. Diagnostics and the console are left out on purpose: support reads them in English. Display calls read:
 `AddDialogLine`, `AddGameMenu`, `AddGameMenuOption`, `AddPlayerLine`, `AddQuickInformation`, `AddWaitGameMenu`, `AppendNarration`, `AppendOocMessage`, `AppendSystemMessage`, `AppendSystemNotice`, `Notify`, `ShowAcknowledgement`, `ShowComingSoon`, `ShowResult`, `AudienceInquiry.Show`; constructors of
-`InformationMessage`, `InquiryData`, `InquiryElement`, `MultiSelectionInquiryData`, `TextInquiryData`, `TextObject`.
+`InformationMessage`, `InquiryData`, `InquiryElement`, `MultiSelectionInquiryData`, `TextInquiryData`, `TextObject`; and the words of an `ActionOutcome`
+(`Refused`, `RefusedUnknownVerb`, `new ActionOutcome`) with no `.Showing(...)` after it: the outcome's Message stays English for the model's
+transcript note and the story archive, and the chat shows the copy `Showing` sets.
 
-**14 raw texts** in 7 places; **1081 texts tagged** so far.
+**27 raw texts** in 7 places; **1387 texts tagged** so far.
 
 ## (prefabs) (1)
 
@@ -31,8 +33,21 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `ModLog.ConfigError`: [{Tag}] config error: {message}
 - `ModLog.Error`: [{Tag}] ERROR: {message}
 
-## CalradiaRemembers.GameState (1)
+## CalradiaRemembers.GameState (14)
 
+- `BannerlordGameStateBridge.ExecuteEndMercenary`: The end of your contract with {kingdomName}
+- `BannerlordGameStateBridge.ExecuteGrantBlessing`: (You are already wed — the blessing cannot apply.)
+- `BannerlordGameStateBridge.ExecuteHarmPrisoner`: You are hurt — you lose {lost} health.
+- `BannerlordGameStateBridge.ExecuteJoinAsMercenary`: Your service under {kingdom.Name}'s banner
+- `BannerlordGameStateBridge.ExecuteJoinAsVassal`: Your oath to {kingdom.Name}
+- `BannerlordGameStateBridge.ExecuteJoinClan`: ({npcHero.Name} will not leave their house to join yours — not yet.)
+- `BannerlordGameStateBridge.ExecuteJoinParty`: (Your clan cannot support another companion — limit {clan.CompanionLimit}.)
+- `BannerlordGameStateBridge.ExecuteMarry`: (You are already wed — no second marriage can be sealed in law.)
+- `BannerlordGameStateBridge.ExecuteMarry`: ({npcHero.Name} belongs to your own clan — custom forbids it.)
+- `BannerlordGameStateBridge.ExecuteMediatePeace`: Peace between {leaderFaction.Name} and {target.Name}
+- `BannerlordGameStateBridge.ExecutePledgeAgainst`: ({npcHero.Name} already has a pledge outstanding — one vow at a time.)
+- `BannerlordGameStateBridge.ExecuteTakeAsConsort`: You and {npcHero.Name} are bound as consorts — a commitment not named by law, but no less real.
+- `BannerlordGameStateBridge.GrantMarriageConsent`: {npcHero.Name} gives their blessing — you have earned {spouse.Name}'s hand. Their house stands with you.
 - `PregnancyService.GetOrCreateUnknownFather`: Unknown
 
 ## CalradiaRemembers.Portraits (1)

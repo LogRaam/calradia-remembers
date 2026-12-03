@@ -76,7 +76,8 @@ namespace CalradiaRemembers.Verbs
                 Hero target = CourtActionResolver.ResolveHeldPrisonerByName(targetName, npcHero);
 
                 if (target == null || !CourtActionResolver.CanRelease(target, npcHero))
-                    return ActionOutcome.Refused($"({npcHero.Name} holds no such captive to free.)");
+                    return ActionOutcome.Refused($"({npcHero.Name} holds no such captive to free.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_HoldsNoSuchCaptiveTo}({NAME} holds no such captive to free.)", ("NAME", npcHero.Name)));
 
                 EndCaptivityAction.ApplyByReleasedByChoice(target, npcHero);
                 ChangeRelationAction.ApplyRelationChangeBetweenHeroes(
@@ -105,7 +106,8 @@ namespace CalradiaRemembers.Verbs
 
                 ModLog.Info($"[ACTION] release_prisoner: {npcHero.Name} freed {target.Name} at the player's word.");
 
-                return new ActionOutcome($"{npcHero.Name} sets {target.Name} free, at your urging.{grudgeTail}", true);
+                return new ActionOutcome($"{npcHero.Name} sets {target.Name} free, at your urging.{grudgeTail}", true)
+                    .Showing(CrText.Of("{=CR_OUTCOME_SetsFreeAtYourUrging}{NAME} sets {TARGET} free, at your urging.{GRUDGE_TAIL}", ("NAME", npcHero.Name), ("TARGET", target.Name), ("GRUDGE_TAIL", grudgeTail)));
             }
             catch (Exception ex)
             {

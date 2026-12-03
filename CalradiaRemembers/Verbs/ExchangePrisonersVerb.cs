@@ -98,23 +98,30 @@ namespace CalradiaRemembers.Verbs
                     }
                 }
 
-                if (give == null) return ActionOutcome.Refused("(You hold no such captive to give in exchange.)");
-                if (receive == null) return ActionOutcome.Refused($"({npcHero.Name}'s clan holds no such captive to exchange.)");
-                if (give == receive) return ActionOutcome.Refused("(A captive cannot be traded for themselves.)");
+                if (give == null) return ActionOutcome.Refused("(You hold no such captive to give in exchange.)")
+                    .Showing(CrText.Of("{=CR_OUTCOME_YouHoldNoSuchCaptive}(You hold no such captive to give in exchange.)"));
+                if (receive == null) return ActionOutcome.Refused($"({npcHero.Name}'s clan holds no such captive to exchange.)")
+                    .Showing(CrText.Of("{=CR_OUTCOME_SClanHoldsNoSuch}({NAME}'s clan holds no such captive to exchange.)", ("NAME", npcHero.Name)));
+                if (give == receive) return ActionOutcome.Refused("(A captive cannot be traded for themselves.)")
+                    .Showing(CrText.Of("{=CR_OUTCOME_ACaptiveCannotBeTraded}(A captive cannot be traded for themselves.)"));
 
                 if (!PrisonerExchangePolicy.IsExchangeable(Facts(give)))
-                    return ActionOutcome.Refused($"({give.Name} is not someone who can be exchanged.)");
+                    return ActionOutcome.Refused($"({give.Name} is not someone who can be exchanged.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_IsNotSomeoneWhoCan}({GIVE} is not someone who can be exchanged.)", ("GIVE", give.Name)));
                 if (!PrisonerExchangePolicy.IsExchangeable(Facts(receive)))
-                    return ActionOutcome.Refused($"({receive.Name} is not someone who can be exchanged.)");
+                    return ActionOutcome.Refused($"({receive.Name} is not someone who can be exchanged.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_IsNotSomeoneWhoCan2}({RECEIVE} is not someone who can be exchanged.)", ("RECEIVE", receive.Name)));
 
                 int giveWorth = BuyPrisonerVerb.RansomAnchor(give);
                 int receiveWorth = BuyPrisonerVerb.RansomAnchor(receive);
                 int gold = PrisonerExchangePolicy.GoldToSettle(giveWorth, receiveWorth);
 
                 if (gold > 0 && npcHero.Gold < gold)
-                    return ActionOutcome.Refused($"({npcHero.Name} cannot pay the {gold} denars that would even this exchange.)");
+                    return ActionOutcome.Refused($"({npcHero.Name} cannot pay the {gold} denars that would even this exchange.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_CannotPayTheDenarsThat}({NAME} cannot pay the {GOLD} denars that would even this exchange.)", ("NAME", npcHero.Name), ("GOLD", gold)));
                 if (gold < 0 && Hero.MainHero.Gold < -gold)
-                    return ActionOutcome.Refused($"(You cannot pay the {-gold} denars that would even this exchange.)");
+                    return ActionOutcome.Refused($"(You cannot pay the {-gold} denars that would even this exchange.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_YouCannotPayTheDenars}(You cannot pay the {GOLD} denars that would even this exchange.)", ("GOLD", (-gold))));
 
                 ExchangeHandover giveHandover = PrisonerExchangePolicy.HandoverTo(Belongs(give, npcHero.Clan, npcHero.MapFaction));
                 ExchangeHandover receiveHandover = PrisonerExchangePolicy.HandoverTo(Belongs(receive, Clan.PlayerClan, Hero.MainHero.MapFaction));
@@ -123,12 +130,14 @@ namespace CalradiaRemembers.Verbs
                 if (giveHandover == ExchangeHandover.IntoCustody)
                 {
                     giveDest = BuyPrisonerVerb.ResolveCaptorPrison(npcHero);
-                    if (giveDest == null) return ActionOutcome.Refused($"({npcHero.Name} has no party or holding to keep a prisoner in.)");
+                    if (giveDest == null) return ActionOutcome.Refused($"({npcHero.Name} has no party or holding to keep a prisoner in.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_HasNoPartyOrHolding3}({NAME} has no party or holding to keep a prisoner in.)", ("NAME", npcHero.Name)));
                 }
 
                 PartyBase receiveDest = MobileParty.MainParty?.Party;
                 if (receiveHandover == ExchangeHandover.IntoCustody && receiveDest == null)
-                    return ActionOutcome.Refused("(You have no party to keep a prisoner in.)");
+                    return ActionOutcome.Refused("(You have no party to keep a prisoner in.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_YouHaveNoPartyTo}(You have no party to keep a prisoner in.)"));
 
                 int giveRegardForPlayer = give.GetRelation(Hero.MainHero);
 
@@ -145,7 +154,8 @@ namespace CalradiaRemembers.Verbs
                     Refund(gold, npcHero);
                     ModLog.Error($"[ACTION] exchange_prisoners: handing over {give.Name} failed, nothing exchanged: {ex.GetType().Name}: {ex.Message}");
 
-                    return ActionOutcome.Refused("(The exchange could not be carried out; no captive and no gold changed hands.)");
+                    return ActionOutcome.Refused("(The exchange could not be carried out; no captive and no gold changed hands.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_TheExchangeCouldNotBe}(The exchange could not be carried out; no captive and no gold changed hands.)"));
                 }
 
                 try
@@ -159,7 +169,8 @@ namespace CalradiaRemembers.Verbs
                     Refund(gold, npcHero);
                     ModLog.Error($"[ACTION] exchange_prisoners: {give.Name} was handed over but {receive.Name} could not be: {ex.GetType().Name}: {ex.Message}");
 
-                    return ActionOutcome.Refused($"({give.Name} was handed over, but {receive.Name} could not be delivered to you. Any gold for the exchange is returned.)");
+                    return ActionOutcome.Refused($"({give.Name} was handed over, but {receive.Name} could not be delivered to you. Any gold for the exchange is returned.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_WasHandedOverButCould}({GIVE} was handed over, but {RECEIVE} could not be delivered to you. Any gold for the exchange is returned.)", ("GIVE", give.Name), ("RECEIVE", receive.Name)));
                 }
 
                 var today = (int) CampaignTime.Now.ToDays;
@@ -179,7 +190,8 @@ namespace CalradiaRemembers.Verbs
             {
                 ModLog.Error($"[ACTION] exchange_prisoners failed: {ex.GetType().Name}: {ex.Message}");
 
-                return ActionOutcome.Refused("(The exchange could not be completed. Nothing happened.)");
+                return ActionOutcome.Refused("(The exchange could not be completed. Nothing happened.)")
+                    .Showing(CrText.Of("{=CR_OUTCOME_TheExchangeCouldNotBe2}(The exchange could not be completed. Nothing happened.)"));
             }
         }
 

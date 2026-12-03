@@ -30,9 +30,9 @@ namespace CalradiaRemembers.Tests.Maps
       /// <summary>
       ///   Raw English handed to the screen on 02/12/2026, the day the count started (display calls and prefab literals; see
       ///   untranslated-text.md for what it cannot see). A baseline of the work left, not a standard: lower it as surfaces
-      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B; 227 after batch C (the generator now also reads AudienceInquiry.Show, which added 4); 204 after batch D; 230 after batch E, which also started reading [DataSourceProperty] strings (count rose from 204 to 291 before conversion); 229 after batch E3 (a batch E4 conversion of Logic-built English leaves the count as it is); 80 after batch G1 (the C# of the chat and council windows); 21 after batch G2 (the chat and council prefab labels bound to view model properties, which took 66 off, while the generator now follows a const or static readonly string passed straight to a display call, which found 7 dialogue lines it could not see before); 14 once those 7 dialogue options were tagged (the open-chat line is now compared with what the game showed).
+      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B; 227 after batch C (the generator now also reads AudienceInquiry.Show, which added 4); 204 after batch D; 230 after batch E, which also started reading [DataSourceProperty] strings (count rose from 204 to 291 before conversion); 229 after batch E3 (a batch E4 conversion of Logic-built English leaves the count as it is); 80 after batch G1 (the C# of the chat and council windows); 21 after batch G2 (the chat and council prefab labels bound to view model properties, which took 66 off, while the generator now follows a const or static readonly string passed straight to a display call, which found 7 dialogue lines it could not see before); 14 once those 7 dialogue options were tagged (the open-chat line is now compared with what the game showed); 14 before batch H; the generator now also counts the words of an ActionOutcome (Refused, RefusedUnknownVerb, new ActionOutcome) that no .Showing(...) follows, which raised it to 54 before conversion, and 27 after the outcomes were given a shown copy (the 13 left: nine lines holding an em dash that the commit hook refuses to see touched, and four fragments handed to a Logic diplomacy formatter that builds the message).
       /// </summary>
-      private const int RawTextsOn2December = 14;
+      private const int RawTextsOn2December = 27;
 
       // STAKE: a translator writes one text per id; one id carrying two English texts would show one of them in both places.
       [Test]
@@ -290,6 +290,15 @@ namespace CalradiaRemembers.Tests.Maps
       [TestCase("const string Notice = \"{=CR_X_Over}The scene is over.\"; void F(){ AppendSystemNotice(Notice); }", 0)]
       [TestCase("const string Key = \"scene_over\"; void F(){ AppendSystemNotice(Key); }", 0)]
       [TestCase("const string Notice = \"The scene is over.\"; void F(){ ModLog.Info(Notice); }", 0)]
+      [TestCase("object F(){ return ActionOutcome.Refused(\"(Nothing was said.)\"); }", 1)]
+      [TestCase("object F(string n){ return new ActionOutcome($\"{n} is set free.\", true); }", 1)]
+      [TestCase("object F(){ return ActionOutcome.RefusedUnknownVerb(\"No such deed exists.\"); }", 1)]
+      [TestCase("object F(){ return ActionOutcome.Refused(\"(Nothing was said.)\").Showing(CrText.Of(\"{=CR_X_Said}(Nothing was said.)\")); }", 0)]
+      [TestCase("object F(string n){ return new ActionOutcome($\"{n} is set free.\", true) .Showing(CrText.Of(\"{=CR_X_Free}{NAME} is set free.\", (\"NAME\", n))); }", 0)]
+      [TestCase("object F(){ ActionOutcome o = ActionOutcome.Refused(\"(Too little was offered.)\"); return o.Showing(CrText.Of(\"{=CR_X_Little}(Too little was offered.)\")); }", 0)]
+      [TestCase("object F(){ ActionOutcome o = ActionOutcome.Refused(\"(Too little was offered.)\"); return o; }", 1)]
+      [TestCase("object F(){ return ActionOutcome.Refused(\"\"); }", 0)]
+      [TestCase("object F(){ return ActionOutcome.Refused(CrText.T(\"{=CR_X_Said}(Nothing was said.)\")); }", 0)]
       public void GIVEN_a_planted_display_call_WHEN_scanned_THEN_its_raw_english_is_counted_exactly(string body, int expected)
       {
          var file = new SourceFile(Layer.Mod, "Planted/Planted.cs", "namespace Planted { class P { " + body + " } }");

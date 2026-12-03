@@ -72,7 +72,8 @@ namespace CalradiaRemembers.Verbs
             ctx.Profile?.Events.Add(new NotableEvent((int) CampaignTime.Now.ToDays, NotableEventType.Agreement,
                $"{Hero.MainHero.Name} paid me {price} denars to have {realm}'s price on their head lifted."));
 
-            return new ActionOutcome($"You pay {lord.Name} {price} denars. The price on your head in {realm} is lifted (purse: {Hero.MainHero.Gold}).", true);
+            return new ActionOutcome($"You pay {lord.Name} {price} denars. The price on your head in {realm} is lifted (purse: {Hero.MainHero.Gold}).", true)
+               .Showing(CrText.Of("{=CR_OUTCOME_YouPayDenarsThePrice}You pay {LORD} {PRICE} denars. The price on your head in {REALM} is lifted (purse: {GOLD}).", ("LORD", lord.Name), ("PRICE", price), ("REALM", realm), ("GOLD", Hero.MainHero.Gold)));
          }
          catch (Exception ex)
          {

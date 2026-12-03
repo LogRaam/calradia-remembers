@@ -67,7 +67,8 @@ namespace CalradiaRemembers.Violence
             // Re-read the toggle here, not at teaching time: a campaign with killing off must never lose a life,
             // whatever the exchange narrated.
             if (!ViolencePolicy.IsPermitted(_act, ModSettings.AllowKillingCharacters))
-               return ActionOutcome.Refused($"(This game's settings do not allow killing, so {target.Name} was not killed.)");
+               return ActionOutcome.Refused($"(This game's settings do not allow killing, so {target.Name} was not killed.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_ThisGameSSettingsDo}(This game's settings do not allow killing, so {TARGET} was not killed.)", ("TARGET", target.Name)));
 
             // A killing is the one irreversible act here, and the MODEL decides it happened. So the player, not the
             // model, has the last word: ask, and only then strike. The inquiry is asynchronous while Execute must
@@ -118,7 +119,8 @@ namespace CalradiaRemembers.Violence
          {
             ModLog.Info($"[VIOLENCE] kill_npc on {name}: the game will not let them die now (CanHeroDie); refused before asking.");
 
-            return ActionOutcome.Refused($"({name} cannot be killed now: the game holds them for a task under way.)");
+            return ActionOutcome.Refused($"({name} cannot be killed now: the game holds them for a task under way.)")
+               .Showing(CrText.Of("{=CR_OUTCOME_CannotBeKilledNowThe}({NAME} cannot be killed now: the game holds them for a task under way.)", ("NAME", name)));
          }
 
          // The chance is measured once, here, and the roll is made against these same facts, so the number the
@@ -127,7 +129,8 @@ namespace CalradiaRemembers.Violence
          int chance = ViolencePolicy.SuccessChance(ViolentAct.Kill, facts);
 
          if (ChatManager.ActiveViewModel?.OfferKillAttempt(target, facts, chance, roll => ResolveKill(target, ctx, facts, roll)) == true)
-            return new ActionOutcome($"Your blade is raised against {name}, and the moment waits on your word.", false);
+            return new ActionOutcome($"Your blade is raised against {name}, and the moment waits on your word.", false)
+               .Showing(CrText.Of("{=CR_OUTCOME_YourBladeIsRaisedAgainst}Your blade is raised against {NAME}, and the moment waits on your word.", ("NAME", name)));
 
          InformationManager.ShowInquiry(new InquiryData(
             CrText.T("{=CR_VIOLENCE_TakeLifeTitle}Take a life?"),
@@ -137,7 +140,8 @@ namespace CalradiaRemembers.Violence
             CrText.T("{=CR_VIOLENCE_Kill}Kill"), CrText.T("{=CR_VIOLENCE_StayHand}Stay your hand"),
             () => ResolveConfirmedKill(target, ctx, facts), () => DeclineKill(name)), true);
 
-         return new ActionOutcome($"Your blade is raised against {name}, and the moment waits on your word.", false);
+         return new ActionOutcome($"Your blade is raised against {name}, and the moment waits on your word.", false)
+            .Showing(CrText.Of("{=CR_OUTCOME_YourBladeIsRaisedAgainst}Your blade is raised against {NAME}, and the moment waits on your word.", ("NAME", name)));
       }
 
       // The popup's yes: roll, apply, and announce the outcome, since the chat line for this turn is already gone.
@@ -209,7 +213,8 @@ namespace CalradiaRemembers.Violence
 
          RememberOnTarget(target, $"You turned on me and it came to nothing.{(exposure == ViolenceExposure.Alone ? "" : " Others were there.")}");
 
-         return new ActionOutcome($"Your attempt on {target.Name} fails.{why}", false);
+         return new ActionOutcome($"Your attempt on {target.Name} fails.{why}", false)
+            .Showing(CrText.Of("{=CR_OUTCOME_YourAttemptOnFails}Your attempt on {TARGET} fails.{WHY}", ("TARGET", target.Name), ("WHY", why)));
       }
 
       private ActionOutcome Succeeded(Hero target, VerbContext ctx)
@@ -223,14 +228,16 @@ namespace CalradiaRemembers.Violence
                {
                   RememberOnTarget(target, "You turned on me for my purse and found it empty.");
 
-                  return new ActionOutcome($"{target.Name} has nothing worth taking.", false);
+                  return new ActionOutcome($"{target.Name} has nothing worth taking.", false)
+                     .Showing(CrText.Of("{=CR_OUTCOME_HasNothingWorthTaking}{TARGET} has nothing worth taking.", ("TARGET", target.Name)));
                }
 
                GiveGoldAction.ApplyBetweenCharacters(target, Hero.MainHero, take);
                RememberOnTarget(target, $"You robbed me of {take} denars, with a blade between us.");
                Mapping.TraumaLedgerBehavior.Record(target, null, Logic.Trauma.TraumaKind.Robbed, Logic.Trauma.TraumaAuthor.Player);
 
-               return new ActionOutcome($"You take {take} denars from {target.Name} by force (purse: {Hero.MainHero.Gold}).", false);
+               return new ActionOutcome($"You take {take} denars from {target.Name} by force (purse: {Hero.MainHero.Gold}).", false)
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouTakeDenarsFromBy}You take {TAKE} denars from {TARGET} by force (purse: {GOLD}).", ("TAKE", take), ("TARGET", target.Name), ("GOLD", Hero.MainHero.Gold)));
             }
             case ViolentAct.Assault:
                target.MakeWounded(Hero.MainHero);
@@ -238,7 +245,8 @@ namespace CalradiaRemembers.Violence
                Mapping.TraumaLedgerBehavior.Record(target, null, Logic.Trauma.TraumaKind.Beaten, Logic.Trauma.TraumaAuthor.Player);
                Mapping.DeedRegardApplier.Apply(target, Logic.PlayerDeed.Beat); // the family; the victim's own hit is CollapseRegard's
 
-               return new ActionOutcome($"You beat {target.Name} down. They will live, and they will remember.", false);
+               return new ActionOutcome($"You beat {target.Name} down. They will live, and they will remember.", false)
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouBeatDownTheyWill}You beat {TARGET} down. They will live, and they will remember.", ("TARGET", target.Name)));
             default:
                // The victim keeps no memory of their own death; what the world makes of it is a later increment.
                Mapping.DeedRegardApplier.Apply(target, Logic.PlayerDeed.Murdered); // before death, while the family is still his
@@ -246,7 +254,8 @@ namespace CalradiaRemembers.Violence
                // The game's death log keeps only a victim of a house; a wanderer or a notable killed here needs this record.
                Mapping.MisdeedLedgerBehavior.Record(target.StringId, Logic.Trauma.MisdeedKind.Murdered);
 
-               return new ActionOutcome($"You kill {target.Name}.", false);
+               return new ActionOutcome($"You kill {target.Name}.", false)
+                  .Showing(CrText.Of("{=CR_OUTCOME_YouKill}You kill {TARGET}.", ("TARGET", target.Name)));
          }
       }
 

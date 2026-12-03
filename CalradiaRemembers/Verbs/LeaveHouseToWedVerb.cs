@@ -68,7 +68,8 @@ namespace CalradiaRemembers.Verbs
 
             LeaveHouseRoad[] roads = LeaveHouseForRulerBehavior.OpenRoads(ruler);
             if (roads.Length == 0)
-               return ActionOutcome.Refused($"(Leaving your house for {ruler.Name} is not possible now: {LeaveHouseForRulerBehavior.WhyNot(ruler, LeaveHouseRoad.GiveHerAll)}.)");
+               return ActionOutcome.Refused($"(Leaving your house for {ruler.Name} is not possible now: {LeaveHouseForRulerBehavior.WhyNot(ruler, LeaveHouseRoad.GiveHerAll)}.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_LeavingYourHouseForIs}(Leaving your house for {RULER} is not possible now: {WHY_NOT}.)", ("RULER", ruler.Name), ("WHY_NOT", (LeaveHouseForRulerBehavior.WhyNot(ruler, LeaveHouseRoad.GiveHerAll)))));
 
             string house = Hero.MainHero.Clan?.Name?.ToString() ?? "your house";
             LeaveHouseWordingFacts words = WordingFor(ruler);
@@ -83,7 +84,8 @@ namespace CalradiaRemembers.Verbs
                picked => Confirmed(ruler, picked?.FirstOrDefault()?.Identifier is LeaveHouseRoad r ? r : roads[0]),
                _ => Declined(ruler)), true);
 
-            return new ActionOutcome($"The choice of how {house} gives way for {ruler.Name} waits on your word.", false);
+            return new ActionOutcome($"The choice of how {house} gives way for {ruler.Name} waits on your word.", false)
+               .Showing(CrText.Of("{=CR_OUTCOME_TheChoiceOfHowGives}The choice of how {HOUSE} gives way for {RULER} waits on your word.", ("HOUSE", house), ("RULER", ruler.Name)));
          }
          catch (Exception ex)
          {

@@ -55,18 +55,21 @@ namespace CalradiaRemembers.Violence
             string name = null;
             action?.Parameters?.TryGetValue("target", out name);
             HeldSecret secret = SecretExposure.Named(held, name);
-            if (secret == null) return ActionOutcome.Refused("(You hold no such secret to tell.)");
+            if (secret == null) return ActionOutcome.Refused("(You hold no such secret to tell.)")
+               .Showing(CrText.Of("{=CR_OUTCOME_YouHoldNoSuchSecret}(You hold no such secret to tell.)"));
 
             if (!SecretExposure.PlayerSpokeOf(secret, ctx.ActionContext?.PlayerWordsThisConversation))
             {
                ModLog.Info($"[EXTORT] expose_secret refused: the player never named {secret.Subject.Name} in this conversation.");
 
-               return ActionOutcome.Refused($"(Nothing was said of {secret.Subject.Name} in this conversation; the secret stands.)");
+               return ActionOutcome.Refused($"(Nothing was said of {secret.Subject.Name} in this conversation; the secret stands.)")
+                  .Showing(CrText.Of("{=CR_OUTCOME_NothingWasSaidOfIn3}(Nothing was said of {SUBJECT} in this conversation; the secret stands.)", ("SUBJECT", secret.Subject.Name)));
             }
 
             SecretExposure.Expose(secret, listener);
 
-            return new ActionOutcome($"{listener.Name} has it from your own mouth: {secret.Words} It will not stay in this room.", false);
+            return new ActionOutcome($"{listener.Name} has it from your own mouth: {secret.Words} It will not stay in this room.", false)
+               .Showing(CrText.Of("{=CR_OUTCOME_HasItFromYourOwn}{LISTENER} has it from your own mouth: {WORDS} It will not stay in this room.", ("LISTENER", listener.Name), ("WORDS", secret.Words)));
          }
          catch (Exception ex)
          {

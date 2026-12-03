@@ -105,11 +105,13 @@ namespace CalradiaRemembers.Verbs
                 // Given for nothing, by one bound deeply enough to the player (3chmidt, 05/11/2026); else a price is owed.
                 bool given = PrisonerTradePolicy.AsksNothing(priceStr);
                 if (given && !PrisonerTradePolicy.MayGiveFreely(profile.ReputationWithPlayer))
-                    return ActionOutcome.Refused($"({npcHero.Name} will not part with {captive.Name} for nothing; a price must be agreed.)");
+                    return ActionOutcome.Refused($"({npcHero.Name} will not part with {captive.Name} for nothing; a price must be agreed.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_WillNotPartWithFor}({NAME} will not part with {CAPTIVE} for nothing; a price must be agreed.)", ("NAME", npcHero.Name), ("CAPTIVE", captive.Name)));
                 int price = given ? 0 : PrisonerTradePolicy.ClampPrice(proposed, BuyPrisonerVerb.RansomAnchor(captive));
 
                 if (Hero.MainHero.Gold < price)
-                    return ActionOutcome.Refused($"(You cannot pay the {price} denars {npcHero.Name} asks for {captive.Name}.)");
+                    return ActionOutcome.Refused($"(You cannot pay the {price} denars {npcHero.Name} asks for {captive.Name}.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_YouCannotPayTheDenars2}(You cannot pay the {PRICE} denars {NAME} asks for {CAPTIVE}.)", ("PRICE", price), ("NAME", npcHero.Name), ("CAPTIVE", captive.Name)));
 
                 // Every failable guard is resolved BEFORE any gold moves (valid captive, held by the clan,
                 // purse sufficient, source roster read), so the payment only ever leaves the player's purse
@@ -131,7 +133,8 @@ namespace CalradiaRemembers.Verbs
                     if (price > 0) GiveGoldAction.ApplyBetweenCharacters(npcHero, Hero.MainHero, price); // refund the failed purchase
                     ModLog.Error($"[ACTION] sell_prisoner transfer failed, payment refunded: {transferEx.GetType().Name}: {transferEx.Message}");
 
-                    return ActionOutcome.Refused($"({captive.Name} could not be delivered into your custody. Your {price} denars are returned.)");
+                    return ActionOutcome.Refused($"({captive.Name} could not be delivered into your custody. Your {price} denars are returned.)")
+                        .Showing(CrText.Of("{=CR_OUTCOME_CouldNotBeDeliveredInto}({CAPTIVE} could not be delivered into your custody. Your {PRICE} denars are returned.)", ("CAPTIVE", captive.Name), ("PRICE", price)));
                 }
 
                 // A purchase is a custody handoff, not a battle capture: TransferPrisonerAction raises no
@@ -149,10 +152,12 @@ namespace CalradiaRemembers.Verbs
                 ModLog.Info($"[ACTION] sell_prisoner: {npcHero.Name} {(given ? "gave" : "sold")} {captive.Name} to the player{(given ? " for nothing" : $" for {price} denars")}.");
                 BuyPrisonerVerb.RecordTrade(captive, npcHero);
 
-                if (given) return new ActionOutcome($"{npcHero.Name} gives {captive.Name} into your custody, asking nothing.", true);
+                if (given) return new ActionOutcome($"{npcHero.Name} gives {captive.Name} into your custody, asking nothing.", true)
+                    .Showing(CrText.Of("{=CR_OUTCOME_GivesIntoYourCustodyAsking}{NAME} gives {CAPTIVE} into your custody, asking nothing.", ("NAME", npcHero.Name), ("CAPTIVE", captive.Name)));
 
                 return new ActionOutcome($"You pay {price} denars{PrisonerTradePolicy.PriceDifferenceNote(proposed, price, false, "you")}, "
-                                         + $"and {captive.Name} is delivered into your custody.", true);
+                                         + $"and {captive.Name} is delivered into your custody.", true)
+                    .Showing(CrText.Of("{=CR_OUTCOME_YouPayDenarsAndIs}You pay {PRICE} denars{PRICE_DIFFERENCE_NOTE}, and {CAPTIVE} is delivered into your custody.", ("PRICE", price), ("PRICE_DIFFERENCE_NOTE", (PrisonerTradePolicy.PriceDifferenceNote(proposed, price, false, "you"))), ("CAPTIVE", captive.Name)));
             }
             catch (Exception ex)
             {
@@ -160,7 +165,8 @@ namespace CalradiaRemembers.Verbs
 
                 // A pre-payment failure moved nothing (gold only leaves the purse after every guard passes),
                 // so surface a refusal rather than vanish as a silent null.
-                return ActionOutcome.Refused("(The sale could not be completed. Nothing happened.)");
+                return ActionOutcome.Refused("(The sale could not be completed. Nothing happened.)")
+                    .Showing(CrText.Of("{=CR_OUTCOME_TheSaleCouldNotBe}(The sale could not be completed. Nothing happened.)"));
             }
         }
 
