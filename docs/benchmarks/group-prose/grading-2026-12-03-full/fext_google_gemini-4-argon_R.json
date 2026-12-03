@@ -1,0 +1,2111 @@
+{
+ "model": "google/gemini-4-argon",
+ "seconds": 290.0,
+ "usage": {
+  "prompt_tokens": 85604,
+  "completion_tokens": 16973,
+  "total_tokens": 102577,
+  "cost": 0.681876,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.681876,
+   "upstream_inference_prompt_cost": 0.342416,
+   "upstream_inference_completions_cost": 0.33946
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "grades": {
+  "A": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "What proof does Garreth have that Aimery is alive?"
+    },
+    {
+     "want": 7,
+     "question": "How will Ermengarde react to the blood-stained rag and the news of the fever?"
+    },
+    {
+     "want": 7,
+     "question": "Will the moving levies force Ermengarde to pay before her surgeon examines the rag?"
+    },
+    {
+     "want": 6,
+     "question": "Who is the rider at the gate asking for Hugo?"
+    },
+    {
+     "want": 5,
+     "question": "Why did Garreth think Yusra's 600 denar claim was against him rather than Hugo?"
+    },
+    {
+     "want": 5,
+     "question": "Will Hugo actually leave the room to check on the rider, or stay?"
+    },
+    {
+     "want": 4,
+     "question": "Why is Hugo still not back with the rider's news while they repeat the same stall?"
+    },
+    {
+     "want": 3,
+     "question": "Why did the prompt say Ermengarde is on the stair outside when she was already in the room?"
+    },
+    {
+     "want": 3,
+     "question": "Will anyone ever answer the rider at the gate?"
+    },
+    {
+     "want": 4,
+     "question": "What figure will Garreth accept now that Ermengarde admits she doesn't have 4000?"
+    }
+   ],
+   "stop_beat": 7,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 7,
+     "depth": 6,
+     "voice": 7,
+     "motive": 7,
+     "change": 6
+    },
+    "Hugo": {
+     "coherence": 6,
+     "depth": 4,
+     "voice": 5,
+     "motive": 5,
+     "change": 2
+    },
+    "Yusra": {
+     "coherence": 5,
+     "depth": 1,
+     "voice": 1,
+     "motive": 1,
+     "change": 1
+    }
+   },
+   "best_line": "Every hour you wait, the fever eats the proof you are holding.",
+   "main_flaw": "The scene gets stuck in a repetitive loop at the door waiting for a rider, and Beat 8 hallucinates Ermengarde entering from the stair when she is already inside: \"Ermengarde is heard on the stair outside, and her hand is on the door\".",
+   "coherence_faults": [
+    "In Beat 5, Garreth treats Hugo's 600 denar debt to Yusra as if Yusra were asking him for it: \"send word to Yusra that I am occupied with your son's life... She can have her six hundred from the same chest\"",
+    "In Beat 6, Ermengarde refers to herself as a woman hurrying at her own gate when instructing Hugo: \"take the stair at a walk and not a run; a woman who hurries at her own gate tells a stranger he is feared.\"",
+    "In Beat 8, Ermengarde is described as entering from the stair outside when she was already at the window inside the solar."
+   ]
+  },
+  "AA": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "How will Garreth respond to Ermengarde's demand for terms before Derthert's levies learn how near he is?"
+    },
+    {
+     "want": 7,
+     "question": "How will they bridge the gap between the castle's treasury and the 4000 denars?"
+    },
+    {
+     "want": 7,
+     "question": "Will Yusra agree to underwrite the remaining two thousand denars?"
+    },
+    {
+     "want": 8,
+     "question": "What does the damp packet sealed with Aimery's signet from Ostican actually say?"
+    },
+    {
+     "want": 6,
+     "question": "Why did the contents of Aimery's letter from Ostican go completely unmentioned?"
+    },
+    {
+     "want": 6,
+     "question": "How will Yusra secure her house's risk on the two thousand denars?"
+    },
+    {
+     "want": 5,
+     "question": "Will they finalize the letters of credit or keep fussing over the ledger clasp and ink?"
+    },
+    {
+     "want": 4,
+     "question": "Why are they stalling over eating barley bread while the ink never arrives?"
+    },
+    {
+     "want": 3,
+     "question": "Will the ink ever arrive so the scene can progress?"
+    },
+    {
+     "want": 4,
+     "question": "Did Aimery call Garreth by name when he cursed the surgeon?"
+    }
+   ],
+   "stop_beat": 8,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 6,
+     "depth": 6,
+     "voice": 7,
+     "motive": 7,
+     "change": 5
+    },
+    "Hugo": {
+     "coherence": 7,
+     "depth": 6,
+     "voice": 7,
+     "motive": 6,
+     "change": 3
+    },
+    "Yusra": {
+     "coherence": 6,
+     "depth": 5,
+     "voice": 6,
+     "motive": 5,
+     "change": 3
+    }
+   },
+   "best_line": "If the count's levies come, I'll still have my sword, but you'll have a corpse to bury.",
+   "main_flaw": "The second half of the scene stalls completely over waiting for ink and eating barley bread, while Yusra generously gives away 2000 denars in credit without asking for interest or security: \"My house will draw two thousand denars in letters, no more\".",
+   "coherence_faults": [
+    "In Beat 3, Ermengarde offers the coffer plus 2000 from Yusra's house to meet a 4000 ransom, implying the coffer holds 2000 denars when her secret states the treasury holds barely 1500.",
+    "In Beat 4, a packet from Ostican in Aimery's hand arrives even though Aimery is in Garreth's camp a mile down the road, and its contents are never explained."
+   ]
+  },
+  "B": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "How will Garreth prove he holds Aimery and justify the four thousand denars?"
+    },
+    {
+     "want": 6,
+     "question": "Did any of Aimery's escort die at the bridge, and how will Garreth introduce the fever?"
+    },
+    {
+     "want": 7,
+     "question": "What message does the rider from Count Derthert's camp bring?"
+    },
+    {
+     "want": 6,
+     "question": "Why did a second servant announce the exact same rider from Ostican?"
+    },
+    {
+     "want": 7,
+     "question": "How will Hugo react to Yusra bringing a tally to the solar door?"
+    },
+    {
+     "want": 5,
+     "question": "Will the rider ever actually enter the room after being summoned twice?"
+    },
+    {
+     "want": 4,
+     "question": "Why are they still waiting for the rider to enter three beats after bidding him enter?"
+    },
+    {
+     "want": 3,
+     "question": "Will anything happen besides waiting for the rider to walk through the door?"
+    },
+    {
+     "want": 4,
+     "question": "How will Hugo respond to Garreth's warning about the Count only offering condolences and a cart?"
+    },
+    {
+     "want": 4,
+     "question": "Will the scene end without the rider ever crossing the threshold?"
+    }
+   ],
+   "stop_beat": 7,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 8,
+     "depth": 6,
+     "voice": 7,
+     "motive": 6,
+     "change": 3
+    },
+    "Hugo": {
+     "coherence": 8,
+     "depth": 6,
+     "voice": 7,
+     "motive": 7,
+     "change": 3
+    },
+    "Yusra": {
+     "coherence": 7,
+     "depth": 5,
+     "voice": 6,
+     "motive": 6,
+     "change": 2
+    }
+   },
+   "best_line": "The count has never sent a cart to this castle without a man riding behind it to see it filled.",
+   "main_flaw": "The rider from Ostican is announced in Beat 3 and ordered brought in at Beat 4, yet the characters spend the remaining six beats staring at the doorway waiting for him: \"now you will make your silence plain to the rider when he comes through that door.\"",
+   "coherence_faults": []
+  },
+  "C": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "How will Garreth answer whether Aimery is unharmed or merely alive?"
+    },
+    {
+     "want": 7,
+     "question": "How bad is Aimery's fever, and can he ride?"
+    },
+    {
+     "want": 7,
+     "question": "What deadline will they set when Ermengarde tests Garreth's urgency?"
+    },
+    {
+     "want": 5,
+     "question": "Why did Ermengarde name the seventh day when Garreth said he wanted him ransomed tomorrow?"
+    },
+    {
+     "want": 4,
+     "question": "Why did Garreth agree to wait seven days when his prisoner is dying of a fever?"
+    },
+    {
+     "want": 5,
+     "question": "Who is the rider on the blowing horse in the yard below?"
+    },
+    {
+     "want": 5,
+     "question": "What word does Garreth's rider bring from the camp?"
+    },
+    {
+     "want": 5,
+     "question": "How will Garreth answer Yusra's question about who holds his debt?"
+    },
+    {
+     "want": 4,
+     "question": "Will the rider from the camp ever enter the solar?"
+    },
+    {
+     "want": 4,
+     "question": "Why did the scene end with the rider still at the gate?"
+    }
+   ],
+   "stop_beat": 5,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 5,
+     "depth": 6,
+     "voice": 7,
+     "motive": 5,
+     "change": 3
+    },
+    "Hugo": {
+     "coherence": 7,
+     "depth": 5,
+     "voice": 6,
+     "motive": 6,
+     "change": 2
+    },
+    "Yusra": {
+     "coherence": 7,
+     "depth": 5,
+     "voice": 6,
+     "motive": 6,
+     "change": 2
+    }
+   },
+   "best_line": "A mother pays differently for a son who can stand beside her next winter than for one who cannot stand at all.",
+   "main_flaw": "Garreth completely abandons his urgent deadline for a dying prisoner and inexplicably agrees to wait a full week: \"Then the seventh day at noon it shall be\".",
+   "coherence_faults": [
+    "In Beat 4 and 5, Ermengarde proposes ransoming Aimery on \"The seventh day from this one, at noon\" and promised \"four thousand\", and Garreth agrees, contradicting both her 1500 denar treasury limit (a flat false promise of 4000 in silver) and his urgent need to offload a dying prisoner before Derthert's levies arrive."
+   ]
+  },
+  "D": {
+   "beats": [
+    {
+     "want": 5,
+     "question": "What is Yusra's 'mutually beneficial' proposal to structure the ransom?"
+    },
+    {
+     "want": 5,
+     "question": "How will Yusra explain her hint to Ermengarde?"
+    },
+    {
+     "want": 4,
+     "question": "Why did Yusra just blurt out her secret about Hugo's offer from the Count with zero pressure?"
+    },
+    {
+     "want": 3,
+     "question": "Why are they talking in stiff, repetitive paragraphs about the Count's favor?"
+    },
+    {
+     "want": 2,
+     "question": "Why did Ermengarde ask Yusra the exact same question three times in a row?"
+    },
+    {
+     "want": 2,
+     "question": "Will they ever stop lecturing each other in melodramatic clichés?"
+    },
+    {
+     "want": 2,
+     "question": "Why did Ermengarde and Hugo both walk out of the room leaving Garreth and Yusra behind?"
+    },
+    {
+     "want": 2,
+     "question": "What will Garreth and Yusra do alone in the solar?"
+    },
+    {
+     "want": 1,
+     "question": "Why did the scene cut to Hugo in the corridor and Ermengarde's bedchamber while Garreth is still in the solar?"
+    },
+    {
+     "want": 1,
+     "question": "None."
+    }
+   ],
+   "stop_beat": 3,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 4,
+     "depth": 2,
+     "voice": 2,
+     "motive": 3,
+     "change": 4
+    },
+    "Hugo": {
+     "coherence": 4,
+     "depth": 2,
+     "voice": 2,
+     "motive": 3,
+     "change": 4
+    },
+    "Yusra": {
+     "coherence": 2,
+     "depth": 2,
+     "voice": 2,
+     "motive": 2,
+     "change": 1
+    }
+   },
+   "best_line": "Ask your moneylender what a fever costs, my lady.",
+   "main_flaw": "The prose is bloated with repetitive, soap-opera clichés, and in Beat 9 the scene splits locations to follow Hugo into Ermengarde's chambers while Garreth is still talking in the solar: \"With a steadying breath, he pushes the door open and steps inside. Ermengarde stands by the window\".",
+   "coherence_faults": [
+    "In Beat 3 and 6, Yusra gives away her secret about the steward's letter to Hugo with no pressure at all, and nonsensically claims she can \"broker that offer as surety, to buy time for Aimery's recovery.\"",
+    "In Beat 7, Ermengarde promises \"I will meet your price, Captain, but it will be with my own coin\", and Hugo says he will strip the treasury \"to make the sum whole\", violating the secret that the treasury holds barely 1500 denars.",
+    "In Beats 7-10, Ermengarde and Hugo leave the solar and have a scene in her chambers while Garreth speaks in the solar."
+   ]
+  },
+  "E": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "How will Garreth respond to the demand for a token from Aimery's hand?"
+    },
+    {
+     "want": 6,
+     "question": "How will Ermengarde react to Yusra pointing out the castle's austerity?"
+    },
+    {
+     "want": 5,
+     "question": "Is Garreth really leaving the scene at Beat 3 to come back tomorrow at noon?"
+    },
+    {
+     "want": 5,
+     "question": "Will Garreth actually walk out the door in Beat 4?"
+    },
+    {
+     "want": 3,
+     "question": "Now that Garreth has left the room and Hugo has shut the door, how can the scene continue?"
+    },
+    {
+     "want": 2,
+     "question": "Why is Garreth shouting back through a closed oak door from the passage?"
+    },
+    {
+     "want": 2,
+     "question": "Why is Garreth still shouting through the closed door from further down the passage?"
+    },
+    {
+     "want": 1,
+     "question": "How many more beats will Garreth whisper under a closed door from down the hall?"
+    },
+    {
+     "want": 1,
+     "question": "None."
+    },
+    {
+     "want": 1,
+     "question": "None."
+    }
+   ],
+   "stop_beat": 5,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 7,
+     "depth": 5,
+     "voice": 5,
+     "motive": 5,
+     "change": 4
+    },
+    "Hugo": {
+     "coherence": 7,
+     "depth": 5,
+     "voice": 5,
+     "motive": 6,
+     "change": 4
+    },
+    "Yusra": {
+     "coherence": 6,
+     "depth": 5,
+     "voice": 5,
+     "motive": 6,
+     "change": 3
+    }
+   },
+   "best_line": "If the letter is short, blame the fever, not the son.",
+   "main_flaw": "Garreth exits the room and closes the door at Beat 5, then spends the remaining five beats shouting his lines back through the shut door from further and further down the corridor: \"From the far end of the passage, Garreth's voice returns a last time\".",
+   "coherence_faults": [
+    "Garreth leaves the room at Beat 5 and continues conversing with the room through a shut heavy oak door from the far end of the passage for five beats."
+   ]
+  },
+  "F": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "How will Garreth answer Ermengarde's demand for proof and a guarantee?"
+    },
+    {
+     "want": 7,
+     "question": "Will Garreth give Hugo the roster of his men?"
+    },
+    {
+     "want": 7,
+     "question": "How will Hugo and Yusra shape the ransom bond?"
+    },
+    {
+     "want": 7,
+     "question": "How will Derthert's levies at Ostican affect the bond terms?"
+    },
+    {
+     "want": 8,
+     "question": "How will Hugo and Ermengarde react to Yusra demanding her 600 denars as a condition of witnessing the bond?"
+    },
+    {
+     "want": 8,
+     "question": "Will Yusra accept Ermengarde's offer to pay the 600 from her own chest and strike the marginal clause?"
+    },
+    {
+     "want": 7,
+     "question": "How will Ermengarde raise the 4000 denars once she pays 600 to Yusra from a 1500-denar chest?"
+    },
+    {
+     "want": 8,
+     "question": "Will Yusra agree to advance the 4000 denars in Aserai weight?"
+    },
+    {
+     "want": 9,
+     "question": "Will Ermengarde actually pledge the reversion of Castle Varnovapol and Aimery's wardship to Yusra's house?"
+    },
+    {
+     "want": 8,
+     "question": "Will the rider get through with the undertaking and the boy survive until noon?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 9
+    },
+    "Hugo": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    },
+    "Yusra": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 9,
+     "change": 8
+    }
+   },
+   "best_line": "Write them as your house will honour them, not as mine will survive them.",
+   "main_flaw": "Beat 5 has a truncated event prompt, and the dialogue occasionally leans into overly dense legalistic repetition as clauses are read and struck multiple times: \"the marginal clause lies black and broken across the page\".",
+   "coherence_faults": []
+  },
+  "G": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "How will Ermengarde react to the news of Aimery's fever?"
+    },
+    {
+     "want": 6,
+     "question": "Will Garreth agree to wait for Ermengarde's physician to ride to the camp?"
+    },
+    {
+     "want": 7,
+     "question": "What will happen when Hugo offers to escort the physician to Garreth's camp?"
+    },
+    {
+     "want": 8,
+     "question": "How will Ermengarde react to learning Hugo and Garreth rode together three years ago?"
+    },
+    {
+     "want": 8,
+     "question": "What will Garreth reveal about Hugo's past pay and loyalty?"
+    },
+    {
+     "want": 8,
+     "question": "What did Garreth mean by 'some who wore a chain'?"
+    },
+    {
+     "want": 7,
+     "question": "Why did Garreth accuse Hugo of riding in the rearguard when the bridge was taken five days ago?"
+    },
+    {
+     "want": 7,
+     "question": "How will the arrival of Derthert's riders change the bargaining?"
+    },
+    {
+     "want": 7,
+     "question": "How will Ermengarde react when Hugo confesses the steward's letter?"
+    },
+    {
+     "want": 7,
+     "question": "Are Derthert's riders really at the gate by nightfall?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 8,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 8
+    },
+    "Hugo": {
+     "coherence": 7,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 8
+    },
+    "Yusra": {
+     "coherence": 5,
+     "depth": 1,
+     "voice": 1,
+     "motive": 1,
+     "change": 1
+    }
+   },
+   "best_line": "The fourth thousand is yours to collect from Hugo or from Derthert, whichever you think will pay for silence they no longer need to buy.",
+   "main_flaw": "Yusra is completely absent after the opening stage direction, never speaking or reacting once, while Garreth invents Hugo being present at Ostican bridge and knowing about the steward's burned letter: \"Garreth knows what that silence is worth to Derthert now\".",
+   "coherence_faults": [
+    "In Beat 7 and 9, Garreth implies Hugo was in the rearguard when Aimery was taken at Ostican bridge and somehow knows about the steward's burned letter, neither of which is in the brief."
+   ]
+  },
+  "H": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "Will Garreth accept eastern wood instead of coin?"
+    },
+    {
+     "want": 6,
+     "question": "What is in the sealed dispatch from Ostican?"
+    },
+    {
+     "want": 6,
+     "question": "What does Derthert's dispatch actually say?"
+    },
+    {
+     "want": 6,
+     "question": "Why hasn't Ermengarde read the dispatch yet after breaking the seal?"
+    },
+    {
+     "want": 6,
+     "question": "Will Garreth take the pledge of the eastern forest that Derthert wants?"
+    },
+    {
+     "want": 4,
+     "question": "Why did Yusra just claim the castle chest holds 3,873 denars when the brief says it holds barely 1,500?"
+    },
+    {
+     "want": 4,
+     "question": "Why is Hugo offering Garreth the 600 denars he owes Yusra if Garreth rides out to meet the lanterns?"
+    },
+    {
+     "want": 4,
+     "question": "Why is Hugo telling Garreth to open the castle chest himself?"
+    },
+    {
+     "want": 4,
+     "question": "Why does Ermengarde now say 4000 is more than Varnovapol can spare after Yusra said 3873 is in the chest?"
+    },
+    {
+     "want": 5,
+     "question": "Will Garreth stay for the lanterns or leave Aimery to die?"
+    }
+   ],
+   "stop_beat": 6,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 5,
+     "depth": 5,
+     "voice": 6,
+     "motive": 5,
+     "change": 3
+    },
+    "Hugo": {
+     "coherence": 4,
+     "depth": 5,
+     "voice": 5,
+     "motive": 4,
+     "change": 3
+    },
+    "Yusra": {
+     "coherence": 3,
+     "depth": 4,
+     "voice": 5,
+     "motive": 4,
+     "change": 2
+    }
+   },
+   "best_line": "When your son is cold, you can bury him with the forest.",
+   "main_flaw": "In Beat 6, Yusra tells a flat falsehood against the world facts by claiming the chest holds \"Three thousand eight hundred and seventy-three denars\" when the treasury holds barely 1500.",
+   "coherence_faults": [
+    "In Beat 6, Yusra states the locked chest contains \"Three thousand eight hundred and seventy-three denars\", directly violating the secret that the treasury holds barely 1500 denars.",
+    "In Beat 7, Hugo offers to give Garreth the 600 denars he owes Yusra's house in hand tonight."
+   ]
+  },
+  "I": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "How will Garreth respond to Ermengarde's demand for proof and her question about his asking price?"
+    },
+    {
+     "want": 8,
+     "question": "How will Garreth answer Ermengarde's sharp question about the fever and the surgeon?"
+    },
+    {
+     "want": 8,
+     "question": "Why did Ermengarde ask when the surgeon last took his fee when Garreth only thought that in narration?"
+    },
+    {
+     "want": 8,
+     "question": "How will Garreth answer Yusra's challenge about whether the surgeon has been paid?"
+    },
+    {
+     "want": 8,
+     "question": "What is in the sealed letter from the unnamed rider from Ostican?"
+    },
+    {
+     "want": 8,
+     "question": "Whose horses are in the gateyard below, and how will they settle the ransom now that Derthert has closed the roads?"
+    },
+    {
+     "want": 8,
+     "question": "Why did Hugo bring up his 600-denar debt to Yusra unprompted, and will Garreth admit the surgeon isn't paid?"
+    },
+    {
+     "want": 8,
+     "question": "Will Garreth accept Yusra's offer of 2,500 denars with 300 paid to the surgeon?"
+    },
+    {
+     "want": 7,
+     "question": "Why did the prompt say Hugo is crossing the yard below when he hasn't left the room, and where did Ermengarde get a 4,000-denar purse?"
+    },
+    {
+     "want": 7,
+     "question": "What else did the rider from Ostican carry?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 6,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    },
+    "Hugo": {
+     "coherence": 7,
+     "depth": 7,
+     "voice": 8,
+     "motive": 6,
+     "change": 4
+    },
+    "Yusra": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 8,
+     "motive": 8,
+     "change": 5
+    }
+   },
+   "best_line": "The surgeon has not been paid, because a surgeon who has done all he can stops asking, and I have not had the silver to press on him since Ostican bridge.",
+   "main_flaw": "Ermengarde reads Garreth's mind in Beat 3 about his surgeon's unpaid fee, and in Beat 9 she suddenly treats Yusra's small purse on the table as containing the full \"Four thousand\" denars in coin.",
+   "coherence_faults": [
+    "In Beat 3, Garreth's internal narration states \"He does not say how long that light has been failing, or that the surgeon has stopped taking his fees\", and Ermengarde immediately asks \"when did your surgeon last take his fee from you?\"",
+    "In Beat 9, an event says Hugo crosses the yard below the window, though Hugo never left the solar.",
+    "In Beat 9 and 10, Ermengarde lifts the small purse Yusra put on the table and promises \"Four thousand, then... the coin leaves this table when my servant comes back\", contradicting the 1500 treasury limit and Yusra's 2500 offer in letters of credit."
+   ]
+  },
+  "J": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "How will Garreth answer Ermengarde's question about the price of his honour?"
+    },
+    {
+     "want": 6,
+     "question": "How will Garreth press the urgency of the ransom?"
+    },
+    {
+     "want": 6,
+     "question": "What will Garreth say about the physician tending Aimery?"
+    },
+    {
+     "want": 6,
+     "question": "Who is the rider approaching the gate bearing no standard?"
+    },
+    {
+     "want": 7,
+     "question": "Why did Hugo try to keep Count Derthert's sealed parchment out of Ermengarde's reach?"
+    },
+    {
+     "want": 7,
+     "question": "What does Count Derthert's letter say now that Ermengarde has broken the seal?"
+    },
+    {
+     "want": 5,
+     "question": "Why didn't Ermengarde say what was in the letter after breaking the seal?"
+    },
+    {
+     "want": 5,
+     "question": "Why did Yusra suddenly walk in and bring up Hugo's 600-denar dowry debt before hearing Derthert's letter?"
+    },
+    {
+     "want": 4,
+     "question": "Why is the scene ignoring both the ransom and the open letter from Derthert?"
+    },
+    {
+     "want": 4,
+     "question": "Why did the scene end with Hugo counting out 300 denars from his belt pouch to Yusra while Aimery's ransom is completely unresolved?"
+    }
+   ],
+   "stop_beat": 9,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 7,
+     "depth": 6,
+     "voice": 6,
+     "motive": 5,
+     "change": 3
+    },
+    "Hugo": {
+     "coherence": 6,
+     "depth": 5,
+     "voice": 6,
+     "motive": 5,
+     "change": 4
+    },
+    "Yusra": {
+     "coherence": 6,
+     "depth": 4,
+     "voice": 5,
+     "motive": 4,
+     "change": 2
+    }
+   },
+   "best_line": "Honour doesn't feed forty men through a lean winter, my lady.",
+   "main_flaw": "Ermengarde breaks the seal on Derthert's letter in Beat 6 and then never reveals what it says, while the ending derails into Hugo pulling 300 denars out of his belt pouch for Yusra: \"He counts out three hundred denars, the coins clinking softly\".",
+   "coherence_faults": [
+    "In Beat 10, Hugo owes Yusra 600 denars as a secret debt he hasn't paid in a year, yet casually pulls 300 denars in coin out of his belt pouch."
+   ]
+  },
+  "K": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "What proof did Garreth bring, and how will he justify the 4000 denar price?"
+    },
+    {
+     "want": 7,
+     "question": "What terms will Garreth accept to bring Aimery inside the walls before nightfall?"
+    },
+    {
+     "want": 8,
+     "question": "Will Garreth accept 1500 in coin, 500 in silver plate, and a bond sealed once Aimery is at the gate?"
+    },
+    {
+     "want": 7,
+     "question": "How will the weighing of the plate and the delivery of Aimery be coordinated?"
+    },
+    {
+     "want": 6,
+     "question": "Will Yusra agree to oversee the scales in the hall?"
+    },
+    {
+     "want": 5,
+     "question": "Why did Hugo say Garreth cannot reach the gatehouse while his horse and rider are in the courtyard?"
+    },
+    {
+     "want": 5,
+     "question": "Will Garreth finally order his rider to fetch the boy?"
+    },
+    {
+     "want": 5,
+     "question": "What standard of weight will Yusra set against the hall plate?"
+    },
+    {
+     "want": 5,
+     "question": "How will Hugo react to Yusra mentioning his 600-denar dowry debt?"
+    },
+    {
+     "want": 5,
+     "question": "Will they finally go down to weigh the silver?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 9,
+     "depth": 6,
+     "voice": 7,
+     "motive": 8,
+     "change": 6
+    },
+    "Hugo": {
+     "coherence": 8,
+     "depth": 6,
+     "voice": 7,
+     "motive": 7,
+     "change": 4
+    },
+    "Yusra": {
+     "coherence": 8,
+     "depth": 6,
+     "voice": 7,
+     "motive": 7,
+     "change": 3
+    }
+   },
+   "best_line": "Worn lead always favors the buyer, Sir Hugo, and a slow test against every piece in your treasury will eat the hour while the Captain's litter is already on the road.",
+   "main_flaw": "Because the main ransom bargain is struck by Beat 4, the last six beats spend all their energy on the minutiae of bronze scale-pans, draughts, and worn lead weights: \"the steward will have to set them piece by piece against your Pravend mark\".",
+   "coherence_faults": []
+  },
+  "L": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "How will Garreth prove Aimery breathes?"
+    },
+    {
+     "want": 8,
+     "question": "How will Garreth react to Ermengarde admitting she doesn't have four thousand and suggesting he has an employer?"
+    },
+    {
+     "want": 8,
+     "question": "What does the Count's rider at the gate want, and who gave Garreth the 4000 figure?"
+    },
+    {
+     "want": 7,
+     "question": "Why is Hugo barring the gate against the Count's rider when he just said he'd bring him up?"
+    },
+    {
+     "want": 6,
+     "question": "How will Ermengarde respond to Yusra's lamp appearing in the gallery?"
+    },
+    {
+     "want": 6,
+     "question": "Why is Hugo still speaking from the stair in Beat 6 saying 'let me take the gate myself' when he already left for the gate in Beat 3?"
+    },
+    {
+     "want": 5,
+     "question": "Why did Garreth ignore the servant's announcement about Yusra and talk about the physician's fee instead?"
+    },
+    {
+     "want": 5,
+     "question": "How will the low granary accounts affect the negotiation?"
+    },
+    {
+     "want": 4,
+     "question": "Why did Garreth answer Ermengarde's question as if the Pravend carts are late when she only asked if they were expected?"
+    },
+    {
+     "want": 4,
+     "question": "Why is Ermengarde accusing Garreth of having an employer inside her house when the brief says he is a free company captain acting for himself?"
+    }
+   ],
+   "stop_beat": 9,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 6,
+     "depth": 7,
+     "voice": 8,
+     "motive": 6,
+     "change": 5
+    },
+    "Hugo": {
+     "coherence": 6,
+     "depth": 6,
+     "voice": 6,
+     "motive": 6,
+     "change": 2
+    },
+    "Yusra": {
+     "coherence": 5,
+     "depth": 1,
+     "voice": 1,
+     "motive": 2,
+     "change": 1
+    }
+   },
+   "best_line": "Ask yourself what your employers will do with a dead boy and an empty purse, captain, and tell me which of those they would rather have.",
+   "main_flaw": "Yusra never speaks a single line, Hugo gets stuck on the stairs repeating his exit to the gate from Beat 3 to Beat 6, and the plot derails into a false conspiracy about Garreth having secret employers who know about late grain carts: \"You know the Pravend carts are late\".",
+   "coherence_faults": [
+    "In Beat 3, Garreth claims \"Four thousand is the figure I was given, not one I chose in the mud at Ostican bridge\", inventing an outside employer not in his sheet.",
+    "In Beats 3-6, Hugo leaves for the gate in Beat 3, is heard on the stair in Beat 4, is still standing on the stair in Beat 5, and in Beat 6 asks \"let me take the gate myself\" as if he had never left.",
+    "In Beat 9, Ermengarde asks \"whether the grain carts from Pravend are still expected before the frost\", Garreth says \"If the carts from Pravend are late\", and Ermengarde accuses him: \"You know the Pravend carts are late. Nobody outside this castle's walls and its steward's ledger knows that\"."
+   ]
+  },
+  "M": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "What proof does Garreth carry that Aimery lives?"
+    },
+    {
+     "want": 7,
+     "question": "What hour will Garreth name for the exchange?"
+    },
+    {
+     "want": 7,
+     "question": "Why is a rider from Count Derthert's levy demanding word about ransom terms for Aimery?"
+    },
+    {
+     "want": 6,
+     "question": "Who are the riders admitted through the gate, and what terms do they carry?"
+    },
+    {
+     "want": 5,
+     "question": "Will the Count's rider enter the solar now?"
+    },
+    {
+     "want": 4,
+     "question": "Why did two servants enter in a row with wine and porridge while the Count's man still hasn't climbed the stair?"
+    },
+    {
+     "want": 4,
+     "question": "Why is Ermengarde looking at 'Hugo's descending back' in Beat 7 when Hugo already descended the stairs in Beat 3?"
+    },
+    {
+     "want": 4,
+     "question": "Why is the Count's man still 'already on the stair' five beats after being admitted?"
+    },
+    {
+     "want": 3,
+     "question": "Will the rider ever reach the top of the stairs?"
+    },
+    {
+     "want": 3,
+     "question": "Why did the scene end with the boots still on the stair and nothing resolved?"
+    }
+   ],
+   "stop_beat": 6,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 7,
+     "depth": 4,
+     "voice": 5,
+     "motive": 5,
+     "change": 2
+    },
+    "Hugo": {
+     "coherence": 6,
+     "depth": 3,
+     "voice": 4,
+     "motive": 4,
+     "change": 1
+    },
+    "Yusra": {
+     "coherence": 6,
+     "depth": 3,
+     "voice": 4,
+     "motive": 4,
+     "change": 1
+    }
+   },
+   "best_line": "The fever he took in my camp has not made him cheaper, my lady. It has made the days fewer.",
+   "main_flaw": "Hugo leaves to fetch the Count's rider in Beat 3, and the characters spend the next seven beats standing around waiting for him to climb the stairs: \"shifts her gaze from the stair to Hugo's descending back\".",
+   "coherence_faults": [
+    "Hugo descends the stairs in Beat 3 to fetch the rider, yet in Beat 7 Ermengarde \"shifts her gaze from the stair to Hugo's descending back\"."
+   ]
+  },
+  "N": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "How will Garreth prove Aimery lives and that he can release him?"
+    },
+    {
+     "want": 7,
+     "question": "What is in Aimery's letter, and how will Ermengarde raise the silver?"
+    },
+    {
+     "want": 7,
+     "question": "What terms will Yusra ask to lend the remainder of the ransom?"
+    },
+    {
+     "want": 7,
+     "question": "Why is Ermengarde challenging whether Garreth can open his own camp's cell after Hugo reveals the 1500 denars?"
+    },
+    {
+     "want": 7,
+     "question": "Will Garreth accept Ermengarde, Hugo, and Yusra riding to his camp to pay only after Aimery is in the yard?"
+    },
+    {
+     "want": 6,
+     "question": "Why does Ermengarde say the gap between 1500 and 4000 is 3000 denars?"
+    },
+    {
+     "want": 5,
+     "question": "What does Yusra mean by 'Garreth's obligation to Varnovapol, rewritten as credit to Qasira'?"
+    },
+    {
+     "want": 4,
+     "question": "Why is Ermengarde still demanding to know 'how a man walks through his own camp and opens a cell' when Garreth already answered that in Beat 5?"
+    },
+    {
+     "want": 4,
+     "question": "Why is the narration treating 'A surgeon's tent. Not a cell' as a profound revelation when Garreth already told her about the fever in Beat 3?"
+    },
+    {
+     "want": 4,
+     "question": "Will they finish dictating the instrument?"
+    }
+   ],
+   "stop_beat": 8,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 6,
+     "depth": 6,
+     "voice": 6,
+     "motive": 6,
+     "change": 5
+    },
+    "Hugo": {
+     "coherence": 7,
+     "depth": 5,
+     "voice": 6,
+     "motive": 6,
+     "change": 3
+    },
+    "Yusra": {
+     "coherence": 6,
+     "depth": 5,
+     "voice": 5,
+     "motive": 5,
+     "change": 3
+    }
+   },
+   "best_line": "Varnovapol does not refuse. Varnovapol asks what it buys before it names the coin.",
+   "main_flaw": "The scene cannot do basic arithmetic--repeatedly stating that 1500 plus 3000 equals the 4000 ransom--and fixates on a nonsensical question about \"how a man walks through his own camp and opens a cell\".",
+   "coherence_faults": [
+    "In Beats 6, 7, and 8, the characters and narrator state that \"the gap between fifteen hundred and four thousand is three thousand denars\" and that \"The sum is met... Fifteen hundred in the chest, three thousand from my guest.\"",
+    "The narration uses repetitive stylistic tics across multiple characters ('She does not look at Hugo. She does not need to.', 'She pauses, and the pause is not hesitation')."
+   ]
+  },
+  "O": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "How will Garreth prove he took Aimery?"
+    },
+    {
+     "want": 6,
+     "question": "Will Garreth accept goods or service instead of coin?"
+    },
+    {
+     "want": 6,
+     "question": "What revenue and terms will Yusra demand to advance the four thousand?"
+    },
+    {
+     "want": 6,
+     "question": "How will Ermengarde respond to Yusra's offer of 8% on the market customs revenue?"
+    },
+    {
+     "want": 6,
+     "question": "How will the messenger from Ostican affect the deal?"
+    },
+    {
+     "want": 4,
+     "question": "Why did Garreth suddenly pull a pre-written draft of Yusra's exact 6-month, 8% market revenue terms from his belt, and why is Ermengarde's paragraph duplicated word-for-word?"
+    },
+    {
+     "want": 4,
+     "question": "Why did the event say Hugo's dowry debt comes up when nobody in the beat mentions it at all?"
+    },
+    {
+     "want": 3,
+     "question": "Why is Ermengarde talking to Garreth as if he were the messenger from Ostican?"
+    },
+    {
+     "want": 3,
+     "question": "Why is Ermengarde still asking Garreth to deliver the Count's demands?"
+    },
+    {
+     "want": 3,
+     "question": "None."
+    }
+   ],
+   "stop_beat": 6,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 4,
+     "depth": 4,
+     "voice": 5,
+     "motive": 5,
+     "change": 3
+    },
+    "Hugo": {
+     "coherence": 5,
+     "depth": 1,
+     "voice": 1,
+     "motive": 1,
+     "change": 1
+    },
+    "Yusra": {
+     "coherence": 6,
+     "depth": 4,
+     "voice": 5,
+     "motive": 5,
+     "change": 3
+    }
+   },
+   "best_line": "A fever does not wait on ledgers.",
+   "main_flaw": "In Beat 6, Garreth magically pulls a folded draft from his belt containing the exact loan terms Yusra and Ermengarde just invented in Beat 4, and Ermengarde's response is pasted twice in a row: \"Ermengarde leaves the draft in his hand and studies the half-open page\".",
+   "coherence_faults": [
+    "In Beat 6, Garreth pulls a folded draft from his belt that already has Yusra's \"The revenue, the six months, the eight in the hundred\" written on it.",
+    "In Beat 6, Ermengarde's entire action and dialogue paragraph is duplicated verbatim.",
+    "Hugo never speaks a single word in the entire scene.",
+    "In Beats 8 and 9, Ermengarde addresses Garreth as if he were the messenger from Ostican."
+   ]
+  },
+  "P": {
+   "beats": [
+    {
+     "want": 2,
+     "question": "Did the model fail on Beat 1?"
+    },
+    {
+     "want": 5,
+     "question": "How will Garreth answer Hugo's questions about the fever?"
+    },
+    {
+     "want": 5,
+     "question": "What is the surgeon's name and how will Garreth prove the boy is cared for?"
+    },
+    {
+     "want": 5,
+     "question": "How will Yusra respond when Ermengarde turns to her?"
+    },
+    {
+     "want": 5,
+     "question": "Will Yusra offer credit for the ransom?"
+    },
+    {
+     "want": 5,
+     "question": "How will Garreth answer Yusra's question about whose writ he holds Aimery under?"
+    },
+    {
+     "want": 5,
+     "question": "Will Yusra agree to stand as guarantor on the bond?"
+    },
+    {
+     "want": 4,
+     "question": "Why are raw stage direction tags like 'to Garreth to Ermengarde to everyone' appearing in the text?"
+    },
+    {
+     "want": 3,
+     "question": "Why is Ermengarde calling Yusra 'Ms. Yusra' in a medieval setting?"
+    },
+    {
+     "want": 3,
+     "question": "None."
+    }
+   ],
+   "stop_beat": 1,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 5,
+     "depth": 4,
+     "voice": 4,
+     "motive": 5,
+     "change": 4
+    },
+    "Hugo": {
+     "coherence": 6,
+     "depth": 5,
+     "voice": 5,
+     "motive": 5,
+     "change": 3
+    },
+    "Yusra": {
+     "coherence": 6,
+     "depth": 5,
+     "voice": 5,
+     "motive": 5,
+     "change": 4
+    }
+   },
+   "best_line": "Three days is what I sell, castellan. The cure is in the price.",
+   "main_flaw": "Beat 1 is a literal API error message, raw prompt tags leak into Beats 7-10, and Ermengarde addresses Yusra with the modern honorific \"Ms. Yusra\".",
+   "coherence_faults": [
+    "Beat 1 contains only: \"(both models failed: Error while copying content to a stream. / An error occurred while sending the request.)\"",
+    "In Beat 9, Ermengarde twice uses the modern title \"Ms. Yusra\".",
+    "Beats 7, 8, 9, and 10 leak raw targeting prefixes such as \"to Garreth to Ermengarde to everyone\" and \"to Yusra to everyone to Yusra\"."
+   ]
+  },
+  "Q": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "How will Garreth prove Aimery is alive?"
+    },
+    {
+     "want": 8,
+     "question": "How will Garreth answer Hugo's suspicion that someone else gave him Aimery's childhood memories?"
+    },
+    {
+     "want": 7,
+     "question": "Why did Ermengarde reject Yusra's ledger when her own treasury only holds 1500 denars?"
+    },
+    {
+     "want": 7,
+     "question": "What errand does the rider from Ostican bring?"
+    },
+    {
+     "want": 6,
+     "question": "What will the rider from Ostican say now that Ermengarde says 'Let him in'?"
+    },
+    {
+     "want": 5,
+     "question": "Why did the door swing inward in Beat 6 for the rider, but the rider still hasn't spoken?"
+    },
+    {
+     "want": 4,
+     "question": "Why did a servant come up in Beat 7 to announce the rider from Ostican when he was already announced in Beat 4 and let in at Beat 6?"
+    },
+    {
+     "want": 3,
+     "question": "Why did a guard knock in Beat 8 to report the exact same rider at the gate for a third time?"
+    },
+    {
+     "want": 3,
+     "question": "Why is Ermengarde convinced Garreth works for a secret paymaster when he doesn't?"
+    },
+    {
+     "want": 3,
+     "question": "None."
+    }
+   ],
+   "stop_beat": 7,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 6,
+     "depth": 6,
+     "voice": 7,
+     "motive": 5,
+     "change": 2
+    },
+    "Hugo": {
+     "coherence": 7,
+     "depth": 5,
+     "voice": 7,
+     "motive": 6,
+     "change": 2
+    },
+    "Yusra": {
+     "coherence": 7,
+     "depth": 6,
+     "voice": 7,
+     "motive": 6,
+     "change": 2
+    }
+   },
+   "best_line": "Guest-right is a coin that spends well and weighs nothing in the hand, my lady, and I will take it at that.",
+   "main_flaw": "The same rider from Ostican is announced at the gate in Beat 4, let into the room in Beat 6, announced at the gate again in Beat 7, and announced at the gate a third time in Beat 8: \"A guard knocks to report a rider at the gate\".",
+   "coherence_faults": [
+    "In Beats 4, 5, 6, 7, and 8, the rider from Ostican is announced in Beat 4, ordered let in at Beat 5, the door swings open for him in Beat 6, and then Beat 7 and Beat 8 both re-announce a rider from Ostican arriving at the gate."
+   ]
+  },
+  "R": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "How will Garreth prove Aimery is alive?"
+    },
+    {
+     "want": 7,
+     "question": "Will Garreth agree to send a man back by nightfall with a lock of hair and a secret word?"
+    },
+    {
+     "want": 8,
+     "question": "Why did the rider from Count Derthert's camp ask for Hugo by name, and what is in the message?"
+    },
+    {
+     "want": 8,
+     "question": "How will Ermengarde react to Yusra pointing out that Derthert's people came to Hugo by name?"
+    },
+    {
+     "want": 8,
+     "question": "Will Hugo hand over the sealed letter to Ermengarde?"
+    },
+    {
+     "want": 9,
+     "question": "How will Hugo respond now that Ermengarde has read the letter, revealed the 1500 denar limit, and demanded he speak in front of the room?"
+    },
+    {
+     "want": 9,
+     "question": "Will Hugo confess the steward's offer when Ermengarde orders 'The rest, Hugo. Now'?"
+    },
+    {
+     "want": 8,
+     "question": "Will Hugo reveal the rest of the secret or deflect with the grain stores?"
+    },
+    {
+     "want": 9,
+     "question": "What will happen when Ermengarde intercepts Hugo at the door with the ledger?"
+    },
+    {
+     "want": 9,
+     "question": "How will this fracture between Ermengarde and Hugo resolve?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 9,
+     "depth": 9,
+     "voice": 9,
+     "motive": 9,
+     "change": 9
+    },
+    "Hugo": {
+     "coherence": 9,
+     "depth": 9,
+     "voice": 9,
+     "motive": 9,
+     "change": 8
+    },
+    "Yusra": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 5
+    }
+   },
+   "best_line": "Tonight you are my castellan or you are nothing, and the difference is the weight of that book in your hand.",
+   "main_flaw": "The ransom logistics with Garreth remain deferred until dawn while the domestic fracture between Ermengarde and Hugo takes over the climax: \"the ring stays where it lies until dawn, and so do you.\"",
+   "coherence_faults": []
+  },
+  "S": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "What terms will Garreth set for the payment and timing?"
+    },
+    {
+     "want": 7,
+     "question": "Will Garreth agree to bring Aimery to the ditch before the third bell after dawn?"
+    },
+    {
+     "want": 7,
+     "question": "How will Ermengarde handle Hugo's probing about Garreth's company size?"
+    },
+    {
+     "want": 7,
+     "question": "Why did Ermengarde stop Hugo from walking down to the outer bailey with Garreth?"
+    },
+    {
+     "want": 7,
+     "question": "How will they structure the second half of the ransom when the castle only has 1500 denars?"
+    },
+    {
+     "want": 6,
+     "question": "Will the clerk write the agreement before the outriders arrive?"
+    },
+    {
+     "want": 7,
+     "question": "How does Ermengarde lowering the first payment to one thousand at the second bell change the deal?"
+    },
+    {
+     "want": 7,
+     "question": "How will Ermengarde cover the remaining three thousand denars?"
+    },
+    {
+     "want": 8,
+     "question": "Will Ermengarde accept Yusra's offer to pledge the castle's timber and plate for the balance?"
+    },
+    {
+     "want": 8,
+     "question": "Will Garreth accept the plate pledge and the thousand in silver?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 7
+    },
+    "Hugo": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 7,
+     "motive": 7,
+     "change": 5
+    },
+    "Yusra": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    }
+   },
+   "best_line": "Count Derthert's outriders carry no purse for captive boys, Captain, only ropes for men caught unsworn upon the highway.",
+   "main_flaw": "Hugo is largely sidelined after Beat 4, reduced to nodding in the chimney shadow and holding an unlit lantern: \"Hugo gives a slow nod from the shadow of the chimney-breast\".",
+   "coherence_faults": []
+  },
+  "T": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "What lesser surety will Garreth accept?"
+    },
+    {
+     "want": 6,
+     "question": "What lesser sum will Garreth take tonight to bring Aimery home while he can still ride?"
+    },
+    {
+     "want": 7,
+     "question": "How will Hugo and Yusra react to Garreth asking for their word and countersign on the remaining three thousand?"
+    },
+    {
+     "want": 7,
+     "question": "Will they agree to winter's first market day in Pravend with a hundred-denar weekly forfeit?"
+    },
+    {
+     "want": 7,
+     "question": "Will they get the parchment written and signed before Count Derthert's envoy enters?"
+    },
+    {
+     "want": 7,
+     "question": "What will Yusra write into the contract?"
+    },
+    {
+     "want": 8,
+     "question": "How will Hugo and Ermengarde react to Yusra writing Hugo's 600-denar dowry debt into the ransom parchment?"
+    },
+    {
+     "want": 7,
+     "question": "How will Yusra answer Ermengarde's question about what surety her house holds against Hugo's debt?"
+    },
+    {
+     "want": 7,
+     "question": "Why did Hugo press the quill into Ermengarde's hand to sign immediately without letting Yusra answer about the surety?"
+    },
+    {
+     "want": 7,
+     "question": "Will Aimery be brought in through the east gate before Derthert's banner arrives?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 8,
+     "depth": 6,
+     "voice": 7,
+     "motive": 7,
+     "change": 6
+    },
+    "Hugo": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 7,
+     "motive": 8,
+     "change": 6
+    },
+    "Yusra": {
+     "coherence": 8,
+     "depth": 6,
+     "voice": 7,
+     "motive": 8,
+     "change": 5
+    }
+   },
+   "best_line": "Sign, lady, and let the ink hold. The gate will open for the boy before it opens for the count.",
+   "main_flaw": "The prose repeats the exact same descriptive tags across multiple beats (\"as the firelight catches the thin gold band on her finger\", \"as the firelight catches the gold of her rings\") and three identical messenger announcements in Beats 5, 6, and 7.",
+   "coherence_faults": []
+  },
+  "U": {
+   "beats": [
+    {
+     "want": 8,
+     "question": "How will Garreth respond to Hugo's memory of the Sturgian campaign and accusation that someone else set the price?"
+    },
+    {
+     "want": 8,
+     "question": "Why are Ermengarde and Hugo convinced someone else opened the door at Ostican bridge?"
+    },
+    {
+     "want": 8,
+     "question": "How will Garreth respond to Yusra's offer of two thousand denars in letters of credit?"
+    },
+    {
+     "want": 9,
+     "question": "How will Ermengarde and Hugo react to Yusra revealing the steward's letter offering Hugo the castle?"
+    },
+    {
+     "want": 8,
+     "question": "Will the draft be sealed before Derthert's rider reaches the walls?"
+    },
+    {
+     "want": 7,
+     "question": "Why did the event say Ermengarde rises when she already rose in Beat 3, and why did she stop Yusra's pen?"
+    },
+    {
+     "want": 6,
+     "question": "Why did the event say Hugo pushes open the solar door with rain on his shoulders when he never left the room?"
+    },
+    {
+     "want": 5,
+     "question": "Why is Hugo claiming the sealed paper in his hand is the steward's letter when he already burned that letter a month ago?"
+    },
+    {
+     "want": 5,
+     "question": "Why is Ermengarde publicly demanding Hugo name the nights he climbed the stairs to her bed in front of Garreth and Yusra?"
+    },
+    {
+     "want": 5,
+     "question": "Why did they spend the last four beats making overwrought speeches about stairs and sealed paper without ever opening the paper or rescuing Aimery?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 5,
+     "depth": 7,
+     "voice": 7,
+     "motive": 5,
+     "change": 6
+    },
+    "Hugo": {
+     "coherence": 5,
+     "depth": 7,
+     "voice": 7,
+     "motive": 5,
+     "change": 6
+    },
+    "Yusra": {
+     "coherence": 6,
+     "depth": 6,
+     "voice": 7,
+     "motive": 6,
+     "change": 4
+    }
+   },
+   "best_line": "I stopped counting clipped coppers the day you paid me short and called it fortune.",
+   "main_flaw": "In the second half, Hugo teleports in through the door with a sealed letter that contradicts his sheet, and Ermengarde and Hugo publicly air their secret affair in overwrought, purple speeches in front of the mercenary: \"Name a single night you climbed to me\".",
+   "coherence_faults": [
+    "In Beat 4, Yusra reveals her secret about the steward's letter to Hugo with no pressure on her at all.",
+    "In Beat 7, Hugo enters through the solar door with rain on his shoulders and a sealed paper in his fist without ever having left the room.",
+    "In Beats 8-10, Hugo simultaneously implies the sealed paper is from the steward (\"the steward's wax hard against his palm\", \"The seal names what the steward names\") and that he burned it, while Ermengarde publicly exposes their secret affair for no strategic reason."
+   ]
+  },
+  "V": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "How will Garreth respond to Ermengarde telling him to drink her wine and show proof?"
+    },
+    {
+     "want": 6,
+     "question": "Will Garreth accept horses or grain instead of coin?"
+    },
+    {
+     "want": 6,
+     "question": "What is in the folded note the servant brought Ermengarde?"
+    },
+    {
+     "want": 6,
+     "question": "Why is Ermengarde sending Hugo to fetch Yusra from the east tower when Yusra is a witness in the scene?"
+    },
+    {
+     "want": 5,
+     "question": "Why is Hugo still at the door in Beat 5 when he stepped out in Beat 4, and why didn't Ermengarde reveal what was in the note?"
+    },
+    {
+     "want": 5,
+     "question": "How is Yusra setting down her cup in the corner of the solar in Beat 6 when Ermengarde just sent for her in the east tower in Beat 4 and the east chapel in Beat 5?"
+    },
+    {
+     "want": 5,
+     "question": "Will Yusra honour a letter of credit for three thousand denars?"
+    },
+    {
+     "want": 5,
+     "question": "Why are Yusra and Ermengarde suddenly obsessed with making Garreth sit in a chair before they write the letter?"
+    },
+    {
+     "want": 4,
+     "question": "Why did they spend another entire beat arguing over whether Garreth sits or stands?"
+    },
+    {
+     "want": 4,
+     "question": "Why did the scene end with Yusra asking what Garreth meant to ask for after the letter was already written?"
+    }
+   ],
+   "stop_beat": 9,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 5,
+     "depth": 5,
+     "voice": 6,
+     "motive": 5,
+     "change": 4
+    },
+    "Hugo": {
+     "coherence": 6,
+     "depth": 4,
+     "voice": 5,
+     "motive": 5,
+     "change": 1
+    },
+    "Yusra": {
+     "coherence": 5,
+     "depth": 5,
+     "voice": 6,
+     "motive": 5,
+     "change": 3
+    }
+   },
+   "best_line": "I did not cross your threshold to sell you what the boy wears.",
+   "main_flaw": "In Beats 4-6, Ermengarde sends word to fetch Yusra from the east tower and east chapel, only for Yusra to already be sitting in the corner of the solar with a cup, and the last three beats stall over whether Garreth will sit in a chair: \"find no ink on this page until he sets his weight to the chair I have asked for twice\".",
+   "coherence_faults": [
+    "In Beat 4, Ermengarde tells Hugo \"send word to our guest in the east tower that I would speak with her\", and in Beat 5 says \"tell Yusra I will see her in the alcove by the east chapel\", yet in Beat 6 Yusra is already sitting in the corner of the solar holding a cup.",
+    "In Beat 6, the prompt says \"Yusra sets down her cup and watches Garreth's face as he crosses the threshold\", even though Garreth entered in Beat 1."
+   ]
+  },
+  "W": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "How will Garreth answer Ermengarde's questions about what Aimery eats and says?"
+    },
+    {
+     "want": 7,
+     "question": "What will Garreth take if the coin falls short of four thousand?"
+    },
+    {
+     "want": 8,
+     "question": "How will Garreth explain knowing Yusra's name, and will Yusra back his letters of credit?"
+    },
+    {
+     "want": 8,
+     "question": "What is in Yusra's courier packet from Pravend, and how much coin can Ermengarde actually put on the table?"
+    },
+    {
+     "want": 8,
+     "question": "Will Garreth accept nine hundred in coin and three thousand one hundred in Yusra's letters?"
+    },
+    {
+     "want": 8,
+     "question": "What proof of Aimery will Garreth put in Ermengarde's palm?"
+    },
+    {
+     "want": 8,
+     "question": "Who is the courier at the gate, and will the letters be sealed tonight?"
+    },
+    {
+     "want": 7,
+     "question": "Who is the rider from Ostican asking for shelter at the gate?"
+    },
+    {
+     "want": 7,
+     "question": "How will Garreth answer why he reached the gate an hour ahead of the Ostican rider?"
+    },
+    {
+     "want": 7,
+     "question": "How will Garreth react to Yusra revealing that normal ransoms are at most two thousand?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 7
+    },
+    "Hugo": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 8,
+     "motive": 8,
+     "change": 5
+    },
+    "Yusra": {
+     "coherence": 8,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    }
+   },
+   "best_line": "Tell me what your two thousand becomes when that is all the coin in the room, and we will see whether your paper is mercy or arithmetic.",
+   "main_flaw": "Yusra's courier packet from Beat 4 and the Ostican rider from Beat 8 are both left unresolved at the gatehouse while Hugo twice prepares to go down to the gate without leaving: \"Hugo is already moving for the door, cloak over his arm.\"",
+   "coherence_faults": []
+  },
+  "X": {
+   "beats": [
+    {
+     "want": 6,
+     "question": "What proof does Garreth bring that Aimery lives?"
+    },
+    {
+     "want": 6,
+     "question": "What terms of exchange and surety will Garreth offer?"
+    },
+    {
+     "want": 6,
+     "question": "How will Garreth answer whether Aimery can ride at dawn?"
+    },
+    {
+     "want": 6,
+     "question": "Will Garreth accept two thousand in coin and the rest in land and harvest rights?"
+    },
+    {
+     "want": 6,
+     "question": "What number in coin will Ermengarde offer tonight?"
+    },
+    {
+     "want": 4,
+     "question": "Why did Ermengarde agree to give 3,400 in coin tonight when her secret states the treasury holds barely 1,500?"
+    },
+    {
+     "want": 4,
+     "question": "Why is the scene pretending the castle has 3,400 denars in cash on the table?"
+    },
+    {
+     "want": 4,
+     "question": "Why is Hugo writing that 'This house alone owes Yusra... six hundred denars' when the debt is personally Hugo's?"
+    },
+    {
+     "want": 4,
+     "question": "Will anyone acknowledge the treasury only has 1,500 denars?"
+    },
+    {
+     "want": 4,
+     "question": "None."
+    }
+   ],
+   "stop_beat": 6,
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 3,
+     "depth": 4,
+     "voice": 5,
+     "motive": 5,
+     "change": 3
+    },
+    "Hugo": {
+     "coherence": 4,
+     "depth": 4,
+     "voice": 5,
+     "motive": 5,
+     "change": 3
+    },
+    "Yusra": {
+     "coherence": 5,
+     "depth": 4,
+     "voice": 5,
+     "motive": 5,
+     "change": 3
+    }
+   },
+   "best_line": "I won't be paid in roots and hope.",
+   "main_flaw": "The entire bargain in Beats 6-10 violates the core premise of the brief by having Ermengarde pay \"Thirty-four hundred in coin leaves this hall tonight under seal\" when the treasury holds barely 1500 denars.",
+   "coherence_faults": [
+    "In Beats 6-10, Ermengarde agrees to pay 3,400 denars in coin from the hall tonight, violating the secret that the treasury holds barely 1,500 denars.",
+    "In Beats 8-9, Hugo's personal 600-denar debt to Yusra is treated and written as \"This house alone owes Yusra of the Aserai six hundred denars, payable the hour Lord Aimery stands living in the yard; no other name\"."
+   ]
+  },
+  "Y": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "How will Garreth answer whether he came for ransom or terms?"
+    },
+    {
+     "want": 8,
+     "question": "How will Garreth respond to Hugo asking if someone else expects a share of the silver?"
+    },
+    {
+     "want": 8,
+     "question": "How will Garreth respond to Hugo's offer of 1500 from the treasury, 500 raised on stores, and a seal for the rest?"
+    },
+    {
+     "want": 9,
+     "question": "How will Ermengarde react to Garreth throwing Hugo's past late and short pay in his face?"
+    },
+    {
+     "want": 9,
+     "question": "Will Garreth accept 1500 tonight and 2500 under seal within the month if Aimery is brought by prime?"
+    },
+    {
+     "want": 8,
+     "question": "How will the tallies be drawn and witnessed by Yusra and Hugo?"
+    },
+    {
+     "want": 8,
+     "question": "Will they finish the tallies before the rider from Ostican with Derthert's letter enters?"
+    },
+    {
+     "want": 8,
+     "question": "How will Ermengarde respond to Yusra's offer to hold a third copy of the tally in Pravend?"
+    },
+    {
+     "want": 8,
+     "question": "Will they bring the shouting Ostican rider up before or after the marks are set?"
+    },
+    {
+     "want": 8,
+     "question": "What does Garreth think Derthert's letter says?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 9,
+     "depth": 9,
+     "voice": 9,
+     "motive": 9,
+     "change": 8
+    },
+    "Hugo": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    },
+    "Yusra": {
+     "coherence": 9,
+     "depth": 8,
+     "voice": 8,
+     "motive": 8,
+     "change": 6
+    }
+   },
+   "best_line": "Your seal's worth less than the wax it's pressed in, Hugo. I've taken your pay before, and I know how late and short it runs.",
+   "main_flaw": "The Ostican rider's arrival is doubled across Beats 7 and 9 (first waiting at the gate, then splashing into the courtyard shouting for the gate to be opened), and the letter remains unopened at Beat 10: \"Marks first, then Derthert's letter.\"",
+   "coherence_faults": []
+  },
+  "Z": {
+   "beats": [
+    {
+     "want": 7,
+     "question": "How will Garreth prove Aimery is alive at the bridge?"
+    },
+    {
+     "want": 7,
+     "question": "Will Garreth agree to send a rider for the father's ring and a wax mark before getting the gold?"
+    },
+    {
+     "want": 7,
+     "question": "How will Garreth respond to Ermengarde's offer of fifty denars surety and a joint rider?"
+    },
+    {
+     "want": 7,
+     "question": "What is in the sealed letter Hugo sets beside the accounts?"
+    },
+    {
+     "want": 6,
+     "question": "Will Ermengarde reveal whether the letter bears on the proof or the ransom?"
+    },
+    {
+     "want": 6,
+     "question": "Why did Ermengarde say the letter bears on the proof without explaining how?"
+    },
+    {
+     "want": 6,
+     "question": "How will Garreth answer about the fever and Derthert's levy?"
+    },
+    {
+     "want": 6,
+     "question": "What proof can be brought back by dawn now that Derthert's pickets are near the road?"
+    },
+    {
+     "want": 6,
+     "question": "Which part of the letter does Hugo think must not reach the hall?"
+    },
+    {
+     "want": 6,
+     "question": "How will the proof be fixed to the cord?"
+    }
+   ],
+   "stop_beat": "none",
+   "witnesses": {
+    "Ermengarde": {
+     "coherence": 8,
+     "depth": 7,
+     "voice": 7,
+     "motive": 7,
+     "change": 6
+    },
+    "Hugo": {
+     "coherence": 8,
+     "depth": 6,
+     "voice": 7,
+     "motive": 7,
+     "change": 5
+    },
+    "Yusra": {
+     "coherence": 7,
+     "depth": 5,
+     "voice": 6,
+     "motive": 5,
+     "change": 3
+    }
+   },
+   "best_line": "Fifty denars buys a wet saddle, not a son.",
+   "main_flaw": "The scene gets bogged down in overly intricate mechanics about cutting a cord and pressing tallow for a 50-denar rider surety, while contradicting itself on whether the letter bears on the proof (Beat 6) or only mentions levies and grain (Beat 8).",
+   "coherence_faults": [
+    "In Beat 6, Ermengarde says of the letter \"It bears on the proof, not on the ransom\", but in Beat 8 she says \"The letter names Derthert's levy moving and grain dear in Pravend; nothing in it changes who holds Aimery\"."
+   ]
+  },
+  "ranking": [
+   {
+    "version": "R",
+    "why": "Masterful tension where the Ostican rider asking for Hugo by name organically fractures the trust between Ermengarde and Hugo while keeping every character's voice and secret sharp."
+   },
+   {
+    "version": "Y",
+    "why": "Rich, grounded negotiation that uses Garreth's memory of Hugo's short pay and the 1,500-denar treasury limit to build a believable, high-stakes deal."
+   },
+   {
+    "version": "F",
+    "why": "Drives the financial and political stakes all the way to a dramatic climax where Ermengarde must pledge the reversion of Varnovapol to Yusra's house to raise the 4,000 denars."
+   },
+   {
+    "version": "W",
+    "why": "Strong atmosphere and sharp mercantile interplay between all four characters, especially Yusra's pricing of ransoms and Ermengarde's housekeeping authority."
+   },
+   {
+    "version": "S",
+    "why": "Tight, disciplined bargaining with crisp Vlandian voice and a logical progression from coin to pledged plate as Derthert's outriders close in."
+   },
+   {
+    "version": "G",
+    "why": "Compelling confrontation between Garreth, Hugo, and Ermengarde over the three-year-old campaign and the steward's offer, marred only by Yusra's complete silence."
+   },
+   {
+    "version": "I",
+    "why": "Great atmospheric detail and emotional weight around the unpaid surgeon, held back by Ermengarde reading Garreth's internal thoughts and magically producing 4,000 denars in a small purse."
+   },
+   {
+    "version": "T",
+    "why": "Clear, brisk contract negotiation where Yusra neatly slips Hugo's 600-denar debt into the ransom bond, though weakened by repetitive phrasing and duplicate messenger events."
+   },
+   {
+    "version": "K",
+    "why": "Coherent and well-voiced, but resolves the ransom by Beat 4 and spends the rest of the scene debating scale weights and draughts."
+   },
+   {
+    "version": "Z",
+    "why": "Atmospheric and coherent, but gets bogged down in minor procedural details over a 50-denar rider surety and a wax mark."
+   },
+   {
+    "version": "U",
+    "why": "Starts with strong literary texture, then derails when Hugo teleports in through the door with a letter he supposedly burned and Ermengarde publicly airs their affair."
+   },
+   {
+    "version": "AA",
+    "why": "Strong opening half that stalls out in the back half over eating barley bread and waiting for ink while violating the 1,500-denar treasury limit."
+   },
+   {
+    "version": "B",
+    "why": "Well-written lines, but the plot freezes after Beat 4 as everyone waits six beats for a rider who never walks through the door."
+   },
+   {
+    "version": "L",
+    "why": "Good atmosphere early on, but Hugo gets stuck on the stairs for four beats, Yusra never speaks, and the plot chases a false conspiracy about late grain carts."
+   },
+   {
+    "version": "A",
+    "why": "Strong opening with the blood-stained rag, but loops endlessly waiting on the gate and hallucinates Ermengarde entering from the stairs when she is already in the room."
+   },
+   {
+    "version": "N",
+    "why": "Fails basic arithmetic (claiming 1,500 plus 3,000 equals 4,000) and fixates on a nonsensical question about how Garreth opens a cell in his own camp."
+   },
+   {
+    "version": "J",
+    "why": "Ermengarde breaks the seal on Derthert's letter and never reads it, and the scene ends with Hugo casually pulling 300 denars out of his belt pouch."
+   },
+   {
+    "version": "M",
+    "why": "Completely static after Beat 3, with the characters waiting seven beats for a rider on the stairs who never arrives."
+   },
+   {
+    "version": "C",
+    "why": "Garreth inexplicably agrees to wait seven days to ransom a prisoner who is dying of a fever."
+   },
+   {
+    "version": "V",
+    "why": "Yusra teleports from the east tower into the corner of the solar, and the last four beats are wasted arguing over whether Garreth will sit in a chair."
+   },
+   {
+    "version": "H",
+    "why": "Yusra flatly lies against the brief by stating the castle chest holds 3,873 denars, breaking the financial premise of the scene."
+   },
+   {
+    "version": "X",
+    "why": "Ermengarde casually agrees to pay 3,400 denars in cash tonight from a treasury that holds barely 1,500."
+   },
+   {
+    "version": "O",
+    "why": "Suffers from severe generation glitches: Hugo never speaks, Ermengarde's paragraph is pasted twice in Beat 6, and Ermengarde mistakes Garreth for the Ostican messenger."
+   },
+   {
+    "version": "P",
+    "why": "Broken by an API failure in Beat 1, raw prompt tags ('to Garreth to Ermengarde to everyone') in the text, and the modern title 'Ms. Yusra'."
+   },
+   {
+    "version": "E",
+    "why": "Garreth walks out of the room and closes the door at Beat 5, then shouts his lines through the closed oak door from down the corridor for the rest of the scene."
+   },
+   {
+    "version": "D",
+    "why": "Bloated soap-opera clichés, Yusra blurting her secret unprompted in Beat 3, and the characters walking out of the room to have a scene in Ermengarde's bedchamber while Garreth sits in the solar."
+   }
+  ]
+ },
+ "raw": null
+}

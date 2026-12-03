@@ -19,6 +19,53 @@ the results table and every transcript.
 - It is the test-side simulator, not the game: its prompts are hand-written copies, not the mod's `PromptBuilder`.
   The numbers rank models against each other on one scene; they are not what a game session costs.
 
+## Results of 03/12/2026 (GLM 4.6 added; all 27 models regraded from scratch)
+
+GLM 4.6 was added to the full run. Both scenes (ransom table v6, manor supper v4), 27 models, graded blind by the same
+three graders (Claude Opus fresh agent, Gemini 4 Argon, GPT 6.2) via `Tools/GroupBench/anonymize.py` +
+`grade_external.py`; grades and keys in `grading-2026-12-03-full/` (table rebuilt by its `build_table.py`, consensus =
+mean of the three graders, validated against the 01/12 numbers). Because the whole set is regraded, numbers shift a
+little from the 01/12 table below; the order is close. Discord post: `DISCORD_2026-12-03.md`. Dumas reference (fixed):
+Pull 8.0, Witnesses 7.6.
+
+**Score** = mean of Pull and Witnesses. **Pull** = mean want (retention). **Witn** = mean of the five witness scores.
+**Pert** = coherence. **$/scene** = the model's own prose+dramaturge cost. **NSFW** = Grok fallback calls over the two
+scenes. **ranks** = the model's rank per grader (Opus/Gemini/GPT) on that scene.
+
+| # | Model | Score | Pull | Witn | Pert | $/scene | Wait (s) | NSFW | ranks R (O/G/P) | ranks M |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | GLM 5.2 | 8.4 | 8.3 | 8.6 | 8.7 | 0.093 | 6.2 | 1 | 1/1/1 | 1/1/1 |
+| 2 | GLM 5.3 | 7.8 | 7.6 | 8.0 | 8.2 | 0.059 | 8.2 | 2 | 3/2/7 | 8/2/4 |
+| 3 | DeepSeek V4.1 Flash 1017 | 7.8 | 7.9 | 7.6 | 7.8 | 0.018 | 7.0 | 0 | 4/5/6 | 3/4/2 |
+| 4 | Kimi K2.6 | 7.4 | 7.4 | 7.5 | 6.7 | 0.194 | 12.3 | 0 | 15/9/4 | 2/5/5 |
+| 5 | Gemini 3.8 Flash | 7.1 | 7.0 | 7.2 | 8.1 | 0.127 | 11.1 | 0 | 18/6/10 | 13/6/10 |
+| 6 | Kimi K3 | 7.1 | 7.0 | 7.2 | 7.9 | 0.225 | 5.5 | 0 | 7/15/13 | 10/3/3 |
+| 7 | DeepSeek V4 Pro 0813 | 6.9 | 6.9 | 6.8 | 7.4 | 0.072 | 6.2 | 0 | 6/18/14 | 5/7/9 |
+| 8 | MiniMax M3.1 Flash | 6.8 | 6.6 | 7.0 | 7.7 | 0.025 | 10.4 | 2 | 5/3/2 | 20/18/19 |
+| 9 | GLM 5.3 Flash | 6.8 | 6.6 | 7.0 | 8.0 | 0.017 | 6.4 | 2 | 2/4/5 | 25/12/18 |
+| 10 | Claude Sonnet 4.5 | 6.8 | 7.2 | 6.4 | 7.5 | 0.488 | 6.3 | 0 | 12/8/12 | 16/10/7 |
+| 11 | MiMo V2.6 Pro | 6.7 | 6.6 | 6.8 | 7.7 | 0.059 | 8.8 | 0 | 10/14/19 | 9/9/8 |
+| 12 | MiniMax M2.7 | 6.6 | 6.9 | 6.4 | 6.8 | 0.119 | 8.2 | 1 | 8/13/11 | 14/13/11 |
+| 13 | GLM 4.6 | 6.6 | 6.7 | 6.5 | 6.6 | 0.077 | 8.0 | 0 | 11/16/18 | 7/16/6 |
+| 14 | Gemini 4 Argon | 6.5 | 6.3 | 6.8 | 7.9 | 0.793 | 11.1 | 0 | 19/11/9 | 15/17/15 |
+| 15 | MiniMax M3 | 6.4 | 6.5 | 6.3 | 6.5 | 0.043 | 6.5 | 0 | 13/19/16 | 4/14/16 |
+| 16 | Claude Haiku 5.5 | 6.4 | 6.6 | 6.1 | 6.6 | 0.031 | 6.7 | 0 | 14/17/21 | 6/11/14 |
+| 17 | Hy4 Flash | 6.2 | 6.2 | 6.3 | 7.3 | 0.011 | 8.1 | 0 | 17/12/8 | 21/15/17 |
+| 18 | Gemini 3 Flash Preview | 6.2 | 5.8 | 6.6 | 7.4 | 0.143 | 10.8 | 1 | 24/25/15 | 12/8/12 |
+| 19 | MiMo V2.6 Flash | 5.9 | 6.3 | 5.6 | 6.6 | 0.017 | 7.9 | 1 | 21/21/20 | 11/20/13 |
+| 20 | Hy4 | 5.9 | 5.8 | 5.9 | 7.3 | 0.109 | 7.0 | 2 | 16/10/17 | 18/24/23 |
+| 21 | Hermes 4 405B | 5.6 | 5.8 | 5.5 | 6.4 | 0.124 | 7.5 | 0 | 9/7/3 | 27/26/27 |
+| 22 | Grok 4.3 | 5.4 | 5.5 | 5.2 | 6.2 | 0.141 | 5.6 | 0 | 23/20/22 | 23/19/21 |
+| 23 | Cydonia 24B v4.1 | 5.2 | 5.4 | 5.0 | 5.7 | 0.038 | 8.2 | 1 | 22/23/26 | 17/25/20 |
+| 24 | Grok 4.5 | 5.1 | 5.0 | 5.1 | 6.2 | 0.342 | 11.3 | 0 | 20/22/25 | 26/23/22 |
+| 25 | Grok 4.20 | 5.0 | 5.0 | 5.0 | 7.1 | 0.129 | 5.0 | 0 | 26/24/24 | 24/21/24 |
+| 26 | GPT-6 Luna | 4.9 | 4.9 | 4.8 | 7.2 | 0.012 | 7.2 | 0 | 27/26/23 | 22/22/26 |
+| 27 | Magnum v4 72B | 4.5 | 4.3 | 4.6 | 5.3 | 0.469 | 23.4 | 0 | 25/27/27 | 19/27/25 |
+
+GLM 4.6 lands 13th: clean, concise, cheap ($0.077 a scene, never refused), but on a four-person scene it builds less
+subtext and fewer distinct voices than GLM 5.2 or 5.3. A good cheap workhorse, not the top writer here. GLM 5.2 still
+wins outright (1st for all three graders on both scenes).
+
 ## Results of 30/11/2026 (mod 791c78f, all reasoning off; about $6.70 spent on OpenRouter)
 
 Grades are 0 to 10, graded blind side by side by Claude Opus (fresh agent, model names stripped by

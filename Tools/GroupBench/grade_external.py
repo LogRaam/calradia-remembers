@@ -45,8 +45,16 @@ def main() -> None:
     with urllib.request.urlopen(req, timeout=900) as r:
         resp = json.load(r)
     content = resp["choices"][0]["message"]["content"] or ""
-    m = re.search(r"\{.*\}", content, re.S)
-    parsed = json.loads(m.group(0)) if m else None
+    # Some chatty graders (gemini-4-argon on the manor scene) append a second JSON object or trailing prose, which a
+    # greedy {.*} then fails to parse ("Extra data"). Take the FIRST complete JSON object and ignore whatever follows.
+    parsed = None
+    start_idx = content.find("{")
+    if start_idx >= 0:
+        try:
+            parsed = json.JSONDecoder().raw_decode(content[start_idx:])[0]
+        except json.JSONDecodeError:
+            m = re.search(r"\{.*\}", content, re.S)
+            parsed = json.loads(m.group(0)) if m else None
     usage = resp.get("usage", {})
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         json.dump({"model": model, "seconds": round(time.time() - start, 1), "usage": usage, "grades": parsed, "raw": None if parsed else content},
