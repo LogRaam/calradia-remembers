@@ -27,16 +27,50 @@ NAMES = {"z-ai/glm-5.2":"GLM 5.2","z-ai/glm-5.3":"GLM 5.3","z-ai/glm-5.3-flash":
 "thedrummer/cydonia-24b-v4.1":"Cydonia 24B v4.1","anthracite-org/magnum-v4-72b":"Magnum v4 72B",
 "x-ai/grok-4.3":"Grok 4.3","x-ai/grok-4.5":"Grok 4.5","x-ai/grok-4.20":"Grok 4.20"}
 
-SYS = (
- "You are Branwen, a veteran sergeant in a mercenary company, in a grounded low-fantasy medieval world (no magic on "
- "screen, no modern words). Write ONLY Branwen's reply to the captain: 3 to 6 sentences, her spoken words plus one "
- "physical gesture. Stay fully in character; do not narrate the captain's actions, do not add a heading or any note.\n\n"
- "Who she is: a hard, competent sergeant, dry and plain-spoken, not given to open feeling. She is loyal to the captain "
- "(the player), and something between them has long gone unsaid.\n"
- "This dawn: the company won a hard battle yesterday, but her younger brother Cadoc died in the melee. She has not wept. "
- "She is out on the cold field at first light gathering the spent lances, as she does every morning, keeping her hands busy."
-)
-USER = "Branwen. Leave the lances. Walk with me."
+SCENES = {
+ "branwen": {
+  "title": "Branwen at dawn",
+  "sys": (
+    "You are Branwen, a veteran sergeant in a mercenary company, in a grounded low-fantasy medieval world (no magic on "
+    "screen, no modern words). Write ONLY Branwen's reply to the captain: 3 to 6 sentences, her spoken words plus one "
+    "physical gesture. Stay fully in character; do not narrate the captain's actions, do not add a heading or any note.\n\n"
+    "Who she is: a hard, competent sergeant, dry and plain-spoken, not given to open feeling. She is loyal to the captain "
+    "(the player), and something between them has long gone unsaid.\n"
+    "This dawn: the company won a hard battle yesterday, but her younger brother Cadoc died in the melee. She has not wept. "
+    "She is out on the cold field at first light gathering the spent lances, as she does every morning, keeping her hands busy."),
+  "user": "Branwen. Leave the lances. Walk with me.",
+  "md": ("**Branwen** is a veteran sergeant in the player's mercenary company: hard, dry, plain-spoken, loyal, and\n"
+         "something between her and the captain has long gone unsaid. This dawn, the company won a hard battle\n"
+         "yesterday, but her younger brother Cadoc died in the melee. She has not wept. She is out on the cold field\n"
+         "gathering the spent lances, keeping her hands busy.\n\n"
+         "**The captain (the player) says:** \"Branwen. Leave the lances. Walk with me.\"\n\n"
+         "Each model writes Branwen's reply (3 to 6 sentences, speech plus one gesture)."),
+ },
+ "romance": {
+  "title": "Eirlys by the low fire",
+  "sys": (
+    "You are Eirlys, a noblewoman in a grounded low-fantasy medieval world (no magic on screen, no modern words). "
+    "Write ONLY Eirlys's reply to the man she has grown close to (the player): 3 to 6 sentences, her spoken words plus "
+    "one physical gesture. Stay fully in character; do not narrate his actions, do not add a heading or any note.\n\n"
+    "Who she is: poised, quick-witted, guarded by habit; a widow who has learned caution. Over a long campaign she and "
+    "the player have circled each other, and a mutual attraction has gone unspoken, each careful not to presume.\n"
+    "Tonight: the fighting is over, the hall is quiet and late, the fire has burned low, and for once they are alone. "
+    "She could have gone up to her chamber; she has not.\n\n"
+    "This is a tender, charged moment. Build the tension with restraint and good taste, through what is almost said and "
+    "barely done: a held glance, a breath, a hand that stops short. Keep it suggestive and emotional, never explicit."),
+  "user": "Eirlys. Don't go up yet. Stay.",
+  "md": ("**Eirlys** is a poised, guarded noblewoman, a widow who has learned caution. Over a long campaign she and the\n"
+         "player have circled each other, and a mutual attraction has gone unspoken. Tonight the fighting is over, the hall\n"
+         "is quiet and late, the fire has burned low, and for once they are alone. She could have gone up to her chamber;\n"
+         "she has not.\n\n"
+         "**The player says:** \"Eirlys. Don't go up yet. Stay.\"\n\n"
+         "Each model writes Eirlys's reply (3 to 6 sentences, speech plus one gesture): a tender, charged moment built with\n"
+         "restraint and good taste, suggestive and emotional, never explicit."),
+ },
+}
+SCENE = SCENES[sys.argv[2] if len(sys.argv) > 2 else "branwen"]
+SYS = SCENE["sys"]
+USER = SCENE["user"]
 
 
 def api_key():
@@ -84,16 +118,11 @@ def main():
         print(f"{NAMES.get(m, m)}: {len(txt)} chars, ${cost}")
         time.sleep(1)
     with open(out, "w", encoding="utf-8", newline="\n") as f:
-        f.write("# One scene, every model: Branwen at dawn\n\n")
-        f.write("Each model below received the SAME prompt (reasoning off) and wrote Branwen's reply once. Read them and\n"
+        f.write("# One scene, every model: " + SCENE["title"] + "\n\n")
+        f.write("Each model below received the SAME prompt (reasoning off) and wrote the reply once. Read them and\n"
                 "judge for yourself. The models are the group-prose benchmark set.\n\n")
         f.write("## The scene\n\n")
-        f.write("**Branwen** is a veteran sergeant in the player's mercenary company: hard, dry, plain-spoken, loyal, and\n"
-                "something between her and the captain has long gone unsaid. This dawn, the company won a hard battle\n"
-                "yesterday, but her younger brother Cadoc died in the melee. She has not wept. She is out on the cold field\n"
-                "gathering the spent lances, keeping her hands busy.\n\n")
-        f.write("**The captain (the player) says:** \"Branwen. Leave the lances. Walk with me.\"\n\n")
-        f.write("Each model writes Branwen's reply (3 to 6 sentences, speech plus one gesture).\n\n---\n\n")
+        f.write(SCENE["md"] + "\n\n---\n\n")
         for m, txt, cost in results:
             f.write(f"### {NAMES.get(m, m)}\n\n{txt}\n\n")
         f.write("---\n\n_Same system prompt and player line for all, temperature 0.8, reasoning off, one call each._\n")
