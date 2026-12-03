@@ -668,6 +668,12 @@ MUST = [
     ("mod",   b"OutcomeFragmentText"),
     ("mod",   b"NemesisText"),
     ("mod",   b"TestPrivateAffairKept"),
+    ("logic", b"AwaitingReplyPolicy"),
+    ("logic", b"FollowUpAlreadySentThisSilence"),
+    ("logic", b"WithApiPath"),
+    ("mod",   b"PeaceMade"),
+    ("mod",   b"OnPeaceMade"),
+    ("sdk",   b"ServerErrorText"),
     # 2.9.0
     ("logic", b"JointAttackPolicy"),
     ("logic", b"RegardTakenLedger"),

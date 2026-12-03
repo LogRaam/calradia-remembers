@@ -74,7 +74,7 @@ _The door through which other mods give lords aims of their own._
 
 _The version of CR's whole extension surface, for a mod that detects what it can use._
 
-- `const int Version = 6`
+- `const int Version = 7`
 
 ### CrAppearance
 
@@ -443,6 +443,8 @@ _The door through which other mods add to what one character thinks of another._
 - `const int StartGraceDays = Logic.Relations.PairBondPolicy.StartGraceDays`
 - `static (int points, string basis, string reason)? GetBond(string heroId, string otherId)`
 - `static bool UnregisterStartReason(string source)`
+- `static event Action<string, string, int> PeaceMade`
+- `static int? PeaceDay(string heroId, string otherId)`
 - `static void RegisterPairRegardSource(IPairRegardSource source)`
 - `static void RegisterPairRegardSource(string sourceId, Func<Hero, Hero, int, IEnumerable<(int weight, string line, string pageLine, bool knownToPlayer)>> traces)`
 - `static void RegisterStartReason(string source, Func<Hero, Hero, string> reason)`
