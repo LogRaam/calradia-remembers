@@ -254,5 +254,22 @@ namespace CalradiaRemembers.Tests
          back[1].Kind.Should().Be(MisdeedKind.ForsookRealm);
          back[1].Day.Should().Be(200);
       }
+
+      // STAKE (Gabriel, 02/12/2026): the page is translated from the key, so the key says how the line dates the deed (none,
+      // once, twice, many) exactly where the English line does, and keeps the victim and her sex.
+      [TestCase(0, MisdeedWhen.Undated)]
+      [TestCase(1, MisdeedWhen.Once)]
+      [TestCase(2, MisdeedWhen.Twice)]
+      [TestCase(3, MisdeedWhen.Many)]
+      [TestCase(14, MisdeedWhen.Many)]
+      public void GIVEN_a_deed_done_so_many_times_WHEN_keyed_THEN_the_key_dates_it_as_the_english_line_does(int times, MisdeedWhen when)
+      {
+         var deed = new MisdeedFacts {VictimId = "v", Kind = MisdeedKind.Beat, Days = Enumerable.Range(1, times).ToList()};
+
+         MisdeedSaying said = MisdeedsPagePolicy.Saying(deed, "Ira", true);
+
+         (said.Kind, said.Victim, said.VictimIsFemale, said.When).Should().Be((MisdeedKind.Beat, "Ira", true, when));
+         said.Days.Should().Equal(deed.Days);
+      }
    }
 }

@@ -254,5 +254,20 @@ namespace CalradiaRemembers.Tests.Appreciations
          };
 
       #endregion
+
+      // STAKE (Gabriel, 02/12/2026): the page is translated from the key, so the key follows the English line: the warmth band,
+      // the target, the cause made ready to sit mid-sentence, how often it happened; none where the line is none.
+      [Test]
+      public void GIVEN_a_kindness_WHEN_keyed_THEN_the_key_follows_the_english_line()
+      {
+         AppreciationDisplay key = AppreciationNarrator.DisplayKey(NewAppreciation("The player paid my ransom."), false, "Hamid", 40);
+
+         (key.Band, key.TowardThePlayer, key.TargetName, key.Cause, key.Occurrences).Should().Be((WarmthBand.GenuineDebt, false, "Hamid", "the player paid my ransom", 1));
+         AppreciationNarrator.BandOf(AppreciationNarrator.FleetingCeiling).Should().Be(WarmthBand.Fleeting);
+         AppreciationNarrator.BandOf(AppreciationNarrator.GenuineDebtCeiling + 1).Should().Be(WarmthBand.DeepGratitude);
+         AppreciationNarrator.DisplayKey(NewAppreciation(" "), true, "Hamid", 5).Should().BeEquivalentTo(new AppreciationDisplay {Band = WarmthBand.Fleeting, TowardThePlayer = true, TargetName = null, Cause = null, Occurrences = 1});
+         AppreciationNarrator.DisplayKey(null, true, null, 5).Should().BeNull();
+         AppreciationNarrator.DisplayKey(NewAppreciation(), true, null, 0).Should().BeNull();
+      }
    }
 }

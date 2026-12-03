@@ -166,5 +166,17 @@ namespace CalradiaRemembers.Tests
 
          MattersMostPolicy.PageLine(new MattersMostPageFacts {MattersMost = MattersMost.ThePlayer, Known = true}).Should().Be("What matters most to him: you.");
       }
+
+      // STAKE (Gabriel, 02/12/2026): the page is translated from the key, so the key tells the anchor, the sex and whether the
+      // lover is known, and is null exactly where the English line is (not learned, or a secret).
+      [Test]
+      public void GIVEN_an_anchor_WHEN_keyed_THEN_the_key_follows_the_english_line()
+      {
+         MattersMostSaying lover = MattersMostPolicy.Saying(new MattersMostPageFacts {MattersMost = MattersMost.Lover, Known = true, IsFemale = true, LoverKnownToPlayer = true});
+
+         (lover.What, lover.Female, lover.LoverKnown).Should().Be((MattersMost.Lover, true, true));
+         MattersMostPolicy.Saying(new MattersMostPageFacts {MattersMost = MattersMost.Children, Known = false}).Should().BeNull();
+         MattersMostPolicy.Saying(new MattersMostPageFacts {MattersMost = MattersMost.Vengeance, Known = true, ScoreHiddenFromThePlayer = true}).Should().BeNull();
+      }
    }
 }

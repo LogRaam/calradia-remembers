@@ -61,11 +61,12 @@ namespace CalradiaRemembers.Nemesis
 
             string displayName = $"{nem.Name} {nem.Epithet}";
             string cultureDisplay = HumanizeCultureKey(nem.BandCultureKey);
-            string regionDisplay = ResolveRegionDisplay(nem.RegionId);
+            string regionDisplay = nem.RegionId == "wilds" ? NemesisText.Wilds() : ResolveRegionDisplay(nem.RegionId);
             List<string> history = CollectHistorySentences(hero.StringId);
 
-            result.Label = NemesisDossierBuilder.BuildLabel(nem.TimesEncountered);
-            result.Items = NemesisDossierBuilder.BuildItems(new NemesisDossierBuilder.NemesisDossierFacts {DisplayName = displayName, CultureDisplay = cultureDisplay, RegionDisplay = regionDisplay, TimesEncountered = nem.TimesEncountered, RecaptureCount = nem.RecaptureCount, HistorySentences = history});
+            // Worded in the player's language here, the one path of the page, the chat dossier and cr.nemesis (NemesisText).
+            result.Label = NemesisText.Label(nem.TimesEncountered);
+            result.Items = NemesisText.Items(new NemesisDossierBuilder.NemesisDossierFacts {DisplayName = displayName, CultureDisplay = cultureDisplay, RegionDisplay = regionDisplay, TimesEncountered = nem.TimesEncountered, RecaptureCount = nem.RecaptureCount, HistorySentences = history});
 
             return result;
         }

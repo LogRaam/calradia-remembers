@@ -76,6 +76,47 @@ namespace CalradiaRemembers.Logic.Trauma
       public int Day { get; init; }
    }
 
+   /// <summary>Who did it and how it is told: the shape of a Trauma line.</summary>
+   public enum TraumaPhrase
+   {
+      /// <summary>Beaten or robbed by the player, in a conversation turned violent.</summary>
+      ByYouAlone,
+
+      /// <summary>Done by the player to their prisoner.</summary>
+      ByYouWhilePrisoner,
+
+      /// <summary>By the player's own hands, forced on them by the captor.</summary>
+      ByYourHandsForced,
+
+      /// <summary>By the captor in person, before the player's eyes.</summary>
+      ByCaptor,
+
+      /// <summary>By the captor's men, before the player's eyes.</summary>
+      ByCaptorsMen
+   }
+
+   /// <summary>
+   ///   One line of the Trauma section as a key: the encyclopedia words it in the player's language (Mapping/TraumaText),
+   ///   <see cref="TraumaPagePolicy.Line" /> is the English.
+   /// </summary>
+   public sealed class TraumaSaying
+   {
+      /// <summary>How the line is told.</summary>
+      public TraumaPhrase Phrase { get; init; }
+
+      /// <summary>What was done.</summary>
+      public TraumaKind Kind { get; init; }
+
+      /// <summary>The victim is a woman.</summary>
+      public bool Female { get; init; }
+
+      /// <summary>The named captor, or null for a faceless one ("her captors").</summary>
+      public string Captor { get; init; }
+
+      /// <summary>The in-game day.</summary>
+      public int Day { get; init; }
+   }
+
    /// <summary>The Trauma section's words, its gate, and the ledger's save form.</summary>
    public static class TraumaPagePolicy
    {
@@ -103,21 +144,36 @@ namespace CalradiaRemembers.Logic.Trauma
       /// </summary>
       public static string Line(TraumaRecord r, bool victimIsFemale, string captorName, Func<int, string> when)
       {
+         TraumaSaying s = Saying(r, victimIsFemale, captorName);
          string she = victimIsFemale ? "She" : "He";
          string her = victimIsFemale ? "her" : "his";
          string verb = Verb(r.Kind);
-         string by = string.IsNullOrWhiteSpace(captorName) ? $"{her} captors" : captorName;
+         string by = s.Captor == null ? $"{her} captors" : captorName;
          string date = $", in {when(r.Day)}";
 
-         return r.Author switch
+         return s.Phrase switch
          {
-            TraumaAuthor.Player when r.Kind is TraumaKind.Beaten or TraumaKind.Robbed => $"{she} was {verb} by you{date}.",
-            TraumaAuthor.Player => $"{she} was {verb} by you while your prisoner{date}.",
-            TraumaAuthor.PlayerCoerced => $"{she} was {verb} by your own hands, forced on you by {by}, while you were both held captive{date}.",
-            TraumaAuthor.Captor => $"{she} was {verb} by {by} while held captive, before your eyes{date}.",
-            _ => $"{she} was {verb} by {(string.IsNullOrWhiteSpace(captorName) ? $"{her} captors' men" : $"the men of {captorName}")} while held captive, before your eyes{date}."
+            TraumaPhrase.ByYouAlone => $"{she} was {verb} by you{date}.",
+            TraumaPhrase.ByYouWhilePrisoner => $"{she} was {verb} by you while your prisoner{date}.",
+            TraumaPhrase.ByYourHandsForced => $"{she} was {verb} by your own hands, forced on you by {by}, while you were both held captive{date}.",
+            TraumaPhrase.ByCaptor => $"{she} was {verb} by {by} while held captive, before your eyes{date}.",
+            _ => $"{she} was {verb} by {(s.Captor == null ? $"{her} captors' men" : $"the men of {captorName}")} while held captive, before your eyes{date}."
          };
       }
+
+      /// <summary>The same line as a key: the encyclopedia words it in the player's language, <see cref="Line" /> is the English.</summary>
+      public static TraumaSaying Saying(TraumaRecord r, bool victimIsFemale, string captorName)
+         => new TraumaSaying {
+            Kind = r.Kind, Female = victimIsFemale, Day = r.Day, Captor = string.IsNullOrWhiteSpace(captorName) ? null : captorName,
+            Phrase = r.Author switch
+            {
+               TraumaAuthor.Player when r.Kind is TraumaKind.Beaten or TraumaKind.Robbed => TraumaPhrase.ByYouAlone,
+               TraumaAuthor.Player => TraumaPhrase.ByYouWhilePrisoner,
+               TraumaAuthor.PlayerCoerced => TraumaPhrase.ByYourHandsForced,
+               TraumaAuthor.Captor => TraumaPhrase.ByCaptor,
+               _ => TraumaPhrase.ByCaptorsMen
+            }
+         };
 
       /// <summary>The lines of one character's page, oldest first, each aggression once.</summary>
       public static IReadOnlyList<TraumaRecord> Of(IEnumerable<TraumaRecord> ledger, string victimId)

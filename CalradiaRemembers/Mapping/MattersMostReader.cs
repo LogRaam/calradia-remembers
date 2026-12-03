@@ -99,7 +99,7 @@ namespace CalradiaRemembers.Mapping
       {
          if (hero == null || profile == null) return null;
 
-         return MattersMostPolicy.PageLine(new MattersMostPageFacts {
+         return KnownText.Matters(new MattersMostPageFacts {
             MattersMost = profile.MattersMost, Known = profile.MattersMostKnown, IsFemale = hero.IsFemale,
             LoverKnownToPlayer = profile.Romantic?.LoverKnownToPlayer == true,
             ScoreHiddenFromThePlayer = profile.MattersMost == MattersMost.Vengeance && ScoreOf(hero).HiddenFromThePlayer

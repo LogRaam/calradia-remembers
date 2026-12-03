@@ -109,6 +109,22 @@ namespace CalradiaRemembers.Logic.Character
       public bool ScoreHiddenFromThePlayer { get; init; }
    }
 
+   /// <summary>
+   ///   The line on a character's page as a key: the encyclopedia words it in the player's language
+   ///   (Mapping/KnownText), <see cref="MattersMostPolicy.PageLine" /> is the English.
+   /// </summary>
+   public sealed class MattersMostSaying
+   {
+      /// <summary>What matters most to them (never None).</summary>
+      public MattersMost What { get; init; }
+
+      /// <summary>The character is a woman.</summary>
+      public bool Female { get; init; }
+
+      /// <summary>For a lover: the player knows of them ("her lover"), otherwise "someone she loves".</summary>
+      public bool LoverKnown { get; init; }
+   }
+
    /// <summary>Chooses, keeps and words what matters most to a character. Pure.</summary>
    public static class MattersMostPolicy
    {
@@ -158,17 +174,28 @@ namespace CalradiaRemembers.Logic.Character
       }
 
       /// <summary>The line on their page, or null while the player has not learned it, or while it would tell a secret.</summary>
-      public static string PageLine(MattersMostPageFacts f)
+      public static string PageLine(MattersMostPageFacts f) => Words(Saying(f));
+
+      /// <summary>The same line as a key, or null while the player has not learned it, or while it would tell a secret.</summary>
+      public static MattersMostSaying Saying(MattersMostPageFacts f)
       {
          if (f == null || !f.Known || f.MattersMost == MattersMost.None) return null;
          if (f.MattersMost == MattersMost.Vengeance && f.ScoreHiddenFromThePlayer) return null;
 
-         string her = f.IsFemale ? "her" : "his";
-         string she = f.IsFemale ? "she" : "he";
-         string what = f.MattersMost switch {
+         return new MattersMostSaying {What = f.MattersMost, Female = f.IsFemale, LoverKnown = f.LoverKnownToPlayer};
+      }
+
+      // The English of a saying (prompts and tests read it; the page words the key itself).
+      private static string Words(MattersMostSaying f)
+      {
+         if (f == null) return null;
+
+         string her = f.Female ? "her" : "his";
+         string she = f.Female ? "she" : "he";
+         string what = f.What switch {
             MattersMost.Children => $"{her} children",
-            MattersMost.Spouse => f.IsFemale ? "her husband" : "his wife",
-            MattersMost.Lover => f.LoverKnownToPlayer ? $"{her} lover" : $"someone {she} loves",
+            MattersMost.Spouse => f.Female ? "her husband" : "his wife",
+            MattersMost.Lover => f.LoverKnown ? $"{her} lover" : $"someone {she} loves",
             MattersMost.ThePlayer => "you",
             MattersMost.Kin => $"{her} family",
             MattersMost.HouseHonor => $"the honour of {her} house",
@@ -181,7 +208,7 @@ namespace CalradiaRemembers.Logic.Character
             _ => null
          };
 
-         return what == null ? null : $"What matters most to {(f.IsFemale ? "her" : "him")}: {what}.";
+         return what == null ? null : $"What matters most to {(f.Female ? "her" : "him")}: {what}.";
       }
 
       /// <summary>How likely an anchor is for them; 0 when the world gives it no ground.</summary>

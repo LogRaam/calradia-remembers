@@ -106,5 +106,23 @@ namespace CalradiaRemembers.Tests
 
          back.Should().BeEquivalentTo(ledger);
       }
+
+      // STAKE (Gabriel, 02/12/2026): the page is translated from the key, so the key tells who did it as the English line does:
+      // a beating or robbery by the player stands alone, any other act of the player is told of a prisoner, a captor with no
+      // name is faceless.
+      [TestCase(TraumaAuthor.Player, TraumaKind.Beaten, "Gar", TraumaPhrase.ByYouAlone, "Gar")]
+      [TestCase(TraumaAuthor.Player, TraumaKind.Robbed, null, TraumaPhrase.ByYouAlone, null)]
+      [TestCase(TraumaAuthor.Player, TraumaKind.Tortured, null, TraumaPhrase.ByYouWhilePrisoner, null)]
+      [TestCase(TraumaAuthor.PlayerCoerced, TraumaKind.Assaulted, "  ", TraumaPhrase.ByYourHandsForced, null)]
+      [TestCase(TraumaAuthor.Captor, TraumaKind.Tormented, "Gar", TraumaPhrase.ByCaptor, "Gar")]
+      [TestCase(TraumaAuthor.CaptorsMen, TraumaKind.Interrogated, null, TraumaPhrase.ByCaptorsMen, null)]
+      public void GIVEN_an_aggression_WHEN_keyed_THEN_the_key_tells_who_did_it_as_the_english_line_does(TraumaAuthor author, TraumaKind kind, string captor, TraumaPhrase phrase, string captorKept)
+      {
+         var r = new TraumaRecord {VictimId = "c", Kind = kind, Author = author, Day = 77};
+
+         TraumaSaying said = TraumaPagePolicy.Saying(r, true, captor);
+
+         (said.Phrase, said.Kind, said.Female, said.Captor, said.Day).Should().Be((phrase, kind, true, captorKept, 77));
+      }
    }
 }

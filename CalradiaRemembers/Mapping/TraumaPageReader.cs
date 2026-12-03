@@ -25,7 +25,7 @@ namespace CalradiaRemembers.Mapping
          if (hero == null || !TraumaPagePolicy.Shows(ModSettings.AdultContentLevel, hero == Hero.MainHero)) return Array.Empty<string>();
 
          return TraumaLedgerBehavior.Of(hero)
-                                    .Select(r => TraumaPagePolicy.Line(r, hero.IsFemale, CaptorName(r.CaptorId), HeartPageReader.When))
+                                    .Select(r => TraumaText.Line(r, hero.IsFemale, CaptorName(r.CaptorId)))
                                     .ToList();
       }
 

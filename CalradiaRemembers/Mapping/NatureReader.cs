@@ -115,16 +115,14 @@ namespace CalradiaRemembers.Mapping
       internal static IReadOnlyList<string> PageLines(Hero hero, NpcProfile profile)
       {
          if (hero == null || profile == null) return Array.Empty<string>();
-         var lines = new List<string>(NaturePolicy.PageLines(new NaturePageFacts {
+
+         return KnownText.Nature(new NaturePageFacts {
             Fear = profile.Fear, FearKnown = profile.FearKnown, Superstition = profile.Superstition, SuperstitionKnown = profile.SuperstitionKnown,
             IsFemale = hero.IsFemale
-         }));
-         lines.AddRange(GiftTastePolicy.PageLines(new GiftPageFacts {
+         }, new GiftPageFacts {
             Loved = profile.LovedGifts ?? new List<GiftKind>(), Cold = profile.ColdGifts ?? new List<GiftKind>(),
             Known = profile.KnownGifts ?? new List<GiftKind>(), IsFemale = hero.IsFemale
-         }));
-
-         return lines;
+         });
       }
    }
 }

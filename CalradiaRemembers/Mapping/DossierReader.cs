@@ -114,7 +114,7 @@ namespace CalradiaRemembers.Mapping
             int magnitude = GrudgePolicy.EffectiveMagnitude(grudge, today, traits);
             GrudgeResolutionKind kind = GrudgePolicy.ResolutionKindFor(grudge.Source, grudge.Rigidity);
 
-            string line = GrudgeNarrator.DisplayLine(grudge, targetIsPlayer, targetName, magnitude, kind);
+            string line = GrudgeText.Grievance(grudge, targetIsPlayer, targetName, magnitude, kind);
             if (!string.IsNullOrEmpty(line)) lines.Add(line);
          }
 
@@ -143,7 +143,7 @@ namespace CalradiaRemembers.Mapping
             int effective = AppreciationPolicy.EffectiveMagnitude(appreciation, today, traits);
             int tarnished = AppreciationPolicy.TarnishedMagnitude(effective, grudgeMagnitude);
 
-            string line = AppreciationNarrator.DisplayLine(appreciation, targetIsPlayer, targetName, tarnished);
+            string line = GrudgeText.Kindness(appreciation, targetIsPlayer, targetName, tarnished);
             if (!string.IsNullOrEmpty(line)) lines.Add(line);
          }
 
@@ -161,31 +161,31 @@ namespace CalradiaRemembers.Mapping
 
          CouncilTribute tribute = CouncilTributeBehavior.Instance?.Get(hero.StringId);
          if (tribute != null)
-            lines.Add(CouncilAccordPanelText.TributeOwed(new CouncilAccordPanelText.TributeLine {AmountPerDay = tribute.AmountPerDay, DaysRemaining = tribute.DaysRemaining, MissedDays = tribute.MissedDays}));
+            lines.Add(AccordText.TributeOwed(new CouncilAccordPanelText.TributeLine {AmountPerDay = tribute.AmountPerDay, DaysRemaining = tribute.DaysRemaining, MissedDays = tribute.MissedDays}));
 
          CouncilStipend stipend = CouncilStipendBehavior.Instance?.Get(hero.StringId);
          if (stipend != null)
-            lines.Add(CouncilAccordPanelText.StipendReceived(stipend.AmountPerDay, stipend.DaysRemaining));
+            lines.Add(AccordText.StipendReceived(stipend.AmountPerDay, stipend.DaysRemaining));
 
          CouncilPact pact = CouncilPactBehavior.Instance?.Get(Hero.MainHero?.MapFaction, hero.MapFaction);
          if (pact != null)
-            lines.Add(CouncilAccordPanelText.Pact(pact.DaysRemaining));
+            lines.Add(AccordText.Pact(pact.DaysRemaining));
 
          CouncilHostage held = CouncilHostageBehavior.Instance?.GetByHostage(hero.StringId);
          if (held != null)
-            lines.Add(CouncilAccordPanelText.HeldAsHostage(held.DaysRemaining));
+            lines.Add(AccordText.HeldAsHostage(held.DaysRemaining));
 
          CouncilHostage pledged = CouncilHostageBehavior.Instance?.GetByPledger(hero.StringId);
          if (pledged != null)
-            lines.Add(CouncilAccordPanelText.HostageGiven(FindHero(pledged.HostageId)?.Name?.ToString(), pledged.DaysRemaining));
+            lines.Add(AccordText.HostageGiven(FindHero(pledged.HostageId)?.Name?.ToString(), pledged.DaysRemaining));
 
          CouncilWard asProtege = CouncilWardBehavior.Instance?.GetAsProtege(hero.StringId);
          if (asProtege != null)
-            lines.Add(CouncilAccordPanelText.WardAsProtege(FindHero(asProtege.MentorId)?.Name?.ToString()));
+            lines.Add(AccordText.WardAsProtege(FindHero(asProtege.MentorId)?.Name?.ToString()));
 
          CouncilWard asMentor = CouncilWardBehavior.Instance?.GetAsMentor(hero.StringId);
          if (asMentor != null)
-            lines.Add(CouncilAccordPanelText.WardAsMentor(FindHero(asMentor.ProtegeId)?.Name?.ToString()));
+            lines.Add(AccordText.WardAsMentor(FindHero(asMentor.ProtegeId)?.Name?.ToString()));
 
          return lines;
       }

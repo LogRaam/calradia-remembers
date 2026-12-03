@@ -12,6 +12,7 @@
 #region
 
 using System.Collections.Generic;
+using System.Linq;
 using CalradiaRemembers.Logic.Nemesis;
 using FluentAssertions;
 using NUnit.Framework;
@@ -176,6 +177,23 @@ namespace CalradiaRemembers.Tests
 
             items.Should().Contain("• Ranulf the Faceless Fox leads a band of forest bandits, haunting the country around the Northmarch.");
             items.Should().Contain("• You have crossed his path once.");
+        }
+
+        // STAKE (Gabriel, 02/12/2026): the page is translated from the keys, so the keys carry what the English lines say, in the
+        // same order: the identity in the shape its facts allow, the counts once or many, the stored history as it was.
+        [Test]
+        public void GIVEN_an_encountered_nemesis_WHEN_keyed_THEN_the_keys_follow_the_english_lines()
+        {
+            var facts = new NemesisDossierBuilder.NemesisDossierFacts {DisplayName = "Ranulf", CultureDisplay = null, RegionDisplay = "the wilds", TimesEncountered = 3, RecaptureCount = 1, HistorySentences = new[] {" He slipped. ", " "}};
+
+            IReadOnlyList<NemesisSaying> says = NemesisDossierBuilder.Sayings(facts);
+
+            says.Select(s => s.Phrase).Should().Equal(NemesisPhrase.IdentityRegion, NemesisPhrase.CrossedMany, NemesisPhrase.RecapturedOnce, NemesisPhrase.History);
+            (says[0].Name, says[0].Region, says[1].Count, says[3].Text).Should().Be(("Ranulf", "the wilds", 3, "He slipped."));
+            NemesisDossierBuilder.Sayings(new NemesisDossierBuilder.NemesisDossierFacts {DisplayName = "Ranulf", TimesEncountered = 0}).Should().BeEmpty();
+            NemesisDossierBuilder.Sayings(null).Should().BeEmpty();
+            NemesisDossierBuilder.Sayings(new NemesisDossierBuilder.NemesisDossierFacts {DisplayName = "Ranulf", TimesEncountered = 1, CultureDisplay = "forest bandits"}).Select(s => s.Phrase)
+                                 .Should().Equal(NemesisPhrase.IdentityCulture, NemesisPhrase.CrossedOnce);
         }
     }
 }

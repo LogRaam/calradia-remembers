@@ -253,10 +253,13 @@ namespace CalradiaRemembers.Mapping
          }
       }
 
-      private static string Span(HeartNights n)
+      private static string Span(HeartNights n) => Span(n.FirstDay, n.LastDay);
+
+      /// <summary>"in spring 1091" when both days fall in one season, else "the first in ..., the last in ...": the span of a count of acts.</summary>
+      internal static string Span(int firstDay, int lastDay)
       {
-         string first = When(n.FirstDay);
-         string last = When(n.LastDay);
+         string first = When(firstDay);
+         string last = When(lastDay);
 
          return first == last
             ? CrText.T("{=CR_ENC_HeartSpanWithin}in {WHEN}", ("WHEN", first))

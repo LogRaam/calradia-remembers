@@ -173,5 +173,31 @@ namespace CalradiaRemembers.Tests
          GiftTastePolicy.PageLines(f).Should().Equal("Gifts that delight her: furs.", "Gifts that leave her cold: weapons.");
          GiftTastePolicy.PageLines(new GiftPageFacts {Loved = new[] {GiftKind.Furs}}).Should().BeEmpty();
       }
+
+      // STAKE (Gabriel, 02/12/2026): the page is translated from the keys, so the keys carry exactly what the English line says:
+      // the learned kinds only, the loved ones first, the sex of the character.
+      [Test]
+      public void GIVEN_gift_tastes_WHEN_keyed_THEN_the_key_holds_the_learned_kinds_the_loved_first()
+      {
+         var f = new GiftPageFacts {Loved = new[] {GiftKind.Furs, GiftKind.Wine, GiftKind.Silver}, Cold = new[] {GiftKind.Weapons}, Known = new[] {GiftKind.Furs, GiftKind.Weapons, GiftKind.Silver}, IsFemale = true};
+
+         IReadOnlyList<GiftSaying> says = GiftTastePolicy.Sayings(f);
+
+         says.Select(s => s.Delights).Should().Equal(true, false);
+         says[0].Kinds.Should().Equal(GiftKind.Furs);
+         says[1].Kinds.Should().Equal(GiftKind.Weapons);
+         says.Should().OnlyContain(s => s.Female);
+      }
+
+      // STAKE (Gabriel, 02/12/2026): a fear and a superstition are two keys, the fear first, each only once learned.
+      [Test]
+      public void GIVEN_a_fear_and_a_superstition_WHEN_keyed_THEN_each_is_a_key_only_when_learned()
+      {
+         var f = new NaturePageFacts {Fear = Fear.Fire, FearKnown = true, Superstition = Superstition.Moon, SuperstitionKnown = true, IsFemale = false};
+
+         NaturePolicy.Sayings(f).Select(s => (s.Fear, s.Superstition)).Should().Equal((Fear.Fire, Superstition.None), (Fear.None, Superstition.Moon));
+         NaturePolicy.Sayings(new NaturePageFacts {Fear = Fear.Fire, Superstition = Superstition.Moon}).Should().BeEmpty();
+         NaturePolicy.PageLines(f).Should().Equal("He fears fire.", "He holds that the moon decides good days and bad.");
+      }
    }
 }

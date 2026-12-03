@@ -18,6 +18,62 @@ using System.Linq;
 
 namespace CalradiaRemembers.Logic.Nemesis
 {
+    /// <summary>The shape of one line of the nemesis dossier.</summary>
+    public enum NemesisPhrase
+    {
+        /// <summary>Who he is, with his band's culture and the country he haunts.</summary>
+        IdentityCultureRegion,
+
+        /// <summary>Who he is, with his band's culture only.</summary>
+        IdentityCulture,
+
+        /// <summary>Who he is, with the country he haunts only.</summary>
+        IdentityRegion,
+
+        /// <summary>Who he is, with neither.</summary>
+        IdentityBare,
+
+        /// <summary>The player crossed his path once.</summary>
+        CrossedOnce,
+
+        /// <summary>The player crossed his path <see cref="NemesisSaying.Count" /> times.</summary>
+        CrossedMany,
+
+        /// <summary>He recaptured the player once.</summary>
+        RecapturedOnce,
+
+        /// <summary>He recaptured the player <see cref="NemesisSaying.Count" /> times.</summary>
+        RecapturedMany,
+
+        /// <summary>A sentence of shared history, as stored (data, never worded again).</summary>
+        History
+    }
+
+    /// <summary>
+    ///   One line of the nemesis dossier as a key: <see cref="NemesisDossierBuilder.Sayings" />. The page words it in the
+    ///   player's language (Nemesis/NemesisText); <see cref="NemesisDossierBuilder.BuildItems" /> is the English.
+    /// </summary>
+    public sealed class NemesisSaying
+    {
+        /// <summary>How the line is told.</summary>
+        public NemesisPhrase Phrase { get; init; }
+
+        /// <summary>His name and epithet.</summary>
+        public string Name { get; init; }
+
+        /// <summary>His band's culture in plain words.</summary>
+        public string Culture { get; init; }
+
+        /// <summary>The country he haunts.</summary>
+        public string Region { get; init; }
+
+        /// <summary>The number of times, for the many forms.</summary>
+        public int Count { get; init; }
+
+        /// <summary>The stored sentence of shared history, for <see cref="NemesisPhrase.History" />.</summary>
+        public string Text { get; init; }
+    }
+
     /// <summary>
     ///   Pure formatting for the encyclopedia hero-page nemesis dossier. Takes plain facts only (no engine
     ///   types) so it can be unit-tested in isolation; the mixin owns resolving a Hero/NemesisIdentity down
@@ -83,7 +139,20 @@ namespace CalradiaRemembers.Logic.Nemesis
         /// </summary>
         public static string BuildItems(NemesisDossierFacts facts)
         {
-            if (facts == null) return string.Empty;
+            IReadOnlyList<NemesisSaying> says = Sayings(facts);
+            if (says.Count == 0) return string.Empty;
+
+            return string.Join("\n", says.Select(s => "• " + Words(s)));
+        }
+
+        /// <summary>
+        ///   The same lines as keys, in the same order (empty where <see cref="BuildItems" /> is empty): the page words them
+        ///   in the player's language.
+        /// </summary>
+        public static IReadOnlyList<NemesisSaying> Sayings(NemesisDossierFacts facts)
+        {
+            var lines = new List<NemesisSaying>();
+            if (facts == null) return lines;
 
             string displayName = facts.DisplayName;
             string cultureDisplay = facts.CultureDisplay;
@@ -92,22 +161,42 @@ namespace CalradiaRemembers.Logic.Nemesis
             int recaptureCount = facts.RecaptureCount;
             IReadOnlyList<string> historySentences = facts.HistorySentences;
 
-            if (timesEncountered <= 0 || string.IsNullOrWhiteSpace(displayName)) return string.Empty;
+            if (timesEncountered <= 0 || string.IsNullOrWhiteSpace(displayName)) return lines;
 
-            var lines = new List<string> {
-                IdentityLine(displayName, cultureDisplay, regionDisplay),
-                EncounterLine(timesEncountered)
-            };
+            bool hasCulture = !string.IsNullOrWhiteSpace(cultureDisplay);
+            bool hasRegion = !string.IsNullOrWhiteSpace(regionDisplay);
+            NemesisPhrase identity = hasCulture && hasRegion ? NemesisPhrase.IdentityCultureRegion
+                                   : hasCulture ? NemesisPhrase.IdentityCulture
+                                   : hasRegion ? NemesisPhrase.IdentityRegion
+                                   : NemesisPhrase.IdentityBare;
 
-            string recaptureLine = RecaptureLine(recaptureCount);
-            if (recaptureLine != null) lines.Add(recaptureLine);
+            lines.Add(new NemesisSaying {Phrase = identity, Name = displayName, Culture = cultureDisplay, Region = regionDisplay});
+            lines.Add(new NemesisSaying {Phrase = timesEncountered == 1 ? NemesisPhrase.CrossedOnce : NemesisPhrase.CrossedMany, Count = timesEncountered});
+            if (recaptureCount > 0) lines.Add(new NemesisSaying {Phrase = recaptureCount == 1 ? NemesisPhrase.RecapturedOnce : NemesisPhrase.RecapturedMany, Count = recaptureCount});
 
             if (historySentences != null)
                 foreach (string sentence in historySentences)
                     if (!string.IsNullOrWhiteSpace(sentence))
-                        lines.Add(sentence.Trim());
+                        lines.Add(new NemesisSaying {Phrase = NemesisPhrase.History, Text = sentence.Trim()});
 
-            return string.Join("\n", lines.Select(l => "• " + l));
+            return lines;
+        }
+
+        /// <summary>One saying in English.</summary>
+        private static string Words(NemesisSaying s)
+        {
+            switch (s.Phrase)
+            {
+                case NemesisPhrase.IdentityCultureRegion: return IdentityLine(s.Name, s.Culture, s.Region);
+                case NemesisPhrase.IdentityCulture: return IdentityLine(s.Name, s.Culture, null);
+                case NemesisPhrase.IdentityRegion: return IdentityLine(s.Name, null, s.Region);
+                case NemesisPhrase.IdentityBare: return IdentityLine(s.Name, null, null);
+                case NemesisPhrase.CrossedOnce:
+                case NemesisPhrase.CrossedMany: return EncounterLine(s.Count);
+                case NemesisPhrase.RecapturedOnce:
+                case NemesisPhrase.RecapturedMany: return RecaptureLine(s.Count);
+                default: return s.Text;
+            }
         }
 
         #region private

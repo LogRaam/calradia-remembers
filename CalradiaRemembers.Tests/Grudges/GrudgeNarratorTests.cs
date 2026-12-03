@@ -359,5 +359,27 @@ namespace CalradiaRemembers.Tests.Grudges
          };
 
       #endregion
+
+      // STAKE (Gabriel, 02/12/2026): the page is translated from the key, so the key follows the English line: the band of the
+      // rigidity word, who it is held against, a stored sentence after a colon and a bare matter after "over", the fallback
+      // matter when none is stored, and the hint only once discovered.
+      [Test]
+      public void GIVEN_a_grievance_WHEN_keyed_THEN_the_key_follows_the_english_line()
+      {
+         Grudge sentence = NewGrudge(GrudgeNarrator.PassingCeiling + 1, "The marriage was ended by me!");
+         sentence.ResolutionHintDiscovered = true;
+
+         GrudgeDisplay key = GrudgeNarrator.DisplayKey(sentence, false, "Hamid", 20, GrudgeResolutionKind.Gift);
+
+         (key.Band, key.Target, key.TargetName, key.Cause, key.CauseIsSentence, key.Hint)
+            .Should().Be((RigidityBand.FreshWound, GrudgeTargetKind.Named, "Hamid", "The marriage was ended by me", true, GrudgeResolutionKind.Gift));
+         GrudgeNarrator.BandOf(100).Should().Be(RigidityBand.Unforgivable);
+
+         GrudgeDisplay bare = GrudgeNarrator.DisplayKey(NewGrudge(10, " "), false, " ", 20, GrudgeResolutionKind.Gift);
+
+         (bare.Target, bare.Cause, bare.CauseIsSentence, bare.Hint).Should().Be((GrudgeTargetKind.Unnamed, null, false, null));
+         GrudgeNarrator.DisplayKey(NewGrudge(10), true, null, 0, GrudgeResolutionKind.Gift).Should().BeNull();
+         GrudgeNarrator.DisplayKey(NewGrudge(10), true, null, 20, GrudgeResolutionKind.Gift).Target.Should().Be(GrudgeTargetKind.You);
+      }
    }
 }

@@ -43,7 +43,7 @@ namespace CalradiaRemembers.Mapping
          foreach (MisdeedFacts deed in MisdeedsPagePolicy.Of(Records(), ModSettings.AdultContentLevel))
          {
             (string name, bool female) = Victim(deed.VictimId);
-            if (name != null) lines.Add(MisdeedsPagePolicy.Line(deed, name, female, HeartPageReader.When));
+            if (name != null) lines.Add(MisdeedsText.Line(deed, name, female));
          }
 
          return lines;

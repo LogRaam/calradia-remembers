@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 713 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1891 types in 63 namespaces, 14 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 720 types in 66 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1906 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 308 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -650,10 +650,11 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `LetterBoxNavigationItemVM` | internal class | A genuine nav-bar item that opens the letter box, its badge counting the letters waiting. |
 | `MapNavigationCouncilItemPatch` | internal static class | Adds the council nav item to MapNavigationVM.NavigationItems at construction, before the bar binds. |
 
-### CalradiaRemembers.Mapping (64)
+### CalradiaRemembers.Mapping (70)
 
 | Type | Kind | What it is |
 |---|---|---|
+| `AccordText` | internal static class | The Standing accords rows as the player reads them, worded in the player's language. |
 | `ActionGate` | public static class | The live-game side of the one initiative gate. |
 | `AffairFinding` | internal class | What a companion's inquiry brought back. |
 | `ArmyRosterReader` | public static class | The army a character marches in, for the prompt. |
@@ -672,6 +673,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `FirstImpressionResolver` | public static class | Builds the ready-to-inject "first impression" line for a barely-known noble, or null. |
 | `ForcesInSightReader` | public static class | The forces in sight of a conversation held on the open map. |
 | `GameRelations` | public static class | Reads a character's own relation with the player and, when there is another to read, their clan leader's. |
+| `GrudgeText` | internal static class | The Grievances and Kindnesses rows as the player reads them: the keys of the Logic narrators, worded in the player's language. |
 | `HeartPageReader` | internal static class | Reads a hero's bond with the player for the Heart section. |
 | `HeartText` | internal static class | The Heart section as the player reads it: the keys of the Logic policies, worded in the player's language. |
 | `HeroPresence` | public static class | Whether a hero is in the world at all: alive, and not taken out of it by the game. |
@@ -682,15 +684,18 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `IntimacyBargainEligibility` | public static class | Resolves the adult-gated, archetype-filtered eligibility for the intimacy-as-currency dynamic. |
 | `IntimateActApplier` | internal static class | Teaches the reader a character's tastes in bed, and carries out a reported gesture. |
 | `KnownPageReader` | internal static class | Reads the What You Know lines of a hero's page. |
+| `KnownText` | internal static class | The What You Know section as the player reads it: the keys of the Logic policies, worded in the player's language. |
 | `LoverSelector` | internal static class | Finds the lover a character would take. |
 | `MattersMostReader` | internal static class | Reads what is true of a character, keeps what matters most to them up to date, and words it for their page. |
 | `MisdeedLedgerBehavior` | public class | The ledger of the player's misdeeds no other source records as a deed, one record per deed and day. |
 | `MisdeedsPageReader` | internal static class | Reads what the player did of their own will for the Misdeeds section. |
+| `MisdeedsText` | internal static class | The Misdeeds section as the player reads it: the key of the Logic policy, worded in the player's language. |
 | `NarrativeLoader` | public static class | Loads narrative text files from the mod's ModuleData folder at session launch. |
 | `NatureReader` | internal static class | Rolls and reads a character's fear, superstition and gift tastes. |
 | `PairBondReader` | internal static class | Reads how two NPCs stand with each other, personally and between their houses. |
 | `PairPeaceBehavior` | public class | The day each character made peace with another, by direction. |
 | `PairRegardReader` | internal static class | Reads what lies between two characters into PairRegardFacts, and assesses it. |
+| `PairRegardText` | internal static class | The page lines of the pair regard reasons this mod builds, worded in the player's language. |
 | `PlayerDressResolver` | public static class | Resolves the player's live PlayerDressBand from Hero.MainHero's equipment. |
 | `PlayerDungeons` | public static class | Where the player left each prisoner, by hero id. |
 | `PlayerFameResolver` | public static class | Builds the "what you know of their name" line for a character who does not know the player in person, or null. |
@@ -715,6 +720,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `Traits` | public class | (no summary) |
 | `TraumaLedgerBehavior` | public class | The ledger of aggressions the player witnessed or committed, one record per aggression. |
 | `TraumaPageReader` | internal static class | Reads the aggressions a hero lived through for the Trauma section. |
+| `TraumaText` | internal static class | The Trauma section as the player reads it: the key of the Logic policy, worded in the player's language. |
 | `WeddingDayBehavior` | public class | The day each married hero was wed, as CR saw it happen. |
 | `WomenInRanksLoader` | public static class | Loads and keeps the women-in-the-ranks table. |
 | `WomenInRanksPatch` | public static class | Makes a share of the soldiers entering a battle women, per culture and realm. |
@@ -771,7 +777,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `WarWearinessBehavior` | public class | Accrues war-weariness from real battle events and runs the honorable-retirement loop for a spent companion. |
 | `WarWearinessService` | public static class | The single place a companion's war-weariness is read from / written to their profile. |
 
-### CalradiaRemembers.Nemesis (9)
+### CalradiaRemembers.Nemesis (10)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -784,6 +790,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `NemesisPrisonerDialogFlow` | public static class | Registers the player lines that let the player open a PLAYER-AS-CAPTOR scene against a hero they currently hold prisoner, from the ordinary party-screen "Talk" conversation (the same hero_main_options hub CalradiaRemembe... |
 | `NemesisResolutionBehavior` | public class | Listens for CampaignEvents.HeroKilledEvent; when the dead Hero is a tracked nemesis, marks his identity resolved and, when the PLAYER personally dealt the death, records a closure deed into the world-event store (worded... |
 | `NemesisTavernRumorDialogFlow` | public static class | Registers the player-asked rumour line at the tavern keeper's "tavernkeeper_talk" hub: shown only when the keeper's own settlement/culture region matches a living, not-turned nemesis the player has already encountered. |
+| `NemesisText` | internal static class | The Nemesis dossier as the player reads it: the key of the Logic builder, worded in the player's language. |
 
 ### CalradiaRemembers.OpenPartnerLover (1)
 
@@ -1094,7 +1101,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 ## Logic (pure, `CalradiaRemembers.Logic`)
 
-### CalradiaRemembers.Logic (544)
+### CalradiaRemembers.Logic (545)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1401,6 +1408,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `OverdueOutcome` | public enum | What the daily overdue sweep should do once a commitment's deadline lapses. |
 | `OwnCommandFacts` | public class | The engine facts about the party a character rides in. |
 | `OwnCommandPolicy` | public static class | Decides how many men a character commands, for the YOUR OWN COMMAND section (0: no section). |
+| `PairKin` | public enum | A kinsman of the speaker as the page names him in "had her father Garios executed": the English word is the name in lower case; the encyclopedia words each in the player's language (Mapping/PairRegardText). |
 | `PairReasonNames` | public class | A reason between two people and their names, to be taken out of it. |
 | `PairRegard` | public class | The speaker's regard for the other: points on the regard scale, the verdict, and the reasons, strongest first. |
 | `PairRegardFacts` | public class | What ties the speaker to the other, and what happened between them. |
@@ -1698,13 +1706,14 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `AimRules` | public static class | Normalisation and admission rules for an aim registered by another mod. |
 | `StandingAim` | public class | One aim a lord holds: his own want, told in his voice, and what the player has to do with it. |
 
-### CalradiaRemembers.Logic.Appreciations (15)
+### CalradiaRemembers.Logic.Appreciations (17)
 
 | Type | Kind | What it is |
 |---|---|---|
 | `Appreciation` | public class | One NPC's felt kindness toward a target, anchored on a specific event. |
 | `AppreciationBackfillRules` | public static class | Maps the two Appreciations markers that already exist in a save to MigrationCandidate, so AppreciationMigration never has to know about NotableEvent/InformalQuest shapes. |
 | `AppreciationCandidateFacts` | public class | Every fact AppreciationPolicy.ShouldForm needs about a candidate appreciation, before it becomes a persisted Appreciation. |
+| `AppreciationDisplay` | public class | One kindness line of the encyclopedia as a key: the page words it in the player's language (Mapping/GrudgeText), AppreciationNarrator.DisplayLine is the English. |
 | `AppreciationLedger` | public class | The whole persisted appreciation store: every felt Appreciation plus the stamped MigrationVersion that makes the one-shot backfill idempotent across session launches. |
 | `AppreciationMigration` | public static class | The pure migration engine. |
 | `AppreciationMigrationResult` | public class | The outcome of one migration pass: the appreciations newly synthesized, the candidates that were conservatively skipped (unrecognized marker, failed the formation guardrail, or already present) so the caller can log them... |
@@ -1717,6 +1726,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ProfileEventFacts` | public class | A persisted NotableEvent on some NPC's profile, as read by the engine-side scan. |
 | `QuestOutcomeFacts` | public class | A terminated InformalQuest (Completed), as read by the engine-side scan. |
 | `TraitFacts` | public class | A hero's trait levels relevant to appreciation formation and decay: Generosity and Mercy (a warm heart remembers a favour more readily and for longer), Calculating (a cold ledger-keeper is less moved by a mere kindness),... |
+| `WarmthBand` | public enum | The four bands of warmth, from barely worth mentioning to a lasting gratitude. |
 
 ### CalradiaRemembers.Logic.Assemblies (118)
 
@@ -2073,7 +2083,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `VoicedCaptiveAggressorFacts` | public class | The facts of a captive beat that decide whether a secondary aggressor voices it himself. |
 | `VoicedCaptiveAggressorPolicy` | public static class | Decides, for one captive beat, whether a stepped-up secondary aggressor PERFORMS it in his own voice instead of the lead captor narrating him. |
 
-### CalradiaRemembers.Logic.Character (42)
+### CalradiaRemembers.Logic.Character (45)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2099,6 +2109,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `GiftBundlePolicy` | public static class | Reads the amount typed for each good, names the bundle, and weighs how welcome it is. |
 | `GiftLine` | public class | One kind of good in a bundle: its name and how many. |
 | `GiftPageFacts` | public class | What the encyclopedia says of a character's gift tastes. |
+| `GiftSaying` | public class | One line of a character's page as a key: the kinds of gift they love, or the kinds that leave them cold. |
 | `GiftTasteFacts` | public class | Who is rolled for gift tastes. |
 | `GiftTastePolicy` | public static class | Rolls gift tastes, reads an item's kind, sizes a gift's regard and words what was learned. |
 | `GiftTastes` | public class | A character's gift tastes, as rolled. |
@@ -2111,10 +2122,12 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `MattersMostLockPolicy` | public static class | The value held, when one is held, and why. |
 | `MattersMostPageFacts` | public class | What the encyclopedia says of what matters most to a character. |
 | `MattersMostPolicy` | public static class | Chooses, keeps and words what matters most to a character. |
+| `MattersMostSaying` | public class | The line on a character's page as a key: the encyclopedia words it in the player's language (Mapping/KnownText), MattersMostPolicy.PageLine is the English. |
 | `NatureFacts` | public class | Who is rolled for a fear and a superstition. |
 | `NaturePageFacts` | public class | What the encyclopedia says of a character's fear and superstition. |
 | `NaturePolicy` | public static class | Rolls and words a character's fear and superstition. |
 | `NatureRoll` | public class | A character's fear and superstition, as rolled. |
+| `NatureSaying` | public class | One line of a character's page as a key: a fear, or a superstition; the encyclopedia words it in the player's language. |
 | `PanelTextCleaner` | public static class | What of an authored text the conversation panel shows a human. |
 | `Piety` | public enum | How a character's piety shows. |
 | `RosterItemKey` | public static class | Names one stack of goods by item and quality, and finds it again among what the party holds. |
@@ -2521,7 +2534,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `FolkTale` | public class | One tale as written in a folklore file. |
 | `FolkTalePolicy` | public static class | Reads folklore files and decides which tales a character carries. |
 
-### CalradiaRemembers.Logic.Grudges (37)
+### CalradiaRemembers.Logic.Grudges (40)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2535,6 +2548,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `GrudgeBackfillRules` | public static class | Maps the real Tier-1 markers already sitting in existing saves to MigrationCandidate, so GrudgeMigration never has to know about NotableEvent/InformalQuest/WorldEvent shapes. |
 | `GrudgeBannerText` | public static class | Pure text of the grudge-formed banner. |
 | `GrudgeCandidateFacts` | public class | Every fact GrudgePolicy.ShouldForm and GrudgePolicy.RigidityAt need about a candidate grudge, before it becomes a persisted Grudge. |
+| `GrudgeDisplay` | public class | One grievance line of the encyclopedia as a key: the page words it in the player's language (Mapping/GrudgeText), GrudgeNarrator.DisplayLine is the English. |
 | `GrudgeGesture` | public enum | A gesture the player can offer toward a grudge's holder, matched against the grudge's GrudgeResolutionKind by GrudgeResolutionPolicy. |
 | `GrudgeLedger` | public class | The whole persisted grudge store: every live and resolved Grudge plus the stamped MigrationVersion that makes the one-shot backfill idempotent across session launches. |
 | `GrudgeMigration` | public static class | The pure migration engine. |
@@ -2548,6 +2562,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `GrudgeResolutionPolicy` | public static class | Pure rules deciding what happens when the player offers a GrudgeGesture toward a grudge. |
 | `GrudgeResolutionResult` | public class | The verdict on one offered gesture: GrudgeResolutionOutcome.Resolved hands back the FULL remaining GrudgeResolutionAttempt.EffectiveMagnitude as MagnitudeReduction (so the caller can subtract it from the stored magnitude... |
 | `GrudgeSource` | public enum | Where a Grudge came from. |
+| `GrudgeTargetKind` | public enum | Who a grievance is held against, as the page names them. |
 | `GrudgeToneArbiter` | public static class | Pure precedence rule: whether a dominant live grudge outranks the NPC's overall regard for the player's tone this turn, and the directive line to voice when it does. |
 | `MigrationCandidate` | public class | One backfill candidate: a persisted marker the engine-side scan recognized, plus every fact GrudgePolicy needs to decide whether (and how) it becomes a Grudge. |
 | `PairPeacePolicy` | public static class | Which wrongs a peace made in conversation lays to rest. |
@@ -2556,6 +2571,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `PeaceMemoryNames` | public class | The names a peace memory is written with. |
 | `ProfileEventFacts` | public class | A persisted NotableEvent on some NPC's profile, as read by the engine-side scan. |
 | `QuestOutcomeFacts` | public class | A terminated InformalQuest (Expired/Abandoned), as read by the engine-side scan. |
+| `RigidityBand` | public enum | The five bands of rigidity, from barely worth mentioning to no path. |
 | `SwayExposedFacts` | public class | Facts for Tier2GrudgeRules.SwayExposedGrudge: the player turned X's opinion against this target, and the target heard of it. |
 | `Tier2GrudgeRules` | public static class | Pure Tier 2 grudge SOURCE rules (ROADMAP "new detections, high value"): delivered prisoners, captive-scene abuse (the unified companion-revenge driver), exposed sway, and the unblessed- marriage family. |
 | `ToneRuling` | public enum | How much a dominant live grudge should govern the NPC's overall tone this conversation, ranked from weakest to strongest precedence over stated warmth. |
@@ -2777,7 +2793,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `NarrativePatch` | public class | One module's contribution to one narrative file: where it came from, and what it says. |
 | `NarrativePatchComposer` | public static class | Lays other modules' contributions over one of the mod's own narrative files, in load order. |
 
-### CalradiaRemembers.Logic.Nemesis (14)
+### CalradiaRemembers.Logic.Nemesis (16)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2789,12 +2805,14 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `NemesisMaterializePolicy` | public static class | Pure region-proximity gate for the nemesis materializing into a bandit party the player engages. |
 | `NemesisNameGenerator` | public static class | Pure, deterministic name/epithet minting. |
 | `NemesisNameResult` | public class | The minted name and byname for one nemesis identity. |
+| `NemesisPhrase` | public enum | The shape of one line of the nemesis dossier. |
 | `NemesisResolutionKind` | public enum | How a tracked nemesis's life ended, for wording purposes only (no state of its own). |
 | `NemesisResolutionPolicy` | public static class | Pure classification and wording for a nemesis's closure deed. |
 | `NemesisRevealPolicy` | public static class | Pure pacing policy for the nemesis reveal roll. |
 | `NemesisRoster` | public class | Serializable roster of nemesis identities, living and dead (a dead one is kept for the record but never recurs). |
 | `NemesisRosterPolicy` | public static class | Pure roster lookup: which (if any) living nemesis of a given band culture already claims a given region. |
 | `NemesisRumorLine` | public static class | Pure text for the tavern-keeper's nemesis rumour line: takes the nemesis's display label and his region's display string (both already resolved by the caller, exactly like the lord bounty announcement resolves them) and... |
+| `NemesisSaying` | public class | One line of the nemesis dossier as a key: NemesisDossierBuilder.Sayings. |
 
 ### CalradiaRemembers.Logic.Prisoners (21)
 
@@ -3132,18 +3150,22 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `TournamentTraitFacts` | public class | The hero's own character traits that colour how they carry a tournament result (Bannerlord trait levels, roughly -2..2). |
 | `TournamentsHeard` | public static class | The tournaments a character knows are being held, and the words for them. |
 
-### CalradiaRemembers.Logic.Trauma (8)
+### CalradiaRemembers.Logic.Trauma (12)
 
 | Type | Kind | What it is |
 |---|---|---|
 | `MisdeedFacts` | public class | One kind of deed the player did to one victim, every time it happened. |
 | `MisdeedKind` | public enum | What the player did. |
 | `MisdeedRecord` | public class | One deed of the player, as a source gives it. |
+| `MisdeedSaying` | public class | One line of the Misdeeds section as a key: the encyclopedia words it in the player's language (Mapping/MisdeedsText), MisdeedsPagePolicy.Line is the English. |
+| `MisdeedWhen` | public enum | How many times a deed was done, which decides how the line dates it. |
 | `MisdeedsPagePolicy` | public static class | The Misdeeds section's gate, its gathering, its words and its ledger's save form. |
 | `TraumaAuthor` | public enum | Who did it, as the player saw it. |
 | `TraumaKind` | public enum | What was done. |
 | `TraumaPagePolicy` | public static class | The Trauma section's words, its gate, and the ledger's save form. |
+| `TraumaPhrase` | public enum | Who did it and how it is told: the shape of a Trauma line. |
 | `TraumaRecord` | public class | One aggression a character lived through, as the ledger keeps it. |
+| `TraumaSaying` | public class | One line of the Trauma section as a key: the encyclopedia words it in the player's language (Mapping/TraumaText), TraumaPagePolicy.Line is the English. |
 
 ### CalradiaRemembers.Logic.Troops (3)
 

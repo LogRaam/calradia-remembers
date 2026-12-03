@@ -110,7 +110,7 @@ namespace CalradiaRemembers.Mapping
       // A kinsman of the speaker whom the other killed: the engine's own death mark names the killer.
       private static void AddKinKilled(List<PairRegardTrace> traces, Hero speaker, Hero other, int today, PastMentionRequest age)
       {
-         foreach ((Hero kin, string word) in Kin(speaker))
+         foreach ((Hero kin, PairKin role) in Kin(speaker))
          {
             if (kin == null || !kin.IsDead || kin.DeathMarkKillerHero != other) continue;
 
@@ -119,31 +119,34 @@ namespace CalradiaRemembers.Mapping
             bool dated = deathDay > 0 && deathDay <= today;
             int years = dated ? (today - deathDay) / Math.Max(1, age.DaysInYear) : 0;
             string when = dated ? $" ({PastOnMentionPolicy.AgeOf(deathDay, age)})" : "";
+            int? yearsAgo = dated ? PastOnMentionPolicy.YearsAgo(deathDay, age) : null;
 
-            string their = speaker.IsFemale ? "her" : "his";
+            // The Line is the speaker's side for the prompt, in English; the PageLine is the page's, in the player's language.
+            string word = role.ToString().ToLowerInvariant();
+            string kinName = kin.Name?.ToString();
             traces.Add(new PairRegardTrace {
                Weight = executed ? PairRegardPolicy.KinExecuted() : PairRegardPolicy.KinKilledInBattle(years),
                Line = executed ? $"had your {word} {kin.Name} executed{when}" : $"killed your {word} {kin.Name}{when}",
-               PageLine = executed ? $"had {their} {word} {kin.Name} executed{when}" : $"killed {their} {word} {kin.Name}{when}",
+               PageLine = executed ? PairRegardText.KinExecuted(speaker.IsFemale, role, kinName, yearsAgo) : PairRegardText.KinKilled(speaker.IsFemale, role, kinName, yearsAgo),
                KnownToPlayer = true
             });
          }
       }
 
-      private static IEnumerable<(Hero, string)> Kin(Hero h)
+      private static IEnumerable<(Hero, PairKin)> Kin(Hero h)
       {
-         yield return (h.Father, "father");
-         yield return (h.Mother, "mother");
-         if (h.Spouse != null) yield return (h.Spouse, h.Spouse.IsFemale ? "wife" : "husband");
+         yield return (h.Father, PairKin.Father);
+         yield return (h.Mother, PairKin.Mother);
+         if (h.Spouse != null) yield return (h.Spouse, h.Spouse.IsFemale ? PairKin.Wife : PairKin.Husband);
          if (h.ExSpouses != null)
             foreach (Hero ex in h.ExSpouses)
-               yield return (ex, ex != null && ex.IsFemale ? "wife" : "husband");
+               yield return (ex, ex != null && ex.IsFemale ? PairKin.Wife : PairKin.Husband);
          if (h.Children != null)
             foreach (Hero c in h.Children)
-               yield return (c, c != null && c.IsFemale ? "daughter" : "son");
+               yield return (c, c != null && c.IsFemale ? PairKin.Daughter : PairKin.Son);
          if (h.Siblings != null)
             foreach (Hero s in h.Siblings)
-               yield return (s, s != null && s.IsFemale ? "sister" : "brother");
+               yield return (s, s != null && s.IsFemale ? PairKin.Sister : PairKin.Brother);
       }
 
       // The speaker's own grudges against the other and his appreciations of them, as the ledgers weigh them today.
@@ -160,7 +163,7 @@ namespace CalradiaRemembers.Mapping
 
                traces.Add(new PairRegardTrace {
                   Weight = -GrudgePolicy.EffectiveMagnitude(g, today, traits), Line = $"your grudge: {g.CauseSummary}", KnownToPlayer = g.KnownToPlayer,
-                  PageLine = $"a grudge: {ShownText.Of(g.CauseSummary)}"
+                  PageLine = PairRegardText.Grudge(ShownText.Of(g.CauseSummary))
                });
             }
          }
@@ -171,7 +174,7 @@ namespace CalradiaRemembers.Mapping
             foreach (Appreciation a in AppreciationBehavior.Instance.LiveAppreciationsFor(speaker, today).Where(a => a.TargetId == other.StringId))
                traces.Add(new PairRegardTrace {
                   Weight = AppreciationPolicy.EffectiveMagnitude(a, today, traits), Line = $"you owe them: {a.CauseSummary}", KnownToPlayer = a.KnownToPlayer,
-                  PageLine = $"a debt of gratitude: {ShownText.Of(a.CauseSummary)}"
+                  PageLine = PairRegardText.Debt(ShownText.Of(a.CauseSummary))
                });
          }
       }
@@ -234,7 +237,10 @@ namespace CalradiaRemembers.Mapping
                pardonable?.Add(wrongKind);
             }
 
-            if (weight != 0) traces.Add(new PairRegardTrace {Weight = weight, Line = line, KnownToPlayer = known});
+            if (weight != 0)
+               traces.Add(new PairRegardTrace {
+                  Weight = weight, Line = line, KnownToPlayer = known, PageLine = PairRegardText.Past(e.Summary.Trim().TrimEnd('.'), PastOnMentionPolicy.YearsAgo(e.Day, age))
+               });
          }
       }
 
@@ -251,7 +257,7 @@ namespace CalradiaRemembers.Mapping
 
          try
          {
-            foreach ((Hero kin, string _) in Kin(hero))
+            foreach ((Hero kin, PairKin _) in Kin(hero))
                if (kin?.DeathMarkKillerHero != null) ids.Add(kin.DeathMarkKillerHero.StringId);
 
             int today = (int) CampaignTime.Now.ToDays;

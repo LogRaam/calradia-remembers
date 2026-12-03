@@ -122,6 +122,44 @@ namespace CalradiaRemembers.Logic.Trauma
       public IReadOnlyList<int> Days { get; init; } = Array.Empty<int>();
    }
 
+   /// <summary>How many times a deed was done, which decides how the line dates it.</summary>
+   public enum MisdeedWhen
+   {
+      /// <summary>No day is known.</summary>
+      Undated,
+
+      /// <summary>Once: "in spring 1091".</summary>
+      Once,
+
+      /// <summary>Twice: "twice, the first in spring 1091, the last in summer 1092".</summary>
+      Twice,
+
+      /// <summary>Three times or more: "four times, ...".</summary>
+      Many
+   }
+
+   /// <summary>
+   ///   One line of the Misdeeds section as a key: the encyclopedia words it in the player's language
+   ///   (Mapping/MisdeedsText), <see cref="MisdeedsPagePolicy.Line" /> is the English.
+   /// </summary>
+   public sealed class MisdeedSaying
+   {
+      /// <summary>What the player did.</summary>
+      public MisdeedKind Kind { get; init; }
+
+      /// <summary>The victim's name.</summary>
+      public string Victim { get; init; }
+
+      /// <summary>The victim is a woman (ignored for a realm or a place).</summary>
+      public bool VictimIsFemale { get; init; }
+
+      /// <summary>How the line dates the deed.</summary>
+      public MisdeedWhen When { get; init; }
+
+      /// <summary>The in-game days, oldest first.</summary>
+      public IReadOnlyList<int> Days { get; init; } = Array.Empty<int>();
+   }
+
    /// <summary>The Misdeeds section's gate, its gathering, its words and its ledger's save form.</summary>
    public static class MisdeedsPagePolicy
    {
@@ -205,6 +243,17 @@ namespace CalradiaRemembers.Logic.Trauma
             .OrderBy(m => m.Days[0])
             .ToList();
 
+      /// <summary>The same line as a key: the encyclopedia words it in the player's language, <see cref="Line" /> is the English.</summary>
+      public static MisdeedSaying Saying(MisdeedFacts deed, string victimName, bool victimIsFemale)
+      {
+         IReadOnlyList<int> days = deed?.Days ?? Array.Empty<int>();
+
+         return new MisdeedSaying {
+            Kind = deed?.Kind ?? MisdeedKind.Tormented, Victim = victimName, VictimIsFemale = victimIsFemale, Days = days,
+            When = days.Count == 0 ? MisdeedWhen.Undated : days.Count == 1 ? MisdeedWhen.Once : days.Count == 2 ? MisdeedWhen.Twice : MisdeedWhen.Many
+         };
+      }
+
       /// <summary>
       ///   One line, in the player's second person: "You took Phenoria by force while she was your prisoner, twice, the first
       ///   in spring 1091, the last in summer 1092." <paramref name="victimIsFemale" /> is ignored for a realm.
@@ -239,11 +288,12 @@ namespace CalradiaRemembers.Logic.Trauma
             MisdeedKind.BrokeSecretBargain => $"You took {victimName}'s coin for your silence, then told {his} secret",
             _ => $"You tormented {victimName} {prisoner}"
          };
-         IReadOnlyList<int> days = deed?.Days ?? Array.Empty<int>();
-         if (days.Count == 0) return $"{lead}.";
-         if (days.Count == 1) return $"{lead}, in {when(days[0])}.";
+         MisdeedSaying said = Saying(deed, victimName, victimIsFemale);
+         IReadOnlyList<int> days = said.Days;
+         if (said.When == MisdeedWhen.Undated) return $"{lead}.";
+         if (said.When == MisdeedWhen.Once) return $"{lead}, in {when(days[0])}.";
 
-         return $"{lead}, {(days.Count == 2 ? "twice" : $"{Count(days.Count)} times")}, {Span(days, when)}.";
+         return $"{lead}, {(said.When == MisdeedWhen.Twice ? "twice" : $"{Count(days.Count)} times")}, {Span(days, when)}.";
       }
 
       /// <summary>True when the ledger already holds this deed (same victim, kind and day): a deed noticed twice is kept once.</summary>

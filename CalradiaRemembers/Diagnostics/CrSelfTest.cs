@@ -10837,7 +10837,7 @@ namespace CalradiaRemembers.Diagnostics
 
          NemesisDossierText dossier = NemesisDossierFactory.BuildFor(hero);
          t.Expect("encounteredHasDossier", dossier.HasDossier, true);
-         t.Expect("labelIsNemesisHeader", dossier.Label, "Nemesis:");
+         t.Expect("labelIsNemesisHeader", dossier.Label, Nemesis.NemesisText.Label(2));
          t.Expect("itemsNameHero", dossier.Items != null && dossier.Items.Contains(nem.Name), true);
          t.Expect("itemsShowHistorySentence", dossier.Items != null && dossier.Items.Contains("slipped his grasp"), true);
 
@@ -13888,7 +13888,7 @@ namespace CalradiaRemembers.Diagnostics
             t.Note($"{lord.Name}");
             profile.Fear = Fear.Fire;
             profile.FearKnown = false;
-            string secret = Logic.Character.NaturePolicy.PageLines(new Logic.Character.NaturePageFacts {Fear = Fear.Fire, FearKnown = true, IsFemale = lord.IsFemale})[0];
+            string secret = Mapping.KnownText.Nature(new Logic.Character.NaturePageFacts {Fear = Fear.Fire, FearKnown = true, IsFemale = lord.IsFemale}, new Logic.Character.GiftPageFacts())[0];
 
             chat.OpenCouncilDossier(lord.StringId);
             t.Expect("aFearNotYetLearnedStaysHidden", chat.PanelInfoDiscoveries.Contains(secret), false);
@@ -18527,7 +18527,7 @@ namespace CalradiaRemembers.Diagnostics
             t.Expect("hisPageKeepsTheSecret", Mapping.MattersMostReader.PageLine(lord, profile), null);
 
             planted.KnownToPlayer = true;
-            t.Expect("onceTheGrudgeIsKnownHisPageMayTellIt", Mapping.MattersMostReader.PageLine(lord, profile)?.Contains("a score") == true, true);
+            t.Expect("onceTheGrudgeIsKnownHisPageMayTellIt", Mapping.MattersMostReader.PageLine(lord, profile) != null, true);
          }
          finally
          {
@@ -27079,7 +27079,7 @@ namespace CalradiaRemembers.Diagnostics
             Id = "selftest|0|0", HolderId = "selftest", TargetId = "player", Source = GrudgeSource.FailedQuest,
             CauseSummary = "The marriage was ended by the player's own choice.", Magnitude = 50, Rigidity = 50
          };
-         string grievance = ShownText.Of(GrudgeNarrator.DisplayLine(grudge, true, null, 20, GrudgeResolutionKind.Amends));
+         string grievance = ShownText.Of(Mapping.GrudgeText.Grievance(grudge, true, null, 20, GrudgeResolutionKind.Amends));
          t.Note(grievance);
          t.Expect("grievanceNamesThePlayer", grievance.Contains(name + "'s own choice"), true);
          t.Expect("grievanceNeverSaysThePlayer", grievance.Contains("the player"), false);

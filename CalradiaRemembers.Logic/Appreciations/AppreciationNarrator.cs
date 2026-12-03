@@ -6,6 +6,44 @@
 
 namespace CalradiaRemembers.Logic.Appreciations
 {
+    /// <summary>The four bands of warmth, from barely worth mentioning to a lasting gratitude.</summary>
+    public enum WarmthBand
+    {
+        /// <summary>"a fleeting warmth".</summary>
+        Fleeting,
+
+        /// <summary>"a small kindness remembered".</summary>
+        SmallKindness,
+
+        /// <summary>"a genuine debt of gratitude".</summary>
+        GenuineDebt,
+
+        /// <summary>"a deep and lasting gratitude".</summary>
+        DeepGratitude
+    }
+
+    /// <summary>
+    ///   One kindness line of the encyclopedia as a key: the page words it in the player's language (Mapping/GrudgeText),
+    ///   <see cref="AppreciationNarrator.DisplayLine" /> is the English. The stored cause is data and stays as it was written.
+    /// </summary>
+    public sealed class AppreciationDisplay
+    {
+        /// <summary>How warm it is.</summary>
+        public WarmthBand Band { get; init; }
+
+        /// <summary>The kindness is toward the player ("you"); otherwise it names the target, or says "them" when the name is missing.</summary>
+        public bool TowardThePlayer { get; init; }
+
+        /// <summary>The target's name when it is neither the player nor missing; null when the page says "them".</summary>
+        public string TargetName { get; init; }
+
+        /// <summary>The stored cause made ready to sit mid-sentence (trailing punctuation trimmed, a leading article lowered); null when none is stored.</summary>
+        public string Cause { get; init; }
+
+        /// <summary>How many times it happened; one or less tells nothing.</summary>
+        public int Occurrences { get; init; }
+    }
+
     /// <summary>Pure, numberless text for an appreciation: the warmth band word and the one-sentence prompt line.</summary>
     public static class AppreciationNarrator
     {
@@ -26,11 +64,23 @@ namespace CalradiaRemembers.Logic.Appreciations
         /// </summary>
         public static string WarmthWord(int effectiveMagnitude)
         {
-            if (effectiveMagnitude <= FleetingCeiling) return "a fleeting warmth";
-            if (effectiveMagnitude <= SmallKindnessCeiling) return "a small kindness remembered";
-            if (effectiveMagnitude <= GenuineDebtCeiling) return "a genuine debt of gratitude";
+            switch (BandOf(effectiveMagnitude))
+            {
+                case WarmthBand.Fleeting: return "a fleeting warmth";
+                case WarmthBand.SmallKindness: return "a small kindness remembered";
+                case WarmthBand.GenuineDebt: return "a genuine debt of gratitude";
+                default: return "a deep and lasting gratitude";
+            }
+        }
 
-            return "a deep and lasting gratitude";
+        /// <summary>The band of an effective magnitude: the key behind <see cref="WarmthWord" />.</summary>
+        public static WarmthBand BandOf(int effectiveMagnitude)
+        {
+            if (effectiveMagnitude <= FleetingCeiling) return WarmthBand.Fleeting;
+            if (effectiveMagnitude <= SmallKindnessCeiling) return WarmthBand.SmallKindness;
+            if (effectiveMagnitude <= GenuineDebtCeiling) return WarmthBand.GenuineDebt;
+
+            return WarmthBand.DeepGratitude;
         }
 
         // ── Prompt line ──────────────────────────────────────────────────────
@@ -99,15 +149,30 @@ namespace CalradiaRemembers.Logic.Appreciations
         /// </summary>
         public static string DisplayLine(Appreciation appreciation, bool targetIsPlayer, string targetName, int effectiveMagnitude)
         {
-            if (appreciation == null || effectiveMagnitude <= 0) return null;
+            AppreciationDisplay key = DisplayKey(appreciation, targetIsPlayer, targetName, effectiveMagnitude);
+            if (key == null) return null;
 
             string word = WarmthWord(effectiveMagnitude);
             string verb = DisplayVerbFor(word);
-            string target = targetIsPlayer ? "you" : (string.IsNullOrWhiteSpace(targetName) ? "them" : targetName);
-            string cause = EmbedCause(appreciation.CauseSummary, DisplayFallbackCause)
-                         + RepetitionClause(AppreciationPolicy.OccurrenceCount(appreciation));
+            string target = key.TowardThePlayer ? "you" : key.TargetName ?? "them";
+            string cause = (key.Cause ?? DisplayFallbackCause) + RepetitionClause(key.Occurrences);
 
             return $"{verb} {word} toward {target}, for {cause}.";
+        }
+
+        /// <summary>
+        ///   The same line as a key (null where <see cref="DisplayLine" /> is null): the encyclopedia words it in the player's
+        ///   language.
+        /// </summary>
+        public static AppreciationDisplay DisplayKey(Appreciation appreciation, bool targetIsPlayer, string targetName, int effectiveMagnitude)
+        {
+            if (appreciation == null || effectiveMagnitude <= 0) return null;
+
+            return new AppreciationDisplay {
+                Band = BandOf(effectiveMagnitude), TowardThePlayer = targetIsPlayer,
+                TargetName = targetIsPlayer || string.IsNullOrWhiteSpace(targetName) ? null : targetName,
+                Cause = EmbedCause(appreciation.CauseSummary, null), Occurrences = AppreciationPolicy.OccurrenceCount(appreciation)
+            };
         }
 
         // ── Embedding a stored cause mid-sentence ────────────────────────────

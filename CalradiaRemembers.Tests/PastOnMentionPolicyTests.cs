@@ -142,5 +142,21 @@ namespace CalradiaRemembers.Tests
 
          PastOnMentionPolicy.Line(secret, Asked("x")).Should().StartWith("- " + RumorDiscretion.SecretTag);
       }
+
+      // STAKE (Gabriel, 02/12/2026): the page words the age from its number of years, so the number is the one the English
+      // words are read from: whole years only, never negative, a day in the future is within the year.
+      [TestCase(0, 0, "within the past year")]
+      [TestCase(100, 100, "within the past year")]
+      [TestCase(100, 115, "within the past year")]
+      [TestCase(100, 220, "a year ago")]
+      [TestCase(100, 1180, "9 years ago")]
+      [TestCase(500, 100, "within the past year")]
+      public void GIVEN_a_day_WHEN_its_age_is_read_THEN_the_years_are_the_ones_the_words_tell(int day, int today, string words)
+      {
+         var request = new PastMentionRequest {Today = today, DaysInYear = 120};
+
+         PastOnMentionPolicy.AgeOf(day, request).Should().Be(words);
+         PastOnMentionPolicy.YearsAgo(day, request).Should().Be(words == "within the past year" ? 0 : words == "a year ago" ? 1 : 9);
+      }
    }
 }

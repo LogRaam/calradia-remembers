@@ -6,6 +6,63 @@
 
 namespace CalradiaRemembers.Logic.Grudges
 {
+    /// <summary>The five bands of rigidity, from barely worth mentioning to no path.</summary>
+    public enum RigidityBand
+    {
+        /// <summary>"a passing grievance".</summary>
+        Passing,
+
+        /// <summary>"a fresh wound".</summary>
+        FreshWound,
+
+        /// <summary>"an old bitterness".</summary>
+        OldBitterness,
+
+        /// <summary>"a deep grudge".</summary>
+        DeepGrudge,
+
+        /// <summary>"unforgivable".</summary>
+        Unforgivable
+    }
+
+    /// <summary>Who a grievance is held against, as the page names them.</summary>
+    public enum GrudgeTargetKind
+    {
+        /// <summary>The player: "you".</summary>
+        You,
+
+        /// <summary>Someone, by name.</summary>
+        Named,
+
+        /// <summary>Someone whose name is missing: "them".</summary>
+        Unnamed
+    }
+
+    /// <summary>
+    ///   One grievance line of the encyclopedia as a key: the page words it in the player's language (Mapping/GrudgeText),
+    ///   <see cref="GrudgeNarrator.DisplayLine" /> is the English. The stored cause is data and stays as it was written.
+    /// </summary>
+    public sealed class GrudgeDisplay
+    {
+        /// <summary>How deep it runs.</summary>
+        public RigidityBand Band { get; init; }
+
+        /// <summary>Who it is held against.</summary>
+        public GrudgeTargetKind Target { get; init; }
+
+        /// <summary>The target's name when <see cref="Target" /> is Named.</summary>
+        public string TargetName { get; init; }
+
+        /// <summary>The stored cause with its closing punctuation trimmed; null when none is stored (the page says "an old matter").</summary>
+        public string Cause { get; init; }
+
+        /// <summary>The stored cause is a whole sentence (it ends in its own punctuation), so it follows a colon rather than "over".</summary>
+        public bool CauseIsSentence { get; init; }
+
+        /// <summary>The resolution hint to add, or null (not yet discovered, or none for this kind).</summary>
+        public GrudgeResolutionKind? Hint { get; init; }
+    }
+
     /// <summary>Pure, numberless text for a grudge: the rigidity band word and the one-sentence prompt line.</summary>
     public static class GrudgeNarrator
     {
@@ -26,12 +83,25 @@ namespace CalradiaRemembers.Logic.Grudges
         /// </summary>
         public static string RigidityWord(int rigidity)
         {
-            if (rigidity >= GrudgePolicy.VendettaRigidity) return "unforgivable";
-            if (rigidity <= PassingCeiling) return "a passing grievance";
-            if (rigidity <= FreshWoundCeiling) return "a fresh wound";
-            if (rigidity <= OldBitternessCeiling) return "an old bitterness";
+            switch (BandOf(rigidity))
+            {
+                case RigidityBand.Unforgivable: return "unforgivable";
+                case RigidityBand.Passing: return "a passing grievance";
+                case RigidityBand.FreshWound: return "a fresh wound";
+                case RigidityBand.OldBitterness: return "an old bitterness";
+                default: return "a deep grudge";
+            }
+        }
 
-            return "a deep grudge";
+        /// <summary>The band of a rigidity value: the key behind <see cref="RigidityWord" />.</summary>
+        public static RigidityBand BandOf(int rigidity)
+        {
+            if (rigidity >= GrudgePolicy.VendettaRigidity) return RigidityBand.Unforgivable;
+            if (rigidity <= PassingCeiling) return RigidityBand.Passing;
+            if (rigidity <= FreshWoundCeiling) return RigidityBand.FreshWound;
+            if (rigidity <= OldBitternessCeiling) return RigidityBand.OldBitterness;
+
+            return RigidityBand.DeepGrudge;
         }
 
         // ── Prompt line ──────────────────────────────────────────────────────
@@ -85,32 +155,47 @@ namespace CalradiaRemembers.Logic.Grudges
         /// </summary>
         public static string DisplayLine(Grudge grudge, bool targetIsPlayer, string targetName, int effectiveMagnitude, GrudgeResolutionKind resolutionKind)
         {
-            if (grudge == null || grudge.IsResolved || effectiveMagnitude <= 0) return null;
+            GrudgeDisplay key = DisplayKey(grudge, targetIsPlayer, targetName, effectiveMagnitude, resolutionKind);
+            if (key == null) return null;
 
             string word = RigidityWord(grudge.Rigidity);
             string verb = DisplayVerbFor(word);
-            string target = targetIsPlayer ? "you" : (string.IsNullOrWhiteSpace(targetName) ? "them" : targetName);
+            string target = key.Target == GrudgeTargetKind.You ? "you" : key.Target == GrudgeTargetKind.Unnamed ? "them" : key.TargetName;
+            string cause = key.Cause ?? DisplayFallbackCause;
+
+            string sentence = key.CauseIsSentence
+                ? $"{verb} {word} against {target}: {cause}."
+                : $"{verb} {word} against {target}, over {cause}.";
+
+            string hint = key.Hint == null ? null : DisplayHintFor(key.Hint.Value);
+
+            return string.IsNullOrEmpty(hint) ? sentence : $"{sentence} {hint}";
+        }
+
+        /// <summary>
+        ///   The same line as a key (null where <see cref="DisplayLine" /> is null): the encyclopedia words it in the player's
+        ///   language.
+        /// </summary>
+        public static GrudgeDisplay DisplayKey(Grudge grudge, bool targetIsPlayer, string targetName, int effectiveMagnitude, GrudgeResolutionKind resolutionKind)
+        {
+            if (grudge == null || grudge.IsResolved || effectiveMagnitude <= 0) return null;
+
             // Causes are stored as full first-person sentences (they double as prompt text), so they usually
             // end in their own punctuation. Trim it before embedding so the display reads "...over X." not
             // "...over X.." (a double period the player noticed on the encyclopedia page).
-            string cause = string.IsNullOrWhiteSpace(grudge.CauseSummary)
-                ? DisplayFallbackCause
-                : grudge.CauseSummary.Trim().TrimEnd('.', '!', '?');
+            string cause = string.IsNullOrWhiteSpace(grudge.CauseSummary) ? null : grudge.CauseSummary.Trim().TrimEnd('.', '!', '?');
 
             // A cause stored as a whole sentence (it ends in its own punctuation) read "...over The marriage was
             // ended by..." (Gabriel's screenshot, 17/10/2026); it now follows a colon. A bare matter keeps "over".
             string stored = grudge.CauseSummary?.Trim() ?? string.Empty;
             bool causeIsSentence = stored.Length > 0 && ".!?".IndexOf(stored[stored.Length - 1]) >= 0;
 
-            string sentence = causeIsSentence
-                ? $"{verb} {word} against {target}: {cause}."
-                : $"{verb} {word} against {target}, over {cause}.";
-
-            if (!grudge.ResolutionHintDiscovered) return sentence;
-
-            string hint = DisplayHintFor(resolutionKind);
-
-            return string.IsNullOrEmpty(hint) ? sentence : $"{sentence} {hint}";
+            return new GrudgeDisplay {
+                Band = BandOf(grudge.Rigidity),
+                Target = targetIsPlayer ? GrudgeTargetKind.You : string.IsNullOrWhiteSpace(targetName) ? GrudgeTargetKind.Unnamed : GrudgeTargetKind.Named,
+                TargetName = targetName, Cause = cause, CauseIsSentence = causeIsSentence,
+                Hint = grudge.ResolutionHintDiscovered && !string.IsNullOrEmpty(DisplayHintFor(resolutionKind)) ? resolutionKind : null
+            };
         }
 
         /// <summary>A verb keyed to the rigidity band, so the sentence reads naturally at every band.</summary>

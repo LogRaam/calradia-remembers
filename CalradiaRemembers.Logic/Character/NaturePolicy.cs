@@ -60,6 +60,19 @@ namespace CalradiaRemembers.Logic.Character
       public bool IsFemale { get; init; }
    }
 
+   /// <summary>One line of a character's page as a key: a fear, or a superstition; the encyclopedia words it in the player's language.</summary>
+   public sealed class NatureSaying
+   {
+      /// <summary>What they fear; None when this line is the superstition.</summary>
+      public Fear Fear { get; init; }
+
+      /// <summary>The superstition they keep; None when this line is the fear.</summary>
+      public Superstition Superstition { get; init; }
+
+      /// <summary>The character is a woman.</summary>
+      public bool Female { get; init; }
+   }
+
    /// <summary>Rolls and words a character's fear and superstition. Pure.</summary>
    public static class NaturePolicy
    {
@@ -85,14 +98,19 @@ namespace CalradiaRemembers.Logic.Character
       /// <summary>The lines on their page, only what the player has learned.</summary>
       public static IReadOnlyList<string> PageLines(NaturePageFacts f)
       {
-         var lines = new List<string>();
+         string she = f?.IsFemale == true ? "She" : "He";
+
+         return Sayings(f).Select(s => s.Fear != Fear.None ? $"{she} fears {FearNoun(s.Fear)}." : $"{she} {BeliefLine(s.Superstition)}.").ToList();
+      }
+
+      /// <summary>The same lines as keys, the fear first: the encyclopedia words them in the player's language.</summary>
+      public static IReadOnlyList<NatureSaying> Sayings(NaturePageFacts f)
+      {
+         var lines = new List<NatureSaying>();
          if (f == null) return lines;
 
-         string she = f.IsFemale ? "She" : "He";
-         string fear = f.FearKnown ? FearNoun(f.Fear) : null;
-         if (fear != null) lines.Add($"{she} fears {fear}.");
-         string belief = f.SuperstitionKnown ? BeliefLine(f.Superstition) : null;
-         if (belief != null) lines.Add($"{she} {belief}.");
+         if (f.FearKnown && FearNoun(f.Fear) != null) lines.Add(new NatureSaying {Fear = f.Fear, Female = f.IsFemale});
+         if (f.SuperstitionKnown && BeliefLine(f.Superstition) != null) lines.Add(new NatureSaying {Superstition = f.Superstition, Female = f.IsFemale});
 
          return lines;
       }

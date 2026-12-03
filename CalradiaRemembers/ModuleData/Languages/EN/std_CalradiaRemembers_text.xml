@@ -258,6 +258,24 @@
     <string id="CR_DUEL_SpoilsRecovered" text="Among the spoils you recover {ITEM}, taken from you in captivity." />
     <string id="CR_DUEL_SteelAsk" text="{OPPONENT} demands satisfaction of you: only steel will answer this. Do you take up the challenge?" />
     <!-- ENC -->
+    <string id="CR_ENC_AccordAYoungCompanion" text="a young companion" />
+    <string id="CR_ENC_AccordGiven" text="Gave {HOSTAGE} to you as a hostage of good faith, sworn at a parley. If their house breaks faith, {HOSTAGE} is forfeit to you." />
+    <string id="CR_ENC_AccordGivenTerm" text="Gave {HOSTAGE} to you as a hostage of good faith, sworn at a parley {TERM}. If their house breaks faith, {HOSTAGE} is forfeit to you." />
+    <string id="CR_ENC_AccordHeld" text="Held by you as a hostage of their house's good faith, given at a parley. If their house takes arms against you, they are forfeit to your dungeon." />
+    <string id="CR_ENC_AccordHeldTerm" text="Held by you as a hostage of their house's good faith, given at a parley {TERM}. If their house takes arms against you, they are forfeit to your dungeon." />
+    <string id="CR_ENC_AccordOneOfTheirKin" text="one of their kin" />
+    <string id="CR_ENC_AccordOneOfYourClan" text="one of your clan" />
+    <string id="CR_ENC_AccordPact" text="Bound to you by a non-aggression pact, sworn at a parley." />
+    <string id="CR_ENC_AccordPactTerm" text="Bound to you by a non-aggression pact, sworn at a parley {TERM}." />
+    <string id="CR_ENC_AccordStipend" text="Receives a stipend of {AMOUNT} denars a day from you, settled at a council." />
+    <string id="CR_ENC_AccordStipendTerm" text="Receives a stipend of {AMOUNT} denars a day from you, settled at a council {TERM}." />
+    <string id="CR_ENC_AccordTermMany" text="({DAYS} days remain)" />
+    <string id="CR_ENC_AccordTermOne" text="(1 day remains)" />
+    <string id="CR_ENC_AccordTribute" text="Owes you a tribute of {AMOUNT} denars a day, sworn at a parley." />
+    <string id="CR_ENC_AccordTributeBehind" text="They have fallen behind on it lately." />
+    <string id="CR_ENC_AccordTributeTerm" text="Owes you a tribute of {AMOUNT} denars a day, sworn at a parley {TERM}." />
+    <string id="CR_ENC_AccordWardMentor" text="Mentors {WARD} as a ward, sponsored at your council." />
+    <string id="CR_ENC_AccordWardProtege" text="Fostered as a ward, mentored by {MENTOR}, sponsored at your council." />
     <string id="CR_ENC_AddMoreInfo" text="Add more info" />
     <string id="CR_ENC_AppearanceHeader" text="How others see you" />
     <string id="CR_ENC_BandBitterGrudge" text="bitter grudge" />
@@ -284,12 +302,74 @@
     <string id="CR_ENC_BearingIsWaryOfYou" text="is wary of you" />
     <string id="CR_ENC_BearingRespectsYourStrength" text="respects your strength" />
     <string id="CR_ENC_BearingTrustsYourWord" text="trusts your word" />
+    <string id="CR_ENC_BeliefAncestorsHe" text="He believes the dead watch and judge the living." />
+    <string id="CR_ENC_BeliefAncestorsShe" text="She believes the dead watch and judge the living." />
+    <string id="CR_ENC_BeliefCharmsHe" text="He never goes without a lucky charm." />
+    <string id="CR_ENC_BeliefCharmsShe" text="She never goes without a lucky charm." />
+    <string id="CR_ENC_BeliefDreamsHe" text="He takes dreams for portents." />
+    <string id="CR_ENC_BeliefDreamsShe" text="She takes dreams for portents." />
+    <string id="CR_ENC_BeliefEvilEyeHe" text="He fears the evil eye and ill-wishing." />
+    <string id="CR_ENC_BeliefEvilEyeShe" text="She fears the evil eye and ill-wishing." />
+    <string id="CR_ENC_BeliefMoonHe" text="He holds that the moon decides good days and bad." />
+    <string id="CR_ENC_BeliefMoonShe" text="She holds that the moon decides good days and bad." />
+    <string id="CR_ENC_BeliefOmensHe" text="He reads omens in birds and signs before a battle or a journey." />
+    <string id="CR_ENC_BeliefOmensShe" text="She reads omens in birds and signs before a battle or a journey." />
+    <string id="CR_ENC_BeliefRitualsHe" text="He keeps a small ritual before every fight or journey." />
+    <string id="CR_ENC_BeliefRitualsShe" text="She keeps a small ritual before every fight or journey." />
+    <string id="CR_ENC_BeliefThresholdsHe" text="He keeps iron or salt at the door against ill luck." />
+    <string id="CR_ENC_BeliefThresholdsShe" text="She keeps iron or salt at the door against ill luck." />
     <string id="CR_ENC_ClanRelation" text="Clan Relation" />
     <string id="CR_ENC_ContentmentHeader" text="Contentment:" />
     <string id="CR_ENC_ContentmentValue" text="{BAND} ({SCORE})" />
     <string id="CR_ENC_DiscoveriesHeader" text="Discoveries:" />
     <string id="CR_ENC_EditYourNote" text="Edit your note" />
+    <string id="CR_ENC_FearClosedSpacesHe" text="He fears closed, narrow places." />
+    <string id="CR_ENC_FearClosedSpacesShe" text="She fears closed, narrow places." />
+    <string id="CR_ENC_FearFireHe" text="He fears fire." />
+    <string id="CR_ENC_FearFireShe" text="She fears fire." />
+    <string id="CR_ENC_FearHeightsHe" text="He fears heights." />
+    <string id="CR_ENC_FearHeightsShe" text="She fears heights." />
+    <string id="CR_ENC_FearSicknessHe" text="He fears sickness." />
+    <string id="CR_ENC_FearSicknessShe" text="She fears sickness." />
+    <string id="CR_ENC_FearSnakesHe" text="He fears snakes." />
+    <string id="CR_ENC_FearSnakesShe" text="She fears snakes." />
+    <string id="CR_ENC_FearTheDarkHe" text="He fears the dark." />
+    <string id="CR_ENC_FearTheDarkShe" text="She fears the dark." />
+    <string id="CR_ENC_FearTheSeaHe" text="He fears the sea." />
+    <string id="CR_ENC_FearTheSeaShe" text="She fears the sea." />
+    <string id="CR_ENC_FearWolvesHe" text="He fears wolves." />
+    <string id="CR_ENC_FearWolvesShe" text="She fears wolves." />
+    <string id="CR_ENC_GiftNounAle" text="ale" />
+    <string id="CR_ENC_GiftNounArmor" text="armour" />
+    <string id="CR_ENC_GiftNounDelicacies" text="delicacies" />
+    <string id="CR_ENC_GiftNounFineCloth" text="fine cloth" />
+    <string id="CR_ENC_GiftNounFurs" text="furs" />
+    <string id="CR_ENC_GiftNounHorses" text="horses" />
+    <string id="CR_ENC_GiftNounJewelry" text="jewelry" />
+    <string id="CR_ENC_GiftNounVelvet" text="velvet" />
+    <string id="CR_ENC_GiftNounWeapons" text="weapons" />
+    <string id="CR_ENC_GiftNounWine" text="wine" />
+    <string id="CR_ENC_GiftsColdHe" text="Gifts that leave him cold: {KINDS}." />
+    <string id="CR_ENC_GiftsColdShe" text="Gifts that leave her cold: {KINDS}." />
+    <string id="CR_ENC_GiftsDelightHe" text="Gifts that delight him: {KINDS}." />
+    <string id="CR_ENC_GiftsDelightShe" text="Gifts that delight her: {KINDS}." />
     <string id="CR_ENC_GrievancesHeader" text="Grievances:" />
+    <string id="CR_ENC_GrudgeCauseFallback" text="an old matter" />
+    <string id="CR_ENC_GrudgeDeepGrudgeOver" text="Carries a deep grudge against {TARGET}, over {CAUSE}." />
+    <string id="CR_ENC_GrudgeDeepGrudgeSentence" text="Carries a deep grudge against {TARGET}: {CAUSE}." />
+    <string id="CR_ENC_GrudgeFreshWoundOver" text="Nurses a fresh wound against {TARGET}, over {CAUSE}." />
+    <string id="CR_ENC_GrudgeFreshWoundSentence" text="Nurses a fresh wound against {TARGET}: {CAUSE}." />
+    <string id="CR_ENC_GrudgeHintAmends" text="A sincere amend might yet mend it." />
+    <string id="CR_ENC_GrudgeHintDeed" text="Only a deed in their favour would answer for it." />
+    <string id="CR_ENC_GrudgeHintGift" text="A worthy gift might soften it." />
+    <string id="CR_ENC_GrudgeHintTime" text="Time may be the only balm." />
+    <string id="CR_ENC_GrudgeHintUnforgivable" text="There is no mending this." />
+    <string id="CR_ENC_GrudgeOldBitternessOver" text="Holds an old bitterness against {TARGET}, over {CAUSE}." />
+    <string id="CR_ENC_GrudgeOldBitternessSentence" text="Holds an old bitterness against {TARGET}: {CAUSE}." />
+    <string id="CR_ENC_GrudgePassingOver" text="Bears a passing grievance against {TARGET}, over {CAUSE}." />
+    <string id="CR_ENC_GrudgePassingSentence" text="Bears a passing grievance against {TARGET}: {CAUSE}." />
+    <string id="CR_ENC_GrudgeUnforgivableOver" text="Harbors unforgivable against {TARGET}, over {CAUSE}." />
+    <string id="CR_ENC_GrudgeUnforgivableSentence" text="Harbors unforgivable against {TARGET}: {CAUSE}." />
     <string id="CR_ENC_HappinessContent" text="content in your service" />
     <string id="CR_ENC_HappinessDevoted" text="devoted to your service" />
     <string id="CR_ENC_HappinessDisgruntled" text="disgruntled, and speaking of leaving" />
@@ -448,9 +528,113 @@
     <string id="CR_ENC_HouseThrough" text="through {NAME}" />
     <string id="CR_ENC_HousesHeader" text="Houses:" />
     <string id="CR_ENC_HousesHeaderThrough" text="Houses ({HOUSE}, through {HEAD}):" />
+    <string id="CR_ENC_KindCauseFallback" text="a kindness from before" />
+    <string id="CR_ENC_KindDeepGratitude" text="Cherishes a deep and lasting gratitude toward {TARGET}, for {CAUSE}{REPEAT}." />
+    <string id="CR_ENC_KindFleeting" text="Feels a fleeting warmth toward {TARGET}, for {CAUSE}{REPEAT}." />
+    <string id="CR_ENC_KindGenuineDebt" text="Holds a genuine debt of gratitude toward {TARGET}, for {CAUSE}{REPEAT}." />
+    <string id="CR_ENC_KindRepeatFive" text=", five times over" />
+    <string id="CR_ENC_KindRepeatFour" text=", four times over" />
+    <string id="CR_ENC_KindRepeatMany" text=", many times over" />
+    <string id="CR_ENC_KindRepeatSix" text=", six times over" />
+    <string id="CR_ENC_KindRepeatThree" text=", three times over" />
+    <string id="CR_ENC_KindRepeatTwice" text=", twice over" />
+    <string id="CR_ENC_KindSmallKindness" text="Carries a small kindness remembered toward {TARGET}, for {CAUSE}{REPEAT}." />
     <string id="CR_ENC_KindnessesHeader" text="Kindnesses:" />
     <string id="CR_ENC_KnownHeader" text="What You Know:" />
+    <string id="CR_ENC_MattersMostChildrenHe" text="What matters most to him: his children." />
+    <string id="CR_ENC_MattersMostChildrenShe" text="What matters most to her: her children." />
+    <string id="CR_ENC_MattersMostFreedomHe" text="What matters most to him: his freedom." />
+    <string id="CR_ENC_MattersMostFreedomShe" text="What matters most to her: her freedom." />
+    <string id="CR_ENC_MattersMostGloryHe" text="What matters most to him: glory in battle." />
+    <string id="CR_ENC_MattersMostGloryShe" text="What matters most to her: glory in battle." />
+    <string id="CR_ENC_MattersMostHouseHonorHe" text="What matters most to him: the honour of his house." />
+    <string id="CR_ENC_MattersMostHouseHonorShe" text="What matters most to her: the honour of her house." />
+    <string id="CR_ENC_MattersMostKinHe" text="What matters most to him: his family." />
+    <string id="CR_ENC_MattersMostKinShe" text="What matters most to her: her family." />
+    <string id="CR_ENC_MattersMostLandsHe" text="What matters most to him: his lands and the people on them." />
+    <string id="CR_ENC_MattersMostLandsShe" text="What matters most to her: her lands and the people on them." />
+    <string id="CR_ENC_MattersMostLoverHe" text="What matters most to him: his lover." />
+    <string id="CR_ENC_MattersMostLoverShe" text="What matters most to her: her lover." />
+    <string id="CR_ENC_MattersMostLoverUnknownHe" text="What matters most to him: someone he loves." />
+    <string id="CR_ENC_MattersMostLoverUnknownShe" text="What matters most to her: someone she loves." />
+    <string id="CR_ENC_MattersMostPowerHe" text="What matters most to him: power." />
+    <string id="CR_ENC_MattersMostPowerShe" text="What matters most to her: power." />
+    <string id="CR_ENC_MattersMostSpouseHe" text="What matters most to him: his wife." />
+    <string id="CR_ENC_MattersMostSpouseShe" text="What matters most to her: her husband." />
+    <string id="CR_ENC_MattersMostThePlayerHe" text="What matters most to him: you." />
+    <string id="CR_ENC_MattersMostThePlayerShe" text="What matters most to her: you." />
+    <string id="CR_ENC_MattersMostVengeanceHe" text="What matters most to him: a score he means to settle." />
+    <string id="CR_ENC_MattersMostVengeanceShe" text="What matters most to her: a score she means to settle." />
+    <string id="CR_ENC_MattersMostWealthHe" text="What matters most to him: wealth." />
+    <string id="CR_ENC_MattersMostWealthShe" text="What matters most to her: wealth." />
+    <string id="CR_ENC_MisdeedBeat" text="You beat {NAME}{TAIL}." />
+    <string id="CR_ENC_MisdeedBrokeExtortionBargainHe" text="You took {NAME}'s coin to spare his lands, then raided them{TAIL}." />
+    <string id="CR_ENC_MisdeedBrokeExtortionBargainShe" text="You took {NAME}'s coin to spare her lands, then raided them{TAIL}." />
+    <string id="CR_ENC_MisdeedBrokeSecretBargainHe" text="You took {NAME}'s coin for your silence, then told his secret{TAIL}." />
+    <string id="CR_ENC_MisdeedBrokeSecretBargainShe" text="You took {NAME}'s coin for your silence, then told her secret{TAIL}." />
+    <string id="CR_ENC_MisdeedBrokeWordHe" text="You broke your word to {NAME} on a task he gave you{TAIL}." />
+    <string id="CR_ENC_MisdeedBrokeWordShe" text="You broke your word to {NAME} on a task she gave you{TAIL}." />
+    <string id="CR_ENC_MisdeedDevastated" text="You devastated {NAME} after taking it{TAIL}." />
+    <string id="CR_ENC_MisdeedExecuted" text="You had {NAME} put to death{TAIL}." />
+    <string id="CR_ENC_MisdeedExposedSecret" text="You told the world of {NAME}'s hidden affair{TAIL}." />
+    <string id="CR_ENC_MisdeedExtorted" text="You extorted {NAME}{TAIL}." />
+    <string id="CR_ENC_MisdeedForsookRealm" text="You forsook your oath to {NAME}{TAIL}." />
+    <string id="CR_ENC_MisdeedHandedToEnemyHe" text="You handed {NAME} over to his enemies while he was your prisoner{TAIL}." />
+    <string id="CR_ENC_MisdeedHandedToEnemyShe" text="You handed {NAME} over to her enemies while she was your prisoner{TAIL}." />
+    <string id="CR_ENC_MisdeedInterrogatedHe" text="You interrogated {NAME} under duress while he was your prisoner{TAIL}." />
+    <string id="CR_ENC_MisdeedInterrogatedShe" text="You interrogated {NAME} under duress while she was your prisoner{TAIL}." />
+    <string id="CR_ENC_MisdeedLayWithSpouseOfHe" text="You lay with {NAME}'s wife{TAIL}." />
+    <string id="CR_ENC_MisdeedLayWithSpouseOfShe" text="You lay with {NAME}'s husband{TAIL}." />
+    <string id="CR_ENC_MisdeedMurdered" text="You killed {NAME} outside of battle{TAIL}." />
+    <string id="CR_ENC_MisdeedPillaged" text="You gave {NAME} to your men to pillage after taking it{TAIL}." />
+    <string id="CR_ENC_MisdeedRaidedAtPeace" text="You fell on {NAME} when it was at peace with you{TAIL}." />
+    <string id="CR_ENC_MisdeedRaidedInWar" text="You raided {NAME} in a war against its realm{TAIL}." />
+    <string id="CR_ENC_MisdeedRobbed" text="You robbed {NAME} by force{TAIL}." />
+    <string id="CR_ENC_MisdeedStoleSpouseHe" text="You took {NAME}'s wife from him{TAIL}." />
+    <string id="CR_ENC_MisdeedStoleSpouseShe" text="You took {NAME}'s husband from her{TAIL}." />
+    <string id="CR_ENC_MisdeedTailMany" text=", {COUNT} times, {SPAN}" />
+    <string id="CR_ENC_MisdeedTailOnce" text=", in {WHEN}" />
+    <string id="CR_ENC_MisdeedTailTwice" text=", twice, {SPAN}" />
+    <string id="CR_ENC_MisdeedTookByForceHe" text="You took {NAME} by force while he was your prisoner{TAIL}." />
+    <string id="CR_ENC_MisdeedTookByForceShe" text="You took {NAME} by force while she was your prisoner{TAIL}." />
+    <string id="CR_ENC_MisdeedTormentedHe" text="You tormented {NAME} while he was your prisoner{TAIL}." />
+    <string id="CR_ENC_MisdeedTormentedShe" text="You tormented {NAME} while she was your prisoner{TAIL}." />
+    <string id="CR_ENC_MisdeedTorturedHe" text="You tortured {NAME} while he was your prisoner{TAIL}." />
+    <string id="CR_ENC_MisdeedTorturedShe" text="You tortured {NAME} while she was your prisoner{TAIL}." />
+    <string id="CR_ENC_MisdeedUnfaithful" text="You were unfaithful to {NAME}{TAIL}." />
     <string id="CR_ENC_MisdeedsHeader" text="Misdeeds:" />
+    <string id="CR_ENC_NemesisCrossedMany" text="You have crossed his path {COUNT} times." />
+    <string id="CR_ENC_NemesisCrossedOnce" text="You have crossed his path once." />
+    <string id="CR_ENC_NemesisIdentityBare" text="{NAME} is a bandit boss you have crossed paths with." />
+    <string id="CR_ENC_NemesisIdentityCulture" text="{NAME} leads a band of {CULTURE}." />
+    <string id="CR_ENC_NemesisIdentityCultureRegion" text="{NAME} leads a band of {CULTURE}, haunting the country around {REGION}." />
+    <string id="CR_ENC_NemesisIdentityRegion" text="{NAME} is a bandit boss haunting the country around {REGION}." />
+    <string id="CR_ENC_NemesisLabel" text="Nemesis:" />
+    <string id="CR_ENC_NemesisRecapturedMany" text="He has recaptured you {COUNT} times, after you had escaped his hold." />
+    <string id="CR_ENC_NemesisRecapturedOnce" text="He recaptured you once, after you had escaped his hold." />
+    <string id="CR_ENC_NemesisWilds" text="the wilds" />
+    <string id="CR_ENC_PairAgeOneYear" text="a year ago" />
+    <string id="CR_ENC_PairAgeWithinYear" text="within the past year" />
+    <string id="CR_ENC_PairAgeYears" text="{YEARS} years ago" />
+    <string id="CR_ENC_PairDebt" text="a debt of gratitude: {CAUSE}" />
+    <string id="CR_ENC_PairExecutedDatedHe" text="had his {KIN} {NAME} executed ({AGE})" />
+    <string id="CR_ENC_PairExecutedDatedShe" text="had her {KIN} {NAME} executed ({AGE})" />
+    <string id="CR_ENC_PairExecutedHe" text="had his {KIN} {NAME} executed" />
+    <string id="CR_ENC_PairExecutedShe" text="had her {KIN} {NAME} executed" />
+    <string id="CR_ENC_PairGrudge" text="a grudge: {CAUSE}" />
+    <string id="CR_ENC_PairKilledDatedHe" text="killed his {KIN} {NAME} ({AGE})" />
+    <string id="CR_ENC_PairKilledDatedShe" text="killed her {KIN} {NAME} ({AGE})" />
+    <string id="CR_ENC_PairKilledHe" text="killed his {KIN} {NAME}" />
+    <string id="CR_ENC_PairKilledShe" text="killed her {KIN} {NAME}" />
+    <string id="CR_ENC_PairKinBrother" text="brother" />
+    <string id="CR_ENC_PairKinDaughter" text="daughter" />
+    <string id="CR_ENC_PairKinFather" text="father" />
+    <string id="CR_ENC_PairKinHusband" text="husband" />
+    <string id="CR_ENC_PairKinMother" text="mother" />
+    <string id="CR_ENC_PairKinSister" text="sister" />
+    <string id="CR_ENC_PairKinSon" text="son" />
+    <string id="CR_ENC_PairKinWife" text="wife" />
+    <string id="CR_ENC_PairPast" text="{SUMMARY} ({AGE})" />
     <string id="CR_ENC_PersonEnemy" text="{NAME}, enemy" />
     <string id="CR_ENC_PersonFriend" text="{NAME}, friend" />
     <string id="CR_ENC_PersonalRegardHeader" text="Personal regard:" />
@@ -463,7 +647,37 @@
     <string id="CR_ENC_RegardUnknown" text="unknown" />
     <string id="CR_ENC_RegardWhyHeader" text="Why:" />
     <string id="CR_ENC_StandingAccordsHeader" text="Standing accords:" />
+    <string id="CR_ENC_TargetThem" text="them" />
+    <string id="CR_ENC_TargetYou" text="you" />
+    <string id="CR_ENC_TraumaByCaptorFacelessHe" text="He was {VERB} by his captors while held captive, before your eyes, in {WHEN}." />
+    <string id="CR_ENC_TraumaByCaptorFacelessShe" text="She was {VERB} by her captors while held captive, before your eyes, in {WHEN}." />
+    <string id="CR_ENC_TraumaByCaptorNamedHe" text="He was {VERB} by {CAPTOR} while held captive, before your eyes, in {WHEN}." />
+    <string id="CR_ENC_TraumaByCaptorNamedShe" text="She was {VERB} by {CAPTOR} while held captive, before your eyes, in {WHEN}." />
+    <string id="CR_ENC_TraumaByCaptorsMenFacelessHe" text="He was {VERB} by his captors' men while held captive, before your eyes, in {WHEN}." />
+    <string id="CR_ENC_TraumaByCaptorsMenFacelessShe" text="She was {VERB} by her captors' men while held captive, before your eyes, in {WHEN}." />
+    <string id="CR_ENC_TraumaByCaptorsMenNamedHe" text="He was {VERB} by the men of {CAPTOR} while held captive, before your eyes, in {WHEN}." />
+    <string id="CR_ENC_TraumaByCaptorsMenNamedShe" text="She was {VERB} by the men of {CAPTOR} while held captive, before your eyes, in {WHEN}." />
+    <string id="CR_ENC_TraumaByYouAloneHe" text="He was {VERB} by you, in {WHEN}." />
+    <string id="CR_ENC_TraumaByYouAloneShe" text="She was {VERB} by you, in {WHEN}." />
+    <string id="CR_ENC_TraumaByYouWhilePrisonerHe" text="He was {VERB} by you while your prisoner, in {WHEN}." />
+    <string id="CR_ENC_TraumaByYouWhilePrisonerShe" text="She was {VERB} by you while your prisoner, in {WHEN}." />
+    <string id="CR_ENC_TraumaByYourHandsForcedFacelessHe" text="He was {VERB} by your own hands, forced on you by his captors, while you were both held captive, in {WHEN}." />
+    <string id="CR_ENC_TraumaByYourHandsForcedFacelessShe" text="She was {VERB} by your own hands, forced on you by her captors, while you were both held captive, in {WHEN}." />
+    <string id="CR_ENC_TraumaByYourHandsForcedNamedHe" text="He was {VERB} by your own hands, forced on you by {CAPTOR}, while you were both held captive, in {WHEN}." />
+    <string id="CR_ENC_TraumaByYourHandsForcedNamedShe" text="She was {VERB} by your own hands, forced on you by {CAPTOR}, while you were both held captive, in {WHEN}." />
     <string id="CR_ENC_TraumaHeader" text="Trauma:" />
+    <string id="CR_ENC_TraumaVerbAssaultedHe" text="assaulted" />
+    <string id="CR_ENC_TraumaVerbAssaultedShe" text="assaulted" />
+    <string id="CR_ENC_TraumaVerbBeatenHe" text="beaten down" />
+    <string id="CR_ENC_TraumaVerbBeatenShe" text="beaten down" />
+    <string id="CR_ENC_TraumaVerbInterrogatedHe" text="harshly interrogated" />
+    <string id="CR_ENC_TraumaVerbInterrogatedShe" text="harshly interrogated" />
+    <string id="CR_ENC_TraumaVerbRobbedHe" text="robbed at swordpoint" />
+    <string id="CR_ENC_TraumaVerbRobbedShe" text="robbed at swordpoint" />
+    <string id="CR_ENC_TraumaVerbTormentedHe" text="tormented" />
+    <string id="CR_ENC_TraumaVerbTormentedShe" text="tormented" />
+    <string id="CR_ENC_TraumaVerbTorturedHe" text="tortured" />
+    <string id="CR_ENC_TraumaVerbTorturedShe" text="tortured" />
     <!-- ENVOY -->
     <string id="CR_ENVOY_Receive" text="Receive the envoy" />
     <string id="CR_ENVOY_RidesUpToSpeak" text="An envoy of {LORD} rides up under a flag of truce and asks to speak with you about {CAPTIVE}, whom you hold." />

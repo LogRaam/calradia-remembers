@@ -158,11 +158,18 @@ namespace CalradiaRemembers.Logic
                         .ToList();
         }
 
+        /// <summary>How many whole years ago a day was: the number behind <see cref="AgeOf" />, which the page words in the player's language.</summary>
+        public static int YearsAgo(int day, PastMentionRequest r)
+        {
+            int daysInYear = r == null || r.DaysInYear <= 0 ? 1 : r.DaysInYear;
+
+            return Math.Max(0, ((r?.Today ?? day) - day) / daysInYear);
+        }
+
         /// <summary>How long ago, in words: "within the past year", "a year ago", "nine years ago".</summary>
         public static string AgeOf(int day, PastMentionRequest r)
         {
-            int daysInYear = r == null || r.DaysInYear <= 0 ? 1 : r.DaysInYear;
-            int years = Math.Max(0, ((r?.Today ?? day) - day) / daysInYear);
+            int years = YearsAgo(day, r);
 
             return years == 0 ? "within the past year"
                  : years == 1 ? "a year ago"

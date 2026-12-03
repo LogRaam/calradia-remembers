@@ -79,6 +79,19 @@ namespace CalradiaRemembers.Logic.Character
       Cold
    }
 
+   /// <summary>One line of a character's page as a key: the kinds of gift they love, or the kinds that leave them cold.</summary>
+   public sealed class GiftSaying
+   {
+      /// <summary>The kinds that delight them (true), or the kinds that leave them cold (false).</summary>
+      public bool Delights { get; init; }
+
+      /// <summary>The kinds the player has learned, in the order of the roll; never empty, never None or Silver.</summary>
+      public IReadOnlyList<GiftKind> Kinds { get; init; }
+
+      /// <summary>The character is a woman.</summary>
+      public bool Female { get; init; }
+   }
+
    /// <summary>Rolls gift tastes, reads an item's kind, sizes a gift's regard and words what was learned. Pure.</summary>
    public static class GiftTastePolicy
    {
@@ -157,16 +170,26 @@ namespace CalradiaRemembers.Logic.Character
       /// <summary>The lines on their page: only the tastes the player has learned.</summary>
       public static IReadOnlyList<string> PageLines(GiftPageFacts f)
       {
-         var knownSet = new HashSet<GiftKind>(f?.Known ?? new List<GiftKind>());
-         List<string> l = (f?.Loved ?? new List<GiftKind>()).Where(knownSet.Contains).Select(Noun).Where(n => n != null).ToList();
-         List<string> c = (f?.Cold ?? new List<GiftKind>()).Where(knownSet.Contains).Select(Noun).Where(n => n != null).ToList();
          string her = f?.IsFemale == true ? "her" : "him";
-         var lines = new List<string>();
-         if (l.Count > 0) lines.Add($"Gifts that delight {her}: {Joined(l)}.");
-         if (c.Count > 0) lines.Add($"Gifts that leave {her} cold: {Joined(c)}.");
+
+         return Sayings(f).Select(s => s.Delights ? $"Gifts that delight {her}: {Joined(Nouns(s))}." : $"Gifts that leave {her} cold: {Joined(Nouns(s))}.").ToList();
+      }
+
+      /// <summary>The same lines as keys: only the tastes the player has learned, the loved kinds first.</summary>
+      public static IReadOnlyList<GiftSaying> Sayings(GiftPageFacts f)
+      {
+         var knownSet = new HashSet<GiftKind>(f?.Known ?? new List<GiftKind>());
+         List<GiftKind> l = (f?.Loved ?? new List<GiftKind>()).Where(k => knownSet.Contains(k) && Noun(k) != null).ToList();
+         List<GiftKind> c = (f?.Cold ?? new List<GiftKind>()).Where(k => knownSet.Contains(k) && Noun(k) != null).ToList();
+         bool female = f?.IsFemale == true;
+         var lines = new List<GiftSaying>();
+         if (l.Count > 0) lines.Add(new GiftSaying {Delights = true, Kinds = l, Female = female});
+         if (c.Count > 0) lines.Add(new GiftSaying {Delights = false, Kinds = c, Female = female});
 
          return lines;
       }
+
+      private static List<string> Nouns(GiftSaying s) => s.Kinds.Select(Noun).ToList();
 
       private static Dictionary<GiftKind, int> Boosts(GiftTasteFacts f)
       {

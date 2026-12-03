@@ -27,6 +27,22 @@ namespace CalradiaRemembers.Logic
         Enemy
     }
 
+    /// <summary>
+    ///   A kinsman of the speaker as the page names him in "had her father Garios executed": the English word is the name in
+    ///   lower case; the encyclopedia words each in the player's language (Mapping/PairRegardText).
+    /// </summary>
+    public enum PairKin
+    {
+        Father,
+        Mother,
+        Wife,
+        Husband,
+        Daughter,
+        Son,
+        Sister,
+        Brother
+    }
+
     /// <summary>One thing that happened between the speaker and the other, already weighed and aged.</summary>
     public sealed class PairRegardTrace
     {

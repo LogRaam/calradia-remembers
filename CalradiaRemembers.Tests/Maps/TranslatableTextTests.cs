@@ -30,9 +30,9 @@ namespace CalradiaRemembers.Tests.Maps
       /// <summary>
       ///   Raw English handed to the screen on 02/12/2026, the day the count started (display calls and prefab literals; see
       ///   untranslated-text.md for what it cannot see). A baseline of the work left, not a standard: lower it as surfaces
-      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B; 227 after batch C (the generator now also reads AudienceInquiry.Show, which added 4); 204 after batch D; 230 after batch E, which also started reading [DataSourceProperty] strings (count rose from 204 to 291 before conversion).
+      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B; 227 after batch C (the generator now also reads AudienceInquiry.Show, which added 4); 204 after batch D; 230 after batch E, which also started reading [DataSourceProperty] strings (count rose from 204 to 291 before conversion); 229 after batch E3 (a batch E4 conversion of Logic-built English leaves the count as it is).
       /// </summary>
-      private const int RawTextsOn2December = 230;
+      private const int RawTextsOn2December = 229;
 
       // STAKE: a translator writes one text per id; one id carrying two English texts would show one of them in both places.
       [Test]
@@ -190,6 +190,78 @@ namespace CalradiaRemembers.Tests.Maps
                                     .ToList();
 
          missing.Should().BeEmpty("these heads lines would show English in every language (each needs a named and an unnamed text): " + string.Join(", ", missing));
+      }
+
+      // The ids a key value still lacks at its edge: every value of the enum must have a `case` whose first text is tagged with
+      // the id prefix, or the page shows English in every language.
+      private static List<string> MissingAtTheEdge(string file, IEnumerable<string> keys, Func<string, string> casePattern)
+      {
+         string page = File.ReadAllText(Path.Combine(SourceTree.ModRepo!, "CalradiaRemembers", file.Replace('/', Path.DirectorySeparatorChar)));
+
+         return keys.Where(k => !Regex.IsMatch(page, casePattern(k))).ToList();
+      }
+
+      // STAKE (Gabriel, 02/12/2026): the What You Know lines of a character's page are translated by the keys MattersMostPolicy,
+      // NaturePolicy and GiftTastePolicy expose. A value added without a case at the edge would show English in every language.
+      [Test]
+      public void GIVEN_every_what_you_know_key_WHEN_the_encyclopedia_words_it_THEN_the_page_has_a_translatable_text_for_it()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         const string known = "Mapping/KnownText.cs";
+         var missing = new List<string>();
+         missing.AddRange(MissingAtTheEdge(known, Enum.GetNames(typeof(NpcMemoryService.Core.Models.MattersMost)).Where(k => k != "None"), k => $@"case MattersMost\.{k}:[^;]*?\{{=CR_ENC_MattersMost{k}").Select(k => "MattersMost." + k));
+         missing.AddRange(MissingAtTheEdge(known, Enum.GetNames(typeof(NpcMemoryService.Core.Models.Fear)).Where(k => k != "None"), k => $@"case Fear\.{k}:[^;]*?\{{=CR_ENC_Fear{k}").Select(k => "Fear." + k));
+         missing.AddRange(MissingAtTheEdge(known, Enum.GetNames(typeof(NpcMemoryService.Core.Models.Superstition)).Where(k => k != "None"), k => $@"case Superstition\.{k}:[^;]*?\{{=CR_ENC_Belief{k}").Select(k => "Superstition." + k));
+         missing.AddRange(MissingAtTheEdge(known, Enum.GetNames(typeof(NpcMemoryService.Core.Models.GiftKind)).Where(k => k != "None" && k != "Silver"), k => $@"case GiftKind\.{k}:[^;]*?\{{=CR_ENC_GiftNoun{k}").Select(k => "GiftKind." + k));
+
+         missing.Should().BeEmpty("these What You Know keys would show English in every language: " + string.Join(", ", missing));
+      }
+
+      // STAKE (Gabriel, 02/12/2026): the Misdeeds and Trauma lines are translated by the keys MisdeedsPagePolicy and TraumaPagePolicy
+      // expose. A deed, a way of telling or a verb added without a case at the edge would show English in every language.
+      [Test]
+      public void GIVEN_every_misdeed_and_trauma_key_WHEN_the_encyclopedia_words_it_THEN_the_page_has_a_translatable_text_for_it()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         var missing = new List<string>();
+         missing.AddRange(MissingAtTheEdge("Mapping/MisdeedsText.cs", Enum.GetNames(typeof(CalradiaRemembers.Logic.Trauma.MisdeedKind)), k => $@"case MisdeedKind\.{k}:[^;]*?\{{=CR_ENC_Misdeed{k}").Select(k => "MisdeedKind." + k));
+         missing.AddRange(MissingAtTheEdge("Mapping/MisdeedsText.cs", Enum.GetNames(typeof(CalradiaRemembers.Logic.Trauma.MisdeedWhen)).Where(k => k != "Undated"), k => $@"case MisdeedWhen\.{k}:[^;]*?\{{=CR_ENC_MisdeedTail").Select(k => "MisdeedWhen." + k));
+         missing.AddRange(MissingAtTheEdge("Mapping/TraumaText.cs", Enum.GetNames(typeof(CalradiaRemembers.Logic.Trauma.TraumaPhrase)), k => $@"case TraumaPhrase\.{k}:[^;]*?\{{=CR_ENC_Trauma{k}").Select(k => "TraumaPhrase." + k));
+         missing.AddRange(MissingAtTheEdge("Mapping/TraumaText.cs", Enum.GetNames(typeof(CalradiaRemembers.Logic.Trauma.TraumaKind)), k => $@"case TraumaKind\.{k}:[^;]*?\{{=CR_ENC_TraumaVerb{k}She\}}[^;]*?\{{=CR_ENC_TraumaVerb{k}He\}}").Select(k => "TraumaKind." + k));
+
+         missing.Should().BeEmpty("these Misdeeds and Trauma keys would show English in every language: " + string.Join(", ", missing));
+      }
+
+      // STAKE (Gabriel, 02/12/2026): the Grievances, Kindnesses and Nemesis rows are translated by the keys the narrators and the
+      // dossier builder expose. A band, a hint, a count or a phrase added without a case at the edge would show English in every language.
+      [Test]
+      public void GIVEN_every_grievance_kindness_and_nemesis_key_WHEN_the_encyclopedia_words_it_THEN_the_page_has_a_translatable_text_for_it()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         const string grudge = "Mapping/GrudgeText.cs";
+         var missing = new List<string>();
+         missing.AddRange(MissingAtTheEdge(grudge, Enum.GetNames(typeof(CalradiaRemembers.Logic.Grudges.RigidityBand)), k => $@"case RigidityBand\.{k}:[^;]*?\{{=CR_ENC_Grudge{k}Sentence\}}[^;]*?\{{=CR_ENC_Grudge{k}Over\}}").Select(k => "RigidityBand." + k));
+         missing.AddRange(MissingAtTheEdge(grudge, Enum.GetNames(typeof(CalradiaRemembers.Logic.Grudges.GrudgeResolutionKind)), k => $@"case GrudgeResolutionKind\.{k}:[^;]*?\{{=CR_ENC_GrudgeHint{k}\}}").Select(k => "GrudgeResolutionKind." + k));
+         missing.AddRange(MissingAtTheEdge(grudge, Enum.GetNames(typeof(CalradiaRemembers.Logic.Appreciations.WarmthBand)), k => $@"case WarmthBand\.{k}:[^;]*?\{{=CR_ENC_Kind{k}\}}").Select(k => "WarmthBand." + k));
+         missing.AddRange(MissingAtTheEdge(grudge, Enumerable.Range(2, CalradiaRemembers.Logic.Appreciations.AppreciationNarrator.ManyTimesThreshold - 1).Select(n => n.ToString()), n => $@"case {n}: return CrText\.T\(""\{{=CR_ENC_KindRepeat").Select(n => "repeated " + n));
+         missing.AddRange(MissingAtTheEdge("Nemesis/NemesisText.cs", Enum.GetNames(typeof(CalradiaRemembers.Logic.Nemesis.NemesisPhrase)).Where(k => k != "History"), k => $@"case NemesisPhrase\.{k}:[^;]*?\{{=CR_ENC_Nemesis{k}\}}").Select(k => "NemesisPhrase." + k));
+
+         missing.Should().BeEmpty("these keys would show English in every language: " + string.Join(", ", missing));
+      }
+
+      // STAKE (Gabriel, 02/12/2026): the reasons of the Friends and enemies rows that this mod builds are worded by their kinsman
+      // key. A kinsman added without a word at the edge would show English in every language.
+      [Test]
+      public void GIVEN_every_kinsman_WHEN_a_pair_regard_reason_names_him_THEN_the_page_has_a_translatable_word_for_him()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         List<string> missing = MissingAtTheEdge("Mapping/PairRegardText.cs", Enum.GetNames(typeof(CalradiaRemembers.Logic.PairKin)), k => $@"case PairKin\.{k}: return CrText\.T\(""\{{=CR_ENC_PairKin{k}\}}");
+
+         missing.Should().BeEmpty("these kinsmen would show English in every language: " + string.Join(", ", missing));
       }
 
       // STAKE: the count is only as good as the shapes it sees. Each shape the generator claims to read is planted here
