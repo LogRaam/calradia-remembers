@@ -89,6 +89,10 @@ seduce a married NPC; this is the reverse: an NPC with a goal toward a player wh
   memory of what was raised and the never-lie guard in its prompt section. CR already seeds its own aims (StrategistAims).
   Trap already met there: a CR-own aim is never voiced, so this needs its own internal source tag.
 - `EncounterContext.PlayerSpouseName`: the NPC can already know whom the player married.
+- `RomanticRegisterPolicy` (the one decision of an NPC's romantic footing: the romance switch, her orientation, the
+  player being her own spouse, an ended romance, the declaration bar) and `RomanticProfile.AttractionToPlayer` (the
+  desire axis beside regard): whether she wants him comes from these, never from a new gate (found by the constants map
+  in increment 1, through a name collision on `AttractionFloor`).
 - `SeductionEligibilityPolicy` (Stolen Love): Honor against Calculating, regard floor; the template for who dares.
 - `RomanticStatus.SecretLover`; the `take_as_consort` verb (`ExecuteTakeAsConsort`, `IsConsort`, a bond the law does not
   name); player divorce and `MarriageDissolutionService`; Stolen Love's relaxed marriage after a divorce.
@@ -115,7 +119,10 @@ seduce a married NPC; this is the reverse: an NPC with a goal toward a player wh
 - The player's choice is real: she persuades, never forces. A firm refusal is respected; by temperament she lets go with
   dignity, returns once weeks later, or turns into a spurned rival (the jealousy source that already exists).
 - NPCs never lie: she may insinuate and argue, never invent a fact about the spouse.
-- The mechanics run without adult content (a courtly temptation); explicit intimacy stays under AdultLevel.
+- No temptation in a campaign that switched romance off: it rides on `RomanticRegisterPolicy`, which is Platonic then
+  ("a campaign that switched romance off never hears a word of it"). Corrected in increment 1: the first draft of this
+  guard promised a courtly temptation without adult content, which would contradict the register. Explicit intimacy
+  stays under AdultLevel.
 - Player experience first: only the triangle around the player is simulated.
 
 ### Defaults taken (Claude, to confirm in play)
@@ -123,7 +130,9 @@ seduce a married NPC; this is the reverse: an NPC with a goal toward a player wh
 - "Promised to another" means a married player: the engine has no betrothal (the betrothal concept is an open tail above).
 
 ### Increments, test-first
-1. The intent policy (pure, Logic) and its tests.
+1. The intent policy (pure, Logic) and its tests. BUILT 03/12/2026: `TemptationIntentPolicy` (Logic/Romance), 21
+   tests; reads the resolved `RomanticRegister` and `AttractionToPlayer` (genuine attraction, 30, anchored on
+   DescribeAttraction's band), so orientation, spouse, romance switch and regard bar are not re-derived. Not wired yet.
 2. The conversation disposition (SDK prompt block) and its tests.
 3. The arc behaviour, its save key, and the CrAims seeding for letters and audiences.
 4. The outcomes: consort, hidden lover, asked to choose (divorce then marriage).

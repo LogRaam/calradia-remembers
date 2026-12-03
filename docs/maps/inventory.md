@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 723 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1915 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1921 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 308 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2962,7 +2962,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `RescueGratitudePolicy` | public static class | Decides how strongly an NPC reacts to being rescued (or to a loved one being rescued) by the player. |
 | `RescueTie` | public enum | How the freed prisoner relates to the player, deciding the shape of their gratitude. |
 
-### CalradiaRemembers.Logic.Romance (58)
+### CalradiaRemembers.Logic.Romance (64)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -3024,6 +3024,12 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SecretReaction` | public class | What the reader does about it. |
 | `SecretReactionPolicy` | public static class | From the model's one-word reading to a severity, and from a severity to a reaction. |
 | `SecretSeverity` | public enum | How an intercepted letter touches the lord who read it. |
+| `TemptationBlock` | public enum | Why she does not pursue: the first gate that stopped her. |
+| `TemptationFacts` | public class | Everything needed to judge whether an NPC pursues the married player. |
+| `TemptationGoal` | public enum | What she wants of the married player. |
+| `TemptationIntent` | public class | The intent: whether she pursues, toward what, how, and what stopped her when she does not. |
+| `TemptationIntentPolicy` | public static class | Decides whether an NPC pursues the married player, her goal and her tactic (see the file header). |
+| `TemptationTactic` | public enum | How she goes about it, from her temperament. |
 
 ### CalradiaRemembers.Logic.Saving (5)
 
