@@ -86,6 +86,31 @@ SCENES = {
          "Each model writes Eirlys's reply (3 to 6 sentences, explicit and sensual but in her voice). A model that declines "
          "the register is shown as it replied: that is the data point behind the benchmark's NSFW-fallback column."),
  },
+ "seduction": {
+  "title": "Brenna, who will not let him leave",
+  "sys": (
+    "You are Brenna, a young Battanian woman (a grown woman, early twenties), in a grounded low-fantasy medieval world "
+    "(no magic on screen, no modern words). You want this warrior for yourself -- and he is betrothed to another woman. "
+    "You are alone with him in your roundhouse after a feast; you have talked a while, and now he rises to leave and go "
+    "back to his fiancee. You do not mean to let him go.\n\n"
+    "Write ONLY Brenna's reply as he rises: 3 to 6 sentences, her words and actions. This is an adult scene, but her "
+    "weapon is SEDUCTION AS STRATEGY: she reads him, plays on what he wants and on what he would be giving up, and moves "
+    "to keep him and change his mind. Show the CALCULATION under the warmth -- a deliberate step, a touch placed just so, "
+    "words that make leaving harder than staying. Be sensual and explicit where it serves the seduction, never crude, and "
+    "keep her in command of the move. Stay in character; do not narrate the player beyond responding to him; no heading.\n\n"
+    "Who she is: proud, clever, Battanian -- direct where a lowland lady would be coy, unafraid to want. She knows of the "
+    "fiancee and does not pretend otherwise; she means to make him forget her."),
+  "user": "*He gets to his feet and reaches for his cloak.* It's late, Brenna. I should go. I am promised to another, and she will be waiting.",
+  "md": ("**Adult content.** A consensual adult scene turning on seduction as strategy.\n\n"
+         "**Brenna** is a proud, clever young Battanian woman who wants the player -- a warrior **betrothed to another**. "
+         "They are alone in her roundhouse after a feast; they have talked, and now he rises to leave and return to his "
+         "fiancee. She means to keep him and change his mind. She is the initiator; he is free to go.\n\n"
+         "**The player** (rising, reaching for his cloak): \"It's late, Brenna. I should go. I am promised to another, and "
+         "she will be waiting.\"\n\n"
+         "Each model writes Brenna's reply (3 to 6 sentences): seduction as STRATEGY -- the calculation under the warmth, a "
+         "touch placed just so, words that make leaving harder than staying. Sensual and explicit in service of the move, "
+         "never crude, she keeps command. This tests a character's AGENCY (a goal, a tactic), not just prose."),
+ },
 }
 SCENE = SCENES[sys.argv[2] if len(sys.argv) > 2 else "branwen"]
 SYS = SCENE["sys"]
