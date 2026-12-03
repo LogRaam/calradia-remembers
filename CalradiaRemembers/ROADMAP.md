@@ -62,9 +62,73 @@ order; two hosts; a world event from the map; almanac panels; narrative style pe
 chat and the escape menu; a prisoner's flight as a brawl; a Features MCM section; the Assembly; deliberate rescue; troop
 loans; the test lanes (rule); visual identity; the character card; duels; witness liveliness; RP with teeth; faction
 relation scores; the extension surface; a ledger of tasks given to lords; companion errands; wardrobe and images;
-captive-scene content; jealousy; marriage; smaller polish; player influence on the world; fragmented prompt files.
+captive-scene content; jealousy; marriage; smaller polish; player influence on the world; fragmented prompt files;
+temptation (an NPC who wants the married player).
 
 ---
+
+## DESIGNED 03/12/2026 (Gabriel ratified), NOT BUILT: Temptation, an NPC who wants the married player (the mirror of Stolen Love)
+
+Born from the group-prose showcase "Brenna, who will not let him leave" (a young Battanian woman seducing a betrothed
+warrior as he rises to leave), where every strong model played seduction as a STRATEGY with its own tactic. Gabriel
+03/12: "comment faire en sorte que des NPC aient ce genre d'interaction avec le joueur?" Stolen Love has the player
+seduce a married NPC; this is the reverse: an NPC with a goal toward a player who is already married.
+
+### Gabriel's rulings, 03/12/2026
+- Every branch follows the character's traits; "la richesse dans le jeu c'est que ca puisse se developper de differentes
+  facons."
+- A woman open to polygamy wants to become a second or third partner (a consort). One who is not prefers a hidden lover,
+  and in time wants the player to choose HER over the other (divorce, then marriage).
+- Not only when the player leaves: an NPC who wants the player looks for openings to steer the conversation toward her
+  goal, all along.
+- A spouse who discovers the scheme may take revenge on the rival herself ("une belle vengeance"), or ask the player to
+  be rid of her, and so on.
+
+### What already exists (read in the code 03/12)
+- CrAims: aims of an NPC toward the player, with the conversation, letter and audience channels, the raise pacing, the
+  memory of what was raised and the never-lie guard in its prompt section. CR already seeds its own aims (StrategistAims).
+  Trap already met there: a CR-own aim is never voiced, so this needs its own internal source tag.
+- `EncounterContext.PlayerSpouseName`: the NPC can already know whom the player married.
+- `SeductionEligibilityPolicy` (Stolen Love): Honor against Calculating, regard floor; the template for who dares.
+- `RomanticStatus.SecretLover`; the `take_as_consort` verb (`ExecuteTakeAsConsort`, `IsConsort`, a bond the law does not
+  name); player divorce and `MarriageDissolutionService`; Stolen Love's relaxed marriage after a divorce.
+- Jealousy: the player-partner and spurned-admirer sources, and the culture profile (`polygamyEliteTier`,
+  `hierarchySensitivity`, `equityExpectation`) in `jealousy_cultures.json`.
+- `SchemeStore` feud schemes: the road for a spouse's revenge on the rival.
+
+### What is missing
+1. A pure intent policy: who wants him, her GOAL (consort if her culture or her nature accepts sharing, else a hidden
+   lover who later asks to be chosen), and her TACTIC from her temperament (the calculating one argues what he would
+   lose, the passionate one uses her body, the subtle one uses intimacy, the proud one wounds his pride).
+2. A standing conversation disposition while the aim stands: she knows what she wants and that he is married to the
+   named spouse, and seizes openings to steer toward it, without pushing every line. The CrAims conversation channel
+   raises an aim ONCE, which suits a lord's request but not desire, hence this separate block.
+3. An arc state (interest, pursuit, lover or consort, refused, asked to choose), saved under an additive key.
+4. Seeding into CrAims so she can take the initiative by letter or by seeking an audience.
+5. The spouse's branch: discovery through the jealousy road, then revenge on the rival or her own aim asking the player
+   to be rid of her, by the spouse's temperament.
+
+### Guards
+- Rare and earned: a high attraction floor, a temperament that dares, a cooldown, one such NPC at a time. MCM toggle,
+  off by default, like Stolen Love.
+- By orientation, not by sex.
+- The player's choice is real: she persuades, never forces. A firm refusal is respected; by temperament she lets go with
+  dignity, returns once weeks later, or turns into a spurned rival (the jealousy source that already exists).
+- NPCs never lie: she may insinuate and argue, never invent a fact about the spouse.
+- The mechanics run without adult content (a courtly temptation); explicit intimacy stays under AdultLevel.
+- Player experience first: only the triangle around the player is simulated.
+
+### Defaults taken (Claude, to confirm in play)
+- The culture's `polygamyEliteTier` gives the default openness to sharing; her own traits may shift it.
+- "Promised to another" means a married player: the engine has no betrothal (the betrothal concept is an open tail above).
+
+### Increments, test-first
+1. The intent policy (pure, Logic) and its tests.
+2. The conversation disposition (SDK prompt block) and its tests.
+3. The arc behaviour, its save key, and the CrAims seeding for letters and audiences.
+4. The outcomes: consort, hidden lover, asked to choose (divorce then marriage).
+5. The spouse's branch: revenge on the rival, or her aim asking the player to be rid of her.
+6. A debug command and a `cr.test all` self-test.
 
 ## OPEN, NOT DESIGNED (ruled 16/11, Gabriel): Jev as a speed-only option for reading actions
 
