@@ -153,8 +153,10 @@ namespace CalradiaRemembers.Letters
          letter.InBox = true;
          Store?.Set(sender);
 
-         string urgent = LetterBoxPolicy.IsUrgent(letter.Reason) ? " It looks urgent." : "";
-         MBInformationManager.AddQuickInformation(new TextObject($"A letter from {sender.Name} has arrived.{urgent}"));
+         string arrived = LetterBoxPolicy.IsUrgent(letter.Reason)
+            ? CrText.T("{=CR_LETTER_ArrivedUrgent}A letter from {NAME} has arrived. It looks urgent.", ("NAME", sender.Name))
+            : CrText.T("{=CR_LETTER_Arrived}A letter from {NAME} has arrived.", ("NAME", sender.Name));
+         MBInformationManager.AddQuickInformation(new TextObject(arrived));
          PlayArrivalSound();
          ModLog.Info($"[LETTERBOX] {sender.Name}'s letter ({letter.Reason}) waits in the box.");
          RaiseChanged();
@@ -314,7 +316,7 @@ namespace CalradiaRemembers.Letters
             _writing = boxed;
             _writingSession = _session;
             BeginWait(unwritten);
-            MBInformationManager.AddQuickInformation(new TextObject(unwritten ? LetterWaitNotice.Opening(boxed.Sender.Name) : $"You break the seal of {boxed.Sender.Name}'s letter."));
+            MBInformationManager.AddQuickInformation(new TextObject(unwritten ? LetterWaitNotice.Opening(boxed.Sender.Name) : CrText.T("{=CR_LETTER_BreakSeal}You break the seal of {NAME}'s letter.", ("NAME", boxed.Sender.Name))));
             ModLog.Info($"[LETTERBOX] {(unwritten ? "writing" : "translating")} {boxed.Sender.Name}'s letter ({boxed.Letter.Reason}) as of day {boxed.Letter.SentOnDay}.");
             (unwritten ? LetterGenerationService.WriteEnvelopeAsync(boxed.Letter, boxed.Sender) : LetterGenerationService.TranslateFixedLetterAsync(boxed.Letter, boxed.Sender))
                .ContinueWith(t => Written.Enqueue(new KeyValuePair<BoxedLetter, string>(boxed, t.Status == TaskStatus.RanToCompletion ? t.Result : null)));
@@ -374,7 +376,7 @@ namespace CalradiaRemembers.Letters
 
          if (string.IsNullOrWhiteSpace(text))
          {
-            MBInformationManager.AddQuickInformation(new TextObject($"{boxed.Sender?.Name}'s letter could not be read just now. It waits in the box."));
+            MBInformationManager.AddQuickInformation(new TextObject(CrText.T("{=CR_LETTER_CouldNotRead}{NAME}'s letter could not be read just now. It waits in the box.", ("NAME", boxed.Sender?.Name))));
             ModLog.Info($"[LETTERBOX] {boxed.Sender?.Name}'s envelope was not written (the model did not answer); it stays in the box.");
             RaiseChanged();
 
@@ -404,7 +406,7 @@ namespace CalradiaRemembers.Letters
 
                _awaitingPrewrite = null;
                _writing = null;
-               MBInformationManager.AddQuickInformation(new TextObject($"{done.Boxed.Sender?.Name}'s letter could not be read just now. It waits in the box."));
+               MBInformationManager.AddQuickInformation(new TextObject(CrText.T("{=CR_LETTER_CouldNotRead}{NAME}'s letter could not be read just now. It waits in the box.", ("NAME", done.Boxed.Sender?.Name))));
                RaiseChanged();
 
                continue;

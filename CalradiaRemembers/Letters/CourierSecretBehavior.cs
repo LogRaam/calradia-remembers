@@ -334,8 +334,8 @@ namespace CalradiaRemembers.Letters
       private static void Recover(CarriedSecret secret)
       {
          string text = secret.FromPlayer
-            ? $"Among the bandits' loot you find your own letter to {secret.RecipientName}. Its words are safe."
-            : $"Among the bandits' loot you find the letter {secret.SenderName} once sent you.";
+            ? CrText.T("{=CR_COURIER_RecoveredOwnLetter}Among the bandits' loot you find your own letter to {RECIPIENT}. Its words are safe.", ("RECIPIENT", secret.RecipientName))
+            : CrText.T("{=CR_COURIER_RecoveredTheirLetter}Among the bandits' loot you find the letter {SENDER} once sent you.", ("SENDER", secret.SenderName));
          MBInformationManager.AddQuickInformation(new TextObject(text));
          ModLog.Info($"[SECRET] recovered by the player: {secret.SenderName}'s letter to {secret.RecipientName}.");
       }

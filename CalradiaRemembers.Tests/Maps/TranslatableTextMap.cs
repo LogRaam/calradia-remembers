@@ -193,7 +193,7 @@ namespace CalradiaRemembers.Tests.Maps
          sb.AppendLine("**Blind spots.** Text a view model property returns to a prefab binding; text kept in a field or a constant and");
          sb.AppendLine("handed over later (a local of the same method is followed); text written by a Logic formatter (encyclopedia lines);");
          sb.AppendLine("quest JSON. Diagnostics and the console are left out on purpose: support reads them in English. Display calls read:");
-         sb.AppendLine($"{string.Join(", ", DisplayCalls.OrderBy(x => x, StringComparer.Ordinal).Select(x => $"`{x}`"))}; constructors of");
+         sb.AppendLine($"{string.Join(", ", DisplayCalls.OrderBy(x => x, StringComparer.Ordinal).Select(x => $"`{x}`"))}, `AudienceInquiry.Show`; constructors of");
          sb.AppendLine($"{string.Join(", ", DisplayTypes.OrderBy(x => x, StringComparer.Ordinal).Select(x => $"`{x}`"))}.");
          sb.AppendLine();
          sb.AppendLine($"**{entries.Count} raw texts** in {entries.Select(e => e.Namespace).Distinct().Count()} places; **{tagged} texts tagged** so far.");
@@ -251,10 +251,14 @@ namespace CalradiaRemembers.Tests.Maps
             && !System.IO.Path.GetFileName(file.RelativePath).StartsWith("ModCheats", StringComparison.Ordinal);
 
       private static bool IsDisplaySink(SyntaxNode node) => node switch {
-         InvocationExpressionSyntax i => DisplayCalls.Contains(CalledName(i.Expression) ?? ""),
+         InvocationExpressionSyntax i => DisplayCalls.Contains(CalledName(i.Expression) ?? "") || IsAudienceInquiryShow(i),
          ObjectCreationExpressionSyntax o => DisplayTypes.Contains(TypeName(o.Type)),
          _ => false
       };
+
+      /// <summary>AudienceInquiry.Show puts a title, a body and two buttons on screen; "Show" alone is too common a name to be a sink.</summary>
+      private static bool IsAudienceInquiryShow(InvocationExpressionSyntax i)
+         => i.Expression is MemberAccessExpressionSyntax { Name.Identifier.Text: "Show" } m && CalledName(m.Expression) == "AudienceInquiry";
 
       private static string CalledName(ExpressionSyntax e) => e switch {
          MemberAccessExpressionSyntax m => m.Name.Identifier.Text,

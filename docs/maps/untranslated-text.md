@@ -13,10 +13,10 @@ prefab `Text` written in place (Gauntlet never translates those: bind them to a 
 **Blind spots.** Text a view model property returns to a prefab binding; text kept in a field or a constant and
 handed over later (a local of the same method is followed); text written by a Logic formatter (encyclopedia lines);
 quest JSON. Diagnostics and the console are left out on purpose: support reads them in English. Display calls read:
-`AddDialogLine`, `AddGameMenu`, `AddGameMenuOption`, `AddPlayerLine`, `AddQuickInformation`, `AddWaitGameMenu`, `AppendNarration`, `AppendOocMessage`, `AppendSystemMessage`, `AppendSystemNotice`, `Notify`, `ShowAcknowledgement`, `ShowComingSoon`, `ShowResult`; constructors of
+`AddDialogLine`, `AddGameMenu`, `AddGameMenuOption`, `AddPlayerLine`, `AddQuickInformation`, `AddWaitGameMenu`, `AppendNarration`, `AppendOocMessage`, `AppendSystemMessage`, `AppendSystemNotice`, `Notify`, `ShowAcknowledgement`, `ShowComingSoon`, `ShowResult`, `AudienceInquiry.Show`; constructors of
 `InformationMessage`, `InquiryData`, `InquiryElement`, `MultiSelectionInquiryData`, `TextInquiryData`, `TextObject`.
 
-**279 raw texts** in 8 places; **325 texts tagged** so far.
+**227 raw texts** in 7 places; **385 texts tagged** so far.
 
 ## (prefabs) (90)
 
@@ -248,61 +248,6 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 ## CalradiaRemembers.GameState (1)
 
 - `PregnancyService.GetOrCreateUnknownFather`: Unknown
-
-## CalradiaRemembers.Letters (52)
-
-- `CaptiveEncounterService.ShowEncounterPopup`: Enter
-- `CaptiveEncounterService.ShowEncounterPopup`: You are brought before your captors. You have no choice but to comply.
-- `CaptiveEncounterService.ShowEncounterPopup`: You are brought before {captorName}. Alone. You have no choice but to comply.
-- `CaptiveEncounterService.ShowEncounterPopup`: {captorName} has sent for you.
-- `CaptiveEncounterService.ShowEncounterPopup`: {captorName} has {victimCompanion.Name} dragged before you, and puts the choice in your hands.
-- `CaptiveEncounterService.ShowEncounterPopup`: {captorName} has {victimCompanion.Name} dragged before you, to be worked on while you are made to watch.
-- `CaptiveEncounterService.ShowEncounterPopup`: {captorName} summons you
-- `CourierSecretBehavior.Recover`: Among the bandits' loot you find the letter {secret.SenderName} once sent you.
-- `CourierSecretBehavior.Recover`: Among the bandits' loot you find your own letter to {secret.RecipientName}. Its words are safe.
-- `CourierService.Deliver`: Your letter has reached {letter.RecipientName}.
-- `CourierService.MarkUndeliverable`: Your letter could not be delivered: {reason}.
-- `CourierService.NpcToPlayerReplyCourierLost`: A courier from {reply.SenderName} {HowLost(loss)}.
-- `CourierService.NpcToPlayerReplyCourierLost`: Their letter is lost.
-- `CourierService.NpcToPlayerReplyCourierLost`: {reply.SenderName} sends the letter again.
-- `CourierService.ResendAutomatically`: Your courier to {letter.RecipientName} {HowLost(loss)}.
-- `CourierService.ResendWaylaidLetter`: A fresh, guarded courier carries your letter to {letter.RecipientName}.
-- `CourierService.ResendWaylaidLetter`: {letter.RecipientName} can no longer receive letters.
-- `CourierService.TrySpawnCourier`: Courier to {recipient.Name}
-- `CourierService.TrySpawnReplyCourier`: Letter from {sender.Name}
-- `CourierSpeedPatch.Postfix`: Courier fast-track
-- `LetterBox.Open`: You break the seal of {boxed.Sender.Name}'s letter.
-- `LetterBox.Receive`: A letter from {sender.Name} has arrived.{urgent}
-- `LetterBox.Tick`: {boxed.Sender?.Name}'s letter could not be read just now. It waits in the box.
-- `LetterBox.TickPrewritten`: {done.Boxed.Sender?.Name}'s letter could not be read just now. It waits in the box.
-- `LetterBoxWindow.Open`: A letter is being opened; the box follows it.
-- `LetterBoxWindow.Read`: Another letter is being opened; one at a time.
-- `LetterViewModel.AcceptPrisonerOffer`: (The offer can no longer be honoured.)
-- `LetterViewModel.AcceptServiceOffer`: You signal your interest to {_profile?.Name}. To truly enter their service, seek them out and change your allegiance.
-- `LetterViewModel.ExecuteDeclineOffer`: You set {_profile.Name}'s offer aside.
-- `LetterViewModel.ExecuteToggleRibbon`: You await {p.Name}'s letters: they will come before others'.
-- `LetterViewModel.ExecuteToggleRibbon`: {p.Name}'s letters are no longer awaited.
-- `LetterViewModel.SealAndSendCompose`: You cannot afford the courier ({_courierCost} denars).
-- `LetterViewModel.SealAndSendCompose`: Your courier departs. The letter will reach {_profile.Name} in approximately {days}.
-- `LetterViewModel.SealAndSendCompose`: {_profile.Name} cannot receive a letter right now; your courier stands down and no fee is charged.
-- `LetterViewModel.SealAndSendReply`: Your reply to {_profile.Name} has been sealed and sent.
-- `TaverneLetterBehavior.CourierHireClickable`: You cannot afford the courier ({CourierHireCost} denars).
-- `TaverneLetterBehavior.HireEscortThenCompose`: An armed escort now guards your letters to {stored.Name}.
-- `TaverneLetterBehavior.HireEscortThenCompose`: You cannot afford the escort ({premium} denars).
-- `TaverneLetterBehavior.OfferEscortThenCompose`: Armed Escort
-- `TaverneLetterBehavior.OfferEscortThenCompose`: Hire an armed escort for your correspondence with {profile.Name}? For {premium} denars, every letter
-- `TaverneLetterBehavior.OfferEscortThenCompose`: Hire escort ({premium} denars)
-- `TaverneLetterBehavior.OfferEscortThenCompose`: Send unescorted
-- `TaverneLetterBehavior.OfferEscortThenCompose`: between you and {profile.Name} rides under guard, safe from bandits. Paid once: their replies and all
-- `TaverneLetterBehavior.OfferEscortThenCompose`: later letters ride escorted for free.
-- `TaverneLetterBehavior.OnHireCourier`: Cancel
-- `TaverneLetterBehavior.OnHireCourier`: Choose the recipient ({CourierHireCost} denars on dispatch):
-- `TaverneLetterBehavior.OnHireCourier`: Hire a Courier
-- `TaverneLetterBehavior.OnHireCourier`: Write Letter
-- `TaverneLetterBehavior.OnHireCourier`: You know no one you could write to (or reach) yet.
-- `TaverneLetterBehavior.Register`: I need to hire a courier to send a letter. ({CourierHireCost} denars)
-- `TaverneLetterBehavior.Register`: Of course. A rider leaves within the hour. Who shall receive your message?
-- `TaverneLetterBehavior.Register`: Send a letter (courier, {CourierHireCost} denars)
 
 ## CalradiaRemembers.Quests (5)
 

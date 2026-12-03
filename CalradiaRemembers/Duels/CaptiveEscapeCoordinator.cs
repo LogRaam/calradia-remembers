@@ -225,15 +225,15 @@ namespace CalradiaRemembers.Duels
          if (developer == null) return string.Empty;
 
          developer.AddSkillXp(DefaultSkills.Roguery, RogueryXpOnFreedom, true, false);
-         var note = $" (+{RogueryXpOnFreedom:0} Roguery)";
+         string note = CrText.T("{=CR_ESCAPE_XpRoguery}(+{ROGUERY} Roguery)", ("ROGUERY", RogueryXpOnFreedom.ToString("0")));
 
          if (outcome == EscapeOutcome.Fled)
          {
             developer.AddSkillXp(DefaultSkills.Athletics, AthleticsXpOnFled, true, false);
-            note = $" (+{RogueryXpOnFreedom:0} Roguery, +{AthleticsXpOnFled:0} Athletics)";
+            note = CrText.T("{=CR_ESCAPE_XpRogueryAthletics}(+{ROGUERY} Roguery, +{ATHLETICS} Athletics)", ("ROGUERY", RogueryXpOnFreedom.ToString("0")), ("ATHLETICS", AthleticsXpOnFled.ToString("0")));
          }
 
-         return note;
+         return " " + note;
       }
 
       /// <summary>The bandit-clan culture key of the capturing band (looters / forest_bandits / ...), for scattering the loot.</summary>

@@ -381,8 +381,8 @@ namespace CalradiaRemembers.Letters
          behavior?.Store?.Set(p);
 
          InformationManager.DisplayMessage(new InformationMessage(p.LettersAwaited
-            ? $"You await {p.Name}'s letters: they will come before others'."
-            : $"{p.Name}'s letters are no longer awaited."));
+            ? CrText.T("{=CR_LETTER_AwaitLetters}You await {NAME}'s letters: they will come before others'.", ("NAME", p.Name))
+            : CrText.T("{=CR_LETTER_NoLongerAwaited}{NAME}'s letters are no longer awaited.", ("NAME", p.Name))));
          RefreshRibbon();
       }
 
@@ -485,7 +485,7 @@ namespace CalradiaRemembers.Letters
          }
 
          if (_profile != null)
-            MBInformationManager.AddQuickInformation(new TextObject($"You set {_profile.Name}'s offer aside."));
+            MBInformationManager.AddQuickInformation(new TextObject(CrText.T("{=CR_LETTER_OfferSetAside}You set {NAME}'s offer aside.", ("NAME", _profile.Name))));
 
          OnCloseRequested?.Invoke();
       }
@@ -528,7 +528,7 @@ namespace CalradiaRemembers.Letters
 
          if (buyer == null || captive == null)
          {
-            MBInformationManager.AddQuickInformation(new TextObject("(The offer can no longer be honoured.)"));
+            MBInformationManager.AddQuickInformation(new TextObject(CrText.T("{=CR_LETTER_OfferNoLongerHonoured}(The offer can no longer be honoured.)")));
             OnCloseRequested?.Invoke();
 
             return;
@@ -561,7 +561,7 @@ namespace CalradiaRemembers.Letters
          }
 
          MBInformationManager.AddQuickInformation(new TextObject(
-            $"You signal your interest to {_profile?.Name}. To truly enter their service, seek them out and change your allegiance."));
+            CrText.T("{=CR_LETTER_SignalInterest}You signal your interest to {NAME}. To truly enter their service, seek them out and change your allegiance.", ("NAME", _profile?.Name))));
          OnCloseRequested?.Invoke();
       }
 
@@ -860,7 +860,7 @@ namespace CalradiaRemembers.Letters
          if (_courierCost > 0 && Hero.MainHero.Gold < _courierCost)
          {
             MBInformationManager.AddQuickInformation(new TextObject(
-               $"You cannot afford the courier ({_courierCost} denars)."));
+               CrText.T("{=CR_LETTER_CannotAffordCourier}You cannot afford the courier ({COST} denars).", ("COST", _courierCost))));
 
             return;
          }
@@ -874,7 +874,7 @@ namespace CalradiaRemembers.Letters
          if (!deliverable)
          {
             MBInformationManager.AddQuickInformation(new TextObject(
-               $"{_profile.Name} cannot receive a letter right now; your courier stands down and no fee is charged."));
+               CrText.T("{=CR_LETTER_CannotReceiveNow}{NAME} cannot receive a letter right now; your courier stands down and no fee is charged.", ("NAME", _profile.Name))));
             OnCloseRequested?.Invoke();
 
             return;
@@ -887,10 +887,10 @@ namespace CalradiaRemembers.Letters
          }
 
          string days = deliveryDays == 1
-            ? "1 day"
-            : $"{deliveryDays} days";
+            ? CrText.T("{=CR_LETTER_OneDay}1 day")
+            : CrText.T("{=CR_LETTER_ManyDays}{COUNT} days", ("COUNT", deliveryDays));
          MBInformationManager.AddQuickInformation(new TextObject(
-            $"Your courier departs. The letter will reach {_profile.Name} in approximately {days}."));
+            CrText.T("{=CR_LETTER_CourierDeparts}Your courier departs. The letter will reach {NAME} in approximately {DAYS}.", ("NAME", _profile.Name), ("DAYS", days))));
          StoryArchiveWriter.Letter(true, _profile.Name, _profile.Id, content);
          ModLog.Info($"[PLAYER LETTER] sealed to {_profile.Name} ({deliveryDays}d delivery).");
 
@@ -918,7 +918,7 @@ namespace CalradiaRemembers.Letters
          ModLetterNotices.OnReplied(_letter);
 
          MBInformationManager.AddQuickInformation(new TextObject(
-            $"Your reply to {_profile.Name} has been sealed and sent."));
+            CrText.T("{=CR_LETTER_ReplySent}Your reply to {NAME} has been sealed and sent.", ("NAME", _profile.Name))));
          StoryArchiveWriter.Letter(true, _profile.Name, _profile.Id, content);
          ModLog.Info($"[LETTER] reply to {_profile.Name} sealed; NPC response queued as a new letter.");
 

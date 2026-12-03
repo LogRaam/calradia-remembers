@@ -93,7 +93,7 @@ namespace CalradiaRemembers.Letters
          float floor = CourierService.IsReplyRider(mobileParty.StringId) ? ReplyRiderPolicy.PaceFor(CourierService.PlayerPace, CourierSpeedFloor) : CourierSpeedFloor;
          float currentSpeed = __result.ResultNumber;
          if (currentSpeed < floor)
-            __result.Add(floor - currentSpeed, new TextObject("Courier fast-track"));
+            __result.Add(floor - currentSpeed, CrText.Of("{=CR_COURIER_FastTrack}Courier fast-track"));
       }
    }
 }

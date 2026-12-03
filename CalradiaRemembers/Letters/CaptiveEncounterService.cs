@@ -821,25 +821,25 @@ namespace CalradiaRemembers.Letters
          Hero victimCompanion = null,
          bool playerCoerced = false)
       {
-         string captorName = captor?.Name?.ToString() ?? captorProfile?.Name ?? "your captor";
+         string captorName = captor?.Name?.ToString() ?? captorProfile?.Name ?? CrText.T("{=CR_CAPTIVE_YourCaptor}your captor");
          string flavor;
          if (victimCompanion != null)
             flavor = playerCoerced
-               ? $"{captorName} has {victimCompanion.Name} dragged before you, and puts the choice in your hands."
-               : $"{captorName} has {victimCompanion.Name} dragged before you, to be worked on while you are made to watch.";
+               ? CrText.T("{=CR_CAPTIVE_DraggedBeforeYouChoice}{CAPTOR} has {VICTIM} dragged before you, and puts the choice in your hands.", ("CAPTOR", captorName), ("VICTIM", victimCompanion.Name))
+               : CrText.T("{=CR_CAPTIVE_DraggedBeforeYouWatch}{CAPTOR} has {VICTIM} dragged before you, to be worked on while you are made to watch.", ("CAPTOR", captorName), ("VICTIM", victimCompanion.Name));
          else
             flavor = CaptiveSceneIntentRules.IsAudience(intent)
-               ? $"{captorName} has sent for you."
+               ? CrText.T("{=CR_CAPTIVE_HasSentForYou}{CAPTOR} has sent for you.", ("CAPTOR", captorName))
                : isCollective
-                  ? "You are brought before your captors. You have no choice but to comply."
-                  : $"You are brought before {captorName}. Alone. You have no choice but to comply.";
+                  ? CrText.T("{=CR_CAPTIVE_BroughtBeforeCaptors}You are brought before your captors. You have no choice but to comply.")
+                  : CrText.T("{=CR_CAPTIVE_BroughtBeforeCaptor}You are brought before {CAPTOR}. Alone. You have no choice but to comply.", ("CAPTOR", captorName));
 
          InformationManager.ShowInquiry(new InquiryData(
-            $"{captorName} summons you",
+            CrText.T("{=CR_CAPTIVE_Summons}{CAPTOR} summons you", ("CAPTOR", captorName)),
             flavor,
             true,
             false,
-            "Enter",
+            CrText.T("{=CR_CAPTIVE_Enter}Enter"),
             null,
             () => OpenEncounterChat(captor, captorProfile, witnesses, isCollective, intent, portraitCharacter, victimCompanion, playerCoerced),
             null

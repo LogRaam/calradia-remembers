@@ -152,6 +152,15 @@
     <string id="CR_BRIEFING_PickerNeverMind" text="Never Mind" />
     <string id="CR_BRIEFING_PickerText" text="Whom would you draw aside for a private word before this meeting continues?" />
     <string id="CR_BRIEFING_PickerTitle" text="Speak With Your Own People" />
+    <!-- CAPTIVE -->
+    <string id="CR_CAPTIVE_BroughtBeforeCaptor" text="You are brought before {CAPTOR}. Alone. You have no choice but to comply." />
+    <string id="CR_CAPTIVE_BroughtBeforeCaptors" text="You are brought before your captors. You have no choice but to comply." />
+    <string id="CR_CAPTIVE_DraggedBeforeYouChoice" text="{CAPTOR} has {VICTIM} dragged before you, and puts the choice in your hands." />
+    <string id="CR_CAPTIVE_DraggedBeforeYouWatch" text="{CAPTOR} has {VICTIM} dragged before you, to be worked on while you are made to watch." />
+    <string id="CR_CAPTIVE_Enter" text="Enter" />
+    <string id="CR_CAPTIVE_HasSentForYou" text="{CAPTOR} has sent for you." />
+    <string id="CR_CAPTIVE_Summons" text="{CAPTOR} summons you" />
+    <string id="CR_CAPTIVE_YourCaptor" text="your captor" />
     <!-- COMMON -->
     <string id="CR_COMMON_Accept" text="Accept" />
     <string id="CR_COMMON_Cancel" text="Cancel" />
@@ -165,6 +174,23 @@
     <!-- COMMONERS -->
     <string id="CR_COMMONERS_AskNews" text="What's the news here?" />
     <string id="CR_COMMONERS_Reply" text="Aye, a word. What would you know?" />
+    <!-- COURIER -->
+    <string id="CR_COURIER_CannotReceive" text="{NAME} can no longer receive letters." />
+    <string id="CR_COURIER_CourierTo" text="Courier to {NAME}" />
+    <string id="CR_COURIER_FastTrack" text="Courier fast-track" />
+    <string id="CR_COURIER_FreshCourier" text="A fresh, guarded courier carries your letter to {NAME}." />
+    <string id="CR_COURIER_LetterFrom" text="Letter from {NAME}" />
+    <string id="CR_COURIER_LetterReached" text="Your letter has reached {NAME}." />
+    <string id="CR_COURIER_LetterUndeliverable" text="Your letter could not be delivered: {REASON}." />
+    <string id="CR_COURIER_LostOnRoad" text="was lost on the road" />
+    <string id="CR_COURIER_RecoveredOwnLetter" text="Among the bandits' loot you find your own letter to {RECIPIENT}. Its words are safe." />
+    <string id="CR_COURIER_RecoveredTheirLetter" text="Among the bandits' loot you find the letter {SENDER} once sent you." />
+    <string id="CR_COURIER_ReplyCourierLost" text="A courier from {SENDER} {HOW}." />
+    <string id="CR_COURIER_SendsAgain" text="{SENDER} sends the letter again." />
+    <string id="CR_COURIER_TakenByEnemy" text="was taken by enemy soldiers" />
+    <string id="CR_COURIER_TheirLetterLost" text="Their letter is lost." />
+    <string id="CR_COURIER_WaylaidByBandits" text="was waylaid by bandits" />
+    <string id="CR_COURIER_YourCourierLost" text="Your courier to {NAME} {HOW}." />
     <!-- DIALOGUE -->
     <string id="CR_DIALOGUE_CouldNotOpen" text="Calradia Remembers could not open this conversation. Type 'cr.reset' in the console, then try again. See CalradiaRemembers.log." />
     <string id="CR_DIALOGUE_DeliverLetter" text="I bear a message for you, carried on another's behalf." />
@@ -186,6 +212,14 @@
     <string id="CR_DUEL_RaiseFists" text="Raise your fists" />
     <string id="CR_DUEL_SpoilsRecovered" text="Among the spoils you recover {ITEM}, taken from you in captivity." />
     <string id="CR_DUEL_SteelAsk" text="{OPPONENT} demands satisfaction of you: only steel will answer this. Do you take up the challenge?" />
+    <!-- ENVOY -->
+    <string id="CR_ENVOY_Receive" text="Receive the envoy" />
+    <string id="CR_ENVOY_RidesUpToSpeak" text="An envoy of {LORD} rides up under a flag of truce and asks to speak with you about {CAPTIVE}, whom you hold." />
+    <string id="CR_ENVOY_SendAway" text="Send them away" />
+    <string id="CR_ENVOY_UnderFlagOfTruce" text="An envoy under a flag of truce" />
+    <!-- ESCAPE -->
+    <string id="CR_ESCAPE_XpRoguery" text="(+{ROGUERY} Roguery)" />
+    <string id="CR_ESCAPE_XpRogueryAthletics" text="(+{ROGUERY} Roguery, +{ATHLETICS} Athletics)" />
     <!-- ESCORT -->
     <string id="CR_ESCORT_ArmyJoinsYou" text="{NAME} joins your army. The target: {TARGET}." />
     <string id="CR_ESCORT_ArmyNotRaised" text="The army with {NAME} could not be raised." />
@@ -234,6 +268,37 @@
     <!-- LEAVEHOUSE -->
     <string id="CR_LEAVEHOUSE_NotYet" text="Not yet" />
     <string id="CR_LEAVEHOUSE_PickerBody" text="{DESCRIPTIONS}&#10;&#10;This cannot be undone." />
+    <!-- LETTER -->
+    <string id="CR_LETTER_AnotherBeingOpened" text="Another letter is being opened; one at a time." />
+    <string id="CR_LETTER_ArmedEscort" text="Armed Escort" />
+    <string id="CR_LETTER_Arrived" text="A letter from {NAME} has arrived." />
+    <string id="CR_LETTER_ArrivedUrgent" text="A letter from {NAME} has arrived. It looks urgent." />
+    <string id="CR_LETTER_AwaitLetters" text="You await {NAME}'s letters: they will come before others'." />
+    <string id="CR_LETTER_BeingOpened" text="A letter is being opened; the box follows it." />
+    <string id="CR_LETTER_BreakSeal" text="You break the seal of {NAME}'s letter." />
+    <string id="CR_LETTER_CannotAffordCourier" text="You cannot afford the courier ({COST} denars)." />
+    <string id="CR_LETTER_CannotAffordEscort" text="You cannot afford the escort ({PREMIUM} denars)." />
+    <string id="CR_LETTER_CannotReceiveNow" text="{NAME} cannot receive a letter right now; your courier stands down and no fee is charged." />
+    <string id="CR_LETTER_ChooseRecipient" text="Choose the recipient ({COST} denars on dispatch):" />
+    <string id="CR_LETTER_CouldNotRead" text="{NAME}'s letter could not be read just now. It waits in the box." />
+    <string id="CR_LETTER_CourierDeparts" text="Your courier departs. The letter will reach {NAME} in approximately {DAYS}." />
+    <string id="CR_LETTER_EscortHired" text="An armed escort now guards your letters to {NAME}." />
+    <string id="CR_LETTER_HireCourierOption" text="I need to hire a courier to send a letter. ({CR_COURIER_COST} denars)" />
+    <string id="CR_LETTER_HireCourierTitle" text="Hire a Courier" />
+    <string id="CR_LETTER_HireEscort" text="Hire escort ({PREMIUM} denars)" />
+    <string id="CR_LETTER_KnowNoOne" text="You know no one you could write to (or reach) yet." />
+    <string id="CR_LETTER_ManyDays" text="{COUNT} days" />
+    <string id="CR_LETTER_NoLongerAwaited" text="{NAME}'s letters are no longer awaited." />
+    <string id="CR_LETTER_OfferEscort" text="Hire an armed escort for your correspondence with {NAME}? For {PREMIUM} denars, every letter between you and {NAME} rides under guard, safe from bandits. Paid once: their replies and all later letters ride escorted for free." />
+    <string id="CR_LETTER_OfferNoLongerHonoured" text="(The offer can no longer be honoured.)" />
+    <string id="CR_LETTER_OfferSetAside" text="You set {NAME}'s offer aside." />
+    <string id="CR_LETTER_OneDay" text="1 day" />
+    <string id="CR_LETTER_ReplySent" text="Your reply to {NAME} has been sealed and sent." />
+    <string id="CR_LETTER_RiderLeaves" text="Of course. A rider leaves within the hour. Who shall receive your message?" />
+    <string id="CR_LETTER_SendLetterOption" text="Send a letter (courier, {CR_COURIER_COST} denars)" />
+    <string id="CR_LETTER_SendUnescorted" text="Send unescorted" />
+    <string id="CR_LETTER_SignalInterest" text="You signal your interest to {NAME}. To truly enter their service, seek them out and change your allegiance." />
+    <string id="CR_LETTER_WriteLetter" text="Write Letter" />
     <!-- LOG -->
     <string id="CR_LOG_FileChannelBroken" text="[{TAG}] logging is ON but the log FILE could not be written: {PATH}. On-screen messages still work. Check that the folder exists and is writable." />
     <!-- MAP -->

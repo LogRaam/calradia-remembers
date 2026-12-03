@@ -837,7 +837,7 @@ namespace CalradiaRemembers.Letters
             if (player == null) return false;
 
             Settlement home = recipient.HomeSettlement ?? recipient.CurrentSettlement ?? Hero.MainHero?.HomeSettlement;
-            var name = new TextObject($"Courier to {recipient.Name}");
+            var name = CrText.Of("{=CR_COURIER_CourierTo}Courier to {NAME}", ("NAME", recipient.Name));
             float speed = speedOverride ?? CourierBaseSpeed;
 
             // A respawn (post-save / post-load) overrides the source with the courier's captured position so
@@ -918,7 +918,7 @@ namespace CalradiaRemembers.Letters
             }
 
             Settlement home = sender.HomeSettlement ?? sender.CurrentSettlement ?? Hero.MainHero?.HomeSettlement;
-            var name = new TextObject($"Letter from {sender.Name}");
+            var name = CrText.Of("{=CR_COURIER_LetterFrom}Letter from {NAME}", ("NAME", sender.Name));
 
             // The reply inherits the thread's escort for free: same larger guard detail, same interception immunity.
             int escortSize = escorted ? TravelingParty.HeavyEscortSize : TravelingParty.EscortSize;
@@ -1061,7 +1061,7 @@ namespace CalradiaRemembers.Letters
          PlayerLetterService.RecordReceipt(profile, letter); // durable memory so the NPC remembers it in later talk
 
          MBInformationManager.AddQuickInformation(new TextObject(
-            $"Your letter has reached {letter.RecipientName}."));
+            CrText.T("{=CR_COURIER_LetterReached}Your letter has reached {NAME}.", ("NAME", letter.RecipientName))));
          ModLog.Info($"[COURIER] delivered to {letter.RecipientName} " + $"(courierGone={courierGone}).");
       }
 
@@ -1300,7 +1300,7 @@ namespace CalradiaRemembers.Letters
          letter.CourierPartyId = null;
 
          MBInformationManager.AddQuickInformation(new TextObject(
-            $"Your letter could not be delivered: {reason}."));
+            CrText.T("{=CR_COURIER_LetterUndeliverable}Your letter could not be delivered: {REASON}.", ("REASON", reason))));
          ModLog.Info($"[COURIER] undeliverable to {letter.RecipientName}: {reason}.");
 
          // 4.6: when the courier (not the recipient) is what failed, the recipient can still receive a fresh one,
@@ -1338,7 +1338,8 @@ namespace CalradiaRemembers.Letters
          store.Set(profile);
 
          MBInformationManager.AddQuickInformation(new TextObject(
-            $"A courier from {reply.SenderName} {HowLost(loss)}. " + (resent ? $"{reply.SenderName} sends the letter again." : "Their letter is lost.")));
+            CrText.T("{=CR_COURIER_ReplyCourierLost}A courier from {SENDER} {HOW}.", ("SENDER", reply.SenderName), ("HOW", HowLost(loss))) + " "
+            + (resent ? CrText.T("{=CR_COURIER_SendsAgain}{SENDER} sends the letter again.", ("SENDER", reply.SenderName)) : CrText.T("{=CR_COURIER_TheirLetterLost}Their letter is lost."))));
 
          // Courier Inc 4a: what it said now travels with whoever took it. An envelope is written now, by the hand that wrote
          // it the day it was sent, so its captors carry real words (and the letter sent again carries the same ones).
@@ -1408,9 +1409,9 @@ namespace CalradiaRemembers.Letters
       /// <summary>The honest cause of a courier's loss, as the player is told it (1.10: never invent bandits).</summary>
       private static string HowLost(CourierLoss loss) => loss switch
       {
-         CourierLoss.InterceptedByBandits => "was waylaid by bandits",
-         CourierLoss.InterceptedByEnemy => "was taken by enemy soldiers",
-         _ => "was lost on the road"
+         CourierLoss.InterceptedByBandits => CrText.T("{=CR_COURIER_WaylaidByBandits}was waylaid by bandits"),
+         CourierLoss.InterceptedByEnemy => CrText.T("{=CR_COURIER_TakenByEnemy}was taken by enemy soldiers"),
+         _ => CrText.T("{=CR_COURIER_LostOnRoad}was lost on the road")
       };
 
       /// <summary>
@@ -1421,7 +1422,7 @@ namespace CalradiaRemembers.Letters
       {
          try
          {
-            MBInformationManager.AddQuickInformation(new TextObject($"Your courier to {letter.RecipientName} {HowLost(loss)}."));
+            MBInformationManager.AddQuickInformation(new TextObject(CrText.T("{=CR_COURIER_YourCourierLost}Your courier to {NAME} {HOW}.", ("NAME", letter.RecipientName), ("HOW", HowLost(loss)))));
             ResendWaylaidLetter(store, profile, letter);
          }
          catch (Exception ex)
@@ -1438,7 +1439,7 @@ namespace CalradiaRemembers.Letters
             Hero recipient = Hero.FindFirst(h => h.StringId == letter.RecipientId);
             if (!CanReceiveLetter(recipient))
             {
-               MBInformationManager.AddQuickInformation(new TextObject($"{letter.RecipientName} can no longer receive letters."));
+               MBInformationManager.AddQuickInformation(new TextObject(CrText.T("{=CR_COURIER_CannotReceive}{NAME} can no longer receive letters.", ("NAME", letter.RecipientName))));
 
                return;
             }
@@ -1447,7 +1448,7 @@ namespace CalradiaRemembers.Letters
             // revive the lost one; CreateAndQueue recomputes the delay and dispatches a new courier. The old lost
             // letter stays as history.
             PlayerLetterService.CreateAndQueue(profile, letter.Content, (int) CampaignTime.Now.ToDays, store, resent: true);
-            MBInformationManager.AddQuickInformation(new TextObject($"A fresh, guarded courier carries your letter to {letter.RecipientName}."));
+            MBInformationManager.AddQuickInformation(new TextObject(CrText.T("{=CR_COURIER_FreshCourier}A fresh, guarded courier carries your letter to {NAME}.", ("NAME", letter.RecipientName))));
             ModLog.Info($"[COURIER] resent waylaid letter to {letter.RecipientName}.");
          }
          catch (Exception ex)

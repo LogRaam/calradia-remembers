@@ -30,9 +30,9 @@ namespace CalradiaRemembers.Tests.Maps
       /// <summary>
       ///   Raw English handed to the screen on 02/12/2026, the day the count started (display calls and prefab literals; see
       ///   untranslated-text.md for what it cannot see). A baseline of the work left, not a standard: lower it as surfaces
-      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B.
+      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B; 227 after batch C (the generator now also reads AudienceInquiry.Show, which added 4).
       /// </summary>
-      private const int RawTextsOn2December = 279;
+      private const int RawTextsOn2December = 227;
 
       // STAKE: a translator writes one text per id; one id carrying two English texts would show one of them in both places.
       [Test]
@@ -134,6 +134,9 @@ namespace CalradiaRemembers.Tests.Maps
       [TestCase("void F(){ starter.AddGameMenuOption(\"town\", \"cr_option\", \"Hold a council\", null, null); }", 1)]
       [TestCase("void F(){ AppendSystemMessage(CrText.T(\"{=CR_NOTE_Gone}The courier is gone.\"), false); }", 0)]
       [TestCase("void F(){ ModLog.Info(\"Not shown to the player at all.\"); }", 0)]
+      [TestCase("void F(object h){ AudienceInquiry.Show(h, \"A visitor waits\", \"He has come a long way.\", \"Hear him\", \"Not now\", null, null); }", 4)]
+      [TestCase("void F(object h){ Interception.AudienceInquiry.Show(h, CrText.T(\"{=CR_X_Visitor}A visitor waits\"), \"Hear him out\", \"Hear him\", \"Not now\", null, null); }", 3)]
+      [TestCase("void F(){ Dialog.Show(\"Words that are not a sink.\"); }", 0)]
       public void GIVEN_a_planted_display_call_WHEN_scanned_THEN_its_raw_english_is_counted_exactly(string body, int expected)
       {
          var file = new SourceFile(Layer.Mod, "Planted/Planted.cs", "namespace Planted { class P { " + body + " } }");

@@ -38,6 +38,8 @@ namespace CalradiaRemembers.Letters
         /// <summary>Denars charged for hiring a courier at the tavern.</summary>
         public const int CourierHireCost = 500;
 
+        private const string CostVariable = "CR_COURIER_COST";
+
         /// <summary>
         ///   Adds the courier-hire option to the Tavern Keeper's service menu.
         ///   The keeper's player-option hub uses the <c>"tavernkeeper_talk"</c> token —
@@ -46,11 +48,14 @@ namespace CalradiaRemembers.Letters
         /// </summary>
         public void Register(CampaignGameStarter starter)
         {
+            // The dialog line and the menu options are translated by the engine when shown, so the fee reaches their {CR_COURIER_COST}
+            // as a global text variable (the fee is a constant).
+            MBTextManager.SetTextVariable(CostVariable, CourierHireCost);
             starter.AddPlayerLine(
                 "cr_hire_courier_option",
                 "tavernkeeper_talk",
                 "cr_hire_courier_confirm",
-                $"I need to hire a courier to send a letter. ({CourierHireCost} denars)",
+                "{=CR_LETTER_HireCourierOption}I need to hire a courier to send a letter. ({CR_COURIER_COST} denars)",
                 CanHireCourier,
                 null,
                 110,
@@ -60,7 +65,7 @@ namespace CalradiaRemembers.Letters
                 "cr_hire_courier_confirm_line",
                 "cr_hire_courier_confirm",
                 "close_window",
-                "Of course. A rider leaves within the hour. Who shall receive your message?",
+                "{=CR_LETTER_RiderLeaves}Of course. A rider leaves within the hour. Who shall receive your message?",
                 null,
                 OnHireCourier);
 
@@ -68,7 +73,7 @@ namespace CalradiaRemembers.Letters
             // the courier rides from any gate. The same service in their own menu (CourierHirePlacePolicy). Kamen
             // (Discord, 23/11/2026) then looked for it in a town's menu: a town offers it there too, beside its keeper.
             foreach (string menu in new[] {"town", "castle", "village"})
-                starter.AddGameMenuOption(menu, "cr_send_letter_" + menu, $"Send a letter (courier, {CourierHireCost} denars)",
+                starter.AddGameMenuOption(menu, "cr_send_letter_" + menu, "{=CR_LETTER_SendLetterOption}Send a letter (courier, {CR_COURIER_COST} denars)",
                     MenuCondition, _ => OnHireCourier());
         }
 
@@ -120,7 +125,7 @@ namespace CalradiaRemembers.Letters
         {
             if ((Hero.MainHero?.Gold ?? 0) < CourierHireCost)
             {
-                explanation = new TextObject($"You cannot afford the courier ({CourierHireCost} denars).");
+                explanation = CrText.Of("{=CR_LETTER_CannotAffordCourier}You cannot afford the courier ({COST} denars).", ("COST", CourierHireCost));
 
                 return false;
             }
@@ -153,20 +158,20 @@ namespace CalradiaRemembers.Letters
             if (elements.Count == 0)
             {
                 MBInformationManager.AddQuickInformation(
-                    new TextObject("You know no one you could write to (or reach) yet."));
+                    CrText.Of("{=CR_LETTER_KnowNoOne}You know no one you could write to (or reach) yet."));
                 return;
             }
 
             MBInformationManager.ShowMultiSelectionInquiry(
                 new MultiSelectionInquiryData(
-                    titleText:                "Hire a Courier",
-                    descriptionText:          $"Choose the recipient ({CourierHireCost} denars on dispatch):",
+                    titleText:                CrText.T("{=CR_LETTER_HireCourierTitle}Hire a Courier"),
+                    descriptionText:          CrText.T("{=CR_LETTER_ChooseRecipient}Choose the recipient ({COST} denars on dispatch):", ("COST", CourierHireCost)),
                     inquiryElements:          elements,
                     isExitShown:              true,
                     minSelectableOptionCount: 1,
                     maxSelectableOptionCount: 1,
-                    affirmativeText:          "Write Letter",
-                    negativeText:             "Cancel",
+                    affirmativeText:          CrText.T("{=CR_LETTER_WriteLetter}Write Letter"),
+                    negativeText:             CrText.T("{=CR_COMMON_Cancel}Cancel"),
                     affirmativeAction:        OnRecipientSelected,
                     negativeAction:           null,
                     soundEventPath:           "",
@@ -222,13 +227,12 @@ namespace CalradiaRemembers.Letters
             }
 
             InformationManager.ShowInquiry(new InquiryData(
-                "Armed Escort",
-                $"Hire an armed escort for your correspondence with {profile.Name}? For {premium} denars, every letter " +
-                $"between you and {profile.Name} rides under guard, safe from bandits. Paid once: their replies and all " +
-                "later letters ride escorted for free.",
+                CrText.T("{=CR_LETTER_ArmedEscort}Armed Escort"),
+                CrText.T("{=CR_LETTER_OfferEscort}Hire an armed escort for your correspondence with {NAME}? For {PREMIUM} denars, every letter between you and {NAME} rides under guard, safe from bandits. Paid once: their replies and all later letters ride escorted for free.",
+                    ("NAME", profile.Name), ("PREMIUM", premium)),
                 true, true,
-                $"Hire escort ({premium} denars)",
-                "Send unescorted",
+                CrText.T("{=CR_LETTER_HireEscort}Hire escort ({PREMIUM} denars)", ("PREMIUM", premium)),
+                CrText.T("{=CR_LETTER_SendUnescorted}Send unescorted"),
                 () => HireEscortThenCompose(profile, premium),
                 () => LetterWindowManager.OpenCompose(profile, CourierHireCost)),
                 pauseGameActiveState: false);
@@ -245,7 +249,7 @@ namespace CalradiaRemembers.Letters
 
             if (store == null || (Hero.MainHero?.Gold ?? 0) < premium)
             {
-                MBInformationManager.AddQuickInformation(new TextObject($"You cannot afford the escort ({premium} denars)."));
+                MBInformationManager.AddQuickInformation(new TextObject(CrText.T("{=CR_LETTER_CannotAffordEscort}You cannot afford the escort ({PREMIUM} denars).", ("PREMIUM", premium))));
                 LetterWindowManager.OpenCompose(profile, CourierHireCost);
 
                 return;
@@ -258,7 +262,7 @@ namespace CalradiaRemembers.Letters
             stored.EscortedChannel = true;
             store.Set(stored);
 
-            MBInformationManager.AddQuickInformation(new TextObject($"An armed escort now guards your letters to {stored.Name}."));
+            MBInformationManager.AddQuickInformation(new TextObject(CrText.T("{=CR_LETTER_EscortHired}An armed escort now guards your letters to {NAME}.", ("NAME", stored.Name))));
             ModLog.Info($"[PLAYER LETTER] armed escort hired for the {stored.Name} channel: {premium} denars.");
 
             LetterWindowManager.OpenCompose(stored, CourierHireCost);

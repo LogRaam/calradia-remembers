@@ -43,7 +43,7 @@ namespace CalradiaRemembers.Letters
          // A letter is being opened: the box would only hide it. It opens with the letter's return instead.
          if (LetterBox.IsWriting)
          {
-            TaleWorlds.Library.InformationManager.DisplayMessage(new TaleWorlds.Library.InformationMessage("A letter is being opened; the box follows it."));
+            TaleWorlds.Library.InformationManager.DisplayMessage(new TaleWorlds.Library.InformationMessage(CrText.T("{=CR_LETTER_BeingOpened}A letter is being opened; the box follows it.")));
             _returnToBox = true;
 
             return;
@@ -65,7 +65,7 @@ namespace CalradiaRemembers.Letters
       {
          if (LetterBox.IsWriting)
          {
-            TaleWorlds.Library.InformationManager.DisplayMessage(new TaleWorlds.Library.InformationMessage("Another letter is being opened; one at a time."));
+            TaleWorlds.Library.InformationManager.DisplayMessage(new TaleWorlds.Library.InformationMessage(CrText.T("{=CR_LETTER_AnotherBeingOpened}Another letter is being opened; one at a time.")));
 
             return;
          }
