@@ -155,6 +155,43 @@ namespace CalradiaRemembers.Tests.Maps
          missing.Should().BeEmpty("these Bearing phrases would show English in every language: " + string.Join(", ", missing));
       }
 
+      // STAKE (Gabriel, 02/12/2026): the Heart section of the encyclopedia is translated by the keys HeartPagePolicy and
+      // HeartIntimacyPolicy expose. A key value added without a case at the edge would show English in every language.
+      [Test]
+      public void GIVEN_every_heart_key_WHEN_the_encyclopedia_words_it_THEN_the_page_has_a_translatable_text_for_it()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         string page = File.ReadAllText(Path.Combine(SourceTree.ModRepo!, "CalradiaRemembers", "Mapping", "HeartText.cs"));
+         bool Has(string type, string key, string prefix) => Regex.IsMatch(page, $@"case {type}\.{key}:[^;]*?\{{=CR_ENC_{prefix}");
+         var missing = new List<string>();
+         missing.AddRange(Enum.GetNames(typeof(CalradiaRemembers.Logic.Romance.HeartPhrase)).Where(k => !Has("HeartPhrase", k, "Heart" + k)).Select(k => "HeartPhrase." + k));
+         missing.AddRange(Enum.GetNames(typeof(CalradiaRemembers.Logic.Romance.HeartRole)).Where(k => !Has("HeartRole", k, "HeartRole" + k)).Select(k => "HeartRole." + k));
+         missing.AddRange(Enum.GetNames(typeof(CalradiaRemembers.Logic.Romance.HeartTasteKind)).Where(k => !Has("HeartTasteKind", k, "HeartTastes" + k)).Select(k => "HeartTasteKind." + k));
+         missing.AddRange(Enum.GetNames(typeof(CalradiaRemembers.Logic.Romance.HeartRecapEnd)).Where(k => k != "None" && !Has("HeartRecapEnd", k, "HeartRecap" + k)).Select(k => "HeartRecapEnd." + k));
+         missing.AddRange(Enum.GetValues(typeof(NpcMemoryService.Core.Models.IntimateAct)).Cast<NpcMemoryService.Core.Models.IntimateAct>()
+                              .Where(a => a != NpcMemoryService.Core.Models.IntimateAct.None && !Has("IntimateAct", a.ToString(), "HeartTaste" + a)).Select(a => "IntimateAct." + a));
+         missing.AddRange(Enumerable.Range(2, CalradiaRemembers.Logic.Romance.HeartIntimacyPolicy.LargestCountWord - 1)
+                                    .Where(n => !Regex.IsMatch(page, $@"case {n}: return CrText\.T\(""\{{=CR_ENC_HeartNumber")).Select(n => "count " + n));
+
+         missing.Should().BeEmpty("these Heart keys would show English in every language: " + string.Join(", ", missing));
+      }
+
+      // STAKE (Gabriel, 02/12/2026): the houses list words the line of a house on the vanilla number by ClanRegardListPolicy's
+      // key. A band added to the key without a case at the edge would show English in every language.
+      [Test]
+      public void GIVEN_every_heads_key_WHEN_the_encyclopedia_words_it_THEN_the_page_has_a_translatable_text_for_it()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         string page = File.ReadAllText(Path.Combine(SourceTree.ModRepo!, "CalradiaRemembers", "Mapping", "HousesText.cs"));
+         List<string> missing = Enum.GetNames(typeof(CalradiaRemembers.Logic.HeadsHow))
+                                    .Where(k => Regex.Matches(page, $@"case HeadsHow\.{k}: return CrText\.T\(""\{{=CR_ENC_Heads(Named|Unnamed){k}\}}").Count != 2)
+                                    .ToList();
+
+         missing.Should().BeEmpty("these heads lines would show English in every language (each needs a named and an unnamed text): " + string.Join(", ", missing));
+      }
+
       // STAKE: the count is only as good as the shapes it sees. Each shape the generator claims to read is planted here
       // and must be found; each thing it must ignore (ids, log lines, a callback's log) must not be.
       [TestCase("void F(){ InformationManager.DisplayMessage(new InformationMessage(\"The courier is gone.\")); }", 1)]

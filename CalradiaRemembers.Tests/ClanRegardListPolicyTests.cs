@@ -236,5 +236,42 @@ namespace CalradiaRemembers.Tests
          ClanRegardListPolicy.Groups(many).SelectMany(g => g.Houses).Should().HaveCount(ClanRegardListPolicy.MaxPerList)
                              .And.NotContain(h => h.Id == "c0" || h.Id == "c1");
       }
+
+      // STAKE: the encyclopedia translates the line of a house on the vanilla number by this key, never by the English: how the
+      // two heads hold each other at each band's edge, the number and the war, and whether both heads are named.
+      [TestCase(30, HeadsHow.TrustDeeply)]
+      [TestCase(29, HeadsHow.GoodRegard)]
+      [TestCase(10, HeadsHow.GoodRegard)]
+      [TestCase(9, HeadsHow.QuietlyDistrust)]
+      [TestCase(-29, HeadsHow.QuietlyDistrust)]
+      [TestCase(-30, HeadsHow.Resent)]
+      public void GIVEN_a_vanilla_number_WHEN_the_heads_line_is_keyed_THEN_the_key_says_how_the_two_hold_each_other(int relation, HeadsHow how)
+      {
+         ClanRegardHeads k = ClanRegardListPolicy.HeadsKey(new ClanRegardCandidate {VanillaRelation = relation, Lord = "Hertogi", OtherLord = "Ulfhild", AtWar = true});
+
+         k.How.Should().Be(how);
+         k.Relation.Should().Be(relation);
+         k.AtWar.Should().BeTrue();
+         k.Named.Should().BeTrue();
+         k.Lord.Should().Be("Hertogi");
+         k.OtherLord.Should().Be("Ulfhild");
+      }
+
+      // STAKE: same as the key above: a head without a name is the line that speaks of "their heads of house", and the row of a
+      // house on the number alone carries the key so the page can word it.
+      [Test]
+      public void GIVEN_a_house_on_the_vanilla_number_alone_WHEN_the_rows_are_built_THEN_its_row_carries_the_heads_key()
+      {
+         ClanRegardListPolicy.HeadsKey(new ClanRegardCandidate {VanillaRelation = 50}).Named.Should().BeFalse();
+
+         IReadOnlyList<ClanRegardGroup> groups = ClanRegardListPolicy.Groups(new[] {
+            new ClanRegardCandidate {Name = "Osticos", Id = "clan_osticos", VanillaRelation = -50, Lord = "Hertogi", OtherLord = "Lucon"}
+         });
+
+         groups.Should().ContainSingle();
+         groups[0].OneHouse.Should().BeTrue();
+         groups[0].Heads.How.Should().Be(HeadsHow.Resent);
+         groups[0].Reason.Should().Be(ClanRegardListPolicy.HeadsLine(new ClanRegardCandidate {VanillaRelation = -50, Lord = "Hertogi", OtherLord = "Lucon"}));
+      }
    }
 }

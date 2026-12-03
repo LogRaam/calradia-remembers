@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 711 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1880 types in 63 namespaces, 14 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 713 types in 66 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1891 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 308 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -650,7 +650,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `LetterBoxNavigationItemVM` | internal class | A genuine nav-bar item that opens the letter box, its badge counting the letters waiting. |
 | `MapNavigationCouncilItemPatch` | internal static class | Adds the council nav item to MapNavigationVM.NavigationItems at construction, before the bar binds. |
 
-### CalradiaRemembers.Mapping (62)
+### CalradiaRemembers.Mapping (64)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -673,10 +673,12 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ForcesInSightReader` | public static class | The forces in sight of a conversation held on the open map. |
 | `GameRelations` | public static class | Reads a character's own relation with the player and, when there is another to read, their clan leader's. |
 | `HeartPageReader` | internal static class | Reads a hero's bond with the player for the Heart section. |
+| `HeartText` | internal static class | The Heart section as the player reads it: the keys of the Logic policies, worded in the player's language. |
 | `HeroPresence` | public static class | Whether a hero is in the world at all: alive, and not taken out of it by the game. |
 | `HeroProfileMapper` | public static class | (no summary) |
 | `HeroSeats` | public static class | The places a character answers for, closest first. |
 | `HiddenAffairBehavior` | public class | Lets a lord take a hidden lover now and then, keeps the handful standing, and answers an inquiry. |
+| `HousesText` | internal static class | The houses list's own words, by key, in the player's language. |
 | `IntimacyBargainEligibility` | public static class | Resolves the adult-gated, archetype-filtered eligibility for the intimacy-as-currency dynamic. |
 | `IntimateActApplier` | internal static class | Teaches the reader a character's tastes in bed, and carries out a reported gesture. |
 | `KnownPageReader` | internal static class | Reads the What You Know lines of a hero's page. |
@@ -1092,7 +1094,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 ## Logic (pure, `CalradiaRemembers.Logic`)
 
-### CalradiaRemembers.Logic (542)
+### CalradiaRemembers.Logic (544)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1163,6 +1165,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ChronicleCalendar` | public static class | The shared calendar constants and year math for the player chronicle and letter archive. |
 | `ClanRegardCandidate` | public class | One other house, as the page's house sees it. |
 | `ClanRegardGroup` | public class | One row of the houses list: a side, a reason, and the houses sharing it. |
+| `ClanRegardHeads` | public class | The line of a house standing on the vanilla number alone, as a key: the encyclopedia words it in the player's language, ClanRegardListPolicy.HeadsLine is the English. |
 | `ClanRegardHouse` | public class | One house in a row of the houses list. |
 | `ClanRegardListPolicy` | public static class | Sorts other houses into at odds and of affinity, each line with its reason and the war mark. |
 | `ClanStandingSeed` | public struct | What the clan's standing does to one character's regard. |
@@ -1290,6 +1293,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `HappinessDriver` | public enum | A reason a companion's happiness moves. |
 | `HardshipPolicy` | public static class | Pure threshold and cadence gate for the "hardship" world condition. |
 | `HarmPrisonerPolicy` | public static class | Pure gate deciding whether a captor may inflict REAL physical harm on the captive PLAYER. Consulted by BannerlordGameStateBridge right before it deducts health, so a stray or premature harm_prisoner emission can never wo... |
+| `HeadsHow` | public enum | How two heads of house hold each other, by the vanilla number between them. |
 | `HeldCaptive` | public class | A captive the player holds, as far as a bargain cares: who they are and whose realm they serve. |
 | `HeldEquipmentSlot` | public enum | One equipped slot a holder can accumulate an item for. |
 | `HeldItem` | public class | A persisted record of one item taken from the player, enough to rebuild the real EquipmentElement later (wearing it on the holder, or granting it back to the player on recovery). |
@@ -2928,7 +2932,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `RescueGratitudePolicy` | public static class | Decides how strongly an NPC reacts to being rescued (or to a loved one being rescued) by the player. |
 | `RescueTie` | public enum | How the freed prisoner relates to the player, deciding the shape of their gratitude. |
 
-### CalradiaRemembers.Logic.Romance (49)
+### CalradiaRemembers.Logic.Romance (58)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2940,8 +2944,17 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `HeartChild` | public class | A child the player and this character have together, as the page names it. |
 | `HeartFacts` | public class | What the player knows of one character's bond with them. |
 | `HeartIntimacyPolicy` | public static class | The intimate lines of the Heart section: their gate and their words. |
+| `HeartNights` | public class | The nights the player shared with one character, as a key: how many and when. |
 | `HeartNightsFacts` | public class | The nights the player shared with one character, as the page tells them. |
 | `HeartPagePolicy` | public static class | Tells a character's bond with the player for the Heart section, and the recap line on the player's page. |
+| `HeartPhrase` | public enum | One thing the Heart section says. |
+| `HeartRecap` | public class | One recap line of the player's page, as a key. |
+| `HeartRecapEnd` | public enum | How a recap line ends after the role. |
+| `HeartRole` | public enum | What the player is to the character on the recap line of the player's page. |
+| `HeartSaying` | public class | One saying of the Heart section: the phrase and its variable parts (only those the phrase uses are set). |
+| `HeartTasteClause` | public class | One clause of the tastes line: how they feel, and the gestures. |
+| `HeartTasteKind` | public enum | How a clause of the tastes line speaks of its gestures. |
+| `HeartTastes` | public class | The tastes line as a key. |
 | `HeartTastesFacts` | public class | What the player has learned of a character's tastes in bed. |
 | `HiddenAffair` | public class | One hidden affair the world holds. |
 | `HiddenAffairCandidate` | public class | What decides whether a lord may take a hidden lover. |

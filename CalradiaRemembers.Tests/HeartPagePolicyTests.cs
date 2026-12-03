@@ -7,6 +7,7 @@
 #region
 
 using System.Collections.Generic;
+using System.Linq;
 using CalradiaRemembers.Logic.Romance;
 using FluentAssertions;
 using NpcMemoryService.Core.Models;
@@ -152,6 +153,107 @@ namespace CalradiaRemembers.Tests
          var f = new HeartFacts {IsFemale = true, Status = RomanticStatus.Intimate, LoversSinceDay = 100, WedToAnotherName = "Garios", WedToAnotherOnDay = 200};
 
          HeartPagePolicy.Lines(f, When).Should().Equal("She has been your lover since spring 1091.", "She has been wed to Garios since summer 1093.");
+      }
+
+      // STAKE: the encyclopedia translates the Heart section by these keys, never by the English. A bond told by the wrong key
+      // would show another sentence in a translation, so each state of the bond is held to the phrase it stands for, and a
+      // date the game never recorded stays out of the key.
+      [TestCase(RomanticStatus.SecretLover, HeartPhrase.LoverInSecret)]
+      [TestCase(RomanticStatus.Intimate, HeartPhrase.IsYourLover)]
+      [TestCase(RomanticStatus.Committed, HeartPhrase.BoundToYou)]
+      [TestCase(RomanticStatus.Courting, HeartPhrase.Courting)]
+      [TestCase(RomanticStatus.Estranged, HeartPhrase.GrownDistant)]
+      [TestCase(RomanticStatus.Broken, HeartPhrase.Over)]
+      public void GIVEN_each_romantic_state_WHEN_keyed_THEN_the_first_saying_is_the_phrase_it_stands_for(RomanticStatus status, HeartPhrase phrase)
+      {
+         var f = new HeartFacts {IsFemale = false, Status = status, StatusSinceDay = 100, LoversSinceDay = 100};
+
+         HeartSaying first = HeartPagePolicy.Sayings(f)[0];
+
+         first.Phrase.Should().Be(phrase);
+         first.Female.Should().BeFalse();
+         HeartPagePolicy.Words(first, When).Should().Be(HeartPagePolicy.Lines(f, When)[0]);
+         HeartPagePolicy.Sayings(new HeartFacts {Status = status}).First().Day.Should().BeNull();
+      }
+
+      // STAKE: same as the states above, for the bonds that outrank the romantic state (a divorce does not reset it).
+      [Test]
+      public void GIVEN_a_spouse_an_ex_a_consort_and_a_secret_lover_WHEN_keyed_THEN_each_outranks_the_romantic_state()
+      {
+         HeartPagePolicy.Sayings(new HeartFacts {IsSpouse = true, Status = RomanticStatus.Broken})[0].Phrase.Should().Be(HeartPhrase.IsYourSpouse);
+         HeartPagePolicy.Sayings(new HeartFacts {IsExSpouse = true, Status = RomanticStatus.Committed})[0].Phrase.Should().Be(HeartPhrase.WasYourSpouse);
+         HeartPagePolicy.Sayings(new HeartFacts {IsConsort = true})[0].Phrase.Should().Be(HeartPhrase.IsYourConsort);
+         HeartPagePolicy.Sayings(new HeartFacts {IsSecretLover = true})[0].Phrase.Should().Be(HeartPhrase.IsYourSecretLover);
+      }
+
+      // STAKE: a courtship the game ended by marrying her to another names him and says how it ended; both ends have a key.
+      [Test]
+      public void GIVEN_a_bond_ended_by_her_wedding_WHEN_keyed_THEN_it_names_the_one_she_wed_and_the_day()
+      {
+         var f = new HeartFacts {IsFemale = true, Status = RomanticStatus.Estranged, WedToAnotherName = "Lucon", WedToAnotherOnDay = 200};
+
+         HeartSaying first = HeartPagePolicy.Sayings(f)[0];
+
+         first.Phrase.Should().Be(HeartPhrase.WedAnotherAndGrewDistant);
+         first.Name.Should().Be("Lucon");
+         first.Day.Should().Be(200);
+         HeartPagePolicy.Sayings(new HeartFacts {Status = RomanticStatus.Broken, WedToAnotherName = "Lucon"})[0].Phrase.Should().Be(HeartPhrase.WedAnotherAndItIsOver);
+      }
+
+      // STAKE: the lines after the first (her own marriage, the first night, the children, the terms, her lover) are keyed in
+      // the order the page tells them, with the people and years the translation must carry.
+      [Test]
+      public void GIVEN_a_marriage_with_children_and_a_known_lover_WHEN_keyed_THEN_the_sayings_follow_the_page_order()
+      {
+         var f = new HeartFacts {
+            IsFemale = true, Status = RomanticStatus.Committed, IsConsort = true, StatusSinceDay = 200, LoversSinceDay = 100, WedToAnotherName = "Lucon",
+            Children = new[] {new HeartChild {Name = "Arin", BornYear = 1093}}, IsOpenArrangement = true, KnownLoverName = "Osric", AffairDiscovered = true
+         };
+
+         IReadOnlyList<HeartSaying> said = HeartPagePolicy.Sayings(f);
+
+         said.Select(s => s.Phrase).Should().Equal(HeartPhrase.IsYourConsort, HeartPhrase.WedToAnother, HeartPhrase.FirstBecameLovers, HeartPhrase.ChildTogether,
+                                                    HeartPhrase.HoldEachOtherFree, HeartPhrase.TookLoverBehindYourBack);
+         said[1].Name.Should().Be("Lucon");
+         said[2].Day.Should().Be(100);
+         said[3].Children[0].BornYear.Should().Be(1093);
+         said[5].Name.Should().Be("Osric");
+         HeartPagePolicy.Sayings(new HeartFacts {Status = RomanticStatus.Intimate, AcceptsPlayersOtherPartners = true, Children = new[] {new HeartChild(), new HeartChild()}, KnownLoverName = "Osric"})
+                        .Select(s => s.Phrase).Should().Equal(HeartPhrase.IsYourLover, HeartPhrase.ChildrenTogether, HeartPhrase.AcceptsYourOthers, HeartPhrase.HasLoverOfOwn);
+      }
+
+      // STAKE: the recap line on the player's page is keyed by role and by how it ends, so a translation words each ending
+      // as its own sentence, and the English the key renders is the line the page always showed.
+      [TestCase(HeartRecapEnd.WedOnDay, "Ylva, once your wife (wed in summer 1093)")]
+      [TestCase(HeartRecapEnd.None, "Ylva, once your wife")]
+      public void GIVEN_an_ex_wife_WHEN_the_recap_is_keyed_THEN_its_role_and_ending_are_keys(HeartRecapEnd end, string english)
+      {
+         var f = new HeartFacts {Name = "Ylva", IsFemale = true, IsExSpouse = true, WeddedOnDay = end == HeartRecapEnd.None ? null : 200};
+
+         HeartRecap r = HeartPagePolicy.Recap(f);
+
+         r.Role.Should().Be(HeartRole.OnceYourSpouse);
+         r.End.Should().Be(end);
+         r.Female.Should().BeTrue();
+         HeartPagePolicy.RecapWords(r, When).Should().Be(english);
+      }
+
+      // STAKE: same as the recap above, for the ending a wedding to another gives, and the children's names.
+      [Test]
+      public void GIVEN_a_bond_ended_by_her_wedding_and_children_WHEN_the_recap_is_keyed_THEN_it_names_the_other_and_the_children()
+      {
+         var f = new HeartFacts {
+            Name = "Ylva", IsFemale = true, Status = RomanticStatus.Broken, WedToAnotherName = "Lucon", WedToAnotherOnDay = 300,
+            Children = new[] {new HeartChild {Name = "Arin"}, new HeartChild {Name = "Bera"}}
+         };
+
+         HeartRecap r = HeartPagePolicy.Recap(f);
+
+         r.End.Should().Be(HeartRecapEnd.WedToOnDay);
+         r.OtherName.Should().Be("Lucon");
+         r.ChildNames.Should().Equal("Arin", "Bera");
+         HeartPagePolicy.RecapWords(r, When).Should().Be("Ylva, your former love, wed to Lucon in autumn 1094; your children: Arin, Bera");
+         HeartPagePolicy.Recap(new HeartFacts {Status = RomanticStatus.Curious}).Should().BeNull();
       }
    }
 }

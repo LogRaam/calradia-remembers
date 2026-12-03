@@ -283,9 +283,12 @@ namespace CalradiaRemembers.Encyclopedia
                                    : p.ReputationWithPlayer <= Regard.WaryTier ? PairRegardVerdict.Enemy
                                    : PairRegardVerdict.Neither;
                if (v == PairRegardVerdict.Neither) continue;
+               // A translated band opens with a capital in the player's own casing (a stored reason is capitalised later, in English's).
+               string bandAndValue = CrText.T("{=CR_ENC_RegardBandValue}{BAND} ({VALUE})", ("BAND", EncyclopediaLogicText.RegardBand(p.ReputationWithPlayer)), ("VALUE", p.ReputationWithPlayer.ToString("+#;-#;0")));
+               bandAndValue = char.ToUpper(bandAndValue[0], CultureInfo.CurrentCulture) + bandAndValue.Substring(1);
                houses.Add(new ClanRegardCandidate {
                   Name = c.Name?.ToString(), Id = c.StringId, Derived = v, AtWar = atWar,
-                  DerivedReason = DossierReader.WhyTowardThePlayer(other, p.ReputationWithPlayer) ?? CrText.T("{=CR_ENC_RegardBandValue}{BAND} ({VALUE})", ("BAND", EncyclopediaLogicText.RegardBand(p.ReputationWithPlayer)), ("VALUE", p.ReputationWithPlayer.ToString("+#;-#;0")))
+                  DerivedReason = DossierReader.WhyTowardThePlayer(other, p.ReputationWithPlayer) ?? bandAndValue
                });
                continue;
             }
@@ -315,7 +318,7 @@ namespace CalradiaRemembers.Encyclopedia
             : CrText.T("{=CR_ENC_HousesHeaderThrough}Houses ({HOUSE}, through {HEAD}):", ("HOUSE", hero.Clan?.Name?.ToString()), ("HEAD", lord.Name?.ToString()));
          foreach (ClanRegardGroup g in groups)
          {
-            var row = new RegardHouseRowVM(g.Reason == null ? CrText.T("{=CR_ENC_HouseNamedAbove}Named above, through their lord") : Capitalised(g.Reason), g.Affinity, g.OneHouse);
+            var row = new RegardHouseRowVM(g.Reason == null ? CrText.T("{=CR_ENC_HouseNamedAbove}Named above, through their lord") : g.Heads != null ? Capitalised(HousesText.Heads(g.Heads)) : CapitalisedStored(g.Reason), g.Affinity, g.OneHouse);
             foreach (ClanRegardHouse h in g.Houses)
             {
                Clan clan = Clan.All.FirstOrDefault(c => c?.StringId == h.Id);
@@ -382,7 +385,7 @@ namespace CalradiaRemembers.Encyclopedia
          // Gabriel (20/10/2026): under "Personal regard: unknown", a bare "Why:" read as the reason for the regard toward
          // the player, while these lines are the character's own friends and enemies. The label says whose they are.
          Show(shown.Select(x => new RegardPersonRowVM(x.Hero, x.Friend ? CrText.T("{=CR_ENC_PersonFriend}{NAME}, friend", ("NAME", x.Hero.Name)) : CrText.T("{=CR_ENC_PersonEnemy}{NAME}, enemy", ("NAME", x.Hero.Name)),
-                                                      Capitalised(PairRegardPolicy.WithoutThePair(new PairReasonNames {Reason = x.Why, OneName = hero.Name?.ToString(), OtherName = x.Hero.Name?.ToString()})), x.Friend))
+                                                      CapitalisedStored(PairRegardPolicy.WithoutThePair(new PairReasonNames {Reason = x.Why, OneName = hero.Name?.ToString(), OtherName = x.Hero.Name?.ToString()})), x.Friend))
                    .ToList(), CrText.T("{=CR_ENC_RegardFriendsEnemiesHeader}Friends and enemies, and why:"));
       }
 
@@ -407,8 +410,14 @@ namespace CalradiaRemembers.Encyclopedia
             (i < ShownPerList ? shown : overflow).Add(new HeroVM(heroes[i]));
       }
 
+      // A translated text opens with a capital by the player's language's own casing.
       private static string Capitalised(string line)
          => string.IsNullOrEmpty(line) ? line : char.ToUpper(line[0], CultureInfo.CurrentCulture) + line.Substring(1);
+
+      // A stored line is English data (a reason written when it happened): the English casing, whatever the language, so an
+      // "i" never becomes a Turkish dotted capital.
+      private static string CapitalisedStored(string line)
+         => string.IsNullOrEmpty(line) ? line : char.ToUpperInvariant(line[0]) + line.Substring(1);
 
       private void Show(List<RegardPersonRowVM> rows, string label)
       {

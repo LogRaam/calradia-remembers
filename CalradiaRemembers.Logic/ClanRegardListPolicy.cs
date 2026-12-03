@@ -61,6 +61,40 @@ namespace CalradiaRemembers.Logic
         public string OtherLord { get; init; }
     }
 
+    /// <summary>How two heads of house hold each other, by the vanilla number between them.</summary>
+    public enum HeadsHow
+    {
+        TrustDeeply,
+        GoodRegard,
+        QuietlyDistrust,
+        Resent
+    }
+
+    /// <summary>
+    ///   The line of a house standing on the vanilla number alone, as a key: the encyclopedia words it in the player's
+    ///   language, <see cref="ClanRegardListPolicy.HeadsLine" /> is the English.
+    /// </summary>
+    public sealed class ClanRegardHeads
+    {
+        /// <summary>The page's head of house; blank (with <see cref="OtherLord" />) when either name is missing.</summary>
+        public string Lord { get; init; }
+
+        /// <summary>This house's head.</summary>
+        public string OtherLord { get; init; }
+
+        /// <summary>How the two hold each other.</summary>
+        public HeadsHow How { get; init; }
+
+        /// <summary>The vanilla number between them.</summary>
+        public int Relation { get; init; }
+
+        /// <summary>The two houses' realms are at war.</summary>
+        public bool AtWar { get; init; }
+
+        /// <summary>Both heads are named (otherwise the line says "Their heads of house").</summary>
+        public bool Named => !string.IsNullOrWhiteSpace(Lord) && !string.IsNullOrWhiteSpace(OtherLord);
+    }
+
     /// <summary>One house in a row of the houses list.</summary>
     public sealed class ClanRegardHouse
     {
@@ -91,6 +125,9 @@ namespace CalradiaRemembers.Logic
         ///   the war in the reason.
         /// </summary>
         public bool OneHouse { get; init; }
+
+        /// <summary>For a one-house row: the line as a key, so the page can word it in the player's language; null otherwise.</summary>
+        public ClanRegardHeads Heads { get; init; }
 
         /// <summary>The houses of the row, strongest first.</summary>
         public IReadOnlyList<ClanRegardHouse> Houses { get; init; }
@@ -161,6 +198,7 @@ namespace CalradiaRemembers.Logic
             List<ClanRegardGroup> groups = top.Where(x => x.Reason != null).GroupBy(x => (House: x.OneHouse ? x.House.Id ?? x.House.Name : null, x.Reason))
                                               .Select(g => new ClanRegardGroup {
                                                  Affinity = affinity, Reason = g.First().Reason, OneHouse = g.First().OneHouse,
+                                                 Heads = g.First().OneHouse ? HeadsKey(g.First().House) : null,
                                                  Houses = g.Select(x => House(x.House, false)).ToList()
                                               })
                                               .ToList();
@@ -188,20 +226,29 @@ namespace CalradiaRemembers.Logic
         /// </summary>
         public static string HeadsLine(ClanRegardCandidate c)
         {
-            string heads = string.IsNullOrWhiteSpace(c.Lord) || string.IsNullOrWhiteSpace(c.OtherLord)
-                ? "Their heads of house"
-                : $"{c.Lord} and {c.OtherLord}";
-            int r = c.VanillaRelation;
-            string how = r switch
+            ClanRegardHeads k = HeadsKey(c);
+            string heads = k.Named ? $"{k.Lord} and {k.OtherLord}" : "Their heads of house";
+            string how = k.How switch
             {
-                >= 30 => "trust each other deeply",
-                >= 10 => "hold each other in good regard",
-                > -30 => "quietly distrust each other",
+                HeadsHow.TrustDeeply => "trust each other deeply",
+                HeadsHow.GoodRegard => "hold each other in good regard",
+                HeadsHow.QuietlyDistrust => "quietly distrust each other",
                 _ => "resent each other"
             };
-            string line = $"{heads} {how} ({r:+#;-#;0})";
+            string line = $"{heads} {how} ({k.Relation:+#;-#;0})";
 
-            return c.AtWar ? line + "; their realms are at war" : line;
+            return k.AtWar ? line + "; their realms are at war" : line;
+        }
+
+        /// <summary>The same line as a key; <see cref="HeadsLine" /> words it in English.</summary>
+        public static ClanRegardHeads HeadsKey(ClanRegardCandidate c)
+        {
+            int r = c.VanillaRelation;
+
+            return new ClanRegardHeads {
+                Lord = c.Lord, OtherLord = c.OtherLord, Relation = r, AtWar = c.AtWar,
+                How = r >= 30 ? HeadsHow.TrustDeeply : r >= 10 ? HeadsHow.GoodRegard : r > -30 ? HeadsHow.QuietlyDistrust : HeadsHow.Resent
+            };
         }
 
         // The text form: "reason: house, house (at war)", the houses named through their lord closing the last line; a

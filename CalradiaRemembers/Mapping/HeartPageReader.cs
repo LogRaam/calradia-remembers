@@ -34,8 +34,8 @@ namespace CalradiaRemembers.Mapping
             bool intimate = HeartIntimacyPolicy.Shows(ModSettings.AdultContentLevel);
             if (hero != Hero.MainHero)
             {
-                var lines = HeartPagePolicy.Lines(FactsFor(hero), When).ToList();
-                string nights = intimate ? HeartIntimacyPolicy.NightsLine(NightsOf(hero), When) : null;
+                var lines = HeartText.Lines(FactsFor(hero)).ToList();
+                string nights = intimate ? HeartText.NightsLine(NightsOf(hero)) : null;
                 if (nights != null) lines.Add(nights);
                 string tastes = intimate ? TastesLine(hero, NpcMemoryCampaignBehavior.Instance?.Store?.Get(hero.StringId)) : null;
                 if (tastes != null) lines.Add(tastes);
@@ -43,10 +43,10 @@ namespace CalradiaRemembers.Mapping
                 return lines;
             }
 
-            List<string> recap = Partners().Select(h => HeartPagePolicy.RecapLine(FactsFor(h), When)).Where(l => l != null).ToList();
+            List<string> recap = Partners().Select(h => HeartText.RecapLine(FactsFor(h))).Where(l => l != null).ToList();
             if (!intimate) return recap;
 
-            recap.AddRange(Lovers().Select(h => HeartIntimacyPolicy.NightsRecapLine(NightsOf(h), When)).Where(l => l != null));
+            recap.AddRange(Lovers().Select(h => HeartText.NightsRecapLine(NightsOf(h))).Where(l => l != null));
 
             return recap;
         }
@@ -57,7 +57,7 @@ namespace CalradiaRemembers.Mapping
             RomanticProfile r = profile?.Romantic;
             if (hero == null || r == null) return null;
 
-            return HeartIntimacyPolicy.TastesLine(new HeartTastesFacts
+            return HeartText.TastesLine(new HeartTastesFacts
             {
                 IsFemale = hero.IsFemale, Loved = r.LovedActs ?? new List<IntimateAct>(), Disliked = r.DislikedActs ?? new List<IntimateAct>(),
                 LessFond = r.LessFondActs ?? new List<IntimateAct>(), Known = r.KnownActs ?? new List<IntimateAct>()
@@ -83,7 +83,10 @@ namespace CalradiaRemembers.Mapping
             return bonds;
         }
 
-        /// <summary>A game day as the page names it: "spring 1091". The days are counted from the calendar's start.</summary>
+        /// <summary>
+        ///   A game day in English, "spring 1091" (prompts, the other mods' readings and the Misdeeds and Trauma lines);
+        ///   the Heart section words it with HeartText.When. The days are counted from the calendar's start.
+        /// </summary>
         internal static string When(int day)
         {
             CampaignTime t = CampaignTime.Days(day);

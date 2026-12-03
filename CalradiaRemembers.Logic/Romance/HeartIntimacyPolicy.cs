@@ -52,6 +52,50 @@ namespace CalradiaRemembers.Logic.Romance
       public IReadOnlyList<IntimateAct> Known { get; init; } = Array.Empty<IntimateAct>();
    }
 
+   /// <summary>The nights the player shared with one character, as a key: how many and when.</summary>
+   public sealed class HeartNights
+   {
+      /// <summary>The character's name.</summary>
+      public string Name { get; init; }
+
+      /// <summary>How many nights (a day held twice is one).</summary>
+      public int Count { get; init; }
+
+      /// <summary>The day of the first night.</summary>
+      public int FirstDay { get; init; }
+
+      /// <summary>The day of the last night.</summary>
+      public int LastDay { get; init; }
+   }
+
+   /// <summary>How a clause of the tastes line speaks of its gestures.</summary>
+   public enum HeartTasteKind
+   {
+      Loves,
+      LessFond,
+      Dislikes
+   }
+
+   /// <summary>One clause of the tastes line: how they feel, and the gestures.</summary>
+   public sealed class HeartTasteClause
+   {
+      /// <summary>How they feel about the gestures.</summary>
+      public HeartTasteKind Kind { get; init; }
+
+      /// <summary>The gestures, in their own order.</summary>
+      public IReadOnlyList<IntimateAct> Acts { get; init; } = Array.Empty<IntimateAct>();
+   }
+
+   /// <summary>The tastes line as a key.</summary>
+   public sealed class HeartTastes
+   {
+      /// <summary>The character is a woman.</summary>
+      public bool Female { get; init; }
+
+      /// <summary>The clauses, in the order the line tells them (loves, less fond, dislikes).</summary>
+      public IReadOnlyList<HeartTasteClause> Clauses { get; init; } = Array.Empty<HeartTasteClause>();
+   }
+
    /// <summary>The intimate lines of the Heart section: their gate and their words.</summary>
    public static class HeartIntimacyPolicy
    {
@@ -63,22 +107,40 @@ namespace CalradiaRemembers.Logic.Romance
       /// <summary>The line on the character's page, in the player's second person; null when they never shared a night.</summary>
       public static string NightsLine(HeartNightsFacts f, Func<int, string> when)
       {
-         IReadOnlyList<int> nights = Nights(f);
-         if (nights.Count == 0) return null;
-         if (nights.Count == 1) return $"You shared a night together in {when(nights[0])}.";
+         HeartNights n = Nights(f);
 
-         return $"You have shared {Count(nights.Count)} nights together, {Span(nights, when)}.";
+         return n == null ? null : NightsWords(n, when);
       }
 
       /// <summary>The line on the player's page for one partner; null when they never shared a night.</summary>
       public static string NightsRecapLine(HeartNightsFacts f, Func<int, string> when)
       {
-         IReadOnlyList<int> nights = Nights(f);
-         if (nights.Count == 0) return null;
-         if (nights.Count == 1) return $"A night with {f.Name}, in {when(nights[0])}.";
+         HeartNights n = Nights(f);
 
-         return $"{Capitalised(Count(nights.Count))} nights with {f.Name}, {Span(nights, when)}.";
+         return n == null ? null : NightsRecapWords(n, when);
       }
+
+      /// <summary>The nights as a key (how many, the first and the last day), or null when they never shared one. The encyclopedia words it in the player's language.</summary>
+      public static HeartNights Nights(HeartNightsFacts f)
+      {
+         IReadOnlyList<int> days = (f?.NightDays ?? Array.Empty<int>()).Distinct().OrderBy(d => d).ToList();
+
+         return days.Count == 0 ? null : new HeartNights {Name = f.Name, Count = days.Count, FirstDay = days[0], LastDay = days[days.Count - 1]};
+      }
+
+      /// <summary>The line of the character's page in English.</summary>
+      public static string NightsWords(HeartNights n, Func<int, string> when)
+         => n.Count == 1 ? $"You shared a night together in {when(n.FirstDay)}." : $"You have shared {CountWord(n.Count)} nights together, {Span(n, when)}.";
+
+      /// <summary>The line of the player's page in English.</summary>
+      public static string NightsRecapWords(HeartNights n, Func<int, string> when)
+         => n.Count == 1 ? $"A night with {n.Name}, in {when(n.FirstDay)}." : $"{Capitalised(CountWord(n.Count))} nights with {n.Name}, {Span(n, when)}.";
+
+      /// <summary>The number as the English line writes it: a word up to twelve, digits after.</summary>
+      public static string CountWord(int n) => n < Numbers.Length ? Numbers[n] : n.ToString();
+
+      /// <summary>The largest count the English line writes as a word.</summary>
+      public static int LargestCountWord => Numbers.Length - 1;
 
       /// <summary>
       ///   The line on the character's page naming the tastes the player has learned: "In bed she loves being on top, is
@@ -86,23 +148,38 @@ namespace CalradiaRemembers.Logic.Romance
       /// </summary>
       public static string TastesLine(HeartTastesFacts f)
       {
+         HeartTastes t = Tastes(f);
+         if (t == null) return null;
+
+         string her = t.Female ? "her" : "him";
+         string Said(HeartTasteClause c)
+         {
+            string acts = Joined(c.Acts.Select(a => Taste(a, t.Female, her)).ToList());
+
+            return c.Kind switch {HeartTasteKind.Loves => "loves " + acts, HeartTasteKind.LessFond => "is less fond of " + acts, _ => "does not like " + acts};
+         }
+
+         List<string> clauses = t.Clauses.Select(Said).ToList();
+         string said = clauses.Count == 1 ? clauses[0] : string.Join(", ", clauses.Take(clauses.Count - 1)) + ", and " + clauses[clauses.Count - 1];
+
+         return $"In bed {(t.Female ? "she" : "he")} {said}.";
+      }
+
+      /// <summary>The tastes the player has learned as a key (the clauses in their order, each with its gestures), or null when nothing has been learned.</summary>
+      public static HeartTastes Tastes(HeartTastesFacts f)
+      {
          if (f == null) return null;
          IReadOnlyList<IntimateAct> known = f.Known ?? Array.Empty<IntimateAct>();
          List<IntimateAct> loved = Learned(f.Loved, known, new List<IntimateAct>());
          List<IntimateAct> disliked = Learned(f.Disliked, known, loved);
          List<IntimateAct> lessFond = Learned(f.LessFond, known, loved.Concat(disliked).ToList());
 
-         string her = f.IsFemale ? "her" : "him";
-         string Tastes(List<IntimateAct> acts) => Joined(acts.Select(a => Taste(a, f.IsFemale, her)).ToList());
-         var clauses = new List<string>();
-         if (loved.Count > 0) clauses.Add("loves " + Tastes(loved));
-         if (lessFond.Count > 0) clauses.Add("is less fond of " + Tastes(lessFond));
-         if (disliked.Count > 0) clauses.Add("does not like " + Tastes(disliked));
-         if (clauses.Count == 0) return null;
+         var clauses = new List<HeartTasteClause>();
+         if (loved.Count > 0) clauses.Add(new HeartTasteClause {Kind = HeartTasteKind.Loves, Acts = loved});
+         if (lessFond.Count > 0) clauses.Add(new HeartTasteClause {Kind = HeartTasteKind.LessFond, Acts = lessFond});
+         if (disliked.Count > 0) clauses.Add(new HeartTasteClause {Kind = HeartTasteKind.Dislikes, Acts = disliked});
 
-         string said = clauses.Count == 1 ? clauses[0] : string.Join(", ", clauses.Take(clauses.Count - 1)) + ", and " + clauses[clauses.Count - 1];
-
-         return $"In bed {(f.IsFemale ? "she" : "he")} {said}.";
+         return clauses.Count == 0 ? null : new HeartTastes {Female = f.IsFemale, Clauses = clauses};
       }
 
       // The tastes of one list the player learned, in the gestures' own order, never one already told in another list.
@@ -142,19 +219,14 @@ namespace CalradiaRemembers.Logic.Romance
       private static string Joined(IReadOnlyList<string> parts)
          => parts.Count == 1 ? parts[0] : string.Join(", ", parts.Take(parts.Count - 1)) + " and " + parts[parts.Count - 1];
 
-      private static IReadOnlyList<int> Nights(HeartNightsFacts f)
-         => (f?.NightDays ?? Array.Empty<int>()).Distinct().OrderBy(d => d).ToList();
-
       // "the first in spring 1091, the last in summer 1092", or "in spring 1091" when both fall in one season.
-      private static string Span(IReadOnlyList<int> days, Func<int, string> when)
+      private static string Span(HeartNights n, Func<int, string> when)
       {
-         string first = when(days[0]);
-         string last = when(days[days.Count - 1]);
+         string first = when(n.FirstDay);
+         string last = when(n.LastDay);
 
          return first == last ? $"in {first}" : $"the first in {first}, the last in {last}";
       }
-
-      private static string Count(int n) => n < Numbers.Length ? Numbers[n] : n.ToString();
 
       private static string Capitalised(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
    }

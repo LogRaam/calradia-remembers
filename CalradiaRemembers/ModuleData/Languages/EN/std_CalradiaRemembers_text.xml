@@ -295,7 +295,154 @@
     <string id="CR_ENC_HappinessDisgruntled" text="disgruntled, and speaking of leaving" />
     <string id="CR_ENC_HappinessLeaving" text="bitterly unhappy, they mean to leave you" />
     <string id="CR_ENC_HappinessRestless" text="restless, their patience thinning" />
+    <string id="CR_ENC_HeadsAtWar" text="{LINE}; their realms are at war" />
+    <string id="CR_ENC_HeadsNamedGoodRegard" text="{LORD} and {OTHER} hold each other in good regard ({RELATION})" />
+    <string id="CR_ENC_HeadsNamedQuietlyDistrust" text="{LORD} and {OTHER} quietly distrust each other ({RELATION})" />
+    <string id="CR_ENC_HeadsNamedResent" text="{LORD} and {OTHER} resent each other ({RELATION})" />
+    <string id="CR_ENC_HeadsNamedTrustDeeply" text="{LORD} and {OTHER} trust each other deeply ({RELATION})" />
+    <string id="CR_ENC_HeadsUnnamedGoodRegard" text="Their heads of house hold each other in good regard ({RELATION})" />
+    <string id="CR_ENC_HeadsUnnamedQuietlyDistrust" text="Their heads of house quietly distrust each other ({RELATION})" />
+    <string id="CR_ENC_HeadsUnnamedResent" text="Their heads of house resent each other ({RELATION})" />
+    <string id="CR_ENC_HeadsUnnamedTrustDeeply" text="Their heads of house trust each other deeply ({RELATION})" />
+    <string id="CR_ENC_HeartAcceptsYourOthersHe" text="He accepts that you have others, and keeps to you alone." />
+    <string id="CR_ENC_HeartAcceptsYourOthersShe" text="She accepts that you have others, and keeps to you alone." />
+    <string id="CR_ENC_HeartBoundToYouHe" text="He is bound to you." />
+    <string id="CR_ENC_HeartBoundToYouHeDated" text="He is bound to you since {WHEN}." />
+    <string id="CR_ENC_HeartBoundToYouShe" text="She is bound to you." />
+    <string id="CR_ENC_HeartBoundToYouSheDated" text="She is bound to you since {WHEN}." />
+    <string id="CR_ENC_HeartChildTogether" text="Your child together: {CHILDREN}." />
+    <string id="CR_ENC_HeartChildrenTogether" text="Your children together: {CHILDREN}." />
+    <string id="CR_ENC_HeartClausesAnd" text="{LIST}, and {LAST}" />
+    <string id="CR_ENC_HeartCourtingHe" text="You and him have been courting." />
+    <string id="CR_ENC_HeartCourtingHeDated" text="You and him have been courting since {WHEN}." />
+    <string id="CR_ENC_HeartCourtingShe" text="You and her have been courting." />
+    <string id="CR_ENC_HeartCourtingSheDated" text="You and her have been courting since {WHEN}." />
+    <string id="CR_ENC_HeartFirstBecameLovers" text="You first became lovers in {WHEN}." />
+    <string id="CR_ENC_HeartGrownDistantHe" text="He has grown distant from you." />
+    <string id="CR_ENC_HeartGrownDistantHeDated" text="He has grown distant from you since {WHEN}." />
+    <string id="CR_ENC_HeartGrownDistantShe" text="She has grown distant from you." />
+    <string id="CR_ENC_HeartGrownDistantSheDated" text="She has grown distant from you since {WHEN}." />
+    <string id="CR_ENC_HeartHasLoverOfOwnHe" text="He has a lover of his own, {NAME}, and you know it." />
+    <string id="CR_ENC_HeartHasLoverOfOwnShe" text="She has a lover of her own, {NAME}, and you know it." />
     <string id="CR_ENC_HeartHeader" text="Heart:" />
+    <string id="CR_ENC_HeartHoldEachOtherFree" text="You hold each other free to love others." />
+    <string id="CR_ENC_HeartInBedHe" text="In bed he {SAID}." />
+    <string id="CR_ENC_HeartInBedShe" text="In bed she {SAID}." />
+    <string id="CR_ENC_HeartIsYourConsortHe" text="He is your consort." />
+    <string id="CR_ENC_HeartIsYourConsortHeDated" text="He is your consort since {WHEN}." />
+    <string id="CR_ENC_HeartIsYourConsortShe" text="She is your consort." />
+    <string id="CR_ENC_HeartIsYourConsortSheDated" text="She is your consort since {WHEN}." />
+    <string id="CR_ENC_HeartIsYourLoverHe" text="He has been your lover." />
+    <string id="CR_ENC_HeartIsYourLoverHeDated" text="He has been your lover since {WHEN}." />
+    <string id="CR_ENC_HeartIsYourLoverShe" text="She has been your lover." />
+    <string id="CR_ENC_HeartIsYourLoverSheDated" text="She has been your lover since {WHEN}." />
+    <string id="CR_ENC_HeartIsYourSecretLoverHe" text="He has been your secret lover." />
+    <string id="CR_ENC_HeartIsYourSecretLoverHeDated" text="He has been your secret lover since {WHEN}." />
+    <string id="CR_ENC_HeartIsYourSecretLoverShe" text="She has been your secret lover." />
+    <string id="CR_ENC_HeartIsYourSecretLoverSheDated" text="She has been your secret lover since {WHEN}." />
+    <string id="CR_ENC_HeartIsYourSpouseHe" text="He is your husband." />
+    <string id="CR_ENC_HeartIsYourSpouseHeDated" text="He is your husband, wed in {WHEN}." />
+    <string id="CR_ENC_HeartIsYourSpouseShe" text="She is your wife." />
+    <string id="CR_ENC_HeartIsYourSpouseSheDated" text="She is your wife, wed in {WHEN}." />
+    <string id="CR_ENC_HeartJoinAnd" text="{LIST} and {LAST}" />
+    <string id="CR_ENC_HeartLoverInSecretHe" text="He has been your lover in secret." />
+    <string id="CR_ENC_HeartLoverInSecretHeDated" text="He has been your lover in secret since {WHEN}." />
+    <string id="CR_ENC_HeartLoverInSecretShe" text="She has been your lover in secret." />
+    <string id="CR_ENC_HeartLoverInSecretSheDated" text="She has been your lover in secret since {WHEN}." />
+    <string id="CR_ENC_HeartNightOne" text="You shared a night together in {WHEN}." />
+    <string id="CR_ENC_HeartNightsMany" text="You have shared {COUNT} nights together, {SPAN}." />
+    <string id="CR_ENC_HeartNumberEight" text="eight" />
+    <string id="CR_ENC_HeartNumberEleven" text="eleven" />
+    <string id="CR_ENC_HeartNumberFive" text="five" />
+    <string id="CR_ENC_HeartNumberFour" text="four" />
+    <string id="CR_ENC_HeartNumberNine" text="nine" />
+    <string id="CR_ENC_HeartNumberSeven" text="seven" />
+    <string id="CR_ENC_HeartNumberSix" text="six" />
+    <string id="CR_ENC_HeartNumberTen" text="ten" />
+    <string id="CR_ENC_HeartNumberThree" text="three" />
+    <string id="CR_ENC_HeartNumberTwelve" text="twelve" />
+    <string id="CR_ENC_HeartNumberTwo" text="two" />
+    <string id="CR_ENC_HeartOver" text="What was between you is over." />
+    <string id="CR_ENC_HeartOverDated" text="What was between you is over. It ended in {WHEN}." />
+    <string id="CR_ENC_HeartRecapChild" text="; your child: {NAMES}" />
+    <string id="CR_ENC_HeartRecapChildren" text="; your children: {NAMES}" />
+    <string id="CR_ENC_HeartRecapEndedOnDay" text="{NAME}, {ROLE} (it ended in {WHEN}){CHILDREN}" />
+    <string id="CR_ENC_HeartRecapNightOne" text="A night with {NAME}, in {WHEN}." />
+    <string id="CR_ENC_HeartRecapNightsMany" text="{COUNT} nights with {NAME}, {SPAN}." />
+    <string id="CR_ENC_HeartRecapPlain" text="{NAME}, {ROLE}{CHILDREN}" />
+    <string id="CR_ENC_HeartRecapSinceDay" text="{NAME}, {ROLE} since {WHEN}{CHILDREN}" />
+    <string id="CR_ENC_HeartRecapWedOnDay" text="{NAME}, {ROLE} (wed in {WHEN}){CHILDREN}" />
+    <string id="CR_ENC_HeartRecapWedTo" text="{NAME}, {ROLE}, wed to {OTHER}{CHILDREN}" />
+    <string id="CR_ENC_HeartRecapWedToOnDay" text="{NAME}, {ROLE}, wed to {OTHER} in {WHEN}{CHILDREN}" />
+    <string id="CR_ENC_HeartRoleBoundToYou" text="bound to you" />
+    <string id="CR_ENC_HeartRoleCourtingYou" text="courting you" />
+    <string id="CR_ENC_HeartRoleGrownDistantFromYou" text="grown distant from you" />
+    <string id="CR_ENC_HeartRoleOnceYourSpouseHe" text="once your husband" />
+    <string id="CR_ENC_HeartRoleOnceYourSpouseShe" text="once your wife" />
+    <string id="CR_ENC_HeartRoleYourConsort" text="your consort" />
+    <string id="CR_ENC_HeartRoleYourFormerLove" text="your former love" />
+    <string id="CR_ENC_HeartRoleYourLover" text="your lover" />
+    <string id="CR_ENC_HeartRoleYourLoverInSecret" text="your lover in secret" />
+    <string id="CR_ENC_HeartRoleYourSecretLover" text="your secret lover" />
+    <string id="CR_ENC_HeartRoleYourSpouseHe" text="your husband" />
+    <string id="CR_ENC_HeartRoleYourSpouseShe" text="your wife" />
+    <string id="CR_ENC_HeartSeasonAutumn" text="autumn" />
+    <string id="CR_ENC_HeartSeasonSpring" text="spring" />
+    <string id="CR_ENC_HeartSeasonSummer" text="summer" />
+    <string id="CR_ENC_HeartSeasonWinter" text="winter" />
+    <string id="CR_ENC_HeartSpanBetween" text="the first in {FIRST}, the last in {LAST}" />
+    <string id="CR_ENC_HeartSpanWithin" text="in {WHEN}" />
+    <string id="CR_ENC_HeartTasteAnalGiving" text="taking you anally" />
+    <string id="CR_ENC_HeartTasteAnalReceiving" text="being taken anally" />
+    <string id="CR_ENC_HeartTasteBathing" text="a bath together" />
+    <string id="CR_ENC_HeartTasteBeingLed" text="being led" />
+    <string id="CR_ENC_HeartTasteBeingUndressed" text="being undressed slowly" />
+    <string id="CR_ENC_HeartTasteBeneath" text="lying beneath you" />
+    <string id="CR_ENC_HeartTasteBodyKissesHe" text="your kisses on his body" />
+    <string id="CR_ENC_HeartTasteBodyKissesShe" text="your kisses on her body" />
+    <string id="CR_ENC_HeartTasteDirtyTalk" text="crude words" />
+    <string id="CR_ENC_HeartTasteFaceToFace" text="facing you, eyes held" />
+    <string id="CR_ENC_HeartTasteFromBehind" text="being taken from behind" />
+    <string id="CR_ENC_HeartTasteHandsAndFingersHe" text="your hands and fingers on him" />
+    <string id="CR_ENC_HeartTasteHandsAndFingersShe" text="your hands and fingers on her" />
+    <string id="CR_ENC_HeartTasteKissing" text="long, deep kisses" />
+    <string id="CR_ENC_HeartTasteLingeringAfter" text="lingering in your arms afterwards" />
+    <string id="CR_ENC_HeartTasteMassage" text="a slow massage" />
+    <string id="CR_ENC_HeartTasteOnTop" text="being on top" />
+    <string id="CR_ENC_HeartTasteOralGivingHe" text="taking you in his mouth" />
+    <string id="CR_ENC_HeartTasteOralGivingShe" text="taking you in her mouth" />
+    <string id="CR_ENC_HeartTasteOralReceivingHe" text="your mouth on him" />
+    <string id="CR_ENC_HeartTasteOralReceivingShe" text="your mouth on her" />
+    <string id="CR_ENC_HeartTasteRestrained" text="being held down or bound" />
+    <string id="CR_ENC_HeartTasteRoughHandling" text="being handled roughly" />
+    <string id="CR_ENC_HeartTasteSomething" text="something" />
+    <string id="CR_ENC_HeartTasteSpanking" text="being spanked" />
+    <string id="CR_ENC_HeartTasteSweetWords" text="tender words" />
+    <string id="CR_ENC_HeartTasteTakingTheLead" text="taking the lead" />
+    <string id="CR_ENC_HeartTasteTeasing" text="being teased and made to wait" />
+    <string id="CR_ENC_HeartTasteUrgency" text="haste" />
+    <string id="CR_ENC_HeartTastesDislikes" text="does not like {TASTES}" />
+    <string id="CR_ENC_HeartTastesLessFond" text="is less fond of {TASTES}" />
+    <string id="CR_ENC_HeartTastesLoves" text="loves {TASTES}" />
+    <string id="CR_ENC_HeartTookLoverBehindYourBackHe" text="He took {NAME} as a lover behind your back." />
+    <string id="CR_ENC_HeartTookLoverBehindYourBackShe" text="She took {NAME} as a lover behind your back." />
+    <string id="CR_ENC_HeartWasYourSpouseHe" text="He was your husband. The marriage was dissolved." />
+    <string id="CR_ENC_HeartWasYourSpouseHeDated" text="He was your husband, wed in {WHEN}. The marriage was dissolved." />
+    <string id="CR_ENC_HeartWasYourSpouseShe" text="She was your wife. The marriage was dissolved." />
+    <string id="CR_ENC_HeartWasYourSpouseSheDated" text="She was your wife, wed in {WHEN}. The marriage was dissolved." />
+    <string id="CR_ENC_HeartWedAnotherAndGrewDistantHe" text="He wed {NAME}, and has grown distant from you." />
+    <string id="CR_ENC_HeartWedAnotherAndGrewDistantHeDated" text="He wed {NAME} in {WHEN}, and has grown distant from you." />
+    <string id="CR_ENC_HeartWedAnotherAndGrewDistantShe" text="She wed {NAME}, and has grown distant from you." />
+    <string id="CR_ENC_HeartWedAnotherAndGrewDistantSheDated" text="She wed {NAME} in {WHEN}, and has grown distant from you." />
+    <string id="CR_ENC_HeartWedAnotherAndItIsOverHe" text="He wed {NAME}. What was between you is over." />
+    <string id="CR_ENC_HeartWedAnotherAndItIsOverHeDated" text="He wed {NAME} in {WHEN}. What was between you is over." />
+    <string id="CR_ENC_HeartWedAnotherAndItIsOverShe" text="She wed {NAME}. What was between you is over." />
+    <string id="CR_ENC_HeartWedAnotherAndItIsOverSheDated" text="She wed {NAME} in {WHEN}. What was between you is over." />
+    <string id="CR_ENC_HeartWedToAnotherHe" text="He is wed to {NAME}." />
+    <string id="CR_ENC_HeartWedToAnotherHeDated" text="He has been wed to {NAME} since {WHEN}." />
+    <string id="CR_ENC_HeartWedToAnotherShe" text="She is wed to {NAME}." />
+    <string id="CR_ENC_HeartWedToAnotherSheDated" text="She has been wed to {NAME} since {WHEN}." />
+    <string id="CR_ENC_HeartWhen" text="{SEASON} {YEAR}" />
     <string id="CR_ENC_HouseAtWar" text="at war" />
     <string id="CR_ENC_HouseNamedAbove" text="Named above, through their lord" />
     <string id="CR_ENC_HouseThrough" text="through {NAME}" />

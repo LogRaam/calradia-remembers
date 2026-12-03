@@ -10,6 +10,7 @@
 #region
 
 using System.Collections.Generic;
+using System.Linq;
 using CalradiaRemembers.Logic;
 using CalradiaRemembers.Logic.Romance;
 using FluentAssertions;
@@ -161,6 +162,54 @@ namespace CalradiaRemembers.Tests
       {
          CoerciveSceneEventPolicy.ShouldDropRomanticEvent(NotableEventType.Intimacy, true).Should().BeTrue();
          CoerciveSceneEventPolicy.ShouldDropRomanticEvent(NotableEventType.Intimacy, false).Should().BeFalse();
+      }
+
+      // STAKE: the encyclopedia translates the nights lines by this key (how many, the first and the last day), never by the
+      // English. A night held twice in one day is one, and no night is no key at all.
+      [Test]
+      public void GIVEN_nights_on_several_days_WHEN_keyed_THEN_the_key_counts_them_once_with_the_first_and_the_last_day()
+      {
+         HeartNights n = HeartIntimacyPolicy.Nights(new HeartNightsFacts {Name = "Ylva", NightDays = new[] {300, 100, 100, 200}});
+
+         n.Count.Should().Be(3);
+         n.FirstDay.Should().Be(100);
+         n.LastDay.Should().Be(300);
+         n.Name.Should().Be("Ylva");
+         HeartIntimacyPolicy.NightsWords(n, When).Should().Be("You have shared three nights together, the first in spring 1091, the last in autumn 1093.");
+         HeartIntimacyPolicy.Nights(new HeartNightsFacts {NightDays = new int[0]}).Should().BeNull();
+         HeartIntimacyPolicy.Nights(null).Should().BeNull();
+      }
+
+      // STAKE: the count is a word up to twelve and digits after; the edge words the same threshold, and a recap opens with a capital.
+      [TestCase(12, "twelve nights with Ylva")]
+      [TestCase(13, "13 nights with Ylva")]
+      public void GIVEN_many_nights_WHEN_the_recap_is_keyed_THEN_the_count_is_a_word_up_to_twelve(int count, string start)
+      {
+         HeartNights n = HeartIntimacyPolicy.Nights(new HeartNightsFacts {Name = "Ylva", NightDays = Enumerable.Range(100, count).ToList()});
+
+         HeartIntimacyPolicy.NightsRecapWords(n, _ => "spring 1091").Should().StartWith(char.ToUpperInvariant(start[0]) + start.Substring(1));
+         HeartIntimacyPolicy.LargestCountWord.Should().Be(12);
+      }
+
+      // STAKE: the encyclopedia translates the tastes line by this key, never by the English: the clauses in the order the line
+      // tells them (loves, less fond, dislikes), a gesture told once, and only what the player learned.
+      [Test]
+      public void GIVEN_tastes_in_the_three_lists_WHEN_keyed_THEN_the_clauses_follow_the_line_order_with_each_gesture_once()
+      {
+         var f = new HeartTastesFacts {
+            IsFemale = true, Loved = new[] {IntimateAct.OnTop, IntimateAct.Kissing}, LessFond = new[] {IntimateAct.DirtyTalk, IntimateAct.Kissing},
+            Disliked = new[] {IntimateAct.RoughHandling, IntimateAct.Massage}, Known = new[] {IntimateAct.OnTop, IntimateAct.Kissing, IntimateAct.DirtyTalk, IntimateAct.RoughHandling}
+         };
+
+         HeartTastes t = HeartIntimacyPolicy.Tastes(f);
+
+         t.Female.Should().BeTrue();
+         t.Clauses.Select(c => c.Kind).Should().Equal(HeartTasteKind.Loves, HeartTasteKind.LessFond, HeartTasteKind.Dislikes);
+         t.Clauses[0].Acts.Should().Equal(IntimateAct.Kissing, IntimateAct.OnTop);
+         t.Clauses[1].Acts.Should().Equal(IntimateAct.DirtyTalk);
+         t.Clauses[2].Acts.Should().Equal(IntimateAct.RoughHandling);
+         HeartIntimacyPolicy.TastesLine(f).Should().Be("In bed she loves long, deep kisses and being on top, is less fond of crude words, and does not like being handled roughly.");
+         HeartIntimacyPolicy.Tastes(new HeartTastesFacts {Loved = new[] {IntimateAct.Kissing}}).Should().BeNull();
       }
    }
 }
