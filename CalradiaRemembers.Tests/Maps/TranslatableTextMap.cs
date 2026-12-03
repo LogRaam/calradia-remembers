@@ -276,7 +276,7 @@ namespace CalradiaRemembers.Tests.Maps
       /// </summary>
       private static IEnumerable<ExpressionSyntax> TextsIn(ArgumentListSyntax args)
       {
-         foreach (SyntaxNode node in args.DescendantNodes(n => n is not AnonymousFunctionExpressionSyntax && !IsLogCall(n)))
+         foreach (SyntaxNode node in args.DescendantNodes(n => n is not AnonymousFunctionExpressionSyntax && !IsLogCall(n) && !IsCrTextCall(n)))
          {
             if (node is LiteralExpressionSyntax l && l.IsKind(SyntaxKind.StringLiteralExpression) && IsRawWords(l.Token.ValueText))
                yield return l;
@@ -301,7 +301,7 @@ namespace CalradiaRemembers.Tests.Maps
                               .Where(a => a.Left is IdentifierNameSyntax l && l.Identifier.Text == name).Select(a => a.Right));
 
          foreach (ExpressionSyntax source in sources)
-         foreach (SyntaxNode node in source.DescendantNodesAndSelf(n => n is not AnonymousFunctionExpressionSyntax && !IsLogCall(n)))
+         foreach (SyntaxNode node in source.DescendantNodesAndSelf(n => n is not AnonymousFunctionExpressionSyntax && !IsLogCall(n) && !IsCrTextCall(n)))
          {
             if (node is LiteralExpressionSyntax l && l.IsKind(SyntaxKind.StringLiteralExpression) && IsRawWords(l.Token.ValueText))
                yield return l;
@@ -309,6 +309,10 @@ namespace CalradiaRemembers.Tests.Maps
                yield return s;
          }
       }
+
+      /// <summary>The variable names handed to CrText ("NAME", ...) are not words: what a CrText call carries is already tagged.</summary>
+      private static bool IsCrTextCall(SyntaxNode n)
+         => n is InvocationExpressionSyntax i && i.Expression is MemberAccessExpressionSyntax m && m.Expression.ToString() == "CrText";
 
       private static bool IsLogCall(SyntaxNode n)
          => n is InvocationExpressionSyntax i && i.Expression is MemberAccessExpressionSyntax m && m.Expression.ToString() is "ModLog" or "StoryLog";

@@ -345,7 +345,7 @@ namespace CalradiaRemembers.Appreciations
          try
          {
             MBInformationManager.AddQuickInformation(
-               new TextObject($"{holder.Name} will remember your kindness."), 0, holder.CharacterObject);
+               CrText.Of("{=CR_APPRECIATION_WillRemember}{NAME} will remember your kindness.", ("NAME", holder.Name)), 0, holder.CharacterObject);
          }
          catch (Exception ex)
          {

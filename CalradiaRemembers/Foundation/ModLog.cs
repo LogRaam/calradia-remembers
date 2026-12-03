@@ -341,8 +341,8 @@ namespace CalradiaRemembers.Foundation
          try
          {
             InformationManager.DisplayMessage(new InformationMessage(
-               $"[{Tag}] logging is ON but the log FILE could not be written: {LogPath}. " +
-               "On-screen messages still work. Check that the folder exists and is writable.", Colors.Yellow));
+               CrText.T("{=CR_LOG_FileChannelBroken}[{TAG}] logging is ON but the log FILE could not be written: {PATH}. On-screen messages still work. Check that the folder exists and is writable.",
+                  ("TAG", Tag), ("PATH", LogPath)), Colors.Yellow));
          }
          catch
          {

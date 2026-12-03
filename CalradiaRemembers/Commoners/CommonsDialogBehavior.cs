@@ -45,7 +45,7 @@ namespace CalradiaRemembers.Commoners
             "cr_commoner_ask_news",
             "town_or_village_player",
             "cr_commoner_response",
-            "What's the news here?",
+            "{=CR_COMMONERS_AskNews}What's the news here?",
             IsCommonerEligible,
             null);
 
@@ -55,7 +55,7 @@ namespace CalradiaRemembers.Commoners
             "cr_commoner_response_line",
             "cr_commoner_response",
             "close_window",
-            "Aye, a word. What would you know?",
+            "{=CR_COMMONERS_Reply}Aye, a word. What would you know?",
             null,
             OnCommonerSelected);
       }

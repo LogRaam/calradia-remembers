@@ -90,8 +90,8 @@ namespace CalradiaRemembers.Saving
          try
          {
             InformationManager.DisplayMessage(new InformationMessage(
-               $"Calradia Remembers repaired this save: {emptied.Length} data block(s) too large for the game to load were left empty "
-               + "(likely CR's relation ledger or memories). Save now to keep this campaign loadable.", Colors.Yellow));
+               CrText.T("{=CR_SAVE_RepairedThisSave}Calradia Remembers repaired this save: {COUNT} data block(s) too large for the game to load were left empty (likely CR's relation ledger or memories). Save now to keep this campaign loadable.",
+                  ("COUNT", emptied.Length)), Colors.Yellow));
          }
          catch
          {

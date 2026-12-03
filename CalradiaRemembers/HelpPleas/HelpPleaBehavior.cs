@@ -386,7 +386,7 @@ namespace CalradiaRemembers.HelpPleas
                plea.Ask == HelpAsk.Coin ? AppreciationSource.GoldReceived : AppreciationSource.TroopsOrInfluenceSpentForThem, cause,
                verdict.KindnessMagnitude, knownToPlayer: true, today);
          if (verdict.Feeling == HelpFeeling.Thankful)
-            MBInformationManager.AddQuickInformation(new TextObject($"{sender.Name} will remember that you answered."));
+            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_HELPPLEA_WillRemember}{NAME} will remember that you answered.", ("NAME", sender.Name)));
       }
 
       private static NotableEventType MemoryKind(HelpFeeling feeling)

@@ -297,8 +297,8 @@ namespace CalradiaRemembers.Escort
             if (!r.PlayerLeads) Steer(his, targetSettlement, targetParty);
             ModLog.Info($"[JOINT ARMY] raised: {(leader == JointAttackLeader.Npc ? lord.Name.ToString() : "the player")} leads {lord.Name} and the player against {target.Name} ({type}).");
             Notify(r.PlayerLeads
-                ? $"{lord.Name} joins your army. The target: {target.Name}."
-                : $"You march in {lord.Name}'s army. The target: {target.Name}.");
+                ? CrText.T("{=CR_ESCORT_ArmyJoinsYou}{NAME} joins your army. The target: {TARGET}.", ("NAME", lord.Name), ("TARGET", target.Name))
+                : CrText.T("{=CR_ESCORT_YouMarchInArmy}You march in {NAME}'s army. The target: {TARGET}.", ("NAME", lord.Name), ("TARGET", target.Name)));
 
             return true;
         }
@@ -457,7 +457,7 @@ namespace CalradiaRemembers.Escort
         private bool Failed(Hero lord, string why)
         {
             ModLog.Error($"[JOINT ARMY] {why} for {lord?.Name}.");
-            Notify($"The army with {lord?.Name} could not be raised.");
+            Notify(CrText.T("{=CR_ESCORT_ArmyNotRaised}The army with {NAME} could not be raised.", ("NAME", lord?.Name)));
 
             return false;
         }

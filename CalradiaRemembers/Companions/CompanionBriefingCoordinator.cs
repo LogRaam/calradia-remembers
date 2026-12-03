@@ -67,12 +67,12 @@ namespace CalradiaRemembers.Companions
 
             MBInformationManager.ShowMultiSelectionInquiry(
                new MultiSelectionInquiryData(
-                  "Speak With Your Own People",
-                  "Whom would you draw aside for a private word before this meeting continues?",
+                  CrText.T("{=CR_BRIEFING_PickerTitle}Speak With Your Own People"),
+                  CrText.T("{=CR_BRIEFING_PickerText}Whom would you draw aside for a private word before this meeting continues?"),
                   elements,
                   true, // isExitShown (Exit = never mind, say nothing)
                   1, WitnessResolver.MaxCompanions, // at least one: the player just asked for this word
-                  "Speak With Them", "Never Mind",
+                  CrText.T("{=CR_BRIEFING_PickerAccept}Speak With Them"), CrText.T("{=CR_BRIEFING_PickerNeverMind}Never Mind"),
                   selected => OnCompanionsChosen(target, selected),
                   // "Never Mind". Previously null, and harmless while the dialogue line exited on
                   // close_window: the conversation was already over by the time the picker appeared. It now

@@ -104,12 +104,12 @@ count is what to read: a namespace of many unrelated parts is a folder of things
 | `CalradiaRemembers.Logic.Appreciations` | 11 | 1 | 3 | medium |
 | `CalradiaRemembers.Logic.Relations` | 8 | 1 | 3 | medium |
 | `CalradiaRemembers.Battles` | 6 | 1 | 2 | medium |
-| `CalradiaRemembers.Foundation` | 15 | 1 | 2 | medium |
 | `CalradiaRemembers.Logic.Edicts` | 17 | 1 | 2 | medium |
 | `CalradiaRemembers.Logic.Tournaments` | 14 | 1 | 2 | medium |
 | `CalradiaRemembers.Mapping` | 61 | 1 | 2 | loose |
 | `CalradiaRemembers.Nemesis` | 9 | 1 | 2 | medium |
 | `NpcMemoryService.Core.Compression` | 5 | 1 | 2 | tight |
+| `CalradiaRemembers.Foundation` | 15 | 1 | 1 | medium |
 | `CalradiaRemembers.Logic.Raids` | 4 | 1 | 1 | tight |
 | `CalradiaRemembers.Logic.Saving` | 5 | 1 | 1 | tight |
 | `CalradiaRemembers.Logic.StoryArchive` | 13 | 1 | 1 | medium |

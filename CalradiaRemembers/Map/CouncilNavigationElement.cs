@@ -8,6 +8,7 @@
 #region
 
 using CalradiaRemembers.Chat;
+using CalradiaRemembers.Foundation;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Localization;
 
@@ -22,11 +23,11 @@ namespace CalradiaRemembers.Map
 
       // Enabled when a council can be convened right now; otherwise greyed, with the reason as its tooltip.
       public NavigationPermissionItem Permission =>
-         new NavigationPermissionItem(CouncilEntry.CanConveneNow(), new TextObject("You cannot convene a council here."));
+         new NavigationPermissionItem(CouncilEntry.CanConveneNow(), CrText.Of("{=CR_MAP_CannotConvene}You cannot convene a council here."));
 
       public bool IsLockingNavigation => false;
       public bool IsActive => false;
-      public TextObject Tooltip => new TextObject("Hold a council");
+      public TextObject Tooltip => CrText.Of("{=CR_MAP_HoldCouncil}Hold a council");
       public bool HasAlert => false;
       public TextObject AlertTooltip => new TextObject(string.Empty);
 

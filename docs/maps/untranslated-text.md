@@ -16,7 +16,7 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 `AddDialogLine`, `AddGameMenu`, `AddGameMenuOption`, `AddPlayerLine`, `AddQuickInformation`, `AddWaitGameMenu`, `AppendNarration`, `AppendOocMessage`, `AppendSystemMessage`, `AppendSystemNotice`, `Notify`, `ShowAcknowledgement`, `ShowComingSoon`, `ShowResult`; constructors of
 `InformationMessage`, `InquiryData`, `InquiryElement`, `MultiSelectionInquiryData`, `TextInquiryData`, `TextObject`.
 
-**570 raw texts** in 35 places; **0 texts tagged** so far.
+**459 raw texts** in 17 places; **132 texts tagged** so far.
 
 ## (prefabs) (90)
 
@@ -110,10 +110,6 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `CalradiaRemembersCouncil.TextWidget`: Trauma
 - `CalradiaRemembersCouncil.TextWidget`: What you have learned
 - `CalradiaRemembersPortraitSpike.TextWidget`: Runtime Portrait Spike
-
-## CalradiaRemembers.Appreciations (1)
-
-- `AppreciationBehavior.NotifyFormed`: {holder.Name} will remember your kindness.
 
 ## CalradiaRemembers.Arrests (20)
 
@@ -292,23 +288,6 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `OfferController.ShowGivingInfo`: Back to the purse
 - `OfferController.ShowGivingInfo`: Close
 
-## CalradiaRemembers.Commoners (2)
-
-- `CommonsDialogBehavior.Register`: Aye, a word. What would you know?
-- `CommonsDialogBehavior.Register`: What's the news here?
-
-## CalradiaRemembers.Companions (4)
-
-- `CompanionBriefingCoordinator.OfferPicker`: Never Mind
-- `CompanionBriefingCoordinator.OfferPicker`: Speak With Them
-- `CompanionBriefingCoordinator.OfferPicker`: Speak With Your Own People
-- `CompanionBriefingCoordinator.OfferPicker`: Whom would you draw aside for a private word before this meeting continues?
-
-## CalradiaRemembers.Dialogue (2)
-
-- `LlmDialogFlow.OnPlayerSelectedChat`: Calradia Remembers could not open this conversation. Type 'cr.reset' in the console, then try again. See CalradiaRemembers.log.
-- `LlmDialogFlow.Register`: I bear a message for you, carried on another's behalf.
-
 ## CalradiaRemembers.Duels (19)
 
 - `CaptiveEscapeCoordinator.ApplyOutcome`: Hunt down their bands to win it back, piece by piece.
@@ -331,59 +310,15 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `DuelCoordinator.OnTick`: There is nowhere to hold a duel with {opponent?.Name} out here; it must wait until you are ashore.
 - `ScatteredLootBehavior.GrantAndRemove`: Among the spoils you recover {itemName}, taken from you in captivity.
 
-## CalradiaRemembers.Escort (3)
-
-- `JointAttackBehavior.Failed`: The army with {lord?.Name} could not be raised.
-- `JointAttackBehavior.RaisePending`: You march in {lord.Name}'s army. The target: {target.Name}.
-- `JointAttackBehavior.RaisePending`: {lord.Name} joins your army. The target: {target.Name}.
-
-## CalradiaRemembers.Foundation (6)
+## CalradiaRemembers.Foundation (3)
 
 - `ModLog.Compat`: [{Tag}] compatibility notice: {message}
 - `ModLog.ConfigError`: [{Tag}] config error: {message}
 - `ModLog.Error`: [{Tag}] ERROR: {message}
-- `ModLog.NoticeFileChannelBroken`: On-screen messages still work. Check that the folder exists and is writable.
-- `ModLog.NoticeFileChannelBroken`: [{Tag}] logging is ON but the log FILE could not be written: {LogPath}.
-- `SaveBlob.Write`: Calradia Remembers: the store '{key}' grew too large to save safely and was left out of this save. Please report it with your log.
 
-## CalradiaRemembers.GameState (28)
+## CalradiaRemembers.GameState (1)
 
-- `BannerlordGameStateBridge.CompleteProvideGoldOnPayment`: {npcHero.Name} accepts {amountGiven} denars ({quest.PaidGold}/{quest.RequiredGold}).
-- `BannerlordGameStateBridge.CompleteProvideGoldOnPayment`: {npcHero.Name} is grateful for the support.
-- `BannerlordGameStateBridge.ExecuteAcceptOtherPartners`: {npcHero.Name} accepts that you keep others, and remains yours alone.
-- `BannerlordGameStateBridge.ExecuteAppointGovernor`: {npcHero.Name} now governs {verdict.Fief.Name} in your name.
-- `BannerlordGameStateBridge.ExecuteArrangeMarriage`: {npcHero.Name} consents: {verdict.A.Name} of your clan and {verdict.B.Name} of {verdict.B.Clan?.Name} are wed.
-- `BannerlordGameStateBridge.ExecuteAssignPartyRole`: {npcHero.Name} now serves as your {verdict.Role}.
-- `BannerlordGameStateBridge.ExecuteChangeRelation`: {npcHero.Name} regards you more coldly. ({delta})
-- `BannerlordGameStateBridge.ExecuteChangeRelation`: {npcHero.Name} regards you more warmly. ({delta})
-- `BannerlordGameStateBridge.ExecuteCloseRelationship`: You and {npcHero.Name} no longer hold open terms: she will take no new lovers.
-- `BannerlordGameStateBridge.ExecuteEndAffair`: {npcHero.Name} gives up {loverName}. The affair is ended.
-- `BannerlordGameStateBridge.ExecuteExpelFromClan`: {npcHero.Name} is cast out of your clan.
-- `BannerlordGameStateBridge.ExecuteExpelFromClan`: {npcHero.Name} is stripped of the governorship of {verdict.GovernedFief} and cast out of your clan.
-- `BannerlordGameStateBridge.ExecuteGrantBlessing`: {npcHero.Name} blesses a match between you and {spouse.Name}. Their house will favor the union.
-- `BannerlordGameStateBridge.ExecuteGrantFief`: {verdict.Fief.Name} passes to {npcHero.Name}'s house by your decree (-{FiefTransferPolicy.GrantInfluenceCost} influence).
-- `BannerlordGameStateBridge.ExecuteGrantStipend`: {npcHero.Name} will draw {verdict.ClampedAmountPerDay} denars a day from your coffers for the next {StipendPolicy.TrancheDays} days.
-- `BannerlordGameStateBridge.ExecuteMediatePeace`: By your mediation, {leaderFaction.Name} and {target.Name} lay down their arms and make peace.
-- `BannerlordGameStateBridge.ExecuteOpenRelationship`: You and {npcHero.Name} now hold open terms: each free to love another, and neither wronged by it.
-- `BannerlordGameStateBridge.ExecutePartWays`: {npcHero.Name} takes their leave and returns to their own affairs.
-- `BannerlordGameStateBridge.ExecuteRejoinParty`: {npcHero.Name} rejoins your party.
-- `BannerlordGameStateBridge.ExecuteRejoinParty`: {npcHero.Name} steps down from governing {verdict.GovernedFief} and rejoins your party.
-- `BannerlordGameStateBridge.ExecuteRevokeFief`: {verdict.Fief.Name} is stripped from {npcHero.Name} and returns to the crown.
-- `BannerlordGameStateBridge.ExecuteSwearOath`: {npcHero.Name} swears to keep the peace with {verdict.TargetFactionName} for {CommitmentPolicy.DeadlineDays} days.
-- `BannerlordGameStateBridge.ExecuteSwearOath`: {npcHero.Name} swears to pay you {verdict.PromisedAmount} denars within {CommitmentPolicy.DeadlineDays} days.
-- `BannerlordGameStateBridge.ExecuteSwearOath`: {npcHero.Name} swears to stand at your side in battle within {CommitmentPolicy.DeadlineDays} days.
-- `BannerlordGameStateBridge.ExecuteTakeIntoService`: {companion.Name} takes service with {npcHero.Name} and leaves your clan.
-- `BannerlordGameStateBridge.ExecuteTeachSkill`: {npcHero.Name} teaches you {skillLabel}. (+{granted} XP)
-- `BannerlordGameStateBridge.GrantQuestReward`: {npcHero.Name} rewards you: {string.Join(", ", parts)}.
 - `PregnancyService.GetOrCreateUnknownFather`: Unknown
-
-## CalradiaRemembers.Grudges (1)
-
-- `ExecutedKinGrudgeBehavior.NotifyKinGrudge`: {victim.Name}'s kin now hold a blood grudge against you.
-
-## CalradiaRemembers.HelpPleas (1)
-
-- `HelpPleaBehavior.Leave`: {sender.Name} will remember that you answered.
 
 ## CalradiaRemembers.Interception (16)
 
@@ -484,14 +419,6 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `TaverneLetterBehavior.Register`: Of course. A rider leaves within the hour. Who shall receive your message?
 - `TaverneLetterBehavior.Register`: Send a letter (courier, {CourierHireCost} denars)
 
-## CalradiaRemembers.Map (5)
-
-- `CouncilNavigationElement.Permission`: You cannot convene a council here.
-- `CouncilNavigationElement.Tooltip`: Hold a council
-- `LetterBoxNavigationElement.AlertTooltip`: A letter waits.
-- `LetterBoxNavigationElement.AlertTooltip`: {n} letters wait.{urgent}
-- `LetterBoxNavigationElement.Tooltip`: Letter box
-
 ## CalradiaRemembers.Marriage (8)
 
 - `DivorceProcessBehavior.ApplySuccessConsequences`: {npc.Name}'s marriage to {spouse.Name} has ended.
@@ -554,11 +481,6 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `NemesisPrisonerDialogFlow.OpenCaptorScene`: OK
 - `NemesisPrisonerDialogFlow.OpenCaptorScene`: The LLM service is not available. Set your OpenRouter API key in the mod options first.
 
-## CalradiaRemembers.OpenPartnerLover (2)
-
-- `OpenPartnerLoverBehavior.DiscoverSecretAffair`: Word reaches you that {partner.Name} has been unfaithful, taking {loverName} as a secret lover.
-- `OpenPartnerLoverBehavior.MaybeSurfaceOpenLover`: Word reaches you that {partner.Name} has grown close to {loverName}, as is her right under your open terms.
-
 ## CalradiaRemembers.Quests (16)
 
 - `AuthoredQuestBehavior.AskToAccept`: Not now
@@ -577,48 +499,6 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `TaleCompanyFightSpike.RegisterEvents`: I don't fight duels with brigands.
 - `TaleCompanyFightSpike.RegisterEvents`: Very well.
 - `TaleCompanyFightSpike.RegisterEvents`: You! You've cut quite a swathe through my men there, damn you. How about we settle this, one-on-one?
-
-## CalradiaRemembers.Saving (2)
-
-- `SaveRescuePatch.ReportAfterLoad`: (likely CR's relation ledger or memories). Save now to keep this campaign loadable.
-- `SaveRescuePatch.ReportAfterLoad`: Calradia Remembers repaired this save: {emptied.Length} data block(s) too large for the game to load were left empty
-
-## CalradiaRemembers.Services (34)
-
-- `ApiKeyTester.Probe`: No API key
-- `ApiKeyTester.Probe`: Paste your {provider} key in the field above first.
-- `ApiKeyTester.Probe`: Testing {provider} connection...
-- `ApiKeyTester.ProbeContextAsync`: Testing a request of about {tokens} tokens...
-- `ApiKeyTester.RunCustomAsync`: Connection error
-- `ApiKeyTester.RunCustomAsync`: Could not reach the endpoint: {ex.Message}
-- `ApiKeyTester.RunCustomAsync`: Enter your server's model id in the PROSE model field of the Mode & Models section first.
-- `ApiKeyTester.RunCustomAsync`: No endpoint URL
-- `ApiKeyTester.RunCustomAsync`: No model
-- `ApiKeyTester.RunCustomAsync`: Not a model id
-- `ApiKeyTester.RunCustomAsync`: PROSE model
-- `ApiKeyTester.RunCustomAsync`: Paste the server URL in the Endpoint URL field first (e.g. http://localhost:1234/v1).
-- `ApiKeyTester.RunCustomAsync`: Testing custom endpoint...
-- `ApiKeyTester.RunOpenRouterAsync`: Connection error
-- `ApiKeyTester.RunOpenRouterAsync`: Connection failed
-- `ApiKeyTester.RunOpenRouterAsync`: Could not reach OpenRouter: {ex.Message}
-- `ApiKeyTester.RunOpenRouterAsync`: Enter an OpenRouter model id in the Model field first (e.g. x-ai/grok-4.20).
-- `ApiKeyTester.RunOpenRouterAsync`: Key rejected (401). It may be wrong, disabled, or revoked. Check it at openrouter.ai/keys.
-- `ApiKeyTester.RunOpenRouterAsync`: NSFW model
-- `ApiKeyTester.RunOpenRouterAsync`: No API key
-- `ApiKeyTester.RunOpenRouterAsync`: No model
-- `ApiKeyTester.RunOpenRouterAsync`: Not a model id
-- `ApiKeyTester.RunOpenRouterAsync`: OpenRouter returned HTTP {code}. Check your key and your account credits.
-- `ApiKeyTester.RunOpenRouterAsync`: PROSE model
-- `ApiKeyTester.RunOpenRouterAsync`: Paste your OpenRouter key in the field above first.
-- `ApiKeyTester.RunOpenRouterAsync`: Testing OpenRouter connection...
-- `ApiKeyTester.ShowResult`: OK
-- `ApiKeyTester.TestAsync`: Connection OK
-- `ApiKeyTester.TestAsync`: Connection error
-- `ApiKeyTester.TestAsync`: Connection failed
-- `ApiKeyTester.TestAsync`: Could not reach {provider}: {ex.Message}
-- `ApiKeyTester.TestAsync`: Key rejected (401). It may be wrong, disabled, or revoked. Check it at {keyPage}.
-- `ApiKeyTester.TestAsync`: Your {provider} API key is valid. You're ready to play.
-- `ApiKeyTester.TestAsync`: {provider} returned HTTP {code}. Check your key and your account credits.
 
 ## CalradiaRemembers.Stance (16)
 
@@ -647,48 +527,3 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 
 - `BarterScreenSpike.OfferPrefix`: Barter spike: offer read, nothing moved (see the log).
 - `CrMapTickSpike.Tick`: [TICKPROBE] {_mode}: settlement-visual ticks={visual}, map-input ticks={nav}. Verdict: {verdict}.
-
-## CalradiaRemembers.Verbs (2)
-
-- `LeaveHouseToWedVerb.Execute`: Not yet
-- `LeaveHouseToWedVerb.Execute`: This cannot be undone.
-
-## CalradiaRemembers.Violence (5)
-
-- `PlayerViolenceVerb.DeclineKill`: You stay your hand. {name} lives.
-- `PlayerViolenceVerb.OfferKill`: Kill
-- `PlayerViolenceVerb.OfferKill`: Stay your hand
-- `PlayerViolenceVerb.OfferKill`: Take a life?
-- `PlayerViolenceVerb.OfferKill`: You are about to kill {name}. Your chance: {chance} in 100. {KillAttemptPolicy.ChanceReasons(facts)} This cannot be undone, and the realm wi...
-
-## CalradiaRemembers.WarCouncil (4)
-
-- `WarCouncilOfferBehavior.ShowOffer`: Convene now
-- `WarCouncilOfferBehavior.ShowOffer`: Later
-- `WarCouncilOfferBehavior.ShowOffer`: War Council
-- `WarCouncilOfferBehavior.ShowOffer`: Your captains would take counsel on what comes next.
-
-## CalradiaRemembers.WarDuty (1)
-
-- `WarDutyBehavior.Confiscate`: {ruler.Name} has taken {fief.Name} from you for sitting out the war.
-
-## CalradiaRemembers.Witnesses (8)
-
-- `WitnessResolver.ShowBroughtCaptivePickerIfNeeded`: Bring
-- `WitnessResolver.ShowBroughtCaptivePickerIfNeeded`: Bring Another Prisoner?
-- `WitnessResolver.ShowBroughtCaptivePickerIfNeeded`: Leave them
-- `WitnessResolver.ShowBroughtCaptivePickerIfNeeded`: You may bring up to two of your other prisoners into this scene, to use one against the other.
-- `WitnessResolver.ShowCompanionPickerIfNeeded`: Bring
-- `WitnessResolver.ShowCompanionPickerIfNeeded`: Bring Companions?
-- `WitnessResolver.ShowCompanionPickerIfNeeded`: Go alone
-- `WitnessResolver.ShowCompanionPickerIfNeeded`: Would you like up to two companions to accompany you to this meeting?
-
-## CalradiaRemembers.WorldAlmanac (3)
-
-- `BalanceOfPowerViewModel.ExecuteDetailedView`: Detailed View
-- `BalanceOfPowerViewModel.ShowComingSoon`: Available Soon.
-- `BalanceOfPowerViewModel.ShowComingSoon`: OK
-
-## CalradiaRemembers.WorldEvents (1)
-
-- `SchemeStore.MaybeAbettorBacklash`: Word spreads that you had a hand in the plot against {target.Name}.

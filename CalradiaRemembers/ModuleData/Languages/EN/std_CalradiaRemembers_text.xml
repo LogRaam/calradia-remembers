@@ -6,5 +6,158 @@
     <tag language="English" />
   </tags>
   <strings>
+    <!-- ACTION -->
+    <string id="CR_ACTION_AcceptOtherPartners" text="{NAME} accepts that you keep others, and remains yours alone." />
+    <string id="CR_ACTION_AppointGovernor" text="{NAME} now governs {FIEF} in your name." />
+    <string id="CR_ACTION_ArrangeMarriageConsent" text="{NAME} consents: {A} of your clan and {B} of {CLAN} are wed." />
+    <string id="CR_ACTION_AssignPartyRole" text="{NAME} now serves as your {ROLE}." />
+    <string id="CR_ACTION_CloseRelationship" text="You and {NAME} no longer hold open terms: she will take no new lovers." />
+    <string id="CR_ACTION_EndAffair" text="{NAME} gives up {LOVER}. The affair is ended." />
+    <string id="CR_ACTION_ExpelFromClan" text="{NAME} is cast out of your clan." />
+    <string id="CR_ACTION_ExpelFromClanGovernor" text="{NAME} is stripped of the governorship of {FIEF} and cast out of your clan." />
+    <string id="CR_ACTION_GrantBlessing" text="{NAME} blesses a match between you and {SPOUSE}. Their house will favor the union." />
+    <string id="CR_ACTION_GrantFief" text="{FIEF} passes to {NAME}'s house by your decree (-{COST} influence)." />
+    <string id="CR_ACTION_GrantStipend" text="{NAME} will draw {AMOUNT} denars a day from your coffers for the next {DAYS} days." />
+    <string id="CR_ACTION_MediatePeace" text="By your mediation, {FACTION_A} and {FACTION_B} lay down their arms and make peace." />
+    <string id="CR_ACTION_OpenRelationship" text="You and {NAME} now hold open terms: each free to love another, and neither wronged by it." />
+    <string id="CR_ACTION_PartWays" text="{NAME} takes their leave and returns to their own affairs." />
+    <string id="CR_ACTION_QuestGrateful" text="{NAME} is grateful for the support." />
+    <string id="CR_ACTION_QuestPartialPayment" text="{NAME} accepts {AMOUNT} denars ({PAID}/{REQUIRED})." />
+    <string id="CR_ACTION_QuestRewards" text="{NAME} rewards you: {PARTS}." />
+    <string id="CR_ACTION_RegardColder" text="{NAME} regards you more coldly. ({DELTA})" />
+    <string id="CR_ACTION_RegardWarmer" text="{NAME} regards you more warmly. ({DELTA})" />
+    <string id="CR_ACTION_RejoinParty" text="{NAME} rejoins your party." />
+    <string id="CR_ACTION_RejoinPartyFromGovernor" text="{NAME} steps down from governing {FIEF} and rejoins your party." />
+    <string id="CR_ACTION_RevokeFief" text="{FIEF} is stripped from {NAME} and returns to the crown." />
+    <string id="CR_ACTION_RewardDenars" text="{AMOUNT} denars" />
+    <string id="CR_ACTION_RewardRegard" text="+{AMOUNT} regard" />
+    <string id="CR_ACTION_SwearOathKeepPeace" text="{NAME} swears to keep the peace with {FACTION} for {DAYS} days." />
+    <string id="CR_ACTION_SwearOathPay" text="{NAME} swears to pay you {AMOUNT} denars within {DAYS} days." />
+    <string id="CR_ACTION_SwearOathProtect" text="{NAME} swears to stand at your side in battle within {DAYS} days." />
+    <string id="CR_ACTION_TakeIntoService" text="{COMPANION} takes service with {NAME} and leaves your clan." />
+    <string id="CR_ACTION_TeachSkill" text="{NAME} teaches you {SKILL}. (+{XP} XP)" />
+    <!-- ALMANAC -->
+    <string id="CR_ALMANAC_AvailableSoon" text="Available Soon." />
+    <string id="CR_ALMANAC_DetailedView" text="Detailed View" />
+    <string id="CR_ALMANAC_Diplomacy" text="Diplomacy" />
+    <string id="CR_ALMANAC_History" text="History" />
+    <string id="CR_ALMANAC_RumorsEvents" text="Rumors &amp; Events" />
+    <!-- APIKEY -->
+    <string id="CR_APIKEY_BothModelsResponded" text="{PREFIX}. Roleplay model '{MODEL}' responded. NSFW model '{NSFW}' responded. You're ready to play." />
+    <string id="CR_APIKEY_ConnectionError" text="Connection error" />
+    <string id="CR_APIKEY_ConnectionFailed" text="Connection failed" />
+    <string id="CR_APIKEY_ConnectionOk" text="Connection OK" />
+    <string id="CR_APIKEY_ConnectionSlow" text="Connection OK, but slow" />
+    <string id="CR_APIKEY_ContextFailed" text="{OKBODY}&#10;&#10;But a request of about {TOKENS} tokens failed: {ERROR}" />
+    <string id="CR_APIKEY_ContextRead" text="{OKBODY}&#10;&#10;It also read a request of about {TOKENS} tokens." />
+    <string id="CR_APIKEY_ContextReadDeclare" text="{OKBODY}&#10;&#10;It also read a request of about {TOKENS} tokens. Set 'Local model context (tokens)' below to the context length your server loads the model with, so CR fits each request to it." />
+    <string id="CR_APIKEY_ContextRefused" text="The model answered a one-word test, but refused a request of about {TOKENS} tokens, the size of a turn in the game:&#10;&#10;{ERROR}" />
+    <string id="CR_APIKEY_ContextRefusedAdvice" text="The model answered a one-word test, but refused a request of about {TOKENS} tokens, the size of a turn in the game:&#10;&#10;{ERROR}&#10;&#10;{ADVICE}" />
+    <string id="CR_APIKEY_ContextSlow" text="{OKBODY}&#10;&#10;But a request of about {TOKENS} tokens got no answer within {SECONDS}s. Raise 'LLM Response Timeout', try a smaller model or turn on 'Compact prompt for small models'." />
+    <string id="CR_APIKEY_ContextTestFailed" text="Context test failed" />
+    <string id="CR_APIKEY_ContextTooShort" text="Context too short" />
+    <string id="CR_APIKEY_CouldNotReachEndpoint" text="Could not reach the endpoint: {ERROR}" />
+    <string id="CR_APIKEY_CouldNotReachOpenRouter" text="Could not reach OpenRouter: {ERROR}" />
+    <string id="CR_APIKEY_CouldNotReachProvider" text="Could not reach {PROVIDER}: {ERROR}" />
+    <string id="CR_APIKEY_CustomAdvice" text="Make sure the server is running, the URL includes /v1, and the model ids are correct." />
+    <string id="CR_APIKEY_EndpointReachable" text="Your endpoint is reachable" />
+    <string id="CR_APIKEY_EnterOpenRouterModel" text="Enter an OpenRouter model id in the Model field first (e.g. x-ai/grok-4.20)." />
+    <string id="CR_APIKEY_EnterServerModel" text="Enter your server's model id in the PROSE model field of the Mode &amp; Models section first." />
+    <string id="CR_APIKEY_FieldNsfw" text="NSFW model" />
+    <string id="CR_APIKEY_FieldProse" text="PROSE model" />
+    <string id="CR_APIKEY_HasSpace" text="The {FIELD} field holds '{ID}', which is not a model id: a model id has no spaces. Your key was not tested. Copy the id from the model's page (on OpenRouter: openrouter.ai/models, it reads company/model-name), or use Connection setup in Wizards, at the top of the menu." />
+    <string id="CR_APIKEY_KeyRejected" text="Key rejected (401). It may be wrong, disabled, or revoked. Check it at {KEYPAGE}." />
+    <string id="CR_APIKEY_KeyRejectedOpenRouter" text="Key rejected (401). It may be wrong, disabled, or revoked. Check it at openrouter.ai/keys." />
+    <string id="CR_APIKEY_KeyValid" text="Your {PROVIDER} API key is valid. You're ready to play." />
+    <string id="CR_APIKEY_LooksLikeKey" text="The {FIELD} field holds what looks like an API key. A key goes in the key field of its provider, never in a model field: move it there, and type the model's id here (on OpenRouter: copy it from openrouter.ai/models, it reads company/model-name). If this key was ever shown in a screenshot, delete it at your provider and make a new one." />
+    <string id="CR_APIKEY_ModelDidNotWork" text="The model '{MODEL}' did not work:&#10;&#10;{ERROR}&#10;&#10;{ADVICE}" />
+    <string id="CR_APIKEY_ModelResponded" text="{PREFIX} and the model '{MODEL}' responded. You're ready to play." />
+    <string id="CR_APIKEY_ModelRespondedCovered" text="{PREFIX} and the model '{MODEL}' responded. The NSFW model is the same id, so it is covered. You're ready to play." />
+    <string id="CR_APIKEY_ModelTestFailed" text="Model test failed" />
+    <string id="CR_APIKEY_NoCompany" text="The {FIELD} field holds '{ID}', which is not an OpenRouter id: an OpenRouter id reads company/model-name, for example deepseek/deepseek-v4.1-flash. Your key was not tested. Copy the id from the model's page on openrouter.ai/models." />
+    <string id="CR_APIKEY_NoEndpointUrl" text="No endpoint URL" />
+    <string id="CR_APIKEY_NoKey" text="No API key" />
+    <string id="CR_APIKEY_NoModel" text="No model" />
+    <string id="CR_APIKEY_NotModelId" text="Not a model id" />
+    <string id="CR_APIKEY_NsfwFailed" text="NSFW model '{MODEL}' FAILED:&#10;{ERROR}" />
+    <string id="CR_APIKEY_NsfwOk" text="NSFW model '{MODEL}': OK." />
+    <string id="CR_APIKEY_OpenRouterAdvice" text="Your key is valid; check the exact ids at openrouter.ai/models." />
+    <string id="CR_APIKEY_OpenRouterHttp" text="OpenRouter returned HTTP {CODE}. Check your key and your account credits." />
+    <string id="CR_APIKEY_OpenRouterKeyValid" text="Your OpenRouter key is valid" />
+    <string id="CR_APIKEY_PasteOpenRouterKey" text="Paste your OpenRouter key in the field above first." />
+    <string id="CR_APIKEY_PasteProviderKey" text="Paste your {PROVIDER} key in the field above first." />
+    <string id="CR_APIKEY_PasteServerUrl" text="Paste the server URL in the Endpoint URL field first (e.g. http://localhost:1234/v1)." />
+    <string id="CR_APIKEY_ProviderHttp" text="{PROVIDER} returned HTTP {CODE}. Check your key and your account credits." />
+    <string id="CR_APIKEY_RoleplayFailed" text="Roleplay model '{MODEL}' FAILED:&#10;{ERROR}" />
+    <string id="CR_APIKEY_RoleplayOk" text="Roleplay model '{MODEL}': OK." />
+    <string id="CR_APIKEY_TestingContext" text="Testing a request of about {TOKENS} tokens..." />
+    <string id="CR_APIKEY_TestingCustom" text="Testing custom endpoint..." />
+    <string id="CR_APIKEY_TestingOpenRouter" text="Testing OpenRouter connection..." />
+    <string id="CR_APIKEY_TestingProvider" text="Testing {PROVIDER} connection..." />
+    <!-- APPRECIATION -->
+    <string id="CR_APPRECIATION_WillRemember" text="{NAME} will remember your kindness." />
+    <!-- BRIEFING -->
+    <string id="CR_BRIEFING_PickerAccept" text="Speak With Them" />
+    <string id="CR_BRIEFING_PickerNeverMind" text="Never Mind" />
+    <string id="CR_BRIEFING_PickerText" text="Whom would you draw aside for a private word before this meeting continues?" />
+    <string id="CR_BRIEFING_PickerTitle" text="Speak With Your Own People" />
+    <!-- COMMON -->
+    <string id="CR_COMMON_Ok" text="OK" />
+    <!-- COMMONERS -->
+    <string id="CR_COMMONERS_AskNews" text="What's the news here?" />
+    <string id="CR_COMMONERS_Reply" text="Aye, a word. What would you know?" />
+    <!-- DIALOGUE -->
+    <string id="CR_DIALOGUE_CouldNotOpen" text="Calradia Remembers could not open this conversation. Type 'cr.reset' in the console, then try again. See CalradiaRemembers.log." />
+    <string id="CR_DIALOGUE_DeliverLetter" text="I bear a message for you, carried on another's behalf." />
+    <!-- ESCORT -->
+    <string id="CR_ESCORT_ArmyJoinsYou" text="{NAME} joins your army. The target: {TARGET}." />
+    <string id="CR_ESCORT_ArmyNotRaised" text="The army with {NAME} could not be raised." />
+    <string id="CR_ESCORT_YouMarchInArmy" text="You march in {NAME}'s army. The target: {TARGET}." />
+    <!-- GRUDGE -->
+    <string id="CR_GRUDGE_KinBloodGrudge" text="{NAME}'s kin now hold a blood grudge against you." />
+    <!-- HELPPLEA -->
+    <string id="CR_HELPPLEA_WillRemember" text="{NAME} will remember that you answered." />
+    <!-- LEAVEHOUSE -->
+    <string id="CR_LEAVEHOUSE_NotYet" text="Not yet" />
+    <string id="CR_LEAVEHOUSE_PickerBody" text="{DESCRIPTIONS}&#10;&#10;This cannot be undone." />
+    <!-- LOG -->
+    <string id="CR_LOG_FileChannelBroken" text="[{TAG}] logging is ON but the log FILE could not be written: {PATH}. On-screen messages still work. Check that the folder exists and is writable." />
+    <!-- MAP -->
+    <string id="CR_MAP_CannotConvene" text="You cannot convene a council here." />
+    <string id="CR_MAP_HoldCouncil" text="Hold a council" />
+    <string id="CR_MAP_LetterBox" text="Letter box" />
+    <string id="CR_MAP_LettersWait" text="{COUNT} letters wait." />
+    <string id="CR_MAP_LettersWaitUrgent" text="{COUNT} letters wait. One looks urgent." />
+    <string id="CR_MAP_OneLetterWaits" text="A letter waits." />
+    <string id="CR_MAP_OneLetterWaitsUrgent" text="A letter waits. One looks urgent." />
+    <!-- OPENLOVER -->
+    <string id="CR_OPENLOVER_GrownClose" text="Word reaches you that {NAME} has grown close to {LOVER}, as is her right under your open terms." />
+    <string id="CR_OPENLOVER_UnfaithfulSecretLover" text="Word reaches you that {NAME} has been unfaithful, taking {LOVER} as a secret lover." />
+    <!-- SAVE -->
+    <string id="CR_SAVE_RepairedThisSave" text="Calradia Remembers repaired this save: {COUNT} data block(s) too large for the game to load were left empty (likely CR's relation ledger or memories). Save now to keep this campaign loadable." />
+    <string id="CR_SAVE_StoreTooLarge" text="Calradia Remembers: the store '{KEY}' grew too large to save safely and was left out of this save. Please report it with your log." />
+    <!-- SCHEME -->
+    <string id="CR_SCHEME_AbettorBacklash" text="Word spreads that you had a hand in the plot against {NAME}." />
+    <!-- VIOLENCE -->
+    <string id="CR_VIOLENCE_Kill" text="Kill" />
+    <string id="CR_VIOLENCE_StayHand" text="Stay your hand" />
+    <string id="CR_VIOLENCE_StayHandLives" text="You stay your hand. {NAME} lives." />
+    <string id="CR_VIOLENCE_TakeLifeBody" text="You are about to kill {NAME}. Your chance: {CHANCE} in 100. {REASONS} This cannot be undone, and the realm will answer for it." />
+    <string id="CR_VIOLENCE_TakeLifeTitle" text="Take a life?" />
+    <!-- WARCOUNCIL -->
+    <string id="CR_WARCOUNCIL_ConveneNow" text="Convene now" />
+    <string id="CR_WARCOUNCIL_Later" text="Later" />
+    <string id="CR_WARCOUNCIL_OfferBody" text="Your captains would take counsel on what comes next." />
+    <string id="CR_WARCOUNCIL_OfferTitle" text="War Council" />
+    <!-- WARDUTY -->
+    <string id="CR_WARDUTY_FiefTaken" text="{RULER} has taken {FIEF} from you for sitting out the war." />
+    <!-- WITNESS -->
+    <string id="CR_WITNESS_Bring" text="Bring" />
+    <string id="CR_WITNESS_CompanionsBody" text="Would you like up to two companions to accompany you to this meeting?" />
+    <string id="CR_WITNESS_CompanionsTitle" text="Bring Companions?" />
+    <string id="CR_WITNESS_GoAlone" text="Go alone" />
+    <string id="CR_WITNESS_LeaveThem" text="Leave them" />
+    <string id="CR_WITNESS_PrisonerBody" text="You may bring up to two of your other prisoners into this scene, to use one against the other." />
+    <string id="CR_WITNESS_PrisonerTitle" text="Bring Another Prisoner?" />
   </strings>
 </base>

@@ -6,6 +6,7 @@
 
 #region
 
+using CalradiaRemembers.Foundation;
 using CalradiaRemembers.Letters;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Localization;
@@ -23,7 +24,7 @@ namespace CalradiaRemembers.Map
 
       public bool IsLockingNavigation => false;
       public bool IsActive => LetterBoxWindow.IsOpen;
-      public TextObject Tooltip => new TextObject("Letter box");
+      public TextObject Tooltip => CrText.Of("{=CR_MAP_LetterBox}Letter box");
       public bool HasAlert => LetterBox.WaitingCountCached() > 0;
 
       public TextObject AlertTooltip
@@ -31,9 +32,16 @@ namespace CalradiaRemembers.Map
          get
          {
             int n = LetterBox.WaitingCountCached();
-            string urgent = LetterBox.UrgentWaitsCached() ? " One looks urgent." : "";
+            bool urgent = LetterBox.UrgentWaitsCached();
 
-            return new TextObject(n == 1 ? "A letter waits." + urgent : $"{n} letters wait.{urgent}");
+            if (n == 1)
+               return urgent
+                  ? CrText.Of("{=CR_MAP_OneLetterWaitsUrgent}A letter waits. One looks urgent.")
+                  : CrText.Of("{=CR_MAP_OneLetterWaits}A letter waits.");
+
+            return urgent
+               ? CrText.Of("{=CR_MAP_LettersWaitUrgent}{COUNT} letters wait. One looks urgent.", ("COUNT", n))
+               : CrText.Of("{=CR_MAP_LettersWait}{COUNT} letters wait.", ("COUNT", n));
          }
       }
 

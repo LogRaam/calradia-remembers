@@ -454,7 +454,7 @@ namespace CalradiaRemembers.WarDuty
          ChangeOwnerOfSettlementAction.ApplyByKingDecision(ruler, fief);
 
          Remember(ruler, NotableEventType.Confrontation, $"The player neither fought for the realm nor paid the levy; I took {fief.Name} from them.", today);
-         MBInformationManager.AddQuickInformation(new TextObject($"{ruler.Name} has taken {fief.Name} from you for sitting out the war."));
+         MBInformationManager.AddQuickInformation(CrText.Of("{=CR_WARDUTY_FiefTaken}{RULER} has taken {FIEF} from you for sitting out the war.", ("RULER", ruler.Name), ("FIEF", fief.Name)));
          ModLog.Info($"[WAR DUTY] {ruler.Name} confiscated {fief.Name}.");
       }
 

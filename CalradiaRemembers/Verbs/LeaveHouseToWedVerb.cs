@@ -78,8 +78,8 @@ namespace CalradiaRemembers.Verbs
             var choices = roads.Select(r => new InquiryElement(r, Title(r), null, true, Describe(r, ruler))).ToList();
             MBInformationManager.ShowMultiSelectionInquiry(new MultiSelectionInquiryData(
                LeaveHouseWording.InquiryTitle(words),
-               string.Join("\n\n", roads.Select(r => Describe(r, ruler))) + "\n\nThis cannot be undone.",
-               choices, true, 1, 1, LeaveHouseWording.ConfirmButton, "Not yet",
+               CrText.T("{=CR_LEAVEHOUSE_PickerBody}{DESCRIPTIONS}\n\nThis cannot be undone.", ("DESCRIPTIONS", string.Join("\n\n", roads.Select(r => Describe(r, ruler))))),
+               choices, true, 1, 1, LeaveHouseWording.ConfirmButton, CrText.T("{=CR_LEAVEHOUSE_NotYet}Not yet"),
                picked => Confirmed(ruler, picked?.FirstOrDefault()?.Identifier is LeaveHouseRoad r ? r : roads[0]),
                _ => Declined(ruler)), true);
 

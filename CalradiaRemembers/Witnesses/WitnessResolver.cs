@@ -326,12 +326,12 @@ namespace CalradiaRemembers.Witnesses
 
             MBInformationManager.ShowMultiSelectionInquiry(
                new MultiSelectionInquiryData(
-                  "Bring Companions?",
-                  "Would you like up to two companions to accompany you to this meeting?",
+                  CrText.T("{=CR_WITNESS_CompanionsTitle}Bring Companions?"),
+                  CrText.T("{=CR_WITNESS_CompanionsBody}Would you like up to two companions to accompany you to this meeting?"),
                   elements,
                   true, // isExitShown — Exit = meet the NPC alone
                   0, MaxCompanions,
-                  "Bring", "Go alone",
+                  CrText.T("{=CR_WITNESS_Bring}Bring"), CrText.T("{=CR_WITNESS_GoAlone}Go alone"),
                   selected =>
                   {
                      // Log the count the affirmative action actually received: a player report of a
@@ -416,12 +416,12 @@ namespace CalradiaRemembers.Witnesses
 
             MBInformationManager.ShowMultiSelectionInquiry(
                new MultiSelectionInquiryData(
-                  "Bring Another Prisoner?",
-                  "You may bring up to two of your other prisoners into this scene, to use one against the other.",
+                  CrText.T("{=CR_WITNESS_PrisonerTitle}Bring Another Prisoner?"),
+                  CrText.T("{=CR_WITNESS_PrisonerBody}You may bring up to two of your other prisoners into this scene, to use one against the other."),
                   elements,
                   true, // isExitShown (Exit = leave them in the cells)
                   0, MaxCompanions,
-                  "Bring", "Leave them",
+                  CrText.T("{=CR_WITNESS_Bring}Bring"), CrText.T("{=CR_WITNESS_LeaveThem}Leave them"),
                   selected =>
                   {
                      int count = selected?.Count ?? 0;

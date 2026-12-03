@@ -211,10 +211,10 @@ namespace CalradiaRemembers.WarCouncil
          try
          {
             InformationManager.ShowInquiry(new InquiryData(
-               "War Council",
-               "Your captains would take counsel on what comes next.",
+               CrText.T("{=CR_WARCOUNCIL_OfferTitle}War Council"),
+               CrText.T("{=CR_WARCOUNCIL_OfferBody}Your captains would take counsel on what comes next."),
                true, true,
-               "Convene now", "Later",
+               CrText.T("{=CR_WARCOUNCIL_ConveneNow}Convene now"), CrText.T("{=CR_WARCOUNCIL_Later}Later"),
                Convene, () => { }), true);
          }
          catch (Exception ex) { ModLog.Error($"[WARCOUNCIL] show-offer failed: {ex.GetType().Name}: {ex.Message}"); }

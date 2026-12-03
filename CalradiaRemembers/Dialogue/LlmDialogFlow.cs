@@ -138,7 +138,7 @@ namespace CalradiaRemembers.Dialogue
                $"calradia_remembers_deliver_letter_{i}", // ID unique per hub
                hub,
                "calradia_remembers_dummy_token",
-               "I bear a message for you, carried on another's behalf.",
+               "{=CR_DIALOGUE_DeliverLetter}I bear a message for you, carried on another's behalf.",
                CanDeliverLetter,
                DeliverLetterAndOpenChat,
                115); // above the open-chat option
@@ -697,8 +697,8 @@ namespace CalradiaRemembers.Dialogue
             // Never let a broken persisted record silently kill EVERY conversation (player report: after a
             // soft-locked council scene, "A word with you" only ever gave the vanilla continue). Tell the player
             // it was CR that failed and hand them the recovery command, instead of a mute dead-end with no clue.
-            MBInformationManager.AddQuickInformation(new TextObject(
-               "Calradia Remembers could not open this conversation. Type 'cr.reset' in the console, then try again. See CalradiaRemembers.log."));
+            MBInformationManager.AddQuickInformation(CrText.Of(
+               "{=CR_DIALOGUE_CouldNotOpen}Calradia Remembers could not open this conversation. Type 'cr.reset' in the console, then try again. See CalradiaRemembers.log."));
          }
       }
 

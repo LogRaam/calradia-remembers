@@ -454,7 +454,8 @@ namespace CalradiaRemembers.OpenPartnerLover
          behavior.Store.Set(profile);
 
          InformationManager.DisplayMessage(new InformationMessage(
-            $"Word reaches you that {partner.Name} has been unfaithful, taking {loverName} as a secret lover.", Colors.Red));
+            CrText.T("{=CR_OPENLOVER_UnfaithfulSecretLover}Word reaches you that {NAME} has been unfaithful, taking {LOVER} as a secret lover.",
+               ("NAME", partner.Name), ("LOVER", loverName)), Colors.Red));
 
          RecordAffairChronicle(partner, lover, today, WorldEventType.Scandal, AffairScandalMagnitude,
             $"It came to light that {partner.Name} had taken {lover?.Name?.ToString() ?? "another"} as a secret lover, betraying the player.");
@@ -485,7 +486,8 @@ namespace CalradiaRemembers.OpenPartnerLover
          behavior.Store.Set(profile);
 
          InformationManager.DisplayMessage(new InformationMessage(
-            $"Word reaches you that {partner.Name} has grown close to {loverName}, as is her right under your open terms."));
+            CrText.T("{=CR_OPENLOVER_GrownClose}Word reaches you that {NAME} has grown close to {LOVER}, as is her right under your open terms.",
+               ("NAME", partner.Name), ("LOVER", loverName))));
 
          RecordAffairChronicle(partner, lover, today, WorldEventType.Other, OpenLoverKnownMagnitude,
             $"Word reached the player that {partner.Name} had grown close to {lover?.Name?.ToString() ?? "another"}, an openly held lover under their terms.");

@@ -130,10 +130,11 @@ namespace CalradiaRemembers.Violence
             return new ActionOutcome($"Your blade is raised against {name}, and the moment waits on your word.", false);
 
          InformationManager.ShowInquiry(new InquiryData(
-            "Take a life?",
-            $"You are about to kill {name}. Your chance: {chance} in 100. {KillAttemptPolicy.ChanceReasons(facts)} This cannot be undone, and the realm will answer for it.",
+            CrText.T("{=CR_VIOLENCE_TakeLifeTitle}Take a life?"),
+            CrText.T("{=CR_VIOLENCE_TakeLifeBody}You are about to kill {NAME}. Your chance: {CHANCE} in 100. {REASONS} This cannot be undone, and the realm will answer for it.",
+               ("NAME", name), ("CHANCE", chance), ("REASONS", KillAttemptPolicy.ChanceReasons(facts))),
             true, true,
-            "Kill", "Stay your hand",
+            CrText.T("{=CR_VIOLENCE_Kill}Kill"), CrText.T("{=CR_VIOLENCE_StayHand}Stay your hand"),
             () => ResolveConfirmedKill(target, ctx, facts), () => DeclineKill(name)), true);
 
          return new ActionOutcome($"Your blade is raised against {name}, and the moment waits on your word.", false);
@@ -193,7 +194,7 @@ namespace CalradiaRemembers.Violence
       private static void DeclineKill(string name)
       {
          ModLog.Info($"[VIOLENCE] kill_npc declined by the player; {name} lives and nothing was recorded.");
-         InformationManager.DisplayMessage(new InformationMessage($"You stay your hand. {name} lives."));
+         InformationManager.DisplayMessage(new InformationMessage(CrText.T("{=CR_VIOLENCE_StayHandLives}You stay your hand. {NAME} lives.", ("NAME", name))));
       }
 
       // A failed attempt is a real event, not a refusal: it happened, and it changed nothing but the air between

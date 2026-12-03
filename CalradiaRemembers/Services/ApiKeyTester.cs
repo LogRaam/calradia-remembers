@@ -110,13 +110,14 @@ namespace CalradiaRemembers.Services
 
          if (string.IsNullOrWhiteSpace(key))
          {
-            ShowResult("No API key", $"Paste your {provider} key in the field above first.");
+            ShowResult(CrText.T("{=CR_APIKEY_NoKey}No API key"),
+               CrText.T("{=CR_APIKEY_PasteProviderKey}Paste your {PROVIDER} key in the field above first.", ("PROVIDER", provider)));
 
             return;
          }
 
          _running = true;
-         MBInformationManager.AddQuickInformation(new TextObject($"Testing {provider} connection..."));
+         MBInformationManager.AddQuickInformation(CrText.Of("{=CR_APIKEY_TestingProvider}Testing {PROVIDER} connection...", ("PROVIDER", provider)));
          _ = TestAsync(provider, url, key, keyPage);
       }
 
@@ -134,7 +135,8 @@ namespace CalradiaRemembers.Services
          string url = CrSettings.Instance?.CustomEndpointUrl?.Trim();
          if (string.IsNullOrWhiteSpace(url))
          {
-            ShowResult("No endpoint URL", "Paste the server URL in the Endpoint URL field first (e.g. http://localhost:1234/v1).");
+            ShowResult(CrText.T("{=CR_APIKEY_NoEndpointUrl}No endpoint URL"),
+               CrText.T("{=CR_APIKEY_PasteServerUrl}Paste the server URL in the Endpoint URL field first (e.g. http://localhost:1234/v1)."));
 
             return;
          }
@@ -142,15 +144,16 @@ namespace CalradiaRemembers.Services
          string model = CrSettings.Instance?.Model?.Trim();
          if (string.IsNullOrWhiteSpace(model) || model == Services.LlmServices.DefaultModel)
          {
-            ShowResult("No model", "Enter your server's model id in the PROSE model field of the Mode & Models section first.");
+            ShowResult(CrText.T("{=CR_APIKEY_NoModel}No model"),
+               CrText.T("{=CR_APIKEY_EnterServerModel}Enter your server's model id in the PROSE model field of the Mode & Models section first."));
 
             return;
          }
 
-         string notAnId = NotAModelId(ProviderKind.OpenAiCompatible, model, "PROSE model");
+         string notAnId = NotAModelId(ProviderKind.OpenAiCompatible, model, true);
          if (notAnId != null)
          {
-            ShowResult("Not a model id", notAnId);
+            ShowResult(CrText.T("{=CR_APIKEY_NotModelId}Not a model id"), notAnId);
 
             return;
          }
@@ -158,7 +161,7 @@ namespace CalradiaRemembers.Services
          string key = CrSettings.Instance?.CustomApiKey?.Trim(); // blank is valid — keyless server
 
          _running = true;
-         MBInformationManager.AddQuickInformation(new TextObject("Testing custom endpoint..."));
+         MBInformationManager.AddQuickInformation(CrText.Of("{=CR_APIKEY_TestingCustom}Testing custom endpoint..."));
 
          string title,
                 body;
@@ -168,17 +171,17 @@ namespace CalradiaRemembers.Services
             (title, body) = await TestConfiguredModelsAsync(
                m => TestCustomChatAsync(chatUrl, key, m),
                model,
-               "Your endpoint is reachable",
-               "Make sure the server is running, the URL includes /v1, and the model ids are correct.").ConfigureAwait(false);
+               CrText.T("{=CR_APIKEY_EndpointReachable}Your endpoint is reachable"),
+               CrText.T("{=CR_APIKEY_CustomAdvice}Make sure the server is running, the URL includes /v1, and the model ids are correct.")).ConfigureAwait(false);
 
             int window = ModSettings.LocalContextTokens;
-            if (title == "Connection OK" && ContextLengthPolicy.ShouldProbe(url, window))
+            if (title == CrText.T("{=CR_APIKEY_ConnectionOk}Connection OK") && ContextLengthPolicy.ShouldProbe(url, window))
                (title, body) = await ProbeContextAsync(chatUrl, key, model, window, body).ConfigureAwait(false);
          }
          catch (Exception ex)
          {
-            title = "Connection error";
-            body = $"Could not reach the endpoint: {ex.Message}";
+            title = CrText.T("{=CR_APIKEY_ConnectionError}Connection error");
+            body = CrText.T("{=CR_APIKEY_CouldNotReachEndpoint}Could not reach the endpoint: {ERROR}", ("ERROR", ex.Message));
          }
          finally
          {
@@ -204,7 +207,7 @@ namespace CalradiaRemembers.Services
       private static async Task<(string title, string body)> ProbeContextAsync(string chatUrl, string key, string model, int window, string okBody)
       {
          int tokens = ContextLengthPolicy.ProbeTokens(window);
-         MBInformationManager.AddQuickInformation(new TextObject($"Testing a request of about {tokens} tokens..."));
+         MBInformationManager.AddQuickInformation(CrText.Of("{=CR_APIKEY_TestingContext}Testing a request of about {TOKENS} tokens...", ("TOKENS", tokens)));
 
          LlmWireParameters shape = LlmParameterPolicy.Resolve(model, ModSettings.CustomParameterCompatibility);
          string tokenKey = shape.UseMaxCompletionTokens ? "max_completion_tokens" : "max_tokens";
@@ -227,31 +230,33 @@ namespace CalradiaRemembers.Services
 
                   if (resp.IsSuccessStatusCode)
                   {
-                     string declareIt = window > 0
-                        ? ""
-                        : " Set 'Local model context (tokens)' below to the context length your server loads the model with, so CR fits each request to it.";
+                     string connectionOk = CrText.T("{=CR_APIKEY_ConnectionOk}Connection OK");
 
-                     return ("Connection OK", $"{okBody}\n\nIt also read a request of about {tokens} tokens.{declareIt}");
+                     return window > 0
+                        ? (connectionOk, CrText.T("{=CR_APIKEY_ContextRead}{OKBODY}\n\nIt also read a request of about {TOKENS} tokens.", ("OKBODY", okBody), ("TOKENS", tokens)))
+                        : (connectionOk, CrText.T("{=CR_APIKEY_ContextReadDeclare}{OKBODY}\n\nIt also read a request of about {TOKENS} tokens. Set 'Local model context (tokens)' below to the context length your server loads the model with, so CR fits each request to it.", ("OKBODY", okBody), ("TOKENS", tokens)));
                   }
 
                   string err = ExtractError(respBody, (int) resp.StatusCode);
                   string advice = ContextLengthPolicy.ExplainOverflow(respBody, window) ?? ContextLengthPolicy.ExplainOverflow(err, window);
 
-                  return ("Context too short",
-                     $"The model answered a one-word test, but refused a request of about {tokens} tokens, the size of a turn in the game:\n\n{err}" +
-                     (advice == null ? "" : $"\n\n{advice}"));
+                  return (CrText.T("{=CR_APIKEY_ContextTooShort}Context too short"),
+                     advice == null
+                        ? CrText.T("{=CR_APIKEY_ContextRefused}The model answered a one-word test, but refused a request of about {TOKENS} tokens, the size of a turn in the game:\n\n{ERROR}", ("TOKENS", tokens), ("ERROR", err))
+                        : CrText.T("{=CR_APIKEY_ContextRefusedAdvice}The model answered a one-word test, but refused a request of about {TOKENS} tokens, the size of a turn in the game:\n\n{ERROR}\n\n{ADVICE}", ("TOKENS", tokens), ("ERROR", err), ("ADVICE", advice)));
                }
             }
          }
          catch (OperationCanceledException)
          {
-            return ("Connection OK, but slow",
-               $"{okBody}\n\nBut a request of about {tokens} tokens got no answer within {timeoutSeconds}s. Raise 'LLM Response Timeout', " +
-               "try a smaller model or turn on 'Compact prompt for small models'.");
+            return (CrText.T("{=CR_APIKEY_ConnectionSlow}Connection OK, but slow"),
+               CrText.T("{=CR_APIKEY_ContextSlow}{OKBODY}\n\nBut a request of about {TOKENS} tokens got no answer within {SECONDS}s. Raise 'LLM Response Timeout', try a smaller model or turn on 'Compact prompt for small models'.",
+                  ("OKBODY", okBody), ("TOKENS", tokens), ("SECONDS", timeoutSeconds)));
          }
          catch (Exception ex)
          {
-            return ("Context test failed", $"{okBody}\n\nBut a request of about {tokens} tokens failed: {ex.Message}");
+            return (CrText.T("{=CR_APIKEY_ContextTestFailed}Context test failed"),
+               CrText.T("{=CR_APIKEY_ContextFailed}{OKBODY}\n\nBut a request of about {TOKENS} tokens failed: {ERROR}", ("OKBODY", okBody), ("TOKENS", tokens), ("ERROR", ex.Message)));
          }
       }
 
@@ -268,32 +273,32 @@ namespace CalradiaRemembers.Services
 
          if (!hasDistinctConsensual)
          {
-            string note = consensualModel.Length > 0
-               ? " The NSFW model is the same id, so it is covered."
-               : string.Empty;
-
             return rpOk
-               ? ("Connection OK", $"{successPrefix} and the model '{roleplayModel}' responded.{note} You're ready to play.")
-               : ("Model test failed", $"The model '{roleplayModel}' did not work:\n\n{rpErr}\n\n{failureAdvice}");
+               ? (CrText.T("{=CR_APIKEY_ConnectionOk}Connection OK"),
+                  consensualModel.Length > 0
+                     ? CrText.T("{=CR_APIKEY_ModelRespondedCovered}{PREFIX} and the model '{MODEL}' responded. The NSFW model is the same id, so it is covered. You're ready to play.", ("PREFIX", successPrefix), ("MODEL", roleplayModel))
+                     : CrText.T("{=CR_APIKEY_ModelResponded}{PREFIX} and the model '{MODEL}' responded. You're ready to play.", ("PREFIX", successPrefix), ("MODEL", roleplayModel)))
+               : (CrText.T("{=CR_APIKEY_ModelTestFailed}Model test failed"),
+                  CrText.T("{=CR_APIKEY_ModelDidNotWork}The model '{MODEL}' did not work:\n\n{ERROR}\n\n{ADVICE}", ("MODEL", roleplayModel), ("ERROR", rpErr), ("ADVICE", failureAdvice)));
          }
 
          (bool consensualOk, string consensualErr) = await testModel(consensualModel).ConfigureAwait(false);
 
          if (rpOk && consensualOk)
-            return ("Connection OK",
-               $"{successPrefix}. Roleplay model '{roleplayModel}' responded. NSFW model '{consensualModel}' responded. " +
-               "You're ready to play.");
+            return (CrText.T("{=CR_APIKEY_ConnectionOk}Connection OK"),
+               CrText.T("{=CR_APIKEY_BothModelsResponded}{PREFIX}. Roleplay model '{MODEL}' responded. NSFW model '{NSFW}' responded. You're ready to play.",
+                  ("PREFIX", successPrefix), ("MODEL", roleplayModel), ("NSFW", consensualModel)));
 
          var sb = new StringBuilder();
          sb.Append(rpOk
-            ? $"Roleplay model '{roleplayModel}': OK.\n"
-            : $"Roleplay model '{roleplayModel}' FAILED:\n{rpErr}\n");
+            ? CrText.T("{=CR_APIKEY_RoleplayOk}Roleplay model '{MODEL}': OK.", ("MODEL", roleplayModel))
+            : CrText.T("{=CR_APIKEY_RoleplayFailed}Roleplay model '{MODEL}' FAILED:\n{ERROR}", ("MODEL", roleplayModel), ("ERROR", rpErr))).Append('\n');
          sb.Append(consensualOk
-            ? $"NSFW model '{consensualModel}': OK.\n"
-            : $"NSFW model '{consensualModel}' FAILED:\n{consensualErr}\n");
+            ? CrText.T("{=CR_APIKEY_NsfwOk}NSFW model '{MODEL}': OK.", ("MODEL", consensualModel))
+            : CrText.T("{=CR_APIKEY_NsfwFailed}NSFW model '{MODEL}' FAILED:\n{ERROR}", ("MODEL", consensualModel), ("ERROR", consensualErr))).Append('\n');
          sb.Append('\n').Append(failureAdvice);
 
-         return ("Model test failed", sb.ToString());
+         return (CrText.T("{=CR_APIKEY_ModelTestFailed}Model test failed"), sb.ToString());
       }
 
       /// <summary>
@@ -308,7 +313,8 @@ namespace CalradiaRemembers.Services
          string key = ResolveKey(CrSettings.Instance?.ApiKey, OpenRouterEnvVar);
          if (string.IsNullOrWhiteSpace(key))
          {
-            ShowResult("No API key", "Paste your OpenRouter key in the field above first.");
+            ShowResult(CrText.T("{=CR_APIKEY_NoKey}No API key"),
+               CrText.T("{=CR_APIKEY_PasteOpenRouterKey}Paste your OpenRouter key in the field above first."));
 
             return;
          }
@@ -316,7 +322,8 @@ namespace CalradiaRemembers.Services
          string model = CrSettings.Instance?.Model?.Trim();
          if (string.IsNullOrWhiteSpace(model))
          {
-            ShowResult("No model", "Enter an OpenRouter model id in the Model field first (e.g. x-ai/grok-4.20).");
+            ShowResult(CrText.T("{=CR_APIKEY_NoModel}No model"),
+               CrText.T("{=CR_APIKEY_EnterOpenRouterModel}Enter an OpenRouter model id in the Model field first (e.g. x-ai/grok-4.20)."));
 
             return;
          }
@@ -325,16 +332,16 @@ namespace CalradiaRemembers.Services
          // The NSFW model is judged by OpenRouter's rules only when its role goes to OpenRouter (a local NSFW model has no slash).
          ProviderKind nsfwKind = ProviderRolePolicy.ResolveRoleKind(CrSettings.Instance?.CncProvider?.SelectedValue,
                                                                     ProviderRolePolicy.ParseKind(CrSettings.Instance?.Provider?.SelectedValue, ProviderKind.OpenRouter));
-         string notAnId = NotAModelId(ProviderKind.OpenRouter, model, "PROSE model") ?? NotAModelId(nsfwKind, ModSettings.CncModel, "NSFW model");
+         string notAnId = NotAModelId(ProviderKind.OpenRouter, model, true) ?? NotAModelId(nsfwKind, ModSettings.CncModel, false);
          if (notAnId != null)
          {
-            ShowResult("Not a model id", notAnId);
+            ShowResult(CrText.T("{=CR_APIKEY_NotModelId}Not a model id"), notAnId);
 
             return;
          }
 
          _running = true;
-         MBInformationManager.AddQuickInformation(new TextObject("Testing OpenRouter connection..."));
+         MBInformationManager.AddQuickInformation(CrText.Of("{=CR_APIKEY_TestingOpenRouter}Testing OpenRouter connection..."));
 
          string title,
                 body;
@@ -349,9 +356,9 @@ namespace CalradiaRemembers.Services
                   if (!resp.IsSuccessStatusCode)
                   {
                      var code = (int) resp.StatusCode;
-                     ShowResult("Connection failed", code == 401
-                        ? "Key rejected (401). It may be wrong, disabled, or revoked. Check it at openrouter.ai/keys."
-                        : $"OpenRouter returned HTTP {code}. Check your key and your account credits.");
+                     ShowResult(CrText.T("{=CR_APIKEY_ConnectionFailed}Connection failed"), code == 401
+                        ? CrText.T("{=CR_APIKEY_KeyRejectedOpenRouter}Key rejected (401). It may be wrong, disabled, or revoked. Check it at openrouter.ai/keys.")
+                        : CrText.T("{=CR_APIKEY_OpenRouterHttp}OpenRouter returned HTTP {CODE}. Check your key and your account credits.", ("CODE", code)));
 
                      return;
                   }
@@ -368,13 +375,13 @@ namespace CalradiaRemembers.Services
             (title, body) = await TestConfiguredModelsAsync(
                m => TestOpenRouterModelAsync(key, m, string.Equals(m, model, StringComparison.Ordinal) ? prosePin : nsfwPin),
                model,
-               "Your OpenRouter key is valid",
-               "Your key is valid; check the exact ids at openrouter.ai/models.").ConfigureAwait(false);
+               CrText.T("{=CR_APIKEY_OpenRouterKeyValid}Your OpenRouter key is valid"),
+               CrText.T("{=CR_APIKEY_OpenRouterAdvice}Your key is valid; check the exact ids at openrouter.ai/models.")).ConfigureAwait(false);
          }
          catch (Exception ex)
          {
-            title = "Connection error";
-            body = $"Could not reach OpenRouter: {ex.Message}";
+            title = CrText.T("{=CR_APIKEY_ConnectionError}Connection error");
+            body = CrText.T("{=CR_APIKEY_CouldNotReachOpenRouter}Could not reach OpenRouter: {ERROR}", ("ERROR", ex.Message));
          }
          finally
          {
@@ -385,20 +392,22 @@ namespace CalradiaRemembers.Services
       }
 
       /// <summary>Why a model field cannot hold a model id (ModelIdShapePolicy), in words, or null. A blank NSFW field is fine.</summary>
-      private static string NotAModelId(ProviderKind kind, string id, string field)
+      private static string NotAModelId(ProviderKind kind, string id, bool isProseField)
       {
-         if (string.IsNullOrWhiteSpace(id) && field != "PROSE model") return null;
+         if (string.IsNullOrWhiteSpace(id) && !isProseField) return null;
+
+         string field = isProseField
+            ? CrText.T("{=CR_APIKEY_FieldProse}PROSE model")
+            : CrText.T("{=CR_APIKEY_FieldNsfw}NSFW model");
 
          return ModelIdShapePolicy.Problem(kind, id) switch {
             // Never echoed: the player may post this popup, and the log, on Discord.
-            ModelIdProblem.LooksLikeKey => $"The {field} field holds what looks like an API key. A key goes in the key field of its provider, never in a model field: " +
-                                           "move it there, and type the model's id here (on OpenRouter: copy it from openrouter.ai/models, it reads company/model-name). " +
-                                           "If this key was ever shown in a screenshot, delete it at your provider and make a new one.",
-            ModelIdProblem.HasSpace => $"The {field} field holds '{id.Trim()}', which is not a model id: a model id has no spaces. " +
-                                       "Your key was not tested. Copy the id from the model's page (on OpenRouter: openrouter.ai/models, it reads company/model-name), " +
-                                       "or use Connection setup in Wizards, at the top of the menu.",
-            ModelIdProblem.NoCompany => $"The {field} field holds '{id.Trim()}', which is not an OpenRouter id: an OpenRouter id reads company/model-name, " +
-                                        "for example deepseek/deepseek-v4.1-flash. Your key was not tested. Copy the id from the model's page on openrouter.ai/models.",
+            ModelIdProblem.LooksLikeKey => CrText.T("{=CR_APIKEY_LooksLikeKey}The {FIELD} field holds what looks like an API key. A key goes in the key field of its provider, never in a model field: move it there, and type the model's id here (on OpenRouter: copy it from openrouter.ai/models, it reads company/model-name). If this key was ever shown in a screenshot, delete it at your provider and make a new one.",
+                                                    ("FIELD", field)),
+            ModelIdProblem.HasSpace => CrText.T("{=CR_APIKEY_HasSpace}The {FIELD} field holds '{ID}', which is not a model id: a model id has no spaces. Your key was not tested. Copy the id from the model's page (on OpenRouter: openrouter.ai/models, it reads company/model-name), or use Connection setup in Wizards, at the top of the menu.",
+                                                ("FIELD", field), ("ID", id.Trim())),
+            ModelIdProblem.NoCompany => CrText.T("{=CR_APIKEY_NoCompany}The {FIELD} field holds '{ID}', which is not an OpenRouter id: an OpenRouter id reads company/model-name, for example deepseek/deepseek-v4.1-flash. Your key was not tested. Copy the id from the model's page on openrouter.ai/models.",
+                                                 ("FIELD", field), ("ID", id.Trim())),
             _ => null
          };
       }
@@ -411,7 +420,7 @@ namespace CalradiaRemembers.Services
          try
          {
             InformationManager.ShowInquiry(new InquiryData(
-               title, body, true, false, "OK", null, null, null));
+               title, body, true, false, CrText.T("{=CR_COMMON_Ok}OK"), null, null, null));
          }
          catch (Exception ex)
          {
@@ -437,24 +446,24 @@ namespace CalradiaRemembers.Services
                {
                   if (resp.IsSuccessStatusCode)
                   {
-                     title = "Connection OK";
-                     body = $"Your {provider} API key is valid. You're ready to play.";
+                     title = CrText.T("{=CR_APIKEY_ConnectionOk}Connection OK");
+                     body = CrText.T("{=CR_APIKEY_KeyValid}Your {PROVIDER} API key is valid. You're ready to play.", ("PROVIDER", provider));
                   }
                   else
                   {
                      var code = (int) resp.StatusCode;
-                     title = "Connection failed";
+                     title = CrText.T("{=CR_APIKEY_ConnectionFailed}Connection failed");
                      body = code == 401
-                        ? $"Key rejected (401). It may be wrong, disabled, or revoked. Check it at {keyPage}."
-                        : $"{provider} returned HTTP {code}. Check your key and your account credits.";
+                        ? CrText.T("{=CR_APIKEY_KeyRejected}Key rejected (401). It may be wrong, disabled, or revoked. Check it at {KEYPAGE}.", ("KEYPAGE", keyPage))
+                        : CrText.T("{=CR_APIKEY_ProviderHttp}{PROVIDER} returned HTTP {CODE}. Check your key and your account credits.", ("PROVIDER", provider), ("CODE", code));
                   }
                }
             }
          }
          catch (Exception ex)
          {
-            title = "Connection error";
-            body = $"Could not reach {provider}: {ex.Message}";
+            title = CrText.T("{=CR_APIKEY_ConnectionError}Connection error");
+            body = CrText.T("{=CR_APIKEY_CouldNotReachProvider}Could not reach {PROVIDER}: {ERROR}", ("PROVIDER", provider), ("ERROR", ex.Message));
          }
          finally
          {

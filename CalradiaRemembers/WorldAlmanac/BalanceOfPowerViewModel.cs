@@ -271,10 +271,10 @@ namespace CalradiaRemembers.WorldAlmanac
       // is a future screen; for now every one raises the same "Available Soon" popup, named per button so filling one
       // in later is just replacing its body. Since 2.8.17 another mod may put its own screen behind Diplomacy, History
       // or Rumors & Events (CrBalanceOfPower, the Bellum Civile bridge, 20/11/2026); the popup stays when none does.
-      public void ExecuteDetailedView() => ShowComingSoon("Detailed View");
-      public void ExecuteDiplomacy() => OpenOrSoon(BalanceOfPowerSlot.Diplomacy, "Diplomacy");
-      public void ExecuteHistory() => OpenOrSoon(BalanceOfPowerSlot.History, "History");
-      public void ExecuteRumors() => OpenOrSoon(BalanceOfPowerSlot.RumorsAndEvents, "Rumors & Events");
+      public void ExecuteDetailedView() => ShowComingSoon(CrText.T("{=CR_ALMANAC_DetailedView}Detailed View"));
+      public void ExecuteDiplomacy() => OpenOrSoon(BalanceOfPowerSlot.Diplomacy, CrText.T("{=CR_ALMANAC_Diplomacy}Diplomacy"));
+      public void ExecuteHistory() => OpenOrSoon(BalanceOfPowerSlot.History, CrText.T("{=CR_ALMANAC_History}History"));
+      public void ExecuteRumors() => OpenOrSoon(BalanceOfPowerSlot.RumorsAndEvents, CrText.T("{=CR_ALMANAC_RumorsEvents}Rumors & Events"));
 
       private static void OpenOrSoon(BalanceOfPowerSlot button, string feature)
       {
@@ -295,9 +295,9 @@ namespace CalradiaRemembers.WorldAlmanac
          try
          {
             InformationManager.ShowInquiry(new InquiryData(
-               feature, "Available Soon.",
+               feature, CrText.T("{=CR_ALMANAC_AvailableSoon}Available Soon."),
                true, false,
-               "OK", null,
+               CrText.T("{=CR_COMMON_Ok}OK"), null,
                () => { }, null));
          }
          catch (Exception ex)

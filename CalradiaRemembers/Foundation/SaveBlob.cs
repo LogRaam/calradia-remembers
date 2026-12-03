@@ -99,7 +99,7 @@ namespace CalradiaRemembers.Foundation
                try
                {
                   InformationManager.DisplayMessage(new InformationMessage(
-                     $"Calradia Remembers: the store '{key}' grew too large to save safely and was left out of this save. Please report it with your log.",
+                     CrText.T("{=CR_SAVE_StoreTooLarge}Calradia Remembers: the store '{KEY}' grew too large to save safely and was left out of this save. Please report it with your log.", ("KEY", key)),
                      Colors.Red));
                }
                catch

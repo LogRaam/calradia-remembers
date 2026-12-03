@@ -97,7 +97,7 @@ namespace CalradiaRemembers.Grudges
             try
             {
                 MBInformationManager.AddQuickInformation(
-                    new TextObject($"{victim.Name}'s kin now hold a blood grudge against you."), 0, victim.CharacterObject);
+                    CrText.Of("{=CR_GRUDGE_KinBloodGrudge}{NAME}'s kin now hold a blood grudge against you.", ("NAME", victim.Name)), 0, victim.CharacterObject);
             }
             catch (Exception ex)
             {

@@ -438,7 +438,7 @@ namespace CalradiaRemembers.WorldEvents
          try
          {
             MBInformationManager.AddQuickInformation(
-               new TextObject($"Word spreads that you had a hand in the plot against {target.Name}."));
+               CrText.Of("{=CR_SCHEME_AbettorBacklash}Word spreads that you had a hand in the plot against {NAME}.", ("NAME", target.Name)));
          }
          catch
          {
