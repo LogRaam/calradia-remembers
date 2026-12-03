@@ -30,9 +30,9 @@ namespace CalradiaRemembers.Tests.Maps
       /// <summary>
       ///   Raw English handed to the screen on 02/12/2026, the day the count started (display calls and prefab literals; see
       ///   untranslated-text.md for what it cannot see). A baseline of the work left, not a standard: lower it as surfaces
-      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B; 227 after batch C (the generator now also reads AudienceInquiry.Show, which added 4); 204 after batch D; 230 after batch E, which also started reading [DataSourceProperty] strings (count rose from 204 to 291 before conversion); 229 after batch E3 (a batch E4 conversion of Logic-built English leaves the count as it is); 80 after batch G1 (the C# of the chat and council windows); 21 after batch G2 (the chat and council prefab labels bound to view model properties, which took 66 off, while the generator now follows a const or static readonly string passed straight to a display call, which found 7 dialogue lines it could not see before).
+      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B; 227 after batch C (the generator now also reads AudienceInquiry.Show, which added 4); 204 after batch D; 230 after batch E, which also started reading [DataSourceProperty] strings (count rose from 204 to 291 before conversion); 229 after batch E3 (a batch E4 conversion of Logic-built English leaves the count as it is); 80 after batch G1 (the C# of the chat and council windows); 21 after batch G2 (the chat and council prefab labels bound to view model properties, which took 66 off, while the generator now follows a const or static readonly string passed straight to a display call, which found 7 dialogue lines it could not see before); 14 once those 7 dialogue options were tagged (the open-chat line is now compared with what the game showed).
       /// </summary>
-      private const int RawTextsOn2December = 21;
+      private const int RawTextsOn2December = 14;
 
       // STAKE: a translator writes one text per id; one id carrying two English texts would show one of them in both places.
       [Test]

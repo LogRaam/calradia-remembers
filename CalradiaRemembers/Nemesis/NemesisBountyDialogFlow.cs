@@ -48,7 +48,7 @@ namespace CalradiaRemembers.Nemesis
         private const int BountyOfferPriority = 112;
 
         private const string OfferOptionText =
-            "Word reaches me of a bandit chief who still troubles these lands. Would you take up the hunt for coin?";
+            "{=CR_NEMESIS_BountyOfferOption}Word reaches me of a bandit chief who still troubles these lands. Would you take up the hunt for coin?";
 
         /// <summary>Adds the bounty-offer line to the hub every ordinary hero conversation reaches.</summary>
         public static void Register(CampaignGameStarter starter)

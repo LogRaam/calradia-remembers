@@ -19,17 +19,11 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 `AddDialogLine`, `AddGameMenu`, `AddGameMenuOption`, `AddPlayerLine`, `AddQuickInformation`, `AddWaitGameMenu`, `AppendNarration`, `AppendOocMessage`, `AppendSystemMessage`, `AppendSystemNotice`, `Notify`, `ShowAcknowledgement`, `ShowComingSoon`, `ShowResult`, `AudienceInquiry.Show`; constructors of
 `InformationMessage`, `InquiryData`, `InquiryElement`, `MultiSelectionInquiryData`, `TextInquiryData`, `TextObject`.
 
-**21 raw texts** in 9 places; **1074 texts tagged** so far.
+**14 raw texts** in 7 places; **1081 texts tagged** so far.
 
 ## (prefabs) (1)
 
 - `CalradiaRemembersPortraitSpike.TextWidget`: Runtime Portrait Spike
-
-## CalradiaRemembers.Dialogue (3)
-
-- `LlmDialogFlow.BriefCompanionsOptionText`: Grant me a moment first, to speak with my own people.
-- `LlmDialogFlow.BriefCompanionsReplyText`: Of course. Take what time you need.
-- `LlmDialogFlow.OpenChatOptionText`: A word with you.
 
 ## CalradiaRemembers.Foundation (3)
 
@@ -40,13 +34,6 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 ## CalradiaRemembers.GameState (1)
 
 - `PregnancyService.GetOrCreateUnknownFather`: Unknown
-
-## CalradiaRemembers.Nemesis (4)
-
-- `NemesisBountyDialogFlow.OfferOptionText`: Word reaches me of a bandit chief who still troubles these lands. Would you take up the hunt for coin?
-- `NemesisPrisonerDialogFlow.OpenCaptorSceneGenericOptionText`: You are mine now, and these chains are yours. Let us have a word, you and I.
-- `NemesisPrisonerDialogFlow.OpenCaptorSceneOptionText`: The hunt between us is over, for now. Let us speak, now that you are the one in chains.
-- `NemesisTavernRumorDialogFlow.AskOptionText`: Heard any talk of trouble on the roads lately?
 
 ## CalradiaRemembers.Portraits (1)
 

@@ -49,13 +49,13 @@ namespace CalradiaRemembers.Nemesis
         // from both LlmDialogFlow's neutral "A word with you." and the generic captor line below, so the
         // player can tell them apart: this one names the hunt now ended in chains.
         private const string OpenCaptorSceneOptionText =
-            "The hunt between us is over, for now. Let us speak, now that you are the one in chains.";
+            "{=CR_NEMESIS_OpenCaptorSceneOption}The hunt between us is over, for now. Let us speak, now that you are the one in chains.";
 
         // The generic captor line, shown for any OTHER hero prisoner the player holds (not the nemesis, who
         // gets the charged line above). Still unmistakably a captor's opening, distinct from the neutral
         // "A word with you." so the player chooses the confrontation deliberately.
         private const string OpenCaptorSceneGenericOptionText =
-            "You are mine now, and these chains are yours. Let us have a word, you and I.";
+            "{=CR_NEMESIS_OpenCaptorSceneGenericOption}You are mine now, and these chains are yours. Let us have a word, you and I.";
 
         /// <summary>
         ///   Adds the player line to the <c>hero_main_options</c> hub, the same hub reached whether the

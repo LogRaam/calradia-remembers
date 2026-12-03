@@ -364,8 +364,11 @@
     <string id="CR_COURIER_WaylaidByBandits" text="was waylaid by bandits" />
     <string id="CR_COURIER_YourCourierLost" text="Your courier to {NAME} {HOW}." />
     <!-- DIALOGUE -->
+    <string id="CR_DIALOGUE_BriefCompanionsOption" text="Grant me a moment first, to speak with my own people." />
+    <string id="CR_DIALOGUE_BriefCompanionsReply" text="Of course. Take what time you need." />
     <string id="CR_DIALOGUE_CouldNotOpen" text="Calradia Remembers could not open this conversation. Type 'cr.reset' in the console, then try again. See CalradiaRemembers.log." />
     <string id="CR_DIALOGUE_DeliverLetter" text="I bear a message for you, carried on another's behalf." />
+    <string id="CR_DIALOGUE_OpenChatOption" text="A word with you." />
     <!-- DUEL -->
     <string id="CR_DUEL_BrawlAsk" text="{OPPONENT} wants to settle this with fists. Do you step outside?" />
     <string id="CR_DUEL_CalledOut" text="Called Out" />
@@ -1018,12 +1021,16 @@
     <string id="CR_NEMESIS_BountyAccepted" text="Bounty accepted" />
     <string id="CR_NEMESIS_BountyFrom" text="A bounty from {LORD}" />
     <string id="CR_NEMESIS_BountyOffer" text="{NEMESIS} preys on these lands still, and I have had my fill of it. Bring me his chains, or his head, and I shall pay you {GOLD} denars for it." />
+    <string id="CR_NEMESIS_BountyOfferOption" text="Word reaches me of a bandit chief who still troubles these lands. Would you take up the hunt for coin?" />
     <string id="CR_NEMESIS_BountySet" text="{LORD} has set a bounty on {NEMESIS}: {GOLD} denars for his capture or death." />
     <string id="CR_NEMESIS_HuntHim" text="I will hunt him down." />
     <string id="CR_NEMESIS_LeadsBand" text="{NAME} leads this band. Your hunt has found him." />
     <string id="CR_NEMESIS_LlmUnavailable" text="The LLM service is not available. Set your OpenRouter API key in the mod options first." />
     <string id="CR_NEMESIS_NoResponse" text="No response" />
     <string id="CR_NEMESIS_NotThisDay" text="Not this day." />
+    <string id="CR_NEMESIS_OpenCaptorSceneGenericOption" text="You are mine now, and these chains are yours. Let us have a word, you and I." />
+    <string id="CR_NEMESIS_OpenCaptorSceneOption" text="The hunt between us is over, for now. Let us speak, now that you are the one in chains." />
+    <string id="CR_NEMESIS_TavernRumorAskOption" text="Heard any talk of trouble on the roads lately?" />
     <string id="CR_NEMESIS_UnfinishedTask" text="{LORD} already has an unfinished task for you." />
     <!-- OFFER -->
     <string id="CR_OFFER_ACaptive" text="a captive" />

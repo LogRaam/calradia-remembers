@@ -86,8 +86,8 @@ namespace CalradiaRemembers.Dialogue
       // it breeds no suspicion (the design property the whole feature rests on, see LlmDialogFlow's own
       // header for the two rejected designs this replaces). The lord's reaction is the vanilla reply below,
       // never a bespoke NPC penalty (Gabriel's ruling #1).
-      private const string BriefCompanionsOptionText = "Grant me a moment first, to speak with my own people.";
-      private const string BriefCompanionsReplyText = "Of course. Take what time you need.";
+      private const string BriefCompanionsOptionText = "{=CR_DIALOGUE_BriefCompanionsOption}Grant me a moment first, to speak with my own people.";
+      private const string BriefCompanionsReplyText = "{=CR_DIALOGUE_BriefCompanionsReply}Of course. Take what time you need.";
 
       // Dialogue token for the relation-gated greeting that sets the NPC's
       // facial expression before the chat window opens (Sprint 10.5).
@@ -103,7 +103,7 @@ namespace CalradiaRemembers.Dialogue
       // question "seemed important") even when they only asked about the weather. This line is now
       // also SKIPPED when seeding the chat session (see SeedCapturedVanillaLinesIntoChat), so it
       // never reaches the model as a substantive statement, only opens the floor.
-      private const string OpenChatOptionText = "A word with you.";
+      private const string OpenChatOptionText = "{=CR_DIALOGUE_OpenChatOption}A word with you.";
 
       // Set by the chosen greeting line just before the chat opens, consumed when
       // the chat window is seeded.
@@ -816,7 +816,7 @@ namespace CalradiaRemembers.Dialogue
             // Skip the CR-opener menu line: it is a UI trigger (the player chose to start a
             // conversation), not a statement. Feeding it to the model made the NPC treat every
             // chat as if the player were withholding a weighty secret.
-            if (line.IsPlayer && string.Equals(line.Text?.Trim(), OpenChatOptionText, StringComparison.Ordinal))
+            if (line.IsPlayer && string.Equals(line.Text?.Trim(), CrText.T(OpenChatOptionText), StringComparison.Ordinal))
                continue;
 
             if (line.IsPlayer) vm.AppendPlayerMessage(line.Text);

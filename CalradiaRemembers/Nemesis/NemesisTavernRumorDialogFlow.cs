@@ -39,7 +39,7 @@ namespace CalradiaRemembers.Nemesis
         // it always reflects the nemesis this exact conversation resolved for this exact keeper).
         private const string RumorLineVariable = "CR_NEMESIS_TAVERN_RUMOR_LINE";
 
-        private const string AskOptionText = "Heard any talk of trouble on the roads lately?";
+        private const string AskOptionText = "{=CR_NEMESIS_TavernRumorAskOption}Heard any talk of trouble on the roads lately?";
 
         /// <summary>Adds the rumour-ask line and its reply to the tavern keeper's service hub.</summary>
         public static void Register(CampaignGameStarter starter)
