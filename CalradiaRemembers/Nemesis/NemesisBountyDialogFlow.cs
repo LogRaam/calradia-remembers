@@ -85,10 +85,10 @@ namespace CalradiaRemembers.Nemesis
                     profile, lord, nemesisHero, nemesisDisplayName, gold, relation, day, behavior.Store);
 
                 string message = quest != null
-                    ? $"{lord.Name} has set a bounty on {nemesisDisplayName}: {gold} denars for his capture or death."
-                    : $"{lord.Name} already has an unfinished task for you.";
+                    ? CrText.T("{=CR_NEMESIS_BountySet}{LORD} has set a bounty on {NEMESIS}: {GOLD} denars for his capture or death.", ("LORD", lord.Name), ("NEMESIS", nemesisDisplayName), ("GOLD", gold))
+                    : CrText.T("{=CR_NEMESIS_UnfinishedTask}{LORD} already has an unfinished task for you.", ("LORD", lord.Name));
 
-                ShowAcknowledgement("Bounty accepted", message);
+                ShowAcknowledgement(CrText.T("{=CR_NEMESIS_BountyAccepted}Bounty accepted"), message);
             }
             catch (Exception ex)
             {
@@ -161,15 +161,13 @@ namespace CalradiaRemembers.Nemesis
                 int relation = NemesisBountyRewardPolicy.ComputeRelation(nem.RecaptureCount);
                 string displayName = $"{nem.Name} {nem.Epithet}";
 
-                var title = new TextObject($"A bounty from {lord.Name}");
-                var body = new TextObject(
-                    $"{displayName} preys on these lands still, and I have had my fill of it. Bring me his " +
-                    $"chains, or his head, and I shall pay you {gold} denars for it.");
+                var title = CrText.Of("{=CR_NEMESIS_BountyFrom}A bounty from {LORD}", ("LORD", lord.Name));
+                var body = CrText.Of("{=CR_NEMESIS_BountyOffer}{NEMESIS} preys on these lands still, and I have had my fill of it. Bring me his chains, or his head, and I shall pay you {GOLD} denars for it.", ("NEMESIS", displayName), ("GOLD", gold));
 
                 InformationManager.ShowInquiry(new InquiryData(
                     title.ToString(), body.ToString(),
                     true, true,
-                    "I will hunt him down.", "Not this day.",
+                    CrText.T("{=CR_NEMESIS_HuntHim}I will hunt him down."), CrText.T("{=CR_NEMESIS_NotThisDay}Not this day."),
                     () => AcceptBounty(lord, nemesisHero, displayName, gold, relation),
                     null), true);
             }
@@ -183,7 +181,7 @@ namespace CalradiaRemembers.Nemesis
         {
             try
             {
-                InformationManager.ShowInquiry(new InquiryData(title, body, true, false, "OK", null, null, null), true);
+                InformationManager.ShowInquiry(new InquiryData(title, body, true, false, CrText.T("{=CR_COMMON_Ok}OK"), null, null, null), true);
             }
             catch (Exception ex)
             {

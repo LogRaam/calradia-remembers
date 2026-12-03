@@ -271,7 +271,7 @@ namespace CalradiaRemembers.Assemblies
 
             string donorName = donor?.Name?.ToString() ?? "A lord";
             MBInformationManager.AddQuickInformation(
-                new TextObject($"{donorName}'s delegation has reached you with {carried.Total} soldiers."),
+                CrText.Of("{=CR_ASSEMBLY_TroopsDelivered}{DONOR}'s delegation has reached you with {COUNT} soldiers.", ("DONOR", donorName), ("COUNT", carried.Total)),
                 0, donor?.CharacterObject);
             ModLog.Info($"[COUNCIL] lend_troops delivered: {donorName} -> player, {carried.Total} troops ({carried.Low}/{carried.Medium}/{carried.High}).");
         }

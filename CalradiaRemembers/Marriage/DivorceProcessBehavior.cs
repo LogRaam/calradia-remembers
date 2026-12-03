@@ -523,7 +523,7 @@ namespace CalradiaRemembers.Marriage
             ChronicleLine = $"at my urging, {npc.Name} broke faith with {spouse.Name} and dissolved their marriage, to both houses' outrage"
          });
 
-         try { MBInformationManager.AddQuickInformation(new TextObject($"{npc.Name}'s marriage to {spouse.Name} has ended.")); }
+         try { MBInformationManager.AddQuickInformation(CrText.Of("{=CR_MARRIAGE_Ended}{NAME}'s marriage to {SPOUSE} has ended.", ("NAME", npc.Name), ("SPOUSE", spouse.Name))); }
          catch (Exception ex) { ModLog.Error($"[DIVORCE] quick notification failed (non-fatal): {ex.GetType().Name}: {ex.Message}"); }
       }
 

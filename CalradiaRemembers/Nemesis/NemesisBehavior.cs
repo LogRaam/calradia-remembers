@@ -339,7 +339,7 @@ namespace CalradiaRemembers.Nemesis
          nem.EncountersSinceReveal = 0; // revealed: the pity counter resets
          nem.TimesEncountered++;
          ModLog.Info($"[NEMESIS] materialized {hero.Name} into a {nem.BandCultureKey} band the player engaged (region {nem.RegionId}).");
-         InformationManager.DisplayMessage(new InformationMessage($"{hero.Name} leads this band. Your hunt has found him."));
+         InformationManager.DisplayMessage(new InformationMessage(CrText.T("{=CR_NEMESIS_LeadsBand}{NAME} leads this band. Your hunt has found him.", ("NAME", hero.Name))));
 
          return hero;
       }

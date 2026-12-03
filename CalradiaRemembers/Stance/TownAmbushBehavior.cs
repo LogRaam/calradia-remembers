@@ -219,7 +219,7 @@ namespace CalradiaRemembers.Stance
             _pendingBanditCount = 0;
             _pendingAllyIds.Clear();
             ModLog.Error($"[AMBUSH] failed to open the town centre: {ex.GetType().Name}: {ex.Message}");
-            InformationManager.DisplayMessage(new InformationMessage("You fend off the attackers, and they flee into the night."));
+            InformationManager.DisplayMessage(new InformationMessage(CrText.T("{=CR_STANCE_FendOff}You fend off the attackers, and they flee into the night.")));
          }
       }
 
@@ -438,7 +438,7 @@ namespace CalradiaRemembers.Stance
 
       private static void OnFlee()
          => InformationManager.DisplayMessage(new InformationMessage(
-            "You break and run, and lose them in the crowded streets — this time."));
+            CrText.T("{=CR_STANCE_BreakAndRun}You break and run, and lose them in the crowded streets, this time.")));
 
       /// <summary>The usable spawn-point tag with the most free points (so the cutthroats actually appear), or null.</summary>
       private static string PickSpawnTag(Dictionary<string, int> usablePointCount)
@@ -459,11 +459,10 @@ namespace CalradiaRemembers.Stance
 
       private static void Present(Hero assassin, Settlement settlement)
          => InformationManager.ShowInquiry(new InquiryData(
-            "Blades in the dark",
-            "As you make your way through the streets, hooded figures peel from the shadows, steel drawn. " +
-            "This is no robbery — they have come for your life.",
+            CrText.T("{=CR_STANCE_BladesTitle}Blades in the dark"),
+            CrText.T("{=CR_STANCE_TownAmbush}As you make your way through the streets, hooded figures peel from the shadows, steel drawn. This is no robbery: they have come for your life."),
             true, true,
-            "Draw your weapon", "Try to slip away",
+            CrText.T("{=CR_STANCE_DrawWeapon}Draw your weapon"), CrText.T("{=CR_STANCE_SlipAway}Try to slip away"),
             () => BeginAmbush(assassin, settlement),
             OnFlee), true);
 

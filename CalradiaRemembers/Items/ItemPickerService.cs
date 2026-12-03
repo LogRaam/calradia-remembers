@@ -46,7 +46,7 @@ namespace CalradiaRemembers.Items
             if (eligible.Count == 0)
             {
                MBInformationManager.AddQuickInformation(
-                  new TextObject("Your party carries no goods to offer."));
+                  CrText.Of("{=CR_ITEM_NoGoodsToOffer}Your party carries no goods to offer."));
 
                return;
             }
@@ -59,18 +59,18 @@ namespace CalradiaRemembers.Items
                string count = amount > 1
                   ? $" ×{amount}"
                   : "";
-               var label = $"{RosterGoods.NameOf(goods)}{count}: {stackValue:N0} denars";
+               var label = CrText.T("{=CR_ITEM_GoodsLine}{GOODS}{COUNT}: {VALUE} denars", ("GOODS", RosterGoods.NameOf(goods)), ("COUNT", count), ("VALUE", stackValue.ToString("N0")));
                elements.Add(new InquiryElement(RosterGoods.KeyOf(goods), label, null));
             }
 
             MBInformationManager.ShowMultiSelectionInquiry(
                new MultiSelectionInquiryData(
-                  "Pay in Goods",
-                  $"Offer goods worth at least {requiredValue:N0} denars (whole stacks):",
+                  CrText.T("{=CR_ITEM_PayInGoods}Pay in Goods"),
+                  CrText.T("{=CR_ITEM_OfferGoodsWorth}Offer goods worth at least {VALUE} denars (whole stacks):", ("VALUE", requiredValue.ToString("N0"))),
                   elements,
                   true, // isExitShown — Cancel closes without offering
                   1, elements.Count, // pick one up to all
-                  "Offer", "Cancel",
+                  CrText.T("{=CR_ITEM_Offer}Offer"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
                   selected =>
                   {
                      if (selected == null || selected.Count == 0) return;
@@ -117,7 +117,7 @@ namespace CalradiaRemembers.Items
 
             if (eligible.Count == 0)
             {
-               MBInformationManager.AddQuickInformation(new TextObject($"Your party carries no {label} to hand over."));
+               MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ITEM_NoSupplies}Your party carries no {LABEL} to hand over.", ("LABEL", label)));
 
                return;
             }
@@ -132,12 +132,12 @@ namespace CalradiaRemembers.Items
 
             MBInformationManager.ShowMultiSelectionInquiry(
                new MultiSelectionInquiryData(
-                  "Hand Over Supplies",
-                  $"Hand over at least {requiredCount} {label}:",
+                  CrText.T("{=CR_ITEM_HandOverSupplies}Hand Over Supplies"),
+                  CrText.T("{=CR_ITEM_HandOverAtLeast}Hand over at least {COUNT} {LABEL}:", ("COUNT", requiredCount), ("LABEL", label)),
                   elements,
                   true,
                   1, elements.Count,
-                  "Hand Over", "Cancel",
+                  CrText.T("{=CR_ITEM_HandOver}Hand Over"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
                   selected =>
                   {
                      if (selected == null || selected.Count == 0) return;
@@ -181,7 +181,7 @@ namespace CalradiaRemembers.Items
             List<(EquipmentElement goods, int amount)> eligible = BuildEligibleItems();
             if (eligible.Count == 0 && onGoldSelected == null)
             {
-               MBInformationManager.AddQuickInformation(new TextObject("Your party carries no items available to offer."));
+               MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ITEM_NoItemsToOffer}Your party carries no items available to offer."));
 
                return;
             }
@@ -191,17 +191,17 @@ namespace CalradiaRemembers.Items
             if (onGoldSelected != null)
             {
                int gold = Hero.MainHero?.Gold ?? 0;
-               elements.Insert(0, new InquiryElement(GoldIdentifier, $"Gold (you carry {gold:N0} denars)", null));
+               elements.Insert(0, new InquiryElement(GoldIdentifier, CrText.T("{=CR_ITEM_GoldOption}Gold (you carry {GOLD} denars)", ("GOLD", gold.ToString("N0"))), null));
             }
 
             MBInformationManager.ShowMultiSelectionInquiry(
                new MultiSelectionInquiryData(
-                  "Give",
-                  "Choose gold, or one or more goods from your party to give (you choose how many of each next):",
+                  CrText.T("{=CR_ITEM_Give}Give"),
+                  CrText.T("{=CR_ITEM_ChooseGift}Choose gold, or one or more goods from your party to give (you choose how many of each next):"),
                   elements,
                   true,
                   1, elements.Count,
-                  "Give", "Cancel",
+                  CrText.T("{=CR_ITEM_Give}Give"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
                   selected =>
                   {
                      if (selected == null || selected.Count == 0) return;
@@ -215,7 +215,7 @@ namespace CalradiaRemembers.Items
                      }
 
                      if (gold)
-                        MBInformationManager.AddQuickInformation(new TextObject("Gold is given on its own: offer it once these goods are handed over."));
+                        MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ITEM_GoldOnItsOwn}Gold is given on its own: offer it once these goods are handed over."));
 
                      AskAmounts(ids, 0, new List<ItemOffer>(), onGoods);
                   },
@@ -262,10 +262,10 @@ namespace CalradiaRemembers.Items
 
          string name = NameOf(id);
          InformationManager.ShowTextInquiry(new TextInquiryData(
-            "How Many?",
-            $"How many {name} do you give? (You carry {held}.)",
+            CrText.T("{=CR_ITEM_HowMany}How Many?"),
+            CrText.T("{=CR_ITEM_HowManyAsk}How many {NAME} do you give? (You carry {HELD}.)", ("NAME", name), ("HELD", held)),
             true, true,
-            "Give", "Cancel",
+            CrText.T("{=CR_ITEM_Give}Give"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
             typed =>
             {
                int? amount = GiftBundlePolicy.Amount(typed, held);
@@ -317,7 +317,7 @@ namespace CalradiaRemembers.Items
             string count = amount > 1
                ? $" ×{amount}"
                : "";
-            var label = $"{RosterGoods.NameOf(goods)}{count}: {RosterGoods.ValueOf(goods):N0} denars";
+            var label = CrText.T("{=CR_ITEM_GoodsLine}{GOODS}{COUNT}: {VALUE} denars", ("GOODS", RosterGoods.NameOf(goods)), ("COUNT", count), ("VALUE", RosterGoods.ValueOf(goods).ToString("N0")));
             elements.Add(new InquiryElement(RosterGoods.KeyOf(goods), label, null));
          }
 

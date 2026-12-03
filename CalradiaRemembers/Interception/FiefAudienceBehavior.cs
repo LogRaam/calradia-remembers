@@ -270,24 +270,23 @@ namespace CalradiaRemembers.Interception
          _pendingTrigger = trigger;
          _pendingDetail = detail;
 
-         var title = new TextObject($"{npc.Name} asks for a word");
+         var title = CrText.Of("{=CR_INTERCEPT_AsksForWord}{NAME} asks for a word", ("NAME", npc.Name));
 
          // NAME THE SUBJECT (fkasad, 18/09/2026). Declining blind nine times out of ten is rational, and it
          // costs the player the tenth one too. The topic has always been in hand at this point; it was simply
          // never shown. Trimmed, because a summary can run long and an inquiry box cannot.
          string about = AudienceTopicLine.For(detail);
-         var body = new TextObject(
-            $"{npc.Name}, standing here, catches your eye and seems to want a private word with you.{about}");
+         var body = CrText.Of("{=CR_INTERCEPT_CatchesYourEye}{NAME}, standing here, catches your eye and seems to want a private word with you.{ABOUT}", ("NAME", npc.Name), ("ABOUT", about));
 
          // A liege does not catch his vassal's eye: he has him called before him (the war duty, inc 6).
          if (trigger == InterceptionTrigger.WarDutySummons)
          {
-            title = new TextObject($"{npc.Name} summons you");
-            body = new TextObject($"{npc.Name}, your liege, is here and has you called before them over the war you have sat out.");
+            title = CrText.Of("{=CR_INTERCEPT_SummonsYou}{NAME} summons you", ("NAME", npc.Name));
+            body = CrText.Of("{=CR_INTERCEPT_LiegeIsHere}{NAME}, your liege, is here and has you called before them over the war you have sat out.", ("NAME", npc.Name));
          }
 
          // WHO IS ASKING (Lordfadooboo, 13/10/2026): said in the invitation, with a "Who is this?" button to their page.
-         AudienceInquiry.Show(npc, title.ToString(), body.ToString(), "Speak with them", "Not now",
+         AudienceInquiry.Show(npc, title.ToString(), body.ToString(), CrText.T("{=CR_AUDIENCE_SpeakWithThem}Speak with them"), CrText.T("{=CR_COMMON_NotNow}Not now"),
             GrantAudience,
             () => ModLog.Info($"[FIEF_AUDIENCE] {npc.Name}'s word was declined, no penalty, free refusal."));
       }

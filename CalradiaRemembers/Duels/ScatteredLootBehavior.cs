@@ -223,8 +223,7 @@ namespace CalradiaRemembers.Duels
          roster.AddToCounts(element.Value, 1);
 
          string itemName = element.Value.Item?.Name?.ToString() ?? "a piece of your gear";
-         MBInformationManager.AddQuickInformation(new TextObject(
-            $"Among the spoils you recover {itemName}, taken from you in captivity."));
+         MBInformationManager.AddQuickInformation(CrText.Of("{=CR_DUEL_SpoilsRecovered}Among the spoils you recover {ITEM}, taken from you in captivity.", ("ITEM", itemName)));
          ModLog.Info($"[LOOT] recovered '{piece.Item.ItemStringId}' from a defeated band; {_ledger.Items.Count} piece(s) still scattered.");
       }
 

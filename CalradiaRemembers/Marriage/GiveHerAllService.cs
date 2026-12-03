@@ -129,7 +129,16 @@ namespace CalradiaRemembers.Marriage
 
             string msg = $"{player.Name} has given {ruler.Name} {fiefs} fief(s), {(union.BringsARealm ? "a realm, " : "")}and all {(player.IsFemale ? "her" : "his")} gold, "
                          + $"and wed {(ruler.IsFemale ? "her" : "him")}. {house.Name} now serves {herRealm?.Name?.ToString() ?? ruler.Clan?.Name?.ToString()}.";
-            MBInformationManager.AddQuickInformation(new TextObject(msg));
+            // The archive keeps the English sentence; the screen gets the player's language.
+            var his = player.IsFemale ? CrText.T("{=CR_COMMON_Her}her") : CrText.T("{=CR_COMMON_His}his");
+            var her = ruler.IsFemale ? CrText.T("{=CR_COMMON_HerObject}her") : CrText.T("{=CR_COMMON_Him}him");
+            string realmName = herRealm?.Name?.ToString() ?? ruler.Clan?.Name?.ToString();
+            string shown = union.BringsARealm
+               ? CrText.T("{=CR_MARRIAGE_GaveAllRealm}{PLAYER} has given {RULER} {FIEFS} fief(s), a realm, and all {HIS} gold, and wed {HER}. {HOUSE} now serves {REALM}.",
+                  ("PLAYER", player.Name), ("RULER", ruler.Name), ("FIEFS", fiefs), ("HIS", his), ("HER", her), ("HOUSE", house.Name), ("REALM", realmName))
+               : CrText.T("{=CR_MARRIAGE_GaveAll}{PLAYER} has given {RULER} {FIEFS} fief(s), and all {HIS} gold, and wed {HER}. {HOUSE} now serves {REALM}.",
+                  ("PLAYER", player.Name), ("RULER", ruler.Name), ("FIEFS", fiefs), ("HIS", his), ("HER", her), ("HOUSE", house.Name), ("REALM", realmName));
+            MBInformationManager.AddQuickInformation(new TextObject(shown));
             StoryArchiveWriter.Notice(msg, ruler.StringId);
             Campaign.Current.TimeControlMode = CampaignTimeControlMode.Stop;
             ModLog.Info($"[LEAVE_HOUSE] gave all: {fiefs} fief(s), realm={union.BringsARealm}, wed {ruler.Name}; influence restored to {house.Influence:0}.");
@@ -190,7 +199,7 @@ namespace CalradiaRemembers.Marriage
                () => DeclareWarAction.ApplyByDefault(rival, herRealm));
             if (!door.Happened) continue;
 
-            MBInformationManager.AddQuickInformation(new TextObject($"{rival.Name} will not suffer the union of {ruler.Name}'s house: it declares war on {herRealm.Name}."));
+            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_MARRIAGE_RivalDeclaresWar}{RIVAL} will not suffer the union of {RULER}'s house: it declares war on {REALM}.", ("RIVAL", rival.Name), ("RULER", ruler.Name), ("REALM", herRealm.Name)));
          }
       }
    }

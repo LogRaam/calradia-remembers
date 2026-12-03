@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using CalradiaRemembers.Behaviors;
 using CalradiaRemembers.Chat;
+using CalradiaRemembers.Foundation;
 using CalradiaRemembers.Logic.Assemblies;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.GameMenus;
@@ -43,11 +44,11 @@ namespace CalradiaRemembers.Assemblies
         {
             foreach (string menu in new[] {"town", "castle"})
             {
-                starter.AddGameMenuOption(menu, "cr_assembly_summon", "Summon an assembly",
+                starter.AddGameMenuOption(menu, "cr_assembly_summon", "{=CR_ASSEMBLY_MenuSummon}Summon an assembly",
                     SummonCondition, SummonConsequence);
-                starter.AddGameMenuOption(menu, "cr_assembly_open", "Open the assembly",
+                starter.AddGameMenuOption(menu, "cr_assembly_open", "{=CR_ASSEMBLY_MenuOpen}Open the assembly",
                     OpenCondition, OpenConsequence);
-                starter.AddGameMenuOption(menu, "cr_assembly_status", "The gathering assembly",
+                starter.AddGameMenuOption(menu, "cr_assembly_status", "{=CR_ASSEMBLY_MenuStatus}The gathering assembly",
                     StatusCondition, StatusConsequence);
             }
         }
@@ -74,21 +75,21 @@ namespace CalradiaRemembers.Assemblies
 
             if (elements.Count == 0)
             {
-                MBInformationManager.AddQuickInformation(new TextObject("You know no one you could summon here yet."));
+                MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ASSEMBLY_NoOneToSummon}You know no one you could summon here yet."));
 
                 return;
             }
 
             MBInformationManager.ShowMultiSelectionInquiry(
                 new MultiSelectionInquiryData(
-                    titleText: "Summon an Assembly",
-                    descriptionText: $"Choose who to call to {host.Name} (they have {DeadlineDays} days to answer):",
+                    titleText: CrText.T("{=CR_ASSEMBLY_SummonTitle}Summon an Assembly"),
+                    descriptionText: CrText.T("{=CR_ASSEMBLY_SummonChoose}Choose who to call to {HOST} (they have {DAYS} days to answer):", ("HOST", host.Name), ("DAYS", DeadlineDays)),
                     inquiryElements: elements,
                     isExitShown: true,
                     minSelectableOptionCount: 1,
                     maxSelectableOptionCount: elements.Count,
-                    affirmativeText: "Send the summons",
-                    negativeText: "Cancel",
+                    affirmativeText: CrText.T("{=CR_ASSEMBLY_SendSummons}Send the summons"),
+                    negativeText: CrText.T("{=CR_COMMON_Cancel}Cancel"),
                     affirmativeAction: OnInviteesChosen,
                     negativeAction: null,
                     soundEventPath: "",
@@ -114,8 +115,8 @@ namespace CalradiaRemembers.Assemblies
             AssemblyConvener.Convene(host, Hero.MainHero, chosen, today, today + DeadlineDays);
 
             AssemblyProgress p = AssemblyBehavior.Instance.Progress();
-            MBInformationManager.AddQuickInformation(new TextObject(
-                $"Assembly summoned at {host.Name}: {p.Present} present, {p.InTransit} on the way, {p.Declined} declined."));
+            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ASSEMBLY_Summoned}Assembly summoned at {HOST}: {PRESENT} present, {TRANSIT} on the way, {DECLINED} declined.",
+                ("HOST", host.Name), ("PRESENT", p.Present), ("TRANSIT", p.InTransit), ("DECLINED", p.Declined)));
             RefreshMenu(host);
         }
 
@@ -149,7 +150,7 @@ namespace CalradiaRemembers.Assemblies
 
             AssemblyProgress p = b.Progress();
             var lines = new System.Text.StringBuilder();
-            lines.AppendLine($"{p.Present} present, {p.InTransit} on the way, {p.Declined} declined, {p.Awaiting} awaiting.");
+            lines.AppendLine(CrText.T("{=CR_ASSEMBLY_StatusCounts}{PRESENT} present, {TRANSIT} on the way, {DECLINED} declined, {AWAITING} awaiting.", ("PRESENT", p.Present), ("TRANSIT", p.InTransit), ("DECLINED", p.Declined), ("AWAITING", p.Awaiting)));
             foreach (AssemblyInviteeRecord inv in b.Pending.Invitees)
             {
                 Hero h = Hero.FindFirst(x => x.StringId == inv.HeroId);
@@ -157,10 +158,10 @@ namespace CalradiaRemembers.Assemblies
             }
 
             InformationManager.ShowInquiry(new InquiryData(
-                "The Assembly",
+                CrText.T("{=CR_ASSEMBLY_StatusTitle}The Assembly"),
                 lines.ToString().TrimEnd(),
                 true, true,
-                "Stand it down", "Keep waiting",
+                CrText.T("{=CR_ASSEMBLY_StandDown}Stand it down"), CrText.T("{=CR_ASSEMBLY_KeepWaiting}Keep waiting"),
                 () =>
                 {
                     Settlement host = Settlement.CurrentSettlement;
@@ -181,7 +182,7 @@ namespace CalradiaRemembers.Assemblies
             if (b?.HasActiveAssembly == true && b.Pending?.HostSettlementId == settlement.StringId)
             {
                 b.Cancel();
-                MBInformationManager.AddQuickInformation(new TextObject("You left, so the assembly is called off."));
+                MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ASSEMBLY_YouLeft}You left, so the assembly is called off."));
             }
         }
 

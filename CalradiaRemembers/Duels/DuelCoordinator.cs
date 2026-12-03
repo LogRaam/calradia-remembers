@@ -190,7 +190,7 @@ namespace CalradiaRemembers.Duels
                   if (Math.Min(_framesSinceMissionGone, _framesSinceChatClosed) < GiveUpWaitingForTheTownFrames) return;
 
                   ModLog.Error($"[DUEL] the town menu never came back ({_framesSinceMissionGone} frames); the duel with {_pendingOpponent?.Name} is dropped.");
-                  InformationManager.DisplayMessage(new InformationMessage($"The duel with {_pendingOpponent?.Name} could not be staged here."));
+                  InformationManager.DisplayMessage(new InformationMessage(CrText.T("{=CR_DUEL_CouldNotStage}The duel with {OPPONENT} could not be staged here.", ("OPPONENT", _pendingOpponent?.Name))));
                   _pendingOpponent = null;
                   _pendingTranscript = null;
 
@@ -229,7 +229,7 @@ namespace CalradiaRemembers.Duels
                if (!DuelStagingSupport.CanStage(venue))
                {
                   InformationManager.DisplayMessage(new InformationMessage(
-                     $"There is nowhere to hold a duel with {opponent?.Name} out here; it must wait until you are ashore."));
+                     CrText.T("{=CR_DUEL_NowhereToHold}There is nowhere to hold a duel with {OPPONENT} out here; it must wait until you are ashore.", ("OPPONENT", opponent?.Name))));
                   ModLog.Info($"[DUEL] armed venue {venue} cannot be staged; cleared.");
 
                   return;
@@ -259,17 +259,17 @@ namespace CalradiaRemembers.Duels
       {
          bool brawl = StagedKind == DuelKind.Brawl;
          InformationManager.ShowInquiry(new InquiryData(
-            brawl ? "Called Out" : "A Challenge",
+            brawl ? CrText.T("{=CR_DUEL_CalledOut}Called Out") : CrText.T("{=CR_DUEL_Challenge}A Challenge"),
             brawl
-               ? $"{opponent.Name} wants to settle this with fists. Do you step outside?"
-               : $"{opponent.Name} demands satisfaction of you: only steel will answer this. Do you take up the challenge?",
+               ? CrText.T("{=CR_DUEL_BrawlAsk}{OPPONENT} wants to settle this with fists. Do you step outside?", ("OPPONENT", opponent.Name))
+               : CrText.T("{=CR_DUEL_SteelAsk}{OPPONENT} demands satisfaction of you: only steel will answer this. Do you take up the challenge?", ("OPPONENT", opponent.Name)),
             true, true,
-            brawl ? "Raise your fists" : "Draw your sword", "Decline",
+            brawl ? CrText.T("{=CR_DUEL_RaiseFists}Raise your fists") : CrText.T("{=CR_DUEL_DrawSword}Draw your sword"), CrText.T("{=CR_COMMON_Decline}Decline"),
             () => LaunchDuel(opponent, reason, venue, courtedHero, witnessCount, transcript),
             () =>
             {
                DuelOutcomeApplier.Apply(reason, DuelResolution.PlayerForfeited, opponent, courtedHero, witnessCount, StagedKind);
-               InformationManager.DisplayMessage(new InformationMessage(brawl ? $"You would not trade blows with {opponent.Name}." : $"You would not draw on {opponent.Name}."));
+               InformationManager.DisplayMessage(new InformationMessage(brawl ? CrText.T("{=CR_DUEL_NoBlows}You would not trade blows with {OPPONENT}.", ("OPPONENT", opponent.Name)) : CrText.T("{=CR_DUEL_NoDraw}You would not draw on {OPPONENT}.", ("OPPONENT", opponent.Name))));
             }), true);
       }
 

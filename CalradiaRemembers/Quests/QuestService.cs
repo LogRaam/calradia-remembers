@@ -977,7 +977,7 @@ namespace CalradiaRemembers.Quests
          }
 
          TaleWorlds.Library.InformationManager.ShowInquiry(new TaleWorlds.Library.InquiryData(
-            QuestOfferText.Title(offer), QuestOfferText.Body(offer), true, true, "Accept", "Decline",
+            QuestOfferText.Title(offer), QuestOfferText.Body(offer), true, true, CrText.T("{=CR_COMMON_Accept}Accept"), CrText.T("{=CR_COMMON_Decline}Decline"),
             () => Answer(true), () => Answer(false)), true);
       }
 

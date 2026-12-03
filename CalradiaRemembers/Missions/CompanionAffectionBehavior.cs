@@ -161,13 +161,12 @@ namespace CalradiaRemembers.Missions
       {
          _lastAskedDay[h.StringId] = Today; // asked now: the cooldown starts whether the player hears them or not
 
-         var title = new TextObject($"{h.Name} asks for a private word");
-         var body = new TextObject(
-            $"{h.Name} seems to have something personal on their mind, and asks for a quiet moment alone with you.");
+         var title = CrText.Of("{=CR_MISSION_AsksPrivateWord}{NAME} asks for a private word", ("NAME", h.Name));
+         var body = CrText.Of("{=CR_MISSION_AffectionBody}{NAME} seems to have something personal on their mind, and asks for a quiet moment alone with you.", ("NAME", h.Name));
 
          // Neutral wording on purpose: the reveal belongs in the conversation, not the popup.
          // A companion is known: no "Who:" line, but the "Who is this?" button to their page (Lordfadooboo, 13/10/2026).
-         Interception.AudienceInquiry.Show(h, title.ToString(), body.ToString(), "Speak with them", "Not now",
+         Interception.AudienceInquiry.Show(h, title.ToString(), body.ToString(), CrText.T("{=CR_AUDIENCE_SpeakWithThem}Speak with them"), CrText.T("{=CR_COMMON_NotNow}Not now"),
             () => GrantAudience(h),
             () => ModLog.Info($"[AFFECTION] {h.Name}'s private word was deferred."), sayWho: false);
       }

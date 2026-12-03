@@ -124,7 +124,8 @@ namespace CalradiaRemembers.Quests
                store.Set(giver);
                string line = $"{credit.Delivered} of the {quest.RequiredItemCount} soldiers {giver.Name} asked for stand on the walls of {here}; {credit.StillOwed} still owed.";
                lines.Add(line);
-               InformationManager.DisplayMessage(new InformationMessage(line, Colors.Green));
+               InformationManager.DisplayMessage(new InformationMessage(CrText.T("{=CR_QUEST_GarrisonProgress}{DELIVERED} of the {REQUIRED} soldiers {GIVER} asked for stand on the walls of {PLACE}; {OWED} still owed.",
+               ("DELIVERED", credit.Delivered), ("REQUIRED", quest.RequiredItemCount), ("GIVER", giver.Name), ("PLACE", here), ("OWED", credit.StillOwed)), Colors.Green));
             }
          }
 

@@ -1400,13 +1400,13 @@ namespace CalradiaRemembers.Interception
          _cooldown[lord.StringId] = today;
 
          string line = trigger switch {
-            InterceptionTrigger.TerritorialPatrol => $"{lord.Name} rides out to challenge you for crossing their lands.",
-            InterceptionTrigger.Grudge => $"{lord.Name} rides toward you, a grievance weighing on their mind.",
-            InterceptionTrigger.AppreciationOwed => $"{lord.Name} rides toward you, wishing to speak of a kindness you showed them.",
-            InterceptionTrigger.NemesisBounty => $"{lord.Name} rides toward you, wishing to speak of a nemesis plaguing their region.",
-            InterceptionTrigger.WarDutySummons => $"{lord.Name}, your liege, rides toward you to hold you to the war you have sat out.",
-            InterceptionTrigger.StandingAim => $"{lord.Name} rides toward you, with a matter of their own to put to you.",
-            _ => $"{lord.Name} rides toward you, having heard of your recent deeds."
+            InterceptionTrigger.TerritorialPatrol => CrText.T("{=CR_INTERCEPT_RidesOutPatrol}{NAME} rides out to challenge you for crossing their lands.", ("NAME", lord.Name)),
+            InterceptionTrigger.Grudge => CrText.T("{=CR_INTERCEPT_RidesGrudge}{NAME} rides toward you, a grievance weighing on their mind.", ("NAME", lord.Name)),
+            InterceptionTrigger.AppreciationOwed => CrText.T("{=CR_INTERCEPT_RidesKindness}{NAME} rides toward you, wishing to speak of a kindness you showed them.", ("NAME", lord.Name)),
+            InterceptionTrigger.NemesisBounty => CrText.T("{=CR_INTERCEPT_RidesNemesis}{NAME} rides toward you, wishing to speak of a nemesis plaguing their region.", ("NAME", lord.Name)),
+            InterceptionTrigger.WarDutySummons => CrText.T("{=CR_INTERCEPT_RidesLiege}{NAME}, your liege, rides toward you to hold you to the war you have sat out.", ("NAME", lord.Name)),
+            InterceptionTrigger.StandingAim => CrText.T("{=CR_INTERCEPT_RidesOwnMatter}{NAME} rides toward you, with a matter of their own to put to you.", ("NAME", lord.Name)),
+            _ => CrText.T("{=CR_INTERCEPT_RidesDeeds}{NAME} rides toward you, having heard of your recent deeds.", ("NAME", lord.Name))
          };
          try { MBInformationManager.AddQuickInformation(new TextObject(line)); }
          catch
@@ -1508,14 +1508,14 @@ namespace CalradiaRemembers.Interception
       /// </summary>
       private void OfferEnemyMeeting(Hero pursuer, InterceptionTrigger trigger)
       {
-         string why = trigger == InterceptionTrigger.TerritorialPatrol
-            ? " for crossing their lands"
-            : "";
+         string demand = trigger == InterceptionTrigger.TerritorialPatrol
+            ? CrText.T("{=CR_INTERCEPT_EnemyDemandsTerritory}{NAME}, of a realm at war with yours, rides up and demands a word with you for crossing their lands.", ("NAME", pursuer.Name))
+            : CrText.T("{=CR_INTERCEPT_EnemyDemands}{NAME}, of a realm at war with yours, rides up and demands a word with you.", ("NAME", pursuer.Name));
          ModLog.Info($"[INTERCEPT] {pursuer.Name} reached the player; an enemy, so the word is offered first ({trigger}).");
 
-         AudienceInquiry.Show(pursuer, $"{pursuer.Name} bars your way",
-            $"{pursuer.Name}, of a realm at war with yours, rides up and demands a word with you{why}.",
-            "Speak with them", "Not now",
+         AudienceInquiry.Show(pursuer, CrText.T("{=CR_INTERCEPT_BarsYourWay}{NAME} bars your way", ("NAME", pursuer.Name)),
+            demand,
+            CrText.T("{=CR_AUDIENCE_SpeakWithThem}Speak with them"), CrText.T("{=CR_COMMON_NotNow}Not now"),
             () => MainThreadDispatcher.EnqueueForCampaign(() =>
             {
                // One frame later, as the fief audience does: opening the chat inside the inquiry's consequence left the
@@ -1753,11 +1753,11 @@ namespace CalradiaRemembers.Interception
 
          string line = reason switch
          {
-            AbandonReason.WentToSea     => $"{pursuer.Name} could not follow you out to sea, and turns back.",
-            AbandonReason.OtherBusiness => $"{pursuer.Name} was drawn into other business, and the meeting will not happen after all.",
-            AbandonReason.GaveUp        => $"{pursuer.Name} gives up trying to reach you, and turns back to their own affairs.",
-            AbandonReason.Siege         => $"{pursuer.Name} will not wait at the gates of a besieged town, and turns away.",
-            _                           => $"{pursuer.Name} cannot keep pace with you and loses your trail."
+            AbandonReason.WentToSea     => CrText.T("{=CR_INTERCEPT_AbandonSea}{NAME} could not follow you out to sea, and turns back.", ("NAME", pursuer.Name)),
+            AbandonReason.OtherBusiness => CrText.T("{=CR_INTERCEPT_AbandonBusiness}{NAME} was drawn into other business, and the meeting will not happen after all.", ("NAME", pursuer.Name)),
+            AbandonReason.GaveUp        => CrText.T("{=CR_INTERCEPT_AbandonGaveUp}{NAME} gives up trying to reach you, and turns back to their own affairs.", ("NAME", pursuer.Name)),
+            AbandonReason.Siege         => CrText.T("{=CR_INTERCEPT_AbandonSiege}{NAME} will not wait at the gates of a besieged town, and turns away.", ("NAME", pursuer.Name)),
+            _                           => CrText.T("{=CR_INTERCEPT_AbandonPace}{NAME} cannot keep pace with you and loses your trail.", ("NAME", pursuer.Name))
          };
 
          try { MBInformationManager.AddQuickInformation(new TextObject(line)); }

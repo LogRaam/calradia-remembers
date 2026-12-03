@@ -149,9 +149,9 @@ namespace CalradiaRemembers.Nemesis
                 if (behavior?.LlmServices is not {IsAvailable: true})
                 {
                     InformationManager.ShowInquiry(new InquiryData(
-                        "No response",
-                        "The LLM service is not available. Set your OpenRouter API key in the mod options first.",
-                        true, false, "OK", null, null, null), true);
+                        CrText.T("{=CR_NEMESIS_NoResponse}No response"),
+                        CrText.T("{=CR_NEMESIS_LlmUnavailable}The LLM service is not available. Set your OpenRouter API key in the mod options first."),
+                        true, false, CrText.T("{=CR_COMMON_Ok}OK"), null, null, null), true);
 
                     return;
                 }

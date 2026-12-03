@@ -199,7 +199,7 @@ namespace CalradiaRemembers.Assemblies
             try
             {
                 MBInformationManager.AddQuickInformation(
-                    new TaleWorlds.Localization.TextObject($"The non-aggression pact with {factionB?.Name?.ToString() ?? "your neighbor"} has run its course."));
+                    CrText.Of("{=CR_ASSEMBLY_PactLapsed}The non-aggression pact with {FACTION} has run its course.", ("FACTION", factionB?.Name?.ToString() ?? CrText.T("{=CR_ASSEMBLY_YourNeighbor}your neighbor"))));
             }
             catch (Exception ex) { ModLog.Error($"[PACT] lapse banner failed: {ex.GetType().Name}: {ex.Message}"); }
         }
@@ -274,7 +274,7 @@ namespace CalradiaRemembers.Assemblies
             try
             {
                 MBInformationManager.AddQuickInformation(
-                    new TaleWorlds.Localization.TextObject($"{attackerName} has broken the non-aggression pact and attacked {defenderName}."));
+                    CrText.Of("{=CR_ASSEMBLY_PactBroken}{ATTACKER} has broken the non-aggression pact and attacked {DEFENDER}.", ("ATTACKER", attackerName), ("DEFENDER", defenderName)));
             }
             catch (Exception ex) { ModLog.Error($"[PACT] breach banner failed: {ex.GetType().Name}: {ex.Message}"); }
 

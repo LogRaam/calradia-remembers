@@ -223,7 +223,7 @@ namespace CalradiaRemembers.Assemblies
                     try
                     {
                         MBInformationManager.AddQuickInformation(
-                            new TaleWorlds.Localization.TextObject($"{payer.Name} has defaulted on the tribute owed to you."));
+                            CrText.Of("{=CR_ASSEMBLY_TributeDefaulted}{PAYER} has defaulted on the tribute owed to you.", ("PAYER", payer.Name)));
                     }
                     catch (Exception ex) { ModLog.Error($"[TRIBUTE] default banner failed: {ex.GetType().Name}: {ex.Message}"); }
 

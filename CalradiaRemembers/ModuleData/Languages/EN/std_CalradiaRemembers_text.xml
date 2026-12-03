@@ -96,12 +96,71 @@
     <string id="CR_APIKEY_TestingProvider" text="Testing {PROVIDER} connection..." />
     <!-- APPRECIATION -->
     <string id="CR_APPRECIATION_WillRemember" text="{NAME} will remember your kindness." />
+    <!-- ARREST -->
+    <string id="CR_ARREST_Acquitted" text="The council acquits you. The charges are dropped, and you walk free." />
+    <string id="CR_ARREST_BrokeOut" text="You have broken out of the law's hold. From this day you are an outlaw, and there is a price on your head." />
+    <string id="CR_ARREST_BroughtInChains" text="You are brought in chains before {LIEGE}'s council." />
+    <string id="CR_ARREST_Convicted" text="The council finds you guilty. You are to serve {DAYS} days in the cells of {PRISON}." />
+    <string id="CR_ARREST_HandedOver" text="The price on your head is collected. You are handed over to {SOVEREIGN}, to be tried in {PRISON}." />
+    <string id="CR_ARREST_HuntersParty" text="Bounty hunters of {REALM}" />
+    <string id="CR_ARREST_HuntersSent" text="Word reaches you: {REALM} has sent bounty hunters after you." />
+    <string id="CR_ARREST_Refuse" text="Refuse" />
+    <string id="CR_ARREST_SentenceServed" text="Your sentence is served. The gaolers open the door, and you are free." />
+    <string id="CR_ARREST_SergeantsParty" text="Sergeants of {LIEGE}" />
+    <string id="CR_ARREST_Surrender" text="Surrender" />
+    <string id="CR_ARREST_TakenToPrison" text="The sergeants take you to {PRISON}, to answer before {LIEGE}." />
+    <string id="CR_ARREST_TheirHall" text="their hall" />
+    <string id="CR_ARREST_WarrantChoice" text="Surrender, and you will be taken to {LORD} for judgement. Refuse, and you will be named an outlaw, with a price on your head." />
+    <string id="CR_ARREST_WarrantIssued" text="Word reaches you: {LIEGE} has issued a warrant for your arrest, for {CHARGE}." />
+    <string id="CR_ARREST_WarrantOpening" text="Sergeants of {LORD} bar your road. Their captain unrolls a warrant: you are to answer before {LORD} for {CHARGES}." />
+    <string id="CR_ARREST_WarrantRefused" text="You refuse the warrant. From this day you are an outlaw, and there is a price on your head." />
+    <string id="CR_ARREST_WarrantTitle" text="In {LORD}'s name" />
+    <string id="CR_ARREST_YourLiege" text="your liege" />
+    <!-- ASSEMBLY -->
+    <string id="CR_ASSEMBLY_CalledOff" text="The assembly is called off: {REASON}." />
+    <string id="CR_ASSEMBLY_CouncilRecovered" text="The council's decisions, left unsettled when you saved, have now been carried out." />
+    <string id="CR_ASSEMBLY_HostBesieged" text="the host has fallen under siege" />
+    <string id="CR_ASSEMBLY_HostEnemyHeld" text="the host is now in enemy hands" />
+    <string id="CR_ASSEMBLY_HostGone" text="the host settlement is no more" />
+    <string id="CR_ASSEMBLY_HostUnsafe" text="the host is no longer safe" />
+    <string id="CR_ASSEMBLY_HostageBreach" text="{HOSTAGE}'s house broke faith; the hostage given to you is now your prisoner." />
+    <string id="CR_ASSEMBLY_KeepWaiting" text="Keep waiting" />
+    <string id="CR_ASSEMBLY_MenuOpen" text="Open the assembly" />
+    <string id="CR_ASSEMBLY_MenuStatus" text="The gathering assembly" />
+    <string id="CR_ASSEMBLY_MenuSummon" text="Summon an assembly" />
+    <string id="CR_ASSEMBLY_NoOneToSummon" text="You know no one you could summon here yet." />
+    <string id="CR_ASSEMBLY_PactBroken" text="{ATTACKER} has broken the non-aggression pact and attacked {DEFENDER}." />
+    <string id="CR_ASSEMBLY_PactLapsed" text="The non-aggression pact with {FACTION} has run its course." />
+    <string id="CR_ASSEMBLY_SendSummons" text="Send the summons" />
+    <string id="CR_ASSEMBLY_StandDown" text="Stand it down" />
+    <string id="CR_ASSEMBLY_StatusCounts" text="{PRESENT} present, {TRANSIT} on the way, {DECLINED} declined, {AWAITING} awaiting." />
+    <string id="CR_ASSEMBLY_StatusTitle" text="The Assembly" />
+    <string id="CR_ASSEMBLY_StipendEndsRefund" text="The stipend for {NAME} ends: {REFUND} denars of unspent escrow return to your coffers." />
+    <string id="CR_ASSEMBLY_StipendRanItsCourse" text="The stipend for {NAME} has run its course." />
+    <string id="CR_ASSEMBLY_StipendedCompanion" text="your stipended companion" />
+    <string id="CR_ASSEMBLY_SummonChoose" text="Choose who to call to {HOST} (they have {DAYS} days to answer):" />
+    <string id="CR_ASSEMBLY_SummonTitle" text="Summon an Assembly" />
+    <string id="CR_ASSEMBLY_Summoned" text="Assembly summoned at {HOST}: {PRESENT} present, {TRANSIT} on the way, {DECLINED} declined." />
+    <string id="CR_ASSEMBLY_TributeDefaulted" text="{PAYER} has defaulted on the tribute owed to you." />
+    <string id="CR_ASSEMBLY_TroopsDelivered" text="{DONOR}'s delegation has reached you with {COUNT} soldiers." />
+    <string id="CR_ASSEMBLY_YouLeft" text="You left, so the assembly is called off." />
+    <string id="CR_ASSEMBLY_YourNeighbor" text="your neighbor" />
+    <!-- AUDIENCE -->
+    <string id="CR_AUDIENCE_SpeakWithThem" text="Speak with them" />
     <!-- BRIEFING -->
     <string id="CR_BRIEFING_PickerAccept" text="Speak With Them" />
     <string id="CR_BRIEFING_PickerNeverMind" text="Never Mind" />
     <string id="CR_BRIEFING_PickerText" text="Whom would you draw aside for a private word before this meeting continues?" />
     <string id="CR_BRIEFING_PickerTitle" text="Speak With Your Own People" />
     <!-- COMMON -->
+    <string id="CR_COMMON_Accept" text="Accept" />
+    <string id="CR_COMMON_Cancel" text="Cancel" />
+    <string id="CR_COMMON_Decline" text="Decline" />
+    <string id="CR_COMMON_Her" text="her" />
+    <string id="CR_COMMON_HerObject" text="her" />
+    <string id="CR_COMMON_Him" text="him" />
+    <string id="CR_COMMON_His" text="his" />
+    <string id="CR_COMMON_NotNow" text="Not now" />
     <string id="CR_COMMON_Ok" text="OK" />
     <!-- COMMONERS -->
     <string id="CR_COMMONERS_AskNews" text="What's the news here?" />
@@ -109,6 +168,24 @@
     <!-- DIALOGUE -->
     <string id="CR_DIALOGUE_CouldNotOpen" text="Calradia Remembers could not open this conversation. Type 'cr.reset' in the console, then try again. See CalradiaRemembers.log." />
     <string id="CR_DIALOGUE_DeliverLetter" text="I bear a message for you, carried on another's behalf." />
+    <!-- DUEL -->
+    <string id="CR_DUEL_BrawlAsk" text="{OPPONENT} wants to settle this with fists. Do you step outside?" />
+    <string id="CR_DUEL_CalledOut" text="Called Out" />
+    <string id="CR_DUEL_Challenge" text="A Challenge" />
+    <string id="CR_DUEL_CouldNotStage" text="The duel with {OPPONENT} could not be staged here." />
+    <string id="CR_DUEL_DrawSword" text="Draw your sword" />
+    <string id="CR_DUEL_EscapeBeatThem" text="You beat your captors down and fought free, keeping your equipment and mount." />
+    <string id="CR_DUEL_EscapeFree" text="You broke free of your captors." />
+    <string id="CR_DUEL_EscapeGearHeld" text="You broke free of your captors. Your equipment and mount are lost, held by {CAPTOR}." />
+    <string id="CR_DUEL_EscapeOverpowered" text="You were overpowered and remain a prisoner." />
+    <string id="CR_DUEL_EscapeScattered" text="You broke free of your captors, but your gear and mount are scattered among the region's bandits. Hunt down their bands to win it back, piece by piece." />
+    <string id="CR_DUEL_GearRecovered" text="You recover {COUNT} item(s) {HOLDER} had taken from you." />
+    <string id="CR_DUEL_NoBlows" text="You would not trade blows with {OPPONENT}." />
+    <string id="CR_DUEL_NoDraw" text="You would not draw on {OPPONENT}." />
+    <string id="CR_DUEL_NowhereToHold" text="There is nowhere to hold a duel with {OPPONENT} out here; it must wait until you are ashore." />
+    <string id="CR_DUEL_RaiseFists" text="Raise your fists" />
+    <string id="CR_DUEL_SpoilsRecovered" text="Among the spoils you recover {ITEM}, taken from you in captivity." />
+    <string id="CR_DUEL_SteelAsk" text="{OPPONENT} demands satisfaction of you: only steel will answer this. Do you take up the challenge?" />
     <!-- ESCORT -->
     <string id="CR_ESCORT_ArmyJoinsYou" text="{NAME} joins your army. The target: {TARGET}." />
     <string id="CR_ESCORT_ArmyNotRaised" text="The army with {NAME} could not be raised." />
@@ -117,6 +194,43 @@
     <string id="CR_GRUDGE_KinBloodGrudge" text="{NAME}'s kin now hold a blood grudge against you." />
     <!-- HELPPLEA -->
     <string id="CR_HELPPLEA_WillRemember" text="{NAME} will remember that you answered." />
+    <!-- INTERCEPT -->
+    <string id="CR_INTERCEPT_AbandonBusiness" text="{NAME} was drawn into other business, and the meeting will not happen after all." />
+    <string id="CR_INTERCEPT_AbandonGaveUp" text="{NAME} gives up trying to reach you, and turns back to their own affairs." />
+    <string id="CR_INTERCEPT_AbandonPace" text="{NAME} cannot keep pace with you and loses your trail." />
+    <string id="CR_INTERCEPT_AbandonSea" text="{NAME} could not follow you out to sea, and turns back." />
+    <string id="CR_INTERCEPT_AbandonSiege" text="{NAME} will not wait at the gates of a besieged town, and turns away." />
+    <string id="CR_INTERCEPT_AsksForWord" text="{NAME} asks for a word" />
+    <string id="CR_INTERCEPT_BarsYourWay" text="{NAME} bars your way" />
+    <string id="CR_INTERCEPT_CatchesYourEye" text="{NAME}, standing here, catches your eye and seems to want a private word with you.{ABOUT}" />
+    <string id="CR_INTERCEPT_EnemyDemands" text="{NAME}, of a realm at war with yours, rides up and demands a word with you." />
+    <string id="CR_INTERCEPT_EnemyDemandsTerritory" text="{NAME}, of a realm at war with yours, rides up and demands a word with you for crossing their lands." />
+    <string id="CR_INTERCEPT_LiegeIsHere" text="{NAME}, your liege, is here and has you called before them over the war you have sat out." />
+    <string id="CR_INTERCEPT_RidesDeeds" text="{NAME} rides toward you, having heard of your recent deeds." />
+    <string id="CR_INTERCEPT_RidesGrudge" text="{NAME} rides toward you, a grievance weighing on their mind." />
+    <string id="CR_INTERCEPT_RidesKindness" text="{NAME} rides toward you, wishing to speak of a kindness you showed them." />
+    <string id="CR_INTERCEPT_RidesLiege" text="{NAME}, your liege, rides toward you to hold you to the war you have sat out." />
+    <string id="CR_INTERCEPT_RidesNemesis" text="{NAME} rides toward you, wishing to speak of a nemesis plaguing their region." />
+    <string id="CR_INTERCEPT_RidesOutPatrol" text="{NAME} rides out to challenge you for crossing their lands." />
+    <string id="CR_INTERCEPT_RidesOwnMatter" text="{NAME} rides toward you, with a matter of their own to put to you." />
+    <string id="CR_INTERCEPT_SummonsYou" text="{NAME} summons you" />
+    <!-- ITEM -->
+    <string id="CR_ITEM_ChooseGift" text="Choose gold, or one or more goods from your party to give (you choose how many of each next):" />
+    <string id="CR_ITEM_Give" text="Give" />
+    <string id="CR_ITEM_GoldOnItsOwn" text="Gold is given on its own: offer it once these goods are handed over." />
+    <string id="CR_ITEM_GoldOption" text="Gold (you carry {GOLD} denars)" />
+    <string id="CR_ITEM_GoodsLine" text="{GOODS}{COUNT}: {VALUE} denars" />
+    <string id="CR_ITEM_HandOver" text="Hand Over" />
+    <string id="CR_ITEM_HandOverAtLeast" text="Hand over at least {COUNT} {LABEL}:" />
+    <string id="CR_ITEM_HandOverSupplies" text="Hand Over Supplies" />
+    <string id="CR_ITEM_HowMany" text="How Many?" />
+    <string id="CR_ITEM_HowManyAsk" text="How many {NAME} do you give? (You carry {HELD}.)" />
+    <string id="CR_ITEM_NoGoodsToOffer" text="Your party carries no goods to offer." />
+    <string id="CR_ITEM_NoItemsToOffer" text="Your party carries no items available to offer." />
+    <string id="CR_ITEM_NoSupplies" text="Your party carries no {LABEL} to hand over." />
+    <string id="CR_ITEM_Offer" text="Offer" />
+    <string id="CR_ITEM_OfferGoodsWorth" text="Offer goods worth at least {VALUE} denars (whole stacks):" />
+    <string id="CR_ITEM_PayInGoods" text="Pay in Goods" />
     <!-- LEAVEHOUSE -->
     <string id="CR_LEAVEHOUSE_NotYet" text="Not yet" />
     <string id="CR_LEAVEHOUSE_PickerBody" text="{DESCRIPTIONS}&#10;&#10;This cannot be undone." />
@@ -130,14 +244,104 @@
     <string id="CR_MAP_LettersWaitUrgent" text="{COUNT} letters wait. One looks urgent." />
     <string id="CR_MAP_OneLetterWaits" text="A letter waits." />
     <string id="CR_MAP_OneLetterWaitsUrgent" text="A letter waits. One looks urgent." />
+    <!-- MARRIAGE -->
+    <string id="CR_MARRIAGE_AsideResent" text="Yet {KIN} still resent it." />
+    <string id="CR_MARRIAGE_AsideWellWishers" text="Though {KIN} quietly wish you well." />
+    <string id="CR_MARRIAGE_Blessed" text="With their blessing, {CLAN} embraces your union with {SPOUSE}.{ASIDE}" />
+    <string id="CR_MARRIAGE_Ended" text="{NAME}'s marriage to {SPOUSE} has ended." />
+    <string id="CR_MARRIAGE_GaveAll" text="{PLAYER} has given {RULER} {FIEFS} fief(s), and all {HIS} gold, and wed {HER}. {HOUSE} now serves {REALM}." />
+    <string id="CR_MARRIAGE_GaveAllRealm" text="{PLAYER} has given {RULER} {FIEFS} fief(s), a realm, and all {HIS} gold, and wed {HER}. {HOUSE} now serves {REALM}." />
+    <string id="CR_MARRIAGE_LeftHouse" text="{OLD} has left {HIS} house to wed {RULER}. {HEIR} now leads it, and you play on as {HEIR}." />
+    <string id="CR_MARRIAGE_ManyKin" text="{COUNT} kin" />
+    <string id="CR_MARRIAGE_OneKinsman" text="1 kinsman" />
+    <string id="CR_MARRIAGE_RivalDeclaresWar" text="{RIVAL} will not suffer the union of {RULER}'s house: it declares war on {REALM}." />
+    <string id="CR_MARRIAGE_Unblessed" text="You wed {SPOUSE} without {CLAN}'s blessing, and the family is affronted.{ASIDE}" />
+    <!-- MISSION -->
+    <string id="CR_MISSION_AbandonedErrand" text="{NAME} has abandoned the errand and rejoined you, as your letter ordered." />
+    <string id="CR_MISSION_AffectionBody" text="{NAME} seems to have something personal on their mind, and asks for a quiet moment alone with you." />
+    <string id="CR_MISSION_AsksForWord" text="{NAME} asks for a word" />
+    <string id="CR_MISSION_AsksPrivateWord" text="{NAME} asks for a private word" />
+    <string id="CR_MISSION_Chafes" text="{NAME} chafes at being marched back to war after you granted them their rest." />
+    <string id="CR_MISSION_CompanionsWed" text="{A} and {B} have wed, your clan grows." />
+    <string id="CR_MISSION_Defeat" text="defeat" />
+    <string id="CR_MISSION_Defeats" text="defeats" />
+    <string id="CR_MISSION_HeardOut" text="You hear {NAME} out. They seem reassured, for now." />
+    <string id="CR_MISSION_LaysDownSword" text="{NAME} lays down the sword to tend their own. They remain of your clan, but you will not march them to war again." />
+    <string id="CR_MISSION_LeftService" text="{NAME} has left your service: their farewell letter has arrived." />
+    <string id="CR_MISSION_LetUsSpeak" text="Let us speak of it…" />
+    <string id="CR_MISSION_NoLongerOfClan" text="{NAME} is no longer of your clan and does not rejoin you; the errand is closed." />
+    <string id="CR_MISSION_NoTimeForHim" text="You have no time for {NAME}. They turn away, the weariness of war still on them, and the slight of being unheard now with it." />
+    <string id="CR_MISSION_NoTimeForThis" text="I've no time for this." />
+    <string id="CR_MISSION_PatienceSpent" text="{NAME}'s patience is spent. The retirement you granted them means nothing now." />
+    <string id="CR_MISSION_PatrolAfterBattles" text="after {WON} {VICTORIES} and {LOST} {DEFEATS}" />
+    <string id="CR_MISSION_PatrolBack" text="{NAME} is back from {PLACE} with {MEN} men, {RECORD}." />
+    <string id="CR_MISSION_PatrolCalledOff" text="The patrol is called off; {NAME} stays with you." />
+    <string id="CR_MISSION_PatrolCannotTalk" text="You choose the patrol's men; talk once they are chosen." />
+    <string id="CR_MISSION_PatrolCaptured" text="{NAME} was taken prisoner by {CAPTOR} near {PLACE}; the patrol is broken." />
+    <string id="CR_MISSION_PatrolFell" text="{NAME} fell while patrolling around {PLACE}; the patrol is no more." />
+    <string id="CR_MISSION_PatrolGone" text="{NAME}'s patrol around {PLACE} is no more." />
+    <string id="CR_MISSION_PatrolLapses" text="The patrol order lapses: {REASON}" />
+    <string id="CR_MISSION_PatrolLeadLimit" text="{NAME} can lead at most {LIMIT} men." />
+    <string id="CR_MISSION_PatrolLeads" text="{NAME} leads the patrol." />
+    <string id="CR_MISSION_PatrolRecallLetter" text="{NAME} has your letter and leaves {PLACE} to bring the men back to you." />
+    <string id="CR_MISSION_PatrolRidesOut" text="{NAME} rides out to patrol around {TARGET} with {MEN} men." />
+    <string id="CR_MISSION_PatrolRidesOutWith" text="{NAME} rides out to patrol around {TARGET} with {MEN} men, with {OTHERS}." />
+    <string id="CR_MISSION_PatrolScatteredBack" text="{NAME}'s patrol around {PLACE} was scattered; {NAME} has made their way back to you." />
+    <string id="CR_MISSION_PatrolTitle" text="{NAME}'s patrol of {TARGET}" />
+    <string id="CR_MISSION_PatrolWithoutFight" text="without a fight" />
+    <string id="CR_MISSION_RetiredHonorably" text="{NAME} has laid down the sword and retired from your service, honorably. May the roads treat them kindly." />
+    <string id="CR_MISSION_ReturnedFrom" text="{NAME} has returned from {TOWN}: have a word with them." />
+    <string id="CR_MISSION_TheEnemy" text="the enemy" />
+    <string id="CR_MISSION_TheirErrand" text="their errand" />
+    <string id="CR_MISSION_TopicBody" text="{NAME} seems to have something on their mind, and asks for a quiet moment alone with you." />
+    <string id="CR_MISSION_UnhappyBody" text="{NAME} is unhappy in your service and asks to speak with you privately, hoping to be heard before they decide to leave." />
+    <string id="CR_MISSION_Victories" text="victories" />
+    <string id="CR_MISSION_Victory" text="victory" />
+    <string id="CR_MISSION_WearyLanded" text="{NAME} has grown war-weary after long years at your side. They ask for a private word, to speak of stepping back from the field to see to their own holdings, while remaining of your clan." />
+    <string id="CR_MISSION_WearyLandless" text="{NAME} has grown war-weary after long years at your side. They ask for a private word, to speak of laying down the sword and retiring from your service." />
+    <!-- NEMESIS -->
+    <string id="CR_NEMESIS_BountyAccepted" text="Bounty accepted" />
+    <string id="CR_NEMESIS_BountyFrom" text="A bounty from {LORD}" />
+    <string id="CR_NEMESIS_BountyOffer" text="{NEMESIS} preys on these lands still, and I have had my fill of it. Bring me his chains, or his head, and I shall pay you {GOLD} denars for it." />
+    <string id="CR_NEMESIS_BountySet" text="{LORD} has set a bounty on {NEMESIS}: {GOLD} denars for his capture or death." />
+    <string id="CR_NEMESIS_HuntHim" text="I will hunt him down." />
+    <string id="CR_NEMESIS_LeadsBand" text="{NAME} leads this band. Your hunt has found him." />
+    <string id="CR_NEMESIS_LlmUnavailable" text="The LLM service is not available. Set your OpenRouter API key in the mod options first." />
+    <string id="CR_NEMESIS_NoResponse" text="No response" />
+    <string id="CR_NEMESIS_NotThisDay" text="Not this day." />
+    <string id="CR_NEMESIS_UnfinishedTask" text="{LORD} already has an unfinished task for you." />
     <!-- OPENLOVER -->
     <string id="CR_OPENLOVER_GrownClose" text="Word reaches you that {NAME} has grown close to {LOVER}, as is her right under your open terms." />
     <string id="CR_OPENLOVER_UnfaithfulSecretLover" text="Word reaches you that {NAME} has been unfaithful, taking {LOVER} as a secret lover." />
+    <!-- QUEST -->
+    <string id="CR_QUEST_AskedForHelp" text="{GIVER} has asked for your help: {STORY}" />
+    <string id="CR_QUEST_DeedDone" text="Done: {EVIDENCE}, return to {GIVER} to collect your reward." />
+    <string id="CR_QUEST_GarrisonProgress" text="{DELIVERED} of the {REQUIRED} soldiers {GIVER} asked for stand on the walls of {PLACE}; {OWED} still owed." />
+    <string id="CR_QUEST_GoOn" text="Go on" />
+    <string id="CR_QUEST_LairDirection" text="The lair lies to the {DIRECTION}." />
+    <string id="CR_QUEST_ReceiveItem" text="You receive {ITEM}." />
+    <string id="CR_QUEST_ReceiveItems" text="You receive {ITEM} x{COUNT}." />
+    <string id="CR_QUEST_TakeItOn" text="Take it on" />
+    <string id="CR_QUEST_WillYouTakeItOn" text="Will you take it on?" />
     <!-- SAVE -->
     <string id="CR_SAVE_RepairedThisSave" text="Calradia Remembers repaired this save: {COUNT} data block(s) too large for the game to load were left empty (likely CR's relation ledger or memories). Save now to keep this campaign loadable." />
     <string id="CR_SAVE_StoreTooLarge" text="Calradia Remembers: the store '{KEY}' grew too large to save safely and was left out of this save. Please report it with your log." />
     <!-- SCHEME -->
     <string id="CR_SCHEME_AbettorBacklash" text="Word spreads that you had a hand in the plot against {NAME}." />
+    <!-- STANCE -->
+    <string id="CR_STANCE_BladesTitle" text="Blades in the dark" />
+    <string id="CR_STANCE_BreakAndRun" text="You break and run, and lose them in the crowded streets, this time." />
+    <string id="CR_STANCE_CaptorsRelease" text="Your captors fall to muttering among themselves. Then, with no word of why, they cut your bonds and wave you off the road: go, they growl, before they think better of it." />
+    <string id="CR_STANCE_CartAlone" text="You come to, bound and disarmed in the back of a cart. The cutthroats are carrying you off to whoever paid them." />
+    <string id="CR_STANCE_CartWithCompanions" text="You come to, bound and disarmed in the back of a cart, your companions taken with you. The cutthroats are carrying you all off to whoever paid them." />
+    <string id="CR_STANCE_DrawWeapon" text="Draw your weapon" />
+    <string id="CR_STANCE_FendOff" text="You fend off the attackers, and they flee into the night." />
+    <string id="CR_STANCE_GateAmbush" text="Hooded figures peel from the shadows as you near the gate, steel already drawn. This is no robbery: they have come for your life, and there is no slipping past them." />
+    <string id="CR_STANCE_GateFight" text="Draw your weapon and meet them" />
+    <string id="CR_STANCE_PaymasterReceives" text="{NAME} receives you. You are a captive now, at their mercy." />
+    <string id="CR_STANCE_RescueRides" text="Word reaches you, bound in the cart: {NAME} has gathered your people and rides hard to cut you free." />
+    <string id="CR_STANCE_SlipAway" text="Try to slip away" />
+    <string id="CR_STANCE_TownAmbush" text="As you make your way through the streets, hooded figures peel from the shadows, steel drawn. This is no robbery: they have come for your life." />
     <!-- VIOLENCE -->
     <string id="CR_VIOLENCE_Kill" text="Kill" />
     <string id="CR_VIOLENCE_StayHand" text="Stay your hand" />

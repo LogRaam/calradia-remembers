@@ -16,7 +16,7 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 `AddDialogLine`, `AddGameMenu`, `AddGameMenuOption`, `AddPlayerLine`, `AddQuickInformation`, `AddWaitGameMenu`, `AppendNarration`, `AppendOocMessage`, `AppendSystemMessage`, `AppendSystemNotice`, `Notify`, `ShowAcknowledgement`, `ShowComingSoon`, `ShowResult`; constructors of
 `InformationMessage`, `InquiryData`, `InquiryElement`, `MultiSelectionInquiryData`, `TextInquiryData`, `TextObject`.
 
-**459 raw texts** in 17 places; **132 texts tagged** so far.
+**279 raw texts** in 8 places; **325 texts tagged** so far.
 
 ## (prefabs) (90)
 
@@ -110,55 +110,6 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `CalradiaRemembersCouncil.TextWidget`: Trauma
 - `CalradiaRemembersCouncil.TextWidget`: What you have learned
 - `CalradiaRemembersPortraitSpike.TextWidget`: Runtime Portrait Spike
-
-## CalradiaRemembers.Arrests (20)
-
-- `ArrestBehavior.ApplyVerdict`: The council acquits you. The charges are dropped, and you walk free.
-- `ArrestBehavior.ApplyVerdict`: The council finds you guilty. You are to serve {days} days in the cells of {prison?.Name?.ToString() ?? "your liege"}.
-- `ArrestBehavior.ApplyVerdict`: your liege
-- `ArrestBehavior.Charge`: Word reaches you: {liege.Name} has issued a warrant for your arrest, for {what}.
-- `ArrestBehavior.HandOverToSovereign`: The price on your head is collected. You are handed over to {sovereign.Name}, to be tried in {prison?.Name?.ToString() ?? "their hall"}.
-- `ArrestBehavior.HandOverToSovereign`: their hall
-- `ArrestBehavior.ReadTheWarrant`: In {lord}'s name
-- `ArrestBehavior.ReadTheWarrant`: Refuse
-- `ArrestBehavior.ReadTheWarrant`: Sergeants of {lord} bar your road. Their captain unrolls a warrant: you are to answer before {lord} for {charges}.
-- `ArrestBehavior.ReadTheWarrant`: Surrender
-- `ArrestBehavior.ReadTheWarrant`: Surrender, and you will be taken to {lord} for judgement. Refuse, and you will be named an outlaw, with a price on your head.
-- `ArrestBehavior.Refuse`: You refuse the warrant. From this day you are an outlaw, and there is a price on your head.
-- `ArrestBehavior.SendHunters`: Word reaches you: {realm.Name} has sent bounty hunters after you.
-- `ArrestBehavior.SpawnHunters`: Bounty hunters of {realm.Name}
-- `ArrestBehavior.SpawnSergeants`: Sergeants of {liege.Name}
-- `ArrestBehavior.TakeToPrison`: The sergeants take you to {prison.Name}, to answer before {liege.Name}.
-- `ArrestBehavior.TickHeld`: You are brought in chains before {Liege()?.Name?.ToString() ?? "your liege"}'s council.
-- `ArrestBehavior.TickHeld`: You have broken out of the law's hold. From this day you are an outlaw, and there is a price on your head.
-- `ArrestBehavior.TickHeld`: Your sentence is served. The gaolers open the door, and you are free.
-- `ArrestBehavior.TickHeld`: your liege
-
-## CalradiaRemembers.Assemblies (23)
-
-- `AssemblyBehavior.RevalidateNow`: The assembly is called off: {HostReason(hostVerdict)}.
-- `AssemblyMenuBehavior.OnInviteesChosen`: Assembly summoned at {host.Name}: {p.Present} present, {p.InTransit} on the way, {p.Declined} declined.
-- `AssemblyMenuBehavior.OnSessionLaunched`: Open the assembly
-- `AssemblyMenuBehavior.OnSessionLaunched`: Summon an assembly
-- `AssemblyMenuBehavior.OnSessionLaunched`: The gathering assembly
-- `AssemblyMenuBehavior.OnSettlementLeft`: You left, so the assembly is called off.
-- `AssemblyMenuBehavior.StatusConsequence`: Keep waiting
-- `AssemblyMenuBehavior.StatusConsequence`: Stand it down
-- `AssemblyMenuBehavior.StatusConsequence`: The Assembly
-- `AssemblyMenuBehavior.SummonConsequence`: Cancel
-- `AssemblyMenuBehavior.SummonConsequence`: Choose who to call to {host.Name} (they have {DeadlineDays} days to answer):
-- `AssemblyMenuBehavior.SummonConsequence`: Send the summons
-- `AssemblyMenuBehavior.SummonConsequence`: Summon an Assembly
-- `AssemblyMenuBehavior.SummonConsequence`: You know no one you could summon here yet.
-- `CouncilHostageBehavior.ExecuteBreach`: {hostage.Name}'s house broke faith; the hostage given to you is now your prisoner.
-- `CouncilPactBehavior.Advance`: The non-aggression pact with {factionB?.Name?.ToString() ?? "your neighbor"} has run its course.
-- `CouncilPactBehavior.Advance`: your neighbor
-- `CouncilPactBehavior.CheckBreach`: {attackerName} has broken the non-aggression pact and attacked {defenderName}.
-- `CouncilSessionBehavior.OnSessionLaunched`: The council's decisions, left unsettled when you saved, have now been carried out.
-- `CouncilStipendBehavior.Advance`: The stipend for {name} ends: {refund} denars of unspent escrow return to your coffers.
-- `CouncilStipendBehavior.Advance`: The stipend for {payee.Name} has run its course.
-- `CouncilTributeBehavior.Advance`: {payer.Name} has defaulted on the tribute owed to you.
-- `CouncilTroopDeliveryBehavior.DeliverAndDisband`: {donorName}'s delegation has reached you with {carried.Total} soldiers.
 
 ## CalradiaRemembers.Chat (125)
 
@@ -288,28 +239,6 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `OfferController.ShowGivingInfo`: Back to the purse
 - `OfferController.ShowGivingInfo`: Close
 
-## CalradiaRemembers.Duels (19)
-
-- `CaptiveEscapeCoordinator.ApplyOutcome`: Hunt down their bands to win it back, piece by piece.
-- `CaptiveEscapeCoordinator.ApplyOutcome`: You beat your captors down and fought free, keeping your equipment and mount.
-- `CaptiveEscapeCoordinator.ApplyOutcome`: You broke free of your captors, but your gear and mount are scattered among the region's bandits.
-- `CaptiveEscapeCoordinator.ApplyOutcome`: You broke free of your captors.
-- `CaptiveEscapeCoordinator.ApplyOutcome`: You broke free of your captors. Your equipment and mount are lost, held by {captorHero.Name}.
-- `CaptiveEscapeCoordinator.ApplyOutcome`: You were overpowered and remain a prisoner.
-- `CaptiveGearBehavior.RecoverAndGrantToPlayer`: You recover {granted} item(s) {holder.Name} had taken from you.
-- `DuelCoordinator.AskPlayerToAnswer`: A Challenge
-- `DuelCoordinator.AskPlayerToAnswer`: Called Out
-- `DuelCoordinator.AskPlayerToAnswer`: Decline
-- `DuelCoordinator.AskPlayerToAnswer`: Draw your sword
-- `DuelCoordinator.AskPlayerToAnswer`: Raise your fists
-- `DuelCoordinator.AskPlayerToAnswer`: You would not draw on {opponent.Name}.
-- `DuelCoordinator.AskPlayerToAnswer`: You would not trade blows with {opponent.Name}.
-- `DuelCoordinator.AskPlayerToAnswer`: {opponent.Name} demands satisfaction of you: only steel will answer this. Do you take up the challenge?
-- `DuelCoordinator.AskPlayerToAnswer`: {opponent.Name} wants to settle this with fists. Do you step outside?
-- `DuelCoordinator.OnTick`: The duel with {_pendingOpponent?.Name} could not be staged here.
-- `DuelCoordinator.OnTick`: There is nowhere to hold a duel with {opponent?.Name} out here; it must wait until you are ashore.
-- `ScatteredLootBehavior.GrantAndRemove`: Among the spoils you recover {itemName}, taken from you in captivity.
-
 ## CalradiaRemembers.Foundation (3)
 
 - `ModLog.Compat`: [{Tag}] compatibility notice: {message}
@@ -319,50 +248,6 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 ## CalradiaRemembers.GameState (1)
 
 - `PregnancyService.GetOrCreateUnknownFather`: Unknown
-
-## CalradiaRemembers.Interception (16)
-
-- `FiefAudienceBehavior.RequestAudience`: {npc.Name} asks for a word
-- `FiefAudienceBehavior.RequestAudience`: {npc.Name} summons you
-- `FiefAudienceBehavior.RequestAudience`: {npc.Name}, standing here, catches your eye and seems to want a private word with you.{about}
-- `FiefAudienceBehavior.RequestAudience`: {npc.Name}, your liege, is here and has you called before them over the war you have sat out.
-- `InterceptionBehavior.BeginPursuit`: {lord.Name} rides out to challenge you for crossing their lands.
-- `InterceptionBehavior.BeginPursuit`: {lord.Name} rides toward you, a grievance weighing on their mind.
-- `InterceptionBehavior.BeginPursuit`: {lord.Name} rides toward you, having heard of your recent deeds.
-- `InterceptionBehavior.BeginPursuit`: {lord.Name} rides toward you, wishing to speak of a kindness you showed them.
-- `InterceptionBehavior.BeginPursuit`: {lord.Name} rides toward you, wishing to speak of a nemesis plaguing their region.
-- `InterceptionBehavior.BeginPursuit`: {lord.Name} rides toward you, with a matter of their own to put to you.
-- `InterceptionBehavior.BeginPursuit`: {lord.Name}, your liege, rides toward you to hold you to the war you have sat out.
-- `InterceptionBehavior.NotifyPursuitAbandoned`: {pursuer.Name} cannot keep pace with you and loses your trail.
-- `InterceptionBehavior.NotifyPursuitAbandoned`: {pursuer.Name} could not follow you out to sea, and turns back.
-- `InterceptionBehavior.NotifyPursuitAbandoned`: {pursuer.Name} gives up trying to reach you, and turns back to their own affairs.
-- `InterceptionBehavior.NotifyPursuitAbandoned`: {pursuer.Name} was drawn into other business, and the meeting will not happen after all.
-- `InterceptionBehavior.NotifyPursuitAbandoned`: {pursuer.Name} will not wait at the gates of a besieged town, and turns away.
-
-## CalradiaRemembers.Items (22)
-
-- `ItemPickerService.AskAmounts`: Cancel
-- `ItemPickerService.AskAmounts`: Give
-- `ItemPickerService.AskAmounts`: How Many?
-- `ItemPickerService.AskAmounts`: How many {name} do you give? (You carry {held}.)
-- `ItemPickerService.BuildInquiryElements`: {RosterGoods.NameOf(goods)}{count}: {RosterGoods.ValueOf(goods)} denars
-- `ItemPickerService.ShowBargainPicker`: Cancel
-- `ItemPickerService.ShowBargainPicker`: Offer
-- `ItemPickerService.ShowBargainPicker`: Offer goods worth at least {requiredValue} denars (whole stacks):
-- `ItemPickerService.ShowBargainPicker`: Pay in Goods
-- `ItemPickerService.ShowBargainPicker`: Your party carries no goods to offer.
-- `ItemPickerService.ShowBargainPicker`: {RosterGoods.NameOf(goods)}{count}: {stackValue} denars
-- `ItemPickerService.ShowGiftPicker`: Cancel
-- `ItemPickerService.ShowGiftPicker`: Choose gold, or one or more goods from your party to give (you choose how many of each next):
-- `ItemPickerService.ShowGiftPicker`: Give
-- `ItemPickerService.ShowGiftPicker`: Gold (you carry {gold} denars)
-- `ItemPickerService.ShowGiftPicker`: Gold is given on its own: offer it once these goods are handed over.
-- `ItemPickerService.ShowGiftPicker`: Your party carries no items available to offer.
-- `ItemPickerService.ShowSupplyPicker`: Cancel
-- `ItemPickerService.ShowSupplyPicker`: Hand Over
-- `ItemPickerService.ShowSupplyPicker`: Hand Over Supplies
-- `ItemPickerService.ShowSupplyPicker`: Hand over at least {requiredCount} {label}:
-- `ItemPickerService.ShowSupplyPicker`: Your party carries no {label} to hand over.
 
 ## CalradiaRemembers.Letters (52)
 
@@ -419,105 +304,13 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `TaverneLetterBehavior.Register`: Of course. A rider leaves within the hour. Who shall receive your message?
 - `TaverneLetterBehavior.Register`: Send a letter (courier, {CourierHireCost} denars)
 
-## CalradiaRemembers.Marriage (8)
+## CalradiaRemembers.Quests (5)
 
-- `DivorceProcessBehavior.ApplySuccessConsequences`: {npc.Name}'s marriage to {spouse.Name} has ended.
-- `GiveHerAllService.Give`: a realm,
-- `GiveHerAllService.Give`: and wed {(ruler.IsFemale ? "her" : "him")}. {house.Name} now serves {herRealm?.Name?.ToString() ?? ruler.Clan?.Name?.ToString()}.
-- `GiveHerAllService.Give`: {player.Name} has given {ruler.Name} {fiefs} fief(s), {(union.BringsARealm ? "a realm, " : "")}and all {(player.IsFemale ? "her" : "his")} g...
-- `GiveHerAllService.RivalsAnswer`: {rival.Name} will not suffer the union of {ruler.Name}'s house: it declares war on {herRealm.Name}.
-- `LeaveHouseForRulerBehavior.Seal`: {old.Name} has left {(old.IsFemale ? "her" : "his")} house to wed {ruler.Name}. {heir.Name} now leads it, and you play on as {heir.Name}.
-- `MarriageApprovalBehavior.OnBeforeHeroesMarried`: With their blessing, {clan} embraces your union with {spouse.Name}.{aside}
-- `MarriageApprovalBehavior.OnBeforeHeroesMarried`: You wed {spouse.Name} without {clan}'s blessing — the family is affronted.{aside}
-
-## CalradiaRemembers.Missions (32)
-
-- `CompanionAffectionBehavior.RequestAudience`: {h.Name} asks for a private word
-- `CompanionAffectionBehavior.RequestAudience`: {h.Name} seems to have something personal on their mind, and asks for a quiet moment alone with you.
-- `CompanionAudienceTopicBehavior.RequestAudience`: {h.Name} asks for a private word
-- `CompanionAudienceTopicBehavior.RequestAudience`: {h.Name} seems to have something on their mind, and asks for a quiet moment alone with you.
-- `CompanionHappinessBehavior.Depart`: {h.Name} has left your service — their farewell letter has arrived.
-- `CompanionHappinessBehavior.GrantAudience`: You hear {h.Name} out. They seem reassured, for now.
-- `CompanionHappinessBehavior.RequestAudience`: they decide to leave.
-- `CompanionHappinessBehavior.RequestAudience`: {h.Name} asks for a word
-- `CompanionHappinessBehavior.RequestAudience`: {h.Name} is unhappy in your service and asks to speak with you privately, hoping to be heard before
-- `CompanionMissionBehavior.Advance`: {m.CompanionName} has abandoned the errand and rejoined you, as your letter ordered.
-- `CompanionMissionBehavior.DeliverReport`: {m.CompanionName} has returned from {town} — have a word with them.
-- `CompanionMissionBehavior.Reunite`: {m.CompanionName} is no longer of your clan and does not rejoin you; the errand is closed.
-- `CompanionPatrolBehavior.BringHome`: {p.CompanionName} is back from {p.SettlementName} with {men} men, {record}.
-- `CompanionPatrolBehavior.CannotTalkWhileChoosing`: You choose the patrol's men; talk once they are chosen.
-- `CompanionPatrolBehavior.Confirm`: {companion.Name} rides out to patrol around {target.Name} with {men} men{with}.
-- `CompanionPatrolBehavior.DoneCondition`: {companion.Name} can lead at most {limit} men.
-- `CompanionPatrolBehavior.DoneCondition`: {companion.Name} leads the patrol.
-- `CompanionPatrolBehavior.Hour`: {p.CompanionName} has your letter and leaves {p.SettlementName} to bring the men back to you.
-- `CompanionPatrolBehavior.OnHeroKilled`: {p.CompanionName} fell while patrolling around {p.SettlementName}; the patrol is no more.
-- `CompanionPatrolBehavior.OnHeroPrisonerTaken`: the enemy
-- `CompanionPatrolBehavior.OnHeroPrisonerTaken`: {p.CompanionName} was taken prisoner by {capturer?.Name?.ToString() ?? "the enemy"} near {p.SettlementName}; the patrol is broken.
-- `CompanionPatrolBehavior.OnScreenClosed`: The patrol is called off; {companion.Name} stays with you.
-- `CompanionPatrolBehavior.OpenTroopScreen`: The patrol order lapses: {refusal}
-- `CompanionPatrolBehavior.OpenTroopScreen`: {companion.Name}'s patrol of {target.Name}
-- `CompanionPatrolBehavior.Scattered`: {p.CompanionName}'s patrol around {p.SettlementName} is no more.
-- `CompanionPatrolBehavior.Scattered`: {p.CompanionName}'s patrol around {p.SettlementName} was scattered; {p.CompanionName} has made their way back to you.
-- `CompanionRapportBehavior.TryMarry`: {a.Name} and {b.Name} have wed, your clan grows.
-- `WarWearinessBehavior.Depart`: {h.Name} has laid down the sword and retired from your service, honorably. May the roads treat them kindly.
-- `WarWearinessBehavior.EnforceStepBack`: {h.Name} chafes at being marched back to war after you granted them their rest.
-- `WarWearinessBehavior.EnforceStepBack`: {h.Name}'s patience is spent. The retirement you granted them means nothing now.
-- `WarWearinessBehavior.ExecuteRetirement`: {h.Name} lays down the sword to tend their own. They remain of your clan, but you will not march them to war again.
-- `WarWearinessBehavior.OnDismiss`: You have no time for {h.Name}. They turn away, the weariness of war still on them — and the slight of being unheard now with it.
-
-## CalradiaRemembers.Nemesis (13)
-
-- `NemesisBehavior.TryMaterializeInto`: {hero.Name} leads this band. Your hunt has found him.
-- `NemesisBountyDialogFlow.AcceptBounty`: Bounty accepted
-- `NemesisBountyDialogFlow.AcceptBounty`: {lord.Name} already has an unfinished task for you.
-- `NemesisBountyDialogFlow.AcceptBounty`: {lord.Name} has set a bounty on {nemesisDisplayName}: {gold} denars for his capture or death.
-- `NemesisBountyDialogFlow.OfferBounty`: A bounty from {lord.Name}
-- `NemesisBountyDialogFlow.OfferBounty`: I will hunt him down.
-- `NemesisBountyDialogFlow.OfferBounty`: Not this day.
-- `NemesisBountyDialogFlow.OfferBounty`: chains, or his head, and I shall pay you {gold} denars for it.
-- `NemesisBountyDialogFlow.OfferBounty`: {displayName} preys on these lands still, and I have had my fill of it. Bring me his
-- `NemesisBountyDialogFlow.ShowAcknowledgement`: OK
-- `NemesisPrisonerDialogFlow.OpenCaptorScene`: No response
-- `NemesisPrisonerDialogFlow.OpenCaptorScene`: OK
-- `NemesisPrisonerDialogFlow.OpenCaptorScene`: The LLM service is not available. Set your OpenRouter API key in the mod options first.
-
-## CalradiaRemembers.Quests (16)
-
-- `AuthoredQuestBehavior.AskToAccept`: Not now
-- `AuthoredQuestBehavior.AskToAccept`: Take it on
-- `AuthoredQuestBehavior.AskToAccept`: {giver} has asked for your help: {AuthoredQuestEngine.Fill(offer, q.Stages[0].Journal)} Will you take it on?
-- `AuthoredQuestBehavior.CloseScene`: Go on
-- `AuthoredQuestBehavior.GiveItem`: You receive {item.Name} x{count}.
-- `AuthoredQuestBehavior.GiveItem`: You receive {item.Name}.
-- `CalradiaRemembersQuest.CalradiaRemembersQuest`: The lair lies to the {quest.DirectionHint}.
-- `CalradiaRemembersQuest.MarkDeedDone`: Done: {evidence} — return to {QuestGiver?.Name} to collect your reward.
-- `GarrisonDonationPatch.Credit`: {credit.Delivered} of the {quest.RequiredItemCount} soldiers {giver.Name} asked for stand on the walls of {here}; {credit.StillOwed} still o...
-- `QuestService.PutToThePlayer`: Accept
-- `QuestService.PutToThePlayer`: Decline
 - `TaleCompanyFightSpike.HasMenAlongside`: You don't have any men.
 - `TaleCompanyFightSpike.RegisterEvents`: Fight with those beside you (spike)
 - `TaleCompanyFightSpike.RegisterEvents`: I don't fight duels with brigands.
 - `TaleCompanyFightSpike.RegisterEvents`: Very well.
 - `TaleCompanyFightSpike.RegisterEvents`: You! You've cut quite a swathe through my men there, damn you. How about we settle this, one-on-one?
-
-## CalradiaRemembers.Stance (16)
-
-- `AmbushCaptivityBehavior.DoCapture`: You come to, bound and disarmed in the back of a cart, your companions taken with you. The cutthroats are carrying you all off to whoever pa...
-- `AmbushCaptivityBehavior.DoCapture`: You come to, bound and disarmed in the back of a cart. The cutthroats are carrying you off to whoever paid them.
-- `AmbushCaptivityBehavior.ReleaseCaptive`: Your captors fall to muttering among themselves. Then, with no word of why, they cut your bonds and wave
-- `AmbushCaptivityBehavior.ReleaseCaptive`: you off the road — go, they growl, before they think better of it.
-- `AmbushCaptivityBehavior.TheMeeting`: {paymaster.Name} receives you. You are a captive now, at their mercy.
-- `AmbushCaptivityBehavior.TryRescueRoll`: Word reaches you, bound in the cart: {leader.Name} has gathered your people and rides hard to cut you free.
-- `GateAmbushMenuBehavior.OnSessionLaunched`: Draw your weapon and meet them
-- `GateAmbushMenuBehavior.OnSessionLaunched`: Hooded figures peel from the shadows as you near the gate, steel already drawn.
-- `GateAmbushMenuBehavior.OnSessionLaunched`: This is no robbery — they have come for your life, and there is no slipping past them.
-- `TownAmbushBehavior.BeginAmbush`: You fend off the attackers, and they flee into the night.
-- `TownAmbushBehavior.OnFlee`: You break and run, and lose them in the crowded streets — this time.
-- `TownAmbushBehavior.Present`: As you make your way through the streets, hooded figures peel from the shadows, steel drawn.
-- `TownAmbushBehavior.Present`: Blades in the dark
-- `TownAmbushBehavior.Present`: Draw your weapon
-- `TownAmbushBehavior.Present`: This is no robbery — they have come for your life.
-- `TownAmbushBehavior.Present`: Try to slip away
 
 ## CalradiaRemembers.UI (1)
 

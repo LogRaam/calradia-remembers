@@ -65,7 +65,7 @@ namespace CalradiaRemembers.Quests
          // A factual bearing the LLM's own description may not carry, so the player is pointed to the region of
          // a lair that stays hidden until scouted (the map marker sits on the anchor town, not the hidden lair).
          if (!string.IsNullOrWhiteSpace(quest.DirectionHint))
-            AddLog(new TextObject($"The lair lies to the {quest.DirectionHint}."));
+            AddLog(CrText.Of("{=CR_QUEST_LairDirection}The lair lies to the {DIRECTION}.", ("DIRECTION", quest.DirectionHint)));
          SetDialogs();
          StartQuest();
          TrackTarget(quest);
@@ -207,7 +207,7 @@ namespace CalradiaRemembers.Quests
       /// </summary>
       public void MarkDeedDone(string evidence)
       {
-         AddLog(new TextObject($"Done: {evidence} — return to {QuestGiver?.Name} to collect your reward."));
+         AddLog(CrText.Of("{=CR_QUEST_DeedDone}Done: {EVIDENCE}, return to {GIVER} to collect your reward.", ("EVIDENCE", evidence), ("GIVER", QuestGiver?.Name)));
       }
 
       internal static string BuildQuestId(Hero giver, InformalQuest quest)

@@ -125,7 +125,7 @@ namespace CalradiaRemembers.Missions
          string refusal = Refusal(companion, target);
          if (refusal != null)
          {
-            Notify($"The patrol order lapses: {refusal}", companion);
+            Notify(CrText.T("{=CR_MISSION_PatrolLapses}The patrol order lapses: {REASON}", ("REASON", refusal)), companion);
 
             return;
          }
@@ -150,7 +150,7 @@ namespace CalradiaRemembers.Missions
          }
 
          int limit = Campaign.Current.Models.PartySizeLimitModel.GetAssumedPartySizeForLordParty(companion, Clan.PlayerClan.MapFaction, Clan.PlayerClan);
-         var title = new TextObject($"{companion.Name}'s patrol of {target.Name}");
+         var title = CrText.Of("{=CR_MISSION_PatrolTitle}{NAME}'s patrol of {TARGET}", ("NAME", companion.Name), ("TARGET", target.Name));
 
          PartyScreenHelper.OpenScreenWithDummyRoster(left, leftPrisoners, right, rightPrisoners, title, MobileParty.MainParty.Name, limit,
             MobileParty.MainParty.Party.PartySizeLimit,
@@ -162,7 +162,7 @@ namespace CalradiaRemembers.Missions
 
       private static bool CannotTalkWhileChoosing(Hero hero, PartyScreenLogic.TroopType type, PartyScreenLogic.PartyRosterSide side, PartyBase leftOwnerParty, out TextObject reason)
       {
-         reason = new TextObject("You choose the patrol's men; talk once they are chosen.");
+         reason = CrText.Of("{=CR_MISSION_PatrolCannotTalk}You choose the patrol's men; talk once they are chosen.");
 
          return false;
       }
@@ -170,9 +170,9 @@ namespace CalradiaRemembers.Missions
       private static Tuple<bool, TextObject> DoneCondition(Hero companion, TroopRoster chosen, int limit)
       {
          if (!chosen.Contains(companion.CharacterObject))
-            return new Tuple<bool, TextObject>(false, new TextObject($"{companion.Name} leads the patrol."));
+            return new Tuple<bool, TextObject>(false, CrText.Of("{=CR_MISSION_PatrolLeads}{NAME} leads the patrol.", ("NAME", companion.Name)));
          if (chosen.TotalManCount > limit)
-            return new Tuple<bool, TextObject>(false, new TextObject($"{companion.Name} can lead at most {limit} men."));
+            return new Tuple<bool, TextObject>(false, CrText.Of("{=CR_MISSION_PatrolLeadLimit}{NAME} can lead at most {LIMIT} men.", ("NAME", companion.Name), ("LIMIT", limit)));
 
          return new Tuple<bool, TextObject>(true, null);
       }
@@ -193,7 +193,7 @@ namespace CalradiaRemembers.Missions
       {
          if (fromCancel)
          {
-            Notify($"The patrol is called off; {companion.Name} stays with you.", companion);
+            Notify(CrText.T("{=CR_MISSION_PatrolCalledOff}The patrol is called off; {NAME} stays with you.", ("NAME", companion.Name)), companion);
             ModLog.Info($"[PATROL] troop screen cancelled: {companion.Name} stays.");
 
             return;
@@ -267,10 +267,12 @@ namespace CalradiaRemembers.Missions
 
          string with = others.Count > 0 ? $", with {string.Join(", ", others)}" : "";
          Remember(companion, $"Rode out at {Hero.MainHero.Name}'s order to patrol around {target.Name}, with {men} men{with}.");
-         string notice = $"{companion.Name} rides out to patrol around {target.Name} with {men} men{with}.";
+         string notice = others.Count > 0
+            ? CrText.T("{=CR_MISSION_PatrolRidesOutWith}{NAME} rides out to patrol around {TARGET} with {MEN} men, with {OTHERS}.", ("NAME", companion.Name), ("TARGET", target.Name), ("MEN", men), ("OTHERS", string.Join(", ", others)))
+            : CrText.T("{=CR_MISSION_PatrolRidesOut}{NAME} rides out to patrol around {TARGET} with {MEN} men.", ("NAME", companion.Name), ("TARGET", target.Name), ("MEN", men));
          Notify(notice, companion);
          SafeRun.Step("CompanionPatrolBehavior.Journal", () => new CompanionPatrolQuest(patrol, companion, notice));
-         ModLog.Info($"[PATROL] {notice} (party {party.StringId}).");
+         ModLog.Info($"[PATROL] {companion.Name} rides out to patrol around {target.Name} with {men} men{with}. (party {party.StringId}).");
 
          return notice;
       }
@@ -376,7 +378,7 @@ namespace CalradiaRemembers.Missions
          if (p.State == CompanionPatrolState.Patrolling && p.RecallOrderDay > 0 && Today >= p.RecallOrderDay)
          {
             p.State = CompanionPatrolState.Returning;
-            Notify($"{p.CompanionName} has your letter and leaves {p.SettlementName} to bring the men back to you.", companion);
+            Notify(CrText.T("{=CR_MISSION_PatrolRecallLetter}{NAME} has your letter and leaves {PLACE} to bring the men back to you.", ("NAME", p.CompanionName), ("PLACE", p.SettlementName)), companion);
             CompanionPatrolQuest.Of(p.Id)?.Log($"Day {Today}: {p.CompanionName} has your letter and rides back with the men.");
          }
 
@@ -471,7 +473,7 @@ namespace CalradiaRemembers.Missions
          {
             _patrols.Remove(p);
             CompanionHappinessService.ApplyDriver(prisoner, HappinessDriver.Captured);
-            string taken = $"{p.CompanionName} was taken prisoner by {capturer?.Name?.ToString() ?? "the enemy"} near {p.SettlementName}; the patrol is broken.";
+            string taken = CrText.T("{=CR_MISSION_PatrolCaptured}{NAME} was taken prisoner by {CAPTOR} near {PLACE}; the patrol is broken.", ("NAME", p.CompanionName), ("CAPTOR", capturer?.Name?.ToString() ?? CrText.T("{=CR_MISSION_TheEnemy}the enemy")), ("PLACE", p.SettlementName));
             Notify(taken, prisoner);
             CompanionPatrolQuest.Of(p.Id)?.CloseLost(taken);
             CrPatrols.RaiseEnded(new CrPatrolEnd(new CrPatrolInfo(p), CrPatrolEndKind.Captured, 0, Today));
@@ -486,7 +488,7 @@ namespace CalradiaRemembers.Missions
          if (p == null) return;
 
          _patrols.Remove(p);
-         string fell = $"{p.CompanionName} fell while patrolling around {p.SettlementName}; the patrol is no more.";
+         string fell = CrText.T("{=CR_MISSION_PatrolFell}{NAME} fell while patrolling around {PLACE}; the patrol is no more.", ("NAME", p.CompanionName), ("PLACE", p.SettlementName));
          Notify(fell, null);
          CompanionPatrolQuest.Of(p.Id)?.CloseLost(fell);
          CrPatrols.RaiseEnded(new CrPatrolEnd(new CrPatrolInfo(p), CrPatrolEndKind.Killed, 0, Today));
@@ -506,8 +508,8 @@ namespace CalradiaRemembers.Missions
             catch (Exception ex) { ModLog.Error($"[PATROL] rejoin failed for {p.CompanionName}: {ex.Message}"); }
 
          string end = cameBack
-            ? $"{p.CompanionName}'s patrol around {p.SettlementName} was scattered; {p.CompanionName} has made their way back to you."
-            : $"{p.CompanionName}'s patrol around {p.SettlementName} is no more.";
+            ? CrText.T("{=CR_MISSION_PatrolScatteredBack}{NAME}'s patrol around {PLACE} was scattered; {NAME} has made their way back to you.", ("NAME", p.CompanionName), ("PLACE", p.SettlementName))
+            : CrText.T("{=CR_MISSION_PatrolGone}{NAME}'s patrol around {PLACE} is no more.", ("NAME", p.CompanionName), ("PLACE", p.SettlementName));
          Notify(end, companion);
          CompanionPatrolQuest.Of(p.Id)?.CloseLost(end);
          CrPatrols.RaiseEnded(new CrPatrolEnd(new CrPatrolInfo(p), CrPatrolEndKind.Scattered, 0, Today));
@@ -568,7 +570,11 @@ namespace CalradiaRemembers.Missions
             ? "without a fight"
             : $"after {p.BattlesWon} victor{(p.BattlesWon == 1 ? "y" : "ies")} and {p.BattlesLost} defeat{(p.BattlesLost == 1 ? "" : "s")}";
          Remember(companion, $"Patrolled around {p.SettlementName} for {Today - p.StartDay} days {record}, and brought {men} men back to {Hero.MainHero.Name}.");
-         string back = $"{p.CompanionName} is back from {p.SettlementName} with {men} men, {record}.";
+         string recordShown = p.BattlesWon + p.BattlesLost == 0
+            ? CrText.T("{=CR_MISSION_PatrolWithoutFight}without a fight")
+            : CrText.T("{=CR_MISSION_PatrolAfterBattles}after {WON} {VICTORIES} and {LOST} {DEFEATS}", ("WON", p.BattlesWon), ("VICTORIES", p.BattlesWon == 1 ? CrText.T("{=CR_MISSION_Victory}victory") : CrText.T("{=CR_MISSION_Victories}victories")),
+               ("LOST", p.BattlesLost), ("DEFEATS", p.BattlesLost == 1 ? CrText.T("{=CR_MISSION_Defeat}defeat") : CrText.T("{=CR_MISSION_Defeats}defeats")));
+         string back = CrText.T("{=CR_MISSION_PatrolBack}{NAME} is back from {PLACE} with {MEN} men, {RECORD}.", ("NAME", p.CompanionName), ("PLACE", p.SettlementName), ("MEN", men), ("RECORD", recordShown));
          Notify(back, companion);
          CompanionPatrolQuest.Of(p.Id)?.CloseHome(back);
          CrPatrols.RaiseEnded(new CrPatrolEnd(new CrPatrolInfo(p), CrPatrolEndKind.Back, men, Today));

@@ -309,6 +309,10 @@ namespace CalradiaRemembers.Marriage
          ? "1 kinsman"
          : $"{n} kin";
 
+      private static string KinShown(int n) => n == 1
+         ? CrText.T("{=CR_MARRIAGE_OneKinsman}1 kinsman")
+         : CrText.T("{=CR_MARRIAGE_ManyKin}{COUNT} kin", ("COUNT", n));
+
       private static Hero OtherSpouseIfPlayerInvolved(Hero a, Hero b)
       {
          if (a == Hero.MainHero) return b;
@@ -418,7 +422,19 @@ namespace CalradiaRemembers.Marriage
             ? $"With their blessing, {clan} embraces your union with {spouse.Name}.{aside}"
             : $"You wed {spouse.Name} without {clan}'s blessing — the family is affronted.{aside}";
 
-         MBInformationManager.AddQuickInformation(new TextObject(msg));
+         // The archive keeps the English sentence; the screen gets the player's language.
+         string shownAside = approved
+            ? cooled > 0
+               ? " " + CrText.T("{=CR_MARRIAGE_AsideResent}Yet {KIN} still resent it.", ("KIN", KinShown(cooled)))
+               : ""
+            : warmed > 0
+               ? " " + CrText.T("{=CR_MARRIAGE_AsideWellWishers}Though {KIN} quietly wish you well.", ("KIN", KinShown(warmed)))
+               : "";
+         string shown = approved
+            ? CrText.T("{=CR_MARRIAGE_Blessed}With their blessing, {CLAN} embraces your union with {SPOUSE}.{ASIDE}", ("CLAN", clan), ("SPOUSE", spouse.Name), ("ASIDE", shownAside))
+            : CrText.T("{=CR_MARRIAGE_Unblessed}You wed {SPOUSE} without {CLAN}'s blessing, and the family is affronted.{ASIDE}", ("SPOUSE", spouse.Name), ("CLAN", clan), ("ASIDE", shownAside));
+
+         MBInformationManager.AddQuickInformation(new TextObject(shown));
          StoryArchiveWriter.Notice(msg, spouse.StringId);
          ModLog.Info($"[MARRIAGE] {(approved ? "APPROVED" : "UNAPPROVED")} marriage to {spouse.Name}: " +
                      $"{clan} — {affected} kin moved ({warmed} warmed, {cooled} cooled).");

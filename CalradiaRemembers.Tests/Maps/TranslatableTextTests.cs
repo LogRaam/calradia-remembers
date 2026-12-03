@@ -30,9 +30,9 @@ namespace CalradiaRemembers.Tests.Maps
       /// <summary>
       ///   Raw English handed to the screen on 02/12/2026, the day the count started (display calls and prefab literals; see
       ///   untranslated-text.md for what it cannot see). A baseline of the work left, not a standard: lower it as surfaces
-      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A.
+      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B.
       /// </summary>
-      private const int RawTextsOn2December = 459;
+      private const int RawTextsOn2December = 279;
 
       // STAKE: a translator writes one text per id; one id carrying two English texts would show one of them in both places.
       [Test]

@@ -110,13 +110,12 @@ namespace CalradiaRemembers.Stance
       private void OnSessionLaunched(CampaignGameStarter starter)
       {
          starter.AddGameMenu(MenuId,
-            "Hooded figures peel from the shadows as you near the gate, steel already drawn. " +
-            "This is no robbery — they have come for your life, and there is no slipping past them.",
+            "{=CR_STANCE_GateAmbush}Hooded figures peel from the shadows as you near the gate, steel already drawn. This is no robbery: they have come for your life, and there is no slipping past them.",
             OnMenuInit);
 
          // A single option — the ambush. No "Leave": the cutthroats stand between the player and the open road.
          starter.AddGameMenuOption(MenuId, "cr_gate_ambush_fight",
-            "Draw your weapon and meet them",
+            "{=CR_STANCE_GateFight}Draw your weapon and meet them",
             OnFightCondition, OnFightConsequence);
       }
 

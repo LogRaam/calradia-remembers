@@ -543,7 +543,7 @@ namespace CalradiaRemembers.Missions
          {
             BringHomeAndCleanup(m, companion, "as your letter ordered");
             MBInformationManager.AddQuickInformation(
-               new TextObject($"{m.CompanionName} has abandoned the errand and rejoined you, as your letter ordered."),
+               CrText.Of("{=CR_MISSION_AbandonedErrand}{NAME} has abandoned the errand and rejoined you, as your letter ordered.", ("NAME", m.CompanionName)),
                0, companion.CharacterObject);
             ModLog.Info($"[MISSION] {m.CompanionName} recalled by letter — rejoined the player's party.");
 
@@ -760,9 +760,9 @@ namespace CalradiaRemembers.Missions
 
          if (!string.IsNullOrEmpty(m.AffairSubjectId)) Mapping.HiddenAffairBehavior.Instance?.MarkKnown(m.AffairSubjectId, companion);
 
-         string town = m.DestinationName ?? "their errand";
+         string town = m.DestinationName ?? CrText.T("{=CR_MISSION_TheirErrand}their errand");
          MBInformationManager.AddQuickInformation(
-            new TextObject($"{m.CompanionName} has returned from {town} — have a word with them."),
+            CrText.Of("{=CR_MISSION_ReturnedFrom}{NAME} has returned from {TOWN}: have a word with them.", ("NAME", m.CompanionName), ("TOWN", town)),
             0, companion?.CharacterObject);
          ModLog.Info($"[MISSION] report ready for {m.CompanionName}:\n{BuildReport(m)}");
 
@@ -960,7 +960,7 @@ namespace CalradiaRemembers.Missions
             _pendingReports.Remove(companion.StringId);
             CompanionErrandJournalBridge.CloseMirrorRecalled(m, companion, "no longer of your clan");
             MBInformationManager.AddQuickInformation(
-               new TextObject($"{m.CompanionName} is no longer of your clan and does not rejoin you; the errand is closed."),
+               CrText.Of("{=CR_MISSION_NoLongerOfClan}{NAME} is no longer of your clan and does not rejoin you; the errand is closed.", ("NAME", m.CompanionName)),
                0, companion.CharacterObject);
             ModLog.Info($"[MISSION] {m.CompanionName} returned but is no longer a player companion of your clan, dropping the errand without re-adding.");
 

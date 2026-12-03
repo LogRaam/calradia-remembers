@@ -165,7 +165,7 @@ namespace CalradiaRemembers.Assemblies
             if (hostVerdict != HostValidity.Valid)
             {
                 ModLog.Info($"[ASSEMBLY] host no longer viable ({hostVerdict}); cancelling.");
-                Notify($"The assembly is called off: {HostReason(hostVerdict)}.");
+                Notify(CrText.T("{=CR_ASSEMBLY_CalledOff}The assembly is called off: {REASON}.", ("REASON", HostReason(hostVerdict))));
                 Cancel();
 
                 return;
@@ -238,10 +238,10 @@ namespace CalradiaRemembers.Assemblies
         {
             switch (verdict)
             {
-                case HostValidity.Gone: return "the host settlement is no more";
-                case HostValidity.Besieged: return "the host has fallen under siege";
-                case HostValidity.EnemyHeld: return "the host is now in enemy hands";
-                default: return "the host is no longer safe";
+                case HostValidity.Gone: return CrText.T("{=CR_ASSEMBLY_HostGone}the host settlement is no more");
+                case HostValidity.Besieged: return CrText.T("{=CR_ASSEMBLY_HostBesieged}the host has fallen under siege");
+                case HostValidity.EnemyHeld: return CrText.T("{=CR_ASSEMBLY_HostEnemyHeld}the host is now in enemy hands");
+                default: return CrText.T("{=CR_ASSEMBLY_HostUnsafe}the host is no longer safe");
             }
         }
 

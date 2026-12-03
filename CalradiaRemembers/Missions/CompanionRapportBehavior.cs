@@ -98,7 +98,7 @@ namespace CalradiaRemembers.Missions
             }
 
             MBInformationManager.AddQuickInformation(
-               new TextObject($"{a.Name} and {b.Name} have wed, your clan grows."), 0, a.CharacterObject);
+               CrText.Of("{=CR_MISSION_CompanionsWed}{A} and {B} have wed, your clan grows.", ("A", a.Name), ("B", b.Name)), 0, a.CharacterObject);
             ModLog.Info($"[CAMP] {a.Name} and {b.Name} married (companions, kept in your clan).");
          }
          catch (Exception ex) { ModLog.Error($"[CAMP] marriage of {a.Name} & {b.Name} failed: {ex.Message}"); }

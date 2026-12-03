@@ -189,14 +189,14 @@ namespace CalradiaRemembers.Arrests
          if (!convicted)
          {
             FreePlayer(liege);
-            MBInformationManager.AddQuickInformation(new TextObject("The council acquits you. The charges are dropped, and you walk free."));
+            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ARREST_Acquitted}The council acquits you. The charges are dropped, and you walk free."));
             ModLog.Info("[ARREST] the council acquits the player; the charges are wiped.");
 
             return true;
          }
 
          int days = Case.ReleaseDay - Today;
-         MBInformationManager.AddQuickInformation(new TextObject($"The council finds you guilty. You are to serve {days} days in the cells of {prison?.Name?.ToString() ?? "your liege"}."));
+         MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ARREST_Convicted}The council finds you guilty. You are to serve {DAYS} days in the cells of {PRISON}.", ("DAYS", days), ("PRISON", prison?.Name?.ToString() ?? CrText.T("{=CR_ARREST_YourLiege}your liege"))));
          ModLog.Info($"[ARREST] the council convicts the player: {days} days, release on day {Case.ReleaseDay}.");
 
          return true;
@@ -236,7 +236,7 @@ namespace CalradiaRemembers.Arrests
             if (!wasOpen && Case.Stage == ArrestStage.WarrantOut)
             {
                if (notify)
-                  MBInformationManager.AddQuickInformation(new TextObject($"Word reaches you: {liege.Name} has issued a warrant for your arrest, for {what}."));
+                  MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ARREST_WarrantIssued}Word reaches you: {LIEGE} has issued a warrant for your arrest, for {CHARGE}.", ("LIEGE", liege.Name), ("CHARGE", what)));
                ModLog.Info($"[ARREST] warrant in {liege.Name}'s name: {charge} ({what}).");
             }
             else
@@ -410,14 +410,14 @@ namespace CalradiaRemembers.Arrests
       private void ReadTheWarrant()
       {
          Hero liege = Hero.FindFirst(h => h != null && h.StringId == Case.LiegeId);
-         string lord = liege?.Name?.ToString() ?? "your liege";
+         string lord = liege?.Name?.ToString() ?? CrText.T("{=CR_ARREST_YourLiege}your liege");
          string charges = ArrestPolicy.Describe(Case.Charges);
 
          InformationManager.ShowInquiry(new InquiryData(
-            $"In {lord}'s name",
-            $"Sergeants of {lord} bar your road. Their captain unrolls a warrant: you are to answer before {lord} for {charges}.\n\n" +
-            $"Surrender, and you will be taken to {lord} for judgement. Refuse, and you will be named an outlaw, with a price on your head.",
-            true, true, "Surrender", "Refuse",
+            CrText.T("{=CR_ARREST_WarrantTitle}In {LORD}'s name", ("LORD", lord)),
+            CrText.T("{=CR_ARREST_WarrantOpening}Sergeants of {LORD} bar your road. Their captain unrolls a warrant: you are to answer before {LORD} for {CHARGES}.", ("LORD", lord), ("CHARGES", charges)) + "\n\n" +
+            CrText.T("{=CR_ARREST_WarrantChoice}Surrender, and you will be taken to {LORD} for judgement. Refuse, and you will be named an outlaw, with a price on your head.", ("LORD", lord)),
+            true, true, CrText.T("{=CR_ARREST_Surrender}Surrender"), CrText.T("{=CR_ARREST_Refuse}Refuse"),
             Surrender, Refuse), true);
          ModLog.Info($"[ARREST] the sergeants reach the player and read the warrant ({charges}).");
       }
@@ -464,7 +464,7 @@ namespace CalradiaRemembers.Arrests
 
             Case.PrisonSettlementId = prison.StringId;
             TakePrisonerAction.Apply(prison.Party, Hero.MainHero);
-            MBInformationManager.AddQuickInformation(new TextObject($"The sergeants take you to {prison.Name}, to answer before {liege.Name}."));
+            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ARREST_TakenToPrison}The sergeants take you to {PRISON}, to answer before {LIEGE}.", ("PRISON", prison.Name), ("LIEGE", liege.Name)));
             ModLog.Info($"[ARREST] the player is held in {prison.Name} to await trial (captive={Hero.MainHero.IsPrisoner}).");
          }
          catch (Exception ex)
@@ -478,7 +478,7 @@ namespace CalradiaRemembers.Arrests
       {
          IFaction realm = Liege()?.MapFaction;
          Case.Flee();
-         MBInformationManager.AddQuickInformation(new TextObject("You refuse the warrant. From this day you are an outlaw, and there is a price on your head."));
+         MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ARREST_WarrantRefused}You refuse the warrant. From this day you are an outlaw, and there is a price on your head."));
          ModLog.Info("[ARREST] the player refuses the warrant: outlaw, with a bounty.");
          BecomeOutlaw(realm, BountyReason.Flight);
       }
@@ -607,7 +607,7 @@ namespace CalradiaRemembers.Arrests
 
             IFaction fledRealm = Liege()?.MapFaction;
             Case.Escape();
-            MBInformationManager.AddQuickInformation(new TextObject("You have broken out of the law's hold. From this day you are an outlaw, and there is a price on your head."));
+            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ARREST_BrokeOut}You have broken out of the law's hold. From this day you are an outlaw, and there is a price on your head."));
             ModLog.Info("[ARREST] the player escaped the law's hold: outlaw, with a bounty.");
             BecomeOutlaw(fledRealm, BountyReason.Flight);
 
@@ -621,7 +621,7 @@ namespace CalradiaRemembers.Arrests
             Hero liege = Liege();
             Case.Release();
             FreePlayer(liege);
-            MBInformationManager.AddQuickInformation(new TextObject("Your sentence is served. The gaolers open the door, and you are free."));
+            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ARREST_SentenceServed}Your sentence is served. The gaolers open the door, and you are free."));
             ModLog.Info("[ARREST] sentence served; the player is released.");
 
             return;
@@ -666,7 +666,7 @@ namespace CalradiaRemembers.Arrests
             return;
          }
 
-         MBInformationManager.AddQuickInformation(new TextObject($"You are brought in chains before {Liege()?.Name?.ToString() ?? "your liege"}'s council."));
+         MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ARREST_BroughtInChains}You are brought in chains before {LIEGE}'s council.", ("LIEGE", Liege()?.Name?.ToString() ?? CrText.T("{=CR_ARREST_YourLiege}your liege"))));
          ModLog.Info("[ARREST] the trial is convened.");
       }
 
@@ -741,7 +741,7 @@ namespace CalradiaRemembers.Arrests
          TransientPartyRegistry.Instance?.Track(hunters, HuntersRole, realmId,
             onRestore: at => SpawnHunters(realm, at, origin, strength, colours));
          _state.HuntersSentDay[realmId] = Today;
-         MBInformationManager.AddQuickInformation(new TextObject($"Word reaches you: {realm.Name} has sent bounty hunters after you."));
+         MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ARREST_HuntersSent}Word reaches you: {REALM} has sent bounty hunters after you.", ("REALM", realm.Name)));
          ModLog.Info($"[ARREST] {realm.Name} sends {strength} bounty hunters from {origin.Name} (under {colours.Name}).");
 
          return hunters;
@@ -753,7 +753,7 @@ namespace CalradiaRemembers.Arrests
          Hero sovereign = realm?.Leader;
          if (sovereign == null || colours == null) return null;
 
-         return TravelingParty.Spawn(at, home, new TextObject($"Bounty hunters of {realm.Name}"),
+         return TravelingParty.Spawn(at, home, CrText.Of("{=CR_ARREST_HuntersParty}Bounty hunters of {REALM}", ("REALM", realm.Name)),
             SergeantSpeed, sovereign.Culture, false, strength, colours, sovereign);
       }
 
@@ -824,7 +824,7 @@ namespace CalradiaRemembers.Arrests
             if (prison != null) DespawnHunters();
 
             MBInformationManager.AddQuickInformation(new TextObject(
-               $"The price on your head is collected. You are handed over to {sovereign.Name}, to be tried in {prison?.Name?.ToString() ?? "their hall"}."));
+               CrText.T("{=CR_ARREST_HandedOver}The price on your head is collected. You are handed over to {SOVEREIGN}, to be tried in {PRISON}.", ("SOVEREIGN", sovereign.Name), ("PRISON", prison?.Name?.ToString() ?? CrText.T("{=CR_ARREST_TheirHall}their hall")))));
             ModLog.Info($"[ARREST] handed over to {sovereign.Name} for trial in {prison?.Name?.ToString() ?? "(no prison found)"}.");
          }
          catch (Exception ex)
@@ -887,7 +887,7 @@ namespace CalradiaRemembers.Arrests
       private static MobileParty SpawnSergeants(Hero liege, Vec2 at, Settlement home)
          => liege == null
             ? null
-            : TravelingParty.Spawn(at, home, new TextObject($"Sergeants of {liege.Name}"),
+            : TravelingParty.Spawn(at, home, CrText.Of("{=CR_ARREST_SergeantsParty}Sergeants of {LIEGE}", ("LIEGE", liege.Name)),
                SergeantSpeed, liege.Culture, false, SergeantCount, liege.Clan, liege);
 
       private static MobileParty Sergeants() => TransientPartyRegistry.Instance?.OfRole(SergeantsRole).FirstOrDefault();

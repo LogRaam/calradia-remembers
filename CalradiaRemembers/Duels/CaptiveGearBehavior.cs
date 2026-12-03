@@ -168,8 +168,8 @@ namespace CalradiaRemembers.Duels
          }
 
          if (granted > 0)
-            MBInformationManager.AddQuickInformation(new TextObject(
-               $"You recover {granted} item(s) {holder.Name} had taken from you."));
+            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_DUEL_GearRecovered}You recover {COUNT} item(s) {HOLDER} had taken from you.",
+               ("COUNT", granted), ("HOLDER", holder.Name)));
 
          ModLog.Info($"[GEAR] recovered {granted}/{items.Count} item(s) held by {holder.Name} into the player's inventory.");
       }

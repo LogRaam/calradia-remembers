@@ -188,7 +188,7 @@ namespace CalradiaRemembers.Assemblies
                 try
                 {
                     MBInformationManager.AddQuickInformation(
-                        new TextObject("The council's decisions, left unsettled when you saved, have now been carried out."));
+                        CrText.Of("{=CR_ASSEMBLY_CouncilRecovered}The council's decisions, left unsettled when you saved, have now been carried out."));
                 }
                 catch (Exception ex)
                 {

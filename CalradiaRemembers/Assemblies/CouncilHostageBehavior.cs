@@ -353,7 +353,7 @@ namespace CalradiaRemembers.Assemblies
             try
             {
                 MBInformationManager.AddQuickInformation(
-                    new TextObject($"{hostage.Name}'s house broke faith; the hostage given to you is now your prisoner."));
+                    CrText.Of("{=CR_ASSEMBLY_HostageBreach}{HOSTAGE}'s house broke faith; the hostage given to you is now your prisoner.", ("HOSTAGE", hostage.Name)));
             }
             catch (Exception ex) { ModLog.Error($"[HOSTAGE] breach banner failed: {ex.GetType().Name}: {ex.Message}"); }
 

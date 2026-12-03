@@ -196,10 +196,10 @@ namespace CalradiaRemembers.Assemblies
                 _active.Remove(s);
 
                 string name = string.IsNullOrEmpty(s.PayeeName)
-                    ? "your stipended companion"
+                    ? CrText.T("{=CR_ASSEMBLY_StipendedCompanion}your stipended companion")
                     : s.PayeeName;
                 MBInformationManager.AddQuickInformation(
-                    new TextObject($"The stipend for {name} ends: {refund} denars of unspent escrow return to your coffers."));
+                    CrText.Of("{=CR_ASSEMBLY_StipendEndsRefund}The stipend for {NAME} ends: {REFUND} denars of unspent escrow return to your coffers.", ("NAME", name), ("REFUND", refund)));
                 ModLog.Info($"[STIPEND] payee gone ({s.PayeeId}) - refunded {refund} unspent denars to the player and closed the stipend.");
 
                 return;
@@ -225,7 +225,7 @@ namespace CalradiaRemembers.Assemblies
             {
                 _active.Remove(s);
                 MBInformationManager.AddQuickInformation(
-                    new TextObject($"The stipend for {payee.Name} has run its course."), 0, payee.CharacterObject);
+                    CrText.Of("{=CR_ASSEMBLY_StipendRanItsCourse}The stipend for {NAME} has run its course.", ("NAME", payee.Name)), 0, payee.CharacterObject);
                 ModLog.Info($"[STIPEND] ended for {payee.Name} (days remaining {s.DaysRemaining}, escrow {s.EscrowBalance}).");
             }
         }

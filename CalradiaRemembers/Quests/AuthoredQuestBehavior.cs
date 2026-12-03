@@ -652,8 +652,9 @@ namespace CalradiaRemembers.Quests
          string giver = offer.BoundNames.TryGetValue("giver", out string n) ? n : "Someone";
          InformationManager.ShowInquiry(new InquiryData(
             q.Title,
-            $"{giver} has asked for your help: {AuthoredQuestEngine.Fill(offer, q.Stages[0].Journal)}\n\nWill you take it on?",
-            true, true, "Take it on", "Not now",
+            CrText.T("{=CR_QUEST_AskedForHelp}{GIVER} has asked for your help: {STORY}", ("GIVER", giver), ("STORY", AuthoredQuestEngine.Fill(offer, q.Stages[0].Journal)))
+            + "\n\n" + CrText.T("{=CR_QUEST_WillYouTakeItOn}Will you take it on?"),
+            true, true, CrText.T("{=CR_QUEST_TakeItOn}Take it on"), CrText.T("{=CR_COMMON_NotNow}Not now"),
             () => Accept(q, offer),
             () =>
             {
@@ -1500,7 +1501,7 @@ namespace CalradiaRemembers.Quests
          if (text.Count > 0)
          {
             string body = string.Join(Environment.NewLine + Environment.NewLine, text);
-            MainThreadDispatcher.EnqueueForCampaign(() => InformationManager.ShowInquiry(new InquiryData(q.Title, body, true, false, "Go on", "", null, null)));
+            MainThreadDispatcher.EnqueueForCampaign(() => InformationManager.ShowInquiry(new InquiryData(q.Title, body, true, false, CrText.T("{=CR_QUEST_GoOn}Go on"), "", null, null)));
          }
 
          Apply(q, step);
@@ -2510,7 +2511,9 @@ namespace CalradiaRemembers.Quests
 
          int count = Math.Max(1, Math.Min(c.Count, TaleItemPolicy.MaxCount));
          roster.AddToCounts(item, count);
-         string notice = count == 1 ? $"You receive {item.Name}." : $"You receive {item.Name} x{count}.";
+         string notice = count == 1
+            ? CrText.T("{=CR_QUEST_ReceiveItem}You receive {ITEM}.", ("ITEM", item.Name))
+            : CrText.T("{=CR_QUEST_ReceiveItems}You receive {ITEM} x{COUNT}.", ("ITEM", item.Name), ("COUNT", count));
          MBInformationManager.AddQuickInformation(new TaleWorlds.Localization.TextObject(notice));
          ChatManager.ActiveViewModel?.AppendSystemMessage(notice, true);
          ModLog.Info($"[TALE] '{_run?.QuestId}': the player is given {count} {id}.");

@@ -297,7 +297,9 @@ namespace CalradiaRemembers.Marriage
          }
 
          string msg = $"{old.Name} has left {(old.IsFemale ? "her" : "his")} house to wed {ruler.Name}. {heir.Name} now leads it, and you play on as {heir.Name}.";
-         MBInformationManager.AddQuickInformation(new TextObject(msg));
+         // The archive keeps the English sentence; the screen gets the player's language.
+         MBInformationManager.AddQuickInformation(CrText.Of("{=CR_MARRIAGE_LeftHouse}{OLD} has left {HIS} house to wed {RULER}. {HEIR} now leads it, and you play on as {HEIR}.",
+            ("OLD", old.Name), ("HIS", old.IsFemale ? CrText.T("{=CR_COMMON_Her}her") : CrText.T("{=CR_COMMON_His}his")), ("RULER", ruler.Name), ("HEIR", heir.Name)));
          StoryArchiveWriter.Notice(msg, ruler.StringId, heir.StringId);
          Campaign.Current.TimeControlMode = CampaignTimeControlMode.Stop;
          ModLog.Info($"[LEAVE_HOUSE] sealed: {old.Name} wed {ruler.Name} and joined {ruler.Clan?.Name}; {heir.Name} leads {Clan.PlayerClan?.Name}.");

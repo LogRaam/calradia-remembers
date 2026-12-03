@@ -69,7 +69,7 @@ namespace CalradiaRemembers.Missions
             WarWearinessService.SetSteppedBack(h, true);
             _forcedBack.Remove(h.StringId);
             MBInformationManager.AddQuickInformation(
-               new TextObject($"{h.Name} lays down the sword to tend their own. They remain of your clan, but you will not march them to war again."),
+               CrText.Of("{=CR_MISSION_LaysDownSword}{NAME} lays down the sword to tend their own. They remain of your clan, but you will not march them to war again.", ("NAME", h.Name)),
                0, h.CharacterObject);
             ModLog.Info($"[WEARINESS] {h.Name} stepped back from the field (landed retirement).");
          }
@@ -171,7 +171,7 @@ namespace CalradiaRemembers.Missions
          {
             RemoveCompanionAction.ApplyByFire(Clan.PlayerClan, h);
             MBInformationManager.AddQuickInformation(
-               new TextObject($"{h.Name} has laid down the sword and retired from your service, honorably. May the roads treat them kindly."),
+               CrText.Of("{=CR_MISSION_RetiredHonorably}{NAME} has laid down the sword and retired from your service, honorably. May the roads treat them kindly.", ("NAME", h.Name)),
                0, h.CharacterObject);
             ModLog.Info($"[WEARINESS] {h.Name} retired from your service (landless, honorable).");
          }
@@ -199,13 +199,13 @@ namespace CalradiaRemembers.Missions
          // They resent being marched to war after you granted them their rest.
          CompanionHappinessService.ApplyDriver(h, HappinessDriver.Mistreated, "being marched back to war after the player granted you your rest");
          MBInformationManager.AddQuickInformation(
-            new TextObject($"{h.Name} chafes at being marched back to war after you granted them their rest."), 0, h.CharacterObject);
+            CrText.Of("{=CR_MISSION_Chafes}{NAME} chafes at being marched back to war after you granted them their rest.", ("NAME", h.Name)), 0, h.CharacterObject);
 
          if (n < ForcedBackToBreak) return;
          WarWearinessService.SetSteppedBack(h, false); // the honorable retirement is over — now just an unhappy soldier
          _forcedBack.Remove(h.StringId);
          MBInformationManager.AddQuickInformation(
-            new TextObject($"{h.Name}'s patience is spent. The retirement you granted them means nothing now."), 0, h.CharacterObject);
+            CrText.Of("{=CR_MISSION_PatienceSpent}{NAME}'s patience is spent. The retirement you granted them means nothing now.", ("NAME", h.Name)), 0, h.CharacterObject);
          ModLog.Info($"[WEARINESS] {h.Name}'s step-back broke after being dragged back to war {n} time(s).");
       }
 
@@ -244,7 +244,7 @@ namespace CalradiaRemembers.Missions
          // Turning a faithful, war-weary veteran away without a hearing stings.
          CompanionHappinessService.ApplyDriver(h, HappinessDriver.Mistreated, "being turned away unheard when you came to the player weary of war");
          MBInformationManager.AddQuickInformation(
-            new TextObject($"You have no time for {h.Name}. They turn away, the weariness of war still on them — and the slight of being unheard now with it."),
+            CrText.Of("{=CR_MISSION_NoTimeForHim}You have no time for {NAME}. They turn away, the weariness of war still on them, and the slight of being unheard now with it.", ("NAME", h.Name)),
             0, h.CharacterObject);
       }
 
@@ -326,14 +326,12 @@ namespace CalradiaRemembers.Missions
          bool landed = IsInvested(h);
 
          string body = landed
-            ? $"{h.Name} has grown war-weary after long years at your side. They ask for a private word — to speak of " +
-              "stepping back from the field to see to their own holdings, while remaining of your clan."
-            : $"{h.Name} has grown war-weary after long years at your side. They ask for a private word — to speak of " +
-              "laying down the sword and retiring from your service.";
+            ? CrText.T("{=CR_MISSION_WearyLanded}{NAME} has grown war-weary after long years at your side. They ask for a private word, to speak of stepping back from the field to see to their own holdings, while remaining of your clan.", ("NAME", h.Name))
+            : CrText.T("{=CR_MISSION_WearyLandless}{NAME} has grown war-weary after long years at your side. They ask for a private word, to speak of laying down the sword and retiring from your service.", ("NAME", h.Name));
 
          // Two roads: hear them out (opens a real conversation where you grant their leave or talk them round), or
          // turn them away (a slight that sours them and re-presents later).
-         Interception.AudienceInquiry.Show(h, $"{h.Name} asks for a word", body, "Let us speak of it…", "I've no time for this.",
+         Interception.AudienceInquiry.Show(h, CrText.T("{=CR_MISSION_AsksForWord}{NAME} asks for a word", ("NAME", h.Name)), body, CrText.T("{=CR_MISSION_LetUsSpeak}Let us speak of it…"), CrText.T("{=CR_MISSION_NoTimeForThis}I've no time for this."),
             () => OnTalk(h, landed),
             () => OnDismiss(h), sayWho: false);
       }

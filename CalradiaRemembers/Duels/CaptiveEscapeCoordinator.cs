@@ -153,7 +153,7 @@ namespace CalradiaRemembers.Duels
                catch (Exception ex) { ModLog.Error($"[ESCAPE] reopen-on-loss failed: {ex.GetType().Name}: {ex.Message}"); }
             }
 
-            MBInformationManager.AddQuickInformation(new TextObject("You were overpowered and remain a prisoner."));
+            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_DUEL_EscapeOverpowered}You were overpowered and remain a prisoner."));
             ModLog.Info("[ESCAPE] player overpowered, stays a prisoner, vanilla captivity carries on.");
 
             return;
@@ -184,24 +184,23 @@ namespace CalradiaRemembers.Duels
                   string culture = BandCultureKey(band);
                   int scattered = ScatteredLootBehavior.Instance?.ScatterPlayerGear(culture, today) ?? 0;
                   message = scattered > 0
-                     ? "You broke free of your captors, but your gear and mount are scattered among the region's bandits. " +
-                       "Hunt down their bands to win it back, piece by piece."
-                     : "You broke free of your captors.";
+                     ? CrText.T("{=CR_DUEL_EscapeScattered}You broke free of your captors, but your gear and mount are scattered among the region's bandits. Hunt down their bands to win it back, piece by piece.")
+                     : CrText.T("{=CR_DUEL_EscapeFree}You broke free of your captors.");
                }
                else if (captorHero != null && (CaptiveGearBehavior.Instance?.TransferPlayerGearTo(captorHero) ?? false))
                   // A LORD keeps his captive's gear himself (unchanged holder model): beat him to recover it whole.
-                  message = $"You broke free of your captors. Your equipment and mount are lost, held by {captorHero.Name}.";
+                  message = CrText.T("{=CR_DUEL_EscapeGearHeld}You broke free of your captors. Your equipment and mount are lost, held by {CAPTOR}.", ("CAPTOR", captorHero.Name));
                else
                {
                   // Fail-safe: no lord resolved, so nothing is stripped rather than lost with nowhere to go.
                   ModLog.Error("[ESCAPE] no gear holder resolved on Fled; the player's equipment is left untouched.");
-                  message = "You broke free of your captors.";
+                  message = CrText.T("{=CR_DUEL_EscapeFree}You broke free of your captors.");
                }
             }
             else
                message = outcome == EscapeOutcome.BeatThemAll
-                  ? "You beat your captors down and fought free, keeping your equipment and mount."
-                  : "You broke free of your captors.";
+                  ? CrText.T("{=CR_DUEL_EscapeBeatThem}You beat your captors down and fought free, keeping your equipment and mount.")
+                  : CrText.T("{=CR_DUEL_EscapeFree}You broke free of your captors.");
 
             EndCaptivityAction.ApplyByEscape(player);
             message += GrantEscapeXp(player, outcome);

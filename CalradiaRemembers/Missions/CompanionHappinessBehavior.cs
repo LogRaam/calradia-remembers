@@ -176,7 +176,7 @@ namespace CalradiaRemembers.Missions
          {
             RemoveCompanionAction.ApplyByFire(Clan.PlayerClan, h);
             MBInformationManager.AddQuickInformation(
-               new TextObject($"{h.Name} has left your service — their farewell letter has arrived."), 0, h.CharacterObject);
+               CrText.Of("{=CR_MISSION_LeftService}{NAME} has left your service: their farewell letter has arrived.", ("NAME", h.Name)), 0, h.CharacterObject);
             ModLog.Info($"[HAPPINESS] {h.Name} departed your service (farewell letter delivered).");
          }
          catch (Exception ex) { ModLog.Error($"[HAPPINESS] departure failed for {h.Name}: {ex.Message}"); }
@@ -192,7 +192,7 @@ namespace CalradiaRemembers.Missions
             CompanionHappinessService.ApplyDriver(h, HappinessDriver.WellTreated);
             CompanionHappinessService.ApplyDriver(h, HappinessDriver.WellTreated);
             MBInformationManager.AddQuickInformation(
-               new TextObject($"You hear {h.Name} out. They seem reassured, for now."), 0, h.CharacterObject);
+               CrText.Of("{=CR_MISSION_HeardOut}You hear {NAME} out. They seem reassured, for now.", ("NAME", h.Name)), 0, h.CharacterObject);
             ModLog.Info($"[HAPPINESS] {h.Name}'s audience granted (no profile — reassured directly).");
 
             return;
@@ -344,14 +344,12 @@ namespace CalradiaRemembers.Missions
 
       private void RequestAudience(Hero h)
       {
-         var title = new TextObject($"{h.Name} asks for a word");
-         var body = new TextObject(
-            $"{h.Name} is unhappy in your service and asks to speak with you privately, hoping to be heard before " +
-            "they decide to leave.");
+         var title = CrText.Of("{=CR_MISSION_AsksForWord}{NAME} asks for a word", ("NAME", h.Name));
+         var body = CrText.Of("{=CR_MISSION_UnhappyBody}{NAME} is unhappy in your service and asks to speak with you privately, hoping to be heard before they decide to leave.", ("NAME", h.Name));
 
          // Hear them out (opens a real conversation where you can win them back in your own words), or turn them
          // away (a slight that sours them further and counts toward their leaving).
-         Interception.AudienceInquiry.Show(h, title.ToString(), body.ToString(), "Let us speak of it…", "I've no time for this.",
+         Interception.AudienceInquiry.Show(h, title.ToString(), body.ToString(), CrText.T("{=CR_MISSION_LetUsSpeak}Let us speak of it…"), CrText.T("{=CR_MISSION_NoTimeForThis}I've no time for this."),
             () => GrantAudience(h),
             () => RefuseAudience(h), sayWho: false);
       }

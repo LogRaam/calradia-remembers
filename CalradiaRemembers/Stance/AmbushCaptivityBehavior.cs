@@ -290,8 +290,8 @@ namespace CalradiaRemembers.Stance
 
          InformationManager.DisplayMessage(new InformationMessage(
             takenWith > 0
-               ? "You come to, bound and disarmed in the back of a cart, your companions taken with you. The cutthroats are carrying you all off to whoever paid them."
-               : "You come to, bound and disarmed in the back of a cart. The cutthroats are carrying you off to whoever paid them.", Colors.Red));
+               ? CrText.T("{=CR_STANCE_CartWithCompanions}You come to, bound and disarmed in the back of a cart, your companions taken with you. The cutthroats are carrying you all off to whoever paid them.")
+               : CrText.T("{=CR_STANCE_CartAlone}You come to, bound and disarmed in the back of a cart. The cutthroats are carrying you off to whoever paid them."), Colors.Red));
 
          ModLog.Info($"[AMBUSH] after capture: IsPrisoner={Hero.MainHero.IsPrisoner}, IsCaptive={PlayerCaptivity.IsCaptive}, " +
                      $"captor={PlayerCaptivity.CaptorParty?.Name?.ToString() ?? "none"}, companionsTaken={takenWith}.");
@@ -669,8 +669,7 @@ namespace CalradiaRemembers.Stance
          catch (Exception ex) { ModLog.Error($"[AMBUSH] release failed: {ex.GetType().Name}: {ex.Message}"); }
 
          InformationManager.DisplayMessage(new InformationMessage(
-            "Your captors fall to muttering among themselves. Then, with no word of why, they cut your bonds and wave " +
-            "you off the road — go, they growl, before they think better of it.", Colors.Yellow));
+            CrText.T("{=CR_STANCE_CaptorsRelease}Your captors fall to muttering among themselves. Then, with no word of why, they cut your bonds and wave you off the road: go, they growl, before they think better of it."), Colors.Yellow));
 
          if (convoy is {IsActive: true}) TravelingParty.Destroy(convoy);
          ClearConvoy();
@@ -817,7 +816,7 @@ namespace CalradiaRemembers.Stance
          if (TryOpenLordAudience(paymaster)) return;
 
          InformationManager.DisplayMessage(new InformationMessage(
-            $"{paymaster.Name} receives you. You are a captive now, at their mercy."));
+            CrText.T("{=CR_STANCE_PaymasterReceives}{NAME} receives you. You are a captive now, at their mercy.", ("NAME", paymaster.Name))));
       }
 
       /// <summary>
@@ -881,7 +880,7 @@ namespace CalradiaRemembers.Stance
          catch (Exception ex) { ModLog.Error($"[AMBUSH] rescue engage failed: {ex.GetType().Name}: {ex.Message}"); }
 
          InformationManager.DisplayMessage(new InformationMessage(
-            $"Word reaches you, bound in the cart: {leader.Name} has gathered your people and rides hard to cut you free.", Colors.Green));
+            CrText.T("{=CR_STANCE_RescueRides}Word reaches you, bound in the cart: {NAME} has gathered your people and rides hard to cut you free.", ("NAME", leader.Name)), Colors.Green));
          ModLog.Info($"[AMBUSH] rescue mounted by {leader.Name} ({free.Count} free companion(s)) — engaging the convoy.");
       }
 
