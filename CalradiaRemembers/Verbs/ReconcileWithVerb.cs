@@ -28,6 +28,12 @@ namespace CalradiaRemembers.Verbs
    /// <summary>reconcile_with: the speaker lays to rest what they held against someone present.</summary>
    public sealed class ReconcileWithVerb : IConversationVerb
    {
+      /// <summary>
+      ///   A peace was made (who made it, with whom, the day), after its grudges were laid to rest. The submodule connects it
+      ///   to the public door, CrPairRegard.PeaceMade, which Verbs cannot name (tashmetu, 03/12/2026).
+      /// </summary>
+      internal static Action<string, string, int> PeaceMade;
+
       public string Name => "reconcile_with";
 
       public bool IsEligible(VerbContext ctx) => Pardonable(ctx).Count > 0;
@@ -97,6 +103,7 @@ namespace CalradiaRemembers.Verbs
                PairPeacePolicy.MemoryLine(new PeaceMemoryNames {OtherName = target.Name.ToString(), PlayerName = Hero.MainHero?.Name?.ToString(), Place = place})));
 
             ModLog.Info($"[PEACE] reconcile_with: {speaker.Name} made peace with {target.Name} (grudges laid to rest: {grudges}).");
+            PeaceMade?.Invoke(speaker.StringId, target.StringId, today);
 
             return new ActionOutcome($"{speaker.Name} makes peace with {target.Name}.", true)
                .Showing(CrText.Of("{=CR_OUTCOME_MakesPeaceWith}{NAME} makes peace with {TARGET}.", ("NAME", speaker.Name), ("TARGET", target.Name)));

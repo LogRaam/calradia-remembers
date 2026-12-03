@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 723 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1914 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1915 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 308 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2689,7 +2689,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `LegendPolicy` | public static class | Which battles pass into legend, who has heard of them, and how each tells it. |
 | `LegendTellerFacts` | public class | What ties one character to a legend. |
 
-### CalradiaRemembers.Logic.Letters (50)
+### CalradiaRemembers.Logic.Letters (51)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2735,6 +2735,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `LoveAffinityFacts` | public class | What draws a character to the player, beyond how well they know them. |
 | `LoveConfessionFacts` | public class | What decides whether a character may write their love letter at all. |
 | `LoveConfessionLetterPolicy` | public static class | Who may write a love letter, and how likely they are to this week. |
+| `LoveLetterState` | public struct | What the follow-up rule reads of one love letter a character sent the player. |
 | `ModLetterFacts` | public class | What a mod's letter has become, as far as the player's side of it goes. |
 | `ModLetterStatusPolicy` | public static class | The status words CrLetters.GetStatus answers with. |
 | `ReplyRiderPolicy` | public static class | When a rider bound for the player is steered again, and the pace that lets it catch them. |

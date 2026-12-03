@@ -425,6 +425,12 @@ namespace CalradiaRemembers.Letters
 
             if (unanswered == null) continue;
 
+            // One follow-up per silence, not one per unanswered letter (Gabriel 03/12/2026).
+            if (AwaitingReplyPolicy.FollowUpAlreadySentThisSilence(profile.SentLetters
+                   .Where(l => l.Reason == LetterReason.RomanticCorrespondence && l.IsDelivered)
+                   .Select(l => new LoveLetterState(l.SentOnDay, !string.IsNullOrWhiteSpace(l.PlayerReply), l.FollowUpSent))))
+               continue;
+
             // Primary guard: flag on the original letter survives even when the follow-up
             // placeholder is removed by LLM failure or session-reload orphan cleanup.
             if (unanswered.FollowUpSent) continue;

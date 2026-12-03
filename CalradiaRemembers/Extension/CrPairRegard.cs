@@ -8,6 +8,8 @@
 // tashmetu (Nexus, 04/11/2026): R&S clears the game's starting draw and seeds ties of its own, with reasons ("friends at
 // the same court", "an old rival realm"). CR now believes a starting relation between two NPCs only when it has a reason
 // (PairBondPolicy), so another mod may give one (RegisterStartReason) and read what CR believes (GetBond). CR names no mod.
+// tashmetu (Nexus, 03/12/2026): Regard and Standing ended a grudge when two nobles made peace in a conversation by reading
+// PairPeaceBehavior.Instance.PeaceDay by name, which a rename would break. PeaceDay and PeaceMade are the public door.
 
 #region
 
@@ -127,6 +129,51 @@ namespace CalradiaRemembers
 
             return null;
          }
+      }
+
+      /// <summary>
+      ///   The day (whole campaign days, as <c>CampaignTime.Now.ToDays</c>) <paramref name="heroId" /> last made peace
+      ///   with <paramref name="otherId" /> in a conversation, or null when they never did, for an unknown id or outside a
+      ///   campaign. A peace is personal and one-sided: each makes their own, so ask both ways to know whether both have.
+      ///   Since 2.9.1. Names no Calradia Remembers type.
+      /// </summary>
+      public static int? PeaceDay(string heroId, string otherId)
+      {
+         try
+         {
+            if (string.IsNullOrWhiteSpace(heroId) || string.IsNullOrWhiteSpace(otherId) || heroId == otherId) return null;
+
+            return Mapping.PairPeaceBehavior.Instance?.PeaceDay(heroId, otherId);
+         }
+         catch (Exception ex)
+         {
+            ModLog.Error($"[REGARD API] PeaceDay failed: {ex.GetType().Name}: {ex.Message}");
+
+            return null;
+         }
+      }
+
+      /// <summary>
+      ///   A character made peace with another in a conversation: the one who made it, the other, and the day. Raised once
+      ///   per peace, on the game thread, after CR recorded it and laid its grudges to rest; each listener runs under its
+      ///   own guard. The other may make their own peace later (a second event). Since 2.9.1. Names no Calradia Remembers type.
+      /// </summary>
+      public static event Action<string, string, int> PeaceMade;
+
+      internal static void OnPeaceMade(string heroId, string otherId, int day)
+      {
+         Action<string, string, int> handlers = PeaceMade;
+         if (handlers == null) return;
+
+         foreach (Delegate d in handlers.GetInvocationList())
+            try
+            {
+               ((Action<string, string, int>) d)(heroId, otherId, day);
+            }
+            catch (Exception ex)
+            {
+               ModLog.Error($"[REGARD API] a PeaceMade listener threw: {ex.GetType().Name}: {ex.Message}");
+            }
       }
 
       private sealed class FunctionSource : IPairRegardSource

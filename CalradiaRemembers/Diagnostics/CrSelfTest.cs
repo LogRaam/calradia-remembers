@@ -12601,9 +12601,25 @@ namespace CalradiaRemembers.Diagnostics
             // STAKE: peace is made with a person in the room, never with a name the model reaches for.
             t.Expect("aNameNotInTheRoomIsRefused", peace.PeaceDay(a.StringId, b.StringId).HasValue, false);
 
-            ActionOutcome first = behavior.GameStateBridge.ExecuteAction(new GameAction {Type = "reconcile_with", Parameters = new Dictionary<string, string> {{"target", b.Name.ToString()}}},
-               a, new ActionContext(pa, null) {PresentHeroIds = present});
+            var heard = new List<string>();
+            Action<string, string, int> listener = (holder, other, day) => heard.Add(holder + ">" + other + "@" + day);
+            CrPairRegard.PeaceMade += listener;
+            ActionOutcome first;
+            try
+            {
+               first = behavior.GameStateBridge.ExecuteAction(new GameAction {Type = "reconcile_with", Parameters = new Dictionary<string, string> {{"target", b.Name.ToString()}}},
+                  a, new ActionContext(pa, null) {PresentHeroIds = present});
+            }
+            finally
+            {
+               CrPairRegard.PeaceMade -= listener;
+            }
+
             t.Note(first?.Message);
+            // STAKE (tashmetu, 03/12/2026): another mod reads the peace through the public door, one-sided as CR keeps it,
+            // and hears it once, so a grudge of its own can end without naming a CR class.
+            t.Expect("thePublicPeaceDayHasIt", CrPairRegard.PeaceDay(a.StringId, b.StringId) == today && !CrPairRegard.PeaceDay(b.StringId, a.StringId).HasValue, true);
+            t.Expect("peaceMadeRaisedOnce", string.Join(",", heard), a.StringId + ">" + b.StringId + "@" + today);
             PairRegard aToB = PairRegardReader.Assess(a, b), bToA = PairRegardReader.Assess(b, a);
             // STAKE (Gabriel's ruling): his pardon lays HIS grudge to rest, and speaks for no one else.
             t.Expect("hisPardonEndsHisEnmity", aToB.Verdict != PairRegardVerdict.Enemy && aToB.Reconciled, true);

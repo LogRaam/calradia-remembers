@@ -17,15 +17,20 @@ Fixed
 - The Providers guide asks only about the providers you use.
 - When a local server (LM Studio and others) refuses a request, the chat now shows the server's own reason, such as a context too small, instead of "Response contained no message content". The failure message also names the logging setting by its real name, Enable File Logging. (Thank you, LICH.ab.)
 - A local server address written without /v1 (for example http://127.0.0.1:1234) now gets it added, instead of every chat failing. (Thank you, LICH.ab.)
-- A sweetheart or a spouse now waits half a year before writing that your silence weighs on them, instead of five days: letters in Calradia travel slowly. (Thank you, tashmetu, and the player who told him.)
+- A sweetheart or a spouse now waits half a year before writing that your silence weighs on them, instead of five days, and writes it once per silence rather than once per unanswered letter: letters in Calradia travel slowly. (Thank you, tashmetu, and the player who told him.)
 
 Changed
 
+- Reasoning Effort now starts at Off for new setups, as our tests found it adds little for about three times the cost and slower replies. Your saved choice is kept. Its menu group is now called "OpenRouter / NanoGPT", since it applies to both. (Thank you, Heroic.)
 - Adult content (Hardcore, off by default): captive scenes with several captors were reworked, and a captive scene no longer starts over when a second captor steps in. The "Voiced captive aggressors" switch (Content, off by default) lets another member of the band speak in his own voice. With these off, the game plays as before.
+
+For modders
+
+- CrPairRegard.PeaceDay and the PeaceMade event tell your mod when two characters made peace in a conversation. CrApi.Version is now 7. EXTENSION_API.md now also documents CrActions.Register, which adds a deed of your own to the conversation. (Thank you, tashmetu.)
 
 Developer tools
 
-- New cr.test all checks: entry_offer_waits, private_affair_kept. Updated: coin_matches_words, realm_tidings, race_appearance, setup_wizard.
+- New cr.test all checks: entry_offer_waits, private_affair_kept. Updated: coin_matches_words, realm_tidings, race_appearance, setup_wizard, reconcile_with.
 
 Notes
 

@@ -549,6 +549,8 @@ namespace CalradiaRemembers
          Letters.ModLetterNotices.SetAside = CrLetters.OnSetAside;
          // A lord given the floor for another mod's aim is announced through the public door (static, once per process).
          Aims.AimsBehavior.Raised += CrAims.OnRaised;
+         // A peace made in a conversation reaches the public door (Verbs cannot name it).
+         Verbs.ReconcileWithVerb.PeaceMade = CrPairRegard.OnPeaceMade;
          // The world's initiative tells the player's own conversations from the turns it gave, and lets them settle after one.
          CrConversation.Started += info => Initiative.WorldInitiativeBehavior.Instance?.NoteConversationStarted(info?.NpcId);
          CrConversation.Ended += _ => Initiative.WorldInitiativeBehavior.Instance?.NoteSettled();

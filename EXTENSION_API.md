@@ -43,6 +43,30 @@ CrConversation.Ended += log =>
 Every subscriber is invoked under a guard: if your handler throws, it is logged and isolated, never
 breaking the conversation or the game.
 
+### A deed of your own in the conversation (`CrActions.Register`, since 2.4.0)
+
+Give the model an `[ACTION]` verb your mod owns (a deal, an oath, a favour), which the player accepts or refuses in
+their own words instead of a menu. One call teaches it to the model and has CR dispatch it like a built-in verb:
+
+```csharp
+CrActions.Register(new ExternalActionSpec {
+   Name = "accept_deal",
+   Description = "The NPC seals the deal the player was offered.",
+   WhenToEmit = new[] {"the NPC actually agrees to the deal in this reply"},
+   WhenNotToEmit = new[] {"the NPC only discusses or considers it", "a promise for later"},
+   IsEligible = facts => MyDeals.IsOffered(facts.NpcId),            // which NPC, and when it may be offered
+   Execute = request => {
+      bool done = MyDeals.Seal(request.Facts.NpcId);
+      return new ActionResult {Success = done, Message = done ? "The deal is sealed." : "No deal was on the table."};
+   },
+   SourceMod = "MyMod"
+});
+```
+
+`Execute` reports whether it went through and the line shown in the chat; set `ActionResult.Recap` (the raw fact) for
+one follow-up turn in which the NPC voices the outcome. `TeachingText` and `Guidance` add per-turn context, `CrActions.Unregister` takes the verb
+back. Every field, the costs and live prompt variables are in `CalradiaRemembers/Extension/HOWTO_Actions.md`.
+
 ### NPC memory read/write (`CalradiaRemembers.CrNpcMemory`)
 
 ```csharp
@@ -460,6 +484,19 @@ own reason is said first. `TracesFor` is called for each page opened and each ch
 it cheap. A source that throws adds nothing and is logged once. The page weighs the vanilla friends and enemies and
 those CR ties to the character; a source does not add new people to it.
 
+**Peace made in a conversation (`CrPairRegard.PeaceDay`, `PeaceMade`, since 2.9.1).** Two characters in the room can make
+peace (`reconcile_with`), which lays their grudges to rest. A peace is personal and one-sided: each makes their own.
+
+```csharp
+int? day = CrPairRegard.PeaceDay(heroId, otherId);     // the day heroId made peace with otherId, or null
+bool both = day.HasValue && CrPairRegard.PeaceDay(otherId, heroId).HasValue;
+
+CrPairRegard.PeaceMade += (heroId, otherId, day) => { /* once per peace, after CR laid its grudges to rest */ };
+```
+
+Days are whole campaign days (`CampaignTime.Now.ToDays`). Both name no Calradia Remembers type, so a mod keeping CR
+optional can use them; read `PeaceDay` instead of CR's internal `PairPeaceBehavior`, which may be renamed.
+
 ### Which starting relations CR believes (`CrPairRegard.RegisterStartReason`, since 2.8.3)
 
 The game's relation between two lords of different houses answers for their two clan leaders, and a new campaign
@@ -864,7 +901,8 @@ CrNpcMemory.ImageRequested += r =>
 `CrApi.Version` is raised by one at each release that adds a door, never lowered. 1 = 2.8.10, 2 = 2.8.12 (`CrPrompt.Persona`,
 `CrLlm`), 3 = 2.8.13 (`CrConversation.ShowPicture`, `OpenSessionId`), 4 = 2.8.15 (`CrLlmRequest.Model`,
 `ExternalWorldEvent.Details`, `CrWorld.RealmEvents`), 5 = 2.8.17 (`CrBalanceOfPower`), 6 = 2.8.18 (memory pictures: `CrNpcMemory.SetImage`,
-`ImageRequested`, `ImageFailed`, `MemoryWritten`, `CrMemoryRecord.Id`/`SessionId`/`ImagePath`, `CrContent`). Absent (read by reflection) means older than 2.8.10. Read it by reflection or at run time: a constant compiled
+`ImageRequested`, `ImageFailed`, `MemoryWritten`, `CrMemoryRecord.Id`/`SessionId`/`ImagePath`, `CrContent`), 7 = 2.9.1
+(`CrPairRegard.PeaceDay`, `PeaceMade`). Absent (read by reflection) means older than 2.8.10. Read it by reflection or at run time: a constant compiled
 into your mod keeps the value it was built with. The older `CrNpcMemory.ApiVersion` and `Feed.ApiVersion` keep their own meaning.
 
 ### Regard changes (`CrNpcMemory.RegardChanged`, since 2.6.7)
