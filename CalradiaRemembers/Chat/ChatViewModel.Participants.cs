@@ -53,16 +53,16 @@ namespace CalradiaRemembers.Chat
 
       /// <summary>The panel's title.</summary>
       [DataSourceProperty]
-      public string ParticipantsTitle => "Who Is Here";
+      public string ParticipantsTitle => CrText.T("{=CR_CHAT_WhoIsHere}Who Is Here");
 
       /// <summary>The line under the rows: how the panel works, and the cap.</summary>
       [DataSourceProperty]
       public string ParticipantsFootnote
-         => $"Click a name to speak to them. A witness you speak to joins the conversation; at most {ConversationCast.MaxActiveVoices} speak at once.";
+         => CrText.T("{=CR_CHAT_ParticipantsFootnote}Click a name to speak to them. A witness you speak to joins the conversation; at most {MAX} speak at once.", ("MAX", ConversationCast.MaxActiveVoices));
 
       /// <summary>The close button's label.</summary>
       [DataSourceProperty]
-      public string ParticipantsCloseText => "Close";
+      public string ParticipantsCloseText => CrText.T("{=CR_COMMON_Close}Close");
 
       /// <summary>Opens or closes the panel (the witnesses line in the title bar). The review panel shares that ground, so it closes.</summary>
       public void ExecuteToggleParticipants()
@@ -96,7 +96,7 @@ namespace CalradiaRemembers.Chat
          if (resolved != null && _cast.Promote(resolved))
          {
             ModLog.Info($"[SPOTLIGHT] {name} promoted to an active participant (participants panel).");
-            AppendSystemMessage($"{name} joins the conversation.", true);
+            AppendSystemMessage(CrText.T("{=CR_CHAT_JoinsConversation}{NAME} joins the conversation.", ("NAME", name)), true);
          }
 
          RefreshWitnessUi();
@@ -114,7 +114,7 @@ namespace CalradiaRemembers.Chat
          string name = _witnesses.FirstOrDefault(w => w?.HeroStringId == heroId)?.Name ?? heroId;
          if (_currentSpeakerHeroId == heroId) _currentSpeakerHeroId = null; // back to the one the conversation is with
          ModLog.Info($"[SPOTLIGHT] {name} stepped back to a witness (participants panel).");
-         AppendSystemMessage($"{name} steps back and listens.", true);
+         AppendSystemMessage(CrText.T("{=CR_CHAT_StepsBack}{NAME} steps back and listens.", ("NAME", name)), true);
 
          RefreshWitnessUi();
       }

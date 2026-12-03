@@ -58,13 +58,13 @@ namespace CalradiaRemembers.Chat
          _companionBriefingTargetId = target?.StringId;
          _companionBriefingTargetName = target?.Name?.ToString();
 
-         TitleText = "A private word";
+         TitleText = CrText.T("{=CR_CHAT_PrivateWord}A private word");
          // The button says where it LEADS. Gabriel clicked "Done" expecting to be taken back to Ira and was
          // put on the map instead (2026-09-12); now the label promises the return the close actually performs.
          CloseButtonText = target?.Name == null
-            ? "Done"
-            : $"Rejoin {target.Name}";
-         SendButtonText = "Say";
+            ? CrText.T("{=CR_CHAT_Done}Done")
+            : CrText.T("{=CR_CHAT_RejoinName}Rejoin {NAME}", ("NAME", target.Name));
+         SendButtonText = CrText.T("{=CR_CHAT_Say}Say");
 
          // ChatManager.OpenForCompanionBriefing already called AddWitness for the non-anchor roster, which ran
          // its own RefreshWitnessUi while IsCompanionBriefingChat still read false (set just above): recompute

@@ -182,6 +182,21 @@ namespace CalradiaRemembers.GameState
         public string Message { get; }
 
         /// <summary>
+        ///   The same notice in the player's language, for the chat window ONLY (null when no translated rendering exists:
+        ///   the window then shows <see cref="Message" />). <see cref="Message" /> stays English because it is also written into the
+        ///   transcript note a model reads and into the story archive; this copy is never recorded.
+        /// </summary>
+        public string Shown { get; private set; }
+
+        /// <summary>Sets the on-screen rendering (see <see cref="Shown" />); returns this outcome so a bridge can write it in the return.</summary>
+        public ActionOutcome Showing(TaleWorlds.Localization.TextObject shown)
+        {
+            Shown = shown?.ToString();
+
+            return this;
+        }
+
+        /// <summary>
         ///   Optional plain-fact recap an EXTERNAL action asked the NPC to voice in the same beat (from
         ///   <see cref="NpcMemoryService.Core.Extension.ActionResult.Recap" />). Null for every built-in action and
         ///   for any external action that did not set it. When present and a conversation is open, the chat fires

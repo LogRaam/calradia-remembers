@@ -304,7 +304,7 @@ namespace CalradiaRemembers.Chat
             if (!_sceneEndNoted && _exploration.MayEnd?.Invoke() == true)
             {
                _sceneEndNoted = true;
-               AppendSystemMessage("Everything this place had to show you is found. You may end the scene when you wish.", true);
+               AppendSystemMessage(CrText.T("{=CR_EXPLORE_AllFound}Everything this place had to show you is found. You may end the scene when you wish."), true);
             }
 
             ChatManager.ScrollToBottom();

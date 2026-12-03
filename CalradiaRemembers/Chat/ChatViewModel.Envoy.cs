@@ -241,7 +241,7 @@ namespace CalradiaRemembers.Chat
 
             if (outcome == null) continue;
 
-            AppendSystemMessage(outcome.Message, outcome.IsPositive && !outcome.WasRefused);
+            AppendSystemMessage(outcome.Shown ?? outcome.Message, outcome.IsPositive && !outcome.WasRefused);
             ModLog.Info($"[ENVOY] {deal.Type} for {lord.Name}: {(outcome.WasRefused ? "refused" : "settled")} ({outcome.Message}).");
 
             if (outcome.WasRefused) continue;

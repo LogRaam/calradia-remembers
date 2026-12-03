@@ -106,7 +106,7 @@ namespace CalradiaRemembers.Chat
          starter.AddDialogLine(
             "cr_captive_stage_intercept",
             "start", "cr_captive_stage_hold",
-            "So. Here you are.",
+            "{=CR_STAGER_HereYouAre}So. Here you are.",
             () => IsStaging
                && (_pending?.Kind == ChatSceneKind.VictimEncounter || _pending?.Kind == ChatSceneKind.CaptorScene),
             OnInterceptLineReached,
@@ -118,7 +118,7 @@ namespace CalradiaRemembers.Chat
          starter.AddDialogLine(
             "cr_intercept_stage_intercept",
             "start", "cr_captive_stage_hold",
-            "You. A word, before you go any further.",
+            "{=CR_STAGER_AWordBefore}You. A word, before you go any further.",
             () => IsStaging && _pending?.Kind == ChatSceneKind.PlainConversation,
             OnInterceptLineReached,
             200);
@@ -128,7 +128,7 @@ namespace CalradiaRemembers.Chat
          starter.AddDialogLine(
             "cr_audience_stage_intercept",
             "start", "cr_captive_stage_hold",
-            "A moment of your time, if I may.",
+            "{=CR_STAGER_MomentOfTime}A moment of your time, if I may.",
             () => IsStaging && _pending?.Kind == ChatSceneKind.CompanionAudience,
             OnInterceptLineReached,
             200);
@@ -137,7 +137,7 @@ namespace CalradiaRemembers.Chat
          starter.AddDialogLine(
             "cr_tale_meeting_stage_intercept",
             "start", "cr_captive_stage_hold",
-            "Oh. It is you.",
+            "{=CR_STAGER_OhItIsYou}Oh. It is you.",
             () => IsStaging && _pending?.Kind == ChatSceneKind.TaleMeeting,
             OnInterceptLineReached,
             200);
@@ -146,7 +146,7 @@ namespace CalradiaRemembers.Chat
          starter.AddDialogLine(
             "cr_envoy_stage_intercept",
             "start", "cr_captive_stage_hold",
-            "I come under a flag of truce, with a message from my lord.",
+            "{=CR_STAGER_FlagOfTruce}I come under a flag of truce, with a message from my lord.",
             () => IsStaging && _pending?.Kind == ChatSceneKind.EnvoyAudience,
             OnInterceptLineReached,
             200);
@@ -156,7 +156,7 @@ namespace CalradiaRemembers.Chat
          starter.AddDialogLine(
             "cr_briefed_return_intercept",
             "start", "cr_captive_stage_hold",
-            "You have had your moment. Now, then.",
+            "{=CR_STAGER_HadYourMoment}You have had your moment. Now, then.",
             () => IsStaging && _pending?.Kind == ChatSceneKind.BriefedReturn,
             OnInterceptLineReached,
             200);
@@ -166,7 +166,7 @@ namespace CalradiaRemembers.Chat
          starter.AddDialogLine(
             "cr_postduel_stage_intercept",
             "start", "cr_captive_stage_hold",
-            "The matter is settled. Now hear me.",
+            "{=CR_STAGER_MatterSettled}The matter is settled. Now hear me.",
             () => IsStaging && _pending?.Kind == ChatSceneKind.PostDuel,
             OnInterceptLineReached,
             200);

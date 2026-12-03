@@ -141,9 +141,9 @@ namespace CalradiaRemembers.Chat
             OnPropertyChanged(nameof(KillRollStayArt));
          }
 
-         KillRollTitle = $"Take the life of {target.Name}?";
-         KillRollChanceText = $"Chance: {chance} in 100";
-         KillRollReasons = KillAttemptPolicy.ChanceReasons(facts) + " This cannot be undone, and the realm will answer for it.";
+         KillRollTitle = CrText.T("{=CR_CHAT_KillTitle}Take the life of {NAME}?", ("NAME", target.Name));
+         KillRollChanceText = CrText.T("{=CR_CHAT_KillChance}Chance: {CHANCE} in 100", ("CHANCE", chance));
+         KillRollReasons = CrText.T("{=CR_CHAT_KillReasons}{REASONS} This cannot be undone, and the realm will answer for it.", ("REASONS", KillAttemptPolicy.ChanceReasons(facts)));
          KillRollShownText = "";
          IsKillRollLanded = false;
          IsKillRollSucceeded = false;
@@ -167,7 +167,7 @@ namespace CalradiaRemembers.Chat
          ModLog.Info($"[VIOLENCE] kill_npc declined by the player; {attempt.Target?.Name} lives and nothing was recorded.");
          CloseKillRollOverlay();
          _killAttempt = null;
-         AppendSystemNotice($"You stay your hand. {attempt.Target?.Name} lives.");
+         AppendSystemNotice(CrText.T("{=CR_CHAT_KillStay}You stay your hand. {NAME} lives.", ("NAME", attempt.Target?.Name)));
       }
 
       /// <summary>The player strikes: the game rolls and the deed is done now; the number then plays out to it.</summary>
@@ -341,9 +341,9 @@ namespace CalradiaRemembers.Chat
                _conversationEnded = true;
                IsSendEnabled = false;
                IsPrivateRequestVisible = false;
-               CloseButtonText = "Leave";
+               CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
                NotifyConversationEndedChanged();
-               AppendSystemNotice($"{attempt.Target?.Name} is dead. There is no one left to speak with.");
+               AppendSystemNotice(CrText.T("{=CR_CHAT_KillDead}{NAME} is dead. There is no one left to speak with.", ("NAME", attempt.Target?.Name)));
 
                return;
             default:

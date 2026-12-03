@@ -804,13 +804,12 @@ namespace CalradiaRemembers.GameState
          if (parts.Count == 0) return null;
 
          var message = $"{npcHero.Name} rewards you: {string.Join(", ", parts)}.";
-         MBInformationManager.AddQuickInformation(
-            CrText.Of("{=CR_ACTION_QuestRewards}{NAME} rewards you: {PARTS}.", ("NAME", npcHero.Name), ("PARTS", string.Join(", ", shownParts))),
-            0, npcHero.CharacterObject);
+         TextObject shownLine = CrText.Of("{=CR_ACTION_QuestRewards}{NAME} rewards you: {PARTS}.", ("NAME", npcHero.Name), ("PARTS", string.Join(", ", shownParts)));
+         MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
          PlaySound(ModSettings.RelationIncreaseSound);
          ModLog.Info($"[QUEST] {message}");
 
-         return new ActionOutcome(message, true);
+         return new ActionOutcome(message, true).Showing(shownLine);
       }
 
       /// <inheritdoc />
@@ -2724,10 +2723,11 @@ namespace CalradiaRemembers.GameState
             MarriageApprovalBehavior.Instance.Grant(spouse, npcHero, day);
 
             var msg = $"{npcHero.Name} blesses a match between you and {spouse.Name}. Their house will favor the union.";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_GrantBlessing}{NAME} blesses a match between you and {SPOUSE}. Their house will favor the union.", ("NAME", npcHero.Name), ("SPOUSE", spouse.Name)), 0, npcHero.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_GrantBlessing}{NAME} blesses a match between you and {SPOUSE}. Their house will favor the union.", ("NAME", npcHero.Name), ("SPOUSE", spouse.Name));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
             ModLog.Info($"[ACTION] grant_blessing: {npcHero.Name} consented to the player marrying {spouse.Name}.");
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -2787,10 +2787,11 @@ namespace CalradiaRemembers.GameState
             }
 
             string msg = $"{npcHero.Name} consents: {verdict.A.Name} of your clan and {verdict.B.Name} of {verdict.B.Clan?.Name} are wed.";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_ArrangeMarriageConsent}{NAME} consents: {A} of your clan and {B} of {CLAN} are wed.", ("NAME", npcHero.Name), ("A", verdict.A.Name), ("B", verdict.B.Name), ("CLAN", verdict.B.Clan?.Name)), 0, npcHero.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_ArrangeMarriageConsent}{NAME} consents: {A} of your clan and {B} of {CLAN} are wed.", ("NAME", npcHero.Name), ("A", verdict.A.Name), ("B", verdict.B.Name), ("CLAN", verdict.B.Clan?.Name));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
             ModLog.Info($"[ACTION] arrange_marriage: {verdict.A.Name} (player clan) wed {verdict.B.Name} ({verdict.B.Clan?.Name}), consent by {npcHero.Name}.");
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -2857,10 +2858,11 @@ namespace CalradiaRemembers.GameState
             }
 
             string msg = $"{npcHero.Name} now governs {verdict.Fief.Name} in your name.";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_AppointGovernor}{NAME} now governs {FIEF} in your name.", ("NAME", npcHero.Name), ("FIEF", verdict.Fief.Name)), 0, npcHero.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_AppointGovernor}{NAME} now governs {FIEF} in your name.", ("NAME", npcHero.Name), ("FIEF", verdict.Fief.Name));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
             ModLog.Info($"[ACTION] appoint_governor: {npcHero.Name} appointed governor of {verdict.Fief.Name}.");
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -2905,10 +2907,11 @@ namespace CalradiaRemembers.GameState
             }
 
             string msg = $"{npcHero.Name} now serves as your {verdict.Role}.";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_AssignPartyRole}{NAME} now serves as your {ROLE}.", ("NAME", npcHero.Name), ("ROLE", verdict.Role)), 0, npcHero.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_AssignPartyRole}{NAME} now serves as your {ROLE}.", ("NAME", npcHero.Name), ("ROLE", verdict.Role));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
             ModLog.Info($"[ACTION] assign_party_role: {npcHero.Name} assigned party role {verdict.Role}.");
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -2952,14 +2955,13 @@ namespace CalradiaRemembers.GameState
             string msg = verdict.WasGovernor
                ? $"{npcHero.Name} steps down from governing {verdict.GovernedFief} and rejoins your party."
                : $"{npcHero.Name} rejoins your party.";
-            MBInformationManager.AddQuickInformation(
-               verdict.WasGovernor
-                  ? CrText.Of("{=CR_ACTION_RejoinPartyFromGovernor}{NAME} steps down from governing {FIEF} and rejoins your party.", ("NAME", npcHero.Name), ("FIEF", verdict.GovernedFief))
-                  : CrText.Of("{=CR_ACTION_RejoinParty}{NAME} rejoins your party.", ("NAME", npcHero.Name)),
-               0, npcHero.CharacterObject);
+            TextObject shownLine = verdict.WasGovernor
+               ? CrText.Of("{=CR_ACTION_RejoinPartyFromGovernor}{NAME} steps down from governing {FIEF} and rejoins your party.", ("NAME", npcHero.Name), ("FIEF", verdict.GovernedFief))
+               : CrText.Of("{=CR_ACTION_RejoinParty}{NAME} rejoins your party.", ("NAME", npcHero.Name));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
             ModLog.Info($"[ACTION] rejoin_party: {npcHero.Name} rejoined the player's party.");
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -3121,10 +3123,11 @@ namespace CalradiaRemembers.GameState
             if (!door.Happened) return ActionOutcome.Refused(door.NotHappenedLine($"Peace between {leaderFaction.Name} and {target.Name}"));
 
             string msg = $"By your mediation, {leaderFaction.Name} and {target.Name} lay down their arms and make peace.";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_MediatePeace}By your mediation, {FACTION_A} and {FACTION_B} lay down their arms and make peace.", ("FACTION_A", leaderFaction.Name), ("FACTION_B", target.Name)), 0, npcHero.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_MediatePeace}By your mediation, {FACTION_A} and {FACTION_B} lay down their arms and make peace.", ("FACTION_A", leaderFaction.Name), ("FACTION_B", target.Name));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
             ModLog.Info($"[ACTION] mediate_peace: brokered peace between {leaderFaction.Name} and {target.Name}.");
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -3175,10 +3178,11 @@ namespace CalradiaRemembers.GameState
             }
 
             string msg = $"{verdict.Fief.Name} passes to {npcHero.Name}'s house by your decree (-{FiefTransferPolicy.GrantInfluenceCost} influence).";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_GrantFief}{FIEF} passes to {NAME}'s house by your decree (-{COST} influence).", ("FIEF", verdict.Fief.Name), ("NAME", npcHero.Name), ("COST", FiefTransferPolicy.GrantInfluenceCost)), 0, npcHero.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_GrantFief}{FIEF} passes to {NAME}'s house by your decree (-{COST} influence).", ("FIEF", verdict.Fief.Name), ("NAME", npcHero.Name), ("COST", FiefTransferPolicy.GrantInfluenceCost));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
             ModLog.Info($"[ACTION] grant_fief: {verdict.Fief.Name} granted to {npcHero.Name}'s clan by royal decision.");
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -3235,10 +3239,11 @@ namespace CalradiaRemembers.GameState
             }
 
             string msg = $"{verdict.Fief.Name} is stripped from {npcHero.Name} and returns to the crown.";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_RevokeFief}{FIEF} is stripped from {NAME} and returns to the crown.", ("FIEF", verdict.Fief.Name), ("NAME", npcHero.Name)), 0, npcHero.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_RevokeFief}{FIEF} is stripped from {NAME} and returns to the crown.", ("FIEF", verdict.Fief.Name), ("NAME", npcHero.Name));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
             ModLog.Info($"[ACTION] revoke_fief: {npcHero.Name} was stripped of {verdict.Fief.Name} by royal decision; a grudge is planted.");
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -3285,14 +3290,13 @@ namespace CalradiaRemembers.GameState
             string msg = verdict.WasGovernor
                ? $"{npcHero.Name} is stripped of the governorship of {verdict.GovernedFief} and cast out of your clan."
                : $"{npcHero.Name} is cast out of your clan.";
-            MBInformationManager.AddQuickInformation(
-               verdict.WasGovernor
-                  ? CrText.Of("{=CR_ACTION_ExpelFromClanGovernor}{NAME} is stripped of the governorship of {FIEF} and cast out of your clan.", ("NAME", npcHero.Name), ("FIEF", verdict.GovernedFief))
-                  : CrText.Of("{=CR_ACTION_ExpelFromClan}{NAME} is cast out of your clan.", ("NAME", npcHero.Name)),
-               0, npcHero.CharacterObject);
+            TextObject shownLine = verdict.WasGovernor
+               ? CrText.Of("{=CR_ACTION_ExpelFromClanGovernor}{NAME} is stripped of the governorship of {FIEF} and cast out of your clan.", ("NAME", npcHero.Name), ("FIEF", verdict.GovernedFief))
+               : CrText.Of("{=CR_ACTION_ExpelFromClan}{NAME} is cast out of your clan.", ("NAME", npcHero.Name));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
             ModLog.Info($"[ACTION] expel_from_clan: {npcHero.Name} was expelled from the player's clan; a grudge is planted.");
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -3346,10 +3350,11 @@ namespace CalradiaRemembers.GameState
             }
 
             string msg = $"{npcHero.Name} will draw {verdict.ClampedAmountPerDay} denars a day from your coffers for the next {StipendPolicy.TrancheDays} days.";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_GrantStipend}{NAME} will draw {AMOUNT} denars a day from your coffers for the next {DAYS} days.", ("NAME", npcHero.Name), ("AMOUNT", verdict.ClampedAmountPerDay), ("DAYS", StipendPolicy.TrancheDays)), 0, npcHero.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_GrantStipend}{NAME} will draw {AMOUNT} denars a day from your coffers for the next {DAYS} days.", ("NAME", npcHero.Name), ("AMOUNT", verdict.ClampedAmountPerDay), ("DAYS", StipendPolicy.TrancheDays));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
             ModLog.Info($"[ACTION] grant_stipend: {npcHero.Name} granted {verdict.ClampedAmountPerDay}/day for {StipendPolicy.TrancheDays} days.");
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -3461,7 +3466,7 @@ namespace CalradiaRemembers.GameState
             MBInformationManager.AddQuickInformation(shownOath, 0, npcHero.CharacterObject);
             ModLog.Info($"[ACTION] swear_oath: {npcHero.Name} swore a {verdict.Kind} oath.");
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownOath);
          }
          catch (Exception ex)
          {
@@ -4448,9 +4453,10 @@ namespace CalradiaRemembers.GameState
             ModLog.Info($"[ACTION] part_ways: {npcHero.Name} leaves the player's party.");
 
             var leaveMsg = $"{npcHero.Name} takes their leave and returns to their own affairs.";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_PartWays}{NAME} takes their leave and returns to their own affairs.", ("NAME", npcHero.Name)), 0, npcHero.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_PartWays}{NAME} takes their leave and returns to their own affairs.", ("NAME", npcHero.Name));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
 
-            return new ActionOutcome(leaveMsg, true);
+            return new ActionOutcome(leaveMsg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -4673,9 +4679,10 @@ namespace CalradiaRemembers.GameState
             ModLog.Info($"[ACTION] accept_other_partners: {npcHero.Name} accepts the player's other partners, remaining his alone.");
 
             var msg = $"{npcHero.Name} accepts that you keep others, and remains yours alone.";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_AcceptOtherPartners}{NAME} accepts that you keep others, and remains yours alone.", ("NAME", npcHero.Name)), 0, npcHero.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_AcceptOtherPartners}{NAME} accepts that you keep others, and remains yours alone.", ("NAME", npcHero.Name));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -4733,9 +4740,10 @@ namespace CalradiaRemembers.GameState
             ModLog.Info($"[ACTION] open_relationship: {npcHero.Name} and the player now hold reciprocal open terms.");
 
             var msg = $"You and {npcHero.Name} now hold open terms: each free to love another, and neither wronged by it.";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_OpenRelationship}You and {NAME} now hold open terms: each free to love another, and neither wronged by it.", ("NAME", npcHero.Name)), 0, npcHero.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_OpenRelationship}You and {NAME} now hold open terms: each free to love another, and neither wronged by it.", ("NAME", npcHero.Name));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -4780,9 +4788,10 @@ namespace CalradiaRemembers.GameState
             ModLog.Info($"[ACTION] close_relationship: {npcHero.Name} and the player no longer hold open terms (existing lover, if any, untouched).");
 
             var msg = $"You and {npcHero.Name} no longer hold open terms: she will take no new lovers.";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_CloseRelationship}You and {NAME} no longer hold open terms: she will take no new lovers.", ("NAME", npcHero.Name)), 0, npcHero.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_CloseRelationship}You and {NAME} no longer hold open terms: she will take no new lovers.", ("NAME", npcHero.Name));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -4834,9 +4843,10 @@ namespace CalradiaRemembers.GameState
             ModLog.Info($"[ACTION] end_affair: {npcHero.Name} gave up {loverName}; lover link and tracking fields reset.");
 
             var msg = $"{npcHero.Name} gives up {loverName}. The affair is ended.";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_EndAffair}{NAME} gives up {LOVER}. The affair is ended.", ("NAME", npcHero.Name), ("LOVER", loverName)), 0, npcHero.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_EndAffair}{NAME} gives up {LOVER}. The affair is ended.", ("NAME", npcHero.Name), ("LOVER", loverName));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -5247,9 +5257,10 @@ namespace CalradiaRemembers.GameState
                       + $"{lordClan.Name} at {npcHero.Name}'s word{where}.");
 
             var msg = $"{companion.Name} takes service with {npcHero.Name} and leaves your clan.";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_TakeIntoService}{COMPANION} takes service with {NAME} and leaves your clan.", ("COMPANION", companion.Name), ("NAME", npcHero.Name)), 0, companion.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_TakeIntoService}{COMPANION} takes service with {NAME} and leaves your clan.", ("COMPANION", companion.Name), ("NAME", npcHero.Name));
+            MBInformationManager.AddQuickInformation(shownLine, 0, companion.CharacterObject);
 
-            return new ActionOutcome(msg, true);
+            return new ActionOutcome(msg, true).Showing(shownLine);
          }
          catch (Exception ex)
          {
@@ -5968,11 +5979,10 @@ namespace CalradiaRemembers.GameState
          // Banner: correct hero name + NPC portrait. No soundEventPath — that
          // parameter does not trigger custom-bank events reliably. Sound below.
          string deltaText = delta.ToString("+#;-#;0");
-         MBInformationManager.AddQuickInformation(
-            delta > 0
-               ? CrText.Of("{=CR_ACTION_RegardWarmer}{NAME} regards you more warmly. ({DELTA})", ("NAME", npcHero.Name), ("DELTA", deltaText))
-               : CrText.Of("{=CR_ACTION_RegardColder}{NAME} regards you more coldly. ({DELTA})", ("NAME", npcHero.Name), ("DELTA", deltaText)),
-            0, npcHero.CharacterObject);
+         TextObject shownLine = delta > 0
+            ? CrText.Of("{=CR_ACTION_RegardWarmer}{NAME} regards you more warmly. ({DELTA})", ("NAME", npcHero.Name), ("DELTA", deltaText))
+            : CrText.Of("{=CR_ACTION_RegardColder}{NAME} regards you more coldly. ({DELTA})", ("NAME", npcHero.Name), ("DELTA", deltaText));
+         MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
 
          // Play the custom sound directly via FMOD event API.
          string soundPath = delta > 0
@@ -5982,7 +5992,7 @@ namespace CalradiaRemembers.GameState
 
          // 2.1: report the delta ACTUALLY applied (after gate + clamp), so the StoryLog and the affront rumor
          // read the real change rather than the raw proposal.
-         return new ActionOutcome(message, delta > 0, appliedRelationDelta: after - before);
+         return new ActionOutcome(message, delta > 0, appliedRelationDelta: after - before).Showing(shownLine);
       }
 
       /// <summary>
@@ -6066,10 +6076,11 @@ namespace CalradiaRemembers.GameState
             context.Profile.LastTaughtHour = CampaignTime.Now.ToHours;
 
             string message = $"{npcHero.Name} teaches you {skillLabel}. (+{granted} XP)";
-            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_ACTION_TeachSkill}{NAME} teaches you {SKILL}. (+{XP} XP)", ("NAME", npcHero.Name), ("SKILL", skillLabel), ("XP", granted)), 0, npcHero.CharacterObject);
+            TextObject shownLine = CrText.Of("{=CR_ACTION_TeachSkill}{NAME} teaches you {SKILL}. (+{XP} XP)", ("NAME", npcHero.Name), ("SKILL", skillLabel), ("XP", granted));
+            MBInformationManager.AddQuickInformation(shownLine, 0, npcHero.CharacterObject);
             ModLog.Info($"[ACTION] teach_skill: {npcHero.Name} taught {skillLabel} to the player (+{granted} XP, teacher level {teacherLevel}, requested {requested}).");
 
-            return new ActionOutcome(message, true);
+            return new ActionOutcome(message, true).Showing(shownLine);
          }
          catch (Exception ex)
          {

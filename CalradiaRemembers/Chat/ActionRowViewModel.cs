@@ -16,6 +16,7 @@
 #region
 
 using System;
+using CalradiaRemembers.Foundation;
 using TaleWorlds.Library;
 
 #endregion
@@ -62,7 +63,7 @@ namespace CalradiaRemembers.Chat
       [DataSourceProperty] public bool IsShut => Kind == ActionRowKind.Shut;
 
       /// <summary>The link's words. Held here rather than in the prefab so the wording is changed in one place.</summary>
-      [DataSourceProperty] public string AskText => "Ask this of them";
+      [DataSourceProperty] public string AskText => CrText.T("{=CR_CHAT_AskThis}Ask this of them");
 
       /// <summary>
       ///   The padlock's file path, carried on the ROW rather than read from the chat view model, because the

@@ -196,6 +196,86 @@
     <string id="CR_CAPTIVE_HasSentForYou" text="{CAPTOR} has sent for you." />
     <string id="CR_CAPTIVE_Summons" text="{CAPTOR} summons you" />
     <string id="CR_CAPTIVE_YourCaptor" text="your captor" />
+    <!-- CHAT -->
+    <string id="CR_CHAT_ACommoner" text="a commoner" />
+    <string id="CR_CHAT_AnswerHim" text="Answer him" />
+    <string id="CR_CHAT_AnswerThem" text="Answer them" />
+    <string id="CR_CHAT_AskThis" text="Ask this of them" />
+    <string id="CR_CHAT_BreakForIt" text="Break for it" />
+    <string id="CR_CHAT_ChallengeHangs" text="{NAME} lets the challenge hang, and will not take it up." />
+    <string id="CR_CHAT_ContentFilter" text="The model host's own content filter cut this reply short. This is the provider, not the mod; another attempt, model, or provider usually passes." />
+    <string id="CR_CHAT_Copied" text="Conversation copied to the clipboard ({COUNT} messages)." />
+    <string id="CR_CHAT_Done" text="Done" />
+    <string id="CR_CHAT_DuelAccepted" text="{NAME} takes up your challenge. Close this conversation to take the field." />
+    <string id="CR_CHAT_DuelBrawlAccepted" text="{NAME} takes you up on it. Close this conversation to settle it with fists." />
+    <string id="CR_CHAT_DuelBrawlCalledOut" text="{NAME} calls you out to settle it with fists. Close this conversation to answer." />
+    <string id="CR_CHAT_DuelDemanded" text="{NAME} demands satisfaction of you. Close this conversation to take the field." />
+    <string id="CR_CHAT_End" text="End" />
+    <string id="CR_CHAT_EndConversation" text="End conversation" />
+    <string id="CR_CHAT_HasEnded" text="{NAME} has ended the conversation." />
+    <string id="CR_CHAT_HelpTitle" text="How the chat window works" />
+    <string id="CR_CHAT_Humiliation" text="Word of this will spread. Your standing suffers: renown -{RENOWN}, influence -{INFLUENCE}." />
+    <string id="CR_CHAT_InviteAccept" text="Invite" />
+    <string id="CR_CHAT_InviteTextAll" text="Bring someone into this conversation: a companion, a lord riding with you, one of your prisoners, or someone standing here." />
+    <string id="CR_CHAT_InviteTextNoPrisoners" text="Bring someone travelling with you: a companion, or a lord riding with you." />
+    <string id="CR_CHAT_InviteTextTravelling" text="Bring someone travelling with you into this conversation: a companion, a lord riding with you, or one of your prisoners." />
+    <string id="CR_CHAT_InviteTitle" text="Invite Someone" />
+    <string id="CR_CHAT_JoinsConversation" text="{NAME} joins the conversation." />
+    <string id="CR_CHAT_JoinsYou" text="{NAME} joins you." />
+    <string id="CR_CHAT_KillChance" text="Chance: {CHANCE} in 100" />
+    <string id="CR_CHAT_KillDead" text="{NAME} is dead. There is no one left to speak with." />
+    <string id="CR_CHAT_KillReasons" text="{REASONS} This cannot be undone, and the realm will answer for it." />
+    <string id="CR_CHAT_KillStay" text="You stay your hand. {NAME} lives." />
+    <string id="CR_CHAT_KillTitle" text="Take the life of {NAME}?" />
+    <string id="CR_CHAT_LeaveSceneText" text="The scene ends here, and the tale moves on with what you found. You cannot come back to it." />
+    <string id="CR_CHAT_LeaveSceneTitle" text="Leave the scene?" />
+    <string id="CR_CHAT_LlmFailed" text="Calradia Remembers: the AI did not respond, an LLM call failed.{DETAIL} Check your model and endpoint; for a small local model, raise its context length and max output tokens. Enable Logging (Mod Options -&gt; Calradia Remembers) for the exact error." />
+    <string id="CR_CHAT_LongSceneSummary" text="Time slips away. Whatever your captors mean to do, they tire of it eventually (the threats, the handling, the long dragging hours) and at last they leave you bound and spent, the ordeal blurring into exhaustion behind you, over for now." />
+    <string id="CR_CHAT_MarriageUnsealed" text="({NAME} spoke of a marriage that was never actually sealed, no wedding took place. Run cr.marry_check {NAME} to see why.)" />
+    <string id="CR_CHAT_MessageRestored" text="Your message did not reach the AI. It has been restored below. Press Send to try again." />
+    <string id="CR_CHAT_ModelMode" text="Model: {MODE}" />
+    <string id="CR_CHAT_NoOneToInvite" text="No one travelling with you or standing here can be brought in." />
+    <string id="CR_CHAT_NoStyles" text="No narrative styles found. Add a .txt file to {FOLDER}." />
+    <string id="CR_CHAT_NothingToCopy" text="Nothing to copy yet." />
+    <string id="CR_CHAT_OrdealToll" text="The ordeal leaves its mark: you lose {LOST} health." />
+    <string id="CR_CHAT_OrderOthersOut" text="You order the others out. You are alone with your prisoner." />
+    <string id="CR_CHAT_OutOfEarshot" text="The others are out of earshot. You are alone with {NAME}." />
+    <string id="CR_CHAT_ParticipantsFootnote" text="Click a name to speak to them. A witness you speak to joins the conversation; at most {MAX} speak at once." />
+    <string id="CR_CHAT_PeopleStepAway" text="Your people step away. You are alone with {NAME}." />
+    <string id="CR_CHAT_PrivateWord" text="A private word" />
+    <string id="CR_CHAT_RefusalClosing" text="When they have finally had their fill, you are hauled up by the arms and dragged, bound and spent, back into the dark. The ordeal is over, for now." />
+    <string id="CR_CHAT_RejoinName" text="Rejoin {NAME}" />
+    <string id="CR_CHAT_RetireWithBlessing" text="{NAME} will retire from your service, with your blessing." />
+    <string id="CR_CHAT_RoleCompanion" text="companion" />
+    <string id="CR_CHAT_RoleHere" text="here" />
+    <string id="CR_CHAT_RolePrisoner" text="your prisoner" />
+    <string id="CR_CHAT_RoleTravellingLord" text="riding with you" />
+    <string id="CR_CHAT_Say" text="Say" />
+    <string id="CR_CHAT_Send" text="Send" />
+    <string id="CR_CHAT_SetYouFree" text="{NAME} has set you free." />
+    <string id="CR_CHAT_SharedMemories" text="Shared memories" />
+    <string id="CR_CHAT_StandingActive" text="speaking" />
+    <string id="CR_CHAT_StandingAnchor" text="the one you came to see" />
+    <string id="CR_CHAT_StandingLookingOn" text="looking on" />
+    <string id="CR_CHAT_StandingWitnessFull" text="watching ({MAX} already speak)" />
+    <string id="CR_CHAT_StandingWitnessJoin" text="watching: click to draw them in" />
+    <string id="CR_CHAT_SteelYourself" text="You steel yourself, and make your break for it..." />
+    <string id="CR_CHAT_StepBack" text="Step back" />
+    <string id="CR_CHAT_StepBackWithBlessing" text="{NAME} will step back from the field, with your blessing." />
+    <string id="CR_CHAT_StepOutside" text="Step outside" />
+    <string id="CR_CHAT_StepsBack" text="{NAME} steps back and listens." />
+    <string id="CR_CHAT_StyleAccept" text="Use this style" />
+    <string id="CR_CHAT_StyleButton" text="Style: {NAME}" />
+    <string id="CR_CHAT_StyleChosen" text="Narrative style: {NAME}. It applies from your next message." />
+    <string id="CR_CHAT_StyleCurrent" text="{NAME}   (current)" />
+    <string id="CR_CHAT_StyleText" text="How should the writing read? The style shapes the prose only, never who the characters are." />
+    <string id="CR_CHAT_StyleTitle" text="Narrative Style" />
+    <string id="CR_CHAT_TakeTheField" text="Take the field" />
+    <string id="CR_CHAT_TakenLeave" text="{NAME} has taken their leave. You may close the conversation." />
+    <string id="CR_CHAT_TearFree" text="You tear free and escape into the night. (The actual release applies as you leave.)" />
+    <string id="CR_CHAT_WhatRemembers" text="What {NAME} remembers" />
+    <string id="CR_CHAT_WhoIsHere" text="Who Is Here" />
+    <string id="CR_CHAT_WitnessLeaves" text="{NAME} leaves the conversation." />
     <!-- CHRONICLE -->
     <string id="CR_CHRONICLE_Illuminate" text="Illuminate" />
     <string id="CR_CHRONICLE_IlluminateNew" text="Illuminate new deeds" />
@@ -207,6 +287,7 @@
     <!-- COMMON -->
     <string id="CR_COMMON_Accept" text="Accept" />
     <string id="CR_COMMON_Cancel" text="Cancel" />
+    <string id="CR_COMMON_Choose" text="Choose" />
     <string id="CR_COMMON_Close" text="Close" />
     <string id="CR_COMMON_Confirm" text="Confirm" />
     <string id="CR_COMMON_Decline" text="Decline" />
@@ -214,11 +295,25 @@
     <string id="CR_COMMON_HerObject" text="her" />
     <string id="CR_COMMON_Him" text="him" />
     <string id="CR_COMMON_His" text="his" />
+    <string id="CR_COMMON_Leave" text="Leave" />
     <string id="CR_COMMON_NotNow" text="Not now" />
     <string id="CR_COMMON_Ok" text="OK" />
+    <string id="CR_COMMON_Stay" text="Stay" />
     <!-- COMMONERS -->
     <string id="CR_COMMONERS_AskNews" text="What's the news here?" />
     <string id="CR_COMMONERS_Reply" text="Aye, a word. What would you know?" />
+    <!-- COUNCIL -->
+    <string id="CR_COUNCIL_Convene" text="Convene" />
+    <string id="CR_COUNCIL_HoldText" text="What council would you convene?" />
+    <string id="CR_COUNCIL_HoldTitle" text="Hold a Council" />
+    <string id="CR_COUNCIL_NoDecisions" text="No decisions yet." />
+    <string id="CR_COUNCIL_NoOneSpeaks" text="(The council exchanges glances, but no one speaks.)" />
+    <string id="CR_COUNCIL_NoOneToSeat" text="There is no one to seat at a council right now." />
+    <string id="CR_COUNCIL_NotAtSea" text="You cannot convene a council at sea." />
+    <string id="CR_COUNCIL_ParleyWith" text="A parley with {KINGDOM} ({LEADER})" />
+    <string id="CR_COUNCIL_Pledges" text="{NAME} pledges: {DETAIL}" />
+    <string id="CR_COUNCIL_UnknownName" text="Unknown" />
+    <string id="CR_COUNCIL_Withdraws" text="{NAME} withdraws: {DETAIL}" />
     <!-- COURIER -->
     <string id="CR_COURIER_CannotReceive" text="{NAME} can no longer receive letters." />
     <string id="CR_COURIER_CourierTo" text="Courier to {NAME}" />
@@ -690,6 +785,8 @@
     <string id="CR_ESCORT_ArmyJoinsYou" text="{NAME} joins your army. The target: {TARGET}." />
     <string id="CR_ESCORT_ArmyNotRaised" text="The army with {NAME} could not be raised." />
     <string id="CR_ESCORT_YouMarchInArmy" text="You march in {NAME}'s army. The target: {TARGET}." />
+    <!-- EXPLORE -->
+    <string id="CR_EXPLORE_AllFound" text="Everything this place had to show you is found. You may end the scene when you wish." />
     <!-- GRUDGE -->
     <string id="CR_GRUDGE_KinBloodGrudge" text="{NAME}'s kin now hold a blood grudge against you." />
     <!-- HELPPLEA -->
@@ -811,6 +908,17 @@
     <string id="CR_LETTER_WriteLetter" text="Write Letter" />
     <!-- LOG -->
     <string id="CR_LOG_FileChannelBroken" text="[{TAG}] logging is ON but the log FILE could not be written: {PATH}. On-screen messages still work. Check that the folder exists and is writable." />
+    <!-- MANUAL -->
+    <string id="CR_MANUAL_Amount" text="Amount?" />
+    <string id="CR_MANUAL_ChooseAction" text="Choose an action to take with {NAME}:" />
+    <string id="CR_MANUAL_DailyWage" text="Daily wage in denars (clamped to the policy's range)?" />
+    <string id="CR_MANUAL_GiveHowMany" text="How many denars do you give {NAME}? (You carry {GOLD}.)" />
+    <string id="CR_MANUAL_HiringPrice" text="Agreed hiring price? (blank = the asking price of {PRICE} denars)" />
+    <string id="CR_MANUAL_LayTogether" text="You and {NAME} lay together. Whether a child comes of it, time will tell." />
+    <string id="CR_MANUAL_NothingEligible" text="There is nothing eligible to name right now." />
+    <string id="CR_MANUAL_NothingOpen" text="Nothing is open to you with {NAME} just now. Each greyed action says what it would take." />
+    <string id="CR_MANUAL_NothingToDo" text="There is nothing you can do to {NAME} right now." />
+    <string id="CR_MANUAL_Title" text="Actions" />
     <!-- MAP -->
     <string id="CR_MAP_CannotConvene" text="You cannot convene a council here." />
     <string id="CR_MAP_HoldCouncil" text="Hold a council" />
@@ -885,6 +993,24 @@
     <string id="CR_NEMESIS_NoResponse" text="No response" />
     <string id="CR_NEMESIS_NotThisDay" text="Not this day." />
     <string id="CR_NEMESIS_UnfinishedTask" text="{LORD} already has an unfinished task for you." />
+    <!-- OFFER -->
+    <string id="CR_OFFER_ACaptive" text="a captive" />
+    <string id="CR_OFFER_APrisoner" text="A prisoner" />
+    <string id="CR_OFFER_Ask" text="Ask" />
+    <string id="CR_OFFER_AskHowMany" text="How many denars do you ask for {NAMED}? (Worth {VALUE}.)" />
+    <string id="CR_OFFER_BackToPurse" text="Back to the purse" />
+    <string id="CR_OFFER_GiveIt" text="Give it" />
+    <string id="CR_OFFER_GiveOrSell" text="Give or sell?" />
+    <string id="CR_OFFER_GiveThem" text="Give them" />
+    <string id="CR_OFFER_GoodsOrGold" text="Goods or gold" />
+    <string id="CR_OFFER_LearnMore" text="Learn more..." />
+    <string id="CR_OFFER_NamedWorth" text="{NAMED} (worth {VALUE} denars)" />
+    <string id="CR_OFFER_PrisonerText" text="Which captive do you hand over?" />
+    <string id="CR_OFFER_PrisonerTitle" text="Offer a Prisoner" />
+    <string id="CR_OFFER_SellIt" text="Sell it for a price" />
+    <string id="CR_OFFER_SellThem" text="Sell them for one price" />
+    <string id="CR_OFFER_WhatOffer" text="What do you offer?" />
+    <string id="CR_OFFER_YourPrice" text="Your price" />
     <!-- OPENLOVER -->
     <string id="CR_OPENLOVER_GrownClose" text="Word reaches you that {NAME} has grown close to {LOVER}, as is her right under your open terms." />
     <string id="CR_OPENLOVER_UnfaithfulSecretLover" text="Word reaches you that {NAME} has been unfaithful, taking {LOVER} as a secret lover." />
@@ -904,6 +1030,15 @@
     <string id="CR_SAVE_StoreTooLarge" text="Calradia Remembers: the store '{KEY}' grew too large to save safely and was left out of this save. Please report it with your log." />
     <!-- SCHEME -->
     <string id="CR_SCHEME_AbettorBacklash" text="Word spreads that you had a hand in the plot against {NAME}." />
+    <!-- STAGER -->
+    <string id="CR_STAGER_AWordBefore" text="You. A word, before you go any further." />
+    <string id="CR_STAGER_FlagOfTruce" text="I come under a flag of truce, with a message from my lord." />
+    <string id="CR_STAGER_HadYourMoment" text="You have had your moment. Now, then." />
+    <string id="CR_STAGER_HereYouAre" text="So. Here you are." />
+    <string id="CR_STAGER_MatterSettled" text="The matter is settled. Now hear me." />
+    <string id="CR_STAGER_MomentOfTime" text="A moment of your time, if I may." />
+    <string id="CR_STAGER_OhItIsYou" text="Oh. It is you." />
+    <string id="CR_STAGER_OneMoment" text="One moment, before we begin." />
     <!-- STANCE -->
     <string id="CR_STANCE_BladesTitle" text="Blades in the dark" />
     <string id="CR_STANCE_BreakAndRun" text="You break and run, and lose them in the crowded streets, this time." />

@@ -119,7 +119,7 @@ namespace CalradiaRemembers.Chat
 
       /// <summary>The placeholder shown in the Engagements panel while <see cref="Engagements" /> is empty.</summary>
       [DataSourceProperty]
-      public string EngagementsPlaceholderText => "No decisions yet.";
+      public string EngagementsPlaceholderText => CrText.T("{=CR_COUNCIL_NoDecisions}No decisions yet.");
 
       /// <summary>True while at least one engagement has been recorded (Inc 1); hides the empty-state placeholder.</summary>
       [DataSourceProperty]
@@ -1137,7 +1137,7 @@ namespace CalradiaRemembers.Chat
 
             // A reply with nothing at all must not leave the turn blank and silent.
             if (rendered == 0)
-               AppendNarration("(The council exchanges glances, but no one speaks.)");
+               AppendNarrationShown("(The council exchanges glances, but no one speaks.)", CrText.T("{=CR_COUNCIL_NoOneSpeaks}(The council exchanges glances, but no one speaks.)"));
 
             ApplyCouncilRelationShifts(parsed.RelationShifts, behavior); // live regard, actor-attributed
             ProcessCouncilResolutions(parsed.Resolutions);              // commitments, settled at the lift (also refreshes the Engagements panel from the real ledger)

@@ -386,7 +386,7 @@ namespace CalradiaRemembers.Chat
          {
             ActionOutcome outcome = NpcMemoryCampaignBehavior.Instance?.GameStateBridge
                .ExecuteAction(p.Action, p.Npc, p.Context);
-            if (outcome != null) host.AppendSystemMessageLine(outcome.Message, outcome.IsPositive);
+            if (outcome != null) host.AppendSystemMessageLine(outcome.Shown ?? outcome.Message, outcome.IsPositive);
 
             // A CONFIRMED action can still be REFUSED at the bridge (an active war, insolvency, a gate the
             // prompt let through). Mirror the inline path (ChatViewModel action loop): the refusal must reach

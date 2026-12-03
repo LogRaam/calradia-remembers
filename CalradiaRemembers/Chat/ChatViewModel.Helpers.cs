@@ -65,9 +65,7 @@ namespace CalradiaRemembers.Chat
          // a player guessing "check your model and endpoint" at what was really a timeout on a long prompt.
          string detail = string.IsNullOrWhiteSpace(reason) ? "" : $" ({reason.Trim()})";
          InformationManager.DisplayMessage(new InformationMessage(
-            "Calradia Remembers: the AI did not respond, an LLM call failed." + detail + " Check your model and " +
-            "endpoint; for a small local model, raise its context length and max output tokens. Enable Logging " +
-            "(Mod Options -> Calradia Remembers) for the exact error.",
+            CrText.T("{=CR_CHAT_LlmFailed}Calradia Remembers: the AI did not respond, an LLM call failed.{DETAIL} Check your model and endpoint; for a small local model, raise its context length and max output tokens. Enable Logging (Mod Options -> Calradia Remembers) for the exact error.", ("DETAIL", detail)),
             Colors.Red));
       }
 
@@ -109,7 +107,7 @@ namespace CalradiaRemembers.Chat
          if (renownLoss <= 0 && influenceLoss <= 0) return;
 
          AppendSystemMessage(
-            $"Word of this will spread. Your standing suffers — renown -{renownLoss}, influence -{influenceLoss}.",
+            CrText.T("{=CR_CHAT_Humiliation}Word of this will spread. Your standing suffers: renown -{RENOWN}, influence -{INFLUENCE}.", ("RENOWN", renownLoss), ("INFLUENCE", influenceLoss)),
             false);
       }
 
@@ -658,16 +656,18 @@ namespace CalradiaRemembers.Chat
 
          ReplacePlaceholder(placeholder, closingLine, speaker);
          RecordTranscript(false, speaker.Name, speaker.Hero?.StringId, closingLine);
-         AppendNarration(closingNarration);
+         // The record keeps the English (the next prompt reads it); the window shows the player's language.
+         AppendNarrationShown(closingNarration,
+            CrText.T("{=CR_CHAT_RefusalClosing}When they have finally had their fill, you are hauled up by the arms and dragged, bound and spent, back into the dark. The ordeal is over, for now."));
 
          _conversationEnded = true;
          _sceneContinuations = 0;
          IsScenePaused = false;
          IsPrivateRequestVisible = false;
-         CloseButtonText = "Leave";
+         CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
          IsPleaseContinueVisible = true;
          NotifyConversationEndedChanged();
-         AppendSystemMessage($"{profile?.Name} has ended the conversation.", false);
+         AppendSystemMessage(CrText.T("{=CR_CHAT_HasEnded}{NAME} has ended the conversation.", ("NAME", profile?.Name)), false);
          ModLog.Info($"[SCENE] model refusal intercepted — scene concluded in character for {profile?.Name}.");
       }
 
@@ -705,7 +705,7 @@ namespace CalradiaRemembers.Chat
          _sceneContinuations = 0;
          IsScenePaused = false;
          IsPrivateRequestVisible = false;
-         CloseButtonText = "Leave";
+         CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
          IsPleaseContinueVisible = true;
          NotifyConversationEndedChanged();
          ModLog.Info($"[SCENE] director reached Conclude — scene ended after {_captiveBeatCount} beat(s).");
@@ -721,7 +721,7 @@ namespace CalradiaRemembers.Chat
          _conversationEnded = true;
          IsSendEnabled = false;
          IsPrivateRequestVisible = false;
-         CloseButtonText = "Leave";
+         CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
          NotifyConversationEndedChanged();
          // As an ordinary close does (Gabriel, 18/07/2026: a greyed input alone reads as the chat going dead).
          AppendSystemNotice(SceneCloseNotice);
@@ -737,7 +737,7 @@ namespace CalradiaRemembers.Chat
          _conversationEnded = true;
          IsSendEnabled = false;
          IsPrivateRequestVisible = false;
-         CloseButtonText = "Leave";
+         CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
          NotifyConversationEndedChanged();
          AppendSystemNotice(SceneCloseNotice);
       }
@@ -749,9 +749,9 @@ namespace CalradiaRemembers.Chat
          _sceneContinuations = 0;
          IsScenePaused = false;
          IsPrivateRequestVisible = false;
-         CloseButtonText = "Leave";
+         CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
          NotifyConversationEndedChanged();
-         AppendSystemMessage("You tear free and escape into the night. (The actual release applies as you leave.)", true);
+         AppendSystemMessage(CrText.T("{=CR_CHAT_TearFree}You tear free and escape into the night. (The actual release applies as you leave.)"), true);
          ModLog.Info($"[ESCAPE] scene ended — player escaped from {profile?.Name}.");
       }
 
@@ -918,16 +918,18 @@ namespace CalradiaRemembers.Chat
       {
          const string summary =
             "Time slips away. Whatever your captors mean to do, they tire of it eventually — " + "the threats, the handling, the long dragging hours — and at last they leave you " + "bound and spent, the ordeal blurring into exhaustion behind you, over for now.";
-         AppendNarration(summary);
+         // The record keeps the English (the next prompt reads it); the window shows the player's language.
+         AppendNarrationShown(summary,
+            CrText.T("{=CR_CHAT_LongSceneSummary}Time slips away. Whatever your captors mean to do, they tire of it eventually (the threats, the handling, the long dragging hours) and at last they leave you bound and spent, the ordeal blurring into exhaustion behind you, over for now."));
 
          _conversationEnded = true;
          _sceneContinuations = 0;
          IsScenePaused = false;
          IsPrivateRequestVisible = false;
-         CloseButtonText = "Leave";
+         CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
          IsPleaseContinueVisible = true;
          NotifyConversationEndedChanged();
-         AppendSystemMessage($"{profile?.Name} has ended the conversation.", false);
+         AppendSystemMessage(CrText.T("{=CR_CHAT_HasEnded}{NAME} has ended the conversation.", ("NAME", profile?.Name)), false);
          ModLog.Info($"[SCENE] safety cap reached ({_captiveBeatCount} beats) — scene force-concluded with a summary.");
       }
 
@@ -968,7 +970,7 @@ namespace CalradiaRemembers.Chat
                _currentSpeakerHeroId = null; // they left — turns route back to the main NPC
             RefreshWitnessUi();
 
-            AppendSystemMessage($"{match.Name} leaves the conversation.", true);
+            AppendSystemMessage(CrText.T("{=CR_CHAT_WitnessLeaves}{NAME} leaves the conversation.", ("NAME", match.Name)), true);
             // Keep the departure in the transcript so every later prompt rebuild
             // knows they are gone and the NPC doesn't keep addressing them.
             RecordTranscript(false, match.Name, match.HeroStringId,
@@ -1383,9 +1385,9 @@ namespace CalradiaRemembers.Chat
          IsPrivateRequestVisible = false;
          IsPleaseContinueVisible = false;
          IsSendEnabled = false;
-         CloseButtonText = "Break for it";
+         CloseButtonText = CrText.T("{=CR_CHAT_BreakForIt}Break for it");
          NotifyConversationEndedChanged();
-         AppendSystemMessage("You steel yourself, and make your break for it...", false);
+         AppendSystemMessage(CrText.T("{=CR_CHAT_SteelYourself}You steel yourself, and make your break for it..."), false);
          ModLog.Info($"[ESCAPE] armed from chat; captor={speaker.Name}, {roster.Count} aggressor(s). Awaiting the 'Break for it' click.");
       }
 
@@ -1419,10 +1421,10 @@ namespace CalradiaRemembers.Chat
          _sceneContinuations = 0;
          IsScenePaused = false;
          IsPrivateRequestVisible = false;
-         CloseButtonText = "Leave";
+         CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
          IsPleaseContinueVisible = true;
          NotifyConversationEndedChanged();
-         AppendSystemMessage(freed ? $"{profile?.Name} has set you free." : $"{profile?.Name} has ended the conversation.", false);
+         AppendSystemMessage(freed ? CrText.T("{=CR_CHAT_SetYouFree}{NAME} has set you free.", ("NAME", profile?.Name)) : CrText.T("{=CR_CHAT_HasEnded}{NAME} has ended the conversation.", ("NAME", profile?.Name)), false);
       }
 
       /// <summary>
@@ -1566,7 +1568,8 @@ namespace CalradiaRemembers.Chat
          {
             // Recorded as scene narration rather than a bare system line, so it enters the transcript and the
             // NPC's very next reply is spoken by someone who knows they refused.
-            AppendNarration($"{profile?.Name ?? speakerName} lets the challenge hang, and will not take it up.");
+            AppendNarrationShown($"{profile?.Name ?? speakerName} lets the challenge hang, and will not take it up.",
+               CrText.T("{=CR_CHAT_ChallengeHangs}{NAME} lets the challenge hang, and will not take it up.", ("NAME", profile?.Name ?? speakerName)));
             DuelOutcomeApplier.Apply(reason, DuelResolution.NpcForfeited, opponent, null, _witnesses.Count, kind);
             IsSendEnabled = !_conversationEnded;
             ModLog.Info($"[DUEL] {speakerName} refused the player's challenge (acceptance score below the threshold).");
@@ -1592,15 +1595,17 @@ namespace CalradiaRemembers.Chat
          IsPrivateRequestVisible = false;
          IsPleaseContinueVisible = false;
          IsSendEnabled = false;
-         CloseButtonText = brawl ? playerIssued ? "Step outside" : "Answer them" : playerIssued ? "Take the field" : "Answer him";
+         CloseButtonText = brawl
+            ? playerIssued ? CrText.T("{=CR_CHAT_StepOutside}Step outside") : CrText.T("{=CR_CHAT_AnswerThem}Answer them")
+            : playerIssued ? CrText.T("{=CR_CHAT_TakeTheField}Take the field") : CrText.T("{=CR_CHAT_AnswerHim}Answer him");
          NotifyConversationEndedChanged();
          AppendSystemMessage(brawl
             ? playerIssued
-               ? $"{profile?.Name ?? speakerName} takes you up on it. Close this conversation to settle it with fists."
-               : $"{profile?.Name ?? speakerName} calls you out to settle it with fists. Close this conversation to answer."
+               ? CrText.T("{=CR_CHAT_DuelBrawlAccepted}{NAME} takes you up on it. Close this conversation to settle it with fists.", ("NAME", profile?.Name ?? speakerName))
+               : CrText.T("{=CR_CHAT_DuelBrawlCalledOut}{NAME} calls you out to settle it with fists. Close this conversation to answer.", ("NAME", profile?.Name ?? speakerName))
             : playerIssued
-               ? $"{profile?.Name ?? speakerName} takes up your challenge. Close this conversation to take the field."
-               : $"{profile?.Name ?? speakerName} demands satisfaction of you. Close this conversation to take the field.", false);
+               ? CrText.T("{=CR_CHAT_DuelAccepted}{NAME} takes up your challenge. Close this conversation to take the field.", ("NAME", profile?.Name ?? speakerName))
+               : CrText.T("{=CR_CHAT_DuelDemanded}{NAME} demands satisfaction of you. Close this conversation to take the field.", ("NAME", profile?.Name ?? speakerName)), false);
          string wagerLine = WagerLine(wagerRefusal, wager, wagerAsked, profile?.Name ?? speakerName);
          if (wagerLine != null) AppendSystemMessage(wagerLine, false);
          ModLog.Info($"[DUEL] armed from chat against {speakerName}: venue={venue}, "

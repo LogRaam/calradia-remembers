@@ -140,13 +140,13 @@ namespace CalradiaRemembers.Chat
 
             default: // OfferRoute.CategoryChoice (the player holds hero captives)
                var choices = new List<InquiryElement> {
-                  new InquiryElement("goods", "Goods or gold", null),
-                  new InquiryElement("prisoner", "A prisoner", null)
+                  new InquiryElement("goods", CrText.T("{=CR_OFFER_GoodsOrGold}Goods or gold"), null),
+                  new InquiryElement("prisoner", CrText.T("{=CR_OFFER_APrisoner}A prisoner"), null)
                };
                MBInformationManager.ShowMultiSelectionInquiry(new MultiSelectionInquiryData(
-                  "What do you offer?",
+                  CrText.T("{=CR_OFFER_WhatOffer}What do you offer?"),
                   "",
-                  choices, true, 1, 1, "Choose", "Cancel",
+                  choices, true, 1, 1, CrText.T("{=CR_COMMON_Choose}Choose"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
                   picked =>
                   {
                      if ((picked?.FirstOrDefault()?.Identifier as string) == "prisoner") OfferHeldPrisoner(host, prisoners);
@@ -197,12 +197,13 @@ namespace CalradiaRemembers.Chat
       {
          bool several = offers.Count > 1;
          var choices = new List<InquiryElement> {
-            new InquiryElement("give", several ? "Give them" : "Give it", null), new InquiryElement("sell", several ? "Sell them for one price" : "Sell it for a price", null)
+            new InquiryElement("give", several ? CrText.T("{=CR_OFFER_GiveThem}Give them") : CrText.T("{=CR_OFFER_GiveIt}Give it"), null),
+            new InquiryElement("sell", several ? CrText.T("{=CR_OFFER_SellThem}Sell them for one price") : CrText.T("{=CR_OFFER_SellIt}Sell it for a price"), null)
          };
          MBInformationManager.ShowMultiSelectionInquiry(new MultiSelectionInquiryData(
-            "Give or sell?",
-            $"{named} (worth {value:N0} denars)",
-            choices, true, 1, 1, "Choose", "Cancel",
+            CrText.T("{=CR_OFFER_GiveOrSell}Give or sell?"),
+            CrText.T("{=CR_OFFER_NamedWorth}{NAMED} (worth {VALUE} denars)", ("NAMED", named), ("VALUE", value.ToString("N0"))),
+            choices, true, 1, 1, CrText.T("{=CR_COMMON_Choose}Choose"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
             picked =>
             {
                if ((picked?.FirstOrDefault()?.Identifier as string) != "sell")
@@ -215,10 +216,10 @@ namespace CalradiaRemembers.Chat
                }
 
                InformationManager.ShowTextInquiry(new TextInquiryData(
-                  "Your price",
-                  $"How many denars do you ask for {named}? (Worth {value:N0}.)",
+                  CrText.T("{=CR_OFFER_YourPrice}Your price"),
+                  CrText.T("{=CR_OFFER_AskHowMany}How many denars do you ask for {NAMED}? (Worth {VALUE}.)", ("NAMED", named), ("VALUE", value.ToString("N0"))),
                   true, true,
-                  "Ask", "Cancel",
+                  CrText.T("{=CR_OFFER_Ask}Ask"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
                   priceText =>
                   {
                      if (!int.TryParse(priceText?.Trim().Replace(",", ""), out int price) || price <= 0) return;
@@ -243,11 +244,11 @@ namespace CalradiaRemembers.Chat
       /// <summary>Opens a picker of the held hero captives so the player can offer to sell one; the pick pre-fills the chat input.</summary>
       private void OfferHeldPrisoner(IOfferHost host, List<Hero> held)
       {
-         var options = held.Select(h => new InquiryElement(h, h.Name?.ToString() ?? "a captive", null)).ToList();
+         var options = held.Select(h => new InquiryElement(h, h.Name?.ToString() ?? CrText.T("{=CR_OFFER_ACaptive}a captive"), null)).ToList();
          MBInformationManager.ShowMultiSelectionInquiry(new MultiSelectionInquiryData(
-            "Offer a Prisoner",
-            "Which captive do you hand over?",
-            options, true, 1, 1, "Offer", "Cancel",
+            CrText.T("{=CR_OFFER_PrisonerTitle}Offer a Prisoner"),
+            CrText.T("{=CR_OFFER_PrisonerText}Which captive do you hand over?"),
+            options, true, 1, 1, CrText.T("{=CR_ITEM_Offer}Offer"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
             picked =>
             {
                if (picked?.FirstOrDefault()?.Identifier is not Hero captive) return;
@@ -287,7 +288,7 @@ namespace CalradiaRemembers.Chat
             Logic.Chat.PurseOfferText.AmountTitle,
             Logic.Chat.PurseOfferText.AmountPrompt(carried),
             true, true,
-            "Give", "Learn more...",
+            CrText.T("{=CR_ITEM_Give}Give"), CrText.T("{=CR_OFFER_LearnMore}Learn more..."),
             amountText =>
             {
                if (!int.TryParse(amountText?.Trim(), out int amount) || amount <= 0) return;
@@ -304,7 +305,7 @@ namespace CalradiaRemembers.Chat
             Logic.Chat.PurseOfferText.LearnMoreTitle,
             Logic.Chat.PurseOfferText.LearnMore(),
             true, true,
-            "Back to the purse", "Close",
+            CrText.T("{=CR_OFFER_BackToPurse}Back to the purse"), CrText.T("{=CR_COMMON_Close}Close"),
             () => PromptGoldOffer(host),
             null));
 

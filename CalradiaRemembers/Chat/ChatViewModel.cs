@@ -226,7 +226,7 @@ namespace CalradiaRemembers.Chat
       private NpcProfile _captorSceneProfile;
       private float _chatVisualOffsetX = -30f; // matches the prefab's resting ChatPanel.PositionXOffset
 
-      private string _closeButtonText = "End conversation";
+      private string _closeButtonText = CrText.T("{=CR_CHAT_EndConversation}End conversation");
 
       // ── Commoner mode payload (v1.1) ──────────────────────────────────────
       // Synthetic profile + settlement snapshot created per session; never stored.
@@ -318,7 +318,7 @@ namespace CalradiaRemembers.Chat
       ///   dormant in 2.5.22 until its layout has been seen in game.
       /// </summary>
       internal static bool ActionsPanelSwitchedOn;
-      private string _memoryPanelTitle = "Shared memories";
+      private string _memoryPanelTitle = CrText.T("{=CR_CHAT_SharedMemories}Shared memories");
       private MBBindingList<ChatMessageViewModel> _messages;
 
       private ChatMode _mode = ChatMode.Conversation;
@@ -503,7 +503,7 @@ namespace CalradiaRemembers.Chat
       private int _sceneContinuations;
       private NpcMemoryCampaignBehavior _scenePauseBehavior;
       private ChatSpeaker _scenePauseSpeaker;
-      private string _sendButtonText = "Send";
+      private string _sendButtonText = CrText.T("{=CR_CHAT_Send}Send");
 
       // A roleplay dossier shown ABOVE the portrait when the clicked line is a known NPC (hidden for the player's
       // own line or a heroless speaker): inline facts (culture / age / role / relation / personal regard), the
@@ -1176,7 +1176,7 @@ namespace CalradiaRemembers.Chat
       ///   it, got the same chaste writing the Mature prompt asks for, and concluded the button was broken.
       /// </summary>
       [DataSourceProperty]
-      public string ModelModeText => $"Model: {ModelModePolicy.DisplayName(LlmServices.ActiveModelMode, ModSettings.DramaturgeMode)}";
+      public string ModelModeText => CrText.T("{=CR_CHAT_ModelMode}Model: {MODE}", ("MODE", ModelModePolicy.DisplayName(LlmServices.ActiveModelMode, ModSettings.DramaturgeMode)));
 
       public Action OnCloseRequested { get; set; }
 
@@ -1468,9 +1468,9 @@ namespace CalradiaRemembers.Chat
          // draws a writing lens too, never the same as the last scene's.
          _captiveSceneStyle = CaptiveSceneText.PickStyleRegister(ref _lastCaptiveStyleIndex);
 
-         TitleText = ChatTitleText.For(prisonerProfile?.Name ?? "your prisoner");
-         CloseButtonText = "End";
-         SendButtonText = "Send";
+         TitleText = ChatTitleText.For(prisonerProfile?.Name ?? CrText.T("{=CR_CHAT_RolePrisoner}your prisoner"));
+         CloseButtonText = CrText.T("{=CR_CHAT_End}End");
+         SendButtonText = CrText.T("{=CR_CHAT_Send}Send");
       }
 
       /// <summary>
@@ -1487,9 +1487,9 @@ namespace CalradiaRemembers.Chat
          _commonsKnowledge = knowledge;
          _commonerSession = new ChatSession();
 
-         TitleText = ChatTitleText.For(profile?.Name ?? "a commoner");
-         CloseButtonText = "Leave";
-         SendButtonText = "Say";
+         TitleText = ChatTitleText.For(profile?.Name ?? CrText.T("{=CR_CHAT_ACommoner}a commoner"));
+         CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
+         SendButtonText = CrText.T("{=CR_CHAT_Say}Say");
       }
 
       /// <summary>
@@ -1998,6 +1998,14 @@ namespace CalradiaRemembers.Chat
          => AppendNarrationLine(text, insertBefore);
 
       /// <summary>
+      ///   A narration the player reads in their language while the record keeps the English: <paramref name="recorded" /> is what
+      ///   the transcript and the story archive hold (and so what a model reads back), <paramref name="shown" /> is what the
+      ///   window displays. For the fixed lines the mod writes itself; a line a model wrote has no other copy.
+      /// </summary>
+      private void AppendNarrationShown(string recorded, string shown)
+         => AppendNarrationLine(recorded, null, shown);
+
+      /// <summary>
       ///   True when this conversation is written in the novel style (stage 5, Gabriel 28/11/2026: "Narrative style" set to
       ///   Novel, and not a captive scene, which keeps its own voice contract). Roleplay by default.
       /// </summary>
@@ -2035,12 +2043,12 @@ namespace CalradiaRemembers.Chat
          AppendNarrationLine(text, insertBefore);
       }
 
-      private void AppendNarrationLine(string text, ChatMessageViewModel insertBefore)
+      private void AppendNarrationLine(string text, ChatMessageViewModel insertBefore, string shown = null)
       {
          if (string.IsNullOrWhiteSpace(text)) return;
          try
          {
-            var message = new ChatMessageViewModel(text, SceneNarrationColor);
+            var message = new ChatMessageViewModel(shown ?? text, SceneNarrationColor);
             int insertAt = insertBefore != null ? _messages.IndexOf(insertBefore) : -1;
             if (insertAt >= 0)
                _messages.Insert(insertAt, message);
@@ -2206,9 +2214,9 @@ namespace CalradiaRemembers.Chat
          if (Logic.AuthoredQuests.SceneLeavePolicy.AsksFirst(IsExplorationScene, SceneIsDone))
          {
             InformationManager.ShowInquiry(new InquiryData(
-               "Leave the scene?",
-               "The scene ends here, and the tale moves on with what you found. You cannot come back to it.",
-               true, true, "Leave", "Stay", () => OnCloseRequested?.Invoke(), null), true);
+               CrText.T("{=CR_CHAT_LeaveSceneTitle}Leave the scene?"),
+               CrText.T("{=CR_CHAT_LeaveSceneText}The scene ends here, and the tale moves on with what you found. You cannot come back to it."),
+               true, true, CrText.T("{=CR_COMMON_Leave}Leave"), CrText.T("{=CR_COMMON_Stay}Stay"), () => OnCloseRequested?.Invoke(), null), true);
 
             return;
          }
@@ -2521,8 +2529,8 @@ namespace CalradiaRemembers.Chat
             _currentSpeakerHeroId = null; // no witnesses left, back to the main NPC
             RefreshWitnessUi();
             AppendSystemMessage(prisoner
-               ? "You order the others out. You are alone with your prisoner."
-               : $"Your people step away. You are alone with {_npcHero?.Name}.", true);
+               ? CrText.T("{=CR_CHAT_OrderOthersOut}You order the others out. You are alone with your prisoner.")
+               : CrText.T("{=CR_CHAT_PeopleStepAway}Your people step away. You are alone with {NAME}.", ("NAME", _npcHero?.Name)), true);
             ModLog.Info(prisoner
                ? "[WITNESSES] private audience taken by force (the player's prisoner has no say)."
                : "[WITNESSES] private audience: every witness was the player's own, cleared at once.");
@@ -2604,7 +2612,7 @@ namespace CalradiaRemembers.Chat
 
             if (candidates.Count == 0)
             {
-               AppendSystemMessage("No one travelling with you or standing here can be brought in.", false);
+               AppendSystemMessage(CrText.T("{=CR_CHAT_NoOneToInvite}No one travelling with you or standing here can be brought in."), false);
 
                return;
             }
@@ -2612,13 +2620,13 @@ namespace CalradiaRemembers.Chat
             var elements = candidates.Select(c => new InquiryElement(c.Id, $"{c.Name} ({RoleLabel(c.Role)})", null)).ToList();
             MBInformationManager.ShowMultiSelectionInquiry(
                new MultiSelectionInquiryData(
-                  "Invite Someone",
+                  CrText.T("{=CR_CHAT_InviteTitle}Invite Someone"),
                   _exploration == null
-                     ? "Bring someone into this conversation: a companion, a lord riding with you, one of your prisoners, or someone standing here."
+                     ? CrText.T("{=CR_CHAT_InviteTextAll}Bring someone into this conversation: a companion, a lord riding with you, one of your prisoners, or someone standing here.")
                      : PrisonersMayBeInvited
-                        ? "Bring someone travelling with you into this conversation: a companion, a lord riding with you, or one of your prisoners."
-                        : "Bring someone travelling with you: a companion, or a lord riding with you.",
-                  elements, true, 0, 3, "Invite", "Cancel",
+                        ? CrText.T("{=CR_CHAT_InviteTextTravelling}Bring someone travelling with you into this conversation: a companion, a lord riding with you, or one of your prisoners.")
+                        : CrText.T("{=CR_CHAT_InviteTextNoPrisoners}Bring someone travelling with you: a companion, or a lord riding with you."),
+                  elements, true, 0, 3, CrText.T("{=CR_CHAT_InviteAccept}Invite"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
                   selected =>
                   {
                      foreach (InquiryElement element in selected ?? new List<InquiryElement>())
@@ -2631,7 +2639,7 @@ namespace CalradiaRemembers.Chat
                         if (entry == null) continue;
 
                         AddWitness(entry);
-                        AppendSystemMessage($"{entry.Name} joins you.", true);
+                        AppendSystemMessage(CrText.T("{=CR_CHAT_JoinsYou}{NAME} joins you.", ("NAME", entry.Name)), true);
                         ModLog.Info($"[WITNESSES] invited by the player: {entry.Name} ({role}).");
                      }
                   },
@@ -2642,7 +2650,10 @@ namespace CalradiaRemembers.Chat
       }
 
       private static string RoleLabel(CompanyRole role)
-         => role == CompanyRole.Prisoner ? "your prisoner" : role == CompanyRole.TravellingLord ? "riding with you" : role == CompanyRole.PresentHere ? "here" : "companion";
+         => role == CompanyRole.Prisoner ? CrText.T("{=CR_CHAT_RolePrisoner}your prisoner")
+            : role == CompanyRole.TravellingLord ? CrText.T("{=CR_CHAT_RoleTravellingLord}riding with you")
+            : role == CompanyRole.PresentHere ? CrText.T("{=CR_CHAT_RoleHere}here")
+            : CrText.T("{=CR_CHAT_RoleCompanion}companion");
 
       /// <summary>
       ///   Player opens the floor to the whole group (the "Round Table" button): the main NPC and each present
@@ -2717,9 +2728,9 @@ namespace CalradiaRemembers.Chat
          try
          {
             InformationManager.ShowInquiry(new InquiryData(
-               "How the chat window works", HelpText,
+               CrText.T("{=CR_CHAT_HelpTitle}How the chat window works"), HelpText,
                true, false,
-               "Close", null,
+               CrText.T("{=CR_COMMON_Close}Close"), null,
                () => { }, null), false);
          }
          catch (Exception ex)
@@ -2766,7 +2777,7 @@ namespace CalradiaRemembers.Chat
             ? StyleCatalog.IconPath
             : "";
          IsStyleLabelVisible = IsStylePickerVisible && string.IsNullOrEmpty(StyleIconPath);
-         StyleButtonText = $"Style: {StyleService.ActiveName}";
+         StyleButtonText = CrText.T("{=CR_CHAT_StyleButton}Style: {NAME}", ("NAME", StyleService.ActiveName));
          OnPropertyChanged(nameof(IsStyleIconVisible)); // computed from the two flags above
       }
 
@@ -2784,8 +2795,8 @@ namespace CalradiaRemembers.Chat
 
             if (names.Count == 0)
             {
-               MBInformationManager.AddQuickInformation(new TextObject(
-                  $"No narrative styles found. Add a .txt file to {StyleCatalog.FolderPath}."));
+               MBInformationManager.AddQuickInformation(CrText.Of(
+                  "{=CR_CHAT_NoStyles}No narrative styles found. Add a .txt file to {FOLDER}.", ("FOLDER", StyleCatalog.FolderPath)));
 
                return;
             }
@@ -2793,22 +2804,22 @@ namespace CalradiaRemembers.Chat
             string active = StyleService.ActiveName;
             List<InquiryElement> options = names
                                            .Select(n => new InquiryElement(n, string.Equals(n, active, StringComparison.OrdinalIgnoreCase)
-                                                           ? n + "   (current)"
+                                                           ? CrText.T("{=CR_CHAT_StyleCurrent}{NAME}   (current)", ("NAME", n))
                                                            : n, null))
                                            .ToList();
 
             MBInformationManager.ShowMultiSelectionInquiry(new MultiSelectionInquiryData(
-               "Narrative Style",
-               "How should the writing read? The style shapes the prose only, never who the characters are.",
-               options, true, 1, 1, "Use this style", "Cancel",
+               CrText.T("{=CR_CHAT_StyleTitle}Narrative Style"),
+               CrText.T("{=CR_CHAT_StyleText}How should the writing read? The style shapes the prose only, never who the characters are."),
+               options, true, 1, 1, CrText.T("{=CR_CHAT_StyleAccept}Use this style"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
                picked =>
                {
                   if (picked?.FirstOrDefault()?.Identifier is not string chosen) return;
 
                   StyleService.Select(chosen);
                   RefreshStyleUi();
-                  MBInformationManager.AddQuickInformation(new TextObject(
-                     $"Narrative style: {StyleService.ActiveName}. It applies from your next message."));
+                  MBInformationManager.AddQuickInformation(CrText.Of(
+                     "{=CR_CHAT_StyleChosen}Narrative style: {NAME}. It applies from your next message.", ("NAME", StyleService.ActiveName)));
                },
                null));
          }
@@ -3024,7 +3035,7 @@ namespace CalradiaRemembers.Chat
             int lost = behavior?.GameStateBridge?.ApplyForcedSceneToll() ?? 0;
             if (lost > 0)
             {
-               AppendSystemMessage($"The ordeal leaves its mark — you lose {lost} health.", false);
+               AppendSystemMessage(CrText.T("{=CR_CHAT_OrdealToll}The ordeal leaves its mark: you lose {LOST} health.", ("LOST", lost)), false);
                ModLog.Info($"[CAPTIVE] forced-scene toll applied: -{lost} HP.");
             }
          }
@@ -4275,8 +4286,8 @@ namespace CalradiaRemembers.Chat
 
             NpcProfile profile = MainSpeaker().Profile;
             MemoryPanelTitle = _npcHero != null
-               ? $"What {_npcName} remembers"
-               : "Shared memories";
+               ? CrText.T("{=CR_CHAT_WhatRemembers}What {NAME} remembers", ("NAME", _npcName))
+               : CrText.T("{=CR_CHAT_SharedMemories}Shared memories");
 
             if (profile?.Events == null || profile.Events.Count == 0)
             {

@@ -107,14 +107,14 @@ namespace CalradiaRemembers.Chat
       {
          if (MobileParty.MainParty?.IsCurrentlyAtSea == true)
          {
-            MBInformationManager.AddQuickInformation(new TextObject("You cannot convene a council at sea."));
+            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_COUNCIL_NotAtSea}You cannot convene a council at sea."));
 
             return;
          }
 
          if (OfferableScopes().Count == 0)
          {
-            MBInformationManager.AddQuickInformation(new TextObject("There is no one to seat at a council right now."));
+            MBInformationManager.AddQuickInformation(CrText.Of("{=CR_COUNCIL_NoOneToSeat}There is no one to seat at a council right now."));
 
             return;
          }
@@ -126,18 +126,18 @@ namespace CalradiaRemembers.Chat
                                          .Select(s => new InquiryElement(s, ScopeLabel(s) + " (" + CouncilRosterResolver.Seated(s).Count + ")", null))
                                          .ToList();
          // A parley with each realm at war with the player's, its ruler named (timicu, 28/10/2026).
-         elements.AddRange(ParleyTargets().Select(k => new InquiryElement(k, $"A parley with {k.Name} ({k.Leader?.Name})", null)));
+         elements.AddRange(ParleyTargets().Select(k => new InquiryElement(k, CrText.T("{=CR_COUNCIL_ParleyWith}A parley with {KINGDOM} ({LEADER})", ("KINGDOM", k.Name), ("LEADER", k.Leader?.Name)), null)));
 
          MBInformationManager.ShowMultiSelectionInquiry(
             new MultiSelectionInquiryData(
-               titleText: "Hold a Council",
-               descriptionText: "What council would you convene?",
+               titleText: CrText.T("{=CR_COUNCIL_HoldTitle}Hold a Council"),
+               descriptionText: CrText.T("{=CR_COUNCIL_HoldText}What council would you convene?"),
                inquiryElements: elements,
                isExitShown: true,
                minSelectableOptionCount: 1,
                maxSelectableOptionCount: 1,
-               affirmativeText: "Convene",
-               negativeText: "Cancel",
+               affirmativeText: CrText.T("{=CR_COUNCIL_Convene}Convene"),
+               negativeText: CrText.T("{=CR_COMMON_Cancel}Cancel"),
                affirmativeAction: OnScopeChosen,
                negativeAction: null,
                soundEventPath: "",

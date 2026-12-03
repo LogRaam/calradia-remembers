@@ -314,10 +314,10 @@ namespace CalradiaRemembers.Chat
                          StringComparison.OrdinalIgnoreCase)) continue;
                   _conversationEnded = true;
                   IsPrivateRequestVisible = false;
-                  CloseButtonText = "Leave";
+                  CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
                   if (IsCaptiveEncounter) IsPleaseContinueVisible = true;
                   NotifyConversationEndedChanged();
-                  AppendSystemMessage($"{profile.Name} has ended the conversation.", false);
+                  AppendSystemMessage(CrText.T("{=CR_CHAT_HasEnded}{NAME} has ended the conversation.", ("NAME", profile.Name)), false);
                   ModLog.Info($"[SCENE] {profile.Name} ended the conversation.");
 
                   break;
@@ -447,7 +447,7 @@ namespace CalradiaRemembers.Chat
                   ActionOutcome outcome = behavior.GameStateBridge
                                                   .ExecuteAction(action, null, new ActionContext(_commonerProfile, null));
                   if (outcome != null)
-                     AppendSystemMessage(outcome.Message, outcome.IsPositive);
+                     AppendSystemMessage(outcome.Shown ?? outcome.Message, outcome.IsPositive);
 
                   ArchiveDeed(action, outcome, _commonerProfile.Name, null);
                }
@@ -582,7 +582,7 @@ namespace CalradiaRemembers.Chat
          if (!string.IsNullOrWhiteSpace(InputText)) return; // the player already began a new message, so leave it
 
          InputText = playerMessage;
-         AppendOocMessage("Your message did not reach the AI. It has been restored below. Press Send to try again.");
+         AppendOocMessage(CrText.T("{=CR_CHAT_MessageRestored}Your message did not reach the AI. It has been restored below. Press Send to try again."));
       }
 
       /// <summary>
@@ -1675,8 +1675,8 @@ namespace CalradiaRemembers.Chat
                         _retireGranted = true;
                         AppendSystemMessage(
                            _audienceLanded
-                              ? $"{profile.Name} will step back from the field, with your blessing."
-                              : $"{profile.Name} will retire from your service, with your blessing.", true);
+                              ? CrText.T("{=CR_CHAT_StepBackWithBlessing}{NAME} will step back from the field, with your blessing.", ("NAME", profile.Name))
+                              : CrText.T("{=CR_CHAT_RetireWithBlessing}{NAME} will retire from your service, with your blessing.", ("NAME", profile.Name)), true);
                      }
 
                      continue;
@@ -1861,7 +1861,7 @@ namespace CalradiaRemembers.Chat
                      }
                      else
                      {
-                        AppendSystemMessage(outcome.Message, outcome.IsPositive);
+                        AppendSystemMessage(outcome.Shown ?? outcome.Message, outcome.IsPositive);
                      }
                   }
 
@@ -1977,8 +1977,7 @@ namespace CalradiaRemembers.Chat
                {
                   ModLog.Info($"[EVENT] marriage claim from {profile.Name} refused as unbacked (Hero.Spouse does not confirm it): \"{withheldMarriageClaim.Summary}\"");
                   AppendSystemMessage(
-                     $"({profile.Name} spoke of a marriage that was never actually sealed, no wedding took place. " +
-                     $"Run cr.marry_check {profile.Name} to see why.)", false);
+                     CrText.T("{=CR_CHAT_MarriageUnsealed}({NAME} spoke of a marriage that was never actually sealed, no wedding took place. Run cr.marry_check {NAME} to see why.)", ("NAME", profile.Name)), false);
                }
             }
 
@@ -2013,7 +2012,7 @@ namespace CalradiaRemembers.Chat
                      _currentSpeakerHeroId = null; // no witnesses left — back to the main NPC
                      RefreshWitnessUi();
                      // Said, not only done (IdentityCrysys, 05/10/2026): the player sees the room is theirs now.
-                     if (hadWitnesses) AppendSystemMessage($"The others are out of earshot. You are alone with {profile.Name}.", true);
+                     if (hadWitnesses) AppendSystemMessage(CrText.T("{=CR_CHAT_OutOfEarshot}The others are out of earshot. You are alone with {NAME}.", ("NAME", profile.Name)), true);
                      ModLog.Info("[WITNESSES] private audience accepted — witnesses cleared.");
                   }
                   else
@@ -2062,10 +2061,10 @@ namespace CalradiaRemembers.Chat
                   _conversationEnded = true;
                   IsSendEnabled = false;
                   IsPrivateRequestVisible = false;
-                  CloseButtonText = "Leave";
+                  CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
                   if (IsCaptiveEncounter) IsPleaseContinueVisible = true;
                   NotifyConversationEndedChanged();
-                  AppendSystemMessage($"{profile.Name} has ended the conversation.", false);
+                  AppendSystemMessage(CrText.T("{=CR_CHAT_HasEnded}{NAME} has ended the conversation.", ("NAME", profile.Name)), false);
                   ModLog.Info($"[CONVERSATION] {profile.Name} ended the conversation.");
 
                   break;
@@ -2082,14 +2081,14 @@ namespace CalradiaRemembers.Chat
                _conversationEnded = true;
                IsSendEnabled = false;
                IsPrivateRequestVisible = false;
-               CloseButtonText = "Leave";
+               CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
                NotifyConversationEndedChanged();
                // The lock used to be silent, on the reasoning that the NPC had just said goodbye in
                // character. In play it reads as the chat going dead: Gabriel reported having to leave a
                // conversation Mina HAD already closed (2026-07-18), because a greyed input and a changed
                // button caption are easy to miss at the end of a long reply. An explicit parting NOTICE
                // (never the red loss colour: she took her leave, she did not rebuff him) states it.
-               AppendSystemNotice($"{profile.Name} has taken their leave. You may close the conversation.");
+               AppendSystemNotice(CrText.T("{=CR_CHAT_TakenLeave}{NAME} has taken their leave. You may close the conversation.", ("NAME", profile.Name)));
                ModLog.Info("[CONVERSATION] farewell event — input locked.");
             }
 
@@ -2101,7 +2100,7 @@ namespace CalradiaRemembers.Chat
                _conversationEnded = true;
                IsSendEnabled = false;
                IsPrivateRequestVisible = false;
-               CloseButtonText = "Leave";
+               CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
                NotifyConversationEndedChanged();
                ModLog.Info(nemesisTurned
                   ? "[CAPTOR SCENE] turn_nemesis ended the scene; the nemesis is turned."
@@ -2267,7 +2266,7 @@ namespace CalradiaRemembers.Chat
                // back filtered, so a quietly recovered reply never carries a scary banner.
                string normalizedFinish = result.FinishReason.Replace("-", "").Replace("_", "");
                if (string.Equals(normalizedFinish, "contentfilter", StringComparison.OrdinalIgnoreCase) || string.Equals(normalizedFinish, "moderation", StringComparison.OrdinalIgnoreCase))
-                  AppendSystemMessage("The model host's own content filter cut this reply short. This is the provider, not the mod; another attempt, model, or provider usually passes.", false);
+                  AppendSystemMessage(CrText.T("{=CR_CHAT_ContentFilter}The model host's own content filter cut this reply short. This is the provider, not the mod; another attempt, model, or provider usually passes."), false);
             }
          }
          catch (Exception ex)
@@ -2768,9 +2767,9 @@ namespace CalradiaRemembers.Chat
 
                      _conversationEnded = true;
                      IsPrivateRequestVisible = false;
-                     CloseButtonText = "Leave";
+                     CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
                      NotifyConversationEndedChanged();
-                     AppendSystemMessage($"{profile.Name} has ended the conversation.", false);
+                     AppendSystemMessage(CrText.T("{=CR_CHAT_HasEnded}{NAME} has ended the conversation.", ("NAME", profile.Name)), false);
                      ModLog.Info($"[15C] {profile.Name} ended the conversation.");
 
                      break;
@@ -2920,9 +2919,9 @@ namespace CalradiaRemembers.Chat
       {
          _conversationEnded = true;
          IsPrivateRequestVisible = false;
-         CloseButtonText = "Leave";
+         CloseButtonText = CrText.T("{=CR_COMMON_Leave}Leave");
          NotifyConversationEndedChanged();
-         AppendSystemMessage($"{speakerName} has ended the conversation.", false);
+         AppendSystemMessage(CrText.T("{=CR_CHAT_HasEnded}{NAME} has ended the conversation.", ("NAME", speakerName)), false);
       }
 
       void IRoundTableHost.LogVram(string tag) => LogVramSample(tag);

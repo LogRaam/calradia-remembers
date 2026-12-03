@@ -136,7 +136,7 @@ namespace CalradiaRemembers.Chat
 
          _councilLedger.Reverse(target.Id);
          CouncilLift.RememberPledge(behavior, heroId, target.Detail, CouncilPledgeOutcome.Withdrawn, gameDay);
-         AppendSystemNotice($"{memberName} withdraws: {target.Detail}");
+         AppendSystemNotice(CrText.T("{=CR_COUNCIL_Withdraws}{NAME} withdraws: {DETAIL}", ("NAME", memberName), ("DETAIL", target.Detail)));
          ModLog.Info($"[COUNCIL] {memberName} withdrew resolution {target.Id} ({target.Kind}).");
       }
 
@@ -293,7 +293,7 @@ namespace CalradiaRemembers.Chat
          entry.WitnessIds = witnessIds; // M6: who heard this promise made
          _councilLedger.Agree(id);
 
-         AppendSystemNotice($"{memberName} pledges: {proposal.Detail}");
+         AppendSystemNotice(CrText.T("{=CR_COUNCIL_Pledges}{NAME} pledges: {DETAIL}", ("NAME", memberName), ("DETAIL", proposal.Detail)));
          ModLog.Info($"[COUNCIL] {memberName} resolution recorded ({proposal.Type}): {proposal.Detail}");
       }
 

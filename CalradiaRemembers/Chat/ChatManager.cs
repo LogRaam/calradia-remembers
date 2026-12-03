@@ -287,7 +287,7 @@ namespace CalradiaRemembers.Chat
             if (!Logic.Chat.ChatTranscriptCopy.IsShortcut(new Logic.Chat.ChatCopyKeys {Control = control, Shift = shift, CPressed = TaleWorlds.InputSystem.Input.IsKeyPressed(TaleWorlds.InputSystem.InputKey.C)})) return;
 
             int copied = CopyConversation();
-            TaleWorlds.Library.InformationManager.DisplayMessage(new TaleWorlds.Library.InformationMessage(copied > 0 ? $"Conversation copied to the clipboard ({copied} messages)." : "Nothing to copy yet."));
+            TaleWorlds.Library.InformationManager.DisplayMessage(new TaleWorlds.Library.InformationMessage(copied > 0 ? CrText.T("{=CR_CHAT_Copied}Conversation copied to the clipboard ({COUNT} messages).", ("COUNT", copied)) : CrText.T("{=CR_CHAT_NothingToCopy}Nothing to copy yet.")));
          }
          catch (Exception ex) { ModLog.Error($"[CHAT] Copy failed: {ex.GetType().Name}: {ex.Message}"); }
       }

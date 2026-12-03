@@ -5,6 +5,7 @@
 #region
 
 using System;
+using CalradiaRemembers.Foundation;
 using CalradiaRemembers.Logic.Conversation;
 using TaleWorlds.Library;
 
@@ -39,13 +40,13 @@ namespace CalradiaRemembers.Chat
             switch (_row.Standing)
             {
                case CastPanelStanding.Anchor:
-                  return "the one you came to see";
+                  return CrText.T("{=CR_CHAT_StandingAnchor}the one you came to see");
                case CastPanelStanding.Active:
-                  return "speaking";
+                  return CrText.T("{=CR_CHAT_StandingActive}speaking");
                case CastPanelStanding.Witness:
-                  return _row.WouldJoin ? "watching: click to draw them in" : $"watching ({ConversationCast.MaxActiveVoices} already speak)";
+                  return _row.WouldJoin ? CrText.T("{=CR_CHAT_StandingWitnessJoin}watching: click to draw them in") : CrText.T("{=CR_CHAT_StandingWitnessFull}watching ({MAX} already speak)", ("MAX", ConversationCast.MaxActiveVoices));
                default:
-                  return "looking on";
+                  return CrText.T("{=CR_CHAT_StandingLookingOn}looking on");
             }
          }
       }
@@ -64,7 +65,7 @@ namespace CalradiaRemembers.Chat
 
       /// <summary>The step-back button's label.</summary>
       [DataSourceProperty]
-      public string StepBackText => "Step back";
+      public string StepBackText => CrText.T("{=CR_CHAT_StepBack}Step back");
 
       /// <summary>Speak to them.</summary>
       public void ExecuteAddress()

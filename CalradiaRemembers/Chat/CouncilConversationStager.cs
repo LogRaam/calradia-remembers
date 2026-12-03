@@ -74,7 +74,7 @@ namespace CalradiaRemembers.Chat
          starter.AddDialogLine(
             "cr_council_stage_intercept",
             "start", "cr_council_stage_hold",
-            "One moment, before we begin.",
+            "{=CR_STAGER_OneMoment}One moment, before we begin.",
             () => IsStaging,
             OnInterceptLineReached,
             200);

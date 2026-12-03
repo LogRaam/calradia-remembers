@@ -143,8 +143,8 @@ namespace CalradiaRemembers.Chat
             if (rows.Count == 0)
             {
                InformationManager.ShowInquiry(new InquiryData(
-                  "Actions", $"There is nothing you can do to {npc.Name} right now.",
-                  true, false, "OK", null, null, null), true);
+                  CrText.T("{=CR_MANUAL_Title}Actions"), CrText.T("{=CR_MANUAL_NothingToDo}There is nothing you can do to {NAME} right now.", ("NAME", npc.Name)),
+                  true, false, CrText.T("{=CR_COMMON_Ok}OK"), null, null, null), true);
 
                return;
             }
@@ -156,13 +156,13 @@ namespace CalradiaRemembers.Chat
                .ToList();
 
             string prompt = rows.Any(s => s.State == ManualActionState.Open)
-               ? $"Choose an action to take with {npc.Name}:"
-               : $"Nothing is open to you with {npc.Name} just now. Each greyed action says what it would take.";
+               ? CrText.T("{=CR_MANUAL_ChooseAction}Choose an action to take with {NAME}:", ("NAME", npc.Name))
+               : CrText.T("{=CR_MANUAL_NothingOpen}Nothing is open to you with {NAME} just now. Each greyed action says what it would take.", ("NAME", npc.Name));
 
             MBInformationManager.ShowMultiSelectionInquiry(new MultiSelectionInquiryData(
-               "Actions",
+               CrText.T("{=CR_MANUAL_Title}Actions"),
                prompt,
-               elements, true, 1, 1, "Choose", "Cancel",
+               elements, true, 1, 1, CrText.T("{=CR_COMMON_Choose}Choose"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
                picked =>
                {
                   if (picked?.FirstOrDefault()?.Identifier is not ManualActionEntry entry) return;
@@ -243,16 +243,16 @@ namespace CalradiaRemembers.Chat
       {
          string message;
          if (entry.Type == "take_gold")
-            message = $"How many denars do you give {npc.Name}? (You carry {Hero.MainHero?.Gold ?? 0:N0}.)";
+            message = CrText.T("{=CR_MANUAL_GiveHowMany}How many denars do you give {NAME}? (You carry {GOLD}.)", ("NAME", npc.Name), ("GOLD", (Hero.MainHero?.Gold ?? 0).ToString("N0")));
          else if (entry.Type == "join_party")
-            message = $"Agreed hiring price? (blank = the asking price of {facts.CompanionAskingPrice ?? 0:N0} denars)";
+            message = CrText.T("{=CR_MANUAL_HiringPrice}Agreed hiring price? (blank = the asking price of {PRICE} denars)", ("PRICE", (facts.CompanionAskingPrice ?? 0).ToString("N0")));
          else if (entry.Type == "grant_stipend")
-            message = "Daily wage in denars (clamped to the policy's range)?";
+            message = CrText.T("{=CR_MANUAL_DailyWage}Daily wage in denars (clamped to the policy's range)?");
          else
-            message = "Amount?";
+            message = CrText.T("{=CR_MANUAL_Amount}Amount?");
 
          InformationManager.ShowTextInquiry(new TextInquiryData(
-            entry.DisplayLabel, message, true, true, "OK", "Cancel",
+            entry.DisplayLabel, message, true, true, CrText.T("{=CR_COMMON_Ok}OK"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
             text =>
             {
                string trimmed = text?.Trim() ?? "";
@@ -300,7 +300,7 @@ namespace CalradiaRemembers.Chat
          if (values == null || values.Count == 0)
          {
             InformationManager.ShowInquiry(new InquiryData(
-               entry.DisplayLabel, "There is nothing eligible to name right now.", true, false, "OK", null, null, null), true);
+               entry.DisplayLabel, CrText.T("{=CR_MANUAL_NothingEligible}There is nothing eligible to name right now."), true, false, CrText.T("{=CR_COMMON_Ok}OK"), null, null, null), true);
 
             return;
          }
@@ -310,7 +310,7 @@ namespace CalradiaRemembers.Chat
             elements.Add(new InquiryElement(values[i], i < labels.Count ? labels[i] : values[i], null));
 
          MBInformationManager.ShowMultiSelectionInquiry(new MultiSelectionInquiryData(
-            entry.DisplayLabel, prompt, elements, true, 1, 1, "Choose", "Cancel",
+            entry.DisplayLabel, prompt, elements, true, 1, 1, CrText.T("{=CR_COMMON_Choose}Choose"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
             picked =>
             {
                if (picked?.FirstOrDefault()?.Identifier is not string value) return;
@@ -385,7 +385,7 @@ namespace CalradiaRemembers.Chat
             if (string.Equals(entry?.Type, ManualActionCatalog.ConceptionRisk.Type, StringComparison.OrdinalIgnoreCase))
             {
                NpcMemoryCampaignBehavior.Instance?.GameStateBridge?.ExecuteAction(action, host.Npc, context);
-               host.AppendSystemMessageLine($"You and {host.Npc?.Name} lay together. Whether a child comes of it, time will tell.", true);
+               host.AppendSystemMessageLine(CrText.T("{=CR_MANUAL_LayTogether}You and {NAME} lay together. Whether a child comes of it, time will tell.", ("NAME", host.Npc?.Name)), true);
 
                return;
             }
@@ -410,7 +410,7 @@ namespace CalradiaRemembers.Chat
 
          if (outcome == null) return;
 
-         host.AppendSystemMessageLine(outcome.Message, outcome.IsPositive);
+         host.AppendSystemMessageLine(outcome.Shown ?? outcome.Message, outcome.IsPositive);
          host.ArchiveDeed(action, outcome, host.Npc?.Name?.ToString(), host.Npc?.StringId);
 
          string refusalNote = ActionRefusalNote.For(outcome.WasRefused, outcome.Message);

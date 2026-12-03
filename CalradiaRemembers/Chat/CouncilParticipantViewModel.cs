@@ -43,7 +43,7 @@ namespace CalradiaRemembers.Chat
       public CouncilParticipantViewModel(Hero hero, string seatLabel)
       {
          HeroStringId = hero?.StringId ?? "";
-         Name = hero?.Name?.ToString() ?? "Unknown";
+         Name = hero?.Name?.ToString() ?? CrText.T("{=CR_COUNCIL_UnknownName}Unknown");
          SeatLabel = seatLabel ?? "";
          PortraitWidth = DefaultPortraitWidth;
          PortraitHeight = DefaultPortraitHeight;
