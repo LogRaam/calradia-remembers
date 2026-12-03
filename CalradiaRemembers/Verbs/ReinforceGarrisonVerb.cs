@@ -78,7 +78,8 @@ namespace CalradiaRemembers.Verbs
                     Moved = moved,
                     Evidence = $"Brought {moved} soldiers for the garrison of {place.Name}",
                     Memory = $"{player} brought {moved} soldiers for the walls of {place.Name}, as I asked.",
-                    PlayerLine = $"{moved} of your soldiers join the garrison of {place.Name}."
+                    PlayerLine = $"{moved} of your soldiers join the garrison of {place.Name}.",
+                    PlayerLineShown = CrText.T("{=CR_OUTCOME_SoldiersJoinGarrisonOf}{MOVED} of your soldiers join the garrison of {PLACE}.", ("MOVED", moved), ("PLACE", place.Name))
                 });
             }
             catch (Exception ex)

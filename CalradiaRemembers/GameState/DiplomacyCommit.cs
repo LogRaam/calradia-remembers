@@ -28,6 +28,31 @@ namespace CalradiaRemembers.GameState
 
       /// <summary>What the player reads when it did not happen; null when it did.</summary>
       internal string NotHappenedLine(string change) => DiplomacyCommitPolicy.NotHappenedLine(Verdict, change, AuthorityMessage);
+
+      /// <summary>
+      ///   The same line in the player's language, for the chat window (the English one is what the model and the archive read).
+      ///   <paramref name="shownChange" /> is the change already rendered ("Peace between A and B"); the authority's own reason is
+      ///   another mod's text and stays as it gave it. Null when it happened.
+      /// </summary>
+      internal string ShownNotHappenedLine(string shownChange)
+      {
+         string reason = DiplomacyCommitPolicy.Reason(AuthorityMessage);
+         string what = string.IsNullOrWhiteSpace(shownChange) ? CrText.T("{=CR_DIPLO_ThisChange}This change") : shownChange.Trim();
+
+         switch (DiplomacyCommitPolicy.Wording(Verdict, reason != null))
+         {
+            case NotHappenedWording.Refused:
+               return CrText.T("{=CR_DIPLO_DidNotHappenRules}({CHANGE} did not happen: the realm's own rules refused it.)", ("CHANGE", what));
+            case NotHappenedWording.RefusedWithReason:
+               return CrText.T("{=CR_DIPLO_DidNotHappenReason}({CHANGE} did not happen: {REASON}.)", ("CHANGE", what), ("REASON", reason));
+            case NotHappenedWording.Pending:
+               return CrText.T("{=CR_DIPLO_PutToTheRealm}({CHANGE} is put to the realm's decision and has not happened yet.)", ("CHANGE", what));
+            case NotHappenedWording.PendingWithReason:
+               return CrText.T("{=CR_DIPLO_NotYetReason}({CHANGE} has not happened yet: {REASON}.)", ("CHANGE", what), ("REASON", reason));
+            default:
+               return null;
+         }
+      }
    }
 
    /// <summary>Asks the diplomacy authorities, then applies the change only when none took it. Game thread.</summary>

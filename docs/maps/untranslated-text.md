@@ -21,7 +21,7 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 (`Refused`, `RefusedUnknownVerb`, `new ActionOutcome`) with no `.Showing(...)` after it: the outcome's Message stays English for the model's
 transcript note and the story archive, and the chat shows the copy `Showing` sets.
 
-**27 raw texts** in 7 places; **1387 texts tagged** so far.
+**14 raw texts** in 7 places; **1484 texts tagged** so far.
 
 ## (prefabs) (1)
 
@@ -33,21 +33,8 @@ transcript note and the story archive, and the chat shows the copy `Showing` set
 - `ModLog.ConfigError`: [{Tag}] config error: {message}
 - `ModLog.Error`: [{Tag}] ERROR: {message}
 
-## CalradiaRemembers.GameState (14)
+## CalradiaRemembers.GameState (1)
 
-- `BannerlordGameStateBridge.ExecuteEndMercenary`: The end of your contract with {kingdomName}
-- `BannerlordGameStateBridge.ExecuteGrantBlessing`: (You are already wed — the blessing cannot apply.)
-- `BannerlordGameStateBridge.ExecuteHarmPrisoner`: You are hurt — you lose {lost} health.
-- `BannerlordGameStateBridge.ExecuteJoinAsMercenary`: Your service under {kingdom.Name}'s banner
-- `BannerlordGameStateBridge.ExecuteJoinAsVassal`: Your oath to {kingdom.Name}
-- `BannerlordGameStateBridge.ExecuteJoinClan`: ({npcHero.Name} will not leave their house to join yours — not yet.)
-- `BannerlordGameStateBridge.ExecuteJoinParty`: (Your clan cannot support another companion — limit {clan.CompanionLimit}.)
-- `BannerlordGameStateBridge.ExecuteMarry`: (You are already wed — no second marriage can be sealed in law.)
-- `BannerlordGameStateBridge.ExecuteMarry`: ({npcHero.Name} belongs to your own clan — custom forbids it.)
-- `BannerlordGameStateBridge.ExecuteMediatePeace`: Peace between {leaderFaction.Name} and {target.Name}
-- `BannerlordGameStateBridge.ExecutePledgeAgainst`: ({npcHero.Name} already has a pledge outstanding — one vow at a time.)
-- `BannerlordGameStateBridge.ExecuteTakeAsConsort`: You and {npcHero.Name} are bound as consorts — a commitment not named by law, but no less real.
-- `BannerlordGameStateBridge.GrantMarriageConsent`: {npcHero.Name} gives their blessing — you have earned {spouse.Name}'s hand. Their house stands with you.
 - `PregnancyService.GetOrCreateUnknownFather`: Unknown
 
 ## CalradiaRemembers.Portraits (1)

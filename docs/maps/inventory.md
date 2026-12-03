@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 721 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1908 types in 63 namespaces, 14 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 723 types in 66 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1913 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 308 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -482,7 +482,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `PortraitData` | public struct | The flat portrait binding a widget renders from: image id, texture provider name, extra args. |
 | `PortraitTextureGuard` | public static class | The single gate for every character portrait the mod shows (chat lines, the courier letter). |
 
-### CalradiaRemembers.GameState (44)
+### CalradiaRemembers.GameState (46)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -514,6 +514,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ItemPreview` | public class | The roster item a give_item or sell_item would take, as the player's confirmation names it. |
 | `JsonCampaignState` | public static class | Shared byte[] JSON persistence for campaign behaviors, mirroring the pattern already proven in Storage.BannerlordNpcMemoryStore. |
 | `LordRecruitmentFactsBuilder` | public static class | Reads the live game state into a pure LordRecruitmentFacts for LordRecruitment. |
+| `OutcomeFragmentText` | internal static class | The clauses an outcome adds, worded in the player's language (the chat copy; the recorded English stays as it is). |
 | `PendingMatch` | public class | A match some lord has sent the player to broker, as the one with the say over the lady reads it. |
 | `PregnancyBirthBehavior` | public class | Tracks the mothers CR has made pregnant and, at birth, places their offspring in the MOTHER's clan. |
 | `PregnancyService` | public static class | Conception consequence for a vaginal act carried to completion (the impregnation_risk action). |
@@ -523,6 +524,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `RenownPenalty` | public static class | Takes renown away from a hero's clan, which the engine's own GainRenownAction cannot do. |
 | `RevokeFiefResult` | public enum | The outcome of CourtActionResolver.TryRevokeFief, read by each caller to report its own message. |
 | `RevokeFiefVerdict` | public struct | The verdict of CourtActionResolver.TryRevokeFief: the result and, only on RevokeFiefResult.Revoked, the resolved Fief so the caller can name it. |
+| `ScoutReportText` | internal static class | The scout report as the player reads it: the keys of ScoutTownPolicy, worded in the player's language. |
 | `SwearOathResult` | public enum | The outcome of CourtActionResolver.TrySwearOath, read by each caller to report its own message. |
 | `SwearOathVerdict` | public struct | The verdict of CourtActionResolver.TrySwearOath: the result, the resolved Kind (whenever one was parsed), the clamped PromisedAmount for a pay_gold oath, and the TargetFactionName for a keep_peace oath, so each caller ca... |
 | `TroopHandOver` | public class | What a troop hand-over task records when the men have moved: one close for the garrison and the recruit tasks (IGameStateBridge.SettleTroopHandOver), each saying in its own words what was brought. |
@@ -1102,7 +1104,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 ## Logic (pure, `CalradiaRemembers.Logic`)
 
-### CalradiaRemembers.Logic (545)
+### CalradiaRemembers.Logic (546)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1556,6 +1558,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SchemeFactors` | public class | The rivals' traits a scheme's odds rest on — engine-gathered, pure to reason over. |
 | `SchemeKind` | public enum | The flavour of a scheme — drives the rumour wording and the standing-damage effect, not the lifecycle. |
 | `SchemeState` | public enum | The lifecycle of a scheme. |
+| `ScoutFinding` | public enum | One thing the gang leader says of a town (the key the mod's edge words in the player's language). |
 | `ScoutTownFacts` | public class | Whether a town may be named for a scout_town task. |
 | `ScoutTownPolicy` | public static class | The rules of a scout_town task, and the report the gang leader gives. |
 | `ScreenHoldFacts` | public class | Whether a conversation held for the screen is still worth receiving. |
@@ -2387,13 +2390,14 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `StandardActionCases` | public static class | The staged cases, their gates and their scoring. |
 | `StandardGate` | public enum | The context gate a staged case opens so its verb is taught, as the game would for a character who could do it. |
 
-### CalradiaRemembers.Logic.Diplomacy (3)
+### CalradiaRemembers.Logic.Diplomacy (4)
 
 | Type | Kind | What it is |
 |---|---|---|
 | `DiplomacyChange` | public enum | A diplomatic change CR is about to make (the public door mirrors it as CrDiplomacyKind, same values). |
 | `DiplomacyCommitPolicy` | public static class | Reads the authorities' answers to a diplomatic change. |
 | `DiplomacyVerdict` | public enum | What an authority answers to a diplomatic change CR is about to make. |
+| `NotHappenedWording` | public enum | Which sentence tells the player a change did not happen (the key the mod's edge renders in the player's language). |
 
 ### CalradiaRemembers.Logic.Duels (34)
 
@@ -2649,7 +2653,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `RecentMatterWording` | public static class | Words the clause naming the matter a character raises. |
 | `RecentMatterWordingFacts` | public class | What the matter's clause is written from. |
 
-### CalradiaRemembers.Logic.Items (18)
+### CalradiaRemembers.Logic.Items (19)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2662,6 +2666,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `GiftCandidate` | public struct | One roster item as far as gift-name resolution is concerned: enough to match a narrated word against and, once matched, to hand back to the caller for the real transfer. |
 | `GiftNameResolver` | public static class | Resolves a narrated free-text gift word (e.g. "pendant") against the player's real roster items, so a flourish of narration does not hard-fail just because nothing is literally named that. |
 | `ItemSaleDecision` | public class | How a sale is settled. |
+| `ItemSaleDifference` | public enum | Why less was paid than agreed (the key of the note a sale's notice carries). |
 | `ItemSaleFacts` | public class | What a sale is settled on. |
 | `ItemSalePolicy` | public static class | Settles a sale. |
 | `ItemSaleRefusal` | public enum | Why a sale does not go through. |
@@ -2817,7 +2822,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `NemesisRumorLine` | public static class | Pure text for the tavern-keeper's nemesis rumour line: takes the nemesis's display label and his region's display string (both already resolved by the caller, exactly like the lord bounty announcement resolves them) and... |
 | `NemesisSaying` | public class | One line of the nemesis dossier as a key: NemesisDossierBuilder.Sayings. |
 
-### CalradiaRemembers.Logic.Prisoners (21)
+### CalradiaRemembers.Logic.Prisoners (23)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2830,6 +2835,8 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `InterpreterTradeBackground` | public static class | The background the interpreter reads before naming a captive or a price. |
 | `InterpreterTradeFacts` | public class | What the interpreter could be told about a trade in captives on this turn. |
 | `NotHisToSellFacts` | public class | What the refusal of a sale by a lord who does not hold the captive is told from. |
+| `NotHisToSellKind` | public enum | Which refusal tells a sale by someone who does not hold the captive. |
+| `PriceDifferenceKind` | public enum | Why a captive changed hands for another sum than the one named (the key of the note the outcome carries). |
 | `PrisonHolding` | public struct | One prison the game holds captives in, reduced to the plain facts custody scoring needs. |
 | `PrisonerBuyerCandidate` | public class | One lord who might want the captive. |
 | `PrisonerBuyerPolicy` | public static class | Orders who may send an envoy about a captive, and says what each wants. |

@@ -6,7 +6,11 @@
 
 #region
 
+using System;
+using System.IO;
+using System.Linq;
 using CalradiaRemembers.Logic;
+using CalradiaRemembers.Tests.Maps;
 using FluentAssertions;
 using NpcMemoryService.Core.Knowledge;
 using NUnit.Framework;
@@ -63,6 +67,21 @@ namespace CalradiaRemembers.Tests
             string report = ScoutTownPolicy.Report(new SeatFacts {PlaceName = "Pravend", Garrison = GarrisonBand.Strong}, "Ingrith", 1);
 
             report.Should().EndWith(": a strong garrison");
+        }
+
+        // STAKE: the player reads the report in his language through ScoutReportText; a finding it has no text for would show
+        // English in every language, and a tag whose English drifted from Logic would tell the player another report than the lord's.
+        [Test]
+        public void GIVEN_every_finding_WHEN_the_edge_is_read_THEN_each_has_its_own_tagged_text_with_the_logic_english()
+        {
+            if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+            string edge = File.ReadAllText(Path.Combine(SourceTree.ModRepo!, "CalradiaRemembers", "GameState", "ScoutReportText.cs"));
+            var missing = Enum.GetValues(typeof(ScoutFinding)).Cast<ScoutFinding>()
+                              .Where(f => !edge.Contains($"case ScoutFinding.{f}: return CrText.T(\"{{=CR_SCOUT_{f}}}{ScoutTownPolicy.English(f)}\")"))
+                              .ToList();
+
+            missing.Should().BeEmpty("these findings have no tagged text carrying the Logic English: " + string.Join(", ", missing));
         }
     }
 }

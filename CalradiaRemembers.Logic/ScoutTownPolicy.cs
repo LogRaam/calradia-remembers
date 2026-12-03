@@ -11,6 +11,7 @@
 #region
 
 using System.Collections.Generic;
+using System.Linq;
 using NpcMemoryService.Core.Knowledge;
 
 #endregion
@@ -30,6 +31,15 @@ namespace CalradiaRemembers.Logic
         public bool HasGangLeader { get; set; }
     }
 
+    /// <summary>One thing the gang leader says of a town (the key the mod's edge words in the player's language).</summary>
+    public enum ScoutFinding
+    {
+        SkeletonGarrison, GarrisonUnderStrength, GarrisonAdequate, StrongGarrison,
+        GranaryNearlyEmpty, ThinStores, AdequateStores, FullGranaries, AndFalling, AndRising,
+        PeopleOnTheEdgeOfRevolt, PeopleRestless, PeopleContent, PeopleDevoted,
+        LawlessStreets, UneasyStreets, WellKeptStreets
+    }
+
     /// <summary>The rules of a scout_town task, and the report the gang leader gives. Pure.</summary>
     public static class ScoutTownPolicy
     {
@@ -42,60 +52,98 @@ namespace CalradiaRemembers.Logic
         /// </summary>
         public static string Report(SeatFacts town, string informant, int day)
         {
-            var parts = new List<string>();
+            IReadOnlyList<ScoutFinding[]> parts = Parts(town);
+            string what = parts.Count == 0 ? NothingWorthCarrying : string.Join("; ", parts.Select(Say));
+
+            return $"Learned from {informant}, inside {town?.PlaceName}, on day {day}: {what}";
+        }
+
+        /// <summary>The English of the report when the gang leader knew nothing worth carrying back.</summary>
+        public const string NothingWorthCarrying = "little worth carrying back";
+
+        /// <summary>
+        ///   What the report says, part by part, as keys (a part is one or two findings that read as one phrase): the English
+        ///   <see cref="Report" /> is built from them, and the mod's edge words the same keys in the player's language.
+        /// </summary>
+        public static IReadOnlyList<ScoutFinding[]> Parts(SeatFacts town)
+        {
+            var parts = new List<ScoutFinding[]>();
             AddIf(parts, Garrison(town?.Garrison ?? GarrisonBand.Unknown));
             AddIf(parts, Food(town?.FoodStores ?? FoodBand.Unknown, town?.FoodDirection ?? FoodTrend.Unknown));
             AddIf(parts, Loyalty(town?.Loyalty ?? LoyaltyBand.Unknown));
             AddIf(parts, Security(town?.Security ?? SecurityBand.Unknown));
 
-            string what = parts.Count == 0 ? "little worth carrying back" : string.Join("; ", parts);
-
-            return $"Learned from {informant}, inside {town?.PlaceName}, on day {day}: {what}";
+            return parts;
         }
 
-        private static void AddIf(List<string> parts, string part)
+        /// <summary>The English of one part.</summary>
+        public static string Say(ScoutFinding[] part) => string.Concat(part.Select(English));
+
+        /// <summary>The English of one finding.</summary>
+        public static string English(ScoutFinding f) => f switch {
+            ScoutFinding.SkeletonGarrison => "a skeleton garrison, a handful of men on the walls",
+            ScoutFinding.GarrisonUnderStrength => "a garrison under strength",
+            ScoutFinding.GarrisonAdequate => "a garrison adequate to hold",
+            ScoutFinding.StrongGarrison => "a strong garrison",
+            ScoutFinding.GranaryNearlyEmpty => "its granary nearly empty",
+            ScoutFinding.ThinStores => "thin stores",
+            ScoutFinding.AdequateStores => "adequate stores",
+            ScoutFinding.FullGranaries => "full granaries",
+            ScoutFinding.AndFalling => ", and falling",
+            ScoutFinding.AndRising => ", and rising",
+            ScoutFinding.PeopleOnTheEdgeOfRevolt => "its people on the edge of revolt",
+            ScoutFinding.PeopleRestless => "its people restless",
+            ScoutFinding.PeopleContent => "its people content",
+            ScoutFinding.PeopleDevoted => "its people devoted to their lord",
+            ScoutFinding.LawlessStreets => "lawless streets",
+            ScoutFinding.UneasyStreets => "uneasy streets",
+            ScoutFinding.WellKeptStreets => "well-kept streets",
+            _ => ""
+        };
+
+        private static void AddIf(List<ScoutFinding[]> parts, ScoutFinding[] part)
         {
-            if (!string.IsNullOrEmpty(part)) parts.Add(part);
+            if (part != null) parts.Add(part);
         }
 
-        private static string Garrison(GarrisonBand b) => b switch {
-            GarrisonBand.Skeleton => "a skeleton garrison, a handful of men on the walls",
-            GarrisonBand.UnderStrength => "a garrison under strength",
-            GarrisonBand.Adequate => "a garrison adequate to hold",
-            GarrisonBand.Strong => "a strong garrison",
+        private static ScoutFinding[] Garrison(GarrisonBand b) => b switch {
+            GarrisonBand.Skeleton => new[] {ScoutFinding.SkeletonGarrison},
+            GarrisonBand.UnderStrength => new[] {ScoutFinding.GarrisonUnderStrength},
+            GarrisonBand.Adequate => new[] {ScoutFinding.GarrisonAdequate},
+            GarrisonBand.Strong => new[] {ScoutFinding.StrongGarrison},
             _ => null
         };
 
-        private static string Food(FoodBand b, FoodTrend t)
+        private static ScoutFinding[] Food(FoodBand b, FoodTrend t)
         {
-            string stores = b switch {
-                FoodBand.Empty => "its granary nearly empty",
-                FoodBand.Thin => "thin stores",
-                FoodBand.Adequate => "adequate stores",
-                FoodBand.Full => "full granaries",
+            ScoutFinding? stores = b switch {
+                FoodBand.Empty => ScoutFinding.GranaryNearlyEmpty,
+                FoodBand.Thin => ScoutFinding.ThinStores,
+                FoodBand.Adequate => ScoutFinding.AdequateStores,
+                FoodBand.Full => ScoutFinding.FullGranaries,
                 _ => null
             };
             if (stores == null) return null;
 
             return t switch {
-                FoodTrend.Falling => stores + ", and falling",
-                FoodTrend.Rising => stores + ", and rising",
-                _ => stores
+                FoodTrend.Falling => new[] {stores.Value, ScoutFinding.AndFalling},
+                FoodTrend.Rising => new[] {stores.Value, ScoutFinding.AndRising},
+                _ => new[] {stores.Value}
             };
         }
 
-        private static string Loyalty(LoyaltyBand b) => b switch {
-            LoyaltyBand.Rebellious => "its people on the edge of revolt",
-            LoyaltyBand.Restless => "its people restless",
-            LoyaltyBand.Content => "its people content",
-            LoyaltyBand.Devoted => "its people devoted to their lord",
+        private static ScoutFinding[] Loyalty(LoyaltyBand b) => b switch {
+            LoyaltyBand.Rebellious => new[] {ScoutFinding.PeopleOnTheEdgeOfRevolt},
+            LoyaltyBand.Restless => new[] {ScoutFinding.PeopleRestless},
+            LoyaltyBand.Content => new[] {ScoutFinding.PeopleContent},
+            LoyaltyBand.Devoted => new[] {ScoutFinding.PeopleDevoted},
             _ => null
         };
 
-        private static string Security(SecurityBand b) => b switch {
-            SecurityBand.Lawless => "lawless streets",
-            SecurityBand.Uneasy => "uneasy streets",
-            SecurityBand.Settled => "well-kept streets",
+        private static ScoutFinding[] Security(SecurityBand b) => b switch {
+            SecurityBand.Lawless => new[] {ScoutFinding.LawlessStreets},
+            SecurityBand.Uneasy => new[] {ScoutFinding.UneasyStreets},
+            SecurityBand.Settled => new[] {ScoutFinding.WellKeptStreets},
             _ => null
         };
     }

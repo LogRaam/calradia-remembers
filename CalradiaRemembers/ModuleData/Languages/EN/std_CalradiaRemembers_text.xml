@@ -369,6 +369,16 @@
     <string id="CR_DIALOGUE_CouldNotOpen" text="Calradia Remembers could not open this conversation. Type 'cr.reset' in the console, then try again. See CalradiaRemembers.log." />
     <string id="CR_DIALOGUE_DeliverLetter" text="I bear a message for you, carried on another's behalf." />
     <string id="CR_DIALOGUE_OpenChatOption" text="A word with you." />
+    <!-- DIPLO -->
+    <string id="CR_DIPLO_DidNotHappenReason" text="({CHANGE} did not happen: {REASON}.)" />
+    <string id="CR_DIPLO_DidNotHappenRules" text="({CHANGE} did not happen: the realm's own rules refused it.)" />
+    <string id="CR_DIPLO_EndOfYourContractWith" text="The end of your contract with {KINGDOM}" />
+    <string id="CR_DIPLO_NotYetReason" text="({CHANGE} has not happened yet: {REASON}.)" />
+    <string id="CR_DIPLO_PeaceBetweenAnd" text="Peace between {FACTION} and {TARGET}" />
+    <string id="CR_DIPLO_PutToTheRealm" text="({CHANGE} is put to the realm's decision and has not happened yet.)" />
+    <string id="CR_DIPLO_ThisChange" text="This change" />
+    <string id="CR_DIPLO_YourOathTo" text="Your oath to {KINGDOM}" />
+    <string id="CR_DIPLO_YourServiceUnderBanner" text="Your service under {KINGDOM}'s banner" />
     <!-- DUEL -->
     <string id="CR_DUEL_BrawlAsk" text="{OPPONENT} wants to settle this with fists. Do you step outside?" />
     <string id="CR_DUEL_CalledOut" text="Called Out" />
@@ -1071,15 +1081,20 @@
     <string id="CR_OUTCOME_ACaptiveCannotBeTraded" text="(A captive cannot be traded for themselves.)" />
     <string id="CR_OUTCOME_AMarriageWithCannotBe" text="(A marriage with {NAME} cannot be sealed now: not across a war, nor from captivity.)" />
     <string id="CR_OUTCOME_AcceptsSoldiersFromYourRanks" text="{NAME} accepts {MOVED} soldiers from your ranks." />
+    <string id="CR_OUTCOME_AddsDenarsToEvenTrade" text="{NAME} adds {GOLD} denars to even the trade." />
     <string id="CR_OUTCOME_AlreadyDrawsAStipendFrom" text="({NAME} already draws a stipend from your coffers.)" />
+    <string id="CR_OUTCOME_AlreadyGaveYouThatStands" text="({NAME} already gave you {GIVEN} denars, and that stands; no more coin is given freely for now, so nothing more changed hands this time{AWAITS}.)" />
     <string id="CR_OUTCOME_AlreadyGovernsAndCannotHold" text="({NAME} already governs {GOVERNOR_OF}, and cannot hold a second seat.)" />
     <string id="CR_OUTCOME_AlreadyHasAGovernorSeated" text="({FIEF} already has a governor seated; relieve them first before naming another.)" />
+    <string id="CR_OUTCOME_AlreadyHasAPledgeOutstanding" text="({NAME} already has a pledge outstanding: one vow at a time.)" />
     <string id="CR_OUTCOME_AlreadyRidesInYourParty" text="({NAME} already rides in your party.)" />
     <string id="CR_OUTCOME_AlreadyRidesWithYourClan" text="({NAME} already rides with your clan.)" />
     <string id="CR_OUTCOME_AndCannotBeWedNow" text="({A} and {B} cannot be wed now: not across a war, nor from captivity.)" />
     <string id="CR_OUTCOME_AndCannotLawfullyWed" text="({A} and {B} cannot lawfully wed.)" />
+    <string id="CR_OUTCOME_AndWord" text="and" />
     <string id="CR_OUTCOME_AreOfOneHouse" text="({SUITOR} and {BRIDE} are of one house.)" />
     <string id="CR_OUTCOME_ArrangingAMarriageWedsOne" text="(Arranging a marriage weds one of your kin, never you, so nothing was sealed. A wedding of your own is sealed only when the game can perform it: run cr.marry_check {NAME} to see what stands in the way.)" />
+    <string id="CR_OUTCOME_BelongsToYourOwnClanCustom" text="({NAME} belongs to your own clan: custom forbids it.)" />
     <string id="CR_OUTCOME_BendsTheKneeAndSwears" text="{NAME} bends the knee and swears himself to you. The hunter now rides at your side." />
     <string id="CR_OUTCOME_CanNoLongerBeWed" text="({SPOUSE} can no longer be wed to you.)" />
     <string id="CR_OUTCOME_CanNoLongerGiveThat" text="({NAME} can no longer give that blessing.)" />
@@ -1094,20 +1109,25 @@
     <string id="CR_OUTCOME_CannotHonorThePromiseOf" text="({NAME} cannot honor the promise of {PROMISE_LABEL}: {CAUSE}. They press {COMPENSATION_GOLD} denars into your hand as amends, but the debt is not forgotten.)" />
     <string id="CR_OUTCOME_CannotPayTheDenarsThat" text="({NAME} cannot pay the {GOLD} denars that would even this exchange.)" />
     <string id="CR_OUTCOME_CannotRaiseAFairPrice" text="({NAME} cannot raise a fair price for {CAPTIVE} and will not take them for a pittance.)" />
+    <string id="CR_OUTCOME_CannotReallyOfferNotOpen" text="({NAME} cannot really offer {TERM}; that is not open to her now.)" />
     <string id="CR_OUTCOME_CannotReceiveAFiefRight" text="({NAME} cannot receive a fief right now.)" />
     <string id="CR_OUTCOME_CannotRideInYourParty" text="({NAME} cannot ride in your party right now.)" />
     <string id="CR_OUTCOME_CannotRideInYourParty2" text="({NAME} cannot ride in your party right now: {REPORT})" />
     <string id="CR_OUTCOME_CannotRideWithYouRight" text="({NAME} cannot ride with you right now: {FAIL_REASON})" />
     <string id="CR_OUTCOME_CannotSwearToKeepThe" text="({NAME} cannot swear to keep the peace with their own house.)" />
     <string id="CR_OUTCOME_CannotTakeAGovernorshipRight" text="({NAME} cannot take a governorship right now.)" />
+    <string id="CR_OUTCOME_CappedMostAtOnce" text=", the most that can change hands at once" />
     <string id="CR_OUTCOME_ConsentsAreWed" text="{AUTHORIZER} consents: {SUITOR} and {BRIDE} are wed." />
     <string id="CR_OUTCOME_CouldNotBeDeliveredInto" text="({CAPTIVE} could not be delivered into your custody. Your {PRICE} denars are returned.)" />
     <string id="CR_OUTCOME_CouldNotBeHandedOver" text="({CAPTIVE} could not be handed over, so nothing changed hands; {NAME}'s payment is returned.)" />
     <string id="CR_OUTCOME_CrownFiefByDecree" text="(A crown fief is granted by your own decree as a sovereign, and you rule no kingdom.)" />
     <string id="CR_OUTCOME_CrownFiefByDecreeWithReward" text="(A crown fief is granted by your own decree as a sovereign, and you rule no kingdom. A fief {NAME} gives you comes only as a task's promised reward, paid when the task is done.)" />
+    <string id="CR_OUTCOME_DenarsPurseNote" text="{PRICE} denars, purse: {GOLD}" />
     <string id="CR_OUTCOME_DoesNotBelongToA" text="({NAME} does not belong to a kingdom.)" />
     <string id="CR_OUTCOME_DoesNotEsteemYouNearly" text="({NAME} does not esteem you nearly enough to turn their coat and join you. Earn their deep trust first.)" />
     <string id="CR_OUTCOME_DoesNotEsteemYouNearly2" text="({NAME} does not esteem you nearly enough to give up their standing and follow you. Earn their deep trust first.)" />
+    <string id="CR_OUTCOME_DoesNotHoldHolderDoes" text="({SELLER} does not hold {CAPTIVE}: {HOLDER} does{HELD}. Nothing is paid; treat with whoever holds them.)" />
+    <string id="CR_OUTCOME_DoesNotPutOnStores" text="{NAME} does not put on {GOODS}: it stays in the company's stores." />
     <string id="CR_OUTCOME_DoesNotRespectYouEnough" text="({NAME} does not respect you enough to throw in their lot with you. Earn their esteem first.)" />
     <string id="CR_OUTCOME_DoesNotRideInYour" text="({NAME} does not ride in your party, and cannot be sent from it.)" />
     <string id="CR_OUTCOME_DoesNotRideInYour2" text="({NAME} does not ride in your party, and can hold no post in it.)" />
@@ -1118,12 +1138,21 @@
     <string id="CR_OUTCOME_DoesNotYetTrustYou" text="({NAME} does not yet trust you enough to take on governing {FIEF}.)" />
     <string id="CR_OUTCOME_DoesNotYetTrustYou2" text="{NAME} does not yet trust you enough to risk their own standing on your word. Prove yourself first." />
     <string id="CR_OUTCOME_DoesNotYetTrustYou3" text="{NAME} does not yet trust you enough to risk their own men on your word. Prove yourself first." />
+    <string id="CR_OUTCOME_EquipAffection" text="({NAME} wears {ITEM} gladly, for your sake.)" />
+    <string id="CR_OUTCOME_EquipImposed" text="({NAME}, your prisoner, is now dressed in {ITEM} at your command.)" />
+    <string id="CR_OUTCOME_EquipPutsOn" text="({NAME} puts {ITEM} on at once.)" />
+    <string id="CR_OUTCOME_ExchangeIsMade" text="The exchange is made: {GONE}, and {BACK}.{COIN}" />
     <string id="CR_OUTCOME_ForsakesTheHouseOfAnd" text="{NAME} forsakes the house of {CLAN} and swears to your clan." />
     <string id="CR_OUTCOME_ForsakesTheHouseOfAnd2" text="{NAME} forsakes the house of {CLAN} and swears to your clan. The prisoner now rides at your side." />
     <string id="CR_OUTCOME_GaveTheirWordButOn" text="({NAME} gave their word, but on terms the chronicle cannot set down.)" />
+    <string id="CR_OUTCOME_GivenYourWordLeaveLands" text="You have given your word to leave their lands be for {DAYS} days." />
     <string id="CR_OUTCOME_GivesIntoYourCustodyAsking" text="{NAME} gives {CAPTIVE} into your custody, asking nothing." />
+    <string id="CR_OUTCOME_GivesTheirBlessingYouHave" text="{NAME} gives their blessing: you have earned {SPOUSE}'s hand. Their house stands with you." />
     <string id="CR_OUTCOME_GivesYouDenarsPurse" text="{NAME} gives you {AMOUNT} denars{REDUCED} (purse: {GOLD})." />
+    <string id="CR_OUTCOME_GoesHomeFree" text="{CAPTIVE} goes home free" />
     <string id="CR_OUTCOME_GovernsAppointAnotherGovernorFirst" text="({COMPANION} governs {GOVERNOR_OF}; appoint another governor first.)" />
+    <string id="CR_OUTCOME_GrudgeMended" text="It also mends an old grievance between you." />
+    <string id="CR_OUTCOME_GrudgeSoftened" text="It also softens an old grievance between you." />
     <string id="CR_OUTCOME_HandIsNoLongerYoursToGive" text="({BRIDE}'s hand is no longer yours to give, or {AUTHORIZER} no longer speaks for {SUITOR}.)" />
     <string id="CR_OUTCOME_HandsTheGangToAnd" text="{NAME} hands the gang to {SUCCESSOR} and takes service in your clan, riding at your side." />
     <string id="CR_OUTCOME_HasAlreadyGivenTheirWord" text="({NAME} has already given their word on another matter, and will swear no second oath until it is settled.)" />
@@ -1136,6 +1165,7 @@
     <string id="CR_OUTCOME_HasNoCoinToPay" text="({NAME} has no coin to pay for it, so nothing was sold.)" />
     <string id="CR_OUTCOME_HasNoInfluenceToSpare" text="({NAME} has no influence to spare you just now.)" />
     <string id="CR_OUTCOME_HasNoLoverToGive" text="({NAME} has no lover to give up.)" />
+    <string id="CR_OUTCOME_HasNoOfferOpenToSettle" text="({NAME} has no offer open to settle.)" />
     <string id="CR_OUTCOME_HasNoPartyOrHolding" text="({NAME} has no party or holding to keep {CAPTIVE} in.)" />
     <string id="CR_OUTCOME_HasNoPartyOrHolding2" text="({NAME} has no party or holding to keep {PRISONER_HERO} in.)" />
     <string id="CR_OUTCOME_HasNoPartyOrHolding3" text="({NAME} has no party or holding to keep a prisoner in.)" />
@@ -1148,6 +1178,8 @@
     <string id="CR_OUTCOME_HasNothingWorthTaking" text="{TARGET} has nothing worth taking." />
     <string id="CR_OUTCOME_HasTaughtYouALesson" text="({NAME} has taught you a lesson too recently to teach another now.)" />
     <string id="CR_OUTCOME_HeadsTheirOwnHouseAs" text="({NAME} heads their own house, as you head yours: neither can wed without giving theirs up.)" />
+    <string id="CR_OUTCOME_HeldAtPlace" text=", at {PLACE}" />
+    <string id="CR_OUTCOME_HerSilenceIsBought" text="Her silence is bought, for now." />
     <string id="CR_OUTCOME_HoldsNoDemandOverYou" text="({NAME} holds no demand over you to settle.)" />
     <string id="CR_OUTCOME_HoldsNoFiefCalledTo" text="({NAME} holds no fief called '{FIEF_NAME}' to revoke.)" />
     <string id="CR_OUTCOME_HoldsNoHouseholdOfTheir" text="({NAME} holds no household of their own to take anyone into.)" />
@@ -1162,8 +1194,10 @@
     <string id="CR_OUTCOME_IsAwayOnAnErrand2" text="({NAME} is away on an errand; recall them before casting them out.)" />
     <string id="CR_OUTCOME_IsAwayOnAnErrand3" text="({COMPANION} is away on an errand; recall them before giving them over.)" />
     <string id="CR_OUTCOME_IsDecreedForForDays" text="{EDICT} is decreed for {WHERE}: {DESCRIBE}, for {DAYS} days ({INFLUENCE_COST} influence spent)." />
+    <string id="CR_OUTCOME_IsDeliveredIntoYourCustody" text="{CAPTIVE} is delivered into your custody" />
     <string id="CR_OUTCOME_IsExecutedAtYourHand" text="{NAME} is executed at your hand." />
     <string id="CR_OUTCOME_IsFamilyPlacingKinIn" text="({COMPANION} is family; placing kin in another house is not a term of service.)" />
+    <string id="CR_OUTCOME_IsFreeAndReturnsToYou" text="{CAPTIVE} is free and returns to you" />
     <string id="CR_OUTCOME_IsFreeHomeWith" text="{ENVOYS_MAN} is free, home with {NAME}." />
     <string id="CR_OUTCOME_IsHeldPrisonerAndCannot" text="({NAME} is held prisoner and cannot travel to you.)" />
     <string id="CR_OUTCOME_IsInNoConditionTo" text="({COMPANION} is in no condition to take service with anyone.)" />
@@ -1197,7 +1231,9 @@
     <string id="CR_OUTCOME_IsSetFree" text="{NAME} is set free: {RECAP}." />
     <string id="CR_OUTCOME_IsYourOwnSpouseA" text="({COMPANION} is your own spouse; a marriage is not a term of service.)" />
     <string id="CR_OUTCOME_IsYourOwnSpouseThat" text="({NAME} is your own spouse; that bond can only be ended another way.)" />
+    <string id="CR_OUTCOME_ItWord" text="it" />
     <string id="CR_OUTCOME_JoinsYourParty" text="{NAME} joins your party ({NOTE})." />
+    <string id="CR_OUTCOME_JustSettledBargainDone" text="(You and {NAME} have just settled {CAPTIVE}; that bargain is done, and nothing changes hands again.)" />
     <string id="CR_OUTCOME_KeepsTheirWordYouAnd" text="{NAME} keeps their word: you and {SPOUSE} are wed." />
     <string id="CR_OUTCOME_LeadsTheHouseOfA" text="({NAME} leads the house of {CLAN}; a lord cannot dissolve their own clan into yours with a word.)" />
     <string id="CR_OUTCOME_LeadsTheirOwnCompanyDisband" text="({NAME} leads their own company; disband it first.)" />
@@ -1205,6 +1241,8 @@
     <string id="CR_OUTCOME_LeadsYourHouseAndIs" text="({COMPANION} leads your house, and is nobody's to give.)" />
     <string id="CR_OUTCOME_LeavingYourHouseForIs" text="(Leaving your house for {RULER} is not possible now: {WHY_NOT}.)" />
     <string id="CR_OUTCOME_LendsYouInfluenceAtCourt" text="{NAME} lends you {AMOUNT} influence at court." />
+    <string id="CR_OUTCOME_LevyPaidInFull" text="The levy is paid in full." />
+    <string id="CR_OUTCOME_LevyStillOwed" text="{OWED} denars of the levy are still owed." />
     <string id="CR_OUTCOME_MakesGoodOnItYour" text="{NPC_NAME} makes good on it. Your story ends here." />
     <string id="CR_OUTCOME_MakesGoodOnTheirWord" text="{NAME} makes good on their word: {FIEF} passes to you." />
     <string id="CR_OUTCOME_MakesPeaceWith" text="{NAME} makes peace with {TARGET}." />
@@ -1224,20 +1262,40 @@
     <string id="CR_OUTCOME_NoRealmByThatName" text="(No realm by that name is known.)" />
     <string id="CR_OUTCOME_NoRecruitsWereAskedOf" text="(No recruits were asked of you here; nothing is handed over.)" />
     <string id="CR_OUTCOME_NoRivalByThatName" text="(No rival by that name is known to pledge against.)" />
+    <string id="CR_OUTCOME_NoRomanticConnection" text="({WHO} has no romantic connection to build upon.)" />
+    <string id="CR_OUTCOME_NoSuchCaptiveToTrade" text="(There is no such captive to trade.)" />
+    <string id="CR_OUTCOME_NoSuchSpark" text="(There is no such spark between you and {WHO}.)" />
+    <string id="CR_OUTCOME_NoTermsCouldBeRead" text="(No terms could be read from that offer, so nothing was settled.)" />
     <string id="CR_OUTCOME_NoUnwedKinOfYour" text="(No unwed kin of your own clan answers to '{PLAYER_KIN_NAME}'.)" />
     <string id="CR_OUTCOME_NobodyHasSentYouHere" text="(Nobody has sent you here for what this one knows; nothing is recorded.)" />
+    <string id="CR_OUTCOME_NotAPathCampaignAllows" text="(That is not a path this campaign allows. Raise the Adult Content Level to open it.)" />
+    <string id="CR_OUTCOME_NotEnoughSheWants" text="It is not enough: she wants {OWED} denars for her silence." />
+    <string id="CR_OUTCOME_NotInYourKeeping" text="({CAPTIVE} is not in your keeping: {HOLDER} holds them{HELD}. Nothing is paid.)" />
+    <string id="CR_OUTCOME_NotTheAgreedAllTheyHold" text="(not the {AGREED} agreed: that is all they hold)" />
+    <string id="CR_OUTCOME_NotTheAgreedMostSuchAThing" text="(not the {AGREED} agreed: that is the most such a thing fetches)" />
+    <string id="CR_OUTCOME_NotTheNamedAllBuyerRaise" text="(not the {NAMED} named: that is all {BUYER} could raise)" />
+    <string id="CR_OUTCOME_NotTheNamedLeastCaptive" text="(not the {NAMED} named: that is the least such a captive fetches)" />
+    <string id="CR_OUTCOME_NotTheNamedMostCaptive" text="(not the {NAMED} named: that is the most such a captive fetches)" />
+    <string id="CR_OUTCOME_NotYetCloseEnough" text="({WHO} is not yet close enough to you for this.)" />
+    <string id="CR_OUTCOME_NotYourPrisonerToBargain" text="({NAME} is not your prisoner to bargain with.)" />
     <string id="CR_OUTCOME_NothingWasSaidOfIn" text="(Nothing was said of {TARGET} in this conversation; {NAME} resolves nothing.)" />
     <string id="CR_OUTCOME_NothingWasSaidOfIn2" text="(Nothing was said of {TARGET} in this conversation; {NAME}'s regard for them stands.)" />
     <string id="CR_OUTCOME_NothingWasSaidOfIn3" text="(Nothing was said of {SUBJECT} in this conversation; the secret stands.)" />
+    <string id="CR_OUTCOME_NothingWorthCarryingBack" text="little worth carrying back" />
     <string id="CR_OUTCOME_NowKnowsYourSecretWhat" text="({NAME} now knows your secret. What becomes of it rests with them.)" />
+    <string id="CR_OUTCOME_OneOfYourOwnNotForSale" text="({CAPTIVE} is one of your own, and not for sale. Ask for their release, or offer an exchange.)" />
+    <string id="CR_OUTCOME_PaidInGoods" text="paid in goods" />
+    <string id="CR_OUTCOME_PassesIntoCustody" text="{CAPTIVE} passes into {NAME}'s custody" />
     <string id="CR_OUTCOME_PaysYouDenarsAndGoesHomeFree" text="{NAME} pays you {PAYMENT} denars{NOTE} and {CAPTIVE} goes home free." />
     <string id="CR_OUTCOME_PaysYouDenarsAndTakesIntoCustody" text="{NAME} pays you {PAYMENT} denars{NOTE} and takes {CAPTIVE} into their custody." />
     <string id="CR_OUTCOME_PaysYouDenarsUnderYour" text="{NAME} pays you {TAKE} denars under your threat (purse: {GOLD}).{TERMS}" />
     <string id="CR_OUTCOME_PledgesToMoveAgainst" text="{NAME} pledges to move against {TARGET}." />
+    <string id="CR_OUTCOME_RecruitsJoinRanks" text="{MOVED} of your recruits join {NAME}'s ranks." />
     <string id="CR_OUTCOME_RefusesToBendHe" text="({NAME} refuses to bend: he {TURN_REFUSAL_PHRASE}.)" />
     <string id="CR_OUTCOME_ReinforcesYourPartyWithOf" text="{NAME} reinforces your party with {MOVED} of their soldiers." />
     <string id="CR_OUTCOME_ResolvesToCarryTheCase" text="{NAME} resolves to carry the case for war on {TARGET} to court." />
     <string id="CR_OUTCOME_ResolvesToEndTheMarriage" text="{NAME} resolves to end the marriage to {SPOUSE}. It will not happen overnight, {SPOUSE} may yet resist." />
+    <string id="CR_OUTCOME_RewardPaidOnceTaskDone" text="; the reward agreed for a task is paid in full once the task is recorded done" />
     <string id="CR_OUTCOME_RidesAtYourSideFor" text="{NAME} rides at your side for a time, still of their own house." />
     <string id="CR_OUTCOME_SClanAcceptsOfYour" text="{NAME}'s clan accepts {AMOUNT} of your influence at court." />
     <string id="CR_OUTCOME_SClanHasNoNeed" text="({NAME}'s clan has no need of your influence just now.)" />
@@ -1246,14 +1304,23 @@
     <string id="CR_OUTCOME_SOpinionOfWasOnly" text="({NAME}'s opinion of {TARGET} was only just moved; give it time.)" />
     <string id="CR_OUTCOME_SServiceCouldNotBe" text="({NAME}'s service could not be settled after all.)" />
     <string id="CR_OUTCOME_SeemsALittleMoreAt" text="{NAME} seems a little more at ease in your service." />
+    <string id="CR_OUTCOME_SellerHoldsNoCaptiveCalled" text="({SELLER} holds no captive called {CAPTIVE}. Nothing is paid.)" />
     <string id="CR_OUTCOME_SensesNoSecretInYou" text="({NAME} senses no secret in you to confess.)" />
     <string id="CR_OUTCOME_SetsFreeAtYourUrging" text="{NAME} sets {TARGET} free, at your urging.{GRUDGE_TAIL}" />
     <string id="CR_OUTCOME_SoftensButTheWoundIs" text="{NAME} softens, but the wound is not fully healed." />
+    <string id="CR_OUTCOME_SoldiersJoinGarrisonOf" text="{MOVED} of your soldiers join the garrison of {PLACE}." />
     <string id="CR_OUTCOME_SpeaksForNoRealmAnd" text="({NAME} speaks for no realm, and cannot be brought to a peace they do not command.)" />
+    <string id="CR_OUTCOME_StillHeldNothingCarriedOut" text="({WHO} could not be set free from here, and is still held. Nothing of the bargain was carried out.)" />
     <string id="CR_OUTCOME_TakesCustodyOf" text="{NAME} takes custody of {PRISONER_HERO}." />
     <string id="CR_OUTCOME_TakesLeaveAndTurnsBack" text="{NAME} takes leave and turns back to their own business." />
     <string id="CR_OUTCOME_TakesSoldiersFromYourRanks" text="{NAME} takes {MEN} soldiers from your ranks toward the levy, counted at {TAKEN} denars.{AFTER_PAYMENT}" />
     <string id="CR_OUTCOME_TakesYourRefusalHardThe" text="{NAME} takes your refusal hard; the wound between you deepens." />
+    <string id="CR_OUTCOME_TermFealty" text="her house's fealty" />
+    <string id="CR_OUTCOME_TermGoodwill" text="her goodwill" />
+    <string id="CR_OUTCOME_TermIntimacy" text="herself" />
+    <string id="CR_OUTCOME_TermRansom" text="a ransom" />
+    <string id="CR_OUTCOME_TermService" text="her service" />
+    <string id="CR_OUTCOME_TermThat" text="that term" />
     <string id="CR_OUTCOME_ThatIsNoAffairOf" text="(That is no affair of yours to end with {NAME}.)" />
     <string id="CR_OUTCOME_ThatIsSOwnRealm" text="(That is {NAME}'s own realm; there is no war there to end.)" />
     <string id="CR_OUTCOME_TheChoiceOfHowGives" text="The choice of how {HOUSE} gives way for {RULER} waits on your word." />
@@ -1264,40 +1331,52 @@
     <string id="CR_OUTCOME_TheMarriageWithCouldNot" text="(The marriage with {NAME} could not be sealed: Calradia's law would not allow it now.)" />
     <string id="CR_OUTCOME_TheMatchCanNoLonger" text="({NAME}: the match can no longer be honored.)" />
     <string id="CR_OUTCOME_TheMatchCanNoLongerBeFound" text="(The match can no longer be found.)" />
+    <string id="CR_OUTCOME_ThePrisoner" text="The prisoner" />
     <string id="CR_OUTCOME_TheSaleCouldNotBe" text="(The sale could not be completed. Nothing happened.)" />
     <string id="CR_OUTCOME_TheTaleTakesATurn" text="The tale takes a turn: {TAKEN}." />
     <string id="CR_OUTCOME_TheUnionWithCouldNot" text="(The union with {NAME} could not be sealed cleanly and was not recorded.)" />
+    <string id="CR_OUTCOME_TheirBirth" text="their birth" />
     <string id="CR_OUTCOME_ThereIsNoPlotAgainst" text="(There is no plot against them you could warn of just now.)" />
     <string id="CR_OUTCOME_ThereIsNoPlotOf" text="(There is no plot of theirs you could help with just now.)" />
     <string id="CR_OUTCOME_ThereIsNoRealmCalled" text="(There is no realm called '{TARGET_NAME}' for {NAME} to make peace with.)" />
     <string id="CR_OUTCOME_ThereIsNothingNewTo" text="(There is nothing new to learn from {NAME} about this right now.)" />
     <string id="CR_OUTCOME_TheyTakeDenarsFromYou" text="They take {AMOUNT} denars from you (purse: {GOLD})." />
+    <string id="CR_OUTCOME_TheyWord" text="They" />
     <string id="CR_OUTCOME_ThisGameSSettingsDo" text="(This game's settings do not allow killing, so {TARGET} was not killed.)" />
     <string id="CR_OUTCOME_TurnsAgainst" text="{NAME} turns against {TARGET}. ({DELTA})" />
     <string id="CR_OUTCOME_WarmsToward" text="{NAME} warms toward {TARGET}. ({DELTA})" />
     <string id="CR_OUTCOME_WasHandedOverButCould" text="({GIVE} was handed over, but {RECEIVE} could not be delivered to you. Any gold for the exchange is returned.)" />
+    <string id="CR_OUTCOME_WhatThereWasIsOver" text="(What there was between you and {WHO} is over.)" />
     <string id="CR_OUTCOME_WhatToldYouOf" text="What {INFORMANT} told you of {TOWN}: {REPORT}." />
     <string id="CR_OUTCOME_WhichRealmIsThePeace" text="(Which realm is the peace to be brokered with? {NAME}'s war has no named enemy here.)" />
     <string id="CR_OUTCOME_WillNotBeBledAnd" text="{NAME} will not be bled, and will remember that you tried." />
     <string id="CR_OUTCOME_WillNotBeLecturedOn" text="({NAME} will not be lectured on peace by one of no standing. Raise your house before you presume to broker between realms.)" />
     <string id="CR_OUTCOME_WillNotGiveToHouseOnYourWord" text="({AUTHORIZER} will not give {BRIDE} to {SUITOR}'s house on your word as it stands.)" />
     <string id="CR_OUTCOME_WillNotGiveToYour" text="({NAME} will not give {B} to your house on your present standing.)" />
+    <string id="CR_OUTCOME_WillNotLeaveTheirHouse" text="({NAME} will not leave their house to join yours, not yet.)" />
     <string id="CR_OUTCOME_WillNotLeaveTheirPeople" text="({NAME} will not leave their people leaderless; there is no one here to take up the gang after them.)" />
     <string id="CR_OUTCOME_WillNotMoveAgainstTheir" text="({NAME} will not move against their own kin.)" />
     <string id="CR_OUTCOME_WillNotPartWithFor" text="({NAME} will not part with {CAPTIVE} for nothing; a price must be agreed.)" />
     <string id="CR_OUTCOME_WillNotRideInYour" text="({NAME} will not ride in your party right now.)" />
+    <string id="CR_OUTCOME_WillPartWithNoMoreCoin" text="({NAME} will part with no more coin freely for now, so none changed hands{AWAITS}.)" />
     <string id="CR_OUTCOME_WillRideWithYouFor" text="{NAME} will ride with you for a time." />
     <string id="CR_OUTCOME_WordsAreNotEnoughFor" text="Words are not enough for {NAME}." />
     <string id="CR_OUTCOME_WouldNotLeaveUntilTheir" text="({NAME} would not leave until their people were provided for, and that could not be arranged.)" />
+    <string id="CR_OUTCOME_YouAddDenarsToEvenTrade" text="You add {GOLD} denars to even the trade." />
     <string id="CR_OUTCOME_YouAlreadyKnowMoreOf" text="(You already know more of {SKILL_LABEL} than {NAME} does; there is nothing to learn from them there.)" />
     <string id="CR_OUTCOME_YouAndAlreadyHoldOpen" text="(You and {NAME} already hold open terms.)" />
     <string id="CR_OUTCOME_YouAndAreAlreadyBound" text="(You and {NAME} are already bound as consorts.)" />
+    <string id="CR_OUTCOME_YouAndAreAlreadyBound2" text="(You and {WHO} are already bound.)" />
+    <string id="CR_OUTCOME_YouAndAreBoundAsConsorts" text="You and {NAME} are bound as consorts: a commitment not named by law, but no less real." />
     <string id="CR_OUTCOME_YouAndAreJoinedIn" text="You and {NAME} are joined in marriage, bound together before Calradia." />
     <string id="CR_OUTCOME_YouAndHoldNoOpen" text="(You and {NAME} hold no open terms to revoke.)" />
     <string id="CR_OUTCOME_YouAndPartWaysThe" text="You and {NAME} part ways: the marriage is dissolved, by mutual accord." />
     <string id="CR_OUTCOME_YouAndShareSomethingNow" text="You and {NAME} share something now, quiet and yours alone, kept from every other eye." />
+    <string id="CR_OUTCOME_YouAreAlreadyWedNoSecond" text="(You are already wed: no second marriage can be sealed in law.)" />
+    <string id="CR_OUTCOME_YouAreAlreadyWedThe" text="(You are already wed: the blessing cannot apply.)" />
     <string id="CR_OUTCOME_YouAreAtWarWith" text="(You are at war with {KINGDOM}; they will not take your clan into their service while you fight them.)" />
     <string id="CR_OUTCOME_YouAreAtWarWith2" text="(You are at war with {KINGDOM}; you cannot swear fealty to a realm you are fighting.)" />
+    <string id="CR_OUTCOME_YouAreHurtYouLose" text="You are hurt: you lose {LOST} health." />
     <string id="CR_OUTCOME_YouAreNotServingAnyone" text="(You are not serving anyone as a mercenary.)" />
     <string id="CR_OUTCOME_YouAskedDenarsForIt" text="(You asked {ASKING_PRICE} denars for it; nothing changes hands until a price is paid.)" />
     <string id="CR_OUTCOME_YouBeatDownTheyWill" text="You beat {TARGET} down. They will live, and they will remember." />
@@ -1323,6 +1402,7 @@
     <string id="CR_OUTCOME_YouHaveFitSoldiersStill" text="(You have {HEALTHY} fit soldiers; {NAME} still needs {OWED}. Bring more men.)" />
     <string id="CR_OUTCOME_YouHaveNoCompanionHereToGiveOver" text="(You have no companion here to give over.)" />
     <string id="CR_OUTCOME_YouHaveNoPartyTo" text="(You have no party to keep a prisoner in.)" />
+    <string id="CR_OUTCOME_YouHoldNoCaptiveCalled" text="(You hold no captive called {CAPTIVE} for {SELLER} to buy. Nothing is paid.)" />
     <string id="CR_OUTCOME_YouHoldNoCaptiveNamed" text="(You hold no captive named {NAMED}, or the name fits more than one.)" />
     <string id="CR_OUTCOME_YouHoldNoSuchCaptive" text="(You hold no such captive to give in exchange.)" />
     <string id="CR_OUTCOME_YouHoldNoSuchSecret" text="(You hold no such secret to tell.)" />
@@ -1349,6 +1429,7 @@
     <string id="CR_OUTCOME_YouTakeDenarsFromBy" text="You take {TAKE} denars from {TARGET} by force (purse: {GOLD})." />
     <string id="CR_OUTCOME_YourAttemptOnFails" text="Your attempt on {TARGET} fails.{WHY}" />
     <string id="CR_OUTCOME_YourBladeIsRaisedAgainst" text="Your blade is raised against {NAME}, and the moment waits on your word." />
+    <string id="CR_OUTCOME_YourClanCannotSupportAnother" text="(Your clan cannot support another companion: limit {LIMIT}.)" />
     <string id="CR_OUTCOME_YourClanHoldsNoCrown" text="(Your clan holds no crown fief called '{FIEF_NAME}' to grant.)" />
     <string id="CR_OUTCOME_YourClanHoldsNoTown" text="(Your clan holds no town or castle called '{FIEF_NAME}' with a post to fill.)" />
     <string id="CR_OUTCOME_YourClanIsAlreadySworn" text="(Your clan is already sworn to {KINGDOM}. Settle that obligation first.)" />
@@ -1397,6 +1478,24 @@
     <string id="CR_SAVE_StoreTooLarge" text="Calradia Remembers: the store '{KEY}' grew too large to save safely and was left out of this save. Please report it with your log." />
     <!-- SCHEME -->
     <string id="CR_SCHEME_AbettorBacklash" text="Word spreads that you had a hand in the plot against {NAME}." />
+    <!-- SCOUT -->
+    <string id="CR_SCOUT_AdequateStores" text="adequate stores" />
+    <string id="CR_SCOUT_AndFalling" text=", and falling" />
+    <string id="CR_SCOUT_AndRising" text=", and rising" />
+    <string id="CR_SCOUT_FullGranaries" text="full granaries" />
+    <string id="CR_SCOUT_GarrisonAdequate" text="a garrison adequate to hold" />
+    <string id="CR_SCOUT_GarrisonUnderStrength" text="a garrison under strength" />
+    <string id="CR_SCOUT_GranaryNearlyEmpty" text="its granary nearly empty" />
+    <string id="CR_SCOUT_LawlessStreets" text="lawless streets" />
+    <string id="CR_SCOUT_PeopleContent" text="its people content" />
+    <string id="CR_SCOUT_PeopleDevoted" text="its people devoted to their lord" />
+    <string id="CR_SCOUT_PeopleOnTheEdgeOfRevolt" text="its people on the edge of revolt" />
+    <string id="CR_SCOUT_PeopleRestless" text="its people restless" />
+    <string id="CR_SCOUT_SkeletonGarrison" text="a skeleton garrison, a handful of men on the walls" />
+    <string id="CR_SCOUT_StrongGarrison" text="a strong garrison" />
+    <string id="CR_SCOUT_ThinStores" text="thin stores" />
+    <string id="CR_SCOUT_UneasyStreets" text="uneasy streets" />
+    <string id="CR_SCOUT_WellKeptStreets" text="well-kept streets" />
     <!-- STAGER -->
     <string id="CR_STAGER_AWordBefore" text="You. A word, before you go any further." />
     <string id="CR_STAGER_FlagOfTruce" text="I come under a flag of truce, with a message from my lord." />

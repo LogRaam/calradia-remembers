@@ -30,6 +30,9 @@ namespace CalradiaRemembers.Logic
       ///   when the whole sum went, or when the purse was the limit.
       /// </summary>
       public static string CappedNote(int asked, int given)
-         => asked > MaxSingleTransfer && given == MaxSingleTransfer ? $", the most that can change hands at once" : "";
+         => IsCapped(asked, given) ? $", the most that can change hands at once" : "";
+
+      /// <summary>Whether the ceiling, not the purse, held the sum back: what <see cref="CappedNote" /> says, as a key for an edge to word in the player's language.</summary>
+      public static bool IsCapped(int asked, int given) => asked > MaxSingleTransfer && given == MaxSingleTransfer;
    }
 }

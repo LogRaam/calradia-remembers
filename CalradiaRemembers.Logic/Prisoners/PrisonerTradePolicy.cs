@@ -50,6 +50,26 @@ namespace CalradiaRemembers.Logic.Prisoners
       public int Relation { get; init; }
    }
 
+   /// <summary>Which refusal tells a sale by someone who does not hold the captive.</summary>
+   public enum NotHisToSellKind
+   {
+      NoSuchCaptive = 0,
+      IsPlayersOwn = 1,
+      PlayerHoldsNoSuchCaptive = 2,
+      NotInPlayersKeeping = 3,
+      SellerHoldsNoSuchCaptive = 4,
+      SellerDoesNotHold = 5
+   }
+
+   /// <summary>Why a captive changed hands for another sum than the one named (the key of the note the outcome carries).</summary>
+   public enum PriceDifferenceKind
+   {
+      None = 0,
+      LeastItFetches = 1,
+      AllBuyerCouldRaise = 2,
+      MostItFetches = 3
+   }
+
    /// <summary>Pure price discipline for a prisoner sale, either direction. See the file header.</summary>
    public static class PrisonerTradePolicy
    {
@@ -217,33 +237,50 @@ namespace CalradiaRemembers.Logic.Prisoners
       /// </summary>
       public static string NotHisToSellNote(NotHisToSellFacts f)
       {
-         if (f == null) return "(There is no such captive to trade.)";
-         if (f.IsPlayersOwn) return $"({f.CaptiveName} is one of your own, and not for sale. Ask for their release, or offer an exchange.)";
+         string held = f == null || string.IsNullOrWhiteSpace(f.PlaceName) ? "" : $", at {f.PlaceName}";
+
+         switch (NotHisToSellWording(f))
+         {
+            case NotHisToSellKind.IsPlayersOwn: return $"({f.CaptiveName} is one of your own, and not for sale. Ask for their release, or offer an exchange.)";
+            case NotHisToSellKind.PlayerHoldsNoSuchCaptive: return $"(You hold no captive called {f.CaptiveName} for {f.SellerName} to buy. Nothing is paid.)";
+            case NotHisToSellKind.NotInPlayersKeeping: return $"({f.CaptiveName} is not in your keeping: {f.HolderName} holds them{held}. Nothing is paid.)";
+            case NotHisToSellKind.SellerHoldsNoSuchCaptive: return $"({f.SellerName} holds no captive called {f.CaptiveName}. Nothing is paid.)";
+            case NotHisToSellKind.SellerDoesNotHold: return $"({f.SellerName} does not hold {f.CaptiveName}: {f.HolderName} does{held}. Nothing is paid; treat with whoever holds them.)";
+            default: return "(There is no such captive to trade.)";
+         }
+      }
+
+      /// <summary>Which sentence <see cref="NotHisToSellNote" /> writes: the key an edge words in the player's language.</summary>
+      public static NotHisToSellKind NotHisToSellWording(NotHisToSellFacts f)
+      {
+         if (f == null) return NotHisToSellKind.NoSuchCaptive;
+         if (f.IsPlayersOwn) return NotHisToSellKind.IsPlayersOwn;
          // froggyluv (Nexus, 04/11/2026): a lady BUYING his captive was told she "holds no captive called Elthild", which read
          // as the sale reversed. When the player was the seller, the refusal speaks of the player's keeping.
-         if (f.PlayerWasSelling)
-         {
-            if (string.IsNullOrWhiteSpace(f.HolderName)) return $"(You hold no captive called {f.CaptiveName} for {f.SellerName} to buy. Nothing is paid.)";
+         bool noHolder = string.IsNullOrWhiteSpace(f.HolderName);
+         if (f.PlayerWasSelling) return noHolder ? NotHisToSellKind.PlayerHoldsNoSuchCaptive : NotHisToSellKind.NotInPlayersKeeping;
 
-            string held = string.IsNullOrWhiteSpace(f.PlaceName) ? "" : $", at {f.PlaceName}";
-
-            return $"({f.CaptiveName} is not in your keeping: {f.HolderName} holds them{held}. Nothing is paid.)";
-         }
-         if (string.IsNullOrWhiteSpace(f.HolderName)) return $"({f.SellerName} holds no captive called {f.CaptiveName}. Nothing is paid.)";
-
-         string where = string.IsNullOrWhiteSpace(f.PlaceName) ? "" : $", at {f.PlaceName}";
-
-         return $"({f.SellerName} does not hold {f.CaptiveName}: {f.HolderName} does{where}. Nothing is paid; treat with whoever holds them.)";
+         return noHolder ? NotHisToSellKind.SellerHoldsNoSuchCaptive : NotHisToSellKind.SellerDoesNotHold;
       }
 
       public static string PriceDifferenceNote(int named, int paid, bool limitedByPurse, string buyerName)
       {
-         if (named <= 0 || paid == named) return "";
-         if (paid > named) return $" (not the {named} named: that is the least such a captive fetches)";
+         switch (PriceDifference(named, paid, limitedByPurse))
+         {
+            case PriceDifferenceKind.LeastItFetches: return $" (not the {named} named: that is the least such a captive fetches)";
+            case PriceDifferenceKind.AllBuyerCouldRaise: return $" (not the {named} named: that is all {buyerName} could raise)";
+            case PriceDifferenceKind.MostItFetches: return $" (not the {named} named: that is the most such a captive fetches)";
+            default: return "";
+         }
+      }
 
-         return limitedByPurse
-            ? $" (not the {named} named: that is all {buyerName} could raise)"
-            : $" (not the {named} named: that is the most such a captive fetches)";
+      /// <summary>Which note <see cref="PriceDifferenceNote" /> writes: the key an edge words in the player's language.</summary>
+      public static PriceDifferenceKind PriceDifference(int named, int paid, bool limitedByPurse)
+      {
+         if (named <= 0 || paid == named) return PriceDifferenceKind.None;
+         if (paid > named) return PriceDifferenceKind.LeastItFetches;
+
+         return limitedByPurse ? PriceDifferenceKind.AllBuyerCouldRaise : PriceDifferenceKind.MostItFetches;
       }
 
       /// <summary>

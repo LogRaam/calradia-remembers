@@ -64,6 +64,19 @@ namespace CalradiaRemembers.Tests
                               .Should().Be("(War on Sturgia did not happen: the council has not voted it.)");
       }
 
+      // STAKE: the player's-language line is chosen by Wording, so each verdict and reason pair must name the sentence NotHappenedLine writes.
+      [Test]
+      public void GIVEN_each_verdict_and_reason_WHEN_the_wording_is_asked_THEN_it_names_the_sentence_the_english_line_writes()
+      {
+         DiplomacyCommitPolicy.Wording(DiplomacyVerdict.Rejected, false).Should().Be(NotHappenedWording.Refused);
+         DiplomacyCommitPolicy.Wording(DiplomacyVerdict.Rejected, true).Should().Be(NotHappenedWording.RefusedWithReason);
+         DiplomacyCommitPolicy.Wording(DiplomacyVerdict.Pending, false).Should().Be(NotHappenedWording.Pending);
+         DiplomacyCommitPolicy.Wording(DiplomacyVerdict.Pending, true).Should().Be(NotHappenedWording.PendingWithReason);
+         DiplomacyCommitPolicy.Wording(DiplomacyVerdict.PassThrough, true).Should().Be(NotHappenedWording.None);
+         DiplomacyCommitPolicy.Wording(DiplomacyVerdict.Applied, false).Should().Be(NotHappenedWording.None);
+         DiplomacyCommitPolicy.NotHappenedLine(DiplomacyVerdict.Applied, "Peace", "x").Should().BeNull();
+      }
+
       // STAKE: the first authority with an opinion decides, so two mods cannot both act on one change.
       [Test]
       public void GIVEN_two_authorities_with_opinions_WHEN_decided_THEN_the_first_in_order_decides()

@@ -69,6 +69,14 @@ namespace CalradiaRemembers.Logic.Items
       public bool ClampedToWorth { get; init; }
    }
 
+   /// <summary>Why less was paid than agreed (the key of the note a sale's notice carries).</summary>
+   public enum ItemSaleDifference
+   {
+      None = 0,
+      AllTheyHold = 1,
+      MostItFetches = 2
+   }
+
    /// <summary>Settles a sale. Pure.</summary>
    public static class ItemSalePolicy
    {
@@ -106,9 +114,20 @@ namespace CalradiaRemembers.Logic.Items
       /// <summary>Added to a sale's notice when less was paid than agreed, so neither the player nor the model is left guessing.</summary>
       public static string DifferenceNote(ItemSaleDecision deal, int agreed)
       {
-         if (deal == null || deal.Price >= agreed) return "";
+         switch (Difference(deal, agreed))
+         {
+            case ItemSaleDifference.AllTheyHold: return $" (not the {agreed} agreed: that is all they hold)";
+            case ItemSaleDifference.MostItFetches: return $" (not the {agreed} agreed: that is the most such a thing fetches)";
+            default: return "";
+         }
+      }
 
-         return deal.ClampedToPurse ? $" (not the {agreed} agreed: that is all they hold)" : $" (not the {agreed} agreed: that is the most such a thing fetches)";
+      /// <summary>Which note <see cref="DifferenceNote" /> writes: the key an edge words in the player's language.</summary>
+      public static ItemSaleDifference Difference(ItemSaleDecision deal, int agreed)
+      {
+         if (deal == null || deal.Price >= agreed) return ItemSaleDifference.None;
+
+         return deal.ClampedToPurse ? ItemSaleDifference.AllTheyHold : ItemSaleDifference.MostItFetches;
       }
    }
 }

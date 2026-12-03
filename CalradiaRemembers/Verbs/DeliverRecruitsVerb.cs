@@ -72,7 +72,8 @@ namespace CalradiaRemembers.Verbs
                     Moved = moved,
                     Evidence = $"Brought {moved} fresh recruits of {quest.RequiredCultureName ?? "his people"}",
                     Memory = $"{player} brought me {moved} fresh recruits of {quest.RequiredCultureName ?? "our people"}, as I asked.",
-                    PlayerLine = $"{moved} of your recruits join {ctx.Npc.Name}'s ranks."
+                    PlayerLine = $"{moved} of your recruits join {ctx.Npc.Name}'s ranks.",
+                    PlayerLineShown = CrText.T("{=CR_OUTCOME_RecruitsJoinRanks}{MOVED} of your recruits join {NAME}'s ranks.", ("MOVED", moved), ("NAME", ctx.Npc.Name))
                 });
             }
             catch (Exception ex)

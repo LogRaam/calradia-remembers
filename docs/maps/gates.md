@@ -393,7 +393,7 @@ Not a defect by itself. It is the reason an "executed but was not taught this tu
 - taught when: `context == null || string.IsNullOrWhiteSpace(context.MarriageProspects) [early return naming context] AND context.PlayerStatus == PlayerStatusVsNpc.Captive [early return naming context]`
 - can be invalidated mid-turn by: `join_clan`, `recruit_prisoner`, `turn_nemesis`, each of which writes `Clan`
 - the bridge refuses:
-  - "(You are already wed — the blessing cannot apply.)"
+  - "(You are already wed: the blessing cannot apply.)"
   - SilentRefusalMessages.GrantBlessingNoOneNamed()
   - $"({npcHero.Name} names no one of their house by '{spouseName}'.)"
   - $"({npcHero.Name} has no authority to bless that match.)"
@@ -482,7 +482,7 @@ Not a defect by itself. It is the reason an "executed but was not taught this tu
 - taught in: `AppendLordRecruitment`
 - taught when: `context?.LordRecruitEligible != true [early return naming context] AND context.PlayerStatus == PlayerStatusVsNpc.Captive [early return naming context]`
 - the bridge refuses:
-  - $"({npcHero.Name} will not leave their house to join yours — not yet.)"
+  - $"({npcHero.Name} will not leave their house to join yours, not yet.)"
   - $"({npcHero.Name} does not respect you enough to throw in their lot with you. Earn their esteem first.)"
   - $"({npcHero.Name} leads the house of {oldClan?.Name?.ToString() ?? "their birth"}; a lord cannot dissolve their own clan into yours with a word.)"
 
@@ -493,7 +493,7 @@ Not a defect by itself. It is the reason an "executed but was not taught this tu
 - taught when: `context?.CompanionAskingPrice is not int asking || asking <= 0 [early return naming context] AND context.PlayerStatus == PlayerStatusVsNpc.Captive [early return naming context]`
 - the bridge refuses:
   - $"({npcHero.Name} is not free to take service.)"
-  - $"(Your clan cannot support another companion — limit {clan.CompanionLimit}.)"
+  - $"(Your clan cannot support another companion: limit {clan.CompanionLimit}.)"
   - $"(You cannot afford the agreed {price} denars.)"
 
 ### kill_npc
@@ -530,8 +530,8 @@ Not a defect by itself. It is the reason an "executed but was not taught this tu
 - taught in: `AppendLoveMatchProposalEligible`
 - taught when: `context?.LoveMatchEligible == true [the caller's if]`
 - the bridge refuses:
-  - "(You are already wed — no second marriage can be sealed in law.)"
-  - $"({npcHero.Name} belongs to your own clan — custom forbids it.)"
+  - "(You are already wed: no second marriage can be sealed in law.)"
+  - $"({npcHero.Name} belongs to your own clan: custom forbids it.)"
   - $"({npcHero.Name} cannot be wed to you under the laws of Calradia.)"
   - $"({npcHero.Name} heads their own house, as you head yours: neither can wed without giving theirs up.)"
   - $"(A marriage with {npcHero.Name} cannot be sealed now: not across a war, nor from captivity.)"
@@ -604,7 +604,7 @@ Not a defect by itself. It is the reason an "executed but was not taught this tu
 - taught in: `AppendEncounterContext`
 - taught when: `context == null [early return naming context]`
 - the bridge refuses:
-  - $"({npcHero.Name} already has a pledge outstanding — one vow at a time.)"
+  - $"({npcHero.Name} already has a pledge outstanding: one vow at a time.)"
   - "(No rival by that name is known to pledge against.)"
   - $"({npcHero.Name} will not move against their own kin.)"
 

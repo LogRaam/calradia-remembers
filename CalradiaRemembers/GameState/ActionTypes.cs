@@ -126,6 +126,9 @@ namespace CalradiaRemembers.GameState
 
         /// <summary>Why the offer could not be settled, as a plain in-character note; null when it can be.</summary>
         public string Refusal { get; set; }
+
+        /// <summary><see cref="Refusal" /> in the player's language, for the chat window only (null: it shows <see cref="Refusal" />).</summary>
+        public string RefusalShown { get; set; }
     }
 
     /// <summary>

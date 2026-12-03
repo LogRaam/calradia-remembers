@@ -107,7 +107,7 @@ namespace CalradiaRemembers.Verbs
                 ModLog.Info($"[ACTION] release_prisoner: {npcHero.Name} freed {target.Name} at the player's word.");
 
                 return new ActionOutcome($"{npcHero.Name} sets {target.Name} free, at your urging.{grudgeTail}", true)
-                    .Showing(CrText.Of("{=CR_OUTCOME_SetsFreeAtYourUrging}{NAME} sets {TARGET} free, at your urging.{GRUDGE_TAIL}", ("NAME", npcHero.Name), ("TARGET", target.Name), ("GRUDGE_TAIL", grudgeTail)));
+                    .Showing(CrText.Of("{=CR_OUTCOME_SetsFreeAtYourUrging}{NAME} sets {TARGET} free, at your urging.{GRUDGE_TAIL}", ("NAME", npcHero.Name), ("TARGET", target.Name), ("GRUDGE_TAIL", OutcomeFragmentText.GrudgeTail(grudgeTail))));
             }
             catch (Exception ex)
             {

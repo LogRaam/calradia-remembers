@@ -53,6 +53,25 @@ namespace CalradiaRemembers.Logic.Diplomacy
         Applied = 3
     }
 
+    /// <summary>Which sentence tells the player a change did not happen (the key the mod's edge renders in the player's language).</summary>
+    public enum NotHappenedWording
+    {
+        /// <summary>It happened: nothing to say.</summary>
+        None = 0,
+
+        /// <summary>Refused, and the authority gave no reason.</summary>
+        Refused = 1,
+
+        /// <summary>Refused, with the authority's own reason.</summary>
+        RefusedWithReason = 2,
+
+        /// <summary>Put to the realm's decision, no reason given.</summary>
+        Pending = 3,
+
+        /// <summary>Not yet, with the authority's own reason.</summary>
+        PendingWithReason = 4
+    }
+
     /// <summary>Reads the authorities' answers to a diplomatic change. Pure.</summary>
     public static class DiplomacyCommitPolicy
     {
@@ -73,17 +92,39 @@ namespace CalradiaRemembers.Logic.Diplomacy
         public static string NotHappenedLine(DiplomacyVerdict verdict, string change, string authorityMessage)
         {
             string what = string.IsNullOrWhiteSpace(change) ? "This change" : change.Trim();
-            string why = string.IsNullOrWhiteSpace(authorityMessage) ? null : authorityMessage.Trim().TrimEnd('.');
+            string why = Reason(authorityMessage);
 
-            switch (verdict)
+            switch (Wording(verdict, why != null))
             {
-                case DiplomacyVerdict.Rejected:
-                    return why == null ? $"({what} did not happen: the realm's own rules refused it.)" : $"({what} did not happen: {why}.)";
-                case DiplomacyVerdict.Pending:
-                    return why == null ? $"({what} is put to the realm's decision and has not happened yet.)" : $"({what} has not happened yet: {why}.)";
+                case NotHappenedWording.Refused:
+                    return $"({what} did not happen: the realm's own rules refused it.)";
+                case NotHappenedWording.RefusedWithReason:
+                    return $"({what} did not happen: {why}.)";
+                case NotHappenedWording.Pending:
+                    return $"({what} is put to the realm's decision and has not happened yet.)";
+                case NotHappenedWording.PendingWithReason:
+                    return $"({what} has not happened yet: {why}.)";
                 default:
                     return null;
             }
         }
+
+        /// <summary>Which sentence <see cref="NotHappenedLine" /> writes: the key an edge renders in the player's language.</summary>
+        public static NotHappenedWording Wording(DiplomacyVerdict verdict, bool hasReason)
+        {
+            switch (verdict)
+            {
+                case DiplomacyVerdict.Rejected:
+                    return hasReason ? NotHappenedWording.RefusedWithReason : NotHappenedWording.Refused;
+                case DiplomacyVerdict.Pending:
+                    return hasReason ? NotHappenedWording.PendingWithReason : NotHappenedWording.Pending;
+                default:
+                    return NotHappenedWording.None;
+            }
+        }
+
+        /// <summary>The authority's own reason as the line carries it (trimmed, no closing full stop); null when it gave none.</summary>
+        public static string Reason(string authorityMessage)
+            => string.IsNullOrWhiteSpace(authorityMessage) ? null : authorityMessage.Trim().TrimEnd('.');
     }
 }

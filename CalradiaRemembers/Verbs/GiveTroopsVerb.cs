@@ -114,7 +114,7 @@ namespace CalradiaRemembers.Verbs
                     ModLog.Info($"[ACTION] give_troops: {taken.Men} soldiers (worth {taken.Value}) to {npcHero.Name} toward the levy.");
 
                     return new ActionOutcome($"{npcHero.Name} takes {taken.Men} soldiers from your ranks toward the levy, counted at {taken.Value} denars.{WarLevyDesk.AfterPayment(stillOwed)}", true)
-                        .Showing(CrText.Of("{=CR_OUTCOME_TakesSoldiersFromYourRanks}{NAME} takes {MEN} soldiers from your ranks toward the levy, counted at {TAKEN} denars.{AFTER_PAYMENT}", ("NAME", npcHero.Name), ("MEN", taken.Men), ("TAKEN", taken.Value), ("AFTER_PAYMENT", (WarLevyDesk.AfterPayment(stillOwed)))));
+                        .Showing(CrText.Of("{=CR_OUTCOME_TakesSoldiersFromYourRanks}{NAME} takes {MEN} soldiers from your ranks toward the levy, counted at {TAKEN} denars.{AFTER_PAYMENT}", ("NAME", npcHero.Name), ("MEN", taken.Men), ("TAKEN", taken.Value), ("AFTER_PAYMENT", OutcomeFragmentText.AfterLevyPayment(stillOwed))));
                 }
 
                 if (!CourtActionResolver.TryGiveTroops(npcHero, profile, out int count))

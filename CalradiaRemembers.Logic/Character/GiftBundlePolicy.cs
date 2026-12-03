@@ -59,7 +59,10 @@ namespace CalradiaRemembers.Logic.Character
          => !string.IsNullOrWhiteSpace(written) && string.Equals(sent?.Trim(), written.Trim(), System.StringComparison.Ordinal);
 
       /// <summary>"20 Fish, 10 Meat and Grain": each good with its count when more than one, joined as speech joins them.</summary>
-      public static string Describe(IReadOnlyList<GiftLine> lines)
+      public static string Describe(IReadOnlyList<GiftLine> lines) => Describe(lines, "and");
+
+      /// <summary>The same list, joined with <paramref name="and" /> (the word in the player's language, for an edge that shows it).</summary>
+      public static string Describe(IReadOnlyList<GiftLine> lines, string and)
       {
          List<string> parts = (lines ?? new List<GiftLine>())
                               .Where(l => l != null && l.Count > 0 && !string.IsNullOrWhiteSpace(l.Name))
@@ -68,7 +71,7 @@ namespace CalradiaRemembers.Logic.Character
 
          if (parts.Count <= 1) return parts.FirstOrDefault() ?? "";
 
-         return $"{string.Join(", ", parts.Take(parts.Count - 1))} and {parts[parts.Count - 1]}";
+         return $"{string.Join(", ", parts.Take(parts.Count - 1))} {and} {parts[parts.Count - 1]}";
       }
 
       /// <summary>

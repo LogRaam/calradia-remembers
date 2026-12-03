@@ -184,7 +184,8 @@ namespace CalradiaRemembers.Verbs
 
                 ModLog.Info($"[ACTION] exchange_prisoners: {give.Name} ({giveHandover}) for {receive.Name} ({receiveHandover}), gold {gold} to the player.");
 
-                return new ActionOutcome(Describe(give, giveHandover, receive, receiveHandover, gold, npcHero), true);
+                return new ActionOutcome(Describe(give, giveHandover, receive, receiveHandover, gold, npcHero), true)
+                    .Showing(DescribeShown(give, giveHandover, receive, receiveHandover, gold, npcHero));
             }
             catch (Exception ex)
             {
@@ -290,6 +291,24 @@ namespace CalradiaRemembers.Verbs
                     : "";
 
             return $"The exchange is made: {gone}, and {back}.{coin}";
+        }
+
+        /// <summary><see cref="Describe" /> in the player's language, for the chat window (the English is what is recorded).</summary>
+        private static string DescribeShown(Hero give, ExchangeHandover giveHandover, Hero receive, ExchangeHandover receiveHandover, int gold, Hero npcHero)
+        {
+            string gone = giveHandover == ExchangeHandover.Freed
+                ? CrText.T("{=CR_OUTCOME_GoesHomeFree}{CAPTIVE} goes home free", ("CAPTIVE", give.Name))
+                : CrText.T("{=CR_OUTCOME_PassesIntoCustody}{CAPTIVE} passes into {NAME}'s custody", ("CAPTIVE", give.Name), ("NAME", npcHero.Name));
+            string back = receiveHandover == ExchangeHandover.Freed
+                ? CrText.T("{=CR_OUTCOME_IsFreeAndReturnsToYou}{CAPTIVE} is free and returns to you", ("CAPTIVE", receive.Name))
+                : CrText.T("{=CR_OUTCOME_IsDeliveredIntoYourCustody}{CAPTIVE} is delivered into your custody", ("CAPTIVE", receive.Name));
+            string coin = gold > 0
+                ? " " + CrText.T("{=CR_OUTCOME_AddsDenarsToEvenTrade}{NAME} adds {GOLD} denars to even the trade.", ("NAME", npcHero.Name), ("GOLD", gold))
+                : gold < 0
+                    ? " " + CrText.T("{=CR_OUTCOME_YouAddDenarsToEvenTrade}You add {GOLD} denars to even the trade.", ("GOLD", -gold))
+                    : "";
+
+            return CrText.T("{=CR_OUTCOME_ExchangeIsMade}The exchange is made: {GONE}, and {BACK}.{COIN}", ("GONE", gone), ("BACK", back), ("COIN", coin));
         }
 
         #endregion

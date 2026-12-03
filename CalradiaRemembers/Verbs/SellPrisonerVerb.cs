@@ -95,10 +95,12 @@ namespace CalradiaRemembers.Verbs
                         return new BuyPrisonerVerb().Execute(action, ctx);
                     }
 
-                    return ActionOutcome.Refused(NotHisToSell(npcHero, targetName, captive));
+                    return NotHisToSellRefusal(npcHero, targetName, captive);
                 }
 
-                if (BuyPrisonerVerb.IsEchoOfLastTrade(captive, npcHero)) return ActionOutcome.Refused(BuyPrisonerVerb.EchoRefusal(npcHero, captive));
+                if (BuyPrisonerVerb.IsEchoOfLastTrade(captive, npcHero))
+                    return ActionOutcome.Refused(BuyPrisonerVerb.EchoRefusal(npcHero, captive))
+                        .Showing(OutcomeFragmentText.EchoRefusal(npcHero.Name?.ToString(), captive.Name?.ToString()));
 
                 action.Parameters.TryGetValue("price", out string priceStr);
                 int.TryParse(priceStr?.Trim(), out int proposed);
@@ -157,7 +159,7 @@ namespace CalradiaRemembers.Verbs
 
                 return new ActionOutcome($"You pay {price} denars{PrisonerTradePolicy.PriceDifferenceNote(proposed, price, false, "you")}, "
                                          + $"and {captive.Name} is delivered into your custody.", true)
-                    .Showing(CrText.Of("{=CR_OUTCOME_YouPayDenarsAndIs}You pay {PRICE} denars{PRICE_DIFFERENCE_NOTE}, and {CAPTIVE} is delivered into your custody.", ("PRICE", price), ("PRICE_DIFFERENCE_NOTE", (PrisonerTradePolicy.PriceDifferenceNote(proposed, price, false, "you"))), ("CAPTIVE", captive.Name)));
+                    .Showing(CrText.Of("{=CR_OUTCOME_YouPayDenarsAndIs}You pay {PRICE} denars{PRICE_DIFFERENCE_NOTE}, and {CAPTIVE} is delivered into your custody.", ("PRICE", price), ("PRICE_DIFFERENCE_NOTE", OutcomeFragmentText.PriceDifference(proposed, price, false, "you")), ("CAPTIVE", captive.Name)));
             }
             catch (Exception ex)
             {
@@ -175,7 +177,14 @@ namespace CalradiaRemembers.Verbs
         ///   no such captive to sell" answered a purchase). Finds the captive in whatever cell holds them, and says who
         ///   holds them and where, or that they are of the player's own house.
         /// </summary>
-        internal static string NotHisToSell(Hero seller, string targetName, Hero resolved = null, string verb = "sell_prisoner")
+        internal static ActionOutcome NotHisToSellRefusal(Hero seller, string targetName, Hero resolved = null, string verb = "sell_prisoner")
+        {
+            NotHisToSellFacts facts = NotHisToSellFactsFor(seller, targetName, resolved, verb);
+
+            return ActionOutcome.Refused(PrisonerTradePolicy.NotHisToSellNote(facts)).Showing(OutcomeFragmentText.NotHisToSell(facts));
+        }
+
+        private static NotHisToSellFacts NotHisToSellFactsFor(Hero seller, string targetName, Hero resolved, string verb)
         {
             string query = targetName?.Trim() ?? "";
             Hero captive = resolved ?? (query.Length == 0
@@ -193,14 +202,14 @@ namespace CalradiaRemembers.Verbs
             ModLog.Info($"[ACTION] {verb}: {seller?.Name} agreed on '{targetName}', who is not in the right hands for it: "
                         + (captive == null ? "no prisoner by that name." : $"{captive.Name} is held by {holder ?? "?"} at {place ?? "?"}{(own ? ", of the player's own house" : "")}."));
 
-            return PrisonerTradePolicy.NotHisToSellNote(new NotHisToSellFacts {
+            return new NotHisToSellFacts {
                 SellerName = seller?.Name?.ToString() ?? "He",
                 CaptiveName = captive?.Name?.ToString() ?? (query.Length > 0 ? query : "that captive"),
                 HolderName = captive == null ? null : holder,
                 PlaceName = place,
                 IsPlayersOwn = own,
                 PlayerWasSelling = verb == "buy_prisoner"
-            });
+            };
         }
     }
 }

@@ -170,6 +170,12 @@ namespace CalradiaRemembers.Grudges
             }
         }
 
+        /// <summary>The clause that says a grudge was mended (English; the chat shows <c>OutcomeFragmentText.GrudgeTail</c> of it).</summary>
+        public const string MendsTail = " It also mends an old grievance between you.";
+
+        /// <summary>The clause that says a grudge was softened (English; the chat shows <c>OutcomeFragmentText.GrudgeTail</c> of it).</summary>
+        public const string SoftensTail = " It also softens an old grievance between you.";
+
         /// <summary>
         ///   Grudges pillar (Deed gesture): routes a verified real-world favour done for
         ///   <paramref name="beneficiary" /> (freeing them, freeing their kin, completing a quest for
@@ -189,9 +195,7 @@ namespace CalradiaRemembers.Grudges
 
                 if (!result.Changed) return "";
 
-                return result.Outcome == GrudgeResolutionOutcome.Resolved
-                    ? " It also mends an old grievance between you."
-                    : " It also softens an old grievance between you.";
+                return result.Outcome == GrudgeResolutionOutcome.Resolved ? MendsTail : SoftensTail;
             }
             catch (Exception ex)
             {

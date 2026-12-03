@@ -19,5 +19,8 @@ namespace CalradiaRemembers.GameState
 
       /// <summary>What the player reads when no reward line replaces it.</summary>
       public string PlayerLine { get; set; }
+
+      /// <summary><see cref="PlayerLine" /> in the player's language, for the chat window only (null: it shows <see cref="PlayerLine" />).</summary>
+      public string PlayerLineShown { get; set; }
    }
 }

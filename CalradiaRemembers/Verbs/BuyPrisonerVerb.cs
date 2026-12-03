@@ -107,10 +107,12 @@ namespace CalradiaRemembers.Verbs
 
                     // Neither of them holds the captive named: say who does, never "you hold no such captive to sell"
                     // to a player who was buying (Lordfadooboo, 04/10/2026).
-                    return ActionOutcome.Refused(SellPrisonerVerb.NotHisToSell(npcHero, targetName, verb: "buy_prisoner"));
+                    return SellPrisonerVerb.NotHisToSellRefusal(npcHero, targetName, verb: "buy_prisoner");
                 }
 
-                if (IsEchoOfLastTrade(captive, npcHero)) return ActionOutcome.Refused(EchoRefusal(npcHero, captive));
+                if (IsEchoOfLastTrade(captive, npcHero))
+                    return ActionOutcome.Refused(EchoRefusal(npcHero, captive))
+                        .Showing(OutcomeFragmentText.EchoRefusal(npcHero.Name?.ToString(), captive.Name?.ToString()));
 
                 // A CAPTIVE HE ASKED FOR IS A DELIVERY, NOT A SALE (Lordfadooboo, 18/09/2026). A Khuzait lord
                 // asked for a Nord lord in chains; the player brought one and typed the handover, and the model
@@ -263,8 +265,8 @@ namespace CalradiaRemembers.Verbs
                                     ? CrText.Of("{=CR_OUTCOME_YouGiveForNothingAndGoesHomeFree2}You give {CAPTIVE} to {NAME} for nothing, and {CAPTIVE} goes home free.", ("CAPTIVE", captive.Name), ("NAME", npcHero.Name))
                                     : CrText.Of("{=CR_OUTCOME_YouGiveForNothingIntoCustody}You give {CAPTIVE} to {NAME} for nothing, into {NAME}'s custody.", ("CAPTIVE", captive.Name), ("NAME", npcHero.Name))
                                 : goesHome
-                                    ? CrText.Of("{=CR_OUTCOME_PaysYouDenarsAndGoesHomeFree}{NAME} pays you {PAYMENT} denars{NOTE} and {CAPTIVE} goes home free.", ("NAME", npcHero.Name), ("PAYMENT", payment), ("NOTE", PrisonerTradePolicy.PriceDifferenceNote(proposed, payment, limitedByPurse, npcHero.Name.ToString())), ("CAPTIVE", captive.Name))
-                                    : CrText.Of("{=CR_OUTCOME_PaysYouDenarsAndTakesIntoCustody}{NAME} pays you {PAYMENT} denars{NOTE} and takes {CAPTIVE} into their custody.", ("NAME", npcHero.Name), ("PAYMENT", payment), ("NOTE", PrisonerTradePolicy.PriceDifferenceNote(proposed, payment, limitedByPurse, npcHero.Name.ToString())), ("CAPTIVE", captive.Name)));
+                                    ? CrText.Of("{=CR_OUTCOME_PaysYouDenarsAndGoesHomeFree}{NAME} pays you {PAYMENT} denars{NOTE} and {CAPTIVE} goes home free.", ("NAME", npcHero.Name), ("PAYMENT", payment), ("NOTE", OutcomeFragmentText.PriceDifference(proposed, payment, limitedByPurse, npcHero.Name.ToString())), ("CAPTIVE", captive.Name))
+                                    : CrText.Of("{=CR_OUTCOME_PaysYouDenarsAndTakesIntoCustody}{NAME} pays you {PAYMENT} denars{NOTE} and takes {CAPTIVE} into their custody.", ("NAME", npcHero.Name), ("PAYMENT", payment), ("NOTE", OutcomeFragmentText.PriceDifference(proposed, payment, limitedByPurse, npcHero.Name.ToString())), ("CAPTIVE", captive.Name)));
             }
             catch (Exception ex)
             {

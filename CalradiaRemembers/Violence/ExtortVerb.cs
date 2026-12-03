@@ -77,7 +77,8 @@ namespace CalradiaRemembers.Violence
             string terms = hold.Lever == ExtortionLever.Lands ? $" You have given your word to leave their lands be for {ExtortionPolicy.DaysOfTheBargain} days." : "";
 
             return new ActionOutcome($"{npc.Name} pays you {take} denars under your threat (purse: {Hero.MainHero.Gold}).{terms}", false)
-               .Showing(CrText.Of("{=CR_OUTCOME_PaysYouDenarsUnderYour}{NAME} pays you {TAKE} denars under your threat (purse: {GOLD}).{TERMS}", ("NAME", npc.Name), ("TAKE", take), ("GOLD", Hero.MainHero.Gold), ("TERMS", terms)));
+               .Showing(CrText.Of("{=CR_OUTCOME_PaysYouDenarsUnderYour}{NAME} pays you {TAKE} denars under your threat (purse: {GOLD}).{TERMS}", ("NAME", npc.Name), ("TAKE", take), ("GOLD", Hero.MainHero.Gold),
+                  ("TERMS", hold.Lever == ExtortionLever.Lands ? " " + CrText.T("{=CR_OUTCOME_GivenYourWordLeaveLands}You have given your word to leave their lands be for {DAYS} days.", ("DAYS", ExtortionPolicy.DaysOfTheBargain)) : "")));
          }
          catch (Exception ex)
          {
