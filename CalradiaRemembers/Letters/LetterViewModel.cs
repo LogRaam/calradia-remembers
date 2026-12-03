@@ -63,12 +63,12 @@ namespace CalradiaRemembers.Letters
       private string _historyTitle = "";
 
       [DataSourceProperty]
-      public string AcknowledgeButtonText => "Acknowledge";
+      public string AcknowledgeButtonText => CrText.T("{=CR_LETTER_Acknowledge}Acknowledge");
 
       [DataSourceProperty]
       public string CloseButtonText => _state.Mode == LetterWindowMode.Read
-         ? "Close"
-         : "Cancel";
+         ? CrText.T("{=CR_COMMON_Close}Close")
+         : CrText.T("{=CR_COMMON_Cancel}Cancel");
 
       [DataSourceProperty]
       public string CourierNote
@@ -192,10 +192,10 @@ namespace CalradiaRemembers.Letters
       }
 
       [DataSourceProperty]
-      public string ReplyButtonText => "Reply by letter";
+      public string ReplyButtonText => CrText.T("{=CR_LETTER_ReplyByLetter}Reply by letter");
 
       [DataSourceProperty]
-      public string SendButtonText => "Seal & Send";
+      public string SendButtonText => CrText.T("{=CR_LETTER_SealAndSend}Seal & Send");
 
       [DataSourceProperty]
       public string SenderHeading
@@ -329,11 +329,11 @@ namespace CalradiaRemembers.Letters
       public string AcceptOfferButtonText => Plea != null
          ? Plea.AcceptText
          : _letter?.Reason == LetterReason.PrisonerOffer
-            ? "Accept the trade"
-            : "Accept the offer";
+            ? CrText.T("{=CR_LETTER_AcceptTrade}Accept the trade")
+            : CrText.T("{=CR_LETTER_AcceptOffer}Accept the offer");
 
       [DataSourceProperty]
-      public string DeclineOfferButtonText => Plea != null ? Plea.DeclineText : "Decline";
+      public string DeclineOfferButtonText => Plea != null ? Plea.DeclineText : CrText.T("{=CR_COMMON_Decline}Decline");
 
       // ── Bindings ────────────────────────────────────────────────────────
 
@@ -700,11 +700,11 @@ namespace CalradiaRemembers.Letters
          Title = _title;
          SenderHeading = _senderHeading;
          ReceivedBody = _state.ShowsReceivedBody
-            ? Mapping.ShownText.Of(_letter?.Content ?? "(The letter is blank.)")
+            ? Mapping.ShownText.Of(_letter?.Content ?? CrText.T("{=CR_LETTER_Blank}(The letter is blank.)"))
             : "";
 
          CourierNote = _state.Mode == LetterWindowMode.Compose && _courierCost > 0
-            ? $"A courier will carry this for {_courierCost} denars."
+            ? CrText.T("{=CR_LETTER_CourierNote}A courier will carry this for {COST} denars.", ("COST", _courierCost))
             : "";
 
          InputText = "";

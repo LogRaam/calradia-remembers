@@ -80,7 +80,7 @@ namespace CalradiaRemembers.Encyclopedia
             try
             {
                 IReadOnlyList<string> lines = KnownPageReader.LinesFor(HeroField?.GetValue(ViewModel) as Hero);
-                CalradiaKnownLabel = lines.Count == 0 ? "" : "What You Know:";
+                CalradiaKnownLabel = lines.Count == 0 ? "" : CrText.T("{=CR_ENC_KnownHeader}What You Know:");
                 CalradiaKnownItems = lines.Count == 0 ? "" : ShownText.Of(string.Join("\n", lines.Select(l => "• " + l)));
             }
             catch (Exception ex)

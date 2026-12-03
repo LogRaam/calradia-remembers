@@ -5,6 +5,7 @@
 using System.Reflection;
 using Bannerlord.UIExtenderEx.Attributes;
 using Bannerlord.UIExtenderEx.ViewModels;
+using CalradiaRemembers.Foundation;
 using CalradiaRemembers.Logic;
 using CalradiaRemembers.Missions;
 using TaleWorlds.CampaignSystem;
@@ -81,8 +82,8 @@ namespace CalradiaRemembers.Encyclopedia
             }
 
             int score = CompanionHappinessService.Get(hero);
-            CalradiaContentmentLabel = "Contentment:";
-            CalradiaContentment = $"{CompanionHappiness.Describe(score)} ({score})";
+            CalradiaContentmentLabel = CrText.T("{=CR_ENC_ContentmentHeader}Contentment:");
+            CalradiaContentment = CrText.T("{=CR_ENC_ContentmentValue}{BAND} ({SCORE})", ("BAND", EncyclopediaLogicText.Happiness(score)), ("SCORE", score));
         }
 
         private static bool IsOwnCompanion(Hero hero)

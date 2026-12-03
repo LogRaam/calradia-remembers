@@ -114,7 +114,7 @@ namespace CalradiaRemembers.Encyclopedia
                     return;
                 }
 
-                CalradiaStandingAccordsLabel = "Standing accords:";
+                CalradiaStandingAccordsLabel = CrText.T("{=CR_ENC_StandingAccordsHeader}Standing accords:");
                 CalradiaStandingAccordsItems = Mapping.ShownText.Of(string.Join("\n", lines.Select(l => "• " + l)));
                 HasStandingAccords = true;
             }

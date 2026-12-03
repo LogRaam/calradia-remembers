@@ -10,6 +10,7 @@
 using Bannerlord.UIExtenderEx.Attributes;
 using Bannerlord.UIExtenderEx.Prefabs2;
 using Bannerlord.UIExtenderEx.ViewModels;
+using CalradiaRemembers.Foundation;
 using HarmonyLib;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade.ViewModelCollection.Inquiries;
@@ -75,7 +76,7 @@ namespace CalradiaRemembers.Interception
       /// <summary>Shows or hides the button for the popup now shown.</summary>
       internal void Refresh(bool shown)
       {
-         CrWhoText = shown ? "Who is this?" : "";
+         CrWhoText = shown ? CrText.T("{=CR_AUDIENCE_WhoIsThis}Who is this?") : "";
          IsCrWhoShown = shown;
       }
    }

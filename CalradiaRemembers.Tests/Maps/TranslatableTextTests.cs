@@ -30,9 +30,9 @@ namespace CalradiaRemembers.Tests.Maps
       /// <summary>
       ///   Raw English handed to the screen on 02/12/2026, the day the count started (display calls and prefab literals; see
       ///   untranslated-text.md for what it cannot see). A baseline of the work left, not a standard: lower it as surfaces
-      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B; 227 after batch C (the generator now also reads AudienceInquiry.Show, which added 4); 204 after batch D.
+      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B; 227 after batch C (the generator now also reads AudienceInquiry.Show, which added 4); 204 after batch D; 230 after batch E, which also started reading [DataSourceProperty] strings (count rose from 204 to 291 before conversion).
       /// </summary>
-      private const int RawTextsOn2December = 204;
+      private const int RawTextsOn2December = 230;
 
       // STAKE: a translator writes one text per id; one id carrying two English texts would show one of them in both places.
       [Test]
@@ -124,6 +124,22 @@ namespace CalradiaRemembers.Tests.Maps
             Assert.Warn($"{RawTextsOn2December - raw.Count} raw text(s) tagged since the baseline: lower it to {raw.Count}.");
       }
 
+      // STAKE (Gabriel, 02/12/2026): the encyclopedia shows the SDK's regard band words translated by matching their English
+      // (the band is not exposed). A band reworded in the SDK, or a new one, would silently show English in every language;
+      // walking every value the ledger can hold finds the one the page no longer knows.
+      [Test]
+      public void GIVEN_every_regard_value_WHEN_the_encyclopedia_names_its_band_THEN_the_page_has_a_translatable_text_for_it()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         string page = File.ReadAllText(Path.Combine(SourceTree.ModRepo!, "CalradiaRemembers", "Encyclopedia", "EncyclopediaLogicText.cs"));
+         List<string> missing = Enumerable.Range(-100, 201).Select(NpcMemoryService.Core.Prompts.RegardBands.Describe).Distinct()
+                                          .Where(english => !page.Contains($"case \"{english}\": return CrText.T(\"{{=CR_ENC_Band"))
+                                          .ToList();
+
+         missing.Should().BeEmpty("these bands would show English in every language: " + string.Join(", ", missing));
+      }
+
       // STAKE: the count is only as good as the shapes it sees. Each shape the generator claims to read is planted here
       // and must be found; each thing it must ignore (ids, log lines, a callback's log) must not be.
       [TestCase("void F(){ InformationManager.DisplayMessage(new InformationMessage(\"The courier is gone.\")); }", 1)]
@@ -136,6 +152,13 @@ namespace CalradiaRemembers.Tests.Maps
       [TestCase("void F(){ ModLog.Info(\"Not shown to the player at all.\"); }", 0)]
       [TestCase("void F(object h){ AudienceInquiry.Show(h, \"A visitor waits\", \"He has come a long way.\", \"Hear him\", \"Not now\", null, null); }", 4)]
       [TestCase("void F(object h){ Interception.AudienceInquiry.Show(h, CrText.T(\"{=CR_X_Visitor}A visitor waits\"), \"Hear him out\", \"Hear him\", \"Not now\", null, null); }", 3)]
+      [TestCase("[DataSourceProperty] public string Label => \"Balance of power\";", 1)]
+      [TestCase("[DataSourceProperty] public string Label { get { return $\"{N} allies stand with you\"; } }", 1)]
+      [TestCase("[DataSourceProperty] public string Label { get; set; } void F(){ Label = \"Nothing to show.\"; }", 1)]
+      [TestCase("[DataSourceProperty] public string Label => CrText.T(\"{=CR_X_Label}Balance of power\");", 0)]
+      [TestCase("[DataSourceProperty] public string Label { get; set; } void F(){ Label = CrText.T(\"{=CR_X_None}Nothing to show.\"); }", 0)]
+      [TestCase("public string Label => \"Balance of power\";", 0)]
+      [TestCase("[DataSourceProperty] public int Count => 3; string Other { get; set; } void F(){ Other = \"Nothing to show.\"; }", 0)]
       [TestCase("void F(){ Dialog.Show(\"Words that are not a sink.\"); }", 0)]
       public void GIVEN_a_planted_display_call_WHEN_scanned_THEN_its_raw_english_is_counted_exactly(string body, int expected)
       {

@@ -11,9 +11,9 @@
 //     prefab Text attributes written in place. Gauntlet never translates a prefab literal (TextWidget.Text shows the
 //     value as given, decompiled 1.5.7), so a prefab's words must come from its view model. A ratchet holds the count.
 //
-// Blind spots, named so the count is not read as complete: text a view model property returns to a prefab binding
-// (@Label), text kept in a field or a constant and handed over later, text a Logic formatter writes (encyclopedia
-// lines), quest JSON. Diagnostics and the console stay English on purpose (support reads them), and so do prompts.
+// Blind spots, named so the count is not read as complete: text kept in a field or a constant and handed over later
+// (a view model property assigned from a field is followed only when the literal is assigned to the property itself),
+// text a Logic formatter writes (encyclopedia lines), quest JSON. Diagnostics and the console stay English on purpose (support reads them), and so do prompts.
 
 #region
 
@@ -157,6 +157,29 @@ namespace CalradiaRemembers.Tests.Maps
             }
          }
 
+         foreach (SourceFile file in files.Where(InScope))
+         {
+            var counted = new HashSet<TextSpan>();
+            foreach (PropertyDeclarationSyntax property in file.Root.DescendantNodes().OfType<PropertyDeclarationSyntax>().Where(IsBoundString))
+            {
+               foreach (SyntaxNode part in property.AccessorList?.Accessors.Where(a => a.IsKind(SyntaxKind.GetAccessorDeclaration)).Cast<SyntaxNode>()
+                                           ?? new SyntaxNode[] { }) Take(part);
+               if (property.ExpressionBody != null) Take(property.ExpressionBody);
+               if (property.Initializer != null) Take(property.Initializer);
+
+               string name = property.Identifier.Text;
+               SyntaxNode type = property.Parent;
+               foreach (AssignmentExpressionSyntax a in type.DescendantNodes().OfType<AssignmentExpressionSyntax>())
+                  if (a.IsKind(SyntaxKind.SimpleAssignmentExpression) && AssignedName(a.Left) == name) Take(a.Right);
+            }
+
+            void Take(SyntaxNode root)
+            {
+               foreach (ExpressionSyntax text in WordsIn(root))
+                  if (counted.Add(text.Span)) Add(file.Namespace, Where(file, text), ValueOf(text));
+            }
+         }
+
          foreach (PrefabText p in PrefabTexts())
             if (!p.Text.StartsWith("{=", StringComparison.Ordinal) && LooksLikeWords(p.Text))
                Add("(prefabs)", p.Where, p.Text);
@@ -190,8 +213,11 @@ namespace CalradiaRemembers.Tests.Maps
          sb.AppendLine("prefab `Text` written in place (Gauntlet never translates those: bind them to a view model property).");
          sb.AppendLine("`TranslatableTextTests` holds the count: it may only go down.");
          sb.AppendLine();
-         sb.AppendLine("**Blind spots.** Text a view model property returns to a prefab binding; text kept in a field or a constant and");
-         sb.AppendLine("handed over later (a local of the same method is followed); text written by a Logic formatter (encyclopedia lines);");
+         sb.AppendLine("**Also read:** a `[DataSourceProperty]` string property's getter and initializer, and every `Prop = \"...\"` assigned to it in");
+         sb.AppendLine("its type (what a prefab binding shows as written).");
+         sb.AppendLine();
+         sb.AppendLine("**Blind spots.** Text kept in a field or a constant and handed over later (a local of the same method is followed;");
+         sb.AppendLine("a backing field is not); text written by a Logic formatter (encyclopedia lines);");
          sb.AppendLine("quest JSON. Diagnostics and the console are left out on purpose: support reads them in English. Display calls read:");
          sb.AppendLine($"{string.Join(", ", DisplayCalls.OrderBy(x => x, StringComparer.Ordinal).Select(x => $"`{x}`"))}, `AudienceInquiry.Show`; constructors of");
          sb.AppendLine($"{string.Join(", ", DisplayTypes.OrderBy(x => x, StringComparer.Ordinal).Select(x => $"`{x}`"))}.");
@@ -292,6 +318,34 @@ namespace CalradiaRemembers.Tests.Maps
          }
       }
 
+      /// <summary>A string property a prefab binds to: what its getter returns, or what is assigned to it, is shown as written.</summary>
+      private static bool IsBoundString(PropertyDeclarationSyntax p)
+         => p.Type.ToString() == "string"
+            && p.AttributeLists.SelectMany(l => l.Attributes).Any(a => a.Name.ToString() is "DataSourceProperty" or "DataSourcePropertyAttribute");
+
+      private static string AssignedName(ExpressionSyntax left) => left switch {
+         IdentifierNameSyntax id => id.Identifier.Text,
+         MemberAccessExpressionSyntax { Expression: ThisExpressionSyntax } m => m.Name.Identifier.Text,
+         _ => null
+      };
+
+      /// <summary>The raw words anywhere under a node: same rules as a display call's arguments (no lambda, no log, no CrText).</summary>
+      private static IEnumerable<ExpressionSyntax> WordsIn(SyntaxNode root)
+      {
+         foreach (SyntaxNode node in root.DescendantNodesAndSelf(n => n is not AnonymousFunctionExpressionSyntax && !IsLogCall(n) && !IsCrTextCall(n)))
+         {
+            if (node is LiteralExpressionSyntax l && l.IsKind(SyntaxKind.StringLiteralExpression) && IsRawWords(l.Token.ValueText) && !IsPathOrFormatPiece(l))
+               yield return l;
+            else if (node is InterpolatedStringExpressionSyntax s && node.Parent is not InterpolationSyntax && IsRawWords(Flatten(s)))
+               yield return s;
+         }
+      }
+
+      /// <summary>Path.Combine("GUI", "Images", ...) and x.ToString("N0") hand a folder or a number format, not words.</summary>
+      private static bool IsPathOrFormatPiece(LiteralExpressionSyntax l)
+         => l.Parent is ArgumentSyntax { Parent: ArgumentListSyntax { Parent: InvocationExpressionSyntax i } }
+            && CalledName(i.Expression) is "Combine" or "ToString" or "GetManifestResourceStream" or "Contains" or "StartsWith" or "EndsWith" or "Equals";
+
       private static IEnumerable<ExpressionSyntax> LocalValues(IdentifierNameSyntax id)
       {
          SyntaxNode body = id.Ancestors().FirstOrDefault(a => a is BaseMethodDeclarationSyntax or AccessorDeclarationSyntax or LocalFunctionStatementSyntax);
@@ -334,7 +388,9 @@ namespace CalradiaRemembers.Tests.Maps
          string bare = Regex.Replace(value, @"\{[^{}]*\}", "");
          if (!bare.Any(char.IsLetter)) return false;
          if (bare.Any(char.IsWhiteSpace)) return true;
-         if (Regex.IsMatch(value.Trim(), @"[_./\\:]") || char.IsLower(value.Trim()[0])) return false;
+         // A label's own colon ("Heart:") is punctuation, not a path or a key.
+         string word = value.Trim().TrimEnd(':');
+         if (word.Length == 0 || Regex.IsMatch(word, @"[_./\:]") || char.IsLower(word[0])) return false;
 
          return true;
       }

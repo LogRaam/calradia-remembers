@@ -43,7 +43,7 @@ namespace CalradiaRemembers.WorldAlmanac
          KingdomPowerScore leader = result.Ranked.FirstOrDefault();
          LeaderText = leader == null
             ? ""
-            : $"The {leader.KingdomName} currently holds the strongest position in Calradia.";
+            : CrText.T("{=CR_ALMANAC_StrongestPosition}The {KINGDOM} currently holds the strongest position in Calradia.", ("KINGDOM", leader.KingdomName));
          Dictionary<string, KingdomPowerFacts> byId = (facts ?? new List<KingdomPowerFacts>())
                                                       .Where(f => f?.KingdomId != null)
                                                       .GroupBy(f => f.KingdomId)
@@ -58,12 +58,12 @@ namespace CalradiaRemembers.WorldAlmanac
 
          KeyIndicators ki = result.Indicators ?? new KeyIndicators();
          MostPowerfulArmy = $"{NameOf(byId, ki.MostPowerfulArmyKingdomId)} ({ki.MostPowerfulArmyTroops:N0})";
-         LargestTerritory = $"{NameOf(byId, ki.LargestTerritoryKingdomId)} ({ki.LargestTerritorySettlements} settlements)";
-         StrongestEconomy = $"{NameOf(byId, ki.StrongestEconomyKingdomId)} ({ki.StrongestEconomyWealth:N0} denars)";
+         LargestTerritory = CrText.T("{=CR_ALMANAC_TerritoryValue}{NAME} ({COUNT} settlements)", ("NAME", NameOf(byId, ki.LargestTerritoryKingdomId)), ("COUNT", ki.LargestTerritorySettlements));
+         StrongestEconomy = CrText.T("{=CR_ALMANAC_EconomyValue}{NAME} ({WEALTH} denars)", ("NAME", NameOf(byId, ki.StrongestEconomyKingdomId)), ("WEALTH", ki.StrongestEconomyWealth.ToString("N0")));
          MostInfluentialLeader = string.IsNullOrEmpty(ki.MostInfluentialLeaderName)
             ? NameOf(byId, ki.MostInfluentialLeaderKingdomId)
             : $"{ki.MostInfluentialLeaderName} ({ki.MostInfluentialLeaderInfluence})";
-         BestWarRecord = $"{NameOf(byId, ki.BestWarRecordKingdomId)} ({ki.BestWarRecordVictories}W / {ki.BestWarRecordDefeats}L)";
+         BestWarRecord = CrText.T("{=CR_ALMANAC_WarRecordValue}{NAME} ({WINS}W / {LOSSES}L)", ("NAME", NameOf(byId, ki.BestWarRecordKingdomId)), ("WINS", ki.BestWarRecordVictories), ("LOSSES", ki.BestWarRecordDefeats));
 
          PowerFieldTotals t = result.Totals ?? new PowerFieldTotals();
          TotalTroops = t.TotalTroops.ToString("N0");
@@ -109,7 +109,7 @@ namespace CalradiaRemembers.WorldAlmanac
       public float AdvisorPortraitWidth { get; private set; } = 240f;
 
       [DataSourceProperty]
-      public string AssessmentHeader => "Strategic Assessment";
+      public string AssessmentHeader => CrText.T("{=CR_ALMANAC_AssessmentHeader}Strategic Assessment");
 
       /// <summary>
       ///   Full path to the panel's leather background, for the prefab's CrRuntimeImageWidget (same recipe as the council
@@ -120,7 +120,7 @@ namespace CalradiaRemembers.WorldAlmanac
          CalradiaRemembers.Paths.ModulePaths.Root, "GUI", "Images", "cr_BalanceOfPower.jpg");
 
       [DataSourceProperty]
-      public string BalanceHeader => "Balance of Power";
+      public string BalanceHeader => CrText.T("{=CR_ALMANAC_BalanceHeader}Balance of Power");
 
       [DataSourceProperty]
       public string BestWarRecord { get; }
@@ -151,7 +151,7 @@ namespace CalradiaRemembers.WorldAlmanac
       public bool HasPoliticalMap => !string.IsNullOrEmpty(PoliticalMapImagePath);
 
       [DataSourceProperty]
-      public string IndicatorsHeader => "Key Indicators";
+      public string IndicatorsHeader => CrText.T("{=CR_ALMANAC_IndicatorsHeader}Key Indicators");
 
       [DataSourceProperty]
       public string LargestTerritory { get; }
@@ -225,7 +225,7 @@ namespace CalradiaRemembers.WorldAlmanac
       public string StrongestEconomy { get; }
 
       [DataSourceProperty]
-      public string Tagline => "Power is not given. It is remembered.";
+      public string Tagline => CrText.T("{=CR_ALMANAC_Tagline}Power is not given. It is remembered.");
 
       [DataSourceProperty]
       public PowerCardViewModel Third => _podium.Count > 2
@@ -233,7 +233,7 @@ namespace CalradiaRemembers.WorldAlmanac
          : null;
 
       [DataSourceProperty]
-      public string Title => "BALANCE OF POWER";
+      public string Title => CrText.T("{=CR_ALMANAC_Title}BALANCE OF POWER");
 
       [DataSourceProperty]
       public string TotalClans { get; }

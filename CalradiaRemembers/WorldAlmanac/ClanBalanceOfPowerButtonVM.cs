@@ -21,7 +21,7 @@ namespace CalradiaRemembers.WorldAlmanac
    public sealed class ClanBalanceOfPowerButtonVM : ViewModel
    {
       [DataSourceProperty]
-      public string BalanceOfPowerButtonText => "Balance of Power";
+      public string BalanceOfPowerButtonText => CrText.T("{=CR_ALMANAC_BalanceHeader}Balance of Power");
 
       // No attribute needed: Gauntlet binds Command.Click to a VM method by name (as vanilla VMs do). DataSourceMethod
       // is a UIExtenderEx mixin attribute, not required on a plain ViewModel.

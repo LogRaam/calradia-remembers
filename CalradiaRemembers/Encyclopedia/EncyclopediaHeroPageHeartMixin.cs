@@ -79,7 +79,7 @@ namespace CalradiaRemembers.Encyclopedia
             try
             {
                 IReadOnlyList<string> lines = HeartPageReader.LinesFor(HeroField?.GetValue(ViewModel) as Hero);
-                CalradiaHeartLabel = lines.Count == 0 ? "" : "Heart:";
+                CalradiaHeartLabel = lines.Count == 0 ? "" : CrText.T("{=CR_ENC_HeartHeader}Heart:");
                 CalradiaHeartItems = lines.Count == 0 ? "" : ShownText.Of(string.Join("\n", lines.Select(l => "• " + l)));
             }
             catch (Exception ex)

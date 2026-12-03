@@ -11,6 +11,7 @@ using System.Reflection;
 using Bannerlord.UIExtenderEx.Attributes;
 using Bannerlord.UIExtenderEx.ViewModels;
 using CalradiaRemembers.Behaviors;
+using CalradiaRemembers.Foundation;
 using CalradiaRemembers.Logic;
 using NpcMemoryService.Core.Models;
 using TaleWorlds.CampaignSystem;
@@ -107,7 +108,7 @@ namespace CalradiaRemembers.Encyclopedia
                 return;
             }
 
-            CalradiaBearingLabel = "Bearing:";
+            CalradiaBearingLabel = CrText.T("{=CR_ENC_BearingHeader}Bearing:");
             CalradiaBearing = bearing;
         }
 

@@ -115,7 +115,7 @@ namespace CalradiaRemembers.Encyclopedia
                     return;
                 }
 
-                CalradiaGrievancesLabel = "Grievances:";
+                CalradiaGrievancesLabel = CrText.T("{=CR_ENC_GrievancesHeader}Grievances:");
                 CalradiaGrievancesItems = Mapping.ShownText.Of(string.Join("\n", lines.Select(l => "• " + l)));
                 HasGrievances = true;
             }

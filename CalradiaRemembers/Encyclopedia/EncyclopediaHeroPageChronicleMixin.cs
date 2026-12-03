@@ -7,6 +7,7 @@
 using System.Reflection;
 using Bannerlord.UIExtenderEx.Attributes;
 using Bannerlord.UIExtenderEx.ViewModels;
+using CalradiaRemembers.Foundation;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.ViewModelCollection.Encyclopedia.Pages;
 using TaleWorlds.Library;
@@ -28,7 +29,7 @@ namespace CalradiaRemembers.Encyclopedia
             typeof(EncyclopediaHeroPageVM).GetField("_hero", BindingFlags.NonPublic | BindingFlags.Instance);
 
         private bool _isPlayerPage;
-        private string _chronicleButtonText = "Read the Chronicle";
+        private string _chronicleButtonText = CrText.T("{=CR_ENC_ReadChronicle}Read the Chronicle");
 
         public EncyclopediaHeroPageChronicleMixin(EncyclopediaHeroPageVM vm) : base(vm)
         {

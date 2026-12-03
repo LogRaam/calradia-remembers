@@ -8,6 +8,7 @@ using System.Text;
 using Bannerlord.UIExtenderEx.Attributes;
 using Bannerlord.UIExtenderEx.ViewModels;
 using CalradiaRemembers.Behaviors;
+using CalradiaRemembers.Foundation;
 using NpcMemoryService.Core.Models;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.ViewModelCollection.Encyclopedia.Pages;
@@ -112,7 +113,7 @@ namespace CalradiaRemembers.Encyclopedia
             return;
          }
 
-         CalradiaDiscoveryLabel = "Discoveries:";
+         CalradiaDiscoveryLabel = CrText.T("{=CR_ENC_DiscoveriesHeader}Discoveries:");
          CalradiaDiscoveryItems = Mapping.ShownText.Of(BuildItems(profile.DiscoveredTraits));
       }
 

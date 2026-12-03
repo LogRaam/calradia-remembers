@@ -37,12 +37,16 @@
     <string id="CR_ACTION_TakeIntoService" text="{COMPANION} takes service with {NAME} and leaves your clan." />
     <string id="CR_ACTION_TeachSkill" text="{NAME} teaches you {SKILL}. (+{XP} XP)" />
     <!-- ALMANAC -->
+    <string id="CR_ALMANAC_AssessmentHeader" text="Strategic Assessment" />
     <string id="CR_ALMANAC_AvailableSoon" text="Available Soon." />
+    <string id="CR_ALMANAC_BalanceHeader" text="Balance of Power" />
     <string id="CR_ALMANAC_BestWarRecord" text="Best War Record" />
     <string id="CR_ALMANAC_DetailedView" text="Detailed View" />
     <string id="CR_ALMANAC_Diplomacy" text="Diplomacy" />
     <string id="CR_ALMANAC_Economy" text="Economy" />
+    <string id="CR_ALMANAC_EconomyValue" text="{NAME} ({WEALTH} denars)" />
     <string id="CR_ALMANAC_History" text="History" />
+    <string id="CR_ALMANAC_IndicatorsHeader" text="Key Indicators" />
     <string id="CR_ALMANAC_LargestTerritory" text="Largest Territory" />
     <string id="CR_ALMANAC_Military" text="Military" />
     <string id="CR_ALMANAC_MostInfluentialLeader" text="Most Influential Leader" />
@@ -61,8 +65,13 @@
     <string id="CR_ALMANAC_StripVassals" text="VASSALS" />
     <string id="CR_ALMANAC_StripVillages" text="VILLAGES" />
     <string id="CR_ALMANAC_StrongestEconomy" text="Strongest Economy" />
+    <string id="CR_ALMANAC_StrongestPosition" text="The {KINGDOM} currently holds the strongest position in Calradia." />
+    <string id="CR_ALMANAC_Tagline" text="Power is not given. It is remembered." />
     <string id="CR_ALMANAC_Territory" text="Territory" />
+    <string id="CR_ALMANAC_TerritoryValue" text="{NAME} ({COUNT} settlements)" />
+    <string id="CR_ALMANAC_Title" text="BALANCE OF POWER" />
     <string id="CR_ALMANAC_WarPerformance" text="War Performance" />
+    <string id="CR_ALMANAC_WarRecordValue" text="{NAME} ({WINS}W / {LOSSES}L)" />
     <!-- APIKEY -->
     <string id="CR_APIKEY_BothModelsResponded" text="{PREFIX}. Roleplay model '{MODEL}' responded. NSFW model '{NSFW}' responded. You're ready to play." />
     <string id="CR_APIKEY_ConnectionError" text="Connection error" />
@@ -115,6 +124,10 @@
     <string id="CR_APIKEY_TestingCustom" text="Testing custom endpoint..." />
     <string id="CR_APIKEY_TestingOpenRouter" text="Testing OpenRouter connection..." />
     <string id="CR_APIKEY_TestingProvider" text="Testing {PROVIDER} connection..." />
+    <!-- APPEARANCE -->
+    <string id="CR_APPEARANCE_EditorExplanation" text="Add a detail others can see: a scar, a limp, a certain air. Write it in the third person; it follows the description read from your build, age, and colouring." />
+    <string id="CR_APPEARANCE_EditorTitle" text="Describe Your Appearance" />
+    <string id="CR_APPEARANCE_PreviewLabel" text="How others will see you:" />
     <!-- APPRECIATION -->
     <string id="CR_APPRECIATION_WillRemember" text="{NAME} will remember your kindness." />
     <!-- ARREST -->
@@ -168,6 +181,7 @@
     <string id="CR_ASSEMBLY_YourNeighbor" text="your neighbor" />
     <!-- AUDIENCE -->
     <string id="CR_AUDIENCE_SpeakWithThem" text="Speak with them" />
+    <string id="CR_AUDIENCE_WhoIsThis" text="Who is this?" />
     <!-- BRIEFING -->
     <string id="CR_BRIEFING_PickerAccept" text="Speak With Them" />
     <string id="CR_BRIEFING_PickerNeverMind" text="Never Mind" />
@@ -183,10 +197,18 @@
     <string id="CR_CAPTIVE_Summons" text="{CAPTOR} summons you" />
     <string id="CR_CAPTIVE_YourCaptor" text="your captor" />
     <!-- CHRONICLE -->
+    <string id="CR_CHRONICLE_Illuminate" text="Illuminate" />
+    <string id="CR_CHRONICLE_IlluminateNew" text="Illuminate new deeds" />
+    <string id="CR_CHRONICLE_Illuminating" text="The chronicler sets quill to vellum.. (this may take a moment)" />
     <string id="CR_CHRONICLE_RewriteAll" text="Rewrite all" />
+    <string id="CR_CHRONICLE_ShowIlluminated" text="Show illuminated" />
+    <string id="CR_CHRONICLE_ShowPlain" text="Show plain" />
+    <string id="CR_CHRONICLE_Title" text="THE CHRONICLE OF {PLAYER}" />
     <!-- COMMON -->
     <string id="CR_COMMON_Accept" text="Accept" />
     <string id="CR_COMMON_Cancel" text="Cancel" />
+    <string id="CR_COMMON_Close" text="Close" />
+    <string id="CR_COMMON_Confirm" text="Confirm" />
     <string id="CR_COMMON_Decline" text="Decline" />
     <string id="CR_COMMON_Her" text="her" />
     <string id="CR_COMMON_HerObject" text="her" />
@@ -235,6 +257,59 @@
     <string id="CR_DUEL_RaiseFists" text="Raise your fists" />
     <string id="CR_DUEL_SpoilsRecovered" text="Among the spoils you recover {ITEM}, taken from you in captivity." />
     <string id="CR_DUEL_SteelAsk" text="{OPPONENT} demands satisfaction of you: only steel will answer this. Do you take up the challenge?" />
+    <!-- ENC -->
+    <string id="CR_ENC_AddMoreInfo" text="Add more info" />
+    <string id="CR_ENC_AppearanceHeader" text="How others see you" />
+    <string id="CR_ENC_BandBitterGrudge" text="bitter grudge" />
+    <string id="CR_ENC_BandCordialRegard" text="cordial regard" />
+    <string id="CR_ENC_BandDeepAffection" text="deep affection" />
+    <string id="CR_ENC_BandFriendlyRegard" text="friendly regard" />
+    <string id="CR_ENC_BandGenuineRegard" text="genuine regard" />
+    <string id="CR_ENC_BandIllDisposed" text="ill-disposed" />
+    <string id="CR_ENC_BandImplacableHatred" text="implacable hatred" />
+    <string id="CR_ENC_BandMortalFoe" text="mortal foe" />
+    <string id="CR_ENC_BandMostCherishedAlly" text="most cherished ally" />
+    <string id="CR_ENC_BandNeutral" text="neutral" />
+    <string id="CR_ENC_BandOathboundDevotion" text="oathbound devotion" />
+    <string id="CR_ENC_BandOpenEnmity" text="open enmity" />
+    <string id="CR_ENC_BandProfoundAdmiration" text="profound admiration" />
+    <string id="CR_ENC_BandQuietDistrust" text="quiet distrust" />
+    <string id="CR_ENC_BandUnshakableDevotion" text="unshakable devotion" />
+    <string id="CR_ENC_BandWary" text="wary" />
+    <string id="CR_ENC_BearingHeader" text="Bearing:" />
+    <string id="CR_ENC_ClanRelation" text="Clan Relation" />
+    <string id="CR_ENC_ContentmentHeader" text="Contentment:" />
+    <string id="CR_ENC_ContentmentValue" text="{BAND} ({SCORE})" />
+    <string id="CR_ENC_DiscoveriesHeader" text="Discoveries:" />
+    <string id="CR_ENC_EditYourNote" text="Edit your note" />
+    <string id="CR_ENC_GrievancesHeader" text="Grievances:" />
+    <string id="CR_ENC_HappinessContent" text="content in your service" />
+    <string id="CR_ENC_HappinessDevoted" text="devoted to your service" />
+    <string id="CR_ENC_HappinessDisgruntled" text="disgruntled, and speaking of leaving" />
+    <string id="CR_ENC_HappinessLeaving" text="bitterly unhappy, they mean to leave you" />
+    <string id="CR_ENC_HappinessRestless" text="restless, their patience thinning" />
+    <string id="CR_ENC_HeartHeader" text="Heart:" />
+    <string id="CR_ENC_HouseAtWar" text="at war" />
+    <string id="CR_ENC_HouseNamedAbove" text="Named above, through their lord" />
+    <string id="CR_ENC_HouseThrough" text="through {NAME}" />
+    <string id="CR_ENC_HousesHeader" text="Houses:" />
+    <string id="CR_ENC_HousesHeaderThrough" text="Houses ({HOUSE}, through {HEAD}):" />
+    <string id="CR_ENC_KindnessesHeader" text="Kindnesses:" />
+    <string id="CR_ENC_KnownHeader" text="What You Know:" />
+    <string id="CR_ENC_MisdeedsHeader" text="Misdeeds:" />
+    <string id="CR_ENC_PersonEnemy" text="{NAME}, enemy" />
+    <string id="CR_ENC_PersonFriend" text="{NAME}, friend" />
+    <string id="CR_ENC_PersonalRegardHeader" text="Personal regard:" />
+    <string id="CR_ENC_ReadChronicle" text="Read the Chronicle" />
+    <string id="CR_ENC_RegardBandValue" text="{BAND} ({VALUE})" />
+    <string id="CR_ENC_RegardBandValueWhy" text="{BAND} ({VALUE}): {WHY}" />
+    <string id="CR_ENC_RegardFriendsEnemiesHeader" text="Friends and enemies, and why:" />
+    <string id="CR_ENC_RegardHoldYouDear" text="Hold you dear" />
+    <string id="CR_ENC_RegardHoldYouInContempt" text="Hold you in contempt" />
+    <string id="CR_ENC_RegardUnknown" text="unknown" />
+    <string id="CR_ENC_RegardWhyHeader" text="Why:" />
+    <string id="CR_ENC_StandingAccordsHeader" text="Standing accords:" />
+    <string id="CR_ENC_TraumaHeader" text="Trauma:" />
     <!-- ENVOY -->
     <string id="CR_ENVOY_Receive" text="Receive the envoy" />
     <string id="CR_ENVOY_RidesUpToSpeak" text="An envoy of {LORD} rides up under a flag of truce and asks to speak with you about {CAPTIVE}, whom you hold." />
@@ -292,12 +367,33 @@
     <string id="CR_LEAVEHOUSE_NotYet" text="Not yet" />
     <string id="CR_LEAVEHOUSE_PickerBody" text="{DESCRIPTIONS}&#10;&#10;This cannot be undone." />
     <!-- LETTER -->
+    <string id="CR_LETTER_AcceptOffer" text="Accept the offer" />
+    <string id="CR_LETTER_AcceptTrade" text="Accept the trade" />
+    <string id="CR_LETTER_Acknowledge" text="Acknowledge" />
     <string id="CR_LETTER_AnotherBeingOpened" text="Another letter is being opened; one at a time." />
+    <string id="CR_LETTER_ArchiveEmpty" text="No letters have yet passed between you and {NAME}." />
+    <string id="CR_LETTER_ArchiveTitle" text="LETTERS WITH {NAME}" />
     <string id="CR_LETTER_ArmedEscort" text="Armed Escort" />
     <string id="CR_LETTER_Arrived" text="A letter from {NAME} has arrived." />
     <string id="CR_LETTER_ArrivedUrgent" text="A letter from {NAME} has arrived. It looks urgent." />
     <string id="CR_LETTER_AwaitLetters" text="You await {NAME}'s letters: they will come before others'." />
     <string id="CR_LETTER_BeingOpened" text="A letter is being opened; the box follows it." />
+    <string id="CR_LETTER_Blank" text="(The letter is blank.)" />
+    <string id="CR_LETTER_BoxAcceptAgain" text="Accept again" />
+    <string id="CR_LETTER_BoxArrivedDaysAgo" text="{SUBJECT}, arrived {DAYS} days ago" />
+    <string id="CR_LETTER_BoxArrivedToday" text="{SUBJECT}, arrived today" />
+    <string id="CR_LETTER_BoxArrivedYesterday" text="{SUBJECT}, arrived yesterday" />
+    <string id="CR_LETTER_BoxEmpty" text="No letter waits. When a courier brings one, you will hear it, and it will wait here." />
+    <string id="CR_LETTER_BoxOpen" text="Open" />
+    <string id="CR_LETTER_BoxSilencedLine" text="{NAME}: {SUBJECT}" />
+    <string id="CR_LETTER_BoxSilencedTitle" text="Subjects you asked not to hear of again" />
+    <string id="CR_LETTER_BoxThrowAnyway" text="Throw anyway" />
+    <string id="CR_LETTER_BoxThrowAway" text="Throw away" />
+    <string id="CR_LETTER_BoxThrowWarning" text="Throwing this letter away changes nothing of what it announces." />
+    <string id="CR_LETTER_BoxTitle" text="Letter box" />
+    <string id="CR_LETTER_BoxTitleMany" text="Letter box: {COUNT} letters wait" />
+    <string id="CR_LETTER_BoxTitleOne" text="Letter box: one letter waits" />
+    <string id="CR_LETTER_BoxUrgent" text="URGENT" />
     <string id="CR_LETTER_BreakSeal" text="You break the seal of {NAME}'s letter." />
     <string id="CR_LETTER_CannotAffordCourier" text="You cannot afford the courier ({COST} denars)." />
     <string id="CR_LETTER_CannotAffordEscort" text="You cannot afford the escort ({PREMIUM} denars)." />
@@ -305,6 +401,7 @@
     <string id="CR_LETTER_ChooseRecipient" text="Choose the recipient ({COST} denars on dispatch):" />
     <string id="CR_LETTER_CouldNotRead" text="{NAME}'s letter could not be read just now. It waits in the box." />
     <string id="CR_LETTER_CourierDeparts" text="Your courier departs. The letter will reach {NAME} in approximately {DAYS}." />
+    <string id="CR_LETTER_CourierNote" text="A courier will carry this for {COST} denars." />
     <string id="CR_LETTER_EscortHired" text="An armed escort now guards your letters to {NAME}." />
     <string id="CR_LETTER_HireCourierOption" text="I need to hire a courier to send a letter. ({CR_COURIER_COST} denars)" />
     <string id="CR_LETTER_HireCourierTitle" text="Hire a Courier" />
@@ -316,11 +413,33 @@
     <string id="CR_LETTER_OfferNoLongerHonoured" text="(The offer can no longer be honoured.)" />
     <string id="CR_LETTER_OfferSetAside" text="You set {NAME}'s offer aside." />
     <string id="CR_LETTER_OneDay" text="1 day" />
+    <string id="CR_LETTER_ReplyByLetter" text="Reply by letter" />
     <string id="CR_LETTER_ReplySent" text="Your reply to {NAME} has been sealed and sent." />
     <string id="CR_LETTER_RiderLeaves" text="Of course. A rider leaves within the hour. Who shall receive your message?" />
+    <string id="CR_LETTER_SealAndSend" text="Seal &amp; Send" />
     <string id="CR_LETTER_SendLetterOption" text="Send a letter (courier, {CR_COURIER_COST} denars)" />
     <string id="CR_LETTER_SendUnescorted" text="Send unescorted" />
     <string id="CR_LETTER_SignalInterest" text="You signal your interest to {NAME}. To truly enter their service, seek them out and change your allegiance." />
+    <string id="CR_LETTER_SubjectChildren" text="children" />
+    <string id="CR_LETTER_SubjectCongratulations" text="congratulations" />
+    <string id="CR_LETTER_SubjectDarkDealings" text="dark dealings" />
+    <string id="CR_LETTER_SubjectDivorce" text="divorce" />
+    <string id="CR_LETTER_SubjectFarewell" text="farewell" />
+    <string id="CR_LETTER_SubjectFriendship" text="friendship" />
+    <string id="CR_LETTER_SubjectHostility" text="hostility" />
+    <string id="CR_LETTER_SubjectJealousy" text="jealousy" />
+    <string id="CR_LETTER_SubjectMarriage" text="marriage" />
+    <string id="CR_LETTER_SubjectNews" text="news" />
+    <string id="CR_LETTER_SubjectOffers" text="offers" />
+    <string id="CR_LETTER_SubjectPatrol" text="patrol" />
+    <string id="CR_LETTER_SubjectPleas" text="pleas" />
+    <string id="CR_LETTER_SubjectReply" text="a reply" />
+    <string id="CR_LETTER_SubjectReproaches" text="reproaches" />
+    <string id="CR_LETTER_SubjectRequests" text="requests" />
+    <string id="CR_LETTER_SubjectRomance" text="romance" />
+    <string id="CR_LETTER_SubjectSparedVillages" text="spared villages" />
+    <string id="CR_LETTER_SubjectSpouse" text="spouse" />
+    <string id="CR_LETTER_SubjectWarDuty" text="war duty" />
     <string id="CR_LETTER_WriteLetter" text="Write Letter" />
     <!-- LOG -->
     <string id="CR_LOG_FileChannelBroken" text="[{TAG}] logging is ON but the log FILE could not be written: {PATH}. On-screen messages still work. Check that the folder exists and is writable." />

@@ -10,13 +10,16 @@ call (a notification, a chat notice, a choice window and its buttons, a menu, a 
 prefab `Text` written in place (Gauntlet never translates those: bind them to a view model property).
 `TranslatableTextTests` holds the count: it may only go down.
 
-**Blind spots.** Text a view model property returns to a prefab binding; text kept in a field or a constant and
-handed over later (a local of the same method is followed); text written by a Logic formatter (encyclopedia lines);
+**Also read:** a `[DataSourceProperty]` string property's getter and initializer, and every `Prop = "..."` assigned to it in
+its type (what a prefab binding shows as written).
+
+**Blind spots.** Text kept in a field or a constant and handed over later (a local of the same method is followed;
+a backing field is not); text written by a Logic formatter (encyclopedia lines);
 quest JSON. Diagnostics and the console are left out on purpose: support reads them in English. Display calls read:
 `AddDialogLine`, `AddGameMenu`, `AddGameMenuOption`, `AddPlayerLine`, `AddQuickInformation`, `AddWaitGameMenu`, `AppendNarration`, `AppendOocMessage`, `AppendSystemMessage`, `AppendSystemNotice`, `Notify`, `ShowAcknowledgement`, `ShowComingSoon`, `ShowResult`, `AudienceInquiry.Show`; constructors of
 `InformationMessage`, `InquiryData`, `InquiryElement`, `MultiSelectionInquiryData`, `TextInquiryData`, `TextObject`.
 
-**204 raw texts** in 7 places; **407 texts tagged** so far.
+**229 raw texts** in 8 places; **524 texts tagged** so far.
 
 ## (prefabs) (67)
 
@@ -88,8 +91,9 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `CalradiaRemembersCouncil.TextWidget`: What you have learned
 - `CalradiaRemembersPortraitSpike.TextWidget`: Runtime Portrait Spike
 
-## CalradiaRemembers.Chat (125)
+## CalradiaRemembers.Chat (149)
 
+- `ActionRowViewModel.AskText`: Ask this of them
 - `ChatManager.HandleCopyShortcut`: Conversation copied to the clipboard ({copied} messages).
 - `ChatManager.HandleCopyShortcut`: Nothing to copy yet.
 - `ChatSceneStager.Register`: A moment of your time, if I may.
@@ -99,6 +103,12 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `ChatSceneStager.Register`: The matter is settled. Now hear me.
 - `ChatSceneStager.Register`: You have had your moment. Now, then.
 - `ChatSceneStager.Register`: You. A word, before you go any further.
+- `ChatViewModel.ActivateCaptorSceneMode`: End
+- `ChatViewModel.ActivateCaptorSceneMode`: Send
+- `ChatViewModel.ActivateCaptorSceneMode`: your prisoner
+- `ChatViewModel.ActivateCommonerMode`: Leave
+- `ChatViewModel.ActivateCommonerMode`: Say
+- `ChatViewModel.ActivateCommonerMode`: a commoner
 - `ChatViewModel.AddressFromPanel`: {name} joins the conversation.
 - `ChatViewModel.ApplyPublicHumiliationPenalty`: Word of this will spread. Your standing suffers — renown -{renownLoss}, influence -{influenceLoss}.
 - `ChatViewModel.ArmOrRefuseDuel`: {profile?.Name ?? speakerName} calls you out to settle it with fists. Close this conversation to answer.
@@ -110,6 +120,7 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `ChatViewModel.ConcludeCaptiveSceneAfterRefusal`: bound and spent, back into the dark. The ordeal is over — for now.
 - `ChatViewModel.ConcludeCaptiveSceneAfterRefusal`: {profile?.Name} has ended the conversation.
 - `ChatViewModel.EndSceneAfterEscape`: You tear free and escape into the night. (The actual release applies as you leave.)
+- `ChatViewModel.EngagementsPlaceholderText`: No decisions yet.
 - `ChatViewModel.ExecuteClose`: Leave
 - `ChatViewModel.ExecuteClose`: Leave the scene?
 - `ChatViewModel.ExecuteClose`: Stay
@@ -142,11 +153,21 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `ChatViewModel.ForceConcludeLongScene`: {profile?.Name} has ended the conversation.
 - `ChatViewModel.HandleWitnessLeaves`: {match.Name} leaves the conversation.
 - `ChatViewModel.MarkConversationEndedBySpeaker`: {speakerName} has ended the conversation.
+- `ChatViewModel.ModelModeText`: Model: {ModelModePolicy.DisplayName(LlmServices.ActiveModelMode, ModSettings.DramaturgeMode)}
 - `ChatViewModel.NotifyLlmFailure`: (Mod Options -> Calradia Remembers) for the exact error.
 - `ChatViewModel.NotifyLlmFailure`: Calradia Remembers: the AI did not respond, an LLM call failed.
 - `ChatViewModel.NotifyLlmFailure`: Check your model and
 - `ChatViewModel.NotifyLlmFailure`: endpoint; for a small local model, raise its context length and max output tokens. Enable Logging
+- `ChatViewModel.OfferKillAttempt`: Chance: {chance} in 100
+- `ChatViewModel.OfferKillAttempt`: Take the life of {target.Name}?
+- `ChatViewModel.OfferKillAttempt`: This cannot be undone, and the realm will answer for it.
+- `ChatViewModel.ParticipantsCloseText`: Close
+- `ChatViewModel.ParticipantsFootnote`: Click a name to speak to them. A witness you speak to joins the conversation; at most {ConversationCast.MaxActiveVoices} speak at once.
+- `ChatViewModel.ParticipantsTitle`: Who Is Here
 - `ChatViewModel.RecordCouncilResolution`: {memberName} pledges: {proposal.Detail}
+- `ChatViewModel.RefreshMemories`: Shared memories
+- `ChatViewModel.RefreshMemories`: What {_npcName} remembers
+- `ChatViewModel.RefreshStyleUi`: Style: {StyleService.ActiveName}
 - `ChatViewModel.ResolveCaptorRelease`: {profile?.Name} has ended the conversation.
 - `ChatViewModel.ResolveCaptorRelease`: {profile?.Name} has set you free.
 - `ChatViewModel.ResolveEscapeAttempt`: You steel yourself, and make your break for it...
@@ -173,6 +194,7 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `CouncilEntry.PromptAndConvene`: There is no one to seat at a council right now.
 - `CouncilEntry.PromptAndConvene`: What council would you convene?
 - `CouncilEntry.PromptAndConvene`: You cannot convene a council at sea.
+- `CouncilParticipantViewModel.CouncilParticipantViewModel`: Unknown
 - `ManualActionMenuController.Execute`: Actions
 - `ManualActionMenuController.Execute`: Cancel
 - `ManualActionMenuController.Execute`: Choose
@@ -215,6 +237,11 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `OfferController.PromptGoldOffer`: Learn more...
 - `OfferController.ShowGivingInfo`: Back to the purse
 - `OfferController.ShowGivingInfo`: Close
+- `ParticipantRowViewModel.StandingText`: looking on
+- `ParticipantRowViewModel.StandingText`: the one you came to see
+- `ParticipantRowViewModel.StandingText`: watching ({ConversationCast.MaxActiveVoices} already speak)
+- `ParticipantRowViewModel.StandingText`: watching: click to draw them in
+- `ParticipantRowViewModel.StepBackText`: Step back
 
 ## CalradiaRemembers.Foundation (3)
 
@@ -225,6 +252,10 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 ## CalradiaRemembers.GameState (1)
 
 - `PregnancyService.GetOrCreateUnknownFather`: Unknown
+
+## CalradiaRemembers.Portraits (1)
+
+- `PortraitSpikeViewModel.CloseButtonText`: Close
 
 ## CalradiaRemembers.Quests (5)
 

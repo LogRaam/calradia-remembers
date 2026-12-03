@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-865 rules read 632 facts.
+864 rules read 632 facts.
 
 ## Facts read by more than one rule
 
@@ -208,7 +208,6 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `Kingdom.Culture` (3) | `MercenaryDeparturePolicy.IsAidOfKin`, `MercenaryDeparturePolicy.RegardShift`, `UnionFacts` |
 | `Kingdom.Name` (3) | `EdictCatalog.InfluenceCost`, `EdictCatalog.Term`, `EdictConfirmationFacts` |
 | `LeaderHero.Clan` (3) | `PlayerStandingFacts`, `PlayerStandingPolicy.Resolve`, `PrisonerRecruitmentPolicy.Evaluate` |
-| `Letter.Reason` (3) | `LetterBoxPolicy.IsUrgent`, `LetterBoxPolicy.SubjectLabel`, `LetterBoxPolicy.SubjectOf` |
 | `MapEventSide.HealthyTroopCountAtMapEventStart` (3) | `Legend`, `LegendBattleFacts`, `LegendPolicy.Name` |
 | `MapEventSide.TroopCasualties` (3) | `Legend`, `LegendBattleFacts`, `LegendPolicy.Name` |
 | `MarriageModel.IsCoupleSuitableForMarriage` (3) | `MatchRegistrationFacts`, `PendingMatchEntry`, `ReturnFacts` |
@@ -307,6 +306,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `Ledger.LastDay` (2) | `ExtortionPolicy.MayPressAgain`, `LegendPolicy.MayRaise` |
 | `Ledger.Legends` (2) | `LegendPolicy.Closest`, `LegendPolicy.PromptLine` |
 | `Ledger.OpenCase` (2) | `StandingAim`, `SummonsFacts` |
+| `Letter.Reason` (2) | `LetterBoxPolicy.IsUrgent`, `LetterBoxPolicy.SubjectOf` |
 | `List.Last` (2) | `QuestMenuEntry`, `TaleJournalFacts` |
 | `List.Skip` (2) | `GroupReactionPrompt.Read`, `GroupReactionPrompt.User` |
 | `LocationComplex.GetLocationWithId` (2) | `DuelStagingSupport.CanHoldATownDuel`, `DuelVenuePolicy.Choose` |
@@ -841,7 +841,6 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `LegendTellerFacts`: `Hero.Clan`, `Hero.MapFaction`
 - `LetterBoxPolicy.IsStopped`: `ModSettings.UnaskedLetters`
 - `LetterBoxPolicy.IsUrgent`: `Letter.Reason`
-- `LetterBoxPolicy.SubjectLabel`: `Letter.Reason`
 - `LetterBoxPolicy.SubjectOf`: `Letter.Reason`
 - `LetterCandidateFreshness.PremiseStillHolds`: `Hero.MapFaction`
 - `LetterDeliveryPolicy.ShouldHoldDeliveryAtSea`: `MobileParty.IsCurrentlyAtSea`

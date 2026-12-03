@@ -118,7 +118,7 @@ namespace CalradiaRemembers.Encyclopedia
                     return;
                 }
 
-                CalradiaKindnessesLabel = "Kindnesses:";
+                CalradiaKindnessesLabel = CrText.T("{=CR_ENC_KindnessesHeader}Kindnesses:");
                 CalradiaKindnessesItems = Mapping.ShownText.Of(string.Join("\n", lines.Select(l => "• " + l)));
                 HasKindnesses = true;
             }

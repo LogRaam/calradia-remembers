@@ -7,6 +7,7 @@
 #region
 
 using System;
+using CalradiaRemembers.Foundation;
 using CalradiaRemembers.Logic.Letters;
 using NpcMemoryService.Core.Models;
 using TaleWorlds.Library;
@@ -33,7 +34,7 @@ namespace CalradiaRemembers.Letters
       }
 
       [DataSourceProperty]
-      public string CloseButtonText => "Close";
+      public string CloseButtonText => CrText.T("{=CR_COMMON_Close}Close");
 
       /// <summary>The heading brush name (window title and the empty-state line), swapped to its plain Cyrillic-safe sibling for a Cyrillic game language, same rule as the compose/read letter view.</summary>
       [DataSourceProperty]
@@ -93,7 +94,7 @@ namespace CalradiaRemembers.Letters
       public void RefreshFromState()
       {
          string name = _profile?.Name ?? "?";
-         Title = $"LETTERS WITH {name.ToUpperInvariant()}";
+         Title = CrText.T("{=CR_LETTER_ArchiveTitle}LETTERS WITH {NAME}", ("NAME", name.ToUpperInvariant()));
 
          Entries.Clear();
 
@@ -104,7 +105,7 @@ namespace CalradiaRemembers.Letters
          if (thread == null || thread.Count == 0)
          {
             IsEmpty = true;
-            EmptyText = $"No letters have yet passed between you and {name}.";
+            EmptyText = CrText.T("{=CR_LETTER_ArchiveEmpty}No letters have yet passed between you and {NAME}.", ("NAME", name));
 
             return;
          }

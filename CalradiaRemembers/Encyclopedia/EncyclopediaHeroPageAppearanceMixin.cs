@@ -37,9 +37,9 @@ namespace CalradiaRemembers.Encyclopedia
             typeof(EncyclopediaHeroPageVM).GetField("_hero", BindingFlags.NonPublic | BindingFlags.Instance);
 
         private bool _isAppearanceEditable;
-        private string _appearanceHeader = "How others see you";
+        private string _appearanceHeader = CrText.T("{=CR_ENC_AppearanceHeader}How others see you");
         private string _appearanceText = "";
-        private string _appearanceButtonText = "Add more info";
+        private string _appearanceButtonText = CrText.T("{=CR_ENC_AddMoreInfo}Add more info");
 
         public EncyclopediaHeroPageAppearanceMixin(EncyclopediaHeroPageVM vm) : base(vm)
         {
@@ -130,7 +130,9 @@ namespace CalradiaRemembers.Encyclopedia
             string prose = AppearanceProseBehavior.Instance?.Get(hero.StringId) ?? "";
             // The full line a speaking NPC reads: derived look with the authored note appended by the composer.
             AppearanceText = AppearanceComposer.Compose(AppearanceFactsExtractor.Extract(hero), prose, AppearanceVoice.Subject, ModSettings.YourDescriptionReplaces) ?? "";
-            AppearanceButtonText = string.IsNullOrWhiteSpace(prose) ? "Add more info" : "Edit your note";
+            AppearanceButtonText = string.IsNullOrWhiteSpace(prose)
+                ? CrText.T("{=CR_ENC_AddMoreInfo}Add more info")
+                : CrText.T("{=CR_ENC_EditYourNote}Edit your note");
         }
     }
 }

@@ -6,7 +6,7 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 708 types in 66 namespaces, 4 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 710 types in 66 namespaces, 4 without a summary
 - **Logic (pure, `CalradiaRemembers.Logic`)**: 1879 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 308 types in 17 namespaces, 9 without a summary
 
@@ -393,7 +393,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `EdictModelPatches` | public static class | Adds the edict holding on a town to the game's own loyalty, security, prosperity, militia, food and tax. |
 | `EdictNews` | public class | One piece of realm news an edict makes (a decree, a contest, a repeal), told through EdictBehavior.News. |
 
-### CalradiaRemembers.Encyclopedia (47)
+### CalradiaRemembers.Encyclopedia (48)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -413,6 +413,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `EncyclopediaHeroPageRegardMixin` | public class | Refills a hero page's Friends and Enemies from real regard, and says why in a "Why" block. |
 | `EncyclopediaHeroPageStandingAccordsMixin` | public class | UIExtenderEx mixin that displays this hero's still-standing council accords with the player (a tribute they owe, a stipend they receive, a non-aggression pact, a hostage held or given, a ward bond) on their encyclopedia... |
 | `EncyclopediaHeroPageTraumaMixin` | public class | UIExtenderEx mixin for the Trauma section of a hero page: @CalradiaTraumaLabel (cream header) and @CalradiaTraumaItems (gold lines). |
+| `EncyclopediaLogicText` | internal static class | The words of Logic and SDK formatters, as the encyclopedia shows them. |
 | `HeroPageAppearancePatch` | internal class | Inserts the appearance panel (composed look + inline editable note) into the hero encyclopedia page's info block. |
 | `HeroPageBearingPatch` | internal class | Inserts a single line into the hero encyclopedia page, alongside the personal-relation line, showing the NPC's Bearing (Trust/Respect/Fear, numberless) toward the player. |
 | `HeroPageChroniclePatch` | internal class | Inserts the "Read the Chronicle" button into the hero encyclopedia page's info block. |
@@ -584,7 +585,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `JealousyCultureLoader` | public static class | Loads and caches jealousy_cultures.json from the mod's ModuleData folder, keyed by culture display name ("Khuzait", "Battania", …) to match Mapping.CulturalTraditionsLoader and stay interoperable with conversion mods. |
 | `JealousyCultureProfile` | public class | The on-disk shape of a culture's stance on romantic exclusivity, deserialized from jealousy_cultures.json. |
 
-### CalradiaRemembers.Letters (38)
+### CalradiaRemembers.Letters (39)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -614,6 +615,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `LetterPleas` | public static class | The door to the pleas, set by the campaign behaviour that keeps them. |
 | `LetterPopupManager` | public static class | Presents a delivered letter to the player on the parchment courier window. |
 | `LetterRegardService` | public static class | Moves a letter reader's regard by their judgement of the player's letter. |
+| `LetterSubjectText` | internal static class | The subject of a letter as the player reads it in the box. |
 | `LetterTriggerEvaluator` | public class | Listens to campaign events and evaluates daily conditions to decide when an NPC should initiate a letter to the player. |
 | `LetterViewModel` | public class | View model for the dedicated courier window. |
 | `LetterWindowManager` | public static class | Show/hide lifecycle for the parchment courier window, composed on the shared crash-safe panel host. |

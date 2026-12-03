@@ -79,7 +79,7 @@ namespace CalradiaRemembers.Encyclopedia
             try
             {
                 IReadOnlyList<string> lines = TraumaPageReader.LinesFor(HeroField?.GetValue(ViewModel) as Hero);
-                CalradiaTraumaLabel = lines.Count == 0 ? "" : "Trauma:";
+                CalradiaTraumaLabel = lines.Count == 0 ? "" : CrText.T("{=CR_ENC_TraumaHeader}Trauma:");
                 CalradiaTraumaItems = lines.Count == 0 ? "" : ShownText.Of(string.Join("\n", lines.Select(l => "• " + l)));
             }
             catch (Exception ex)

@@ -75,7 +75,7 @@ namespace CalradiaRemembers.Chronicle
       }
 
       [DataSourceProperty]
-      public string CloseButtonText => "Close";
+      public string CloseButtonText => CrText.T("{=CR_COMMON_Close}Close");
 
       [DataSourceProperty]
       public string RewriteAllLabel => CrText.T("{=CR_CHRONICLE_RewriteAll}Rewrite all");
@@ -199,24 +199,24 @@ namespace CalradiaRemembers.Chronicle
       public void RefreshFromState()
       {
          string player = Hero.MainHero?.Name?.ToString() ?? "the player";
-         Title = $"THE CHRONICLE OF {player.ToUpperInvariant()}";
+         Title = CrText.T("{=CR_CHRONICLE_Title}THE CHRONICLE OF {PLAYER}", ("PLAYER", player.ToUpperInvariant()));
 
          _isBusy = ChronicleIlluminationService.IsBusy;
          bool hasIllum = ChronicleIlluminationService.HasIllumination;
          int pending = ChronicleIlluminationService.PendingDeedCount();
 
-         if (_isBusy) StatusText = "The chronicler sets quill to vellum.. (this may take a moment)";
+         if (_isBusy) StatusText = CrText.T("{=CR_CHRONICLE_Illuminating}The chronicler sets quill to vellum.. (this may take a moment)");
          OnPropertyChanged(nameof(HasStatus));
 
          CanIlluminate = !_isBusy && pending > 0;
          CanRewrite = !_isBusy && hasIllum;
          CanToggle = hasIllum;
          IlluminateButtonText = hasIllum
-            ? "Illuminate new deeds"
-            : "Illuminate";
+            ? CrText.T("{=CR_CHRONICLE_IlluminateNew}Illuminate new deeds")
+            : CrText.T("{=CR_CHRONICLE_Illuminate}Illuminate");
          ToggleButtonText = _illuminatedView
-            ? "Show plain"
-            : "Show illuminated";
+            ? CrText.T("{=CR_CHRONICLE_ShowPlain}Show plain")
+            : CrText.T("{=CR_CHRONICLE_ShowIlluminated}Show illuminated");
 
          BuildEntries(hasIllum);
       }

@@ -79,7 +79,7 @@ namespace CalradiaRemembers.Encyclopedia
             try
             {
                 IReadOnlyList<string> lines = MisdeedsPageReader.LinesFor(HeroField?.GetValue(ViewModel) as Hero);
-                CalradiaMisdeedsLabel = lines.Count == 0 ? "" : "Misdeeds:";
+                CalradiaMisdeedsLabel = lines.Count == 0 ? "" : CrText.T("{=CR_ENC_MisdeedsHeader}Misdeeds:");
                 CalradiaMisdeedsItems = lines.Count == 0 ? "" : ShownText.Of(string.Join("\n", lines.Select(l => "• " + l)));
             }
             catch (Exception ex)

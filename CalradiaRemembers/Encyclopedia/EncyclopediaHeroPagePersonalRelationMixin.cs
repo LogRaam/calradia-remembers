@@ -103,7 +103,7 @@ namespace CalradiaRemembers.Encyclopedia
                 return;
             }
 
-            CalradiaPersonalRelationLabel = "Personal regard:";
+            CalradiaPersonalRelationLabel = CrText.T("{=CR_ENC_PersonalRegardHeader}Personal regard:");
 
             NpcMemoryCampaignBehavior behavior = NpcMemoryCampaignBehavior.Instance;
             NpcProfile profile = behavior?.Store?.Get(hero.StringId);
@@ -112,8 +112,10 @@ namespace CalradiaRemembers.Encyclopedia
             // Gabriel said "continu"): "bitter grudge (-80): you executed his brother".
             string why = profile == null ? null : Mapping.DossierReader.WhyTowardThePlayer(hero, profile.ReputationWithPlayer);
             CalradiaPersonalRelation = profile == null
-                ? "unknown"
-                : $"{RegardBands.Describe(profile.ReputationWithPlayer)} ({profile.ReputationWithPlayer:+#;-#;0})" + (why == null ? "" : ": " + why);
+                ? CrText.T("{=CR_ENC_RegardUnknown}unknown")
+                : why == null
+                    ? CrText.T("{=CR_ENC_RegardBandValue}{BAND} ({VALUE})", ("BAND", EncyclopediaLogicText.RegardBand(profile.ReputationWithPlayer)), ("VALUE", profile.ReputationWithPlayer.ToString("+#;-#;0")))
+                    : CrText.T("{=CR_ENC_RegardBandValueWhy}{BAND} ({VALUE}): {WHY}", ("BAND", EncyclopediaLogicText.RegardBand(profile.ReputationWithPlayer)), ("VALUE", profile.ReputationWithPlayer.ToString("+#;-#;0")), ("WHY", why));
 
             RelabelClanRelation();
         }
@@ -142,7 +144,7 @@ namespace CalradiaRemembers.Encyclopedia
                 {
                     if (stat.Definition != vanillaRelationLabel) continue;
 
-                    stat.Definition = "Clan Relation";
+                    stat.Definition = CrText.T("{=CR_ENC_ClanRelation}Clan Relation");
 
                     return;
                 }

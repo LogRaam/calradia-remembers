@@ -7,6 +7,7 @@
 #region
 
 using System;
+using CalradiaRemembers.Foundation;
 using TaleWorlds.Library;
 
 #endregion
@@ -31,20 +32,20 @@ namespace CalradiaRemembers.Appearance
         }
 
         [DataSourceProperty]
-        public string Title => "Describe Your Appearance";
+        public string Title => CrText.T("{=CR_APPEARANCE_EditorTitle}Describe Your Appearance");
 
         [DataSourceProperty]
         public string Explanation =>
-            "Add a detail others can see: a scar, a limp, a certain air. Write it in the third person; it follows the description read from your build, age, and colouring.";
+            CrText.T("{=CR_APPEARANCE_EditorExplanation}Add a detail others can see: a scar, a limp, a certain air. Write it in the third person; it follows the description read from your build, age, and colouring.");
 
         [DataSourceProperty]
-        public string PreviewLabel => "How others will see you:";
+        public string PreviewLabel => CrText.T("{=CR_APPEARANCE_PreviewLabel}How others will see you:");
 
         [DataSourceProperty]
-        public string ConfirmButtonText => "Confirm";
+        public string ConfirmButtonText => CrText.T("{=CR_COMMON_Confirm}Confirm");
 
         [DataSourceProperty]
-        public string CancelButtonText => "Cancel";
+        public string CancelButtonText => CrText.T("{=CR_COMMON_Cancel}Cancel");
 
         [DataSourceProperty]
         public string NoteText

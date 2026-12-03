@@ -250,14 +250,14 @@ namespace CalradiaRemembers.Encyclopedia
          List<Hero> friends = dear.OrderByDescending(x => x.Regard).Select(x => x.Hero).ToList();
          List<Hero> enemies = contempt.OrderBy(x => x.Regard).Select(x => x.Hero).ToList();
          Fill(friends, enemies);
-         ViewModel.AlliesText = "Hold you dear";
-         ViewModel.EnemiesText = "Hold you in contempt";
+         ViewModel.AlliesText = CrText.T("{=CR_ENC_RegardHoldYouDear}Hold you dear");
+         ViewModel.EnemiesText = CrText.T("{=CR_ENC_RegardHoldYouInContempt}Hold you in contempt");
 
          var rows = new List<RegardPersonRowVM>();
          foreach ((Hero h, int regard) in contempt.OrderBy(x => x.Regard).Concat(dear.OrderByDescending(x => x.Regard)).Take(MaxReasons))
-            rows.Add(new RegardPersonRowVM(h, $"{Capitalised(RegardBands.Describe(regard))} ({regard:+#;-#;0})", DossierReader.WhyTowardThePlayer(h, regard), regard >= Regard.WarmTier));
+            rows.Add(new RegardPersonRowVM(h, CrText.T("{=CR_ENC_RegardBandValue}{BAND} ({VALUE})", ("BAND", Capitalised(EncyclopediaLogicText.RegardBand(regard))), ("VALUE", regard.ToString("+#;-#;0"))), DossierReader.WhyTowardThePlayer(h, regard), regard >= Regard.WarmTier));
 
-         Show(rows, "Why:");
+         Show(rows, CrText.T("{=CR_ENC_RegardWhyHeader}Why:"));
       }
 
       // The other houses, by their lord as this house's lord sees them (design 5.4; Gabriel's answer to Q1: listed by
@@ -284,7 +284,7 @@ namespace CalradiaRemembers.Encyclopedia
                if (v == PairRegardVerdict.Neither) continue;
                houses.Add(new ClanRegardCandidate {
                   Name = c.Name?.ToString(), Id = c.StringId, Derived = v, AtWar = atWar,
-                  DerivedReason = DossierReader.WhyTowardThePlayer(other, p.ReputationWithPlayer) ?? $"{RegardBands.Describe(p.ReputationWithPlayer)} ({p.ReputationWithPlayer:+#;-#;0})"
+                  DerivedReason = DossierReader.WhyTowardThePlayer(other, p.ReputationWithPlayer) ?? CrText.T("{=CR_ENC_RegardBandValue}{BAND} ({VALUE})", ("BAND", EncyclopediaLogicText.RegardBand(p.ReputationWithPlayer)), ("VALUE", p.ReputationWithPlayer.ToString("+#;-#;0")))
                });
                continue;
             }
@@ -307,10 +307,14 @@ namespace CalradiaRemembers.Encyclopedia
          // Gabriel (23/10/2026): a house on the vanilla number alone has its own row, the banner then the line naming
          // both heads of house, the war on that line.
          // tashmetu (2/11/2026): on a member's page the heads' lines read as the member's own; say whose standing it is.
-         _housesWords = ClanRegardListPolicy.HousesLabel(hero == Hero.MainHero || lord == hero, hero.Clan?.Name?.ToString(), lord.Name?.ToString());
+         string housesEnglish = ClanRegardListPolicy.HousesLabel(hero == Hero.MainHero || lord == hero, hero.Clan?.Name?.ToString(), lord.Name?.ToString());
+         // Logic keeps the English (it decides which of the two forms); the page tells them apart by it.
+         _housesWords = housesEnglish == "Houses:"
+            ? CrText.T("{=CR_ENC_HousesHeader}Houses:")
+            : CrText.T("{=CR_ENC_HousesHeaderThrough}Houses ({HOUSE}, through {HEAD}):", ("HOUSE", hero.Clan?.Name?.ToString()), ("HEAD", lord.Name?.ToString()));
          foreach (ClanRegardGroup g in groups)
          {
-            var row = new RegardHouseRowVM(g.Reason == null ? "Named above, through their lord" : Capitalised(g.Reason), g.Affinity, g.OneHouse);
+            var row = new RegardHouseRowVM(g.Reason == null ? CrText.T("{=CR_ENC_HouseNamedAbove}Named above, through their lord") : Capitalised(g.Reason), g.Affinity, g.OneHouse);
             foreach (ClanRegardHouse h in g.Houses)
             {
                Clan clan = Clan.All.FirstOrDefault(c => c?.StringId == h.Id);
@@ -327,8 +331,8 @@ namespace CalradiaRemembers.Encyclopedia
       private static string HouseNote(ClanRegardHouse h)
       {
          var parts = new List<string>();
-         if (h.AtWar) parts.Add("at war");
-         if (!string.IsNullOrWhiteSpace(h.Through)) parts.Add("through " + h.Through);
+         if (h.AtWar) parts.Add(CrText.T("{=CR_ENC_HouseAtWar}at war"));
+         if (!string.IsNullOrWhiteSpace(h.Through)) parts.Add(CrText.T("{=CR_ENC_HouseThrough}through {NAME}", ("NAME", h.Through)));
 
          return string.Join(", ", parts);
       }
@@ -376,9 +380,9 @@ namespace CalradiaRemembers.Encyclopedia
          foreach (var s in shown) _explained.Add(s.Hero);
          // Gabriel (20/10/2026): under "Personal regard: unknown", a bare "Why:" read as the reason for the regard toward
          // the player, while these lines are the character's own friends and enemies. The label says whose they are.
-         Show(shown.Select(x => new RegardPersonRowVM(x.Hero, $"{x.Hero.Name}, {(x.Friend ? "friend" : "enemy")}",
+         Show(shown.Select(x => new RegardPersonRowVM(x.Hero, x.Friend ? CrText.T("{=CR_ENC_PersonFriend}{NAME}, friend", ("NAME", x.Hero.Name)) : CrText.T("{=CR_ENC_PersonEnemy}{NAME}, enemy", ("NAME", x.Hero.Name)),
                                                       Capitalised(PairRegardPolicy.WithoutThePair(new PairReasonNames {Reason = x.Why, OneName = hero.Name?.ToString(), OtherName = x.Hero.Name?.ToString()})), x.Friend))
-                   .ToList(), "Friends and enemies, and why:");
+                   .ToList(), CrText.T("{=CR_ENC_RegardFriendsEnemiesHeader}Friends and enemies, and why:"));
       }
 
       // The other house lords of the hero's realm: the people a lord would have crossed before the campaign.
