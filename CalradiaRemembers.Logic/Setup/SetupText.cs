@@ -387,7 +387,7 @@ namespace CalradiaRemembers.Logic.Setup
       /// <summary>How hard the prose model thinks.</summary>
       public static readonly SetupLine ReasoningAsk = L("ReasoningAsk",
          "How hard should the PROSE model think before it replies?\n\nSome models can think quietly before they answer. It can give finer dialogue, but replies get slower, " +
-         "cost more, are cut off more often and refuse adult content more often.\n\nLow or Medium is the usual choice. Grok 4 can only think or not: there, Low means off.");
+         "cost more, are cut off more often and refuse adult content more often.\n\nOur tests show the quality gain is small, so Off is the best choice for most; raise it only if you want. Grok 4 can only think or not: there, Low means off.");
 
       /// <summary>How hard the NSFW model thinks.</summary>
       public static readonly SetupLine NsfwReasoningAsk = L("NsfwReasoningAsk",

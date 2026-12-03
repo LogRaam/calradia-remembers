@@ -209,7 +209,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Parameter Compatibility (`CustomParameterCompatibility`) | `ApiKeyTester.ProbeContextAsync`, `ApiKeyTester.TestCustomChatAsync`, `LlmServices.ParameterOptionsFor` | Providers guide | 0 |
 | Reasoning Effort (`CustomReasoningEffort`) | `LlmServices.ResolveReasoningFor` | Providers guide | 0 |
 
-### OpenRouter
+### OpenRouter / NanoGPT
 
 | Setting | Readers in play | Set by a setup guide | cr.test / console |
 |---|---|---|---|

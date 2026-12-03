@@ -116,7 +116,7 @@ namespace CalradiaRemembers.Foundation
       [SettingPropertyText("{=CR_MCM_ApiKey}OpenRouter API Key", RequireRestart = false, Order = 0,
          HintText = "{=CR_MCM_ApiKey_Hint}Paste your key from openrouter.ai/keys. Stored locally on this machine only. NEVER share your " +
                     "config file or a screenshot of this field. Applies immediately.")]
-      [SettingPropertyGroup("{=CR_MCM_Group_OpenRouter}OpenRouter", GroupOrder = 2)]
+      [SettingPropertyGroup("{=CR_MCM_Group_OpenRouter}OpenRouter / NanoGPT", GroupOrder = 2)]
       public string ApiKey { get; set; } = "";
 
       // Hints must stay SHORT: a long one overflows the MCM control and its first line is cut off the top
@@ -126,19 +126,19 @@ namespace CalradiaRemembers.Foundation
          HintText = "{=CR_MCM_ProviderPin_Hint}Leave blank unless needed. Some providers censor their own output, cutting replies " +
                     "mid-sentence. Pinning also steadies prompt caching, which lowers cost: unpinned, OpenRouter " +
                     "may switch provider mid-session and the cache is lost. Comma separated.")]
-      [SettingPropertyGroup("{=CR_MCM_Group_OpenRouter}OpenRouter", GroupOrder = 2)]
+      [SettingPropertyGroup("{=CR_MCM_Group_OpenRouter}OpenRouter / NanoGPT", GroupOrder = 2)]
       public string ProviderPin { get; set; } = "";
 
       [SettingPropertyText("{=CR_MCM_NsfwProviderPin}Pin Providers (NSFW)", RequireRestart = false, Order = 5,
          HintText = "{=CR_MCM_NsfwProviderPin_Hint}Blank reuses the pin above. Set a different provider only for explicit scenes, e.g. " +
                     "cheapest routing for chat and an uncensored provider for scenes.")]
-      [SettingPropertyGroup("{=CR_MCM_Group_OpenRouter}OpenRouter", GroupOrder = 2)]
+      [SettingPropertyGroup("{=CR_MCM_Group_OpenRouter}OpenRouter / NanoGPT", GroupOrder = 2)]
       public string NsfwProviderPin { get; set; } = "";
 
       [SettingPropertyBool("{=CR_MCM_AllowProviderFallbacks}Allow provider fallbacks", RequireRestart = false, Order = 6,
          HintText = "{=CR_MCM_AllowProviderFallbacks_Hint}Only matters with providers pinned above. OFF (default) makes the pin a hard rule. ON lets " +
                     "OpenRouter fall back to others when yours are unavailable.")]
-      [SettingPropertyGroup("{=CR_MCM_Group_OpenRouter}OpenRouter", GroupOrder = 2)]
+      [SettingPropertyGroup("{=CR_MCM_Group_OpenRouter}OpenRouter / NanoGPT", GroupOrder = 2)]
       public bool AllowProviderFallbacks { get; set; } = false;
 
       [SettingPropertyBool("{=CR_MCM_EnableRideWithMe}Lords can ride in your party", RequireRestart = false, Order = 2,
@@ -698,17 +698,16 @@ namespace CalradiaRemembers.Foundation
       [SettingPropertyDropdown("{=CR_MCM_NsfwReasoningEffort}Reasoning Effort (NSFW)", RequireRestart = false, Order = 2,
          HintText = "{=CR_MCM_NsfwReasoningEffort_Hint}Reasoning effort while the chat is in NSFW mode. Lower or Off makes a reasoning model far less " +
                     "prone to moralizing refusals, and speeds up scenes. OpenRouter and NanoGPT.")]
-      [SettingPropertyGroup("{=CR_MCM_Group_OpenRouter}OpenRouter", GroupOrder = 2)]
+      [SettingPropertyGroup("{=CR_MCM_Group_OpenRouter}OpenRouter / NanoGPT", GroupOrder = 2)]
       public Dropdown<McmChoice> NsfwReasoningEffort { get; set; } =
          McmChoice.List(0, "{=CR_MCM_NsfwReasoningEffort_SameAsProse}Same as prose", "{=CR_MCM_NsfwReasoningEffort_Default}Default", "{=CR_MCM_NsfwReasoningEffort_Off}Off", "{=CR_MCM_NsfwReasoningEffort_Minimal}Minimal", "{=CR_MCM_NsfwReasoningEffort_Low}Low", "{=CR_MCM_NsfwReasoningEffort_Medium}Medium", "{=CR_MCM_NsfwReasoningEffort_High}High"); // default: Same as roleplay
 
       [SettingPropertyDropdown("{=CR_MCM_ReasoningEffort}Reasoning Effort (PROSE)", RequireRestart = false, Order = 1,
-         HintText = "{=CR_MCM_ReasoningEffort_Hint}How hard the PROSE model thinks before replying. Higher can mean finer dialogue but slower replies, more " +
-                    "truncation and more refusals on adult content; keep it Low or Medium. Grok 4 only thinks or not: Low means " +
-                    "Off there. OpenRouter and NanoGPT.")]
-      [SettingPropertyGroup("{=CR_MCM_Group_OpenRouter}OpenRouter", GroupOrder = 2)]
+         HintText = "{=CR_MCM_ReasoningEffort_Hint}How hard the PROSE model thinks. Our tests show little quality gain for ~3x cost, slower replies and " +
+                    "more adult refusals, so Off is best; raise it only if you want. Grok 4: Low = Off. OpenRouter and NanoGPT.")]
+      [SettingPropertyGroup("{=CR_MCM_Group_OpenRouter}OpenRouter / NanoGPT", GroupOrder = 2)]
       public Dropdown<McmChoice> ReasoningEffort { get; set; } =
-         McmChoice.List(3, "{=CR_MCM_ReasoningEffort_Default}Default", "{=CR_MCM_ReasoningEffort_Off}Off", "{=CR_MCM_ReasoningEffort_Minimal}Minimal", "{=CR_MCM_ReasoningEffort_Low}Low", "{=CR_MCM_ReasoningEffort_Medium}Medium", "{=CR_MCM_ReasoningEffort_High}High"); // default: Low
+         McmChoice.List(1, "{=CR_MCM_ReasoningEffort_Default}Default", "{=CR_MCM_ReasoningEffort_Off}Off", "{=CR_MCM_ReasoningEffort_Minimal}Minimal", "{=CR_MCM_ReasoningEffort_Low}Low", "{=CR_MCM_ReasoningEffort_Medium}Medium", "{=CR_MCM_ReasoningEffort_High}High"); // default: Off (benchmarks: Off ~= Low quality, far cheaper/faster, fewer NSFW refusals)
 
       [SettingPropertyDropdown("{=CR_MCM_RelationshipWarmth}Relationship Pacing", RequireRestart = false, Order = 1,
          HintText = "{=CR_MCM_RelationshipWarmth_Hint}How relationships grow through conversation: a philosophy, not a difficulty. Grounded keeps the " +
@@ -925,7 +924,7 @@ namespace CalradiaRemembers.Foundation
          HintText = "{=CR_MCM_TestConnection_Hint}Validates your key, then sends a one-token test to the roleplay model and, if set, the NSFW " +
                     "model, reporting any error. Costs a fraction of a cent.",
          Content = "{=CR_MCM_TestConnection_Button}Test")]
-      [SettingPropertyGroup("{=CR_MCM_Group_OpenRouter}OpenRouter", GroupOrder = 2)]
+      [SettingPropertyGroup("{=CR_MCM_Group_OpenRouter}OpenRouter / NanoGPT", GroupOrder = 2)]
       public Action TestConnection { get; set; } = () => ConnectionTest?.Invoke();
 
       [SettingPropertyButton("{=CR_MCM_TestCustomConnection}Test Endpoint", RequireRestart = false, Order = 5,

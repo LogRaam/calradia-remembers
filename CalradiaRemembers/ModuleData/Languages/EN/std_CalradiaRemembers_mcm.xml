@@ -39,7 +39,7 @@
     <string id="CR_MCM_RegardDecayDays_Hint" text="How long warmth settles before it can deepen again. Each point of regard costs one more warm moment than the last, and a step relaxes after this many days. 0 turns it off: warmth never gets dearer. 7 is the default. Applies immediately." />
     <string id="CR_MCM_ApiKey" text="OpenRouter API Key" />
     <string id="CR_MCM_ApiKey_Hint" text="Paste your key from openrouter.ai/keys. Stored locally on this machine only. NEVER share your config file or a screenshot of this field. Applies immediately." />
-    <string id="CR_MCM_Group_OpenRouter" text="OpenRouter" />
+    <string id="CR_MCM_Group_OpenRouter" text="OpenRouter / NanoGPT" />
     <string id="CR_MCM_ProviderPin" text="Pin Providers (advanced)" />
     <string id="CR_MCM_ProviderPin_Hint" text="Leave blank unless needed. Some providers censor their own output, cutting replies mid-sentence. Pinning also steadies prompt caching, which lowers cost: unpinned, OpenRouter may switch provider mid-session and the cache is lost. Comma separated." />
     <string id="CR_MCM_NsfwProviderPin" text="Pin Providers (NSFW)" />
@@ -249,7 +249,7 @@
     <string id="CR_MCM_NsfwReasoningEffort_Medium" text="Medium" />
     <string id="CR_MCM_NsfwReasoningEffort_High" text="High" />
     <string id="CR_MCM_ReasoningEffort" text="Reasoning Effort (PROSE)" />
-    <string id="CR_MCM_ReasoningEffort_Hint" text="How hard the PROSE model thinks before replying. Higher can mean finer dialogue but slower replies, more truncation and more refusals on adult content; keep it Low or Medium. Grok 4 only thinks or not: Low means Off there. OpenRouter and NanoGPT." />
+    <string id="CR_MCM_ReasoningEffort_Hint" text="How hard the PROSE model thinks. Our tests show little quality gain for ~3x cost, slower replies and more adult refusals, so Off is best; raise it only if you want. Grok 4: Low = Off. OpenRouter and NanoGPT." />
     <string id="CR_MCM_ReasoningEffort_Default" text="Default" />
     <string id="CR_MCM_ReasoningEffort_Off" text="Off" />
     <string id="CR_MCM_ReasoningEffort_Minimal" text="Minimal" />
