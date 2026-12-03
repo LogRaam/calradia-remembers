@@ -1,0 +1,164 @@
+// Code written by Gabriel Mailhot, 02/12/2026.
+// Every text the mod shows, translatable. Gabriel (02/12/2026): "j'ai besoin de tout mettre le texte qui est dans CR disponible
+// comme ressources pouvant etre traduites. Un moddeur veut faire la traduction du mod en Turc. D'autres voudront traduire dans
+// d'autres langages." Until then only the options page, the greetings and the setup guides were; AdaletNamluda55 played a
+// Turkish build someone had made by decompiling the DLL and rewriting its strings, and support could no longer read its log.
+//
+// The text is written as the game's own tag, "{=CR_SURFACE_Name}English {NAME}" (CrText.T), and the English template
+// translators copy is generated here from those literals, so it cannot fall behind the code. A ratchet counts the text a
+// display call still receives in raw English, and the prefab Text attributes written in place (Gauntlet shows those as
+// written), and lets that count only go down.
+//
+// If these fail: two places give one id two different texts, a tag cannot be translated as written (inside $"", joined
+// to another piece, malformed, or in a prefab), the shipped template no longer matches the code (regenerate with
+// Tools/Update-Maps.ps1 and commit it with the change), or new raw English reached the screen (tag it with CrText.T).
+
+#region
+
+using System.Text.RegularExpressions;
+using FluentAssertions;
+using Microsoft.CodeAnalysis.CSharp;
+using NUnit.Framework;
+
+#endregion
+
+namespace CalradiaRemembers.Tests.Maps
+{
+   [TestFixture]
+   public sealed class TranslatableTextTests
+   {
+      /// <summary>
+      ///   Raw English handed to the screen on 02/12/2026, the day the count started (display calls and prefab literals; see
+      ///   untranslated-text.md for what it cannot see). A baseline of the work left, not a standard: lower it as surfaces
+      ///   are tagged, never raise it.
+      /// </summary>
+      private const int RawTextsOn2December = 570;
+
+      // STAKE: a translator writes one text per id; one id carrying two English texts would show one of them in both places.
+      [Test]
+      public void GIVEN_every_tagged_text_WHEN_grouped_by_id_THEN_one_id_carries_one_text()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         List<string> clashes = TranslatableTextMap.Tagged(SourceTree.Production)
+                                                   .GroupBy(t => t.Id).Where(g => g.Select(t => t.English).Distinct().Count() > 1)
+                                                   .Select(g => $"{g.Key} ({string.Join(", ", g.Select(t => t.Where).Distinct())})").ToList();
+
+         clashes.Should().BeEmpty("each id must carry one text: " + string.Join("; ", clashes));
+      }
+
+      // STAKE: a tag the game cannot look up shows its English forever in every language, silently: inside $"" the id
+      // holds the values, a joined piece is never seen by the translator, and Gauntlet prints a prefab tag as written.
+      [Test]
+      public void GIVEN_every_tagged_text_WHEN_read_as_the_game_reads_it_THEN_each_can_be_translated()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         List<string> problems = TranslatableTextMap.Violations(SourceTree.Production).Select(v => $"{v.Where}: {v.Problem}").ToList();
+
+         problems.Should().BeEmpty(string.Join("\n", problems));
+      }
+
+      // STAKE: the project writes no em dash, and a template line holding one would be copied into every translation.
+      [Test]
+      public void GIVEN_every_tagged_text_WHEN_read_THEN_none_holds_an_em_dash()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         TranslatableTextMap.Tagged(SourceTree.Production).Where(t => t.English.Contains('\u2014')).Select(t => t.Id).Should().BeEmpty();
+      }
+
+      // STAKE: a text left out of the template stays English in every translation, silently.
+      [Test]
+      public void GIVEN_the_source_as_it_stands_WHEN_the_english_template_is_regenerated_THEN_it_matches_the_shipped_one()
+         => ApprovedMap.Verify(TranslatableTextMap.TemplatePath, SourceTree.IsReachable ? TranslatableTextMap.GenerateTemplate(SourceTree.Production) : "");
+
+      // STAKE (sekiz5, 06/11/2026): a translator's copy loads nothing unless <base> is the node right after the declaration.
+      [Test]
+      public void GIVEN_the_english_template_WHEN_read_as_the_game_reads_it_THEN_its_second_node_holds_every_text()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         var doc = new System.Xml.XmlDocument();
+         doc.LoadXml(TranslatableTextMap.GenerateTemplate(SourceTree.Production));
+
+         doc.ChildNodes[1].Name.Should().Be("base");
+         doc.ChildNodes[1].ChildNodes.Cast<System.Xml.XmlNode>().Single(n => n.Name == "strings").ChildNodes
+            .Cast<System.Xml.XmlNode>().Count(n => n.Name == "string")
+            .Should().Be(TranslatableTextMap.Tagged(SourceTree.Production).Select(t => t.Id).Distinct().Count());
+      }
+
+      // STAKE: the game reads only the language files language_data.xml lists; a template not listed translates nothing.
+      [Test]
+      public void GIVEN_the_language_list_WHEN_read_THEN_it_names_the_text_template()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         string list = File.ReadAllText(Path.Combine(SourceTree.ModRepo!, "CalradiaRemembers", "ModuleData", "Languages", "EN", "language_data.xml"));
+
+         list.Should().Contain("EN/std_CalradiaRemembers_text.xml");
+      }
+
+      // STAKE: the list of raw English is what the remaining work is read from; stale, it sends the next surface to the wrong files.
+      [Test]
+      public void GIVEN_the_source_as_it_stands_WHEN_the_raw_english_is_regenerated_THEN_it_matches_the_committed_map()
+         => ApprovedMap.Verify(TranslatableTextMap.UntranslatedPath, SourceTree.IsReachable ? TranslatableTextMap.GenerateUntranslated(SourceTree.Production) : "");
+
+      // STAKE (Gabriel, 02/12/2026): a new message written in raw English is one more line every translator meets in English.
+      [Test]
+      public void GIVEN_the_text_the_mod_shows_WHEN_counted_THEN_no_more_of_it_is_raw_english_than_at_the_baseline()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         List<TranslatableTextMap.RawText> raw = TranslatableTextMap.Untranslated(SourceTree.Production);
+         string committed = Path.Combine(SourceTree.ModRepo!, "docs", "maps", "untranslated-text.md");
+         string listed = File.Exists(committed) ? File.ReadAllText(committed) : "";
+         List<string> fresh = raw.Where(r => !listed.Contains($"`{r.Where}`: {DocText.Cell(r.Text.Length <= 140 ? r.Text : r.Text.Substring(0, 140) + "...")}"))
+                                 .Select(r => $"{r.Where}: {r.Text}").ToList();
+
+         raw.Count.Should().BeLessThanOrEqualTo(RawTextsOn2December,
+            $"raw English reached the screen ({raw.Count} against a baseline of {RawTextsOn2December}). Write it as "
+          + "CrText.T(\"{=CR_SURFACE_Name}English {NAME}\", (\"NAME\", value)). New since the committed map: " + string.Join("; ", fresh));
+
+         if (raw.Count < RawTextsOn2December)
+            Assert.Warn($"{RawTextsOn2December - raw.Count} raw text(s) tagged since the baseline: lower it to {raw.Count}.");
+      }
+
+      // STAKE: the count is only as good as the shapes it sees. Each shape the generator claims to read is planted here
+      // and must be found; each thing it must ignore (ids, log lines, a callback's log) must not be.
+      [TestCase("void F(){ InformationManager.DisplayMessage(new InformationMessage(\"The courier is gone.\")); }", 1)]
+      [TestCase("void F(){ MBInformationManager.AddQuickInformation(new TextObject(\"You know no one here.\")); }", 1)]
+      [TestCase("void F(string n){ AppendSystemMessage($\"{n} joins you.\", true); }", 1)]
+      [TestCase("void F(){ string m = \"Nobody answers.\"; AppendSystemMessage(m, false); }", 1)]
+      [TestCase("void F(){ new InquiryData(\"Invite Someone\", \"Bring someone in.\", true, true, \"Invite\", \"Cancel\", () => ModLog.Info(\"Pressed now\"), null); }", 4)]
+      [TestCase("void F(){ starter.AddGameMenuOption(\"town\", \"cr_option\", \"Hold a council\", null, null); }", 1)]
+      [TestCase("void F(){ AppendSystemMessage(CrText.T(\"{=CR_NOTE_Gone}The courier is gone.\"), false); }", 0)]
+      [TestCase("void F(){ ModLog.Info(\"Not shown to the player at all.\"); }", 0)]
+      public void GIVEN_a_planted_display_call_WHEN_scanned_THEN_its_raw_english_is_counted_exactly(string body, int expected)
+      {
+         var file = new SourceFile(Layer.Mod, "Planted/Planted.cs", "namespace Planted { class P { " + body + " } }");
+
+         TranslatableTextMap.Untranslated(new[] {file}).Count(r => r.Namespace == "Planted").Should().Be(expected);
+      }
+
+      // STAKE: the template is built from the tag's own id and English; a planted tag must come out as one string with both.
+      [Test]
+      public void GIVEN_a_planted_tag_WHEN_the_template_is_generated_THEN_it_carries_its_id_and_its_english()
+      {
+         var file = new SourceFile(Layer.Mod, "Planted/Planted.cs",
+            "namespace Planted { class P { void F(){ var s = CrText.T(\"{=CR_NOTE_Joins}{NAME} joins you & sits.\", (\"NAME\", n)); } } }");
+
+         TranslatableTextMap.GenerateTemplate(new[] {file}).Should().Contain("<string id=\"CR_NOTE_Joins\" text=\"{NAME} joins you &amp; sits.\" />");
+      }
+
+      // STAKE: a tag inside $"" or joined with + can never be looked up; the guard must name both.
+      [Test]
+      public void GIVEN_tags_the_game_cannot_look_up_WHEN_checked_THEN_each_is_named()
+      {
+         var file = new SourceFile(Layer.Mod, "Planted/Planted.cs",
+            "namespace Planted { class P { void F(string n){ var a = $\"{{=CR_NOTE_A}}{n} came\"; var b = \"{=CR_NOTE_B}Half \" + n; } } }");
+
+         TranslatableTextMap.Violations(new[] {file}).Where(v => v.Where.StartsWith("P.", StringComparison.Ordinal)).Should().HaveCount(2);
+      }
+   }
+}

@@ -1,0 +1,390 @@
+// Code written by Gabriel Mailhot, 02/12/2026.
+// Every text Calradia Remembers shows the player, translatable (Gabriel, 02/12/2026: "j'ai besoin de tout mettre le texte qui
+// est dans CR disponible comme ressources pouvant etre traduites. Un moddeur veut faire la traduction du mod en Turc").
+// AdaletNamluda55 played a Turkish build someone made by decompiling the DLL and rewriting its strings (the log tag, a
+// constant, read "NPC Hafiza Servisi"): the menu, greetings and setup guides were translatable, nothing else was.
+//
+// Two views, read from syntax:
+//   - THE ENGLISH TEMPLATE translators copy (std_CalradiaRemembers_text.xml): every literal of the mod and of Logic that
+//     opens on "{=CR_<SURFACE>_Name}", the game's own translation tag. The MCM page keeps its own template (CR_MCM_).
+//   - THE TEXT STILL IN RAW ENGLISH (docs/maps/untranslated-text.md): literals handed to a display call without a tag, and
+//     prefab Text attributes written in place. Gauntlet never translates a prefab literal (TextWidget.Text shows the
+//     value as given, decompiled 1.5.7), so a prefab's words must come from its view model. A ratchet holds the count.
+//
+// Blind spots, named so the count is not read as complete: text a view model property returns to a prefab binding
+// (@Label), text kept in a field or a constant and handed over later, text a Logic formatter writes (encyclopedia
+// lines), quest JSON. Diagnostics and the console stay English on purpose (support reads them), and so do prompts.
+
+#region
+
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
+
+#endregion
+
+namespace CalradiaRemembers.Tests.Maps
+{
+   internal static class TranslatableTextMap
+   {
+      public const string TemplatePath = "CalradiaRemembers/ModuleData/Languages/EN/std_CalradiaRemembers_text.xml";
+      public const string UntranslatedPath = "docs/maps/untranslated-text.md";
+
+      /// <summary>The MCM page has its own generated template (McmStringsTests); its ids stay out of this one.</summary>
+      private const string McmPrefix = "CR_MCM_";
+
+      /// <summary>Calls that put their text arguments on screen: the engine's, the chat window's, and the mod's own wrappers.</summary>
+      internal static readonly HashSet<string> DisplayCalls = new(StringComparer.Ordinal) {
+         "AddQuickInformation", "AppendSystemMessage", "AppendSystemNotice", "AppendNarration", "AppendOocMessage",
+         "AddGameMenuOption", "AddGameMenu", "AddWaitGameMenu", "AddDialogLine", "AddPlayerLine",
+         "Notify", "ShowResult", "ShowComingSoon", "ShowAcknowledgement"
+      };
+
+      /// <summary>Types whose constructor puts its text arguments on screen.</summary>
+      internal static readonly HashSet<string> DisplayTypes = new(StringComparer.Ordinal) {
+         "InformationMessage", "InquiryData", "MultiSelectionInquiryData", "TextInquiryData", "InquiryElement", "TextObject"
+      };
+
+      private static readonly Regex TagPattern = new(@"^\{=(CR_[A-Z][A-Z0-9]*_[A-Za-z0-9_]+)\}(.*)$", RegexOptions.Singleline);
+
+      internal sealed record TaggedText(string Id, string English, string Where);
+
+      internal sealed record RawText(string Namespace, string Where, string Text);
+
+      internal sealed record Violation(string Where, string Problem);
+
+      #region the template
+
+      /// <summary>Every tagged literal outside the MCM page, in source order.</summary>
+      public static List<TaggedText> Tagged(IReadOnlyList<SourceFile> files)
+      {
+         var found = new List<TaggedText>();
+         foreach (SourceFile file in files.Where(f => f.Layer != Layer.Sdk))
+         foreach (LiteralExpressionSyntax literal in file.Root.DescendantNodes().OfType<LiteralExpressionSyntax>())
+         {
+            if (!literal.IsKind(SyntaxKind.StringLiteralExpression)) continue;
+            if (!IsFirstPiece(literal, out string whole)) continue;
+            Match m = TagPattern.Match(whole);
+            if (!m.Success || m.Groups[1].Value.StartsWith(McmPrefix, StringComparison.Ordinal)) continue;
+            found.Add(new TaggedText(m.Groups[1].Value, m.Groups[2].Value, Where(file, literal)));
+         }
+
+         return found;
+      }
+
+      /// <summary>Tagged text the game could not translate as written: a malformed tag, a tag inside $"", or a tagged piece joined to another.</summary>
+      public static List<Violation> Violations(IReadOnlyList<SourceFile> files)
+      {
+         var found = new List<Violation>();
+         foreach (SourceFile file in files.Where(f => f.Layer != Layer.Sdk))
+         {
+            foreach (InterpolatedStringExpressionSyntax s in file.Root.DescendantNodes().OfType<InterpolatedStringExpressionSyntax>())
+               if (Flatten(s).StartsWith("{=CR_", StringComparison.Ordinal) || Flatten(s).StartsWith("{{=CR_", StringComparison.Ordinal))
+                  found.Add(new Violation(Where(file, s), "a tag inside an interpolated string: the id changes with the values. Use {NAME} variables (CrText.T)."));
+
+            foreach (LiteralExpressionSyntax literal in file.Root.DescendantNodes().OfType<LiteralExpressionSyntax>())
+            {
+               if (!literal.IsKind(SyntaxKind.StringLiteralExpression)) continue;
+               string value = literal.Token.ValueText;
+               if (!value.StartsWith("{=CR_", StringComparison.Ordinal)) continue;
+               if (!TagPattern.IsMatch(value))
+                  found.Add(new Violation(Where(file, literal), $"a malformed tag ({Short(value)}): write {{=CR_SURFACE_Name}}English."));
+               else if (literal.Parent is BinaryExpressionSyntax b && b.IsKind(SyntaxKind.AddExpression) && !IsFirstPiece(literal, out _))
+                  found.Add(new Violation(Where(file, literal), $"a tagged text joined to another piece ({Short(value)}): a translator sees only the first. Make it one text with {{NAME}} variables."));
+            }
+         }
+
+         foreach (PrefabText p in PrefabTexts())
+            if (p.Text.StartsWith("{=", StringComparison.Ordinal))
+               found.Add(new Violation(p.Where, "a tag written in a prefab: Gauntlet shows prefab text as written. Bind the text to a view model property."));
+
+         return found;
+      }
+
+      /// <summary>The English template: one string per id, grouped by surface, sorted by id.</summary>
+      public static string GenerateTemplate(IReadOnlyList<SourceFile> files)
+      {
+         var sb = new StringBuilder();
+         sb.Append("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n");
+         sb.Append("<base xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" type=\"string\">\n");
+         sb.Append("  <!-- GENERATED from the mod's source by TranslatableTextTests: do not edit by hand. -->\n");
+         sb.Append("  <!-- Everything the mod shows outside its options page. To translate: see ../README.txt. Keep every id and every {NAME}. -->\n");
+         sb.Append("  <tags>\n    <tag language=\"English\" />\n  </tags>\n  <strings>\n");
+
+         IEnumerable<TaggedText> unique = Tagged(files).GroupBy(t => t.Id).Select(g => g.First());
+         foreach (IGrouping<string, TaggedText> surface in unique.GroupBy(t => Surface(t.Id)).OrderBy(g => g.Key, StringComparer.Ordinal))
+         {
+            sb.Append($"    <!-- {surface.Key} -->\n");
+            foreach (TaggedText t in surface.OrderBy(t => t.Id, StringComparer.Ordinal))
+               sb.Append($"    <string id=\"{t.Id}\" text=\"{Escape(t.English)}\" />\n");
+         }
+
+         sb.Append("  </strings>\n</base>\n");
+
+         return sb.ToString();
+      }
+
+      /// <summary>The surface an id belongs to: CR_LETTER_Seal -> LETTER.</summary>
+      public static string Surface(string id) => id.Split('_')[1];
+
+      #endregion
+
+      #region the raw english
+
+      public static List<RawText> Untranslated(IReadOnlyList<SourceFile> files)
+      {
+         var seen = new HashSet<(string, string)>();
+         var found = new List<RawText>();
+
+         foreach (SourceFile file in files.Where(InScope))
+         {
+            var counted = new HashSet<TextSpan>();
+            foreach (SyntaxNode sink in file.Root.DescendantNodes().Where(IsDisplaySink))
+            {
+               ArgumentListSyntax args = sink switch {
+                  InvocationExpressionSyntax i => i.ArgumentList,
+                  ObjectCreationExpressionSyntax o => o.ArgumentList,
+                  _ => null
+               };
+               if (args == null) continue;
+
+               foreach (ExpressionSyntax text in TextsIn(args))
+                  if (counted.Add(text.Span)) Add(file.Namespace, Where(file, text), ValueOf(text));
+            }
+         }
+
+         foreach (PrefabText p in PrefabTexts())
+            if (!p.Text.StartsWith("{=", StringComparison.Ordinal) && LooksLikeWords(p.Text))
+               Add("(prefabs)", p.Where, p.Text);
+
+         return found;
+
+         void Add(string ns, string where, string text)
+         {
+            text = Regex.Replace(text, @"\s+", " ").Trim();
+            if (seen.Add((where, text))) found.Add(new RawText(ns, where, text));
+         }
+      }
+
+      public static int UntranslatedCount(IReadOnlyList<SourceFile> files) => Untranslated(files).Count;
+
+      public static string GenerateUntranslated(IReadOnlyList<SourceFile> files)
+      {
+         List<RawText> entries = Untranslated(files);
+         int tagged = Tagged(files).Select(t => t.Id).Distinct().Count();
+         var sb = new StringBuilder();
+
+         sb.AppendLine("# Text the player sees that is still raw English");
+         sb.AppendLine();
+         sb.AppendLine("GENERATED by the Maps fixtures in `CalradiaRemembers.Tests/Maps`. Do not edit. A test fails when this file");
+         sb.AppendLine("no longer matches the code; see `docs/maps/README.md`.");
+         sb.AppendLine();
+         sb.AppendLine("Gabriel, 02/12/2026: every text the mod shows must be translatable. A text is translatable when it opens on the");
+         sb.AppendLine("game's tag, `\"{=CR_SURFACE_Name}English {NAME}\"` (built with `CrText.T`), and the generated English template");
+         sb.AppendLine("`std_CalradiaRemembers_text.xml` then carries it to translators. Each line below is a literal handed to a display");
+         sb.AppendLine("call (a notification, a chat notice, a choice window and its buttons, a menu, a dialog line) without a tag, or a");
+         sb.AppendLine("prefab `Text` written in place (Gauntlet never translates those: bind them to a view model property).");
+         sb.AppendLine("`TranslatableTextTests` holds the count: it may only go down.");
+         sb.AppendLine();
+         sb.AppendLine("**Blind spots.** Text a view model property returns to a prefab binding; text kept in a field or a constant and");
+         sb.AppendLine("handed over later (a local of the same method is followed); text written by a Logic formatter (encyclopedia lines);");
+         sb.AppendLine("quest JSON. Diagnostics and the console are left out on purpose: support reads them in English. Display calls read:");
+         sb.AppendLine($"{string.Join(", ", DisplayCalls.OrderBy(x => x, StringComparer.Ordinal).Select(x => $"`{x}`"))}; constructors of");
+         sb.AppendLine($"{string.Join(", ", DisplayTypes.OrderBy(x => x, StringComparer.Ordinal).Select(x => $"`{x}`"))}.");
+         sb.AppendLine();
+         sb.AppendLine($"**{entries.Count} raw texts** in {entries.Select(e => e.Namespace).Distinct().Count()} places; **{tagged} texts tagged** so far.");
+         sb.AppendLine();
+
+         foreach (IGrouping<string, RawText> ns in entries.GroupBy(e => e.Namespace).OrderBy(g => g.Key, StringComparer.Ordinal))
+         {
+            sb.AppendLine($"## {ns.Key} ({ns.Count()})");
+            sb.AppendLine();
+            foreach (RawText e in ns.OrderBy(e => e.Where, StringComparer.Ordinal).ThenBy(e => e.Text, StringComparer.Ordinal))
+               sb.AppendLine($"- `{e.Where}`: {DocText.Cell(Short(e.Text, 140))}");
+            sb.AppendLine();
+         }
+
+         return sb.ToString();
+      }
+
+      #endregion
+
+      #region private
+
+      private sealed record PrefabText(string Where, string Text);
+
+      /// <summary>
+      ///   Literals joined with + only are one string to the compiler (the MCM hints are written that way); the template reads
+      ///   the whole from its first piece. Joined with anything else, the tagged piece is only part of what the player reads.
+      /// </summary>
+      private static bool IsFirstPiece(LiteralExpressionSyntax literal, out string whole)
+      {
+         whole = literal.Token.ValueText;
+         SyntaxNode top = literal;
+         while (top.Parent is BinaryExpressionSyntax p && p.IsKind(SyntaxKind.AddExpression)) top = p;
+         if (top == literal) return true;
+
+         var leaves = new List<ExpressionSyntax>();
+         Collect((ExpressionSyntax) top);
+         if (leaves.Any(l => l is not LiteralExpressionSyntax lit || !lit.IsKind(SyntaxKind.StringLiteralExpression))) return false;
+         if (leaves[0] != literal) return false;
+
+         whole = string.Concat(leaves.Cast<LiteralExpressionSyntax>().Select(l => l.Token.ValueText));
+
+         return true;
+
+         void Collect(ExpressionSyntax e)
+         {
+            if (e is BinaryExpressionSyntax b && b.IsKind(SyntaxKind.AddExpression)) { Collect(b.Left); Collect(b.Right); }
+            else if (e is ParenthesizedExpressionSyntax par) Collect(par.Expression);
+            else leaves.Add(e);
+         }
+      }
+
+      private static bool InScope(SourceFile file)
+         => file.Layer == Layer.Mod
+            && !file.RelativePath.StartsWith("Diagnostics/", StringComparison.Ordinal)
+            && !System.IO.Path.GetFileName(file.RelativePath).StartsWith("ModCheats", StringComparison.Ordinal);
+
+      private static bool IsDisplaySink(SyntaxNode node) => node switch {
+         InvocationExpressionSyntax i => DisplayCalls.Contains(CalledName(i.Expression) ?? ""),
+         ObjectCreationExpressionSyntax o => DisplayTypes.Contains(TypeName(o.Type)),
+         _ => false
+      };
+
+      private static string CalledName(ExpressionSyntax e) => e switch {
+         MemberAccessExpressionSyntax m => m.Name.Identifier.Text,
+         IdentifierNameSyntax id => id.Identifier.Text,
+         GenericNameSyntax g => g.Identifier.Text,
+         _ => null
+      };
+
+      private static string TypeName(TypeSyntax t) => t switch {
+         QualifiedNameSyntax q => q.Right.Identifier.Text,
+         IdentifierNameSyntax id => id.Identifier.Text,
+         GenericNameSyntax g => g.Identifier.Text,
+         _ => t.ToString()
+      };
+
+      /// <summary>
+      ///   The words in an argument list: string literals and interpolated strings, and the literals a local of the same method
+      ///   was given. Not inside a lambda (a choice window's callback logs, it does not display), not inside a ModLog call.
+      /// </summary>
+      private static IEnumerable<ExpressionSyntax> TextsIn(ArgumentListSyntax args)
+      {
+         foreach (SyntaxNode node in args.DescendantNodes(n => n is not AnonymousFunctionExpressionSyntax && !IsLogCall(n)))
+         {
+            if (node is LiteralExpressionSyntax l && l.IsKind(SyntaxKind.StringLiteralExpression) && IsRawWords(l.Token.ValueText))
+               yield return l;
+            else if (node is InterpolatedStringExpressionSyntax s && node.Parent is not InterpolationSyntax && IsRawWords(Flatten(s)))
+               yield return s;
+            else if (node is IdentifierNameSyntax id && node.Parent is ArgumentSyntax)
+               foreach (ExpressionSyntax given in LocalValues(id))
+                  yield return given;
+         }
+      }
+
+      private static IEnumerable<ExpressionSyntax> LocalValues(IdentifierNameSyntax id)
+      {
+         SyntaxNode body = id.Ancestors().FirstOrDefault(a => a is BaseMethodDeclarationSyntax or AccessorDeclarationSyntax or LocalFunctionStatementSyntax);
+         if (body == null) yield break;
+         string name = id.Identifier.Text;
+
+         var sources = new List<ExpressionSyntax>();
+         sources.AddRange(body.DescendantNodes().OfType<VariableDeclaratorSyntax>()
+                              .Where(v => v.Identifier.Text == name && v.Initializer != null).Select(v => v.Initializer!.Value));
+         sources.AddRange(body.DescendantNodes().OfType<AssignmentExpressionSyntax>()
+                              .Where(a => a.Left is IdentifierNameSyntax l && l.Identifier.Text == name).Select(a => a.Right));
+
+         foreach (ExpressionSyntax source in sources)
+         foreach (SyntaxNode node in source.DescendantNodesAndSelf(n => n is not AnonymousFunctionExpressionSyntax && !IsLogCall(n)))
+         {
+            if (node is LiteralExpressionSyntax l && l.IsKind(SyntaxKind.StringLiteralExpression) && IsRawWords(l.Token.ValueText))
+               yield return l;
+            else if (node is InterpolatedStringExpressionSyntax s && node.Parent is not InterpolationSyntax && IsRawWords(Flatten(s)))
+               yield return s;
+         }
+      }
+
+      private static bool IsLogCall(SyntaxNode n)
+         => n is InvocationExpressionSyntax i && i.Expression is MemberAccessExpressionSyntax m && m.Expression.ToString() is "ModLog" or "StoryLog";
+
+      /// <summary>Words a player reads: a letter, not opening on the tag, and not an identifier (cr_council, town, MapBar.Left).</summary>
+      internal static bool IsRawWords(string value)
+      {
+         if (value.StartsWith("{=", StringComparison.Ordinal)) return false;
+
+         return LooksLikeWords(value);
+      }
+
+      internal static bool LooksLikeWords(string value)
+      {
+         string bare = Regex.Replace(value, @"\{[^{}]*\}", "");
+         if (!bare.Any(char.IsLetter)) return false;
+         if (bare.Any(char.IsWhiteSpace)) return true;
+         if (Regex.IsMatch(value.Trim(), @"[_./\\:]") || char.IsLower(value.Trim()[0])) return false;
+
+         return true;
+      }
+
+      private static string ValueOf(ExpressionSyntax e) => e switch {
+         LiteralExpressionSyntax l => l.Token.ValueText,
+         InterpolatedStringExpressionSyntax s => Flatten(s),
+         _ => e.ToString()
+      };
+
+      private static string Flatten(InterpolatedStringExpressionSyntax s)
+         => string.Concat(s.Contents.Select(c => c is InterpolatedStringTextSyntax t ? t.TextToken.ValueText : "{" + ((InterpolationSyntax) c).Expression + "}"));
+
+      private static IEnumerable<PrefabText> PrefabTexts()
+      {
+         if (SourceTree.ModRepo == null) yield break;
+         string folder = System.IO.Path.Combine(SourceTree.ModRepo, "CalradiaRemembers", "GUI", "Prefabs");
+         if (!Directory.Exists(folder)) yield break;
+
+         foreach (string path in Directory.EnumerateFiles(folder, "*.xml", SearchOption.AllDirectories).OrderBy(p => p, StringComparer.Ordinal))
+         {
+            XDocument doc;
+            try { doc = XDocument.Load(path); }
+            catch (System.Xml.XmlException) { continue; }
+
+            string name = System.IO.Path.GetFileNameWithoutExtension(path);
+            foreach (XElement element in doc.Descendants())
+            {
+               string text = element.Attribute("Text")?.Value;
+               if (string.IsNullOrEmpty(text) || text.StartsWith("@", StringComparison.Ordinal)) continue;
+               string id = element.Attribute("Id")?.Value;
+               yield return new PrefabText($"{name}.{(id ?? element.Name.LocalName)}", text);
+            }
+         }
+      }
+
+      private static string Where(SourceFile file, SyntaxNode node)
+      {
+         string owner = node.Ancestors().OfType<BaseTypeDeclarationSyntax>().FirstOrDefault()?.Identifier.Text ?? "?";
+         string member = node.Ancestors().OfType<MemberDeclarationSyntax>().Select(MemberName).FirstOrDefault(n => n != null) ?? "?";
+
+         return owner + "." + member;
+      }
+
+      private static string MemberName(MemberDeclarationSyntax member) => member switch {
+         MethodDeclarationSyntax m => m.Identifier.Text,
+         PropertyDeclarationSyntax p => p.Identifier.Text,
+         ConstructorDeclarationSyntax c => c.Identifier.Text,
+         FieldDeclarationSyntax f => f.Declaration.Variables.FirstOrDefault()?.Identifier.Text,
+         IndexerDeclarationSyntax => "this[]",
+         _ => null
+      };
+
+      private static string Short(string text, int max = 60) => text.Length <= max ? text : text.Substring(0, max) + "...";
+
+      private static string Escape(string text)
+         => text.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\"", "&quot;").Replace("\n", "&#10;");
+
+      #endregion
+   }
+}

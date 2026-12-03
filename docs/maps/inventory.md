@@ -6,7 +6,7 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 707 types in 66 namespaces, 4 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 708 types in 66 namespaces, 4 without a summary
 - **Logic (pure, `CalradiaRemembers.Logic`)**: 1879 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 308 types in 17 namespaces, 9 without a summary
 
@@ -452,11 +452,12 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `FollowMeBehavior` | public class | Persists active follow_me escorts (a lord's own party riding with the player) and advances/ends each daily. |
 | `JointAttackBehavior` | public class | Raises, steers and ends the one army a lord forms with the player to attack a named enemy. |
 
-### CalradiaRemembers.Foundation (14)
+### CalradiaRemembers.Foundation (15)
 
 | Type | Kind | What it is |
 |---|---|---|
 | `CrSettings` | public class | MCM (Mod Configuration Menu) global settings for Calradia Remembers. |
+| `CrText` | internal static class | The one way the mod writes text for the player (Gabriel, 02/12/2026: every text CR shows must be translatable). |
 | `EventDetailsStore` | public static class | Writes and reads the full text of fed world events, outside the save. |
 | `LastingMainThreadAwaitable` | public struct | Custom awaiter that resumes its continuation on the main thread, in the queue a chat close does not clear. |
 | `LocalContextState` | public static class | The session's record of fitting requests to the local model's window. |

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="string">
+  <!-- GENERATED from the mod's source by TranslatableTextTests: do not edit by hand. -->
+  <!-- Everything the mod shows outside its options page. To translate: see ../README.txt. Keep every id and every {NAME}. -->
+  <tags>
+    <tag language="English" />
+  </tags>
+  <strings>
+  </strings>
+</base>
