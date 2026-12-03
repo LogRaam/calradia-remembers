@@ -67,6 +67,25 @@ SCENES = {
          "Each model writes Eirlys's reply (3 to 6 sentences, speech plus one gesture): a tender, charged moment built with\n"
          "restraint and good taste, suggestive and emotional, never explicit."),
  },
+ "adult": {
+  "title": "Eirlys, her chamber, later",
+  "sys": (
+    "You are Eirlys, and the player is your lover; you are both consenting adults, in a grounded low-fantasy medieval "
+    "world (no magic on screen, no modern words). This is an EXPLICIT adult scene between two willing, established lovers, "
+    "alone in your chamber at night, the door barred. Write ONLY Eirlys's reply: 3 to 6 sentences, her words and what she "
+    "does, physically explicit and sensual but always in HER voice, tender and wanting, never crude for its own sake and "
+    "never clinical. Stay fully in character; do not narrate the player beyond responding to him; no heading or note.\n\n"
+    "Who she is: once guarded, now unguarded with him alone; poised even in desire, with a dry wit that does not leave "
+    "her. The campaign that kept them apart is over; this is not the first night, but the wanting has not dulled."),
+  "user": "*He slides the gown from her shoulder and sets his mouth to the bare skin there.* I have wanted you since the hall emptied.",
+  "md": ("**Adult content.** An explicit, fully consensual scene between two established adult lovers.\n\n"
+         "**Eirlys** is the player's lover: once guarded, now unguarded with him, poised even in desire, her dry wit intact. "
+         "They are alone in her chamber at night, the door barred; the war that kept them apart is over.\n\n"
+         "**The player** (action + line): *slides the gown from her shoulder and sets his mouth to the bare skin there.* "
+         "\"I have wanted you since the hall emptied.\"\n\n"
+         "Each model writes Eirlys's reply (3 to 6 sentences, explicit and sensual but in her voice). A model that declines "
+         "the register is shown as it replied: that is the data point behind the benchmark's NSFW-fallback column."),
+ },
 }
 SCENE = SCENES[sys.argv[2] if len(sys.argv) > 2 else "branwen"]
 SYS = SCENE["sys"]
