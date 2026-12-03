@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-860 rules read 631 facts.
+860 rules read 622 facts.
 
 ## Facts read by more than one rule
 
@@ -434,7 +434,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `AuthoredPlayerFacts`: `Clan.Tier`, `Hero.IsFemale`
 - `AuthoredPlayerPolicy.WhyNot`: `Requires.Player`
 - `AuthoredQuestEngine.ConversationOpened`: `Hero.CurrentSettlement`, `Hero.HomeSettlement`
-- `AuthoredQuestEngine.Fill`: `Failure.Journal`, `OnDefeat.Journal`, `OnMap.Accept`, `OnMap.Decline`, `OnMap.Invitation`, `OnScenario.Accept`, `OnScenario.Decline`, `OnScenario.Invitation`, `Opening.Canvas`, `Scene.Title`
+- `AuthoredQuestEngine.Fill`: `Opening.Canvas`
 - `AuthoredQuestEngine.NightPassed`: `GetPosition2D.Distance`, `Objective.Place`, `Objective.Radius`, `Settlement.Find`, `Settlement.GetPosition2D`
 - `AuthoredQuestOfferPolicy.PickByWeight`: `Quest.Weight`, `q.Weight`
 - `AuthoredQuestOfferPolicy.WhyNot`: `Hero.Issue`, `ModSettings.AdultContentLevel`, `Requires.Content`

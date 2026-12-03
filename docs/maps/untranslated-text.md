@@ -19,7 +19,7 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 `AddDialogLine`, `AddGameMenu`, `AddGameMenuOption`, `AddPlayerLine`, `AddQuickInformation`, `AddWaitGameMenu`, `AppendNarration`, `AppendOocMessage`, `AppendSystemMessage`, `AppendSystemNotice`, `Notify`, `ShowAcknowledgement`, `ShowComingSoon`, `ShowResult`, `AudienceInquiry.Show`; constructors of
 `InformationMessage`, `InquiryData`, `InquiryElement`, `MultiSelectionInquiryData`, `TextInquiryData`, `TextObject`.
 
-**229 raw texts** in 8 places; **892 texts tagged** so far.
+**229 raw texts** in 8 places; **893 texts tagged** so far.
 
 ## (prefabs) (67)
 

@@ -205,6 +205,11 @@ namespace CalradiaRemembers.Logic.AuthoredQuests
       /// <summary>The ending reached, when on_defeat names one; Nothing when the tale goes on.</summary>
       public AuthoredStep Step { get; init; } = AuthoredStep.Nothing;
 
+      /// <summary>The stage the band belongs to, and the choice when it is a choice's band (null for the stage's own): the key of its translatable lines.</summary>
+      public string StageId { get; init; }
+
+      public AuthoredChoice Choice { get; init; }
+
       public static readonly AuthoredDefeatResult None = new();
    }
 
@@ -313,15 +318,18 @@ namespace CalradiaRemembers.Logic.AuthoredQuests
       ///   The journal for the current stage: its own line, then the line of each open choice that has one (Gabriel's
       ///   goal: the journal shows the ways out the author chose to name). Placeholders unfilled.
       /// </summary>
-      public static IReadOnlyList<string> JournalLines(AuthoredQuestRun run, AuthoredQuest q)
+      public static IReadOnlyList<string> JournalLines(AuthoredQuestRun run, AuthoredQuest q) => JournalEntries(run, q).Select(e => e.English).ToList();
+
+      /// <summary>The same lines with the translation id of each (TaleTextIds), for the display to look the player's language up.</summary>
+      public static IReadOnlyList<(string Id, string English)> JournalEntries(AuthoredQuestRun run, AuthoredQuest q)
       {
          AuthoredStage s = Current(run, q);
-         if (s == null) return Array.Empty<string>();
+         if (s == null) return Array.Empty<(string, string)>();
 
-         var lines = new List<string>();
-         if (!string.IsNullOrWhiteSpace(s.Journal)) lines.Add(s.Journal);
+         var lines = new List<(string Id, string English)>();
+         if (!string.IsNullOrWhiteSpace(s.Journal)) lines.Add((TaleTextIds.StageJournal(q.Id, s.Id), s.Journal));
          lines.AddRange((s.Choices ?? new List<AuthoredChoice>()).Where(c => c != null && AuthoredFlags.Hold(c.If, run.Flags) && !string.IsNullOrWhiteSpace(c.Journal))
-                                                                 .Select(c => c.Journal));
+                                                                 .Select(c => (TaleTextIds.ChoiceJournal(q.Id, s.Id, c), c.Journal)));
 
          return lines;
       }
@@ -619,7 +627,7 @@ namespace CalradiaRemembers.Logic.AuthoredQuests
             ? GoTo(run, q, s, null, onDefeat.Next, today)
             : AuthoredStep.Nothing;
 
-         return new AuthoredDefeatResult {OnDefeat = onDefeat, Tell = tell, Step = step};
+         return new AuthoredDefeatResult {OnDefeat = onDefeat, Tell = tell, Step = step, StageId = s.Id, Choice = way.Choice};
       }
 
       /// <summary>defeat_party: the bands the current stage hunts now, the stage's own (null choice) and each open choice's.</summary>

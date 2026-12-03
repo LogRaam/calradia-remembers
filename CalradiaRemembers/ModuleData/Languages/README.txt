@@ -14,6 +14,14 @@ Since 2.9.0 the two setup guides (MCM, Wizards: Connection setup, Chat setup and
 std_CalradiaRemembers_setup.xml in EN/, copied and listed the same way. Keep every {NAME} in a line as it is: the
 guide fills it in (a model, a cost, the end of a key). The field names its summary shows come from the MCM file.
 
+Since 2.9.1 the written tales (the quests in ModuleData/Quests) are translatable too, for what the player reads: a tale's
+title, its journal lines, the choices offered in a scene, the scene's own title, closing and finds, and the popup that
+offers the tale. The file is std_CalradiaRemembers_tales.xml in EN/, copied and listed the same way. An id names its tale
+and its stage, as in CR_TALE_the_drowned_bridge_Stage_the_request_Journal. Keep every {giver}, {village} and other
+{role} in a line: the game puts that character's or place's name there, so you may move it where your sentence needs it.
+If a later version rewords a tale, the id stays, and your text then describes the old wording: read the tale again.
+What the characters know and say in a tale is written for the language model, and stays English.
+
 To make a translation (example: Simplified Chinese, the game's "CNs" folder):
 
 1. Copy the EN folder and name the copy after the language, for example CNs.

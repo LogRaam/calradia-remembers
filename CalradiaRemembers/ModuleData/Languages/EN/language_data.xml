@@ -4,4 +4,5 @@
   <LanguageFile xml_path="EN/std_CalradiaRemembers_greetings.xml" />
   <LanguageFile xml_path="EN/std_CalradiaRemembers_setup.xml" />
   <LanguageFile xml_path="EN/std_CalradiaRemembers_text.xml" />
+  <LanguageFile xml_path="EN/std_CalradiaRemembers_tales.xml" />
 </LanguageData>

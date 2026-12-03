@@ -35,7 +35,7 @@ namespace CalradiaRemembers.Quests
       /// <summary>The authored quest id this entry mirrors.</summary>
       public string StoryId => _storyId;
 
-      public override TextObject Title => new($"Tale: {_title}");
+      public override TextObject Title => CrText.Of("{=CR_QUEST_TaleTitle}Tale: {TITLE}", ("TITLE", _title));
       public override bool IsRemainingTimeHidden => true;
 
       /// <summary>Issue-less quests survive a load only as "special" (see CalradiaRemembersQuest).</summary>

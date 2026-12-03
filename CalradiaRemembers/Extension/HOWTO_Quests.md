@@ -633,6 +633,22 @@ nothing with them yet:
 Planned for later versions: the giver seeking out the player, ambushes that turn a scene into a
 battle, escorts, quarrels between two lords left by a tale, and more consequence types.
 
+## Translating a tale
+
+You write a tale in English, and its file stays so. What the player reads of it can still be translated, by anyone, with
+no change to your JSON: the tale's `title`, every `journal` line (a stage's, a choice's, `reward`, each ending, `failure`
+and a defeat's), a choice's `label`, a scene's `title`, `closing` and findings' `text`, a band's `name`, and the
+`invitation`, `accept` and `decline` of a popup that offers the tale. Each line's translation id comes from your tale's
+`id` and the key of the stage, choice or ending that holds it, never from its place in the file, so inserting a stage
+moves no translation: `CR_TALE_the_drowned_bridge_Stage_the_request_Journal`, `..._Stage_before_the_lord_Choice_the_truth_Label`,
+`..._Ending_justice_Journal`, `..._Reward_Journal`, `..._Title` (a leading `cr_` of the tale id is left out; any other
+character outside letters and digits becomes `_`). To make the lines translatable, ship a file like
+`ModuleData/Languages/EN/std_CalradiaRemembers_tales.xml` (copy it for the shape) with one `<string id="..." text="..." />`
+per line of your tale, listed in a `language_data.xml` of your mod. Keep the `{giver}`, `{village}` and other `{role}`
+names in the text: the game fills them in after the lookup. If you reword a line later, its id stays the same, so a
+translation then describes the old wording. `canvas`, `facts`, `knowers`, `memory` and `consequences` are written for the
+language model, not the player, and stay English.
+
 ## 12. The tale editor
 
 `Modules/CalradiaRemembers/Docs/TaleEditor.html` writes tales without touching JSON. Open it in any

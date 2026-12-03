@@ -897,6 +897,7 @@
     <string id="CR_QUEST_ReceiveItem" text="You receive {ITEM}." />
     <string id="CR_QUEST_ReceiveItems" text="You receive {ITEM} x{COUNT}." />
     <string id="CR_QUEST_TakeItOn" text="Take it on" />
+    <string id="CR_QUEST_TaleTitle" text="Tale: {TITLE}" />
     <string id="CR_QUEST_WillYouTakeItOn" text="Will you take it on?" />
     <!-- SAVE -->
     <string id="CR_SAVE_RepairedThisSave" text="Calradia Remembers repaired this save: {COUNT} data block(s) too large for the game to load were left empty (likely CR's relation ledger or memories). Save now to keep this campaign loadable." />

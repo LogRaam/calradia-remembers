@@ -651,8 +651,8 @@ namespace CalradiaRemembers.Quests
       {
          string giver = offer.BoundNames.TryGetValue("giver", out string n) ? n : "Someone";
          InformationManager.ShowInquiry(new InquiryData(
-            q.Title,
-            CrText.T("{=CR_QUEST_AskedForHelp}{GIVER} has asked for your help: {STORY}", ("GIVER", giver), ("STORY", AuthoredQuestEngine.Fill(offer, q.Stages[0].Journal)))
+            TaleWords.Title(q),
+            CrText.T("{=CR_QUEST_AskedForHelp}{GIVER} has asked for your help: {STORY}", ("GIVER", giver), ("STORY", TaleWords.Of(offer, TaleTextIds.StageJournal(q.Id, q.Stages[0].Id), q.Stages[0].Journal)))
             + "\n\n" + CrText.T("{=CR_QUEST_WillYouTakeItOn}Will you take it on?"),
             true, true, CrText.T("{=CR_QUEST_TakeItOn}Take it on"), CrText.T("{=CR_COMMON_NotNow}Not now"),
             () => Accept(q, offer),
@@ -674,7 +674,7 @@ namespace CalradiaRemembers.Quests
          _run.GiverRegardAtStart = RegardOf(giver);
          AuthoredStep step = AuthoredQuestEngine.Accept(_run, q, today);
 
-         var journal = new AuthoredStoryQuest(q.Id, q.Title, giver, AuthoredQuestEngine.Fill(_run, q.Stages[0].Journal));
+         var journal = new AuthoredStoryQuest(q.Id, TaleWords.Title(q), giver, TaleWords.Of(_run, TaleTextIds.StageJournal(q.Id, q.Stages[0].Id), q.Stages[0].Journal));
          // The tale's place is marked on the map, as a vanilla quest marks its destination (fkasad, 06/10/2026).
          journal.Track(Settlement.Find(AuthoredQuestEngine.Bound(_run, "{village}") ?? ""));
          ModLog.Info($"[TALE] '{q.Id}' accepted; stage {_run.StageId}.");
@@ -917,9 +917,9 @@ namespace CalradiaRemembers.Quests
       {
          var today = (int) CampaignTime.Now.ToDays;
          InformationManager.ShowInquiry(new InquiryData(
-            q.Title,
-            AuthoredQuestEngine.Fill(run, q.OnMap.Invitation),
-            true, true, AuthoredQuestEngine.Fill(run, q.OnMap.Accept), AuthoredQuestEngine.Fill(run, q.OnMap.Decline),
+            TaleWords.Title(q),
+            TaleWords.Of(run, TaleTextIds.Invitation(q.Id, true), q.OnMap.Invitation),
+            true, true, TaleWords.Of(run, TaleTextIds.Accept(q.Id, true), q.OnMap.Accept), TaleWords.Of(run, TaleTextIds.Decline(q.Id, true), q.OnMap.Decline),
             () =>
             {
                Accept(q, run);
@@ -1010,7 +1010,7 @@ namespace CalradiaRemembers.Quests
          // a random offset can land in water or off the walkable map, and the native party creation then failed with an
          // AccessViolationException (cr.test authored_quest_opening, Gabriel 19/10/2026, near Mecalovea).
          Vec2 at = NavigationHelper.FindPointAroundPosition(near.GatePosition, MobileParty.NavigationType.Default, 3f).ToVec2();
-         string name = AuthoredQuestEngine.Fill(_run, spawn.Name) ?? "Brigands";
+         string name = TaleWords.Of(_run, TaleTextIds.SpawnName(q.Id, _run.StageId, way.Choice), spawn.Name) ?? "Brigands";
          MobileParty band = SpawnBand(at, near, name, spawn.Template, size);
          if (band == null)
          {
@@ -1151,7 +1151,7 @@ namespace CalradiaRemembers.Quests
          if (lost.Tell)
          {
             CarryOut(q, lost.OnDefeat.AsOutcome());
-            if (!string.IsNullOrWhiteSpace(lost.OnDefeat.Journal)) Journal(q.Id)?.Log(AuthoredQuestEngine.Fill(_run, lost.OnDefeat.Journal));
+            if (!string.IsNullOrWhiteSpace(lost.OnDefeat.Journal)) Journal(q.Id)?.Log(TaleWords.Of(_run, TaleTextIds.DefeatJournal(q.Id, lost.StageId, lost.Choice), lost.OnDefeat.Journal));
          }
 
          Apply(q, lost.Step);
@@ -1229,9 +1229,10 @@ namespace CalradiaRemembers.Quests
          _sceneWaiting = false;
          string place = _run.BoundNames.TryGetValue("village", out string v) ? v : null;
          string title = AuthoredQuestEngine.Current(_run, q)?.Objective?.Scene?.Title;
+         string sceneStage = AuthoredQuestEngine.Current(_run, q)?.Id;
          var over = false;
          ChatManager.OpenForExploration(new ExplorationSession {
-            Title = !string.IsNullOrWhiteSpace(title) ? AuthoredQuestEngine.Fill(_run, title) : place != null ? $"The wood by {place}" : q.Title,
+            Title = !string.IsNullOrWhiteSpace(title) ? TaleWords.Of(_run, TaleTextIds.SceneTitle(q.Id, sceneStage), title) : place != null ? $"The wood by {place}" : TaleWords.Title(q),
             BuildPrompt = () => AuthoredQuestPrompt.Narrator(_run, q, Surroundings(), ScenePlayer(q.PartyMayJoin)),
             Apply = markers => ApplyMarkers(q, markers, () => over = true),
             IsOver = () => over,
@@ -1249,7 +1250,7 @@ namespace CalradiaRemembers.Quests
                return path;
             },
             FoundSoFar = () => (AuthoredQuestEngine.Current(_run, q)?.Objective?.Scene?.Findings ?? new List<AuthoredFinding>())
-                               .Where(f => _run.Findings.Contains(f.Id)).Select(f => AuthoredQuestEngine.Fill(_run, f.Text)).ToList()
+                               .Where(f => _run.Findings.Contains(f.Id)).Select(f => TaleWords.Of(_run, TaleTextIds.FindingText(q.Id, sceneStage, f), f.Text)).ToList()
          });
          ModLog.Info($"[TALE] '{q.Id}': the scene opens.");
       }
@@ -1285,9 +1286,9 @@ namespace CalradiaRemembers.Quests
             // Gabriel (11/10/2026): only the conversation that IS the step under way, never one with a character the tale
             // merely concerns (an "A word with you" with a notable opened the wolf's picture).
             if (_run is {Status: AuthoredQuestStatus.Active} && _quests.TryGetValue(_run.QuestId, out AuthoredQuest q))
-               return AuthoredTaleImages.ConversationIsTheStep(_run, q, hero.StringId, LocalOf(hero)) && SceneImagePath(q) is string p ? (p, q.Title) : null;
+               return AuthoredTaleImages.ConversationIsTheStep(_run, q, hero.StringId, LocalOf(hero)) && SceneImagePath(q) is string p ? (p, TaleWords.Title(q)) : null;
             if (_offer != null && _offerHeroId == hero.StringId && _quests.TryGetValue(_offer.QuestId, out AuthoredQuest o))
-               return ImagePath(o, AuthoredTaleImages.Resolve(o.Stages.FirstOrDefault()?.Image, _offer.BoundIds)) is string first ? (first, o.Title) : null;
+               return ImagePath(o, AuthoredTaleImages.Resolve(o.Stages.FirstOrDefault()?.Image, _offer.BoundIds)) is string first ? (first, TaleWords.Title(o)) : null;
          }
          catch (Exception ex) { ModLog.Error($"[TALE] conversation image failed: {ex.GetType().Name}: {ex.Message}"); }
 
@@ -1300,7 +1301,7 @@ namespace CalradiaRemembers.Quests
          if (place == null || PromptBlockForLocalsOf(place) == null) return null;
          if (_run is {Status: AuthoredQuestStatus.Active} && _quests.TryGetValue(_run.QuestId, out AuthoredQuest q))
             return AuthoredTaleImages.ConversationIsTheStep(_run, q, "commoner_of_" + place.StringId, place.StringId) && SceneImagePath(q) is string p
-               ? (p, q.Title)
+               ? (p, TaleWords.Title(q))
                : null;
 
          return null;
@@ -1399,7 +1400,7 @@ namespace CalradiaRemembers.Quests
       /// <summary>The words of the scene's open ways out, names filled: what the chat lists under the narration.</summary>
       private IReadOnlyList<string> SceneWays(AuthoredQuest q)
          => _run is {Status: AuthoredQuestStatus.Active}
-            ? AuthoredQuestEngine.SceneChoices(_run, q).Select(c => AuthoredQuestEngine.Fill(_run, c.Label)).ToList()
+            ? AuthoredQuestEngine.SceneChoices(_run, q).Select(c => TaleWords.Of(_run, TaleTextIds.ChoiceLabel(q.Id, _run.StageId, c), c.Label)).ToList()
             : new List<string>();
 
       /// <summary>
@@ -1492,16 +1493,17 @@ namespace CalradiaRemembers.Quests
       {
          if (_run is not {Status: AuthoredQuestStatus.Active}) return;
          AuthoredScene scene = AuthoredQuestEngine.Current(_run, q)?.Objective?.Scene;
+         string sceneStage = AuthoredQuestEngine.Current(_run, q)?.Id;
          IReadOnlyList<AuthoredFinding> missed = AuthoredQuestEngine.SceneClosed(_run, q, (int) CampaignTime.Now.ToDays, out AuthoredStep step);
          if (step.Kind == AuthoredStepKind.None) return;
 
          var text = new List<string>();
-         foreach (AuthoredFinding f in missed) text.Add(AuthoredQuestEngine.Fill(_run, f.Text));
-         if (!string.IsNullOrWhiteSpace(scene?.Closing)) text.Add(AuthoredQuestEngine.Fill(_run, scene.Closing));
+         foreach (AuthoredFinding f in missed) text.Add(TaleWords.Of(_run, TaleTextIds.FindingText(q.Id, sceneStage, f), f.Text));
+         if (!string.IsNullOrWhiteSpace(scene?.Closing)) text.Add(TaleWords.Of(_run, TaleTextIds.SceneClosing(q.Id, sceneStage), scene.Closing));
          if (text.Count > 0)
          {
             string body = string.Join(Environment.NewLine + Environment.NewLine, text);
-            MainThreadDispatcher.EnqueueForCampaign(() => InformationManager.ShowInquiry(new InquiryData(q.Title, body, true, false, CrText.T("{=CR_QUEST_GoOn}Go on"), "", null, null)));
+            MainThreadDispatcher.EnqueueForCampaign(() => InformationManager.ShowInquiry(new InquiryData(TaleWords.Title(q), body, true, false, CrText.T("{=CR_QUEST_GoOn}Go on"), "", null, null)));
          }
 
          Apply(q, step);
@@ -1525,8 +1527,8 @@ namespace CalradiaRemembers.Quests
                ReleaseBands();
                PickPoolImage(q);
                MeetIfSummoned(q);
-               foreach (string line in AuthoredQuestEngine.JournalLines(_run, q)) journal?.Log(AuthoredQuestEngine.Fill(_run, line));
-               AnnounceStage(AuthoredStageNotice.Text(q.Title, AuthoredQuestEngine.Fill(_run, AuthoredQuestEngine.Current(_run, q)?.Journal)));
+               foreach ((string id, string english) in AuthoredQuestEngine.JournalEntries(_run, q)) journal?.Log(TaleWords.Of(_run, id, english));
+               AnnounceStage(AuthoredStageNotice.Text(TaleWords.Title(q), CurrentStageLine(q)));
                ModLog.Info($"[TALE] '{q.Id}': {step.FromStage} -> {step.ToStage}{taken}.");
                // tashmetu (15/10/2026): a stage's on_enter, carried out before the stage is announced to scenarios and mods,
                // so both see an elopement the stage carried out as done.
@@ -1540,7 +1542,8 @@ namespace CalradiaRemembers.Quests
                TaleRegardFlags.Mark(_run, RegardOf(Find(AuthoredQuestEngine.Bound(_run, "{giver}"))));
                AuthoredOutcome ending = AuthoredQuestEngine.Outcome(_run, q);
                List<CrTaleConsequence> endedWith = CarryOut(q, ending);
-               if (!string.IsNullOrWhiteSpace(ending?.Journal)) journal?.Log(AuthoredQuestEngine.Fill(_run, ending.Journal));
+               if (!string.IsNullOrWhiteSpace(ending?.Journal))
+                  journal?.Log(TaleWords.Of(_run, _run.EndingId == null ? TaleTextIds.RewardJournal(q.Id) : TaleTextIds.EndingJournal(q.Id, _run.EndingId), ending.Journal));
                journal?.CloseAsCompleted();
                _done.Add(q.Id);
                _playedOn[q.Id] = (int) CampaignTime.Now.ToDays;
@@ -1554,7 +1557,7 @@ namespace CalradiaRemembers.Quests
                ReleaseBands();
                TaleRegardFlags.Mark(_run, RegardOf(Find(AuthoredQuestEngine.Bound(_run, "{giver}"))));
                List<CrTaleConsequence> failedWith = CarryOut(q, q.Failure);
-               if (!string.IsNullOrWhiteSpace(q.Failure?.Journal)) journal?.Log(AuthoredQuestEngine.Fill(_run, q.Failure.Journal));
+               if (!string.IsNullOrWhiteSpace(q.Failure?.Journal)) journal?.Log(TaleWords.Of(_run, TaleTextIds.FailureJournal(q.Id), q.Failure.Journal));
                journal?.CloseAsFailed("The time to act has passed.");
                _done.Add(q.Id);
                _playedOn[q.Id] = (int) CampaignTime.Now.ToDays;
@@ -1834,9 +1837,9 @@ namespace CalradiaRemembers.Quests
          }
 
          InformationManager.ShowInquiry(new InquiryData(
-            q.Title,
-            AuthoredQuestEngine.Fill(run, q.OnScenario.Invitation),
-            true, true, AuthoredQuestEngine.Fill(run, q.OnScenario.Accept), AuthoredQuestEngine.Fill(run, q.OnScenario.Decline),
+            TaleWords.Title(q),
+            TaleWords.Of(run, TaleTextIds.Invitation(q.Id, false), q.OnScenario.Invitation),
+            true, true, TaleWords.Of(run, TaleTextIds.Accept(q.Id, false), q.OnScenario.Accept), TaleWords.Of(run, TaleTextIds.Decline(q.Id, false), q.OnScenario.Decline),
             () => Accept(q, run),
             () =>
             {
@@ -1881,7 +1884,15 @@ namespace CalradiaRemembers.Quests
          ModLog.Info($"[TALE] '{_run.QuestId}' taken up again at stage {_run.StageId}.");
          if (!_quests.TryGetValue(_run.QuestId, out AuthoredQuest q)) return;
          Journal(q.Id)?.Log("You are free to take this tale up again.");
-         AnnounceStage(AuthoredStageNotice.Text(q.Title, AuthoredQuestEngine.Fill(_run, AuthoredQuestEngine.Current(_run, q)?.Journal)));
+         AnnounceStage(AuthoredStageNotice.Text(TaleWords.Title(q), CurrentStageLine(q)));
+      }
+
+      /// <summary>The journal line of the stage under way, in the player's language, names filled (null when the stage has none).</summary>
+      private string CurrentStageLine(AuthoredQuest q)
+      {
+         AuthoredStage s = AuthoredQuestEngine.Current(_run, q);
+
+         return s == null ? null : TaleWords.Of(_run, TaleTextIds.StageJournal(q.Id, s.Id), s.Journal);
       }
 
       /// <summary>The popup's no, when the tale makes it an ending: the tale is played to that ending at once.</summary>
@@ -2317,7 +2328,7 @@ namespace CalradiaRemembers.Quests
          Apply(q, step);
          ShowStateImage(q, shown);
 
-         return AuthoredQuestEngine.Fill(_run, string.IsNullOrWhiteSpace(c.Label) ? c.Id : c.Label);
+         return string.IsNullOrWhiteSpace(c.Label) ? c.Id : TaleWords.Of(_run, TaleTextIds.ChoiceLabel(q.Id, step.FromStage, c), c.Label);
       }
 
       /// <summary>
@@ -2332,7 +2343,7 @@ namespace CalradiaRemembers.Quests
          string path = ImagePath(q, next);
          if (path == null) return;
 
-         string title = q.Title;
+         string title = TaleWords.Title(q);
          MainThreadDispatcher.Enqueue(() =>
          {
             if (ChatManager.IsOpen) ChatManager.ActiveViewModel?.ShowSceneImage(path, title);

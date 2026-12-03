@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 720 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1906 types in 63 namespaces, 14 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 721 types in 66 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1908 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 308 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -818,7 +818,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `PortraitSpikeViewModel` | public class | View model for the portrait-spike test overlay: a runtime sprite plus a status line. |
 | `RuntimePortraitFactory` | internal static class | Builds a GauntletUI Sprite from an image file on disk. |
 
-### CalradiaRemembers.Quests (16)
+### CalradiaRemembers.Quests (17)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -837,6 +837,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `QuestService` | public static class | Owns the quest lifecycle on the SDK side of the bridge: issuing a quest the LLM offered, paying out a quest the LLM acknowledged as done, and the daily checks that expire overdue quests (with a consequence) or cancel one... |
 | `TaleCompanyFightNoChiefPatch` | public static class | Play test 1 (Gabriel, 10/10/2026): "can we not have the chief at all, and when the camp is beaten, go on with the tale's next stage?" The hideout controller already has that state, WithoutBossFight (every bandit spawns a... |
 | `TaleCompanyFightSpike` | public class | The spike's menu option and battle-end report. |
+| `TaleWords` | internal static class | A written tale's words as the player reads them, in the game's language when a std_*.xml carries that tale's id (TaleTextIds) and in the tale's own English when not. |
 | `ViableQuestScanner` | internal static class | Builds the giver's grounded quest menu for the prompt. |
 
 ### CalradiaRemembers.RealmTidings (1)
@@ -1870,7 +1871,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `HistoryRelationStep` | public class | One relation move to make now. |
 | `HistoryWorldFacts` | public class | The campaign as the validation sees it. |
 
-### CalradiaRemembers.Logic.AuthoredQuests (109)
+### CalradiaRemembers.Logic.AuthoredQuests (111)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1975,12 +1976,14 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `TaleJournalFacts` | public class | One open journal entry of a tale, against the tale the game is running. |
 | `TaleJournalPolicy` | public static class | tashmetu (07/10/2026): "a finished tale stays listed twice, under Old Quests and still under Active Quests". |
 | `TaleJournalVerdict` | public enum | What becomes of a tale's journal entry. |
+| `TaleLine` | public class | One line of a tale the player reads: its translation id, its English, and the field it comes from. |
 | `TaleMarkersSeen` | public class | What a tale run has shown so far: the run, its tale, and the markers found, sprung and met. |
 | `TaleModuleFolder` | public class | Another mod's tales folder. |
 | `TaleMoment` | public class | The state of the tales at one moment. |
 | `TalePause` | public static class | A tale set aside while a scenario's tale plays, and taken up again after. |
 | `TaleRegardFlags` | public static class | The flags that say how the giver's regard moved over the tale. |
 | `TaleRoleState` | public class | What the game reads of one of the tale's people, for the ways out the world takes (war_ends, dies, weds_player). |
+| `TaleTextIds` | public static class | The ids of a tale's player-facing lines, and the list of those lines. |
 | `TaleVillageFacts` | public class | The state of one village a tale could be about. |
 | `TaleVillagePolicy` | public static class | Which village a tale may be about, and when the giver has lost it. |
 

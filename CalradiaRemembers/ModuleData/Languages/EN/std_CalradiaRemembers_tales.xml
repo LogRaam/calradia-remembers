@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="string">
+  <!-- GENERATED from ModuleData/Quests/*/*.json by TaleStringsTests: do not edit by hand. -->
+  <!-- The title, journal lines and popups of the written tales. To translate: see ../README.txt. Keep every id. -->
+  <!-- A tale reworded keeps its id: a translation then describes the old wording, so re-read it. Keep every {role}. -->
+  <tags>
+    <tag language="English" />
+  </tags>
+  <strings>
+    <string id="CR_TALE_the_drowned_bridge_Title" text="The Drowned Bridge" />
+    <string id="CR_TALE_the_drowned_bridge_Stage_the_request_Journal" text="{giver} has asked you to find out who broke the toll bridge of {village}." />
+    <string id="CR_TALE_the_drowned_bridge_Stage_ask_the_village_Journal" text="Ask the people of {village} what happened at the bridge." />
+    <string id="CR_TALE_the_drowned_bridge_Stage_the_bridge_Journal" text="Go down to what is left of the bridge of {village} and see for yourself." />
+    <string id="CR_TALE_the_drowned_bridge_Stage_the_bridge_Finding_old_cuts_Text" text="Saw marks on the broken pilings, but old ones: grey, swollen and soft with rot. Nobody cut this wood this spring; it was never replaced." />
+    <string id="CR_TALE_the_drowned_bridge_Stage_the_bridge_Finding_the_ledger_Text" text="In the toll house, the repair ledger: three springs of coin entered for new timber and pitch under the steward's mark, and not one beam bought." />
+    <string id="CR_TALE_the_drowned_bridge_Stage_the_bridge_Scene_Closing" text="Whatever the player did, they leave the river knowing the bridge was not cut this spring: it fell because no one mended it." />
+    <string id="CR_TALE_the_drowned_bridge_Stage_before_the_lord_Journal" text="You know why the bridge of {village} fell. What you tell {giver} is yours to decide." />
+    <string id="CR_TALE_the_drowned_bridge_Stage_before_the_lord_Choice_the_truth_Label" text="Tell {giver} his own steward let the bridge rot" />
+    <string id="CR_TALE_the_drowned_bridge_Stage_before_the_lord_Choice_the_truth_Journal" text="Tell {giver} the truth about his steward, the ledger in hand." />
+    <string id="CR_TALE_the_drowned_bridge_Stage_before_the_lord_Choice_blame_the_rival_Label" text="Let {giver} believe {rival}'s men cut it" />
+    <string id="CR_TALE_the_drowned_bridge_Stage_before_the_lord_Choice_blame_the_rival_Journal" text="Or tell {giver} what he wants to hear." />
+    <string id="CR_TALE_the_drowned_bridge_Stage_before_the_lord_Choice_recover_the_coin_Label" text="Go after the steward's men and the coin they carry" />
+    <string id="CR_TALE_the_drowned_bridge_Stage_before_the_lord_Choice_recover_the_coin_Journal" text="Or catch the steward's men on the road before they are gone with the coin." />
+    <string id="CR_TALE_the_drowned_bridge_Stage_before_the_lord_Choice_recover_the_coin_Spawn_Name" text="The steward's men" />
+    <string id="CR_TALE_the_drowned_bridge_Stage_before_the_lord_Choice_recover_the_coin_Spawn_Defeat_Journal" text="The steward's men beat you back and rode off with the coin." />
+    <string id="CR_TALE_the_drowned_bridge_Stage_bring_back_the_coin_Journal" text="Bring the recovered coin back to {giver}." />
+    <string id="CR_TALE_the_drowned_bridge_Reward_Journal" text="The coin is back, the steward exposed, and the bridge of {village} will be rebuilt." />
+    <string id="CR_TALE_the_drowned_bridge_Ending_justice_Journal" text="You told {giver} the truth about his steward. It was not what he wanted to hear." />
+    <string id="CR_TALE_the_drowned_bridge_Ending_a_convenient_enemy_Journal" text="You let {giver} blame {rival}. He paid you well for it." />
+    <string id="CR_TALE_the_drowned_bridge_Ending_the_steward_escapes_Journal" text="The steward's men are gone with the coin. {giver} knows the truth now, but the bridge money is lost." />
+    <string id="CR_TALE_wolf_of_the_wood_Title" text="The Wolf of the Wood" />
+    <string id="CR_TALE_wolf_of_the_wood_Stage_the_request_Journal" text="{giver} has asked you to look into the beast said to haunt the wood by {village}." />
+    <string id="CR_TALE_wolf_of_the_wood_Stage_question_the_village_Journal" text="Ask the people of {village} what they have seen." />
+    <string id="CR_TALE_wolf_of_the_wood_Stage_keep_watch_Journal" text="Keep watch at night near {village}: wait in the village or close by it, and the wood will show itself." />
+    <string id="CR_TALE_wolf_of_the_wood_Stage_the_tracks_Journal" text="Something moves in the wood by {village}." />
+    <string id="CR_TALE_wolf_of_the_wood_Stage_the_tracks_Finding_chains_Text" text="A trampled clearing with a dropped iron collar and a length of chain." />
+    <string id="CR_TALE_wolf_of_the_wood_Stage_the_tracks_Finding_pelt_Text" text="A wolf pelt rigged on a wooden frame, eyes of polished stone: the beast the shepherds saw." />
+    <string id="CR_TALE_wolf_of_the_wood_Stage_the_tracks_Finding_ruts_Text" text="Cart ruts leading out of the wood toward the road to the coast." />
+    <string id="CR_TALE_wolf_of_the_wood_Stage_the_tracks_Scene_Closing" text="Whatever the player did, they leave the wood knowing it was men, not a beast, and that the missing women are being sold." />
+    <string id="CR_TALE_wolf_of_the_wood_Stage_tell_the_lord_Journal" text="Tell {giver} what you found in the wood." />
+    <string id="CR_TALE_wolf_of_the_wood_Stage_hunt_the_slavers_Journal" text="Find the slavers near {village} and destroy them." />
+    <string id="CR_TALE_wolf_of_the_wood_Stage_hunt_the_slavers_Spawn_Name" text="Slavers of the {village} wood" />
+    <string id="CR_TALE_wolf_of_the_wood_Stage_hunt_the_slavers_Spawn_Defeat_Journal" text="The slavers threw you back. They are still in the wood near {village}, and they will not wait forever." />
+    <string id="CR_TALE_wolf_of_the_wood_Stage_return_Journal" text="Return to {giver}." />
+  </strings>
+</base>
