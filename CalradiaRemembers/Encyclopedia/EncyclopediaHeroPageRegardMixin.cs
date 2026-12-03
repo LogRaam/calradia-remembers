@@ -19,6 +19,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -407,7 +408,7 @@ namespace CalradiaRemembers.Encyclopedia
       }
 
       private static string Capitalised(string line)
-         => string.IsNullOrEmpty(line) ? line : char.ToUpperInvariant(line[0]) + line.Substring(1);
+         => string.IsNullOrEmpty(line) ? line : char.ToUpper(line[0], CultureInfo.CurrentCulture) + line.Substring(1);
 
       private void Show(List<RegardPersonRowVM> rows, string label)
       {

@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 710 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1879 types in 63 namespaces, 14 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 711 types in 66 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1880 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 308 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -650,7 +650,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `LetterBoxNavigationItemVM` | internal class | A genuine nav-bar item that opens the letter box, its badge counting the letters waiting. |
 | `MapNavigationCouncilItemPatch` | internal static class | Adds the council nav item to MapNavigationVM.NavigationItems at construction, before the bar binds. |
 
-### CalradiaRemembers.Mapping (61)
+### CalradiaRemembers.Mapping (62)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -658,6 +658,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `AffairFinding` | internal class | What a companion's inquiry brought back. |
 | `ArmyRosterReader` | public static class | The army a character marches in, for the prompt. |
 | `BattleFeatFacts` | public static class | Reads a live hero's fighting facts for CombatProwessPolicy. |
+| `BearingText` | internal static class | The Bearing row as the player reads it: the phrases StanceBearingText voices, by key, translated. |
 | `ContextualNameResolver` | public static class | Scans the player's message for hero names and produces a ready-to-inject hint block for the LLM system prompt. |
 | `CouncilSeatNoteResolver` | internal static class | Resolves one council seat's modder note from council_seat.txt and that seat's own variables. |
 | `CulturalTraditionsLoader` | public static class | Loads and caches the cultural_traditions.json file from the mod's own ModuleData folder (and, if present, ModuleData/Custom first). |
@@ -1091,7 +1092,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 ## Logic (pure, `CalradiaRemembers.Logic`)
 
-### CalradiaRemembers.Logic (541)
+### CalradiaRemembers.Logic (542)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1134,6 +1135,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `BattleRecordText` | public static class | Pure: names a battle's sides and its scale for the world's record. |
 | `BattleSideFacts` | public class | One side of a recorded battle, as the game knows it. |
 | `BattleWorthFacts` | public class | What a won battle was worth (fkasad, 01/10/2026: "fighting half a dozen looters" is no feat). |
+| `BearingPhrase` | public enum | One voiced phrase of the Bearing row, as a key: the encyclopedia translates by this key, never by the English. |
 | `BirthClanFacts` | public class | The clans around a character, by id, from which the house they were born into is read. |
 | `BirthClanPolicy` | public static class | Reads which house a character was born into. |
 | `BirthClanSource` | public enum | Where the birth house comes from. |

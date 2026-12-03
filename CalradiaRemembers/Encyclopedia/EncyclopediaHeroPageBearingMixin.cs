@@ -13,6 +13,7 @@ using Bannerlord.UIExtenderEx.ViewModels;
 using CalradiaRemembers.Behaviors;
 using CalradiaRemembers.Foundation;
 using CalradiaRemembers.Logic;
+using CalradiaRemembers.Mapping;
 using NpcMemoryService.Core.Models;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.ViewModelCollection.Encyclopedia.Pages;
@@ -99,7 +100,7 @@ namespace CalradiaRemembers.Encyclopedia
                 return;
             }
 
-            string bearing = StanceBearingText.Compose(new StanceBearingText.BearingFacts {Trust = profile.StanceTrust, Respect = profile.StanceRespect, Fear = profile.StanceFear});
+            string bearing = BearingText.Compose(new StanceBearingText.BearingFacts {Trust = profile.StanceTrust, Respect = profile.StanceRespect, Fear = profile.StanceFear});
 
             if (string.IsNullOrEmpty(bearing))
             {

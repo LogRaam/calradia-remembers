@@ -276,7 +276,14 @@
     <string id="CR_ENC_BandQuietDistrust" text="quiet distrust" />
     <string id="CR_ENC_BandUnshakableDevotion" text="unshakable devotion" />
     <string id="CR_ENC_BandWary" text="wary" />
+    <string id="CR_ENC_BearingDoesNotTrustYourWord" text="does not trust your word" />
+    <string id="CR_ENC_BearingFearsYou" text="fears you" />
     <string id="CR_ENC_BearingHeader" text="Bearing:" />
+    <string id="CR_ENC_BearingHoldsYouInContempt" text="holds you in contempt" />
+    <string id="CR_ENC_BearingIsUneasyAroundYou" text="is uneasy around you" />
+    <string id="CR_ENC_BearingIsWaryOfYou" text="is wary of you" />
+    <string id="CR_ENC_BearingRespectsYourStrength" text="respects your strength" />
+    <string id="CR_ENC_BearingTrustsYourWord" text="trusts your word" />
     <string id="CR_ENC_ClanRelation" text="Clan Relation" />
     <string id="CR_ENC_ContentmentHeader" text="Contentment:" />
     <string id="CR_ENC_ContentmentValue" text="{BAND} ({SCORE})" />

@@ -141,5 +141,48 @@ namespace CalradiaRemembers.Tests
 
             result.Should().Be("does not trust your word, respects your strength, is uneasy around you");
         }
+
+        // STAKE: the encyclopedia translates the Bearing row by these keys, never by the English. A phrase that
+        // gains no key stays English in every language, and a key that drifts from its phrase would show the wrong
+        // sentence in a translation, so each key is held to the English it stands for, across every tier.
+        [TestCase(40, BearingPhrase.TrustsYourWord, "trusts your word")]
+        [TestCase(-40, BearingPhrase.DoesNotTrustYourWord, "does not trust your word")]
+        public void GIVEN_a_strong_trust_WHEN_keyed_THEN_the_key_stands_for_the_phrase(int trust, BearingPhrase key, string english)
+        {
+            StanceBearingText.TrustKey(trust).Should().Be(key);
+            StanceBearingText.TrustPhrase(trust).Should().Be(english);
+            StanceBearingText.TrustKey(0).Should().BeNull();
+        }
+
+        // STAKE: same as the trust keys.
+        [TestCase(40, BearingPhrase.RespectsYourStrength, "respects your strength")]
+        [TestCase(-40, BearingPhrase.HoldsYouInContempt, "holds you in contempt")]
+        public void GIVEN_a_strong_respect_WHEN_keyed_THEN_the_key_stands_for_the_phrase(int respect, BearingPhrase key, string english)
+        {
+            StanceBearingText.RespectKey(respect).Should().Be(key);
+            StanceBearingText.RespectPhrase(respect).Should().Be(english);
+            StanceBearingText.RespectKey(0).Should().BeNull();
+        }
+
+        // STAKE: same as the trust keys; fear has three tiers and no opposite pole.
+        [TestCase(70, BearingPhrase.FearsYou, "fears you")]
+        [TestCase(40, BearingPhrase.IsWaryOfYou, "is wary of you")]
+        [TestCase(15, BearingPhrase.IsUneasyAroundYou, "is uneasy around you")]
+        public void GIVEN_a_fear_tier_WHEN_keyed_THEN_the_key_stands_for_the_phrase(int fear, BearingPhrase key, string english)
+        {
+            StanceBearingText.FearKey(fear).Should().Be(key);
+            StanceBearingText.FearPhrase(fear).Should().Be(english);
+            StanceBearingText.FearKey(14).Should().BeNull();
+        }
+
+        // STAKE: the keys are the phrases Compose voices, in its order, so a translated row reads like the English one.
+        [Test]
+        public void GIVEN_every_axis_stands_out_WHEN_keying_THEN_the_keys_follow_the_composed_order()
+        {
+            StanceBearingText.Keys(new StanceBearingText.BearingFacts {Trust = 40, Respect = -40, Fear = 70})
+                             .Should().Equal(BearingPhrase.TrustsYourWord, BearingPhrase.HoldsYouInContempt, BearingPhrase.FearsYou);
+            StanceBearingText.Keys(new StanceBearingText.BearingFacts()).Should().BeEmpty();
+            StanceBearingText.Keys(null).Should().BeEmpty();
+        }
     }
 }

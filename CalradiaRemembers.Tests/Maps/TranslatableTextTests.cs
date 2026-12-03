@@ -140,6 +140,21 @@ namespace CalradiaRemembers.Tests.Maps
          missing.Should().BeEmpty("these bands would show English in every language: " + string.Join(", ", missing));
       }
 
+      // STAKE (Gabriel, 02/12/2026): the encyclopedia translates the Bearing row by StanceBearingText's keys. A phrase added to
+      // the enum without a case at the edge would show English in every language.
+      [Test]
+      public void GIVEN_every_bearing_phrase_key_WHEN_the_encyclopedia_words_it_THEN_the_page_has_a_translatable_text_for_it()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         string page = File.ReadAllText(Path.Combine(SourceTree.ModRepo!, "CalradiaRemembers", "Mapping", "BearingText.cs"));
+         List<string> missing = Enum.GetNames(typeof(CalradiaRemembers.Logic.BearingPhrase))
+                                    .Where(key => !page.Contains($"case BearingPhrase.{key}: return CrText.T(\"{{=CR_ENC_Bearing"))
+                                    .ToList();
+
+         missing.Should().BeEmpty("these Bearing phrases would show English in every language: " + string.Join(", ", missing));
+      }
+
       // STAKE: the count is only as good as the shapes it sees. Each shape the generator claims to read is planted here
       // and must be found; each thing it must ignore (ids, log lines, a callback's log) must not be.
       [TestCase("void F(){ InformationManager.DisplayMessage(new InformationMessage(\"The courier is gone.\")); }", 1)]

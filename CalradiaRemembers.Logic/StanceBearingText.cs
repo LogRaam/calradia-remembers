@@ -14,6 +14,18 @@ using System.Collections.Generic;
 
 namespace CalradiaRemembers.Logic
 {
+    /// <summary>One voiced phrase of the Bearing row, as a key: the encyclopedia translates by this key, never by the English.</summary>
+    public enum BearingPhrase
+    {
+        TrustsYourWord,
+        DoesNotTrustYourWord,
+        RespectsYourStrength,
+        HoldsYouInContempt,
+        FearsYou,
+        IsWaryOfYou,
+        IsUneasyAroundYou
+    }
+
     /// <summary>Composes the numberless "Bearing:" encyclopedia line from an NPC's Trust/Respect/Fear stance axes.</summary>
     public static class StanceBearingText
     {
@@ -28,6 +40,30 @@ namespace CalradiaRemembers.Logic
 
         /// <summary>Tuning: fear at/above this reads as outright fear.</summary>
         public const int FearStrong = 70;
+
+        /// <summary>Which trust phrase is voiced, or null; the same decision as <see cref="TrustPhrase" />.</summary>
+        public static BearingPhrase? TrustKey(int trust)
+            => trust >= Strong ? BearingPhrase.TrustsYourWord : trust <= -Strong ? BearingPhrase.DoesNotTrustYourWord : (BearingPhrase?) null;
+
+        /// <summary>Which respect phrase is voiced, or null; the same decision as <see cref="RespectPhrase" />.</summary>
+        public static BearingPhrase? RespectKey(int respect)
+            => respect >= Strong ? BearingPhrase.RespectsYourStrength : respect <= -Strong ? BearingPhrase.HoldsYouInContempt : (BearingPhrase?) null;
+
+        /// <summary>Which fear phrase is voiced, or null; the same decision as <see cref="FearPhrase" />.</summary>
+        public static BearingPhrase? FearKey(int fear)
+            => fear >= FearStrong ? BearingPhrase.FearsYou : fear >= FearModerate ? BearingPhrase.IsWaryOfYou : fear >= FearMild ? BearingPhrase.IsUneasyAroundYou : (BearingPhrase?) null;
+
+        /// <summary>The phrases <see cref="Compose" /> voices, as keys, in its order (trust, respect, fear). Empty when every axis is neutral.</summary>
+        public static IReadOnlyList<BearingPhrase> Keys(BearingFacts facts)
+        {
+            var keys = new List<BearingPhrase>();
+            if (facts == null) return keys;
+
+            foreach (BearingPhrase? k in new[] {TrustKey(facts.Trust), RespectKey(facts.Respect), FearKey(facts.Fear)})
+                if (k != null) keys.Add(k.Value);
+
+            return keys;
+        }
 
         /// <summary>How far the NPC trusts the player's word, or null when neither trusting nor distrusting enough to voice.</summary>
         public static string TrustPhrase(int trust)

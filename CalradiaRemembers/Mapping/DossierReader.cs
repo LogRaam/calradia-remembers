@@ -201,7 +201,7 @@ namespace CalradiaRemembers.Mapping
       private static string BearingOf(Hero hero, NpcProfile profile)
          => profile == null || hero.IsDead
             ? ""
-            : StanceBearingText.Compose(new StanceBearingText.BearingFacts {Trust = profile.StanceTrust, Respect = profile.StanceRespect, Fear = profile.StanceFear});
+            : BearingText.Compose(new StanceBearingText.BearingFacts {Trust = profile.StanceTrust, Respect = profile.StanceRespect, Fear = profile.StanceFear});
 
       private static int DominantLiveGrudgeMagnitude(Hero hero, int today)
       {
