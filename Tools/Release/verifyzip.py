@@ -655,6 +655,19 @@ MUST = [
     ("sdk",   b"IntimateActNames"),
     ("sdk",   b"LessFondActs"),
     ("sdk",   "Gestures they are less fond of:".encode("utf-16-le")),
+    # 2.9.1
+    ("logic", b"EntryOfferTimingPolicy"),
+    ("logic", b"LiaisonSecrecyPolicy"),
+    ("logic", b"IsTheRulersOwnDecision"),
+    ("logic", b"CaptiveSceneContinuityPolicy"),
+    ("logic", b"VoicedCaptiveAggressorPolicy"),
+    ("logic", b"CaptiveSharedBeatPolicy"),
+    ("logic", b"TaleTextIds"),
+    ("mod",   b"CrText"),
+    ("mod",   b"BearingText"),
+    ("mod",   b"OutcomeFragmentText"),
+    ("mod",   b"NemesisText"),
+    ("mod",   b"TestPrivateAffairKept"),
     # 2.9.0
     ("logic", b"JointAttackPolicy"),
     ("logic", b"RegardTakenLedger"),
@@ -1183,6 +1196,10 @@ for path, needle in [("CalradiaRemembers/ModuleData/Quests/wolf_of_the_wood/wolf
                      ("CalradiaRemembers/GUI/Brushes/CalradiaRemembersChatText.xml", "CR.MemoryRow"),
                      ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat.xml", "Brush=\"CR.MemoryRow\""),
                      ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat_Manuscript.xml", "Brush=\"CR.MemoryRow\""),
+                     # 2.9.1
+                     ("CalradiaRemembers/ModuleData/Languages/EN/std_CalradiaRemembers_text.xml", "CR_ACTION_"),
+                     ("CalradiaRemembers/ModuleData/Languages/EN/std_CalradiaRemembers_tales.xml", "CR_TALE_"),
+                     ("CalradiaRemembers/ModuleData/Languages/EN/language_data.xml", "std_CalradiaRemembers_tales.xml"),
                      # 2.9.0
                      ("CalradiaRemembers/ModuleData/races.json", '"races"'),
                      ("CalradiaRemembers/ModuleData/Languages/EN/std_CalradiaRemembers_greetings.xml", "CR_GREET_"),

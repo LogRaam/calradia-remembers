@@ -1,0 +1,30 @@
+Version 2.9.1
+
+Everything the mod shows can now be translated, every setting has its guide, and a run of fixes from your reports.
+
+New
+
+- Everything the mod shows on screen can now be translated: notices, popups, the encyclopedia pages, letters, the chat and council windows, Balance of Power, the Chronicle, action results and the titles and journal lines of the written tales. Translators find the English templates in ModuleData/Languages/EN (std_CalradiaRemembers_text.xml, std_CalradiaRemembers_tales.xml, beside the menu, setup and greetings files) and the steps in ModuleData/Languages/README.txt. A translation can ship as its own small mod. What the characters say follows your Reply Language as before. (Thank you, AdaletNamluda55, and to the modder preparing the Turkish translation.)
+- Prompt Profile, Chat Temperature and Presence Penalty now have their guides too: every setting of the menu is explained in a setup guide. The guides accept numbers with decimals.
+
+Fixed
+
+- When a character refuses a second gift of coin, the first gift still stands: they no longer say the coin stayed with them, and the memories of everyone present keep the gift. (Thank you, tashmetu.)
+- An audience offered as you enter a settlement now waits until the map has settled, so it no longer freezes the game behind a loading screen or a scene. (Thank you, Juddon.)
+- An affair nobody saw stays a secret: only the two people involved know it, and a jealous party still has to hear of it. An affair others saw travels as news as before. (Thank you, Kamen.)
+- As a ruler, your vassals no longer write to tell you about a war you declared or a peace you made. (Thank you, Kamen.)
+- A people named in races.json is named that way everywhere: among the bystanders, in the council and in group conversations ("an elf woman"). (Thank you, CatWithFourEyes.)
+- The Providers guide asks only about the providers you use.
+
+Changed
+
+- Adult content (Hardcore, off by default): captive scenes with several captors were reworked, and a captive scene no longer starts over when a second captor steps in. The "Voiced captive aggressors" switch (Content, off by default) lets another member of the band speak in his own voice. With these off, the game plays as before.
+
+Developer tools
+
+- New cr.test all checks: entry_offer_waits, private_affair_kept. Updated: coin_matches_words, realm_tidings, race_appearance, setup_wizard.
+
+Notes
+
+- The new translation work has been checked by tests across the whole mod, and in game for the chat, the council, Balance of Power and the encyclopedia. The rewritten action results shown in the chat have not yet been checked in a long game: if a line looks wrong or a name is missing, please tell us on Discord.
+- Saves from 2.9.0 and older load as they are, and your MCM choices are kept.
