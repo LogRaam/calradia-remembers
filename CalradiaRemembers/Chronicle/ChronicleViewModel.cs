@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using CalradiaRemembers.Foundation;
 using CalradiaRemembers.Logic;
 using CalradiaRemembers.WorldEvents;
 using TaleWorlds.CampaignSystem;
@@ -75,6 +76,9 @@ namespace CalradiaRemembers.Chronicle
 
       [DataSourceProperty]
       public string CloseButtonText => "Close";
+
+      [DataSourceProperty]
+      public string RewriteAllLabel => CrText.T("{=CR_CHRONICLE_RewriteAll}Rewrite all");
 
       [DataSourceProperty]
       public string EmptyText

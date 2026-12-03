@@ -16,32 +16,10 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 `AddDialogLine`, `AddGameMenu`, `AddGameMenuOption`, `AddPlayerLine`, `AddQuickInformation`, `AddWaitGameMenu`, `AppendNarration`, `AppendOocMessage`, `AppendSystemMessage`, `AppendSystemNotice`, `Notify`, `ShowAcknowledgement`, `ShowComingSoon`, `ShowResult`, `AudienceInquiry.Show`; constructors of
 `InformationMessage`, `InquiryData`, `InquiryElement`, `MultiSelectionInquiryData`, `TextInquiryData`, `TextObject`.
 
-**227 raw texts** in 7 places; **385 texts tagged** so far.
+**204 raw texts** in 7 places; **407 texts tagged** so far.
 
-## (prefabs) (90)
+## (prefabs) (67)
 
-- `CalradiaRemembersBalanceOfPower.TextWidget`: ARMIES
-- `CalradiaRemembersBalanceOfPower.TextWidget`: Best War Record
-- `CalradiaRemembersBalanceOfPower.TextWidget`: CASTLES
-- `CalradiaRemembersBalanceOfPower.TextWidget`: CLANS
-- `CalradiaRemembersBalanceOfPower.TextWidget`: DENARS
-- `CalradiaRemembersBalanceOfPower.TextWidget`: Diplomacy
-- `CalradiaRemembersBalanceOfPower.TextWidget`: Economy
-- `CalradiaRemembersBalanceOfPower.TextWidget`: INFLUENCE
-- `CalradiaRemembersBalanceOfPower.TextWidget`: LEADER
-- `CalradiaRemembersBalanceOfPower.TextWidget`: Largest Territory
-- `CalradiaRemembersBalanceOfPower.TextWidget`: Military
-- `CalradiaRemembersBalanceOfPower.TextWidget`: Most Influential Leader
-- `CalradiaRemembersBalanceOfPower.TextWidget`: Most Powerful Army
-- `CalradiaRemembersBalanceOfPower.TextWidget`: Political
-- `CalradiaRemembersBalanceOfPower.TextWidget`: PowerIndex
-- `CalradiaRemembersBalanceOfPower.TextWidget`: Strongest Economy
-- `CalradiaRemembersBalanceOfPower.TextWidget`: TOWNS
-- `CalradiaRemembersBalanceOfPower.TextWidget`: TROOPS
-- `CalradiaRemembersBalanceOfPower.TextWidget`: Territory
-- `CalradiaRemembersBalanceOfPower.TextWidget`: VASSALS
-- `CalradiaRemembersBalanceOfPower.TextWidget`: VILLAGES
-- `CalradiaRemembersBalanceOfPower.TextWidget`: War Performance
 - `CalradiaRemembersChat.KillRollFailure`: FAILURE
 - `CalradiaRemembersChat.KillRollSuccess`: SUCCESS
 - `CalradiaRemembersChat.MemoryPictureMark`: (picture)
@@ -98,7 +76,6 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 - `CalradiaRemembersChat_Manuscript.TextWidget`: Try something else
 - `CalradiaRemembersChat_Manuscript.TextWidget`: What you have learned
 - `CalradiaRemembersChat_Manuscript.TextWidget`: scroll down to read more...
-- `CalradiaRemembersChronicle.TextWidget`: Rewrite all
 - `CalradiaRemembersCouncil.TextWidget`: Appearance
 - `CalradiaRemembersCouncil.TextWidget`: Background
 - `CalradiaRemembersCouncil.TextWidget`: Character

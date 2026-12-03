@@ -210,7 +210,7 @@
               <Children>
                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
                             HorizontalAlignment="Center" VerticalAlignment="Center"
-                            Brush="Popup.Button.Text" Brush.FontSize="16" Text="Rewrite all" />
+                            Brush="Popup.Button.Text" Brush.FontSize="16" Text="@RewriteAllLabel" />
               </Children>
             </ButtonWidget>
           </Children>

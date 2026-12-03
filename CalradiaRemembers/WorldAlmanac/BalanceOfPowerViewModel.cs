@@ -73,6 +73,21 @@ namespace CalradiaRemembers.WorldAlmanac
       }
 
       [DataSourceProperty]
+      public string BestWarRecordLabel => CrText.T("{=CR_ALMANAC_BestWarRecord}Best War Record");
+
+      [DataSourceProperty]
+      public string LargestTerritoryLabel => CrText.T("{=CR_ALMANAC_LargestTerritory}Largest Territory");
+
+      [DataSourceProperty]
+      public string MostInfluentialLeaderLabel => CrText.T("{=CR_ALMANAC_MostInfluentialLeader}Most Influential Leader");
+
+      [DataSourceProperty]
+      public string MostPowerfulArmyLabel => CrText.T("{=CR_ALMANAC_MostPowerfulArmy}Most Powerful Army");
+
+      [DataSourceProperty]
+      public string StrongestEconomyLabel => CrText.T("{=CR_ALMANAC_StrongestEconomy}Strongest Economy");
+
+      [DataSourceProperty]
       public string AdvisorCustomPortraitPath { get; private set; } = "";
 
       [DataSourceProperty]
@@ -320,6 +335,58 @@ namespace CalradiaRemembers.WorldAlmanac
       // A player-dropped custom portrait wins over the 3D render (the chat's recipe). PortraitBox* is the slot the
       // image is fitted into; keep it in sync with the prefab's portrait widget size.
       private const float PortraitBoxWidth = 265f;
+
+      // Static labels the card prefab binds (a Gauntlet prefab literal is never translated).
+      [DataSourceProperty]
+      public string ArmiesLabel => CrText.T("{=CR_ALMANAC_StripArmies}ARMIES");
+
+      [DataSourceProperty]
+      public string CastlesLabel => CrText.T("{=CR_ALMANAC_StripCastles}CASTLES");
+
+      [DataSourceProperty]
+      public string ClansLabel => CrText.T("{=CR_ALMANAC_StripClans}CLANS");
+
+      [DataSourceProperty]
+      public string DenarsLabel => CrText.T("{=CR_ALMANAC_StripDenars}DENARS");
+
+      [DataSourceProperty]
+      public string DiplomacyLabel => CrText.T("{=CR_ALMANAC_Diplomacy}Diplomacy");
+
+      [DataSourceProperty]
+      public string EconomyLabel => CrText.T("{=CR_ALMANAC_Economy}Economy");
+
+      [DataSourceProperty]
+      public string InfluenceLabel => CrText.T("{=CR_ALMANAC_StripInfluence}INFLUENCE");
+
+      [DataSourceProperty]
+      public string LeaderLabel => CrText.T("{=CR_ALMANAC_StripLeader}LEADER");
+
+      [DataSourceProperty]
+      public string MilitaryLabel => CrText.T("{=CR_ALMANAC_Military}Military");
+
+      [DataSourceProperty]
+      public string PoliticalLabel => CrText.T("{=CR_ALMANAC_Political}Political");
+
+      [DataSourceProperty]
+      public string PowerIndexLabel => CrText.T("{=CR_ALMANAC_PowerIndex}Power Index");
+
+      [DataSourceProperty]
+      public string TerritoryLabel => CrText.T("{=CR_ALMANAC_Territory}Territory");
+
+      [DataSourceProperty]
+      public string TownsLabel => CrText.T("{=CR_ALMANAC_StripTowns}TOWNS");
+
+      [DataSourceProperty]
+      public string TroopsLabel => CrText.T("{=CR_ALMANAC_StripTroops}TROOPS");
+
+      [DataSourceProperty]
+      public string VassalsLabel => CrText.T("{=CR_ALMANAC_StripVassals}VASSALS");
+
+      [DataSourceProperty]
+      public string VillagesLabel => CrText.T("{=CR_ALMANAC_StripVillages}VILLAGES");
+
+      [DataSourceProperty]
+      public string WarPerformanceLabel => CrText.T("{=CR_ALMANAC_WarPerformance}War Performance");
 
       public PowerCardViewModel(KingdomPowerScore s, KingdomPowerFacts f)
       {

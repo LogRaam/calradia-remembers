@@ -38,10 +38,31 @@
     <string id="CR_ACTION_TeachSkill" text="{NAME} teaches you {SKILL}. (+{XP} XP)" />
     <!-- ALMANAC -->
     <string id="CR_ALMANAC_AvailableSoon" text="Available Soon." />
+    <string id="CR_ALMANAC_BestWarRecord" text="Best War Record" />
     <string id="CR_ALMANAC_DetailedView" text="Detailed View" />
     <string id="CR_ALMANAC_Diplomacy" text="Diplomacy" />
+    <string id="CR_ALMANAC_Economy" text="Economy" />
     <string id="CR_ALMANAC_History" text="History" />
+    <string id="CR_ALMANAC_LargestTerritory" text="Largest Territory" />
+    <string id="CR_ALMANAC_Military" text="Military" />
+    <string id="CR_ALMANAC_MostInfluentialLeader" text="Most Influential Leader" />
+    <string id="CR_ALMANAC_MostPowerfulArmy" text="Most Powerful Army" />
+    <string id="CR_ALMANAC_Political" text="Political" />
+    <string id="CR_ALMANAC_PowerIndex" text="Power Index" />
     <string id="CR_ALMANAC_RumorsEvents" text="Rumors &amp; Events" />
+    <string id="CR_ALMANAC_StripArmies" text="ARMIES" />
+    <string id="CR_ALMANAC_StripCastles" text="CASTLES" />
+    <string id="CR_ALMANAC_StripClans" text="CLANS" />
+    <string id="CR_ALMANAC_StripDenars" text="DENARS" />
+    <string id="CR_ALMANAC_StripInfluence" text="INFLUENCE" />
+    <string id="CR_ALMANAC_StripLeader" text="LEADER" />
+    <string id="CR_ALMANAC_StripTowns" text="TOWNS" />
+    <string id="CR_ALMANAC_StripTroops" text="TROOPS" />
+    <string id="CR_ALMANAC_StripVassals" text="VASSALS" />
+    <string id="CR_ALMANAC_StripVillages" text="VILLAGES" />
+    <string id="CR_ALMANAC_StrongestEconomy" text="Strongest Economy" />
+    <string id="CR_ALMANAC_Territory" text="Territory" />
+    <string id="CR_ALMANAC_WarPerformance" text="War Performance" />
     <!-- APIKEY -->
     <string id="CR_APIKEY_BothModelsResponded" text="{PREFIX}. Roleplay model '{MODEL}' responded. NSFW model '{NSFW}' responded. You're ready to play." />
     <string id="CR_APIKEY_ConnectionError" text="Connection error" />
@@ -161,6 +182,8 @@
     <string id="CR_CAPTIVE_HasSentForYou" text="{CAPTOR} has sent for you." />
     <string id="CR_CAPTIVE_Summons" text="{CAPTOR} summons you" />
     <string id="CR_CAPTIVE_YourCaptor" text="your captor" />
+    <!-- CHRONICLE -->
+    <string id="CR_CHRONICLE_RewriteAll" text="Rewrite all" />
     <!-- COMMON -->
     <string id="CR_COMMON_Accept" text="Accept" />
     <string id="CR_COMMON_Cancel" text="Cancel" />
