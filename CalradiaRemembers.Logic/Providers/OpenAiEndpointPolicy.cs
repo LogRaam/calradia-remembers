@@ -1,4 +1,11 @@
 // Code written by Gabriel Mailhot, 17/08/2026.
+// 03/12/2026: WithApiPath (LICH.ab, LM Studio at http://127.0.0.1:1234 with no /v1: every call refused in 57 ms).
+
+#region
+
+using System;
+
+#endregion
 
 namespace CalradiaRemembers.Logic.Providers
 {
@@ -18,9 +25,28 @@ namespace CalradiaRemembers.Logic.Providers
         /// </summary>
         public static string Resolve(string sharedEndpoint, string roleOverride)
         {
-            if (!string.IsNullOrWhiteSpace(roleOverride)) return roleOverride.Trim();
+            if (!string.IsNullOrWhiteSpace(roleOverride)) return WithApiPath(roleOverride);
 
-            return sharedEndpoint?.Trim() ?? string.Empty;
+            return WithApiPath(sharedEndpoint);
+        }
+
+        /// <summary>
+        ///   The address with <c>/v1</c> added when it has no path at all (<c>http://127.0.0.1:1234</c>). Every
+        ///   OpenAI-compatible server (LM Studio, Ollama, llama.cpp, vLLM) answers under <c>/v1</c>, and the client
+        ///   adds only <c>/chat/completions</c>: a bare host and port can never be right, and LM Studio answers it with
+        ///   HTTP 200 and an error body, so the player saw "no message content" (LICH.ab, Discord 03/12/2026). An
+        ///   address with any path of its own is kept as written (a proxy may serve another one). Trimmed; blank stays
+        ///   empty; text that is not an http(s) address is returned trimmed, untouched.
+        /// </summary>
+        public static string WithApiPath(string endpoint)
+        {
+            string trimmed = endpoint?.Trim() ?? string.Empty;
+            if (trimmed.Length == 0) return trimmed;
+            if (!Uri.TryCreate(trimmed, UriKind.Absolute, out Uri uri)) return trimmed;
+            if (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps) return trimmed;
+            if (uri.AbsolutePath != "/" || uri.Query.Length > 0 || uri.Fragment.Length > 0) return trimmed;
+
+            return trimmed.TrimEnd('/') + "/v1";
         }
     }
 }

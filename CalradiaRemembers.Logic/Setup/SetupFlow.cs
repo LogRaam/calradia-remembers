@@ -544,7 +544,7 @@ namespace CalradiaRemembers.Logic.Setup
                if (a.Length > 0) d[SetupField.NanoGptKey] = a;
                return;
             case LocalUrlStep:
-               d[SetupField.LocalUrl] = a;
+               d[SetupField.LocalUrl] = OpenAiEndpointPolicy.WithApiPath(a);
                return;
             case LocalKeyStep:
                if (a.Length > 0) d[SetupField.LocalKey] = a;
@@ -621,7 +621,7 @@ namespace CalradiaRemembers.Logic.Setup
 
                return;
             case "url":
-               d[SetupFields.Url(role)] = a;
+               d[SetupFields.Url(role)] = OpenAiEndpointPolicy.WithApiPath(a);
                return;
             case "key":
                if (a.Length > 0) d[SetupFields.Key(role)] = a;

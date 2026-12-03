@@ -50,5 +50,30 @@ namespace CalradiaRemembers.Tests
         {
             OpenAiEndpointPolicy.Resolve(null, null).Should().BeEmpty();
         }
+
+        // LICH.ab (Discord 03/12/2026): LM Studio set as http://127.0.0.1:1234, no /v1. The client adds only
+        // /chat/completions, LM Studio answered HTTP 200 with an error body in 57 ms, and every chat failed.
+        [TestCase("http://127.0.0.1:1234", "http://127.0.0.1:1234/v1")]
+        [TestCase("http://localhost:1234/", "http://localhost:1234/v1")]
+        [TestCase("  http://localhost:11434  ", "http://localhost:11434/v1")]
+        [TestCase("https://my-server.example", "https://my-server.example/v1")]
+        public void GIVEN_an_address_with_no_path_WHEN_resolving_THEN_v1_is_added(string written, string expected)
+        {
+            OpenAiEndpointPolicy.Resolve(written, null).Should().Be(expected);
+            OpenAiEndpointPolicy.Resolve("http://pc1:1234/v1", written).Should().Be(expected);
+        }
+
+        // An address with a path of its own is the player's (a proxy, a gateway): never touched.
+        [TestCase("http://localhost:1234/v1")]
+        [TestCase("http://localhost:1234/v1/")]
+        [TestCase("http://gateway:8080/openai/v1")]
+        [TestCase("http://localhost:1234/api")]
+        [TestCase("http://localhost:1234/?key=x")]
+        [TestCase("localhost:1234")]
+        [TestCase("not a url")]
+        public void GIVEN_an_address_with_a_path_or_not_an_http_address_WHEN_resolving_THEN_it_is_kept(string written)
+        {
+            OpenAiEndpointPolicy.WithApiPath(written).Should().Be(written);
+        }
     }
 }

@@ -16,6 +16,7 @@ Fixed
 - A people named in races.json is named that way everywhere: among the bystanders, in the council and in group conversations ("an elf woman"). (Thank you, CatWithFourEyes.)
 - The Providers guide asks only about the providers you use.
 - When a local server (LM Studio and others) refuses a request, the chat now shows the server's own reason, such as a context too small, instead of "Response contained no message content". The failure message also names the logging setting by its real name, Enable File Logging. (Thank you, LICH.ab.)
+- A local server address written without /v1 (for example http://127.0.0.1:1234) now gets it added, instead of every chat failing. (Thank you, LICH.ab.)
 - A sweetheart or a spouse now waits half a year before writing that your silence weighs on them, instead of five days: letters in Calradia travel slowly. (Thank you, tashmetu, and the player who told him.)
 
 Changed
