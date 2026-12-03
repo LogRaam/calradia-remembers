@@ -59,6 +59,36 @@ namespace CalradiaRemembers.Tests.Maps
          problems.Should().BeEmpty(string.Join("\n", problems));
       }
 
+      // STAKE: a {NAME} the English holds but the call never passes vanishes from the line in every language, English
+      // included (the game fills an unknown variable with nothing; batch F saw a tale's {role} disappear), and a name passed
+      // but never written is a piece the author meant to show. About 1,480 texts were tagged in a few days: this is the
+      // check that each one still shows its names, numbers and places.
+      [Test]
+      public void GIVEN_every_tagged_text_WHEN_its_variables_are_compared_with_what_the_call_passes_THEN_none_is_missing_or_left_over()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         List<string> problems = TranslatableTextMap.VariableMismatches(SourceTree.Production).Select(v => $"{v.Where}: {v.Problem}").ToList();
+
+         problems.Should().BeEmpty(string.Join("\n", problems));
+      }
+
+      // STAKE: the variable check reads only what it was built to read; a planted mismatch of each kind must be named, and a
+      // matching call, or one passing its variables another way, must not.
+      [TestCase("CrText.T(\"{=CR_NOTE_A}{NAME} joins {PLACE}.\", (\"NAME\", n))", 1)]
+      [TestCase("CrText.T(\"{=CR_NOTE_B}{NAME} joins.\", (\"NAME\", n), (\"PLACE\", p))", 1)]
+      [TestCase("CrText.T(\"{=CR_NOTE_C}{name} joins.\", (\"NAME\", n))", 0)]
+      [TestCase("CrText.T(\"{=CR_NOTE_D}{NAME} joins.\", vars)", 0)]
+      [TestCase("CrText.T(\"{=CR_NOTE_E}Nobody joins.\")", 0)]
+      [TestCase("0; var vars = new (string, object)[] {(\"NAME\", n), (\"CAPTOR\", c)}; var s2 = CrText.T(\"{=CR_NOTE_F}{NAME} joins.\", vars)", 0)]
+      [TestCase("0; var vars = new (string, object)[] {(\"NAME\", n)}; var s2 = CrText.T(\"{=CR_NOTE_G}{NAME} joins {PLACE}.\", vars)", 1)]
+      public void GIVEN_a_planted_call_WHEN_its_variables_are_checked_THEN_only_a_mismatch_is_named(string call, int expected)
+      {
+         var file = new SourceFile(Layer.Mod, "Planted/Planted.cs", "namespace Planted { class P { void F(){ var s = " + call + "; } } }");
+
+         TranslatableTextMap.VariableMismatches(new[] {file}).Should().HaveCount(expected);
+      }
+
       // STAKE: the project writes no em dash, and a template line holding one would be copied into every translation.
       [Test]
       public void GIVEN_every_tagged_text_WHEN_read_THEN_none_holds_an_em_dash()

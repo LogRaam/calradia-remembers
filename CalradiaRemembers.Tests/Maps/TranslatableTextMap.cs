@@ -107,6 +107,108 @@ namespace CalradiaRemembers.Tests.Maps
          return found;
       }
 
+      /// <summary>
+      ///   Every CrText.T / CrText.Of call whose text is a literal (or a constant of the same type) and whose variables are all
+      ///   written in place as ("NAME", value): the {NAMES} the English holds against the names the call passes, compared
+      ///   without case as the game does. A name written and never passed vanishes from the line in every language; a name
+      ///   passed and never written is a piece the author meant to show. Calls passing their variables any other way are not read.
+      /// </summary>
+      public static List<Violation> VariableMismatches(IReadOnlyList<SourceFile> files)
+      {
+         var found = new List<Violation>();
+         foreach (SourceFile file in files.Where(f => f.Layer != Layer.Sdk))
+         foreach (InvocationExpressionSyntax call in file.Root.DescendantNodes().OfType<InvocationExpressionSyntax>())
+         {
+            if (!IsCrTextCall(call) || call.ArgumentList.Arguments.Count == 0) continue;
+            string tagged = TextOf(call.ArgumentList.Arguments[0].Expression, call);
+            if (tagged == null) continue;
+            Match m = TagPattern.Match(tagged);
+            if (!m.Success) continue;
+
+            var passed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            bool readable = true;
+            // A shared array of variables (one per edge method, handed to several sentences) may carry names a given
+            // sentence does not use: only a name the sentence needs and the array lacks is a fault then.
+            bool shared = false;
+            List<ArgumentSyntax> rest = call.ArgumentList.Arguments.Skip(1).ToList();
+            if (rest.Count == 1 && rest[0].Expression is IdentifierNameSyntax array && SharedVariables(array) is { } names)
+            {
+               passed.UnionWith(names);
+               shared = true;
+            }
+            else
+               foreach (ArgumentSyntax arg in rest)
+               {
+                  if (arg.Expression is TupleExpressionSyntax t && t.Arguments.Count == 2
+                      && t.Arguments[0].Expression is LiteralExpressionSyntax name && name.IsKind(SyntaxKind.StringLiteralExpression))
+                     passed.Add(name.Token.ValueText);
+                  else readable = false;
+               }
+            if (!readable) continue;
+
+            var written = new HashSet<string>(Regex.Matches(m.Groups[2].Value, @"\{([A-Za-z_][A-Za-z0-9_]*)\}").Cast<Match>().Select(x => x.Groups[1].Value),
+                                              StringComparer.OrdinalIgnoreCase);
+            List<string> missing = written.Where(w => !passed.Contains(w)).OrderBy(w => w, StringComparer.Ordinal).ToList();
+            List<string> unused = shared ? new List<string>() : passed.Where(p => !written.Contains(p)).OrderBy(p => p, StringComparer.Ordinal).ToList();
+            if (missing.Count == 0 && unused.Count == 0) continue;
+
+            found.Add(new Violation(Where(file, call), $"{m.Groups[1].Value}: "
+                                                      + (missing.Count > 0 ? $"written but never passed {string.Join(", ", missing)}" : "")
+                                                      + (missing.Count > 0 && unused.Count > 0 ? "; " : "")
+                                                      + (unused.Count > 0 ? $"passed but never written {string.Join(", ", unused)}" : "")));
+         }
+
+         return found;
+      }
+
+      /// <summary>The names of a local array of ("NAME", value) tuples declared in the same method, or null when it is anything else.</summary>
+      private static HashSet<string> SharedVariables(IdentifierNameSyntax id)
+      {
+         SyntaxNode body = id.Ancestors().FirstOrDefault(a => a is BaseMethodDeclarationSyntax or AccessorDeclarationSyntax or LocalFunctionStatementSyntax);
+         VariableDeclaratorSyntax local = body?.DescendantNodes().OfType<VariableDeclaratorSyntax>().FirstOrDefault(v => v.Identifier.Text == id.Identifier.Text);
+         ExpressionSyntax value = local?.Initializer?.Value;
+         InitializerExpressionSyntax items = value switch {
+            ArrayCreationExpressionSyntax a => a.Initializer,
+            ImplicitArrayCreationExpressionSyntax i => i.Initializer,
+            InitializerExpressionSyntax direct => direct,
+            _ => null
+         };
+         if (items == null) return null;
+
+         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+         foreach (ExpressionSyntax item in items.Expressions)
+         {
+            if (item is TupleExpressionSyntax t && t.Arguments.Count == 2
+                && t.Arguments[0].Expression is LiteralExpressionSyntax name && name.IsKind(SyntaxKind.StringLiteralExpression))
+               names.Add(name.Token.ValueText);
+            else return null;
+         }
+
+         return names;
+      }
+
+      /// <summary>The text of a literal, an all-literal + chain, or a constant field of the same type; null otherwise.</summary>
+      private static string TextOf(ExpressionSyntax e, SyntaxNode site)
+      {
+         if (e is LiteralExpressionSyntax l && l.IsKind(SyntaxKind.StringLiteralExpression))
+            return IsFirstPiece(l, out string whole) ? whole : null;
+         if (e is BinaryExpressionSyntax b && b.IsKind(SyntaxKind.AddExpression))
+         {
+            LiteralExpressionSyntax first = b.DescendantNodes().OfType<LiteralExpressionSyntax>().FirstOrDefault();
+            return first != null && IsFirstPiece(first, out string whole) ? whole : null;
+         }
+         if (e is IdentifierNameSyntax id)
+         {
+            VariableDeclaratorSyntax field = site.Ancestors().OfType<TypeDeclarationSyntax>().FirstOrDefault()?
+                                                 .Members.OfType<FieldDeclarationSyntax>()
+                                                 .Where(f => f.Modifiers.Any(SyntaxKind.ConstKeyword) || f.Modifiers.Any(SyntaxKind.ReadOnlyKeyword))
+                                                 .SelectMany(f => f.Declaration.Variables).FirstOrDefault(v => v.Identifier.Text == id.Identifier.Text);
+            return field?.Initializer == null ? null : TextOf(field.Initializer.Value, site);
+         }
+
+         return null;
+      }
+
       /// <summary>The English template: one string per id, grouped by surface, sorted by id.</summary>
       public static string GenerateTemplate(IReadOnlyList<SourceFile> files)
       {
