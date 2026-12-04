@@ -1347,7 +1347,6 @@
     <string id="CR_OUTCOME_TurnsAgainst" text="{NAME} turns against {TARGET}. ({DELTA})" />
     <string id="CR_OUTCOME_WarmsToward" text="{NAME} warms toward {TARGET}. ({DELTA})" />
     <string id="CR_OUTCOME_WasHandedOverButCould" text="({GIVE} was handed over, but {RECEIVE} could not be delivered to you. Any gold for the exchange is returned.)" />
-    <string id="CR_OUTCOME_WasNotPursuingYou" text="({NAME} was not pursuing you.)" />
     <string id="CR_OUTCOME_WhatThereWasIsOver" text="(What there was between you and {WHO} is over.)" />
     <string id="CR_OUTCOME_WhatToldYouOf" text="What {INFORMANT} told you of {TOWN}: {REPORT}." />
     <string id="CR_OUTCOME_WhichRealmIsThePeace" text="(Which realm is the peace to be brokered with? {NAME}'s war has no named enemy here.)" />

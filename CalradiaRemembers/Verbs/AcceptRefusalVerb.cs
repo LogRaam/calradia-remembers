@@ -5,7 +5,11 @@
 // never been said, and only the debug command could start the season she keeps back. Only a FIRM refusal counts (Gabriel,
 // 04/12/2026): a teasing "not tonight", a hesitation or a change of subject is no refusal, and counting it would end the
 // pursuit by mistake. The verb is taught only while she pursues the player in this very conversation, and refused at
-// execution otherwise, so the reader of the turn cannot end a pursuit that is not there.
+// execution otherwise, so the reader of the turn cannot end a pursuit that is not there. Its catalogue line, like every
+// verb's, reaches the interpreter on every turn (the catalogue is global by design), so a stray reading with the feature
+// off is refused SILENTLY: a line in the chat would tell the player of a feature they never turned on.
+// The memory is filed as Other, not Flirt: a Flirt counts as romantic progress (attraction, jealousy), and being turned
+// away must not push her toward the player.
 
 #region
 
@@ -63,16 +67,15 @@ namespace CalradiaRemembers.Verbs
 
             if (!IsEligible(ctx))
             {
-               ModLog.Info($"[TEMPTATION] accept_refusal refused: {npc.Name} does not pursue the player in this conversation.");
+               ModLog.Info($"[TEMPTATION] accept_refusal ignored: {npc.Name} does not pursue the player in this conversation.");
 
-               return ActionOutcome.Refused($"({npc.Name} was not pursuing you.)")
-                  .Showing(CrText.Of("{=CR_OUTCOME_WasNotPursuingYou}({NAME} was not pursuing you.)", ("NAME", npc.Name)));
+               return null;
             }
 
             RefusalAccepted?.Invoke(npc.StringId);
 
             var today = (int) CampaignTime.Now.ToDays;
-            ctx.Profile?.Events.Add(new NotableEvent(today, NotableEventType.Flirt, TemptationArcPolicy.RefusalMemoryLine(Hero.MainHero?.Name?.ToString())));
+            ctx.Profile?.Events.Add(new NotableEvent(today, NotableEventType.Other, TemptationArcPolicy.RefusalMemoryLine(Hero.MainHero?.Name?.ToString())));
             ModLog.Info($"[TEMPTATION] {npc.Name} accepts the player's plain refusal and lets go.");
 
             return new ActionOutcome($"{npc.Name} takes your refusal and lets you be.", true)
