@@ -360,6 +360,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("party_release", Severity.Light, "Mechanical: the STARVING LORD bug (Fakade). Freeze a real lord party exactly as the old stand-down did (SetMoveModeHold, which is an ORDER to stand still, not a release), prove it looks stranded, then prove BOTH halves of the fix: releasing hands it back to its own AI (RethinkAtNextHourlyTick), and the on-load rescue frees a party already stranded by an earlier version", TestPartyRelease),
          new SelfTest("retainer_spike", Severity.Heavy, "FEASIBILITY SPIKE: take a real OTHER-CLAN, partyless lord/lady into MobileParty.MainParty via AddHeroToPartyAction, assert (a) they are in the main member roster and (b) their Hero.Clan is UNCHANGED (still their own, NOT the player clan) with occupation still Lord; drive one RunDailyObservation (this behavior's daily handler) and assert they SURVIVED it at peace (reports honestly - this drives only the mod's own daily seam, not vanilla's full party-spawn tick); assert the pure RetainerLeavePolicy forces a leave on war; then release and assert they left the roster and are partyless again. Restores all borrowed state; skips MANUAL when no partyless other-clan lord exists (a party-leading lord's own party would be disbanded, which is not cleanly reversible in a live campaign)", TestRetainerSpike),
          new SelfTest("ride_with_me", Severity.Heavy, "the PLAYER-FACING ride_with_me / part_ways path through the REAL bridge (not the raw mechanism the retainer_spike test drives): (e) while RetainerBehavior.Enabled is OFF the verb REFUSES and takes no one; (a) enabled, an idle at-peace other-clan lord ends up in MainParty.MemberRoster with Hero.Clan UNCHANGED (not the player clan); (b) a party-LEADING lord is REFUSED (that is follow_me's job) with their own party intact, proving the two verbs are mutually exclusive on the leads-a-party fact; (c) part_ways removes them (out of the roster, partyless, untracked); (d) the pure RetainerLeavePolicy forces a leave on war; (f) Lordfadooboo/Maifailun (Nexus, 01-03/11/2026): taken again, a liege leading an army (forced through RetainerBehavior.TestCalledToMuster, since a real army cannot be raised and undone) releases them on the daily pass. Restores regard + the feature switch + any paused war (GABRIEL'S RULE, 13/10/2026: made peace via the real MakePeaceAction when no candidate was already at peace with everyone, re-declared after) in a finally; skips MANUAL only when no partyless other-clan lord exists at all to borrow", TestRideWithMe),
+         new SelfTest("temptation", Severity.Light, "Temptation (an NPC who wants the MARRIED player, Gabriel 03/12/2026): on a met, unmarried, compatible adult who is not honourable, inject a genuine attraction, switch the feature on and drive the REAL conversation-start path with a test session; assert she pursues with a goal and a tactic, that the decision is handed only to that session, that turning the switch off silences her at once, that a second candidate waits while she pursues, and that a refusal ends the pursuit. Restores the attraction, the switch and the arc. Skips when the player is unmarried, adult content is off, or no candidate exists", TestTemptation),
          new SelfTest("stolen_love", Severity.Light, "Stolen Love pillar (non-destructive): on a real third-party-married NPC, assert the seducibility pipeline runs on live facts (SeductionFactsMapper -> SeductionEligibilityPolicy) without throwing and yields a bounded verdict; drive the estrangement state machine via the debug seam (seed -> None in the opening grace -> declare -> ReadyToDivorce) and assert NO divorce has fired (HasConcludedFor false); assert the jilted-spouse grudge magnitude for the real couple sits within [Min,Max]. Clears the seeded estrangement in a finally so NO marriage is ever touched. Skips when no third-party-married NPC exists", TestStolenLove),
          new SelfTest("reasoning_scrub", Severity.Light, "Mechanical: the inline <think> leak (tthheerroocckk, nemotron on High reasoning). The save/load itself is STUBBED: corrupted memories are written straight into the store as an old save would carry them (a trace before real prose, a memory that is ONLY a truncated trace, a corrupted background paragraph) -> the REAL session-launch scrub runs -> assert the prose is recovered, the all-trace memory becomes the honest 'faded' line (never invented content), the background returns to null, and a second pass is a no-op. Removes its seeds afterwards", TestReasoningScrub),
          new SelfTest("duel_consequence", Severity.Light, "Mechanical: the DUEL consequence glue (DuelOutcomeApplier), which no unit test can reach (it writes to the live campaign). Seed a courted lady's AttractionToPlayer to 0, then drive the REAL applier for a CourtshipRivalry duel: WIN raises her attraction by exactly CourtshipDuelPolicy.AdmirationOnWin, a following REFUSAL drops it by CowardiceOnRefuse (proving the forfeit path and that refusing costs MORE than losing), each duel records a world-event so she can learn of it, and a win lifts the player's renown. Restores her attraction afterwards", TestDuelConsequence),
@@ -28817,6 +28818,80 @@ namespace CalradiaRemembers.Diagnostics
       ///   what they could say to your face, and they are not counted as neglected. This pins that on the live map,
       ///   and pins that the letter system's own façade genuinely delegates to the same authority.
       /// </summary>
+      /// <summary>
+      ///   Temptation increment 3: the engine side of the pursuit, on the live world. The pure rules are pinned by
+      ///   TemptationIntentPolicyTests and TemptationArcPolicyTests; this pins that the game feeds them (the register the
+      ///   prompt uses, the traits, the arc) and hands the result to exactly one conversation, under the live switches.
+      /// </summary>
+      private static string TestTemptation(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("temptation");
+
+         var b = Temptation.TemptationBehavior.Instance;
+         if (t.Abort(b == null, "temptation behavior not active")) return t.Line();
+         Hero player = Hero.MainHero;
+         if (t.Abort(player?.Spouse == null || player.Spouse.IsDead, "the player is not married (a marriage is not injected: too destructive)")) return t.Line();
+         if (t.Abort(ModSettings.AdultContentLevel == AdultContentLevel.Off, "adult content is off: the romantic register is Platonic, so nobody may pursue")) return t.Line();
+         if (t.Abort(CrSettings.Instance == null, "no MCM settings instance")) return t.Line();
+
+         List<Hero> candidates = Hero.AllAliveHeroes.Where(h => h != null && h != player && h != player.Spouse && h.Spouse == null
+               && Mapping.ActionGate.Allows(h, ActionKind.Temptation) && h.GetTraitLevel(DefaultTraits.Honor) < TemptationIntentPolicy.HonourRestraintLevel)
+            .Where(h =>
+            {
+               NpcProfile p = behavior.Store.Get(h.StringId);
+               return p?.Romantic != null && p.Romantic.IsCompatibleWith(player.IsFemale)
+                      && p.Romantic.Status is not (RomanticStatus.SecretLover or RomanticStatus.Committed or RomanticStatus.Estranged or RomanticStatus.Broken);
+            })
+            .Take(2).ToList();
+         if (t.Abort(candidates.Count == 0, "no met, unmarried, compatible, not-honourable adult to exercise")) return t.Line();
+
+         Hero npc = candidates[0];
+         NpcProfile profile = behavior.Store.Get(npc.StringId);
+         int attractionBefore = profile.Romantic.AttractionToPlayer;
+         bool switchBefore = CrSettings.Instance.EnableTemptation;
+         string arcBefore = JsonConvert.SerializeObject(b.Arc);
+         const string session = "cr-selftest-temptation";
+
+         try
+         {
+            b.Clear();
+            CrSettings.Instance.EnableTemptation = true;
+            profile.Romantic.AttractionToPlayer = TemptationIntentPolicy.DesireAttractionFloor + 30;
+
+            b.OnConversationStarted(npc.StringId, session);
+            TemptationIntent intent = b.ForConversation(npc, session);
+            t.Note($"{npc.Name}: {(intent == null ? "no intent" : intent.Goal + " by " + intent.Tactic)}");
+            t.Expect("sheGenuinelyWantingHimPursues", intent?.Pursues == true, true);
+            t.Expect("sheHasAGoal", intent != null && intent.Goal != TemptationGoal.None, true);
+            t.Expect("sheIsTheArcsPursuer", b.Arc.PursuerId, npc.StringId);
+            t.Expect("anotherConversationHearsNothing", b.ForConversation(npc, "another-session") == null, true);
+
+            CrSettings.Instance.EnableTemptation = false;
+            t.Expect("theSwitchOffSilencesHerAtOnce", b.ForConversation(npc, session) == null, true);
+            CrSettings.Instance.EnableTemptation = true;
+
+            if (candidates.Count > 1)
+            {
+               var second = b.Judge(candidates[1]);
+               t.Expect("aSecondWaitsWhileOnePursues", second.Facts?.AnotherTemptationActive ?? true, true);
+            }
+
+            b.RecordRefusal(npc.StringId);
+            t.Expect("aRefusalEndsThePursuit", string.IsNullOrEmpty(b.Arc.PursuerId), true);
+            t.Expect("aRefusalIsRememberedForTheSeason", b.Judge(npc).Facts?.RefusalCooldownActive == true, true);
+         }
+         finally
+         {
+            profile.Romantic.AttractionToPlayer = attractionBefore;
+            CrSettings.Instance.EnableTemptation = switchBefore;
+            b.RestoreArc(arcBefore);
+         }
+
+         t.Expect("attractionRestored", profile.Romantic.AttractionToPlayer, attractionBefore);
+
+         return t.Line();
+      }
+
       private static string TestStolenLove(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("stolen_love");

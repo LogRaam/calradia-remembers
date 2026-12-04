@@ -193,6 +193,7 @@ namespace CalradiaRemembers.Foundation
       ///   a married NPC; on turns the personality-gated seduction path on (see <see cref="Logic.SeductionEligibilityPolicy" />).
       /// </summary>
       public static bool EnableStolenLove => CrSettings.Instance?.EnableStolenLove ?? false;
+      public static bool EnableTemptation => CrSettings.Instance?.EnableTemptation ?? false;
 
       /// <summary>Vassal war duty (Maifailun, Gabriel, 15/10/2026): off by default; gates what the ruler does, not the ledger.</summary>
       public static bool EnableWarDuty => CrSettings.Instance?.EnableWarDuty ?? false;

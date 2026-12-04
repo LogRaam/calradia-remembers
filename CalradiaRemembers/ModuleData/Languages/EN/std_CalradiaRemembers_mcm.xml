@@ -122,6 +122,8 @@
     <string id="CR_MCM_Group_Relationships" text="Relationships" />
     <string id="CR_MCM_EnableStolenLove" text="Enable Stolen Love" />
     <string id="CR_MCM_EnableStolenLove_Hint" text="Off (default): a married character resists an affair as before. On: seducing a MARRIED character is a gated, personality-true path (an honourable or content one holds firm however high your standing). Explicit content follows Adult Content Level." />
+    <string id="CR_MCM_EnableTemptation" text="Enable Temptation" />
+    <string id="CR_MCM_EnableTemptation_Hint" text="Off (default): nobody pursues you. On: while you are married, a character who genuinely desires you may set out to win you, as a consort or a hidden lover, by her own temperament. You can refuse her. Needs Adult Content on." />
     <string id="CR_MCM_AllowKillingCharacters" text="Allow killing characters" />
     <string id="CR_MCM_AllowKillingCharacters_Hint" text="Off (default): you may rob or beat someone in conversation, never kill. On: a killing attempt is possible, never a formality (it turns on how you compare and whether they are alone). The world answers: a crime, lost standing, kin who remember." />
     <string id="CR_MCM_EnableArrests" text="Arrests and outlaws" />

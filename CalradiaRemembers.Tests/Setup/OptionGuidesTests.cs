@@ -28,7 +28,9 @@ namespace CalradiaRemembers.Tests.Setup
       // setting is still listed, so the list cannot hide a gap it no longer has.
       // PromptProfile: a Dropdown<string> filled at run time from the profile files, which the guides cannot list yet.
       // VoicedCaptiveAggressors: ships with the voiced captive aggressor increment (Gabriel, 30/11/2026); its setup guide is a later step.
-      private static readonly HashSet<string> NotYetGuided = new() {"VoicedCaptiveAggressors"};
+      // EnableTemptation: ships with Temptation increment 3 (Gabriel, 03/12/2026), not yet playable end to end (the refusal is
+      // not detected); its setup guide comes with the increment that completes it.
+      private static readonly HashSet<string> NotYetGuided = new() {"VoicedCaptiveAggressors", "EnableTemptation"};
 
       private sealed class MenuSetting
       {

@@ -55,6 +55,8 @@ namespace CalradiaRemembers
    /// </summary>
    public class NpcMemoryServiceSubmodule : MBSubModuleBase
    {
+      private static bool _temptationConversationsWired;
+
       private const string ModName = "NPC Memory Service";
       private const string ModuleId = "CalradiaRemembers";
 
@@ -170,6 +172,16 @@ namespace CalradiaRemembers
          // Jealousy (Sprint 24): a romantic act can provoke a third party with a real stake.
          // Knowledge-gated, probabilistic, delayed; reactions are a grudge + optional threat letter.
          campaignStarter.AddBehavior(new JealousyBehavior());
+         campaignStarter.AddBehavior(new Temptation.TemptationBehavior());
+         // Temptation (Gabriel 03/12/2026): the encounter context reads her decision through a desk, and the conversation
+         // events reach the behaviour with plain ids, so neither Mapping nor the root namespace is named by Temptation.
+         Mapping.EncounterContextBuilder.TemptationFor = (h, session) => Temptation.TemptationBehavior.Instance?.ForConversation(h, session);
+         if (!_temptationConversationsWired)
+         {
+            _temptationConversationsWired = true; // static events outlive a campaign: subscribe once
+            CrConversation.Started += info => Temptation.TemptationBehavior.Instance?.OnConversationStarted(info?.NpcId, info?.SessionId);
+            CrConversation.Ended += log => Temptation.TemptationBehavior.Instance?.OnConversationEnded(log?.SessionId);
+         }
          // Open relationship (Inc 3a): the symmetry of the jealousy suppression. A partner who holds reciprocal
          // open terms with the player autonomously takes a lover of her OWN over time, the likelier the more the
          // player neglects her (reusing the jealousy loop's neglect measure). Silent this increment: it only

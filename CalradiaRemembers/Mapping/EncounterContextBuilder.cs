@@ -778,6 +778,10 @@ namespace CalradiaRemembers.Mapping
             OwnAimPlayerPart = OwnAim(hero)?.PlayerPart,
             OwnAimApproach = OwnAim(hero)?.Approach,
             OwnAimMayRaise = OwnAim(hero)?.MayRaise ?? false,
+            // Temptation (Gabriel 03/12/2026): what she wants of the MARRIED player and how she goes about it, decided once
+            // when this conversation opened (TemptationBehavior); None when she does not pursue, or the switches are off.
+            TemptationGoal = Temptation(hero)?.Goal ?? TemptationGoal.None,
+            TemptationTactic = Temptation(hero)?.Tactic ?? TemptationTactic.None,
             WarDutyTerms = WarDutyTerms(hero),
             // Resolved HERE, on the game's own thread, rather than inside the prompt builder: the chat call runs
             // the builder inside a Task.Run, and a third-party {{variable}} provider that reads Hero.MainHero or
@@ -2207,6 +2211,22 @@ namespace CalradiaRemembers.Mapping
       {
          try { return GameState.WarLevyDesk.TermsFor?.Invoke(hero); }
          catch { return null; }
+      }
+
+      /// <summary>
+      ///   What the NPC wants of the married player in this conversation (hero, session id), set by the submodule to
+      ///   TemptationBehavior.ForConversation: a desk, so this namespace never names Temptation (the cycle ratchet, 03/12/2026).
+      /// </summary>
+      internal static Func<Hero, string, Logic.Romance.TemptationIntent> TemptationFor;
+
+      private static Logic.Romance.TemptationIntent Temptation(Hero hero)
+      {
+         try { return TemptationFor?.Invoke(hero, CrConversation.CurrentSessionId); }
+         catch (Exception ex)
+         {
+            ModLog.Error($"[TEMPTATION] context read failed: {ex.GetType().Name}: {ex.Message}");
+            return null;
+         }
       }
 
       private static Aims.AimForContext OwnAim(Hero hero)

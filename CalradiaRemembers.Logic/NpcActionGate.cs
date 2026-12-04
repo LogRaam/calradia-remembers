@@ -104,7 +104,13 @@ namespace CalradiaRemembers.Logic
       CaptorScene,
 
       /// <summary>A house head launching a plot of his own against a house grown too strong, the player's among them (30/10/2026).</summary>
-      Plot
+      Plot,
+
+      /// <summary>
+      ///   An NPC who wants the MARRIED player setting out to win them (Temptation pillar, Gabriel 03/12/2026): she shapes
+      ///   her talk toward it and may write or seek an audience for it. Never a child, a prisoner or someone out of the world.
+      /// </summary>
+      Temptation
    }
 
    /// <summary>Why an action did not happen.</summary>

@@ -138,7 +138,15 @@ seduce a married NPC; this is the reverse: an NPC with a goal toward a player wh
    the policy); standing desire, openings all through the talk, a plain refusal holds for the conversation, never a
    fact invented about the spouse; gender-neutral toward the player and spouse; absent when adult content is Off.
    17 SDK tests. No host fills the fields yet (increment 3).
-3. The arc behaviour, its save key, and the CrAims seeding for letters and audiences.
+3. The arc behaviour, its save key, and the CrAims seeding for letters and audiences. PART BUILT 03/12/2026: `TemptationBehavior`
+   (mod, namespace Temptation) decides once per conversation (CrConversation.Started, wired by the submodule), keeps the arc
+   under save key `cr_temptation_arc` (one pursuer, refusals by day), hands the encounter context her goal and tactic through
+   the desk `EncounterContextBuilder.TemptationFor`; `TemptationArcPolicy` (one at a time, a refusal holds a season, a pursuit
+   ends on its own after a year: the backstop until refusals are detected); MCM "Enable Temptation" (off); gate kind
+   `ActionKind.Temptation`; `cr.temptation [status|why|refuse|clear]`; cr.test temptation. STILL TO DO in 3: (3b) the CrAims
+   seeding (Letter + Audience only, source `CalradiaRemembers.Temptation`, never displacing a lord's own aim, retracted
+   whenever she stops pursuing), (3c) DETECTING the player's refusal in play (no signal exists: no event type, no verb).
+   Not play-verified.
 4. The outcomes: consort, hidden lover, asked to choose (divorce then marriage).
 5. The spouse's branch: revenge on the rival, or her aim asking the player to be rid of her.
 6. A debug command and a `cr.test all` self-test.

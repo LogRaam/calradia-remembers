@@ -81,6 +81,13 @@ namespace CalradiaRemembers.Tests.Maps
          // that could go did: Letters reaches it through ILetterPleaDesk, and it no longer touches MissionBoard in the root.
          "CalradiaRemembers.HelpPleas",
 
+         // NEW on 03/12/2026, by Claude, TO CONFIRM by Gabriel: Temptation (an NPC who wants the married player). The same
+         // shape as HelpPleas: a campaign behavior that asks the one initiative gate (Mapping.ActionGate, a house rule) and the
+         // player's stature (Mapping.StatureReader), and the console and the submodule call it; Mapping reaches the root
+         // through CrConversation. The two edges that could go did: the encounter context reads her decision through a desk
+         // (EncounterContextBuilder.TemptationFor), and the conversation events reach her with plain ids from the submodule.
+         "CalradiaRemembers.Temptation",
+
          // INVISIBLE UNTIL 19/10/2026, NOT NEW. The map did not resolve a BARE name to an enclosing namespace: inside
          // CalradiaRemembers.Travel, `ModLog` is CalradiaRemembers' own, with no using and no qualifier. Found while
          // splitting Logic (Logic.Nemesis read as "uses: nothing"). Every name below calls the mod root's foundations

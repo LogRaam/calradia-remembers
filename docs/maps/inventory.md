@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 723 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1919 types in 63 namespaces, 14 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 725 types in 67 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1921 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 310 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -133,7 +133,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `MemoryWriteWatchBehavior` | internal class | Looks at the memories at session start and every hour, for CrNpcMemory.MemoryWritten. |
 | `MissionBoard` | public static class | The public, one-way inbound API for missions: a third-party mod Registers a mission, then Completes it when its own deed is truly done (or Abandons it). |
 | `MissionBoardResult` | public enum | The outcome of registering or signalling a mission through MissionBoard. |
-| `ModCheats` | public static class, partial over 74 files | Exposes diagnostic commands to the Bannerlord cheat console. |
+| `ModCheats` | public static class, partial over 75 files | Exposes diagnostic commands to the Bannerlord cheat console. |
 | `NpcMemoryServiceSubmodule` | public class | Entry point for the NPC Memory Service mod. |
 | `ProseInterpretTestRunner` | internal static class | The runner behind cr.prose_interpret_test. |
 | `RomanceBondWatchBehavior` | internal class | Reads the bonds with the player at session start and every hour, for CrRomance.StatusChanged. |
@@ -938,6 +938,13 @@ this long is where the overall picture is hardest to hold, whatever else is true
 |---|---|---|
 | `StyleCatalog` | public static class | Reads the editable style files shipped in (and added to) ModuleData/Styles. |
 | `StyleService` | public static class | Holds the active narrative style and serves its rules to the prompt, re-reading only when it must. |
+
+### CalradiaRemembers.Temptation (2)
+
+| Type | Kind | What it is |
+|---|---|---|
+| `TemptationArcState` | internal class | The arc as saved: who pursues the player now, since when, and when each NPC was last refused or let go. |
+| `TemptationBehavior` | public class | Keeps the Temptation arc and decides, once per conversation, what an NPC wants of the married player. |
 
 ### CalradiaRemembers.Tournaments (4)
 
@@ -2962,7 +2969,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `RescueGratitudePolicy` | public static class | Decides how strongly an NPC reacts to being rescued (or to a loved one being rescued) by the player. |
 | `RescueTie` | public enum | How the freed prisoner relates to the player, deciding the shape of their gratitude. |
 
-### CalradiaRemembers.Logic.Romance (62)
+### CalradiaRemembers.Logic.Romance (64)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -3024,6 +3031,8 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SecretReaction` | public class | What the reader does about it. |
 | `SecretReactionPolicy` | public static class | From the model's one-word reading to a severity, and from a severity to a reaction. |
 | `SecretSeverity` | public enum | How an intercepted letter touches the lord who read it. |
+| `TemptationArcFacts` | public class | The arc's state as it stands for one NPC, read from the save by the host. |
+| `TemptationArcPolicy` | public static class | The arc rules: one pursuer at a time, the cooldown after a refusal, and the end of a pursuit gone stale. |
 | `TemptationBlock` | public enum | Why she does not pursue: the first gate that stopped her. |
 | `TemptationFacts` | public class | Everything needed to judge whether an NPC pursues the married player. |
 | `TemptationIntent` | public class | The intent: whether she pursues, toward what, how, and what stopped her when she does not. |

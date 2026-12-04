@@ -323,6 +323,13 @@ namespace CalradiaRemembers.Foundation
       [SettingPropertyGroup("{=CR_MCM_Group_Relationships}Relationships", GroupOrder = 9)]
       public bool EnableStolenLove { get; set; } = false;
 
+      // Temptation pillar (Gabriel 03/12/2026): the mirror of Stolen Love, an NPC who wants the MARRIED player. Off by
+      // default, like Stolen Love; it also stays silent while adult content is off (the romantic register is Platonic).
+      [SettingPropertyBool("{=CR_MCM_EnableTemptation}Enable Temptation", RequireRestart = false, Order = 12,
+         HintText = "{=CR_MCM_EnableTemptation_Hint}Off (default): nobody pursues you. On: while you are married, a character who genuinely desires you may set out to win you, as a consort or a hidden lover, by her own temperament. You can refuse her. Needs Adult Content on.")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Relationships}Relationships", GroupOrder = 9)]
+      public bool EnableTemptation { get; set; } = false;
+
       [SettingPropertyBool("{=CR_MCM_AllowKillingCharacters}Allow killing characters", RequireRestart = false, Order = 2,
          HintText = "{=CR_MCM_AllowKillingCharacters_Hint}Off (default): you may rob or beat someone in conversation, never kill. On: a killing attempt is " +
                     "possible, never a formality (it turns on how you compare and whether they are alone). The " +

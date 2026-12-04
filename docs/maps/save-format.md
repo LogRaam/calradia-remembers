@@ -7,7 +7,7 @@ no longer matches the code; see `docs/maps/README.md`.
 player's data silently gone on their next load, and nothing fails when it happens. A key that disappears from
 this file is refused by the suite, regeneration included, until it is declared on purpose.
 
-## Keys (130)
+## Keys (131)
 
 | Key | Written by | Declared as |
 |---|---|---|
@@ -139,6 +139,7 @@ this file is refused by the suite, regeneration included, until it is declared o
 | `cr_relation_baselines_gz_pieces` | `RelationLedgerBehavior` | constant `SaveKeyGz` passed to `Write`, which reaches SyncData with `_pieces` appended (fact) |
 | `cr_rescue_probe` | `SaveRescueProbe` | constant `ProbeKey` passed to SyncData (fact) |
 | `cr_standing_aims` | `AimsBehavior` | constant `SaveKey` passed to SyncData (fact) |
+| `cr_temptation_arc` | `TemptationBehavior` | constant `SaveKey` passed to SyncData (fact) |
 | `cr_war_duty` | `WarDutyBehavior` | constant `SaveKey` passed to SyncData (fact) |
 | `cr_world_initiative` | `WorldInitiativeBehavior` | constant `SaveKey` passed to SyncData (fact) |
 
