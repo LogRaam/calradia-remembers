@@ -419,11 +419,11 @@ namespace CalradiaRemembers.HelpPleas
                break;
             case HelpFeeling.Betrayed:
                quest.Status = QuestStatus.Expired;
-               QuestJournalBridge.CloseAsFailed(quest, giver, $"You did not come to {plea.PlaceName}.");
+               QuestJournalBridge.CloseAsFailed(quest, giver, CrText.T("{=CR_PLEA_JournalDidNotCome}You did not come to {PLACE}.", ("PLACE", plea.PlaceName)));
                break;
             default:
                quest.Status = QuestStatus.Cancelled;
-               QuestJournalBridge.CloseAsCancelled(quest, giver, $"The siege of {plea.PlaceName} is over.");
+               QuestJournalBridge.CloseAsCancelled(quest, giver, CrText.T("{=CR_PLEA_JournalSiegeOver}The siege of {PLACE} is over.", ("PLACE", plea.PlaceName)));
                break;
          }
 

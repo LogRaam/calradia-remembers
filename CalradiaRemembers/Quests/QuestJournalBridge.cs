@@ -132,8 +132,8 @@ namespace CalradiaRemembers.Quests
 
             ModLog.Info($"[QUEST-JOURNAL] Closing mirror '{q.StringId}' at session launch: {detail}.");
             q.CloseAsCancelled(decision == MirrorReconcileDecision.CloseGiverGone
-               ? "The one who set you this task is gone."
-               : "This task has already been resolved.");
+               ? CrText.T("{=CR_QUEST_JournalGiverGone}The one who set you this task is gone.")
+               : CrText.T("{=CR_QUEST_JournalAlreadyResolved}This task has already been resolved."));
             closed++;
          }
 

@@ -23,7 +23,7 @@ formatter handed straight to a display call (or through a local), with its own t
 (`Refused`, `RefusedUnknownVerb`, `new ActionOutcome`) with no `.Showing(...)` after it: the outcome's Message stays English for the model's
 transcript note and the story archive, and the chat shows the copy `Showing` sets.
 
-**145 raw texts** in 17 places; **1526 texts tagged** so far.
+**61 raw texts** in 15 places; **1580 texts tagged** so far.
 
 ## (prefabs) (1)
 
@@ -32,85 +32,6 @@ transcript note and the story archive, and the chat shows the copy `Showing` set
 ## CalradiaRemembers (1)
 
 - `MissionBoard.Abandon`: This task is no longer needed.
-
-## CalradiaRemembers.Chat (76)
-
-- `CouncilLift.Finalize`: A pledge from the council could not be settled: something went wrong.
-- `CouncilLift.Settle`: {actorName}'s pledge ({entry.Detail}) could not be carried out: no record of them was found.
-- `CouncilLift.Settle`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.Settle`: {actorName}'s pledge ({entry.Detail}) was not carried out: the table cannot yet act on this kind of decision.
-- `CouncilLift.SettleAppointGovernor`: {actorName} declines the council's offer to govern {verdict.Fief.Name}.
-- `CouncilLift.SettleAppointGovernor`: {actorName} now governs {verdict.Fief.Name}.
-- `CouncilLift.SettleAppointGovernor`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleArrangeMarriage`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleArrangeMarriage`: {verdict.A.Name} of the player's clan weds {verdict.B.Name} of {actorName}'s house, sealing the alliance. {priceLine}
-- `CouncilLift.SettleAssignPartyRole`: {actorName} now serves as your {verdict.Role}.
-- `CouncilLift.SettleAssignPartyRole`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleDeclareWar`: War on {target.Name}
-- `CouncilLift.SettleDeclareWar`: Your council declares war on {target.Name}.
-- `CouncilLift.SettleDeclareWar`: {label} could not be carried out: {reason}
-- `CouncilLift.SettleDispatchMission`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleDispatchMission`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {verdict.Message}
-- `CouncilLift.SettleExpelFromClan`: {actorName} is cast out of your clan.
-- `CouncilLift.SettleExpelFromClan`: {actorName} is stripped of the governorship of {verdict.GovernedFief} and cast out of your clan.
-- `CouncilLift.SettleExpelFromClan`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleGiveGold`: {actorName} pledges gold to you: {payable} denars, all they could spare (less than the {proposed} promised).
-- `CouncilLift.SettleGiveGold`: {actorName} pledges {payable} denars to you.
-- `CouncilLift.SettleGiveGold`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleGiveHostage`: {actorName} gives you their kin {hostage.Name} as a hostage of good faith, for {HostagePolicy.TermDays} days.
-- `CouncilLift.SettleGiveHostage`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {failReason}
-- `CouncilLift.SettleGiveHostage`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleGiveInfluence`: {actorName} lends their clan's influence to yours (+{amount}).
-- `CouncilLift.SettleGiveInfluence`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleGiveItem`: {actorName} gives you their {itemName}.
-- `CouncilLift.SettleGiveItem`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleGiveTroops`: You reinforce {actorName} with {moved.Total} troops.
-- `CouncilLift.SettleGiveTroops`: Your pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleGiveTroops`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleGrantFief`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleGrantFief`: {verdict.Fief.Name} passes to {actorName}'s house by the crown's own decision (-{FiefTransferPolicy.GrantInfluenceCost} influence).
-- `CouncilLift.SettleGrantStipend`: {actorName} will draw {verdict.ClampedAmountPerDay} denars a day from your coffers for the next {StipendPolicy.TrancheDays} days.
-- `CouncilLift.SettleGrantStipend`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleGrantStipend`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {verdict.FailReason}
-- `CouncilLift.SettleLendTroops`: {actorName} sends {moved.Total} soldiers to you; a delegation is already on the road and should reach you before long.
-- `CouncilLift.SettleLendTroops`: {actorName} sends {moved.Total} soldiers to you; word reaches you that riders slipped through in the night and they are already among your r...
-- `CouncilLift.SettleLendTroops`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {failReason}
-- `CouncilLift.SettleLendTroops`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleMakePeace`: Peace with {target.Name}
-- `CouncilLift.SettleMakePeace`: Your council makes peace with {target.Name}.
-- `CouncilLift.SettleMakePeace`: {label} could not be carried out: {reason}
-- `CouncilLift.SettleNonAggressionPact`: Your companies and {enemyFaction.Name}'s will not attack each other for {NonAggressionPactPolicy.TermDays} days.
-- `CouncilLift.SettleNonAggressionPact`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {failReason}
-- `CouncilLift.SettleNonAggressionPact`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettlePledgeAgainst`: {actorName} pledges to move against {target.Name}.
-- `CouncilLift.SettlePledgeAgainst`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleQuest`: {actorName} makes good on the council's word: {entry.Detail}.
-- `CouncilLift.SettleQuest`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {failureMessage}
-- `CouncilLift.SettleQuest`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleRejoinParty`: {actorName} rejoins your party.
-- `CouncilLift.SettleRejoinParty`: {actorName} steps down from governing {verdict.GovernedFief} and rejoins your party.
-- `CouncilLift.SettleRejoinParty`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleReleasePrisoner`: You free {prisonerName}, returning them to {actorName}.
-- `CouncilLift.SettleReleasePrisoner`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleRevokeFief`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleRevokeFief`: {verdict.Fief.Name} is stripped from {actorName} and returns to the crown.
-- `CouncilLift.SettleSponsorWard`: {actorName} takes {protege.Name} under their wing as a protege.
-- `CouncilLift.SettleSponsorWard`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {failReason}
-- `CouncilLift.SettleSponsorWard`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleSupportClaimant`: {actorName} throws their house's weight behind you (+{result.Amount} influence).
-- `CouncilLift.SettleSupportClaimant`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleSwapFiefs`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleSwapFiefs`: {playerFief.Name} passes to {actorName}'s house, and {vassalFief.Name} passes to yours: an even exchange sealed by the crown.
-- `CouncilLift.SettleSwearOath`: {actorName} gives their word, on terms the chronicle cannot set down.
-- `CouncilLift.SettleSwearOath`: {actorName} swears to keep the peace with {verdict.TargetFactionName} for {CommitmentPolicy.DeadlineDays} days.
-- `CouncilLift.SettleSwearOath`: {actorName} swears to pay you {verdict.PromisedAmount} denars within {CommitmentPolicy.DeadlineDays} days.
-- `CouncilLift.SettleSwearOath`: {actorName} swears to stand at your side in battle within {CommitmentPolicy.DeadlineDays} days.
-- `CouncilLift.SettleSwearOath`: {actorName}'s oath ({entry.Detail}) could not be sworn: {reason}
-- `CouncilLift.SettleTribute`: {actorName} will pay you {clamped} denars a day for the next {TributePolicy.TributeDays} days.
-- `CouncilLift.SettleTribute`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {failReason}
-- `CouncilLift.SettleTribute`: {actorName}'s pledge ({entry.Detail}) could not be carried out: {reason}
-- `CouncilLift.SettleVerdict`: The council acquits you.
-- `CouncilLift.SettleVerdict`: The council finds you guilty.
 
 ## CalradiaRemembers.Foundation (3)
 
@@ -121,11 +42,6 @@ transcript note and the story archive, and the chat shows the copy `Showing` set
 ## CalradiaRemembers.GameState (1)
 
 - `PregnancyService.GetOrCreateUnknownFather`: Unknown
-
-## CalradiaRemembers.HelpPleas (2)
-
-- `HelpPleaBehavior.CloseJournal`: The siege of {plea.PlaceName} is over.
-- `HelpPleaBehavior.CloseJournal`: You did not come to {plea.PlaceName}.
 
 ## CalradiaRemembers.Logic.Companions (12)
 
@@ -198,14 +114,8 @@ transcript note and the story archive, and the chat shows the copy `Showing` set
 
 - `PortraitSpikeViewModel.CloseButtonText`: Close
 
-## CalradiaRemembers.Quests (11)
+## CalradiaRemembers.Quests (5)
 
-- `AuthoredQuestBehavior.ReconcileJournal`: The time to act has passed.
-- `AuthoredQuestBehavior.ReconcileJournal`: This tale has ended.
-- `CaptorTermsBehavior.Close`: You broke your oath to {profile.Name}.
-- `QuestJournalBridge.ReconcileOnSessionLaunch`: The one who set you this task is gone.
-- `QuestJournalBridge.ReconcileOnSessionLaunch`: This task has already been resolved.
-- `QuestService.CancelQuestsOfDeadGiver`: {giver.Name} is dead. This task can no longer be answered.
 - `TaleCompanyFightSpike.HasMenAlongside`: You don't have any men.
 - `TaleCompanyFightSpike.RegisterEvents`: Fight with those beside you (spike)
 - `TaleCompanyFightSpike.RegisterEvents`: I don't fight duels with brigands.

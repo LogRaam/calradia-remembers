@@ -218,7 +218,7 @@ namespace CalradiaRemembers.Quests
             if (quest != null)
             {
                quest.Status = QuestStatus.Expired;
-               QuestJournalBridge.CloseAsFailed(quest, captor, $"You broke your oath to {profile.Name}.");
+               QuestJournalBridge.CloseAsFailed(quest, captor, CrText.T("{=CR_QUEST_JournalOathBroken}You broke your oath to {NAME}.", ("NAME", profile.Name)));
             }
          }
          else

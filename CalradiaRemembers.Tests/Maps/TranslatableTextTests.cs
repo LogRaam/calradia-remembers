@@ -36,8 +36,9 @@ namespace CalradiaRemembers.Tests.Maps
       ///   Action<string...> (QuestService's notify, CouncilLift's report: 76 council settlement lines alone) and the journal closings;
       ///   the quest offer itself was converted first (3703ac8). 131 texts were on screen in English all along; the work to convert them
       ///   starts from here.
+      ///   61 after batch J1+J3 (the council settlement lines and the journal closings): 84 converted.
       /// </summary>
-      private const int RawTextsOn2December = 145;
+      private const int RawTextsOn2December = 61;
 
       // STAKE: a translator writes one text per id; one id carrying two English texts would show one of them in both places.
       [Test]

@@ -361,7 +361,7 @@ namespace CalradiaRemembers.Quests
 
             quest.Status = QuestStatus.Cancelled;
             QuestJournalBridge.CloseAsCancelled(quest, giverHero,
-               $"{giver.Name} is dead. This task can no longer be answered.");
+               CrText.T("{=CR_QUEST_JournalGiverDead}{GIVER} is dead. This task can no longer be answered.", ("GIVER", giver.Name)));
             changed = true;
             ModLog.Info($"[QUEST] cancelled on giver death: {giver.Name} — {Describe(quest)} (day {gameDay}).");
          }

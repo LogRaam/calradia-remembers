@@ -333,8 +333,8 @@ namespace CalradiaRemembers.Quests
 
             ModLog.Info($"[TALE] journal entry of '{q.StoryId}' closed ({verdict}).");
             if (verdict == TaleJournalVerdict.CloseCompleted) q.CloseAsCompleted();
-            else if (verdict == TaleJournalVerdict.CloseFailed) q.CloseAsFailed("The time to act has passed.");
-            else q.CloseAsCancelled("This tale has ended.");
+            else if (verdict == TaleJournalVerdict.CloseFailed) q.CloseAsFailed(CrText.T("{=CR_QUEST_JournalTimePassed}The time to act has passed."));
+            else q.CloseAsCancelled(CrText.T("{=CR_QUEST_JournalTaleEnded}This tale has ended."));
          }
       }
 
@@ -1558,7 +1558,7 @@ namespace CalradiaRemembers.Quests
                TaleRegardFlags.Mark(_run, RegardOf(Find(AuthoredQuestEngine.Bound(_run, "{giver}"))));
                List<CrTaleConsequence> failedWith = CarryOut(q, q.Failure);
                if (!string.IsNullOrWhiteSpace(q.Failure?.Journal)) journal?.Log(TaleWords.Of(_run, TaleTextIds.FailureJournal(q.Id), q.Failure.Journal));
-               journal?.CloseAsFailed("The time to act has passed.");
+               journal?.CloseAsFailed(CrText.T("{=CR_QUEST_JournalTimePassed}The time to act has passed."));
                _done.Add(q.Id);
                _playedOn[q.Id] = (int) CampaignTime.Now.ToDays;
                RecordHistory(_run, TaleHistory.EndingName(null, true));
