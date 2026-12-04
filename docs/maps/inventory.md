@@ -7,8 +7,8 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 723 types in 66 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1921 types in 63 namespaces, 14 without a summary
-- **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 308 types in 17 namespaces, 9 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1919 types in 63 namespaces, 14 without a summary
+- **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 310 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
 
@@ -2962,7 +2962,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `RescueGratitudePolicy` | public static class | Decides how strongly an NPC reacts to being rescued (or to a loved one being rescued) by the player. |
 | `RescueTie` | public enum | How the freed prisoner relates to the player, deciding the shape of their gratitude. |
 
-### CalradiaRemembers.Logic.Romance (64)
+### CalradiaRemembers.Logic.Romance (62)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -3026,10 +3026,8 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SecretSeverity` | public enum | How an intercepted letter touches the lord who read it. |
 | `TemptationBlock` | public enum | Why she does not pursue: the first gate that stopped her. |
 | `TemptationFacts` | public class | Everything needed to judge whether an NPC pursues the married player. |
-| `TemptationGoal` | public enum | What she wants of the married player. |
 | `TemptationIntent` | public class | The intent: whether she pursues, toward what, how, and what stopped her when she does not. |
 | `TemptationIntentPolicy` | public static class | Decides whether an NPC pursues the married player, her goal and her tactic (see the file header). |
-| `TemptationTactic` | public enum | How she goes about it, from her temperament. |
 
 ### CalradiaRemembers.Logic.Saving (5)
 
@@ -3504,7 +3502,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `MemoryRecall` | public static class | Which memories carry a short code, and which of them a character has already discussed with the player. |
 | `SharedRecall` | public class | What a character may be shown to REMEMBER in front of others: their own memories, minus anything held in confidence, folded to a bounded recall. |
 
-### NpcMemoryService.Core.Models (92)
+### NpcMemoryService.Core.Models (94)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -3596,6 +3594,8 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SexualOrientation` | public enum | Sexual orientation determined once per NPC at profile creation. |
 | `StanceShiftData` | public class | The small spoken shifts to the player's standing the LLM signals in one exchange (a [STANCE] block): how this conversation nudged the NPC's trust, respect, and fear. |
 | `Superstition` | public enum | A superstition a character keeps (Gabriel, 27/10/2026). |
+| `TemptationGoal` | public enum | What an NPC who wants the married player is after. |
+| `TemptationTactic` | public enum | How she goes about it, from her temperament. |
 | `TroopLoan` | public class | One outstanding loan of soldiers, held on the LENDER's profile. |
 | `WitnessEntry` | public class | Describes a single witness present during an encounter. |
 | `WitnessReaction` | public class | A brief visible reaction (gesture, expression, one short line) from a witness present during a conversation. |

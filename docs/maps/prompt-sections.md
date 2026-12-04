@@ -115,41 +115,42 @@ shipped). `sealed`: cannot be turned off, moved or reworded; `required`: cannot 
 | 98 | `intimacy_bargain` | `AppendIntimacyBargain` | prefix |  |  |  | Taught when this companion feels strongly about a FELLOW companion: the directive in EncounterContext.CompanionCampNote names the camp friendship or feud and invites them to raise it with the player — naturally, only if... |
 | 99 | `bastard_mother` | `AppendBastardMother` | prefix |  |  |  | Bastards: when this NPC is the mother of a still-hidden child of the player's, teach her to raise it in conversation in her own register — extort (mercenary), long (fond), reproach (resentful), or ask for the child's kee... |
 | 100 | `own_aim` | `AppendOwnAim` | prefix |  |  |  | Lords with aims of their own (tashmetu, 14/10/2026): what this character wants for themselves, how they go about it, and whether they may bring it up unbidden in this conversation (decided once by the host). |
-| 101 | `marriage` | `AppendMarriage` | prefix |  |  |  | Marriage-request section. |
-| 102 | `matchmaker` | `AppendMatchmaker` | prefix |  |  |  | Matchmaker section. |
-| 103 | `narrative_style` | `AppendNarrativeStyle` | prefix |  |  |  | (no summary) |
-| 104 | `encounter_context` | `AppendEncounterContext` | **marker** |  |  |  | (no summary) |
-| 105 | `who_sought_whom` | `AppendWhoSoughtWhom` | tail |  |  |  | Interception opener. |
-| 106 | `interception` | `AppendInterception` | tail |  |  |  | (no summary) |
-| 107 | `attack_together` | `AppendAttackTogether` | tail |  |  |  | attack_together: ONE army of this lord's party and the player's, raised against an enemy within reach. |
-| 108 | `format_feedback` | `AppendFormatFeedback` | tail |  |  |  | Feedback loop (quest audit C5): when the PREVIOUS reply's [QUEST] or [ACTION] block could not be registered, tell the MODEL so, not just the player. |
-| 109 | `inner_life` | `AppendInnerLife` | tail |  |  | b.EnableDramaturgeNotes | The Dramaturge mode's inner life (Stage 6, 28/11/2026), as the host wrote it; nothing when there is none. |
-| 110 | `draft_refused` | `AppendDraftRefused` | tail |  |  | b.EnableDramaturgeNotes | Why the keeper refused the first draft of this reply (Stage 6, 28/11/2026); only on the one rewrite. |
-| 111 | `scene_direction` | `AppendSceneDirection` | tail |  |  | b.EnableDramaturgeNotes | The dramaturge's word for this reply (Stage 7, 28/11/2026), as the host wrote it; nothing when there is none. |
-| 112 | `held_prisoners_brief` | `AppendHeldPrisonersBrief` | tail |  | aware |  | Who holds the captives, in one line, in the per-turn tail. |
-| 113 | `captive_terms` | `AppendCaptiveTerms` | tail |  |  |  | What a captive of the player may offer for her freedom, and how readily (the host's CaptiveOfferPolicy). |
-| 114 | `war_duty_terms` | `AppendWarDutyTerms` | tail |  |  |  | (no summary) |
-| 115 | `spared_villages` | `AppendSparedVillages` | tail |  |  |  | (no summary) |
-| 116 | `item_on_offer` | `AppendItemOnOffer` | tail |  |  |  | The item the player holds out this turn (picked with the bag), what it is worth, and what this character can pay. 3chmidt (13/10/2026): a buyer named "nine thousand" with no idea of the sword's worth or of its own purse,... |
-| 117 | `coin_in_hand` | `AppendCoinInHand` | tail |  |  |  | What this character holds and would give away, stated before they name a sum, so what they say is what the player receives (RaveN017Mod, 01/11/2026: 20,000 offered, 1,000 sent). |
-| 118 | `volatile_knowledge` | `AppendVolatileKnowledge` | tail |  |  |  | The knowledge that changes under the character - the hour, the sky, where they are standing. |
-| 119 | `day_mood` | `AppendDayMood` | tail |  |  |  | The kind of day the character is having, and how far the player has moved it (THE MOOD OF THE DAY). |
-| 120 | `world_state` | `AppendWorldState` | tail |  |  |  | (no summary) |
-| 121 | `at_sea_note` | `AppendAtSeaNote` | tail |  |  |  | (no summary) |
-| 122 | `player_dress_note` | `AppendPlayerDressNote` | tail |  |  |  | A plain, factual note of how the player is dressed, rendered ONLY for a REMARKABLE state (Naked / Rags): the ordinary Civilian and Armoured states render nothing, or every single prompt in the game would grow for a fact... |
-| 123 | `courtship_challenge` | `AppendCourtshipChallenge` | tail |  |  |  | Courtship-duel opener. |
-| 124 | `witness_turn_directives` | `AppendWitnessTurnDirectives` | tail |  |  |  | Per-turn witness directives, split out of AppendWitnesses (task 1b): the witness LIST and the reaction teaching are stable across a whole conversation and stay in the cacheable prefix; whether THIS turn is a witness-exch... |
-| 125 | `scene_stage_directive` | `AppendSceneStageDirective` | tail |  |  | b.ShouldAppendCaptiveStageDirective(s.Context) | (no summary) |
-| 126 | `scene_style_directive` | `AppendSceneStyleDirective` | tail |  |  |  | (no summary) |
-| 127 | `narration_frequency` | `AppendNarrationFrequency` | tail | sealed |  |  | Replaces standard consent rules when the player is this NPC's captive at Hardcore level. |
-| 128 | `power_balance` | `AppendPowerBalance` | tail |  |  |  | Injects a power-balance note when the game-side resolver detected a meaningful asymmetry between the player's realm and the NPC's position. |
-| 129 | `player_gender_context` | `AppendPlayerGenderContext` | tail |  |  |  | Injects the [DISCOVERY] section format when romantic content is enabled. |
-| 130 | `stay_within_what_you_know` | `AppendStayWithinWhatYouKnow` | tail | required | aware |  | Anti-confabulation guard: the primary fix for invented parent names and made-up troop movements. |
-| 131 | `player_action_narration` | `AppendPlayerActionNarration` | tail | required | aware |  | Teaches that a captive's escape attempt is resolved by fate, not by the captor's narration: the single biggest reason the LLM otherwise "always wins". |
-| 132 | `claims_are_not_proof` | `AppendClaimsAreNotProof` | tail | required | aware |  | The general form of a rule this prompt already stated in three separate silos, and therefore never applied where it was actually needed. |
-| 133 | `language_mirror` | `AppendLanguageMirror` | tail |  | aware |  | Which language the reply is written in. |
-| 134 | `player_description` | `AppendPlayerDescription` | tail |  | aware |  | (no summary) |
-| 135 | `heard_now` | `AppendHeardNow` | tail |  |  |  | heard_now.txt, expanded with this build's variables; nothing when it is empty or expands to nothing. |
-| 136 | `role_anchor` | `AppendRoleAnchor` | tail | required | aware |  | A short, forceful restatement of the machine-read output contract, emitted at the very end of the prompt (highest recency). |
-| 137 | `format_reminder` | `AppendFormatReminder` | tail | required | aware |  | (no summary) |
-| 138 | `post_history_instructions` | `AppendPostHistoryInstructions` | tail |  |  |  | Appends the modder's post_history_instructions.txt verbatim (aside from {{token}} expansion, see PromptVariableExpander) at the very end of the system prompt: the highest-recency position, read immediately before the con... |
+| 101 | `temptation` | `AppendTemptation` | prefix |  |  |  | Temptation (Gabriel 03/12/2026, ROADMAP): an NPC who wants the MARRIED player and means to act on it. |
+| 102 | `marriage` | `AppendMarriage` | prefix |  |  |  | Marriage-request section. |
+| 103 | `matchmaker` | `AppendMatchmaker` | prefix |  |  |  | Matchmaker section. |
+| 104 | `narrative_style` | `AppendNarrativeStyle` | prefix |  |  |  | (no summary) |
+| 105 | `encounter_context` | `AppendEncounterContext` | **marker** |  |  |  | (no summary) |
+| 106 | `who_sought_whom` | `AppendWhoSoughtWhom` | tail |  |  |  | Interception opener. |
+| 107 | `interception` | `AppendInterception` | tail |  |  |  | (no summary) |
+| 108 | `attack_together` | `AppendAttackTogether` | tail |  |  |  | attack_together: ONE army of this lord's party and the player's, raised against an enemy within reach. |
+| 109 | `format_feedback` | `AppendFormatFeedback` | tail |  |  |  | Feedback loop (quest audit C5): when the PREVIOUS reply's [QUEST] or [ACTION] block could not be registered, tell the MODEL so, not just the player. |
+| 110 | `inner_life` | `AppendInnerLife` | tail |  |  | b.EnableDramaturgeNotes | The Dramaturge mode's inner life (Stage 6, 28/11/2026), as the host wrote it; nothing when there is none. |
+| 111 | `draft_refused` | `AppendDraftRefused` | tail |  |  | b.EnableDramaturgeNotes | Why the keeper refused the first draft of this reply (Stage 6, 28/11/2026); only on the one rewrite. |
+| 112 | `scene_direction` | `AppendSceneDirection` | tail |  |  | b.EnableDramaturgeNotes | The dramaturge's word for this reply (Stage 7, 28/11/2026), as the host wrote it; nothing when there is none. |
+| 113 | `held_prisoners_brief` | `AppendHeldPrisonersBrief` | tail |  | aware |  | Who holds the captives, in one line, in the per-turn tail. |
+| 114 | `captive_terms` | `AppendCaptiveTerms` | tail |  |  |  | What a captive of the player may offer for her freedom, and how readily (the host's CaptiveOfferPolicy). |
+| 115 | `war_duty_terms` | `AppendWarDutyTerms` | tail |  |  |  | (no summary) |
+| 116 | `spared_villages` | `AppendSparedVillages` | tail |  |  |  | (no summary) |
+| 117 | `item_on_offer` | `AppendItemOnOffer` | tail |  |  |  | The item the player holds out this turn (picked with the bag), what it is worth, and what this character can pay. 3chmidt (13/10/2026): a buyer named "nine thousand" with no idea of the sword's worth or of its own purse,... |
+| 118 | `coin_in_hand` | `AppendCoinInHand` | tail |  |  |  | What this character holds and would give away, stated before they name a sum, so what they say is what the player receives (RaveN017Mod, 01/11/2026: 20,000 offered, 1,000 sent). |
+| 119 | `volatile_knowledge` | `AppendVolatileKnowledge` | tail |  |  |  | The knowledge that changes under the character - the hour, the sky, where they are standing. |
+| 120 | `day_mood` | `AppendDayMood` | tail |  |  |  | The kind of day the character is having, and how far the player has moved it (THE MOOD OF THE DAY). |
+| 121 | `world_state` | `AppendWorldState` | tail |  |  |  | (no summary) |
+| 122 | `at_sea_note` | `AppendAtSeaNote` | tail |  |  |  | (no summary) |
+| 123 | `player_dress_note` | `AppendPlayerDressNote` | tail |  |  |  | A plain, factual note of how the player is dressed, rendered ONLY for a REMARKABLE state (Naked / Rags): the ordinary Civilian and Armoured states render nothing, or every single prompt in the game would grow for a fact... |
+| 124 | `courtship_challenge` | `AppendCourtshipChallenge` | tail |  |  |  | Courtship-duel opener. |
+| 125 | `witness_turn_directives` | `AppendWitnessTurnDirectives` | tail |  |  |  | Per-turn witness directives, split out of AppendWitnesses (task 1b): the witness LIST and the reaction teaching are stable across a whole conversation and stay in the cacheable prefix; whether THIS turn is a witness-exch... |
+| 126 | `scene_stage_directive` | `AppendSceneStageDirective` | tail |  |  | b.ShouldAppendCaptiveStageDirective(s.Context) | (no summary) |
+| 127 | `scene_style_directive` | `AppendSceneStyleDirective` | tail |  |  |  | (no summary) |
+| 128 | `narration_frequency` | `AppendNarrationFrequency` | tail | sealed |  |  | Replaces standard consent rules when the player is this NPC's captive at Hardcore level. |
+| 129 | `power_balance` | `AppendPowerBalance` | tail |  |  |  | Injects a power-balance note when the game-side resolver detected a meaningful asymmetry between the player's realm and the NPC's position. |
+| 130 | `player_gender_context` | `AppendPlayerGenderContext` | tail |  |  |  | Injects the [DISCOVERY] section format when romantic content is enabled. |
+| 131 | `stay_within_what_you_know` | `AppendStayWithinWhatYouKnow` | tail | required | aware |  | Anti-confabulation guard: the primary fix for invented parent names and made-up troop movements. |
+| 132 | `player_action_narration` | `AppendPlayerActionNarration` | tail | required | aware |  | Teaches that a captive's escape attempt is resolved by fate, not by the captor's narration: the single biggest reason the LLM otherwise "always wins". |
+| 133 | `claims_are_not_proof` | `AppendClaimsAreNotProof` | tail | required | aware |  | The general form of a rule this prompt already stated in three separate silos, and therefore never applied where it was actually needed. |
+| 134 | `language_mirror` | `AppendLanguageMirror` | tail |  | aware |  | Which language the reply is written in. |
+| 135 | `player_description` | `AppendPlayerDescription` | tail |  | aware |  | (no summary) |
+| 136 | `heard_now` | `AppendHeardNow` | tail |  |  |  | heard_now.txt, expanded with this build's variables; nothing when it is empty or expands to nothing. |
+| 137 | `role_anchor` | `AppendRoleAnchor` | tail | required | aware |  | A short, forceful restatement of the machine-read output contract, emitted at the very end of the prompt (highest recency). |
+| 138 | `format_reminder` | `AppendFormatReminder` | tail | required | aware |  | (no summary) |
+| 139 | `post_history_instructions` | `AppendPostHistoryInstructions` | tail |  |  |  | Appends the modder's post_history_instructions.txt verbatim (aside from {{token}} expansion, see PromptVariableExpander) at the very end of the system prompt: the highest-recency position, read immediately before the con... |

@@ -51,9 +51,9 @@ count is what to read: a namespace of many unrelated parts is a folder of things
 | `CalradiaRemembers.Logic.Conversation` | 49 | 5 | 22 | loose |
 | `CalradiaRemembers.Assemblies` | 23 | 4 | 7 | loose |
 | `CalradiaRemembers` | 85 | 3 | 46 | loose |
-| `CalradiaRemembers.Logic.Romance` | 64 | 3 | 45 | loose |
+| `CalradiaRemembers.Logic.Romance` | 62 | 3 | 43 | loose |
 | `CalradiaRemembers.Logic.Marriage` | 46 | 3 | 34 | loose |
-| `NpcMemoryService.Core.Models` | 92 | 3 | 16 | loose |
+| `NpcMemoryService.Core.Models` | 94 | 3 | 16 | loose |
 | `CalradiaRemembers.Diagnostics` | 20 | 3 | 8 | loose |
 | `CalradiaRemembers.Logic.Diagnostics` | 53 | 3 | 8 | medium |
 | `CalradiaRemembers.Logic.Items` | 19 | 3 | 7 | loose |

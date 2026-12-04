@@ -76,37 +76,8 @@ namespace CalradiaRemembers.Logic.Romance
       public bool PossessiveNature { get; init; }
    }
 
-   /// <summary>What she wants of the married player.</summary>
-   public enum TemptationGoal
-   {
-      /// <summary>She does not pursue him.</summary>
-      None,
-
-      /// <summary>A bond beside the marriage, a second or third partner (the take_as_consort road).</summary>
-      Consort,
-
-      /// <summary>A hidden lover (SecretLover), the road that in time asks him to choose her over the spouse.</summary>
-      HiddenLover
-   }
-
-   /// <summary>How she goes about it, from her temperament.</summary>
-   public enum TemptationTactic
-   {
-      /// <summary>She does not pursue him.</summary>
-      None,
-
-      /// <summary>She argues what he gives up by leaving, what he will wonder about for the rest of his life.</summary>
-      WhatHeWouldLose,
-
-      /// <summary>She uses her body and her nearness.</summary>
-      Body,
-
-      /// <summary>She lures him by being the one who knows him, who listened.</summary>
-      Intimacy,
-
-      /// <summary>She wounds his pride: a warrior who heels when a lady whistles.</summary>
-      Pride
-   }
+   // TemptationGoal and TemptationTactic live in NpcMemoryService.Core.Models (Temptation.cs), defined once so this policy
+   // and the SDK prompt read the same values.
 
    /// <summary>Why she does not pursue: the first gate that stopped her.</summary>
    public enum TemptationBlock
@@ -225,7 +196,7 @@ namespace CalradiaRemembers.Logic.Romance
       // wound his pride; with nothing marked she lures him by being the one who knows him.
       private static TemptationTactic TacticFor(TemptationFacts facts)
       {
-         if (facts.NpcCalculating >= MarkedTraitLevel) return TemptationTactic.WhatHeWouldLose;
+         if (facts.NpcCalculating >= MarkedTraitLevel) return TemptationTactic.WhatTheyWouldLose;
          if (facts.NpcValor >= MarkedTraitLevel) return TemptationTactic.Body;
          if (facts.NpcMercy <= -MarkedTraitLevel) return TemptationTactic.Pride;
 

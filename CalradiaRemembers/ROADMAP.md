@@ -133,7 +133,11 @@ seduce a married NPC; this is the reverse: an NPC with a goal toward a player wh
 1. The intent policy (pure, Logic) and its tests. BUILT 03/12/2026: `TemptationIntentPolicy` (Logic/Romance), 21
    tests; reads the resolved `RomanticRegister` and `AttractionToPlayer` (genuine attraction, 30, anchored on
    DescribeAttraction's band), so orientation, spouse, romance switch and regard bar are not re-derived. Not wired yet.
-2. The conversation disposition (SDK prompt block) and its tests.
+2. The conversation disposition (SDK prompt block) and its tests. BUILT 03/12/2026: section `temptation` (prefix,
+   after `own_aim`), fed by `EncounterContext.TemptationGoal` / `TemptationTactic` (enums in Core.Models, shared with
+   the policy); standing desire, openings all through the talk, a plain refusal holds for the conversation, never a
+   fact invented about the spouse; gender-neutral toward the player and spouse; absent when adult content is Off.
+   17 SDK tests. No host fills the fields yet (increment 3).
 3. The arc behaviour, its save key, and the CrAims seeding for letters and audiences.
 4. The outcomes: consort, hidden lover, asked to choose (divorce then marriage).
 5. The spouse's branch: revenge on the rival, or her aim asking the player to be rid of her.

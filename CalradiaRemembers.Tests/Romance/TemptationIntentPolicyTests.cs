@@ -127,7 +127,7 @@ namespace CalradiaRemembers.Tests.Romance
       // picked their own. A calculating one argues what he would lose.
       [Test]
       public void GIVEN_a_calculating_npc_WHEN_judged_THEN_she_argues_what_he_would_lose()
-         => TemptationIntentPolicy.Evaluate(Facts(calculating: 1)).Tactic.Should().Be(TemptationTactic.WhatHeWouldLose);
+         => TemptationIntentPolicy.Evaluate(Facts(calculating: 1)).Tactic.Should().Be(TemptationTactic.WhatTheyWouldLose);
 
       // STAKE: a bold one uses her body.
       [Test]
