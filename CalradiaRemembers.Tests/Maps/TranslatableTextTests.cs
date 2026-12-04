@@ -37,8 +37,9 @@ namespace CalradiaRemembers.Tests.Maps
       ///   the quest offer itself was converted first (3703ac8). 131 texts were on screen in English all along; the work to convert them
       ///   starts from here.
       ///   61 after batch J1+J3 (the council settlement lines and the journal closings): 84 converted.
+      ///   15 after batch J2 (the Logic formatters: escort, errands, grudge banner, letters, leave-house, quest refusals, relief)
       /// </summary>
-      private const int RawTextsOn2December = 61;
+      private const int RawTextsOn2December = 15;
 
       // STAKE: a translator writes one text per id; one id carrying two English texts would show one of them in both places.
       [Test]

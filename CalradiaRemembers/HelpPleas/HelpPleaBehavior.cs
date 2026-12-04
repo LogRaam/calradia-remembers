@@ -493,7 +493,7 @@ namespace CalradiaRemembers.HelpPleas
          bool freshMen = place.MilitiaPartyComponent != null && place.Party?.MapEvent == null && place.MilitiaPartyComponent.MobileParty?.MapEvent == null;
          if (freshMen) place.Militia += HelpPleaPolicy.ReliefMilitia;
 
-         MBInformationManager.AddQuickInformation(new TextObject(HelpPleaWording.ReliefNotice(place.Name.ToString(), freshMen)));
+         MBInformationManager.AddQuickInformation(new TextObject(HelpPleaView.ReliefNotice(place.Name.ToString(), freshMen)));
          ModLog.Info($"[HELP PLEA] {place.Name} strengthened: food now {town.FoodStocks:0}, militia now {place.Militia:0} (men added: {freshMen}).");
       }
 

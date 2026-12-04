@@ -462,7 +462,7 @@ namespace CalradiaRemembers.Grudges
          try
          {
             MBInformationManager.AddQuickInformation(
-               new TextObject(GrudgeBannerText.Compose(holder.Name?.ToString(), target?.Name?.ToString(), target == null || target == Hero.MainHero)), 0, holder.CharacterObject);
+               new TextObject(GrudgeBannerView.Compose(holder.Name?.ToString(), target?.Name?.ToString(), target == null || target == Hero.MainHero)), 0, holder.CharacterObject);
          }
          catch (Exception ex)
          {

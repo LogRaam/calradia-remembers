@@ -860,7 +860,7 @@ namespace CalradiaRemembers.Quests
             // the player and to the giver, so the giver can offer it again with a reward the game can pay.
             var refusal = new QuestRefusalFacts {Reason = why, GiverName = giver.Name, Fief = proposal.RewardSettlement, Grant = proposal.Reward};
             ModLog.Info($"[QUEST] {giver.Name} offered a task that could not be grounded (type {proposal.Type}, reward {proposal.Reward}, refused: {why}), ignored.");
-            notify?.Invoke(QuestRefusalText.ForThePlayer(refusal), false);
+            notify?.Invoke(QuestRefusalView.ForThePlayer(refusal), false);
             LlmFeedbackNotes.Set(giver.Id, QuestRefusalText.ForTheCharacter(refusal));
 
             return;

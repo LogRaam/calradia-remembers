@@ -51,7 +51,7 @@ namespace CalradiaRemembers.Letters
       // Schmidt (Discord, 11/11/2026): the same banner and sound a word face to face raises, so a letter's cost is seen.
       private static void Announce(NpcProfile profile, int shift)
       {
-         string notice = LetterRegardPolicy.Notice(profile.Name, shift);
+         string notice = LetterNoticeView.RegardNotice(profile.Name, shift);
          if (notice == null) return;
 
          try

@@ -23,7 +23,7 @@ formatter handed straight to a display call (or through a local), with its own t
 (`Refused`, `RefusedUnknownVerb`, `new ActionOutcome`) with no `.Showing(...)` after it: the outcome's Message stays English for the model's
 transcript note and the story archive, and the chat shows the copy `Showing` sets.
 
-**61 raw texts** in 15 places; **1580 texts tagged** so far.
+**15 raw texts** in 8 places; **1628 texts tagged** so far.
 
 ## (prefabs) (1)
 
@@ -42,73 +42,6 @@ transcript note and the story archive, and the chat shows the copy `Showing` set
 ## CalradiaRemembers.GameState (1)
 
 - `PregnancyService.GetOrCreateUnknownFather`: Unknown
-
-## CalradiaRemembers.Logic.Companions (12)
-
-- `CompanionErrandJournalText.BuildStatusLine`: a town
-- `CompanionErrandJournalText.BuildStatusLine`: {name} has reached {town}.
-- `CompanionErrandJournalText.BuildStatusLine`: {name} is away on an errand.
-- `CompanionErrandJournalText.BuildStatusLine`: {name} is on the way back to you.
-- `CompanionErrandJournalText.BuildStatusLine`: {name} rides for {town} to {ErrandPurpose(type)}.
-- `CompanionErrandJournalText.BuildStatusLine`: {name} was waylaid and taken captive; the errand waits until they are freed.
-- `CompanionErrandJournalText.ErrandPurpose`: bring back news
-- `CompanionErrandJournalText.ErrandPurpose`: carry your word as an envoy
-- `CompanionErrandJournalText.ErrandPurpose`: scout it
-- `CompanionErrandJournalText.ErrandPurpose`: steal something worth bringing home
-- `CompanionErrandJournalText.ErrandPurpose`: trade for a profit
-- `CompanionErrandJournalText.NameOrFallback`: Your companion
-
-## CalradiaRemembers.Logic.Escort (11)
-
-- `EscortContinuationPolicy.Describe`: Your escort
-- `EscortContinuationPolicy.Describe`: {who} breaks off: his liege has called the muster, and he must answer it. He rides for the war.
-- `EscortContinuationPolicy.Describe`: {who} has been taken prisoner and rides with you no longer.
-- `EscortContinuationPolicy.Describe`: {who} has ridden with you as long as he agreed to, and returns to his own business.
-- `EscortContinuationPolicy.Describe`: {who} rides with you no longer.
-- `EscortContinuationPolicy.Describe`: {who} turns away. There is war between your realms now, and no promise outlives that.
-- `JointAttackPolicy.DescribeEnd`: Peace was made with the enemy. {who} returns to other business.
-- `JointAttackPolicy.DescribeEnd`: The army you raised with {who} has broken up.
-- `JointAttackPolicy.DescribeEnd`: The attack is done. {who} returns to other business.
-- `JointAttackPolicy.DescribeEnd`: The days promised are spent, and {who} returns to other business.
-- `JointAttackPolicy.DescribeEnd`: Your ally
-
-## CalradiaRemembers.Logic.Grudges (2)
-
-- `GrudgeBannerText.Compose`: {holderName} now holds a grievance against you.
-- `GrudgeBannerText.Compose`: {holderName} now holds a grievance against {targetName}.
-
-## CalradiaRemembers.Logic.HelpPleas (2)
-
-- `HelpPleaWording.ReliefNotice`: Your arrival gives {place} heart: men come to the walls, and your train brings food.
-- `HelpPleaWording.ReliefNotice`: Your train brings food into {place}.
-
-## CalradiaRemembers.Logic.Letters (4)
-
-- `LetterRegardPolicy.Notice`: more coldly
-- `LetterRegardPolicy.Notice`: more warmly
-- `LetterRegardPolicy.Notice`: {readerName} read your letter and regards you {how}. ({shift})
-- `LetterWaitNotice.Opening`: You break the seal of {sender}'s letter. It is being written, and opens when it is ready.
-
-## CalradiaRemembers.Logic.Marriage (3)
-
-- `LeaveHouseWording.ChosenNotice`: You will give {f.RulerName} your lands and gold and wed {Him(f)} once this conversation is over and you are back at the map or a town's menu...
-- `LeaveHouseWording.ChosenNotice`: You will hand {f.PlayerHouse} to your heir and wed {f.RulerName} once this conversation is over and you are back at the map or a town's menu...
-- `LeaveHouseWording.InquiryTitle`: Wed {f.RulerName}: choose your road
-
-## CalradiaRemembers.Logic.Quests (12)
-
-- `QuestRefusalText.ForThePlayer`: No task was recorded: what they offered could not be matched to the world. Ask them to restate it.
-- `QuestRefusalText.ForThePlayer`: No task was recorded: {who} asked a deed against a realm your realm is bound to by a non-aggression pact.
-- `QuestRefusalText.ForThePlayer`: No task was recorded: {who} offered a fief as its price, and fiefs are not quest rewards in your settings ("Allow Fief And Marriage Quest Re...
-- `QuestRefusalText.ForThePlayer`: No task was recorded: {who} offered a hand in marriage that is not theirs to give.
-- `QuestRefusalText.ForThePlayer`: No task was recorded: {who} offered a marriage as its price, and marriages are not quest rewards in your settings ("Allow Fief And Marriage ...
-- `QuestRefusalText.ForThePlayer`: No task was recorded: {who} offered their service as its price, but they are not free to take service.
-- `QuestRefusalText.ForThePlayer`: No task was recorded: {who} offered {GrantWords(facts.Grant)} as its price, which the game cannot pay yet. Ask for coin or their favour inst...
-- `QuestRefusalText.ForThePlayer`: No task was recorded: {who} offered {fief} as its price, which is not theirs to give (only a fief their own clan holds, given by its head).
-- `QuestRefusalText.ForThePlayer`: a fief
-- `QuestRefusalText.GrantWords`: a favour
-- `QuestRefusalText.GrantWords`: a prisoner
-- `QuestRefusalText.GrantWords`: an item
 
 ## CalradiaRemembers.Portraits (1)
 

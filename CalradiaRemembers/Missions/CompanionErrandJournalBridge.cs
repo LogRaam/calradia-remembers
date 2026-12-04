@@ -124,7 +124,7 @@ namespace CalradiaRemembers.Missions
          try
          {
             CompanionErrandQuest mirror = FindMirror(mission.Id);
-            mirror?.UpdateStatus(CompanionErrandJournalText.BuildStatusLine(
+            mirror?.UpdateStatus(CompanionErrandJournalView.StatusLine(
                mission.Type, CompanionErrandQuest.ToJournalPhase(mission.Phase), mission.CompanionName, mission.DestinationName));
          }
          catch (Exception ex)

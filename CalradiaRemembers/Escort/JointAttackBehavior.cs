@@ -382,7 +382,7 @@ namespace CalradiaRemembers.Escort
             catch (Exception ex) { ModLog.Error($"[JOINT ARMY] ending failed: {ex.GetType().Name}: {ex.Message}"); }
 
             ModLog.Info($"[JOINT ARMY] ended ({end}): {lord?.Name} and the player against {r.TargetName}.");
-            if (!quiet) Notify(JointAttackPolicy.DescribeEnd(end, lord?.Name?.ToString()));
+            if (!quiet) Notify(EscortTextView.DescribeEnd(end, lord?.Name?.ToString()));
         }
 
         /// <summary>Points a lord-led army's leader at the target and holds his AI there (released once engaged).</summary>

@@ -78,9 +78,9 @@ namespace CalradiaRemembers.Verbs
             // road when both are open (Gabriel, 26/10/2026).
             var choices = roads.Select(r => new InquiryElement(r, Title(r), null, true, Describe(r, ruler))).ToList();
             MBInformationManager.ShowMultiSelectionInquiry(new MultiSelectionInquiryData(
-               LeaveHouseWording.InquiryTitle(words),
+               LeaveHouseView.InquiryTitle(words),
                CrText.T("{=CR_LEAVEHOUSE_PickerBody}{DESCRIPTIONS}\n\nThis cannot be undone.", ("DESCRIPTIONS", string.Join("\n\n", roads.Select(r => Describe(r, ruler))))),
-               choices, true, 1, 1, LeaveHouseWording.ConfirmButton, CrText.T("{=CR_LEAVEHOUSE_NotYet}Not yet"),
+               choices, true, 1, 1, LeaveHouseView.ConfirmButton(), CrText.T("{=CR_LEAVEHOUSE_NotYet}Not yet"),
                picked => Confirmed(ruler, picked?.FirstOrDefault()?.Identifier is LeaveHouseRoad r ? r : roads[0]),
                _ => Declined(ruler)), true);
 
@@ -124,7 +124,7 @@ namespace CalradiaRemembers.Verbs
       private static void Confirmed(Hero ruler, LeaveHouseRoad road)
       {
          LeaveHouseForRulerBehavior.Instance?.Request(ruler, road);
-         InformationManager.DisplayMessage(new InformationMessage(LeaveHouseWording.ChosenNotice(road, WordingFor(ruler))));
+         InformationManager.DisplayMessage(new InformationMessage(LeaveHouseView.ChosenNotice(road, WordingFor(ruler))));
       }
 
       private static LeaveHouseWordingFacts WordingFor(Hero ruler)

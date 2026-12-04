@@ -869,16 +869,41 @@
     <string id="CR_ENVOY_RidesUpToSpeak" text="An envoy of {LORD} rides up under a flag of truce and asks to speak with you about {CAPTIVE}, whom you hold." />
     <string id="CR_ENVOY_SendAway" text="Send them away" />
     <string id="CR_ENVOY_UnderFlagOfTruce" text="An envoy under a flag of truce" />
+    <!-- ERRAND -->
+    <string id="CR_ERRAND_ATown" text="a town" />
+    <string id="CR_ERRAND_Away" text="{NAME} is away on an errand." />
+    <string id="CR_ERRAND_OutboundBarter" text="{NAME} rides for {TOWN} to trade for a profit." />
+    <string id="CR_ERRAND_OutboundEnvoy" text="{NAME} rides for {TOWN} to carry your word as an envoy." />
+    <string id="CR_ERRAND_OutboundNews" text="{NAME} rides for {TOWN} to bring back news." />
+    <string id="CR_ERRAND_OutboundSpy" text="{NAME} rides for {TOWN} to scout it." />
+    <string id="CR_ERRAND_OutboundSteal" text="{NAME} rides for {TOWN} to steal something worth bringing home." />
+    <string id="CR_ERRAND_Reached" text="{NAME} has reached {TOWN}." />
+    <string id="CR_ERRAND_Returning" text="{NAME} is on the way back to you." />
+    <string id="CR_ERRAND_Waylaid" text="{NAME} was waylaid and taken captive; the errand waits until they are freed." />
+    <string id="CR_ERRAND_YourCompanion" text="Your companion" />
     <!-- ESCAPE -->
     <string id="CR_ESCAPE_XpRoguery" text="(+{ROGUERY} Roguery)" />
     <string id="CR_ESCAPE_XpRogueryAthletics" text="(+{ROGUERY} Roguery, +{ATHLETICS} Athletics)" />
     <!-- ESCORT -->
     <string id="CR_ESCORT_ArmyJoinsYou" text="{NAME} joins your army. The target: {TARGET}." />
     <string id="CR_ESCORT_ArmyNotRaised" text="The army with {NAME} could not be raised." />
+    <string id="CR_ESCORT_EndCaptured" text="{WHO} has been taken prisoner and rides with you no longer." />
+    <string id="CR_ESCORT_EndDead" text="{WHO} rides with you no longer." />
+    <string id="CR_ESCORT_EndSummoned" text="{WHO} breaks off: his liege has called the muster, and he must answer it. He rides for the war." />
+    <string id="CR_ESCORT_EndTerm" text="{WHO} has ridden with you as long as he agreed to, and returns to his own business." />
+    <string id="CR_ESCORT_EndWar" text="{WHO} turns away. There is war between your realms now, and no promise outlives that." />
+    <string id="CR_ESCORT_JointBrokenUp" text="The army you raised with {WHO} has broken up." />
+    <string id="CR_ESCORT_JointDone" text="The attack is done. {WHO} returns to other business." />
+    <string id="CR_ESCORT_JointPeace" text="Peace was made with the enemy. {WHO} returns to other business." />
+    <string id="CR_ESCORT_JointTermOver" text="The days promised are spent, and {WHO} returns to other business." />
     <string id="CR_ESCORT_YouMarchInArmy" text="You march in {NAME}'s army. The target: {TARGET}." />
+    <string id="CR_ESCORT_YourAlly" text="Your ally" />
+    <string id="CR_ESCORT_YourEscort" text="Your escort" />
     <!-- EXPLORE -->
     <string id="CR_EXPLORE_AllFound" text="Everything this place had to show you is found. You may end the scene when you wish." />
     <!-- GRUDGE -->
+    <string id="CR_GRUDGE_FormedAgainstOther" text="{HOLDER} now holds a grievance against {TARGET}." />
+    <string id="CR_GRUDGE_FormedAgainstYou" text="{HOLDER} now holds a grievance against you." />
     <string id="CR_GRUDGE_KinBloodGrudge" text="{NAME}'s kin now hold a blood grudge against you." />
     <!-- HELPPLEA -->
     <string id="CR_HELPPLEA_WillRemember" text="{NAME} will remember that you answered." />
@@ -920,6 +945,11 @@
     <string id="CR_ITEM_OfferGoodsWorth" text="Offer goods worth at least {VALUE} denars (whole stacks):" />
     <string id="CR_ITEM_PayInGoods" text="Pay in Goods" />
     <!-- LEAVEHOUSE -->
+    <string id="CR_LEAVEHOUSE_ChosenGiveAllHer" text="You will give {RULER} your lands and gold and wed her once this conversation is over and you are back at the map or a town's menu." />
+    <string id="CR_LEAVEHOUSE_ChosenGiveAllHim" text="You will give {RULER} your lands and gold and wed him once this conversation is over and you are back at the map or a town's menu." />
+    <string id="CR_LEAVEHOUSE_ChosenHeir" text="You will hand {HOUSE} to your heir and wed {RULER} once this conversation is over and you are back at the map or a town's menu." />
+    <string id="CR_LEAVEHOUSE_ConfirmButton" text="Take this road" />
+    <string id="CR_LEAVEHOUSE_InquiryTitle" text="Wed {RULER}: choose your road" />
     <string id="CR_LEAVEHOUSE_NotYet" text="Not yet" />
     <string id="CR_LEAVEHOUSE_PickerBody" text="{DESCRIPTIONS}&#10;&#10;This cannot be undone." />
     <!-- LETTER -->
@@ -969,6 +999,9 @@
     <string id="CR_LETTER_OfferNoLongerHonoured" text="(The offer can no longer be honoured.)" />
     <string id="CR_LETTER_OfferSetAside" text="You set {NAME}'s offer aside." />
     <string id="CR_LETTER_OneDay" text="1 day" />
+    <string id="CR_LETTER_OpeningUnwritten" text="You break the seal of {SENDER}'s letter. It is being written, and opens when it is ready." />
+    <string id="CR_LETTER_RegardCooler" text="{READER} read your letter and regards you more coldly. ({SHIFT})" />
+    <string id="CR_LETTER_RegardWarmer" text="{READER} read your letter and regards you more warmly. ({SHIFT})" />
     <string id="CR_LETTER_ReplyByLetter" text="Reply by letter" />
     <string id="CR_LETTER_ReplySent" text="Your reply to {NAME} has been sealed and sent." />
     <string id="CR_LETTER_RiderLeaves" text="Of course. A rider leaves within the hour. Who shall receive your message?" />
@@ -1486,6 +1519,8 @@
     <!-- PLEA -->
     <string id="CR_PLEA_JournalDidNotCome" text="You did not come to {PLACE}." />
     <string id="CR_PLEA_JournalSiegeOver" text="The siege of {PLACE} is over." />
+    <string id="CR_PLEA_ReliefFood" text="Your train brings food into {PLACE}." />
+    <string id="CR_PLEA_ReliefHeart" text="Your arrival gives {PLACE} heart: men come to the walls, and your train brings food." />
     <!-- QUEST -->
     <string id="CR_QUEST_Abandoned" text="You abandoned {GIVER}'s task ({DEED}). -{PENALTY} regard." />
     <string id="CR_QUEST_AlreadyCarry" text="No new task was recorded: you already carry one for {GIVER}." />
@@ -1534,6 +1569,20 @@
     <string id="CR_QUEST_OFFER_Regard" text="their regard" />
     <string id="CR_QUEST_OFFER_TitleBargain" text="{GIVER} names a price" />
     <string id="CR_QUEST_OFFER_TitleTask" text="{GIVER} asks a task of you" />
+    <string id="CR_QUEST_REFUSAL_AFief" text="a fief" />
+    <string id="CR_QUEST_REFUSAL_FiefNotTheirs" text="No task was recorded: {GIVER} offered {FIEF} as its price, which is not theirs to give (only a fief their own clan holds, given by its head)." />
+    <string id="CR_QUEST_REFUSAL_FiefRewardsOff" text="No task was recorded: {GIVER} offered a fief as its price, and fiefs are not quest rewards in your settings (&quot;Allow Fief And Marriage Quest Rewards&quot;). Ask for another reward." />
+    <string id="CR_QUEST_REFUSAL_GrantFavour" text="a favour" />
+    <string id="CR_QUEST_REFUSAL_GrantItem" text="an item" />
+    <string id="CR_QUEST_REFUSAL_GrantNotPayable" text="No task was recorded: {GIVER} offered {GRANT} as its price, which the game cannot pay yet. Ask for coin or their favour instead." />
+    <string id="CR_QUEST_REFUSAL_GrantPrisoner" text="a prisoner" />
+    <string id="CR_QUEST_REFUSAL_GrantTroops" text="troops" />
+    <string id="CR_QUEST_REFUSAL_HandNotTheirs" text="No task was recorded: {GIVER} offered a hand in marriage that is not theirs to give." />
+    <string id="CR_QUEST_REFUSAL_MarriageRewardsOff" text="No task was recorded: {GIVER} offered a marriage as its price, and marriages are not quest rewards in your settings (&quot;Allow Fief And Marriage Quest Rewards&quot;). Ask for another reward." />
+    <string id="CR_QUEST_REFUSAL_NotHireable" text="No task was recorded: {GIVER} offered their service as its price, but they are not free to take service." />
+    <string id="CR_QUEST_REFUSAL_NotPlaced" text="No task was recorded: what they offered could not be matched to the world. Ask them to restate it." />
+    <string id="CR_QUEST_REFUSAL_PactProtects" text="No task was recorded: {GIVER} asked a deed against a realm your realm is bound to by a non-aggression pact." />
+    <string id="CR_QUEST_REFUSAL_They" text="they" />
     <string id="CR_QUEST_RansomAdvance" text="{GIVER} hands you {GOLD} denars to buy back {TARGET}. What you do not spend is yours." />
     <string id="CR_QUEST_ReceiveItem" text="You receive {ITEM}." />
     <string id="CR_QUEST_ReceiveItems" text="You receive {ITEM} x{COUNT}." />

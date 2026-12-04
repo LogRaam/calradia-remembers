@@ -6,7 +6,7 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 727 types in 67 namespaces, 4 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 734 types in 67 namespaces, 4 without a summary
 - **Logic (pure, `CalradiaRemembers.Logic`)**: 1923 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 310 types in 17 namespaces, 9 without a summary
 
@@ -446,10 +446,11 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `RegardHouseVM` | public class | One house of a row: the game's banner element, and a note beneath ("at war", "through Manteos"). |
 | `RegardPersonRowVM` | public class | One friend or enemy: the portrait, the status beside it, the reason beneath, a pale green or red marker. |
 
-### CalradiaRemembers.Escort (2)
+### CalradiaRemembers.Escort (3)
 
 | Type | Kind | What it is |
 |---|---|---|
+| `EscortTextView` | internal static class | The notices of an escort or a joint army coming to an end, in the player's language. |
 | `FollowMeBehavior` | public class | Persists active follow_me escorts (a lord's own party riding with the player) and advances/ends each daily. |
 | `JointAttackBehavior` | public class | Raises, steers and ends the one army a lord forms with the player to attack a named enemy. |
 
@@ -533,22 +534,24 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `VassalRewards` | internal static class | The game's oath rewards for an oath sworn through CR. |
 | `WarLevyDesk` | internal static class | The one door to the war levy for the conversation's hand-overs and context. |
 
-### CalradiaRemembers.Grudges (6)
+### CalradiaRemembers.Grudges (7)
 
 | Type | Kind | What it is |
 |---|---|---|
 | `ExecutedKinGrudgeBehavior` | public class | Listens for CampaignEvents.HeroKilledEvent; when the PLAYER personally executes a lord, plants an GrudgeSource.ExecutedKin vendetta grudge on that lord's close living kin (spouse, parents, adult children, adult siblings)... |
+| `GrudgeBannerView` | internal static class | The quick-info banner naming who now holds a grievance, and against whom. |
 | `GrudgeBehavior` | public class | Owns the persisted GrudgeLedger and the one-shot backfill that synthesizes grudges from the markers already sitting in a save (the ROADMAP's hard save-migration requirement). |
 | `GrudgeBridge` | internal static class | Bridges a live Hero/NpcProfile pair to the pure Grudges DTOs. |
 | `GrudgeResolutionAttemptResult` | public class | The outcome of one GrudgeResolutionService.TryResolveDominant call: whether a resolvable live grudge against the player existed at all, the verdict when it did, and the affected Grudge itself (already mutated in place wh... |
 | `GrudgeResolutionService` | public static class | Shared glue between the make_amends verb and the gift-routing hooks (ExecuteTakeGold, ExecuteGiveItem): evaluate the player's offered gesture against the holder's dominant resolvable live grudge, apply the verdict, and p... |
 | `SwayExposureBehavior` | public class | Owns the delayed reveal for the GrudgeSource.SwayExposed grudge source. |
 
-### CalradiaRemembers.HelpPleas (1)
+### CalradiaRemembers.HelpPleas (2)
 
 | Type | Kind | What it is |
 |---|---|---|
 | `HelpPleaBehavior` | public class | Sees a friend's crisis, sends the plea, and holds the player to what happens next. |
+| `HelpPleaView` | internal static class | What the player is told when their arrival relieves a besieged seat. |
 
 ### CalradiaRemembers.Initiative (2)
 
@@ -587,7 +590,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `JealousyCultureLoader` | public static class | Loads and caches jealousy_cultures.json from the mod's ModuleData folder, keyed by culture display name ("Khuzait", "Battania", …) to match Mapping.CulturalTraditionsLoader and stay interoperable with conversion mods. |
 | `JealousyCultureProfile` | public class | The on-disk shape of a culture's stance on romantic exclusivity, deserialized from jealousy_cultures.json. |
 
-### CalradiaRemembers.Letters (39)
+### CalradiaRemembers.Letters (40)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -614,6 +617,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `LetterIntentionResolver` | public static class | Decides whether a pending letter should be dropped as stale. |
 | `LetterMemoryFinalizer` | public static class | Records a letter's SUBSTANCE, not just its arrival, into the sender NPC's own memory. |
 | `LetterMutationQueue` | public static class | Marshals letter-generation mutations from LLM continuation threads onto the main game thread. |
+| `LetterNoticeView` | internal static class | The banners a letter raises, in the player's language. |
 | `LetterPleas` | public static class | The door to the pleas, set by the campaign behaviour that keeps them. |
 | `LetterPopupManager` | public static class | Presents a delivered letter to the player on the parchment courier window. |
 | `LetterRegardService` | public static class | Moves a letter reader's regard by their judgement of the player's letter. |
@@ -756,7 +760,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `MemoryCompressionBehavior` | public class | Runs one memory-compression pass a day, for the character whose history has grown longest. |
 | `MemoryCompressionService` | public static class | Runs the LLM memory compressor for one character and applies the result safely. |
 
-### CalradiaRemembers.Missions (18)
+### CalradiaRemembers.Missions (19)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -765,6 +769,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `CompanionAudienceTopicResolver` | public static class | Scans one companion's live state against all eight found-topics. |
 | `CompanionAudienceTopicScan` | public class | One of the five found-topics as scanned against live state for a given companion. |
 | `CompanionErrandJournalBridge` | public static class | Bridges CompanionMission (the persisted record, authority, owned by CompanionMissionBehavior's _active list) and CompanionErrandQuest (the QuestBase mirror in the vanilla quest journal). |
+| `CompanionErrandJournalView` | internal static class | The journal line telling where a companion's errand stands, in the player's language. |
 | `CompanionErrandQuest` | public class | A thin QuestBase wrapper around a companion errand (CompanionMission) that makes it visible in Bannerlord's native quest journal, modeled directly on CalradiaRemembers.Quests.CalradiaRemembersQuest. |
 | `CompanionHappinessBehavior` | public class | Drives companion happiness over time and runs the retention loop (audience requests, then a farewell letter) for one who stays unhappy. |
 | `CompanionHappinessService` | public static class | The single place a companion's happiness is read from / written to their profile. |
@@ -820,7 +825,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `PortraitSpikeViewModel` | public class | View model for the portrait-spike test overlay: a runtime sprite plus a status line. |
 | `RuntimePortraitFactory` | internal static class | Builds a GauntletUI Sprite from an image file on disk. |
 
-### CalradiaRemembers.Quests (18)
+### CalradiaRemembers.Quests (19)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -837,6 +842,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `QuestFactory` | public static class | Turns a QuestProposal (the LLM's words) into a concrete, persistable InformalQuest by resolving its named target to a real settlement, hero, or faction and computing the deadline. |
 | `QuestJournalBridge` | public static class | Bridges InformalQuest (our persisted record, authority) and CalradiaRemembersQuest (the QuestBase mirror that appears in the vanilla quest journal). |
 | `QuestOfferView` | internal static class | The offer a character puts to the player, in the player's language. |
+| `QuestRefusalView` | internal static class | The refusal notice the player reads when an offered task could not be recorded. |
 | `QuestService` | public static class | Owns the quest lifecycle on the SDK side of the bridge: issuing a quest the LLM offered, paying out a quest the LLM acknowledged as done, and the daily checks that expire overdue quests (with a consequence) or cancel one... |
 | `TaleCompanyFightNoChiefPatch` | public static class | Play test 1 (Gabriel, 10/10/2026): "can we not have the chief at all, and when the camp is beaten, go on with the tale's next stage?" The hideout controller already has that state, WithoutBossFight (every bandit spawns a... |
 | `TaleCompanyFightSpike` | public class | The spike's menu option and battle-end report. |
@@ -989,7 +995,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `CrSpikeState` | public class | The spike's game state: deliberately empty, it exists only to be pushed so a screen binds to it. |
 | `SpikeCaptiveBarterable` | internal class | A captive the player holds, offered to a buyer at the price our policy lets that buyer pay. |
 
-### CalradiaRemembers.Verbs (33)
+### CalradiaRemembers.Verbs (34)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1010,6 +1016,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `HearAccountVerb` | public class | hear_account: the player explains or justifies a grievance this NPC knowingly holds against them. |
 | `IConversationVerb` | public interface | One self-contained conversation verb (e.g. give_influence): its eligibility, the prompt text it teaches the LLM, and its execution when the LLM emits the matching [ACTION]. |
 | `LeaveHouseToWedVerb` | public class | leave_house_to_wed: a ruler who heads her house accepts the player as a spouse on her one condition, that the player leaves THEIR house to join hers (Gabriel, 26/10/2026: "Jamais elle laissera son trone"). |
+| `LeaveHouseView` | internal static class | The road-choice window's title and button, and the notice that a road was chosen. |
 | `LendTroopsVerb` | public class | lend_troops (RP with teeth, increment 1): an NPC leading their own party gives the player some of their own soldiers to keep. |
 | `MakeAmendsVerb` | public class | make_amends: the player sincerely apologises or offers, in words, to set right a grievance this NPC KNOWINGLY holds against them. |
 | `PayBountyVerb` | public class | pay_bounty: the player pays a lord of a realm to lift its price on their head. |

@@ -48,7 +48,7 @@ namespace CalradiaRemembers.Missions
          _companionId = companion.StringId;
          _missionId = mission.Id;
 
-         AddLog(new TextObject(CompanionErrandJournalText.BuildStatusLine(
+         AddLog(new TextObject(CompanionErrandJournalView.StatusLine(
             mission.Type, ToJournalPhase(mission.Phase), mission.CompanionName, mission.DestinationName)));
          SetDialogs();
          StartQuest();

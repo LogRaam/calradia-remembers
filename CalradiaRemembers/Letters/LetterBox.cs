@@ -306,7 +306,7 @@ namespace CalradiaRemembers.Letters
             _writingSession = _session;
             _awaitingPrewrite = boxed;
             BeginWait(true);
-            MBInformationManager.AddQuickInformation(new TextObject(LetterWaitNotice.Opening(boxed.Sender.Name)));
+            MBInformationManager.AddQuickInformation(new TextObject(LetterNoticeView.Opening(boxed.Sender.Name)));
 
             return true;
          }
@@ -316,7 +316,7 @@ namespace CalradiaRemembers.Letters
             _writing = boxed;
             _writingSession = _session;
             BeginWait(unwritten);
-            MBInformationManager.AddQuickInformation(new TextObject(unwritten ? LetterWaitNotice.Opening(boxed.Sender.Name) : CrText.T("{=CR_LETTER_BreakSeal}You break the seal of {NAME}'s letter.", ("NAME", boxed.Sender.Name))));
+            MBInformationManager.AddQuickInformation(new TextObject(unwritten ? LetterNoticeView.Opening(boxed.Sender.Name) : CrText.T("{=CR_LETTER_BreakSeal}You break the seal of {NAME}'s letter.", ("NAME", boxed.Sender.Name))));
             ModLog.Info($"[LETTERBOX] {(unwritten ? "writing" : "translating")} {boxed.Sender.Name}'s letter ({boxed.Letter.Reason}) as of day {boxed.Letter.SentOnDay}.");
             (unwritten ? LetterGenerationService.WriteEnvelopeAsync(boxed.Letter, boxed.Sender) : LetterGenerationService.TranslateFixedLetterAsync(boxed.Letter, boxed.Sender))
                .ContinueWith(t => Written.Enqueue(new KeyValuePair<BoxedLetter, string>(boxed, t.Status == TaskStatus.RanToCompletion ? t.Result : null)));

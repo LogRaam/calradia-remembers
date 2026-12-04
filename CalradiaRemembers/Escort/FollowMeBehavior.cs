@@ -219,7 +219,7 @@ namespace CalradiaRemembers.Escort
                 // Every ending is spoken now. All four of the old ones were silent, visible only in a log no
                 // player reads, which is the same complaint as the promise that never happened: something was
                 // agreed, something else occurred, and nobody said a word about it.
-                Notify(EscortContinuationPolicy.Describe(reason, lord?.Name?.ToString()));
+                Notify(EscortTextView.Describe(reason, lord?.Name?.ToString()));
 
                 return;
             }
