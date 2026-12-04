@@ -143,7 +143,9 @@ seduce a married NPC; this is the reverse: an NPC with a goal toward a player wh
    under save key `cr_temptation_arc` (one pursuer, refusals by day), hands the encounter context her goal and tactic through
    the desk `EncounterContextBuilder.TemptationFor`; `TemptationArcPolicy` (one at a time, a refusal holds a season, a pursuit
    ends on its own after a year: the backstop until refusals are detected); MCM "Enable Temptation" (off); gate kind
-   `ActionKind.Temptation`; `cr.temptation [status|why|refuse|clear]`; cr.test temptation. STILL TO DO in 3: (3b) the CrAims
+   `ActionKind.Temptation`; `cr.temptation [status|why|refuse|clear]`; cr.test temptation. 3b and 3c BUILT 04/12/2026
+   (Gabriel: "refus net. tu peux faire 3b et 3c"): `TemptationAimPolicy` + `TemptationBehavior.SyncAim` (letters and
+   audiences, voiced only in the audience she sought), verb `accept_refusal` (a plain refusal only). WAS TO DO in 3: (3b) the CrAims
    seeding (Letter + Audience only, source `CalradiaRemembers.Temptation`, never displacing a lord's own aim, retracted
    whenever she stops pursuing), (3c) DETECTING the player's refusal in play (no signal exists: no event type, no verb).
    Not play-verified.

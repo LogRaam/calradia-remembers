@@ -4252,7 +4252,7 @@ to share a word; sometimes it is one concept that should have one home. Either w
 
 | Constant | Value | What it is |
 |---|---|---|
-| `LeanDescriptionChars` | 75 | What one action's description is cut to in Lean. |
+| `LeanDescriptionChars` | 74 | What one action's description is cut to in Lean. |
 
 ### AttractionEvolutionPolicy
 

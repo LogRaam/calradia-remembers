@@ -81,6 +81,13 @@ Not a defect by itself. It is the reason an "executed but was not taught this tu
 - the bridge refuses:
   - $"({npcHero.Name} cannot accept such a household: {PluralAcceptancePolicy.WhyNot(facts)}.)"
 
+### accept_refusal
+
+- executor: `Execute`
+- taught in: no prompt section names it
+- taught when: no gate found
+- the bridge refuses: never
+
 ### admit_secret_lover
 
 - executor: `Execute`

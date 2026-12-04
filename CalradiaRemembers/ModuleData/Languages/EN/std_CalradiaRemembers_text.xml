@@ -1314,6 +1314,7 @@
     <string id="CR_OUTCOME_TakesCustodyOf" text="{NAME} takes custody of {PRISONER_HERO}." />
     <string id="CR_OUTCOME_TakesLeaveAndTurnsBack" text="{NAME} takes leave and turns back to their own business." />
     <string id="CR_OUTCOME_TakesSoldiersFromYourRanks" text="{NAME} takes {MEN} soldiers from your ranks toward the levy, counted at {TAKEN} denars.{AFTER_PAYMENT}" />
+    <string id="CR_OUTCOME_TakesYourRefusal" text="{NAME} takes your refusal and lets you be." />
     <string id="CR_OUTCOME_TakesYourRefusalHardThe" text="{NAME} takes your refusal hard; the wound between you deepens." />
     <string id="CR_OUTCOME_TermFealty" text="her house's fealty" />
     <string id="CR_OUTCOME_TermGoodwill" text="her goodwill" />
@@ -1346,6 +1347,7 @@
     <string id="CR_OUTCOME_TurnsAgainst" text="{NAME} turns against {TARGET}. ({DELTA})" />
     <string id="CR_OUTCOME_WarmsToward" text="{NAME} warms toward {TARGET}. ({DELTA})" />
     <string id="CR_OUTCOME_WasHandedOverButCould" text="({GIVE} was handed over, but {RECEIVE} could not be delivered to you. Any gold for the exchange is returned.)" />
+    <string id="CR_OUTCOME_WasNotPursuingYou" text="({NAME} was not pursuing you.)" />
     <string id="CR_OUTCOME_WhatThereWasIsOver" text="(What there was between you and {WHO} is over.)" />
     <string id="CR_OUTCOME_WhatToldYouOf" text="What {INFORMANT} told you of {TOWN}: {REPORT}." />
     <string id="CR_OUTCOME_WhichRealmIsThePeace" text="(Which realm is the peace to be brokered with? {NAME}'s war has no named enemy here.)" />

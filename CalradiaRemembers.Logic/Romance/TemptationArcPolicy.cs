@@ -61,5 +61,16 @@ namespace CalradiaRemembers.Logic.Romance
       /// <summary>The standing pursuit has lasted its full length: it ends on its own and is closed like a refusal.</summary>
       public static bool PursuitHasRunItsCourse(TemptationArcFacts facts)
          => facts != null && !string.IsNullOrEmpty(facts.ActivePursuerId) && facts.Today - facts.ActiveSinceDay >= facts.PursuitLastsDays;
+
+      /// <summary>
+      ///   What she remembers of the plain refusal she accepted (increment 3c), in her own words, so the next conversation
+      ///   meets a woman who knows she was turned away rather than one starting over. Names the player when known.
+      /// </summary>
+      public static string RefusalMemoryLine(string playerName)
+      {
+         string who = string.IsNullOrWhiteSpace(playerName) ? "The player" : playerName.Trim();
+
+         return $"{who} turned me away plainly, for the sake of their marriage. I took the answer and let them be.";
+      }
    }
 }

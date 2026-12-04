@@ -135,6 +135,9 @@ namespace CalradiaRemembers.Mapping
       /// <summary>reconcile_with (kurushimi00, 06/11/2026): only while someone present is someone this character holds a pardonable wrong against.</summary>
       private static readonly string[] PeaceVerbs = {"reconcile_with"};
 
+      /// <summary>accept_refusal (Temptation 3c, Gabriel 04/12/2026): only while this character pursues the married player here.</summary>
+      private static readonly string[] TemptationVerbs = {"accept_refusal"};
+
       /// <summary>
       ///   CR's own verbs taught by another path, so they belong in no list here: pay_for_silence inline in the held-secret
       ///   section (its TeachingText is null), rob_npc, assault_npc and kill_npc by their catalogue line, in both compositions.
@@ -2027,6 +2030,9 @@ namespace CalradiaRemembers.Mapping
 
          // reconcile_with, only while someone present is someone this character could make peace with.
          sb.Append(VerbRegistry.Instance.ComposeTeachings(verbCtx, PeaceVerbs));
+
+         // accept_refusal, only while this character pursues the married player in this conversation.
+         sb.Append(VerbRegistry.Instance.ComposeTeachings(verbCtx, TemptationVerbs));
 
          // Their own hidden affair: theirs to keep, never to lie about (Gabriel, 01/11/2026). The bond pack refuses a secret by design.
          sb.Append(HiddenAffairBehavior.Instance?.PromptFor(hero));

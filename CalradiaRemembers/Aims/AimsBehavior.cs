@@ -42,6 +42,13 @@ namespace CalradiaRemembers.Aims
       /// <summary>The source tag of the aims Calradia Remembers seeds itself.</summary>
       internal const string CrSource = "CalradiaRemembers";
 
+      /// <summary>
+      ///   The source tag of the Temptation pursuer's aim (letters and audiences, ROADMAP 3b). Written here so this namespace
+      ///   never names Temptation: in an ordinary conversation the temptation section states her desire, so the aim is
+      ///   voiced only in the audience she sought for it.
+      /// </summary>
+      internal const string TemptationSource = "CalradiaRemembers.Temptation";
+
       private static bool _subscribed;
 
       // Lords who sought the player for their aim (an audience granted, a meeting on the road): the next conversation
@@ -179,6 +186,9 @@ namespace CalradiaRemembers.Aims
       {
          StandingAim aim = hero == null ? null : Book.ForNpc(hero.StringId);
          if (aim == null || string.Equals(aim.SourceMod, CrSource, StringComparison.OrdinalIgnoreCase)) return null;
+         // The audience opener points at WHAT YOU WANT, so her aim is voiced there; anywhere else the temptation section
+         // already carries it, and saying it twice in one prompt would repeat her.
+         if (string.Equals(aim.SourceMod, TemptationSource, StringComparison.Ordinal) && !Leave.MayRaise(sessionId)) return null;
 
          return new AimForContext {
             Want = aim.Want,

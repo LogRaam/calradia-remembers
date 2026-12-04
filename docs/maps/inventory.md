@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 725 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1921 types in 63 namespaces, 14 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 726 types in 67 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1923 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 310 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -20,7 +20,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | 31500+ | Mod | `Diagnostics/CrSelfTest.cs` |
 | 10000+ | Sdk | `Prompts/PromptBuilder.cs` |
 | 6500+ | Mod | `GameState/BannerlordGameStateBridge.cs` |
-| 4500+ | Mod | `Mapping/EncounterContextBuilder.cs` |
+| 5000+ | Mod | `Mapping/EncounterContextBuilder.cs` |
 | 4000+ | Mod | `Chat/ChatViewModel.cs` |
 | 3000+ | Mod | `Chat/ChatViewModel.Exchanges.cs` |
 | 2500+ | Mod | `Chat/CouncilLift.cs` |
@@ -988,10 +988,11 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `CrSpikeState` | public class | The spike's game state: deliberately empty, it exists only to be pushed so a screen binds to it. |
 | `SpikeCaptiveBarterable` | internal class | A captive the player holds, offered to a buyer at the price our policy lets that buyer pay. |
 
-### CalradiaRemembers.Verbs (32)
+### CalradiaRemembers.Verbs (33)
 
 | Type | Kind | What it is |
 |---|---|---|
+| `AcceptRefusalVerb` | public class | accept_refusal: the Temptation pursuer accepts the player's plain refusal and lets go for a season. |
 | `AdmitSecretLoverVerb` | public class | admit_secret_lover: the player confesses to this NPC that they are the hidden lover behind a whispered scandal; the NPC now privately knows the identity. |
 | `ArrangeMatchVerb` | public class | arrange_match (fkasad, Nexus, 01/10/2026: "Playing wingman for a guy trying hard to get a girl married?"; Gabriel: a real marriage): the head of a lady's house (or the lady herself, when she answers for herself) gives he... |
 | `BuyPrisonerVerb` | public class | buy_prisoner: the NPC pays the player gold for a hero captive the player's party holds. |
@@ -2969,7 +2970,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `RescueGratitudePolicy` | public static class | Decides how strongly an NPC reacts to being rescued (or to a loved one being rescued) by the player. |
 | `RescueTie` | public enum | How the freed prisoner relates to the player, deciding the shape of their gratitude. |
 
-### CalradiaRemembers.Logic.Romance (64)
+### CalradiaRemembers.Logic.Romance (66)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -3031,6 +3032,8 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SecretReaction` | public class | What the reader does about it. |
 | `SecretReactionPolicy` | public static class | From the model's one-word reading to a severity, and from a severity to a reaction. |
 | `SecretSeverity` | public enum | How an intercepted letter touches the lord who read it. |
+| `TemptationAimFacts` | public class | Whether the pursuer may write and seek the player out now, read by the host each day. |
+| `TemptationAimPolicy` | public static class | The pursuer's standing aim toward the married player: whether she holds one now, and its words. |
 | `TemptationArcFacts` | public class | The arc's state as it stands for one NPC, read from the save by the host. |
 | `TemptationArcPolicy` | public static class | The arc rules: one pursuer at a time, the cooldown after a refusal, and the end of a pursuit gone stale. |
 | `TemptationBlock` | public enum | Why she does not pursue: the first gate that stopped her. |

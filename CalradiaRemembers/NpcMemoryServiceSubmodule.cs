@@ -563,6 +563,9 @@ namespace CalradiaRemembers
          Aims.AimsBehavior.Raised += CrAims.OnRaised;
          // A peace made in a conversation reaches the public door (Verbs cannot name it).
          Verbs.ReconcileWithVerb.PeaceMade = CrPairRegard.OnPeaceMade;
+         // Temptation 3c (04/12/2026): accept_refusal asks the arc and records the refusal; Verbs never names Temptation.
+         Verbs.AcceptRefusalVerb.PursuesThePlayer = h => Temptation.TemptationBehavior.Instance?.ForConversation(h, CrConversation.CurrentSessionId) != null;
+         Verbs.AcceptRefusalVerb.RefusalAccepted = id => Temptation.TemptationBehavior.Instance?.RecordRefusal(id);
          // The world's initiative tells the player's own conversations from the turns it gave, and lets them settle after one.
          CrConversation.Started += info => Initiative.WorldInitiativeBehavior.Instance?.NoteConversationStarted(info?.NpcId);
          CrConversation.Ended += _ => Initiative.WorldInitiativeBehavior.Instance?.NoteSettled();

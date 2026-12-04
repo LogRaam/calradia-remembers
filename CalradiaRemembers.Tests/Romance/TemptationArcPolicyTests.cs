@@ -21,6 +21,12 @@ namespace CalradiaRemembers.Tests.Romance
       private const int Season = 21;
       private const int Year = 84;
 
+      // STAKE: increment 3c, a refusal she accepted is remembered, so she does not greet the player next time as if it
+      // never happened.
+      [Test]
+      public void GIVEN_a_plain_refusal_she_accepted_WHEN_she_remembers_it_THEN_the_memory_names_the_player_and_her_letting_go()
+         => TemptationArcPolicy.RefusalMemoryLine("Gabriel").Should().Contain("Gabriel turned me away plainly").And.Contain("let them be");
+
       // STAKE: one at a time (ROADMAP guard). While Brenna pursues the player, Eirlys waits her turn.
       [Test]
       public void GIVEN_another_npc_pursuing_WHEN_a_second_is_judged_THEN_she_waits()

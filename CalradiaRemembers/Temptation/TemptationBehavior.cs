@@ -14,12 +14,15 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
+using CalradiaRemembers.Aims;
 using CalradiaRemembers.Behaviors;
 using CalradiaRemembers.Foundation;
 using CalradiaRemembers.Jealousy;
 using CalradiaRemembers.Letters;
 using CalradiaRemembers.Logic;
+using CalradiaRemembers.Logic.Aims;
 using CalradiaRemembers.Logic.Romance;
 using CalradiaRemembers.Mapping;
 using Newtonsoft.Json;
@@ -67,6 +70,7 @@ namespace CalradiaRemembers.Temptation
 
       public override void RegisterEvents()
       {
+         CampaignEvents.DailyTickEvent.AddNonSerializedListener(this, SyncAim);
       }
 
       public override void SyncData(IDataStore dataStore)
@@ -137,6 +141,70 @@ namespace CalradiaRemembers.Temptation
          if (string.Equals(Arc.PursuerId, npcId, StringComparison.Ordinal)) Arc.PursuerId = null;
          if (string.Equals(_conversationNpcId, npcId, StringComparison.Ordinal)) _conversationIntent = null;
          ModLog.Info($"[TEMPTATION] {npcId} lets go of the player (refused or run its course); cooldown {CampaignTime.DaysInSeason} days.");
+         SyncAim();
+      }
+
+      /// <summary>
+      ///   Keeps the pursuer's letters-and-audiences aim in the CrAims book in step with the arc (ROADMAP 3b): registered
+      ///   while she pursues and may act, withdrawn the moment she stops (a refusal, the year run out, a switch off, her
+      ///   death). An aim she already holds from another source is never displaced. Daily, and at each change of the arc.
+      /// </summary>
+      internal void SyncAim()
+      {
+         try
+         {
+            AimsBehavior aims = AimsBehavior.Instance;
+            if (aims == null) return;
+
+            string pursuerId = Arc.PursuerId;
+            foreach (StandingAim stale in aims.Book.All.Where(a => a.SourceMod == AimsBehavior.TemptationSource && a.NpcId != pursuerId).ToList())
+            {
+               aims.Retract(AimsBehavior.TemptationSource, stale.Id);
+               ModLog.Info($"[TEMPTATION] {stale.NpcId} no longer pursues the player: her letters and audiences stop.");
+            }
+
+            if (string.IsNullOrEmpty(pursuerId)) return;
+
+            Hero hero = Hero.FindFirst(h => h != null && h.StringId == pursuerId);
+            TemptationIntent intent = hero == null ? null : Judge(hero).Intent;
+            var facts = new TemptationAimFacts {
+               FeatureEnabled = ModSettings.EnableTemptation,
+               AdultContentOn = ModSettings.AdultContentLevel != AdultContentLevel.Off,
+               IsThePursuer = true,
+               InTheWorld = hero != null && HeroPresence.IsInTheWorld(hero),
+               MayActTowardPlayer = hero != null && ActionGate.Allows(hero, ActionKind.Temptation),
+               PursuitHasRunItsCourse = TemptationArcPolicy.PursuitHasRunItsCourse(ArcFor(pursuerId)),
+               Goal = intent?.Goal ?? TemptationGoal.None
+            };
+
+            string id = TemptationAimPolicy.AimId(pursuerId);
+            StandingAim held = aims.Book.ForNpc(pursuerId);
+            bool ours = held != null && held.SourceMod == AimsBehavior.TemptationSource;
+            if (!TemptationAimPolicy.HoldsAnAim(facts))
+            {
+               if (ours && aims.Retract(AimsBehavior.TemptationSource, held.Id))
+                  ModLog.Info($"[TEMPTATION] {hero?.Name} stops writing and seeking the player out (goal {facts.Goal}).");
+               return;
+            }
+
+            string want = TemptationAimPolicy.Want(facts.Goal);
+            if (ours && held.Want == want) return;
+
+            AimAdmission admitted = aims.Register(new StandingAim {
+               Id = id,
+               NpcId = pursuerId,
+               SourceMod = AimsBehavior.TemptationSource,
+               Want = want,
+               PlayerPart = TemptationAimPolicy.PlayerPart(facts.Goal),
+               Channels = TemptationAimPolicy.Channels,
+               ExpiresOnDay = Arc.SinceDay + CampaignTime.DaysInSeason * CampaignTime.SeasonsInYear
+            });
+            ModLog.Info($"[TEMPTATION] {hero?.Name} may write to and seek out the player ({facts.Goal}): {admitted}.");
+         }
+         catch (Exception ex)
+         {
+            ModLog.Error($"[TEMPTATION] aim sync failed: {ex.GetType().Name}: {ex.Message}");
+         }
       }
 
       /// <summary>Puts back an arc saved as JSON (the self-test restores the player's real arc after exercising it).</summary>
@@ -145,6 +213,7 @@ namespace CalradiaRemembers.Temptation
          Arc = (string.IsNullOrEmpty(json) ? null : JsonConvert.DeserializeObject<TemptationArcState>(json)) ?? new TemptationArcState();
          Arc.EndedOn ??= new Dictionary<string, int>(StringComparer.Ordinal);
          ForgetConversation();
+         SyncAim();
       }
 
       /// <summary>Forgets the whole arc (the debug command's clear).</summary>
@@ -152,6 +221,7 @@ namespace CalradiaRemembers.Temptation
       {
          Arc = new TemptationArcState();
          ForgetConversation();
+         SyncAim();
       }
 
       /// <summary>
@@ -193,6 +263,7 @@ namespace CalradiaRemembers.Temptation
                   Arc.PursuerId = hero.StringId;
                   Arc.SinceDay = Today;
                   ModLog.Info($"[TEMPTATION] {hero.Name} begins to pursue the player: {intent.Goal}, by {intent.Tactic}.");
+                  SyncAim();
                }
 
                _conversationNpcId = hero.StringId;
@@ -207,6 +278,7 @@ namespace CalradiaRemembers.Temptation
             {
                Arc.PursuerId = null;
                ModLog.Info($"[TEMPTATION] {hero.Name}'s pursuit ends: {intent.Block}.");
+               SyncAim();
             }
          }
          catch (Exception ex)

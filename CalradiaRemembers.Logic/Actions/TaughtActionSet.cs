@@ -213,7 +213,8 @@ namespace CalradiaRemembers.Logic.Actions
          "pay_bounty",
          "extort",
          "expose_secret",
-         "reconcile_with"
+         "reconcile_with",
+         "accept_refusal"
       };
 
       /// <summary>

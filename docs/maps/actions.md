@@ -31,7 +31,7 @@ the subject of news, and the verbs a model emits in conversation have their own 
 | `ReceiveLetter` | `CourierService.CanReceiveLetter` |
 | `RoadInterception` | `InterceptionBehavior.TryStartInterception` |
 | `StanceConsequence` | `StanceConsequenceBehavior.CanWrite` |
-| `Temptation` | `TemptationBehavior.FactsFor` |
+| `Temptation` | `TemptationBehavior.FactsFor`, `TemptationBehavior.SyncAim` |
 | `TrialSeat` | `ArrestBehavior.TrialBench` |
 | `Ward` | `CouncilWardBehavior.TryStart`, `WardCandidateResolver.IsEligible` |
 | `Warrant` | `ArrestBehavior.Charge` |

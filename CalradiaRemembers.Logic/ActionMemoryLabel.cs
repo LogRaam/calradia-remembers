@@ -114,6 +114,7 @@ namespace CalradiaRemembers.Logic
             case "extort": return "A threat for coin";
             case "expose_secret": return "A secret told";
             case "reconcile_with": return "Peace made";
+            case "accept_refusal": return "Advances refused";
             case "grant_blessing": return "A blessing given";
             case "mediate_peace": return "Peace brokered";
 

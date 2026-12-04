@@ -94,7 +94,7 @@ Used by the most: `CalradiaRemembers.Logic` (81), `NpcMemoryService.Core.Models`
 | Namespace | Uses | Used by |
 |---|---|---|
 | `CalradiaRemembers` | 109 | 11 |
-| `CalradiaRemembers.Aims` | 10 | 6 |
+| `CalradiaRemembers.Aims` | 10 | 7 |
 | `CalradiaRemembers.Appearance` | 3 | 8 |
 | `CalradiaRemembers.Appreciations` | 5 | 14 |
 | `CalradiaRemembers.Arrests` | 12 | 7 |
@@ -126,7 +126,7 @@ Used by the most: `CalradiaRemembers.Logic` (81), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Letters` | 44 | 14 |
 | `CalradiaRemembers.Logic` | 11 | 81 |
 | `CalradiaRemembers.Logic.Actions` | 4 | 4 |
-| `CalradiaRemembers.Logic.Aims` | 0 | 6 |
+| `CalradiaRemembers.Logic.Aims` | 0 | 8 |
 | `CalradiaRemembers.Logic.Appreciations` | 1 | 17 |
 | `CalradiaRemembers.Logic.Appreciations.TraitFacts` | 0 | 1 |
 | `CalradiaRemembers.Logic.Assemblies` | 4 | 10 |
@@ -170,7 +170,7 @@ Used by the most: `CalradiaRemembers.Logic` (81), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Logic.RealmTidings` | 1 | 4 |
 | `CalradiaRemembers.Logic.Relations` | 2 | 3 |
 | `CalradiaRemembers.Logic.Rescue` | 2 | 1 |
-| `CalradiaRemembers.Logic.Romance` | 5 | 15 |
+| `CalradiaRemembers.Logic.Romance` | 6 | 15 |
 | `CalradiaRemembers.Logic.Saving` | 0 | 4 |
 | `CalradiaRemembers.Logic.Scenarios` | 2 | 2 |
 | `CalradiaRemembers.Logic.Setup` | 2 | 2 |
@@ -212,7 +212,7 @@ Used by the most: `CalradiaRemembers.Logic` (81), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Storage` | 4 | 24 |
 | `CalradiaRemembers.Strategy` | 3 | 3 |
 | `CalradiaRemembers.Styles` | 5 | 5 |
-| `CalradiaRemembers.Temptation` | 8 | 2 |
+| `CalradiaRemembers.Temptation` | 10 | 2 |
 | `CalradiaRemembers.Tournaments` | 13 | 3 |
 | `CalradiaRemembers.Travel` | 2 | 8 |
 | `CalradiaRemembers.UI` | 6 | 7 |
@@ -627,7 +627,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 #### `CalradiaRemembers.GameState` and `CalradiaRemembers.Verbs`
 
 - `CalradiaRemembers.GameState` uses `CalradiaRemembers.Verbs` in 2 file(s): `GameState/BannerlordGameStateBridge.cs`, `GameState/ExchangeService.cs`
-- `CalradiaRemembers.Verbs` uses `CalradiaRemembers.GameState` in 28 files: `Verbs/AdmitSecretLoverVerb.cs`, `Verbs/ArrangeMatchVerb.cs`, `Verbs/BuyPrisonerVerb.cs`, and 25 more
+- `CalradiaRemembers.Verbs` uses `CalradiaRemembers.GameState` in 29 files: `Verbs/AcceptRefusalVerb.cs`, `Verbs/AdmitSecretLoverVerb.cs`, `Verbs/ArrangeMatchVerb.cs`, and 26 more
 
 #### `CalradiaRemembers.Jealousy` and `CalradiaRemembers.Mapping`
 
@@ -719,7 +719,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 ### CalradiaRemembers.Aims
 
 - uses: `CalradiaRemembers`, `CalradiaRemembers.Behaviors`, `CalradiaRemembers.Foundation`, `CalradiaRemembers.Logic.Aims`, `CalradiaRemembers.Logic.Quests`, `CalradiaRemembers.Logic.Strategy`, `CalradiaRemembers.Strategy`, `CalradiaRemembers.WorldEvents`, `NpcMemoryService.Core.Models`, `NpcMemoryService.Core.Standing`
-- used by: `CalradiaRemembers`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Interception`, `CalradiaRemembers.Letters`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.WarDuty`
+- used by: `CalradiaRemembers`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Interception`, `CalradiaRemembers.Letters`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Temptation`, `CalradiaRemembers.WarDuty`
 
 ### CalradiaRemembers.Appearance
 
@@ -879,7 +879,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 ### CalradiaRemembers.Logic.Aims
 
 - uses: nothing
-- used by: `CalradiaRemembers`, `CalradiaRemembers.Aims`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Interception`, `CalradiaRemembers.Letters`, `CalradiaRemembers.WarDuty`
+- used by: `CalradiaRemembers`, `CalradiaRemembers.Aims`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Interception`, `CalradiaRemembers.Letters`, `CalradiaRemembers.Logic.Romance`, `CalradiaRemembers.Temptation`, `CalradiaRemembers.WarDuty`
 
 ### CalradiaRemembers.Logic.Appreciations
 
@@ -1098,7 +1098,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 
 ### CalradiaRemembers.Logic.Romance
 
-- uses: `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Companions`, `CalradiaRemembers.Logic.Hashing`, `NpcMemoryService.Core.Models`, `NpcMemoryService.Core.Standing`
+- uses: `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Aims`, `CalradiaRemembers.Logic.Companions`, `CalradiaRemembers.Logic.Hashing`, `NpcMemoryService.Core.Models`, `NpcMemoryService.Core.Standing`
 - used by: `CalradiaRemembers`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.GameState`, `CalradiaRemembers.Jealousy`, `CalradiaRemembers.Letters`, `CalradiaRemembers.Logic.Character`, `CalradiaRemembers.Logic.Trauma`, `CalradiaRemembers.Lore`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Marriage`, `CalradiaRemembers.OpenPartnerLover`, `CalradiaRemembers.Temptation`, `CalradiaRemembers.Verbs`, `CalradiaRemembers.WorldEvents`
 
 ### CalradiaRemembers.Logic.Saving
@@ -1308,7 +1308,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 
 ### CalradiaRemembers.Temptation
 
-- uses: `CalradiaRemembers.Behaviors`, `CalradiaRemembers.Foundation`, `CalradiaRemembers.Jealousy`, `CalradiaRemembers.Letters`, `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Romance`, `CalradiaRemembers.Mapping`, `NpcMemoryService.Core.Models`
+- uses: `CalradiaRemembers.Aims`, `CalradiaRemembers.Behaviors`, `CalradiaRemembers.Foundation`, `CalradiaRemembers.Jealousy`, `CalradiaRemembers.Letters`, `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Aims`, `CalradiaRemembers.Logic.Romance`, `CalradiaRemembers.Mapping`, `NpcMemoryService.Core.Models`
 - used by: `CalradiaRemembers`, `CalradiaRemembers.Diagnostics`
 
 ### CalradiaRemembers.Tournaments
