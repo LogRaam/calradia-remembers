@@ -143,6 +143,47 @@ seduce a married NPC; this is the reverse: an NPC with a goal toward a player wh
 5. The spouse's branch: revenge on the rival, or her aim asking the player to be rid of her.
 6. A debug command and a `cr.test all` self-test.
 
+## DESIGNED 03/12/2026 (Gabriel ratified), NOT BUILT, AFTER Temptation 3-5: Caught in the act (the spouse, or a stranger)
+
+Born from the group-prose showcase "Ylva, who opens the door" (SHOWCASE_ylva.md). Gabriel 03/12/2026: "si le joueur a
+une relation extra conjugale et que sa femme est a proximite, soit dans la meme ville ou dans la meme region, alors il y
+aurait une chance qu'elle puisse les surprendre et s'inserer dans le chat", then "il pourrait y avoir une chance que les
+amants se fassent surprendre par un ou une inconnu.. ce qui ferait en sorte de creer une rumeur sur le joueur qui
+pourrait lui nuire par la suite." Ruled the same day: the odds below, the base consequence always falls, built after
+Temptation increments 3-5 (the temptress makes the affair; this makes it break open, and feeds Temptation's spouse branch).
+
+### The design
+
+At the moment of the act (the hook already exists: `ChatViewModel.Exchanges` calls `JealousyBehavior.OnRomanticAct` when
+the model's event is Intimacy with adult content on), with a partner who is not the player's spouse, two draws:
+
+1. **The spouse walks in.** Same place as the player (`PlayerPresenceResolver`, SamePlace): 10%, rising to 30% when she
+   already suspects (a liaison rumour she is aware of, a pending awareness, a recent jealousy grudge). Same region, not
+   the same place: 3% (she came to town on a rumour). She JOINS the chat (`ChatViewModel.AddWitness` with her
+   `WitnessResolver` entry) and takes the floor first; a one-shot prompt note tells her what she sees, her suspicion, and
+   what the lover is to her (a friend: the double betrayal is said). NPCs never lie. The confrontation plays in the chat.
+   **The base consequence always falls**, immediately, whatever is said (she saw what she saw): the `OnAffairExposed` /
+   `FireReaction` road made certain and same-day (regard, Estranged, Misdeed, grudge). The conversation decides what
+   follows: she stays, leaves, demands; her later moves follow her traits (revenge on the rival, ask him to be rid of
+   her, demand a divorce: Temptation increment 5).
+2. **A stranger opens the wrong door** (only when the spouse did not): 5%, almost nothing behind a door closed by
+   `request_privacy`. A short narrated beat in the chat (a stifled cry, the door pulled shut), then the liaison rumour
+   recorded as WITNESSED (`RecordLiaisonRumor`, public under `LiaisonSecrecyPolicy`): it spreads as ordinary news, can
+   hurt the player, and can reach the spouse later. Today's stranger makes tomorrow's suspicious wife.
+
+### Guards and defaults
+
+- MCM opt-in, default OFF, under adult content. A minimum gap between two surprises, so it stays an event.
+- A new `ActionKind.Confrontation` asked at the walk-in (present, adult, free), declared in actions.md; RatchetTests
+  refuses a kind never asked.
+- A private room (`request_privacy`) lowers the stranger's chance a lot but does not stop a wife who is searching.
+
+### Missing pieces (read 03/12)
+
+No hero joins a running chat on his own today (`WorldInitiativeBehavior` waits while the player is busy); no
+"caught in the act" event; no live "this scene is intimate" flag (the Intimacy event of the turn is the signal); no
+"same region" helper beyond map distance (`JealousyHearingPolicy` 350 units, `NemesisMaterializePolicy.WithinRegion`).
+
 ## OPEN, NOT DESIGNED (ruled 16/11, Gabriel): Jev as a speed-only option for reading actions
 
 _Heading before the 19/11/2026 audit: ROADMAPPED 2026-11-16 (Gabriel, after the bench), NOT DESIGNED: Jev as a speed-only option for reading actions_
