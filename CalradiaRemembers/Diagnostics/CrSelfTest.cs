@@ -8348,6 +8348,7 @@ namespace CalradiaRemembers.Diagnostics
          int eventsBefore = profile.Events.Count;
          InformalQuest accepted = null;
          var notes = new List<string>();
+         var putNotes = new List<string>();
          var response = new ParsedResponse {Dialogue = "", QuestGiven = new QuestProposal {Type = QuestType.ScoutPlace, TargetSettlement = place.Name.ToString()}};
          int today = (int) CampaignTime.Now.ToDays;
          try
@@ -8363,9 +8364,15 @@ namespace CalradiaRemembers.Diagnostics
 
                return false;
             };
-            Quests.QuestService.ApplyResponse(profile, giver, response, today, behavior.GameStateBridge, behavior.Store, (text, _) => notes.Add(text));
+            Quests.QuestService.ApplyResponse(profile, giver, response, today, behavior.GameStateBridge, behavior.Store, (text, positive) =>
+            {
+               notes.Add(text);
+               if (positive) putNotes.Add(text);
+            });
             t.Expect("nothingIsRecordedWhileTheOfferWaits", recordedWhileAsked, false);
-            t.Expect("theChatSaysATaskWasPutNotGiven", notes.Any(n => n.Contains("puts a task to you")), true);
+            // The pending line is the one positive note before the answer; matched by the giver's name, not by English words,
+            // so the check holds in every language (AdaletNamluda55, 04/12/2026: the offer is translated now).
+            t.Expect("theChatSaysATaskWasPutNotGiven", putNotes.Any(n => n.Contains(profile.Name ?? giver.Name.ToString())), true);
             t.Expect("declinedNoTaskIsThePlayers", profile.ActiveQuests.Any(q => q.IsOutstanding), false);
             t.Expect("declinedTheGiverRemembersTheRefusal", profile.Events.Skip(eventsBefore).Any(e => e.summary.Contains("they declined it")), true);
             t.Expect("declinedTheModelIsTold", LlmFeedbackNotes.ConsumeFor(giver.StringId)?.Contains("DECLINED") == true, true);

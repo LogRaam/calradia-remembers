@@ -1438,20 +1438,61 @@
     <string id="CR_OUTCOME_YourClanTakesServiceUnder" text="Your clan takes service under {KINGDOM}'s banner as hired swords." />
     <string id="CR_OUTCOME_YourMercenaryContractWithIs" text="Your mercenary contract with {KINGDOM_NAME} is dissolved." />
     <!-- QUEST -->
+    <string id="CR_QUEST_Abandoned" text="You abandoned {GIVER}'s task ({DEED}). -{PENALTY} regard." />
+    <string id="CR_QUEST_AlreadyCarry" text="No new task was recorded: you already carry one for {GIVER}." />
+    <string id="CR_QUEST_AlreadyCarryFinishFirst" text="No new task was recorded: you already carry one for {GIVER}. Finish or renounce it first." />
     <string id="CR_QUEST_AskedForHelp" text="{GIVER} has asked for your help: {STORY}" />
+    <string id="CR_QUEST_Declined" text="You decline {GIVER}'s task." />
     <string id="CR_QUEST_DeedDone" text="Done: {EVIDENCE}, return to {GIVER} to collect your reward." />
+    <string id="CR_QUEST_Garbled" text="No task was recorded: the offer came through garbled. Ask them to state it plainly again." />
     <string id="CR_QUEST_GarrisonProgress" text="{DELIVERED} of the {REQUIRED} soldiers {GIVER} asked for stand on the walls of {PLACE}; {OWED} still owed." />
     <string id="CR_QUEST_GoOn" text="Go on" />
+    <string id="CR_QUEST_JournalChoseNot" text="You chose not to complete this task." />
+    <string id="CR_QUEST_JournalNoLongerNeeded" text="Circumstances changed: this task is no longer needed." />
+    <string id="CR_QUEST_JournalPeaceMade" text="Our realms have made peace; striking their lord now would break the treaty. This task is set aside." />
+    <string id="CR_QUEST_JournalSetAside" text="This task has been set aside." />
+    <string id="CR_QUEST_JournalTargetSlipped" text="{TARGET} slipped out of reach; no fault of yours. This task is set aside." />
+    <string id="CR_QUEST_JournalTargetSlippedNoName" text="The target slipped out of reach; no fault of yours. This task is set aside." />
+    <string id="CR_QUEST_JournalTooLate" text="You did not complete this task in time. {GIVER} is disappointed." />
     <string id="CR_QUEST_LairDirection" text="The lair lies to the {DIRECTION}." />
     <string id="CR_QUEST_NewStep" text="New step: {LINE}" />
     <string id="CR_QUEST_NewStepBegins" text="A new step begins." />
+    <string id="CR_QUEST_NoRewardDue" text="No reward was paid: no task of {GIVER}'s is verified complete and awaiting one." />
+    <string id="CR_QUEST_OFFER_AskBargain" text="In return for what you asked, {GIVER} would have you {DEED}." />
+    <string id="CR_QUEST_OFFER_AskTask" text="{GIVER} would have you {DEED}." />
+    <string id="CR_QUEST_OFFER_Choice" text="It becomes your task only if you accept; declining breaks no word." />
+    <string id="CR_QUEST_OFFER_DeadlineMany" text="You would have {DAYS} days." />
+    <string id="CR_QUEST_OFFER_DeadlineOne" text="You would have 1 day." />
+    <string id="CR_QUEST_OFFER_Gold" text="{GOLD} denars" />
+    <string id="CR_QUEST_OFFER_GrantFief" text="the fief they promised" />
+    <string id="CR_QUEST_OFFER_GrantGiveItem" text="the item you asked for" />
+    <string id="CR_QUEST_OFFER_GrantGiveTroops" text="the troops you asked for" />
+    <string id="CR_QUEST_OFFER_GrantJoinParty" text="they join your party" />
+    <string id="CR_QUEST_OFFER_GrantMarriageConsent" text="their consent to the match" />
+    <string id="CR_QUEST_OFFER_GrantMarriageReward" text="the marriage they promised" />
+    <string id="CR_QUEST_OFFER_GrantReleasePrisoner" text="the prisoner's release" />
+    <string id="CR_QUEST_OFFER_NoReward" text="No reward is promised." />
+    <string id="CR_QUEST_OFFER_OnCompletion" text="On completion: {EARNS}." />
+    <string id="CR_QUEST_OFFER_PeaceOther" text="You are at peace with {REALM}: carrying this out means attacking them." />
+    <string id="CR_QUEST_OFFER_PeaceOwn" text="{REALM} is your own realm: carrying this out means attacking your own." />
+    <string id="CR_QUEST_OFFER_Pending" text="{GIVER} puts a task to you: {DEED}. Accept or decline it." />
+    <string id="CR_QUEST_OFFER_Regard" text="their regard" />
+    <string id="CR_QUEST_OFFER_TitleBargain" text="{GIVER} names a price" />
+    <string id="CR_QUEST_OFFER_TitleTask" text="{GIVER} asks a task of you" />
+    <string id="CR_QUEST_RansomAdvance" text="{GIVER} hands you {GOLD} denars to buy back {TARGET}. What you do not spend is yours." />
     <string id="CR_QUEST_ReceiveItem" text="You receive {ITEM}." />
     <string id="CR_QUEST_ReceiveItems" text="You receive {ITEM} x{COUNT}." />
+    <string id="CR_QUEST_RepeatDoneOnDay" text="done on day {DAY}" />
+    <string id="CR_QUEST_RepeatHeld" text="No task was recorded: you already carry this task for {GIVER} ({DEED}, {STATE})." />
+    <string id="CR_QUEST_RepeatHeldShort" text="No task was recorded: you already carry this task for {GIVER}." />
+    <string id="CR_QUEST_RepeatStillOpen" text="still open" />
+    <string id="CR_QUEST_SettlementPromised" text="No task was recorded: {SETTLEMENT} is already promised elsewhere." />
     <string id="CR_QUEST_StepComplete" text="Tale: {TITLE}. Step complete." />
     <string id="CR_QUEST_TakeItOn" text="Take it on" />
     <string id="CR_QUEST_TaleFreeAgain" text="You are free to take this tale up again." />
     <string id="CR_QUEST_TaleTitle" text="Tale: {TITLE}" />
     <string id="CR_QUEST_TaleWaits" text="This tale waits: other matters hold you for now." />
+    <string id="CR_QUEST_Thanks" text="{GIVER} thanks you for {DEED}." />
     <string id="CR_QUEST_WillYouTakeItOn" text="Will you take it on?" />
     <string id="CR_QUEST_WoodBy" text="The wood by {PLACE}" />
     <!-- REFUSED -->

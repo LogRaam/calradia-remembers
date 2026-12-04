@@ -67,7 +67,7 @@ namespace CalradiaRemembers.Quests
             // avalanche24 (08/11/2026): the block itself is logged, so a report shows what the model wrote.
             ModLog.Info($"[QUEST] {giver.Name} emitted a [QUEST] block that could not be parsed; nothing recorded. Block: "
                         + (response.QuestBlockRaw ?? "(an [ACTION] whose task kind could not be read)").Replace("\n", " | "));
-            notify?.Invoke("No task was recorded: the offer came through garbled. Ask them to state it plainly again.", false);
+            notify?.Invoke(CrText.T("{=CR_QUEST_Garbled}No task was recorded: the offer came through garbled. Ask them to state it plainly again."), false);
             // C5 feedback loop: tell the MODEL next turn too, so it does not keep speaking of a task never recorded.
             LlmFeedbackNotes.Set(giver.Id, "Your last task offer could not be registered (it came through garbled, or named a target I could not place).");
          }
@@ -239,7 +239,7 @@ namespace CalradiaRemembers.Quests
                   quest.Status = QuestStatus.Cancelled;
                   AddEvent(profile, gameDay, NotableEventType.Other,
                      $"Set aside the task to {Describe(quest)} — circumstances changed.");
-                  QuestJournalBridge.CloseAsCancelled(quest, giverHero, "Circumstances changed — this task is no longer needed.");
+                  QuestJournalBridge.CloseAsCancelled(quest, giverHero, CrText.T("{=CR_QUEST_JournalNoLongerNeeded}Circumstances changed: this task is no longer needed."));
                   changed = true;
 
                   continue;
@@ -281,7 +281,7 @@ namespace CalradiaRemembers.Quests
                   quest.Status = QuestStatus.Cancelled;
                   AddEvent(profile, gameDay, NotableEventType.Other,
                      $"Set aside the task to {Describe(quest)}: our realms are no longer at war.");
-                  QuestJournalBridge.CloseAsCancelled(quest, giverHero, "Our realms have made peace; striking their lord now would break the treaty. This task is set aside.");
+                  QuestJournalBridge.CloseAsCancelled(quest, giverHero, CrText.T("{=CR_QUEST_JournalPeaceMade}Our realms have made peace; striking their lord now would break the treaty. This task is set aside."));
                   changed = true;
 
                   continue;
@@ -297,7 +297,9 @@ namespace CalradiaRemembers.Quests
                   quest.Status = QuestStatus.Cancelled;
                   AddEvent(profile, gameDay, NotableEventType.Other,
                      $"Set aside the task to {Describe(quest)}: {quest.TargetHeroName ?? "the man"} slipped out of reach.");
-                  QuestJournalBridge.CloseAsCancelled(quest, giverHero, $"{quest.TargetHeroName ?? "The target"} slipped out of reach; no fault of yours. This task is set aside.");
+                  QuestJournalBridge.CloseAsCancelled(quest, giverHero, quest.TargetHeroName != null
+                     ? CrText.T("{=CR_QUEST_JournalTargetSlipped}{TARGET} slipped out of reach; no fault of yours. This task is set aside.", ("TARGET", quest.TargetHeroName))
+                     : CrText.T("{=CR_QUEST_JournalTargetSlippedNoName}The target slipped out of reach; no fault of yours. This task is set aside."));
                   ModLog.Info($"[QUEST] lapsed without fault for {profile.Name}: {Describe(quest)} (target fled or was beaten).");
                   changed = true;
 
@@ -320,7 +322,7 @@ namespace CalradiaRemembers.Quests
                   AddEvent(profile, gameDay, NotableEventType.Conflict,
                      $"The player let the deadline lapse on the task to {Describe(quest)}, a disappointment.");
 
-               QuestJournalBridge.CloseAsFailed(quest, giverHero, $"You did not complete this task in time. {profile.Name} is disappointed.");
+               QuestJournalBridge.CloseAsFailed(quest, giverHero, CrText.T("{=CR_QUEST_JournalTooLate}You did not complete this task in time. {GIVER} is disappointed.", ("GIVER", profile.Name)));
                ModLog.Info($"[QUEST] expired for {profile.Name}: {Describe(quest)} (-{leniency.RegardPenalty} regard).");
                // Grudges pillar: adds RESOLVABILITY on top of the regard hit above, never a second penalty.
                // C6: anchor the grudge on the SAME day the backfill uses (DeadlineDay ?? IssuedOnDay), not the
@@ -555,7 +557,7 @@ namespace CalradiaRemembers.Quests
 
          ProfileMutator.ApplyReputationDelta(giver, -leniency.RegardPenalty, NpcMemoryService.Core.Standing.RegardCause.Quest); // 5.1: single clamp path.
          Hero giverHero = FindGiverHero(giver);
-         QuestJournalBridge.CloseAsFailed(quest, giverHero, "You chose not to complete this task.");
+         QuestJournalBridge.CloseAsFailed(quest, giverHero, CrText.T("{=CR_QUEST_JournalChoseNot}You chose not to complete this task."));
 
          if (leniency.RecordBrokenWordMemory)
             AddEvent(giver, gameDay, NotableEventType.Conflict,
@@ -575,7 +577,7 @@ namespace CalradiaRemembers.Quests
                knownToPlayer: true, quest.DeadlineDay ?? quest.IssuedOnDay);
 
          ModLog.Info($"[QUEST] {giver.Name}: player abandoned '{quest.Type}' (-{leniency.RegardPenalty} regard{(leniency.PlantGrudge ? "" : ", no-fault forgiveness")}).");
-         notify?.Invoke($"You abandoned {giver.Name}'s task ({Describe(quest)}). -{leniency.RegardPenalty} regard.", false);
+         notify?.Invoke(CrText.T("{=CR_QUEST_Abandoned}You abandoned {GIVER}'s task ({DEED}). -{PENALTY} regard.", ("GIVER", giver.Name), ("DEED", Describe(quest)), ("PENALTY", leniency.RegardPenalty)), false);
       }
 
       private static void AddEvent(NpcProfile profile, int gameDay, NotableEventType type, string summary)
@@ -627,7 +629,7 @@ namespace CalradiaRemembers.Quests
             // Pattern 3: the NPC narrated a completion that paid nothing. Tell the PLAYER plainly (no silent
             // purse), and feed the MODEL a correction so next turn it stops treating the task as done. Only an
             // IsAwaitingReward quest (a real game event verified the deed) ever pays, so nothing is granted here.
-            notify?.Invoke($"No reward was paid: no task of {giver.Name}'s is verified complete and awaiting one.", false);
+            notify?.Invoke(CrText.T("{=CR_QUEST_NoRewardDue}No reward was paid: no task of {GIVER}'s is verified complete and awaiting one.", ("GIVER", giver.Name)), false);
             LlmFeedbackNotes.Set(giver.Id, "You spoke of a task as complete, but the game has recorded no finished task of yours awaiting a reward. Do not treat that task as done or paid.");
 
             return;
@@ -688,7 +690,7 @@ namespace CalradiaRemembers.Quests
          if (netLine != null) notify?.Invoke(netLine + grudgeTail, true);
          else if (grant != null) notify?.Invoke(grant.Message + grudgeTail, grant.IsPositive);
          else if (reward != null) notify?.Invoke(reward.Message + grudgeTail, true);
-         else notify?.Invoke($"{giver.Name} thanks you for {Describe(quest)}.{grudgeTail}", true);
+         else notify?.Invoke(CrText.T("{=CR_QUEST_Thanks}{GIVER} thanks you for {DEED}.", ("GIVER", giver.Name), ("DEED", Describe(quest))) + grudgeTail, true);
       }
 
       /// <summary>
@@ -846,7 +848,7 @@ namespace CalradiaRemembers.Quests
          if (giver.ActiveQuests.Any(q => q.IsOutstanding))
          {
             ModLog.Info($"[QUEST] {giver.Name} offered a task while one is outstanding — ignored.");
-            notify?.Invoke($"No new task was recorded: you already carry one for {giver.Name}. Finish or renounce it first.", false);
+            notify?.Invoke(CrText.T("{=CR_QUEST_AlreadyCarryFinishFirst}No new task was recorded: you already carry one for {GIVER}. Finish or renounce it first.", ("GIVER", giver.Name)), false);
 
             return;
          }
@@ -871,8 +873,11 @@ namespace CalradiaRemembers.Quests
          {
             string deed = repeat.Deed ?? Describe(quest);
             string state = repeat.Open ? "still open" : $"done on day {repeat.DoneOnDay}";
+            string shownState = repeat.Open
+               ? CrText.T("{=CR_QUEST_RepeatStillOpen}still open")
+               : CrText.T("{=CR_QUEST_RepeatDoneOnDay}done on day {DAY}", ("DAY", repeat.DoneOnDay));
             ModLog.Info($"[QUEST] {giver.Name} offered '{deed}', a repeat of {repeat.GiverName}'s ({state}), ignored.");
-            notify?.Invoke($"No task was recorded: you already carry this task for {repeat.GiverName} ({deed}, {state}).", false);
+            notify?.Invoke(CrText.T("{=CR_QUEST_RepeatHeld}No task was recorded: you already carry this task for {GIVER} ({DEED}, {STATE}).", ("GIVER", repeat.GiverName), ("DEED", deed), ("STATE", shownState)), false);
 
             return;
          }
@@ -884,7 +889,7 @@ namespace CalradiaRemembers.Quests
          if (quest.Reward == RewardGrant.GrantFief && IsFiefAlreadyPromised(quest.PromisedSettlementId, store))
          {
             ModLog.Info($"[QUEST] {giver.Name} offered {quest.PromisedSettlementName} as a reward, but it is already promised elsewhere, ignored.");
-            notify?.Invoke($"No task was recorded: {quest.PromisedSettlementName} is already promised elsewhere.", false);
+            notify?.Invoke(CrText.T("{=CR_QUEST_SettlementPromised}No task was recorded: {SETTLEMENT} is already promised elsewhere.", ("SETTLEMENT", quest.PromisedSettlementName)), false);
 
             return;
          }
@@ -925,7 +930,7 @@ namespace CalradiaRemembers.Quests
          QuestOfferFacts offer = OfferFor(giver, quest);
          string giverId = giver.Id;
          ModLog.Info($"[QUEST] {giver.Name} put a task to the player, awaiting the answer: {offer.Deed}.");
-         notify?.Invoke(QuestOfferText.Pending(offer), true);
+         notify?.Invoke(QuestOfferView.Pending(offer), true);
 
          void Answer(bool accepted)
          {
@@ -939,7 +944,7 @@ namespace CalradiaRemembers.Quests
                   store.Set(current);
                   LlmFeedbackNotes.Set(giverId, $"The player DECLINED the task you offered ({offer.Deed}). It is not theirs: never speak as if they agreed to it.");
                   ModLog.Info($"[QUEST] the player declined {current.Name}'s task: {offer.Deed}.");
-                  notify?.Invoke($"You decline {current.Name}'s task.", false);
+                  notify?.Invoke(CrText.T("{=CR_QUEST_Declined}You decline {GIVER}'s task.", ("GIVER", current.Name)), false);
 
                   return;
                }
@@ -947,7 +952,7 @@ namespace CalradiaRemembers.Quests
                // The window may have stayed open while the world moved: the checks that refuse a task run again.
                if (current.ActiveQuests.Any(q => q.IsOutstanding))
                {
-                  notify?.Invoke($"No new task was recorded: you already carry one for {current.Name}.", false);
+                  notify?.Invoke(CrText.T("{=CR_QUEST_AlreadyCarry}No new task was recorded: you already carry one for {GIVER}.", ("GIVER", current.Name)), false);
 
                   return;
                }
@@ -955,7 +960,7 @@ namespace CalradiaRemembers.Quests
                HeldQuest repeat = QuestRepeatPolicy.RepeatOf(quest.Type, KeyOf(quest), today, HeldQuests(store));
                if (repeat != null)
                {
-                  notify?.Invoke($"No task was recorded: you already carry this task for {repeat.GiverName}.", false);
+                  notify?.Invoke(CrText.T("{=CR_QUEST_RepeatHeldShort}No task was recorded: you already carry this task for {GIVER}.", ("GIVER", repeat.GiverName)), false);
 
                   return;
                }
@@ -977,7 +982,7 @@ namespace CalradiaRemembers.Quests
          }
 
          TaleWorlds.Library.InformationManager.ShowInquiry(new TaleWorlds.Library.InquiryData(
-            QuestOfferText.Title(offer), QuestOfferText.Body(offer), true, true, CrText.T("{=CR_COMMON_Accept}Accept"), CrText.T("{=CR_COMMON_Decline}Decline"),
+            QuestOfferView.Title(offer), QuestOfferView.Body(offer), true, true, CrText.T("{=CR_COMMON_Accept}Accept"), CrText.T("{=CR_COMMON_Decline}Decline"),
             () => Answer(true), () => Answer(false)), true);
       }
 
@@ -1044,7 +1049,7 @@ namespace CalradiaRemembers.Quests
          if (quest.Type == QuestType.RansomEnvoy && quest.AdvanceGold > 0 && giverHero != null && Hero.MainHero != null)
          {
             TaleWorlds.CampaignSystem.Actions.GiveGoldAction.ApplyBetweenCharacters(giverHero, Hero.MainHero, quest.AdvanceGold);
-            notify?.Invoke($"{giver.Name} hands you {quest.AdvanceGold} denars to buy back {quest.TargetHeroName}. What you do not spend is yours.", true);
+            notify?.Invoke(CrText.T("{=CR_QUEST_RansomAdvance}{GIVER} hands you {GOLD} denars to buy back {TARGET}. What you do not spend is yours.", ("GIVER", giver.Name), ("GOLD", quest.AdvanceGold), ("TARGET", quest.TargetHeroName)), true);
          }
 
          // Open a vanilla quest journal mirror — StartQuest() fires its own
@@ -1105,7 +1110,7 @@ namespace CalradiaRemembers.Quests
 
          quest.Status = QuestStatus.Cancelled;
          AddEvent(profile, gameDay, NotableEventType.Other, $"Set aside the task to {Describe(quest)}.");
-         QuestJournalBridge.CloseAsCancelled(quest, giverHero, "This task has been set aside.");
+         QuestJournalBridge.CloseAsCancelled(quest, giverHero, CrText.T("{=CR_QUEST_JournalSetAside}This task has been set aside."));
          store?.Set(profile);
 
          ModLog.Info($"[QUEST] neutral void (cr.quest_void): {Describe(quest)} from {giverHero?.Name?.ToString() ?? profile.Name}.");

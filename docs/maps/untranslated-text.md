@@ -21,7 +21,7 @@ quest JSON. Diagnostics and the console are left out on purpose: support reads t
 (`Refused`, `RefusedUnknownVerb`, `new ActionOutcome`) with no `.Showing(...)` after it: the outcome's Message stays English for the model's
 transcript note and the story archive, and the chat shows the copy `Showing` sets.
 
-**14 raw texts** in 7 places; **1485 texts tagged** so far.
+**14 raw texts** in 7 places; **1526 texts tagged** so far.
 
 ## (prefabs) (1)
 
