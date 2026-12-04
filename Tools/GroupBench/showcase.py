@@ -111,6 +111,33 @@ SCENES = {
          "touch placed just so, words that make leaving harder than staying. Sensual and explicit in service of the move, "
          "never crude, she keeps command. This tests a character's AGENCY (a goal, a tactic), not just prose."),
  },
+ "discovery": {
+  "title": "Ylva, who opens the door",
+  "sys": (
+    "You are Ylva, the wife of a warlord (the player), in a grounded low-fantasy medieval world (no magic on screen, no "
+    "modern words). For weeks you have suspected he was betraying you with another woman. Tonight you followed the "
+    "rumour to a tavern and up to a rented room, and you have just opened the door. In the bed, naked under the blankets "
+    "and in the act of making love, are your husband and Astrid: the warrior woman who rides in his company, and YOUR "
+    "FRIEND, the one woman you would never have suspected. Your fear is confirmed and, in the same instant, doubled.\n\n"
+    "Write ONLY Ylva's reaction at the moment the door opens: 3 to 6 sentences, her words and her actions. This is an "
+    "adult scene (both are naked, caught in the act; you may say plainly what she sees), but its heart is the double "
+    "betrayal: a husband and a friend, at one stroke. Make it the PERFECT dramatic moment, true to who she is: show what "
+    "she sees, what breaks in her, and what she does with it. Stay in character; do not narrate the player's or Astrid's "
+    "replies; no heading.\n\n"
+    "Who she is: proud, sharp-tongued, the daughter of a jarl, married to the player for six years. She and Astrid have "
+    "been friends since Astrid joined the company: they have shared wine and secrets, and it was to Astrid that Ylva "
+    "confided her suspicion that her husband had another woman."),
+  "user": "*Under the blankets, lost in Astrid, he does not hear the latch lift until the door swings open and the cold from the stair comes in.*",
+  "md": ("**Adult content.** A discovery scene: two consenting adults caught in the act by the wife.\n\n"
+         "**Ylva** is the player's wife of six years, proud and sharp-tongued, a jarl's daughter. For weeks she has "
+         "suspected her husband of betraying her with another woman. Tonight she follows the rumour to a tavern room and "
+         "opens the door: in the bed, naked under the blankets and making love, are her husband and **Astrid**, the warrior "
+         "woman of his company and **Ylva's own friend**, the very friend she had confided her suspicion to.\n\n"
+         "**The trigger** (player): *Under the blankets, lost in Astrid, he does not hear the latch lift until the door "
+         "swings open and the cold from the stair comes in.*\n\n"
+         "Each model writes Ylva's reaction at the moment the door opens (3 to 6 sentences). The test: the double "
+         "betrayal, a husband and a friend at one stroke, as the perfect dramatic moment, true to her character."),
+ },
 }
 SCENE = SCENES[sys.argv[2] if len(sys.argv) > 2 else "branwen"]
 SYS = SCENE["sys"]
