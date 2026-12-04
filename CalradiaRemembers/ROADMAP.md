@@ -192,6 +192,39 @@ No hero joins a running chat on his own today (`WorldInitiativeBehavior` waits w
 "caught in the act" event; no live "this scene is intimate" flag (the Intimacy event of the turn is the signal); no
 "same region" helper beyond map distance (`JealousyHearingPolicy` 350 units, `NemesisMaterializePolicy.WithinRegion`).
 
+## IN DESIGN 04/12/2026 (rulings below, open questions left): the Narrator and the player's own undertakings
+
+Wendy (Discord 04/12/2026) asked for a chat with "the author" or an unnamed observer, to follow someone, read their
+writings, or tell scenes no NPC could witness (the same family as FloatingMammal's narrator voice and whiskeypatt's
+follow in scenes). Gabriel 04/12: a "blank tale" the PLAYER starts (spy on someone, break into the guard captain's
+house to steal his medallion), richer than what the game offers, with a JUDGE that turns its outcome into the game.
+
+### Gabriel's rulings, 04/12/2026
+
+- Success is decided by the game, with the dice system CR already has, on real facts; the narrator tells an outcome it
+  already knows (the LLM declares knowing the gate). A judge model only maps the told details to a CLOSED catalogue of
+  consequences the game can apply (capture by the faction, crime, relation, gold, wound, item, memories with knowers,
+  a secret learned); what is not in the catalogue stays story.
+- Every object that appears in a tale becomes a real vanilla item: a value and a picture made with GPT; it can sit in an
+  NPC's inventory or turn up in a market. Example: flowers the player gives his wife exist for real. Some are perishable
+  (flowers about a week, food invented in a chat).
+- A new button on the map bar for the Narrator. The Narrator window can make a picture of the scene on the player's
+  request.
+- The player sees the consequences applied, the way the council already shows them.
+
+### Proposed order (Claude, not yet ruled)
+
+1. Spike the hard engine parts first: an item created at runtime that survives save/load and the mod's removal, its
+   inventory icon from a 2D picture (vanilla icons are renders of a mesh), a picture loaded at runtime in a window.
+2. Spying: the prize is a real secret the game already holds; the risk is a real capture. No items yet.
+3. Theft and invented items (value, picture, perishing), the NPC acting on the loss, restitution.
+4. More undertakings, each adding verbs to the catalogue, never a freer judge.
+
+### Open
+
+Where an undertaking is started (Narrator window only, or also a settlement option); when it is built against
+Temptation and Caught in the act; who pays for the image calls (an image model key in the MCM).
+
 ## OPEN, NOT DESIGNED (ruled 16/11, Gabriel): Jev as a speed-only option for reading actions
 
 _Heading before the 19/11/2026 audit: ROADMAPPED 2026-11-16 (Gabriel, after the bench), NOT DESIGNED: Jev as a speed-only option for reading actions_
