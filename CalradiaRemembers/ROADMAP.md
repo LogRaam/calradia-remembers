@@ -222,8 +222,13 @@ house to steal his medallion), richer than what the game offers, with a JUDGE th
 
 ### Open
 
-Where an undertaking is started (Narrator window only, or also a settlement option); when it is built against
-Temptation and Caught in the act; who pays for the image calls (an image model key in the MCM).
+Where an undertaking is started (Narrator window only, or also a settlement option); who pays for the image calls (an
+image model key in the MCM).
+
+Gabriel 04/12: built AFTER Temptation and Caught in the act. Items start with goods that cannot be equipped (food,
+materials). Read 04/12 in SandBoxCore items: vanilla goods are 3D too (fish = mesh "merchandise_fish_a"; the inventory
+icon is a render of that mesh), so a GPT picture as the inventory icon needs its own spike (reuse a vanilla mesh and show
+the picture in CR's own panels, or replace the icon for CR items only).
 
 ## OPEN, NOT DESIGNED (ruled 16/11, Gabriel): Jev as a speed-only option for reading actions
 
