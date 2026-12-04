@@ -14,7 +14,11 @@
 // Blind spots, named so the count is not read as complete: text kept in a field and handed over later (a const or
 // static readonly string of the same type passed straight to a display call is followed; a writable field, a field of
 // another type or a view model property assigned from a field is not, only a literal assigned to the property itself),
-// text a Logic formatter writes (encyclopedia lines), quest JSON. An ActionOutcome built from a variable or a Logic call (not a
+// a Logic formatter whose result is not handed STRAIGHT to a display call (stored, returned up a chain, or passed through
+// a method of the mod first), quest JSON. Read since 04/12/2026 (AdaletNamluda55 met a task offer in English after
+// translating every file, and the count had never shown it): the words of a Logic formatter called right inside a display
+// call's arguments (or in a local handed to one), with the same type's helpers it calls; text handed to a parameter typed
+// Action<string...> (the notify callbacks); the journal closings (CloseAsFailed, CloseAsCancelled). An ActionOutcome built from a variable or a Logic call (not a
 // literal) is not seen either: only its literal words are counted, and only when no .Showing(...) follows. Diagnostics and the console stay English on purpose (support reads them), and so do prompts.
 
 #region
@@ -43,7 +47,9 @@ namespace CalradiaRemembers.Tests.Maps
       internal static readonly HashSet<string> DisplayCalls = new(StringComparer.Ordinal) {
          "AddQuickInformation", "AppendSystemMessage", "AppendSystemNotice", "AppendNarration", "AppendOocMessage",
          "AddGameMenuOption", "AddGameMenu", "AddWaitGameMenu", "AddDialogLine", "AddPlayerLine",
-         "Notify", "ShowResult", "ShowComingSoon", "ShowAcknowledgement"
+         "Notify", "ShowResult", "ShowComingSoon", "ShowAcknowledgement",
+         // The quest journal's closing line (QuestJournalBridge): the player reads it in the journal (04/12/2026).
+         "CloseAsFailed", "CloseAsCancelled"
       };
 
       /// <summary>Types whose constructor puts its text arguments on screen.</summary>
@@ -243,6 +249,8 @@ namespace CalradiaRemembers.Tests.Maps
       {
          var seen = new HashSet<(string, string)>();
          var found = new List<RawText>();
+         Dictionary<string, List<(SourceFile File, TypeDeclarationSyntax Type)>> logicTypes = LogicTypes(files);
+         var formatterCounted = new HashSet<(string, TextSpan)>();
 
          foreach (SourceFile file in files.Where(InScope))
          {
@@ -258,6 +266,9 @@ namespace CalradiaRemembers.Tests.Maps
 
                foreach (ExpressionSyntax text in TextsIn(args))
                   if (counted.Add(text.Span)) Add(file.Namespace, Where(file, text), ValueOf(text));
+
+               foreach ((SourceFile logic, ExpressionSyntax text) in FormatterWords(args, logicTypes))
+                  if (formatterCounted.Add((logic.RelativePath, text.Span))) Add(logic.Namespace, Where(logic, text), ValueOf(text));
             }
          }
 
@@ -321,8 +332,10 @@ namespace CalradiaRemembers.Tests.Maps
          sb.AppendLine("its type (what a prefab binding shows as written).");
          sb.AppendLine();
          sb.AppendLine("**Blind spots.** Text kept in a field and handed over later (a local of the same method is followed, and so is a");
-         sb.AppendLine("`const` or `static readonly` string of the same type passed straight to a display call; a writable or backing field is not); text written by a Logic formatter (encyclopedia lines);");
-         sb.AppendLine("quest JSON. Diagnostics and the console are left out on purpose: support reads them in English. Display calls read:");
+         sb.AppendLine("`const` or `static readonly` string of the same type passed straight to a display call; a writable or backing field is not); a Logic formatter");
+         sb.AppendLine("whose result is stored, returned up a chain or passed through another call before it is shown; quest JSON. Read since 04/12/2026: a Logic");
+         sb.AppendLine("formatter handed straight to a display call (or through a local), with its own type's helpers; text handed to a parameter typed");
+         sb.AppendLine("`Action<string...>` (the notify callbacks). Diagnostics and the console are left out on purpose: support reads them in English. Display calls read:");
          sb.AppendLine($"{string.Join(", ", DisplayCalls.OrderBy(x => x, StringComparer.Ordinal).Select(x => $"`{x}`"))}, `AudienceInquiry.Show`; constructors of");
          sb.AppendLine($"{string.Join(", ", DisplayTypes.OrderBy(x => x, StringComparer.Ordinal).Select(x => $"`{x}`"))}; and the words of an `ActionOutcome`");
          sb.AppendLine("(`Refused`, `RefusedUnknownVerb`, `new ActionOutcome`) with no `.Showing(...)` after it: the outcome's Message stays English for the model's");
@@ -383,7 +396,7 @@ namespace CalradiaRemembers.Tests.Maps
             && !System.IO.Path.GetFileName(file.RelativePath).StartsWith("ModCheats", StringComparison.Ordinal);
 
       private static bool IsDisplaySink(SyntaxNode node) => node switch {
-         InvocationExpressionSyntax i => DisplayCalls.Contains(CalledName(i.Expression) ?? "") || IsAudienceInquiryShow(i),
+         InvocationExpressionSyntax i => DisplayCalls.Contains(CalledName(i.Expression) ?? "") || IsAudienceInquiryShow(i) || IsTextDelegateCall(i),
          ObjectCreationExpressionSyntax o => DisplayTypes.Contains(TypeName(o.Type)),
          _ => false
       };
@@ -413,6 +426,118 @@ namespace CalradiaRemembers.Tests.Maps
          }
 
          return true;
+      }
+
+      /// <summary>
+      ///   A call to a parameter typed <c>Action&lt;string...&gt;</c> (<c>notify?.Invoke("...")</c>, <c>notify("...")</c>): the mod's
+      ///   services hand the chat its notices that way, and QuestService wrote 17 raw lines through one, unseen (04/12/2026). Read
+      ///   from the parameter's declared type, not its name.
+      /// </summary>
+      private static bool IsTextDelegateCall(InvocationExpressionSyntax i)
+      {
+         string receiver = i.Expression switch {
+            MemberBindingExpressionSyntax { Name.Identifier.Text: "Invoke" } when i.Parent is ConditionalAccessExpressionSyntax c
+               => (c.Expression as IdentifierNameSyntax)?.Identifier.Text,
+            MemberAccessExpressionSyntax { Name.Identifier.Text: "Invoke", Expression: IdentifierNameSyntax id } => id.Identifier.Text,
+            IdentifierNameSyntax id => id.Identifier.Text,
+            _ => null
+         };
+         if (receiver == null) return false;
+
+         foreach (SyntaxNode scope in i.Ancestors())
+         {
+            ParameterListSyntax list = scope switch {
+               BaseMethodDeclarationSyntax m => m.ParameterList,
+               LocalFunctionStatementSyntax l => l.ParameterList,
+               ParenthesizedLambdaExpressionSyntax p => p.ParameterList,
+               _ => null
+            };
+            ParameterSyntax parameter = list?.Parameters.FirstOrDefault(p => p.Identifier.Text == receiver);
+            if (parameter != null) return parameter.Type != null && Regex.IsMatch(parameter.Type.ToString(), @"^Action<\s*string\b");
+         }
+
+         return false;
+      }
+
+      /// <summary>Every type declared in Logic, by name: a display call may hand the screen what one of their static methods writes.</summary>
+      private static Dictionary<string, List<(SourceFile File, TypeDeclarationSyntax Type)>> LogicTypes(IReadOnlyList<SourceFile> files)
+      {
+         var index = new Dictionary<string, List<(SourceFile, TypeDeclarationSyntax)>>(StringComparer.Ordinal);
+         foreach (SourceFile file in files.Where(f => f.Layer == Layer.Logic))
+         foreach (TypeDeclarationSyntax type in file.Root.DescendantNodes().OfType<TypeDeclarationSyntax>())
+         {
+            if (!index.TryGetValue(type.Identifier.Text, out List<(SourceFile, TypeDeclarationSyntax)> list))
+               index[type.Identifier.Text] = list = new List<(SourceFile, TypeDeclarationSyntax)>();
+            list.Add((file, type));
+         }
+
+         return index;
+      }
+
+      /// <summary>
+      ///   The raw words of a Logic formatter (<c>QuestOfferText.Title(offer)</c>) called right inside a display call's arguments,
+      ///   or in a local of the same method handed to one, with the helpers of its own type it calls, attributed to the Logic file.
+      /// </summary>
+      private static IEnumerable<(SourceFile, ExpressionSyntax)> FormatterWords(ArgumentListSyntax args, Dictionary<string, List<(SourceFile File, TypeDeclarationSyntax Type)>> logicTypes)
+      {
+         var calls = new List<InvocationExpressionSyntax>();
+         foreach (SyntaxNode node in args.DescendantNodes(n => n is not AnonymousFunctionExpressionSyntax && !IsLogCall(n) && !IsCrTextCall(n)))
+         {
+            if (node is InvocationExpressionSyntax call && IsHandedStraight(call, args)) calls.Add(call);
+            else if (node is IdentifierNameSyntax id && node.Parent is ArgumentSyntax) calls.AddRange(LocalCalls(id));
+         }
+
+         foreach (InvocationExpressionSyntax call in calls)
+         {
+            if (call.Expression is not MemberAccessExpressionSyntax m) continue;
+            string typeName = CalledName(m.Expression);
+            if (typeName == null || !logicTypes.TryGetValue(typeName, out List<(SourceFile File, TypeDeclarationSyntax Type)> declared)) continue;
+
+            foreach ((SourceFile file, TypeDeclarationSyntax type) in declared)
+            foreach (ExpressionSyntax text in MethodWords(type, m.Name.Identifier.Text, new HashSet<string>()))
+               yield return (file, text);
+         }
+      }
+
+      // Straight to the display call, not an argument of another call on the way: TaleWords.Of(run, TaleTextIds.Accept(...), fallback)
+      // hands the screen what TaleWords.Of returns, and TaleTextIds builds a translation id, not words (a false positive, 04/12/2026).
+      private static bool IsHandedStraight(SyntaxNode call, ArgumentListSyntax args)
+      {
+         for (SyntaxNode n = call.Parent; n != null && n != args; n = n.Parent)
+            if (n is ArgumentListSyntax other && other != args) return false;
+
+         return true;
+      }
+
+      private static IEnumerable<InvocationExpressionSyntax> LocalCalls(IdentifierNameSyntax id)
+      {
+         SyntaxNode body = id.Ancestors().FirstOrDefault(a => a is BaseMethodDeclarationSyntax or AccessorDeclarationSyntax or LocalFunctionStatementSyntax);
+         if (body == null) return Enumerable.Empty<InvocationExpressionSyntax>();
+         string name = id.Identifier.Text;
+
+         return body.DescendantNodes().OfType<VariableDeclaratorSyntax>()
+                    .Where(v => v.Identifier.Text == name && v.Initializer?.Value is InvocationExpressionSyntax)
+                    .Select(v => (InvocationExpressionSyntax) v.Initializer!.Value);
+      }
+
+      private static IEnumerable<ExpressionSyntax> MethodWords(TypeDeclarationSyntax type, string method, HashSet<string> visited)
+      {
+         if (!visited.Add(method)) yield break;
+
+         foreach (MethodDeclarationSyntax declared in type.Members.OfType<MethodDeclarationSyntax>().Where(d => d.Identifier.Text == method))
+         {
+            SyntaxNode body = (SyntaxNode) declared.Body ?? declared.ExpressionBody;
+            if (body == null) continue;
+
+            foreach (ExpressionSyntax text in WordsIn(body))
+               yield return text;
+
+            // The same type's own helpers it calls (Body -> PeaceWarning, GrantWords).
+            foreach (InvocationExpressionSyntax inner in body.DescendantNodes().OfType<InvocationExpressionSyntax>())
+               if (inner.Expression is IdentifierNameSyntax helper)
+                  foreach (ExpressionSyntax text in MethodWords(type, helper.Identifier.Text, visited))
+                     yield return text;
+         }
       }
 
       /// <summary>AudienceInquiry.Show puts a title, a body and two buttons on screen; "Show" alone is too common a name to be a sink.</summary>

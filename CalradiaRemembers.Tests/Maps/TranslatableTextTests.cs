@@ -30,9 +30,14 @@ namespace CalradiaRemembers.Tests.Maps
       /// <summary>
       ///   Raw English handed to the screen on 02/12/2026, the day the count started (display calls and prefab literals; see
       ///   untranslated-text.md for what it cannot see). A baseline of the work left, not a standard: lower it as surfaces
-      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B; 227 after batch C (the generator now also reads AudienceInquiry.Show, which added 4); 204 after batch D; 230 after batch E, which also started reading [DataSourceProperty] strings (count rose from 204 to 291 before conversion); 229 after batch E3 (a batch E4 conversion of Logic-built English leaves the count as it is); 80 after batch G1 (the C# of the chat and council windows); 21 after batch G2 (the chat and council prefab labels bound to view model properties, which took 66 off, while the generator now follows a const or static readonly string passed straight to a display call, which found 7 dialogue lines it could not see before); 14 once those 7 dialogue options were tagged (the open-chat line is now compared with what the game showed); 14 before batch H; the generator now also counts the words of an ActionOutcome (Refused, RefusedUnknownVerb, new ActionOutcome) that no .Showing(...) follows, which raised it to 54 before conversion, and 27 after the outcomes were given a shown copy (the 13 left: nine lines holding an em dash that the commit hook refuses to see touched, and four fragments handed to a Logic diplomacy formatter that builds the message). 14 after batch I: the nine em-dash outcomes got a comma or colon in their recorded English (the model reads the same sentence) and a shown copy, and the four diplomacy fragments are rendered by DiplomacyOutcome.ShownNotHappenedLine; what is left is the diagnostics (ModLog), the portrait and barter spikes, the company fight tale spike, the setup wizard's REASON and the unknown-father name.
+      ///   are tagged, never raise it. 570 on 02/12/2026; 459 after batch A; 279 after batch B; 227 after batch C (the generator now also reads AudienceInquiry.Show, which added 4); 204 after batch D; 230 after batch E, which also started reading [DataSourceProperty] strings (count rose from 204 to 291 before conversion); 229 after batch E3 (a batch E4 conversion of Logic-built English leaves the count as it is); 80 after batch G1 (the C# of the chat and council windows); 21 after batch G2 (the chat and council prefab labels bound to view model properties, which took 66 off, while the generator now follows a const or static readonly string passed straight to a display call, which found 7 dialogue lines it could not see before); 14 once those 7 dialogue options were tagged (the open-chat line is now compared with what the game showed); 14 before batch H; the generator now also counts the words of an ActionOutcome (Refused, RefusedUnknownVerb, new ActionOutcome) that no .Showing(...) follows, which raised it to 54 before conversion, and 27 after the outcomes were given a shown copy (the 13 left: nine lines holding an em dash that the commit hook refuses to see touched, and four fragments handed to a Logic diplomacy formatter that builds the message). 14 after batch I: the nine em-dash outcomes got a comma or colon in their recorded English (the model reads the same sentence) and a shown copy, and the four diplomacy fragments are rendered by DiplomacyOutcome.ShownNotHappenedLine; what is left is the diagnostics (ModLog), the portrait and barter spikes, the company fight tale spike, the setup wizard's REASON and the unknown-father name. 145 on 04/12/2026, NOT NEW: AdaletNamluda55 (Discord, Turkish, v2.9.1) met a task offer
+      ///   in English after translating every file, and the count had never shown it. The generator now also reads a Logic formatter handed
+      ///   straight to a display call (QuestOfferText, QuestRefusalText, EscortContinuationPolicy...), text handed to a parameter typed
+      ///   Action<string...> (QuestService's notify, CouncilLift's report: 76 council settlement lines alone) and the journal closings;
+      ///   the quest offer itself was converted first (3703ac8). 131 texts were on screen in English all along; the work to convert them
+      ///   starts from here.
       /// </summary>
-      private const int RawTextsOn2December = 14;
+      private const int RawTextsOn2December = 145;
 
       // STAKE: a translator writes one text per id; one id carrying two English texts would show one of them in both places.
       [Test]
@@ -329,11 +334,41 @@ namespace CalradiaRemembers.Tests.Maps
       [TestCase("object F(){ ActionOutcome o = ActionOutcome.Refused(\"(Too little was offered.)\"); return o; }", 1)]
       [TestCase("object F(){ return ActionOutcome.Refused(\"\"); }", 0)]
       [TestCase("object F(){ return ActionOutcome.Refused(CrText.T(\"{=CR_X_Said}(Nothing was said.)\")); }", 0)]
+      // Read since 04/12/2026 (AdaletNamluda55): a notice handed to an Action<string...> parameter, and a journal closing.
+      [TestCase("void F(Action<string, bool> notify){ notify?.Invoke(\"No task was recorded.\", false); }", 1)]
+      [TestCase("void F(Action<string> say){ say(\"The courier is gone.\"); }", 1)]
+      [TestCase("void F(Action<string, bool> notify){ notify.Invoke($\"{N} thanks you.\", true); }", 1)]
+      [TestCase("void F(Action<string, bool> notify){ notify?.Invoke(CrText.T(\"{=CR_X_Gone}The courier is gone.\"), false); }", 0)]
+      [TestCase("void F(Func<string, bool> check){ check(\"Not something shown.\"); }", 0)]
+      [TestCase("void F(Action<int> tick){ tick(3); }", 0)]
+      [TestCase("void F(object q){ QuestJournalBridge.CloseAsFailed(q, null, \"You chose not to complete this task.\"); }", 1)]
       public void GIVEN_a_planted_display_call_WHEN_scanned_THEN_its_raw_english_is_counted_exactly(string body, int expected)
       {
          var file = new SourceFile(Layer.Mod, "Planted/Planted.cs", "namespace Planted { class P { " + body + " } }");
 
          TranslatableTextMap.Untranslated(new[] {file}).Count(r => r.Namespace == "Planted").Should().Be(expected);
+      }
+
+      // STAKE: AdaletNamluda55 (04/12/2026) met a task offer in English after translating every file: a Logic formatter wrote it
+      // and the count never showed it. A formatter called inside a display call (or through a local handed to one) is counted
+      // with the helpers of its own type, attributed to the Logic file; a formatter nobody shows is not, nor one whose result is
+      // only an argument of another call on the way (an id builder such as TaleTextIds).
+      [Test]
+      public void GIVEN_a_logic_formatter_handed_to_the_screen_WHEN_scanned_THEN_its_words_are_counted_and_an_unshown_one_is_not()
+      {
+         var logic = new SourceFile(Layer.Logic, "Logic/Planted/OfferText.cs",
+            "namespace Planted.Logic { public static class OfferText {"
+            + " public static string Title(string n) => $\"{n} asks a task of you\";"
+            + " public static string Body(string n) { return Ask(n) + \" Declining breaks no word.\"; }"
+            + " private static string Ask(string n) => $\"{n} would have you go.\";"
+            + " public static string Unused() => \"Never shown anywhere at all.\"; } }");
+         var mod = new SourceFile(Layer.Mod, "Planted/Planted.cs",
+            "namespace Planted { class P { void F(){ AppendSystemMessage(OfferText.Title(\"x\"), true); string b = OfferText.Body(\"x\"); AppendSystemMessage(b, true);"
+            + " AppendSystemMessage(Words.Of(OfferText.Unused()), true); } } }");
+
+         List<TranslatableTextMap.RawText> found = TranslatableTextMap.Untranslated(new[] {logic, mod}).Where(r => r.Namespace == "Planted.Logic").ToList();
+
+         found.Select(r => r.Text).Should().BeEquivalentTo("{n} asks a task of you", "Declining breaks no word.", "{n} would have you go.");
       }
 
       // STAKE: the template is built from the tag's own id and English; a planted tag must come out as one string with both.
