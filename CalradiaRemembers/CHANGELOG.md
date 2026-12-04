@@ -2,7 +2,7 @@
 
 All notable changes to the mod, newest first. Dates are calendar dates.
 
-## Next version (not numbered yet: 2.9.1 was cut on 2026-12-03 and awaits Gabriel's word that it is live)
+## Next version: 2.9.2 (2.9.1 is live and frozen since 2026-12-04)
 
 - **Temptation: a character who wants you while you are married may set out to win you** (Gabriel 03/12/2026, the mirror of Stolen Love; opt-in, Relationships > "Enable Temptation", off by default, silent while adult content is off). When a conversation opens, a free adult who genuinely desires the married player (the same romantic footing the prompt already uses, attraction at "genuinely attracted" or an attachment) and is not too honourable may pursue them. Her goal follows her culture and nature: a consort beside your spouse where custom shares partners and she is not possessive, otherwise a hidden lover who in time wants to be chosen. Her tactic follows her temperament (what you would lose, her body, being the one who knows you, your pride), and she looks for openings all through the talk, never in every line; she never invents a fact about your spouse, and a plain refusal holds for the conversation. One such character at a time; a refusal keeps her back a season; a pursuit ends on its own after a year, or when she no longer wants you. Not yet: the game does not detect your refusal by itself (`cr.temptation refuse <name>` stands in), she does not yet write or seek an audience, and what happens if you accept comes next. `cr.temptation why <name>` shows every fact read and what stops her. cr.test temptation. Not play-verified.
 
