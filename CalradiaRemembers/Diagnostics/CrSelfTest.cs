@@ -360,6 +360,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("party_release", Severity.Light, "Mechanical: the STARVING LORD bug (Fakade). Freeze a real lord party exactly as the old stand-down did (SetMoveModeHold, which is an ORDER to stand still, not a release), prove it looks stranded, then prove BOTH halves of the fix: releasing hands it back to its own AI (RethinkAtNextHourlyTick), and the on-load rescue frees a party already stranded by an earlier version", TestPartyRelease),
          new SelfTest("retainer_spike", Severity.Heavy, "FEASIBILITY SPIKE: take a real OTHER-CLAN, partyless lord/lady into MobileParty.MainParty via AddHeroToPartyAction, assert (a) they are in the main member roster and (b) their Hero.Clan is UNCHANGED (still their own, NOT the player clan) with occupation still Lord; drive one RunDailyObservation (this behavior's daily handler) and assert they SURVIVED it at peace (reports honestly - this drives only the mod's own daily seam, not vanilla's full party-spawn tick); assert the pure RetainerLeavePolicy forces a leave on war; then release and assert they left the roster and are partyless again. Restores all borrowed state; skips MANUAL when no partyless other-clan lord exists (a party-leading lord's own party would be disbanded, which is not cleanly reversible in a live campaign)", TestRetainerSpike),
          new SelfTest("ride_with_me", Severity.Heavy, "the PLAYER-FACING ride_with_me / part_ways path through the REAL bridge (not the raw mechanism the retainer_spike test drives): (e) while RetainerBehavior.Enabled is OFF the verb REFUSES and takes no one; (a) enabled, an idle at-peace other-clan lord ends up in MainParty.MemberRoster with Hero.Clan UNCHANGED (not the player clan); (b) a party-LEADING lord is REFUSED (that is follow_me's job) with their own party intact, proving the two verbs are mutually exclusive on the leads-a-party fact; (c) part_ways removes them (out of the roster, partyless, untracked); (d) the pure RetainerLeavePolicy forces a leave on war; (f) Lordfadooboo/Maifailun (Nexus, 01-03/11/2026): taken again, a liege leading an army (forced through RetainerBehavior.TestCalledToMuster, since a real army cannot be raised and undone) releases them on the daily pass. Restores regard + the feature switch + any paused war (GABRIEL'S RULE, 13/10/2026: made peace via the real MakePeaceAction when no candidate was already at peace with everyone, re-declared after) in a finally; skips MANUAL only when no partyless other-clan lord exists at all to borrow", TestRideWithMe),
+         new SelfTest("chat_game_end", Severity.Light, "lpsalce (Nexus, 04/12/2026): a CR conversation left open on a quit to the main menu stayed drawn there, and the next one crashed in any save until a restart. Opens a real window, runs the game-end teardown (ChatManager.AbortForGameEnd, what OnGameEnd now calls), and asserts the window is no longer recorded, its layer has left the screen, the scroll panel and staged scene are forgotten, and a SECOND conversation then opens and closes normally. Restores the clock. Skips when a window or panel already owns the screen", TestChatGameEnd),
          new SelfTest("temptation", Severity.Light, "Temptation (an NPC who wants the MARRIED player, Gabriel 03/12/2026): on a met, unmarried, compatible adult who is not honourable, inject a genuine attraction, switch the feature on and drive the REAL conversation-start path with a test session; assert she pursues with a goal and a tactic, that the decision is handed only to that session, that turning the switch off silences her at once, that a second candidate waits while she pursues, that she then holds a letters-and-audiences aim in the CrAims book (unless she already held another source's aim, which is never displaced) that is not voiced in an ordinary conversation, and that the real accept_refusal verb, run for her in that session, ends the pursuit, starts the season she keeps back, withdraws her aim and leaves her a memory of it (Temptation 3b and 3c, 04/12/2026). Restores the arc, but a real pursuer's aim is registered afresh, so her letters' pacing starts over. Restores the attraction, the switch and the arc. Skips when the player is unmarried, adult content is off, or no candidate exists", TestTemptation),
          new SelfTest("stolen_love", Severity.Light, "Stolen Love pillar (non-destructive): on a real third-party-married NPC, assert the seducibility pipeline runs on live facts (SeductionFactsMapper -> SeductionEligibilityPolicy) without throwing and yields a bounded verdict; drive the estrangement state machine via the debug seam (seed -> None in the opening grace -> declare -> ReadyToDivorce) and assert NO divorce has fired (HasConcludedFor false); assert the jilted-spouse grudge magnitude for the real couple sits within [Min,Max]. Clears the seeded estrangement in a finally so NO marriage is ever touched. Skips when no third-party-married NPC exists", TestStolenLove),
          new SelfTest("reasoning_scrub", Severity.Light, "Mechanical: the inline <think> leak (tthheerroocckk, nemotron on High reasoning). The save/load itself is STUBBED: corrupted memories are written straight into the store as an old save would carry them (a trace before real prose, a memory that is ONLY a truncated trace, a corrupted background paragraph) -> the REAL session-launch scrub runs -> assert the prose is recovered, the all-trace memory becomes the honest 'faded' line (never invented content), the background returns to null, and a second pass is a no-op. Removes its seeds afterwards", TestReasoningScrub),
@@ -28830,6 +28831,46 @@ namespace CalradiaRemembers.Diagnostics
       ///   TemptationIntentPolicyTests and TemptationArcPolicyTests; this pins that the game feeds them (the register the
       ///   prompt uses, the traits, the arc) and hands the result to exactly one conversation, under the live switches.
       /// </summary>
+      private static string TestChatGameEnd(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("chat_game_end");
+         if (t.Skip(Chat.ChatManager.IsOpen || Chat.ExplorationBackdrop.IsOpen || UI.CrPanelHost.AnyPanelOwnsScreen, "a window or panel already owns the screen")) return t.Line();
+         Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => h != Hero.MainHero && h.IsLord && Mapping.HeroPresence.IsInTheWorld(h) && !h.IsPrisoner);
+         if (t.Skip(lord == null, "no lord to speak with")) return t.Line();
+
+         CampaignTimeControlMode timeBefore = Campaign.Current.TimeControlMode;
+         try
+         {
+            GetOrCreate(behavior, lord);
+            Chat.ChatManager.Open(lord.Name.ToString(), opening: Chat.ChatOpening.Staged);
+            if (t.Skip(!Chat.ChatManager.IsOpen, "the conversation did not open")) return t.Line();
+            ScreenBase host = Chat.ChatManager.HostScreen;
+            int layersOpen = host?.Layers?.Count ?? 0;
+
+            // STAKE (lpsalce): the game ends with the window still open; its own close never runs on that road.
+            Chat.ChatManager.AbortForGameEnd();
+            t.Expect("theWindowIsNoLongerRecorded", Chat.ChatManager.IsOpen, false);
+            t.Expect("itsLayerHasLeftTheScreenSoNothingStaysDrawn", (host?.Layers?.Count ?? 0) == layersOpen - 1, true);
+            t.Expect("theScrollPanelIsForgotten", Chat.ChatScrollablePanel.ActiveInstance == null, true);
+            t.Expect("noSceneStaysStaged", Chat.ChatSceneStager.IsStaging, false);
+
+            // STAKE (lpsalce): "the next CR dialogue crashes". The next window must open and close as if nothing happened.
+            Chat.ChatManager.Open(lord.Name.ToString(), opening: Chat.ChatOpening.Staged);
+            t.Expect("aSecondConversationOpensAfterTheGameEnd", Chat.ChatManager.IsOpen, true);
+            Chat.ChatManager.Close();
+            MainThreadDispatcher.Pump();
+            t.Expect("andClosesNormally", Chat.ChatManager.IsOpen, false);
+         }
+         finally
+         {
+            if (Chat.ChatManager.IsOpen) Chat.ChatManager.Close();
+            MainThreadDispatcher.Pump();
+            Campaign.Current.TimeControlMode = timeBefore;
+         }
+
+         return t.Line();
+      }
+
       private static string TestTemptation(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("temptation");

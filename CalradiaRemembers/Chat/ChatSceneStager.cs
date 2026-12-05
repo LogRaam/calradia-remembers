@@ -84,6 +84,9 @@ namespace CalradiaRemembers.Chat
       /// <summary>True while a conversation scene is loading and the chat is waiting to open over it.</summary>
       public static bool IsStaging => _pending != null;
 
+      /// <summary>Forgets a scene staged for a window that will never open (the game ended: lpsalce, 04/12/2026).</summary>
+      internal static void Forget() => _pending = null;
+
       /// <summary>
       ///   True when the currently open chat sits over a mission this stager (or the council twin) opened but
       ///   whose conversation never started (the intercept line lost the "start" token to another mod): with no

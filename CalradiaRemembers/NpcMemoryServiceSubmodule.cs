@@ -123,6 +123,10 @@ namespace CalradiaRemembers
       {
          base.OnGameEnd(game);
          CrMatches.Book.Clear();
+         // lpsalce (Nexus, 04/12/2026): a CR conversation left open on a quit to the menu stayed drawn there, and the next
+         // one crashed in any save until a restart. Its own close never runs on that road: tear it down here.
+         try { Chat.ChatManager.AbortForGameEnd(); }
+         catch (Exception ex) { ModLog.Error($"[CLOSE] game-end teardown of the chat failed: {ex.GetType().Name}: {ex.Message}"); }
       }
 
       protected override void OnGameStart(Game game, IGameStarter gameStarterObject)

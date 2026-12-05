@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 735 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1926 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1929 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 311 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2156,7 +2156,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `RosterItemKey` | public static class | Names one stack of goods by item and quality, and finds it again among what the party holds. |
 | `ScoreToSettle` | public class | Whether a character has a score to settle, and whether the player may be told so. |
 
-### CalradiaRemembers.Logic.Chat (67)
+### CalradiaRemembers.Logic.Chat (70)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2172,6 +2172,9 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ChatEscapePolicy` | public static class | Decides what one Escape press does in the chat. |
 | `ChatFocusArbitrationPolicy` | public static class | Whether the chat overlay should hold the input this frame, or stand aside for something that wants it. |
 | `ChatFocusVerdict` | public enum | What the chat overlay should be doing with the input this frame. |
+| `ChatGameEndFacts` | public class | What is true of the chat window at the moment the game ends. |
+| `ChatGameEndPlan` | public static class | The game-end teardown of a chat window left open (see the file header). |
+| `ChatGameEndStep` | public enum | One step of the game-end teardown, in the order it runs. |
 | `ChatSkinFacts` | public class | The facts the chat window is chosen on. |
 | `ChatSkinFallbackPolicy` | public static class | Picks the window that will actually be usable. |
 | `ChatTemperaturePolicy` | public static class | Pure: the conversation temperature the player picked, held inside a range a model stays coherent in. |

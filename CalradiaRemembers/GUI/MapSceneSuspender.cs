@@ -90,6 +90,17 @@ namespace CalradiaRemembers.GUI
         }
 
         /// <summary>Restores the scene render turned off by <see cref="Suspend" />. Always clears state.</summary>
+        /// <summary>
+        ///   Forgets a suspension WITHOUT touching the scene: at the game's end the scene view it holds may already be
+        ///   destroyed, and Resume would call into it (lpsalce, 04/12/2026). The next load suspends its own.
+        /// </summary>
+        internal static void Forget()
+        {
+            _active = false;
+            _target = null;
+            _method = null;
+        }
+
         public static void Resume()
         {
             if (!_active || _target == null)

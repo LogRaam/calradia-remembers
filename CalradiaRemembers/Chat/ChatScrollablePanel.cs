@@ -46,6 +46,9 @@ namespace CalradiaRemembers.Chat
 
         public static ChatScrollablePanel ActiveInstance { get; private set; }
 
+        /// <summary>Forgets the panel of a window that is gone (the game ended with it open: lpsalce, 04/12/2026).</summary>
+        internal static void Forget() => ActiveInstance = null;
+
 
         /// <summary>
         ///   Follow new content to the bottom — but ONLY when the player was already at (or near) the

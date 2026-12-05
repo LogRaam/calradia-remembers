@@ -224,6 +224,88 @@ namespace CalradiaRemembers.Chat
          _chatScreen = null;
          _timeControlModeSaved = false;
          _backdropFocusClaimers.Clear();
+         // lpsalce (Nexus, 04/12/2026): a window left open on a quit to the menu also left these behind, and the next
+         // load built its window beside them. The game end tears it down now (AbortForGameEnd); this is the safety net.
+         ForgetFlags();
+      }
+
+      /// <summary>
+      ///   The game ended (a quit to the main menu) with this window still open. lpsalce (Nexus, 04/12/2026): its header,
+      ///   the regard line included, stayed drawn on the menu, and the next CR conversation in any save crashed until the
+      ///   game was restarted: Close never runs on that road, and the next load only forgot the references. This is the
+      ///   ENGINE half of Close, without the memory half (the campaign it would write into is being discarded):
+      ///   ChatGameEndPlan decides what is still alive to hand back and leaves a torn-down screen alone; then everything
+      ///   the window left (queued turns, helper statics, flags) is forgotten, so the next load starts clean.
+      /// </summary>
+      internal static void AbortForGameEnd()
+      {
+         ScreenBase screen = (ScreenBase) _chatScreen ?? _hostScreen;
+         bool alive, onScreen, onTop;
+         try { alive = screen != null && !screen.IsFinalized; }
+         catch { alive = false; }
+         try { onScreen = _activeLayer != null && screen?.Layers != null && screen.Layers.Contains(_activeLayer); }
+         catch { onScreen = false; }
+         try { onTop = _chatScreen != null && ScreenManager.TopScreen == _chatScreen; }
+         catch { onTop = false; }
+
+         var facts = new ChatGameEndFacts {
+            WindowRecorded = IsOpen, OnItsOwnScreen = _chatScreen != null, ScreenAlive = alive, LayerOnScreen = onScreen, OwnScreenOnTop = onTop
+         };
+         IReadOnlyList<ChatGameEndStep> plan = ChatGameEndPlan.For(facts);
+         // Always recorded, even with logging off: the fingerprint of lpsalce's report, if it is ever seen again.
+         if (facts.WindowRecorded) ModLog.Compat($"ChatManager: the game ended with a chat still open; tearing it down ({string.Join(" > ", plan)}).");
+
+         foreach (ChatGameEndStep step in plan) RunGameEndStep(step, screen);
+      }
+
+      private static void RunGameEndStep(ChatGameEndStep step, ScreenBase screen)
+      {
+         switch (step)
+         {
+            case ChatGameEndStep.CancelReplies:
+               SafeStep(() => ActiveViewModel?.CancelPendingReplies(), "CancelPendingReplies (game end)");
+               break;
+            case ChatGameEndStep.StopVideo:
+               SafeStep(CrVideoPlayer.Stop, "StopVideoPlayer (game end)");
+               break;
+            case ChatGameEndStep.ReleasePortraits:
+               SafeStep(() => ActiveViewModel?.ReleaseAllPortraits(), "ReleaseAllPortraits (game end)");
+               SafeStep(() => ActiveViewModel?.ReleaseCouncilPortraits(), "ReleaseCouncilPortraits (game end)");
+               break;
+            case ChatGameEndStep.ReleaseMovie:
+               SafeStep(() => {
+                  _activeLayer.IsFocusLayer = false;
+                  _activeLayer.InputRestrictions.ResetInputRestrictions();
+                  _activeLayer.ReleaseMovie(_activeMovieId);
+               }, "ReleaseMovie (game end)");
+               break;
+            case ChatGameEndStep.RemoveLayer:
+               SafeStep(() => screen.RemoveLayer(_activeLayer), "RemoveLayer (game end)");
+               break;
+            case ChatGameEndStep.PopOwnScreen:
+               SafeStep(ScreenManager.PopScreen, "PopChatScreen (game end)");
+               break;
+            case ChatGameEndStep.ForgetEverything:
+               FreeResources();
+               AudiencePromises.Clear();
+               ForgetFlags();
+               break;
+         }
+      }
+
+      // What a window leaves behind beyond its references: the flags of how it was opened, the Escape latch, and the
+      // statics of the helpers it used (the scroll panel, a staged scene, the suspended map scene). Never an engine call.
+      private static void ForgetFlags()
+      {
+         _meetingOnBackdrop = false;
+         _activeIsPushed = false;
+         _forceCouncilSkin = false;
+         _forceCouncilPushedScreen = false;
+         _chatHoldsFocus = false;
+         EscapeClose.Disarm();
+         ChatScrollablePanel.Forget();
+         ChatSceneStager.Forget();
+         MapSceneSuspender.Forget();
       }
 
       /// <summary>
