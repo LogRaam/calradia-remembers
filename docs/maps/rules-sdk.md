@@ -426,10 +426,10 @@ _PromptBuilder.StageIntensity is the pure per-stage textual-intensity curve (1..
 
 ### CaptiveStageDirectivePromptTests.cs
 
-_Adult-prompt audit M5/M6/M9. The captive scene's pacing is externalized into a state machine, and the beat directive is how that machine speaks to the model: it is appended last, at the highest recency, and only when the machine is actually running. Three defects lived in it. The collective directives hard-coded a female prisoner, so a MALE captive player was narrated with the wrong sex from the moment the band joined in. "Advance the act every single turn" contradicted the machine's own opening stages ("do NOT begin any physical act yet"), leaving two authorities on pacing and letting the model obey whichever it read last._
+_Adult-prompt audit M5/M6/M9. The captive scene's pacing is externalized into a state machine, and the beat directive is how that machine speaks to the model: it is appended last, at the highest recency, and only when the machine is actually running. Three defects lived in it. The collective directives hard-coded a female prisoner, so a MALE captive player was narrated with the wrong sex from the moment the band joined in (since 05/12/2026, lpsalce/Gabriel, the deeper fix: the prisoner is "you" in the narration, never a gendered pronoun at all, so neither sex can be forced on them). "Advance the act every single turn" contradicted the machine's own opening stages ("do NOT begin any physical act yet"), leaving two authorities on pacing and letting the model obey whichever it read last._
 
-- GIVEN a male captive player, WHEN the beat renders, THEN no female pronoun is forced on him
-- GIVEN a female captive player, WHEN the beat renders, THEN the feminine wording is kept
+- GIVEN a male captive player, WHEN the beat renders, THEN the prisoner is you and no pronoun is forced
+- GIVEN a female captive player, WHEN the beat renders, THEN the prisoner is you not her
 - GIVEN a running scene, WHEN the beat renders, THEN it overrides the earlier pace advice
 - GIVEN the drive the scene block, WHEN rendered, THEN it no longer licenses advancing the act freely
 - GIVEN a lean prompt in a captive scene, WHEN built, THEN the narration block is taught
