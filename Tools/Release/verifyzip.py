@@ -1202,6 +1202,8 @@ for path, needle in [("CalradiaRemembers/ModuleData/Quests/wolf_of_the_wood/wolf
                      ("CalradiaRemembers/GUI/Brushes/CalradiaRemembersChatText.xml", "CR.MemoryRow"),
                      ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat.xml", "Brush=\"CR.MemoryRow\""),
                      ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat_Manuscript.xml", "Brush=\"CR.MemoryRow\""),
+                     # 2.9.2: the lines changed since the previous version, for translators (AdaletNamluda55)
+                     ("CalradiaRemembers/ModuleData/Languages/TRANSLATION_DELTA.txt", "TRANSLATABLE TEXT CHANGED IN"),
                      # 2.9.1
                      ("CalradiaRemembers/ModuleData/Languages/EN/std_CalradiaRemembers_text.xml", "CR_ACTION_"),
                      ("CalradiaRemembers/ModuleData/Languages/EN/std_CalradiaRemembers_tales.xml", "CR_TALE_"),

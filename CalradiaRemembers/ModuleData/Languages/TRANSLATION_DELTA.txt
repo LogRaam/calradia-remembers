@@ -1,0 +1,167 @@
+CALRADIA REMEMBERS - TRANSLATABLE TEXT CHANGED IN 2.9.2 (since 2.9.1)
+
+This file lists only what changed in the English files of EN/ between 2.9.1 and 2.9.2, so a translation
+made for 2.9.1 can be brought up to date without translating everything again. A line your translation
+lacks simply shows in English: nothing breaks while you catch up. Keep every id exactly as it is and every
+{NAME} in a line (the mod fills it in). How to make a translation: README.txt in this folder.
+This file is rewritten at each release and always describes the step from the previous version.
+
+Added: 146. Changed: 0. Removed: 0.
+
+==============================================================================
+std_CalradiaRemembers_mcm.xml
+==============================================================================
+
+-- Added (2): paste inside <strings> in your copy of this file, then translate the text.
+<string id="CR_MCM_EnableTemptation" text="Enable Temptation" />
+<string id="CR_MCM_EnableTemptation_Hint" text="Off (default): nobody pursues you. On: while you are married, a character who genuinely desires you may set out to win you, as a consort or a hidden lover, by her own temperament. You can refuse her. Needs Adult Content on." />
+
+==============================================================================
+std_CalradiaRemembers_text.xml
+==============================================================================
+
+-- Added (144): paste inside <strings> in your copy of this file, then translate the text.
+<string id="CR_COUNCIL_CastOut" text="{ACTOR} is cast out of your clan." />
+<string id="CR_COUNCIL_DecisionDeclareWar" text="The council's decision to declare war" />
+<string id="CR_COUNCIL_DecisionFailed" text="{LABEL} could not be carried out: {REASON}" />
+<string id="CR_COUNCIL_DecisionMakePeace" text="The council's decision to make peace" />
+<string id="CR_COUNCIL_DeclaresWar" text="Your council declares war on {TARGET}." />
+<string id="CR_COUNCIL_DeclinesGovern" text="{ACTOR} declines the council's offer to govern {FIEF}." />
+<string id="CR_COUNCIL_FiefPassesByCrown" text="{FIEF} passes to {ACTOR}'s house by the crown's own decision (-{COST} influence)." />
+<string id="CR_COUNCIL_FiefStripped" text="{FIEF} is stripped from {ACTOR} and returns to the crown." />
+<string id="CR_COUNCIL_FiefSwap" text="{PLAYERFIEF} passes to {ACTOR}'s house, and {VASSALFIEF} passes to yours: an even exchange sealed by the crown." />
+<string id="CR_COUNCIL_FreesPrisoner" text="You free {PRISONER}, returning them to {ACTOR}." />
+<string id="CR_COUNCIL_GivesHostage" text="{ACTOR} gives you their kin {HOSTAGE} as a hostage of good faith, for {DAYS} days." />
+<string id="CR_COUNCIL_GivesItem" text="{ACTOR} gives you their {ITEM}." />
+<string id="CR_COUNCIL_GivesWord" text="{ACTOR} gives their word, on terms the chronicle cannot set down." />
+<string id="CR_COUNCIL_LendsInfluence" text="{ACTOR} lends their clan's influence to yours (+{AMOUNT})." />
+<string id="CR_COUNCIL_MakesGood" text="{ACTOR} makes good on the council's word: {DETAIL}." />
+<string id="CR_COUNCIL_MakesPeace" text="Your council makes peace with {TARGET}." />
+<string id="CR_COUNCIL_NonAggression" text="Your companies and {FACTION}'s will not attack each other for {DAYS} days." />
+<string id="CR_COUNCIL_NowGoverns" text="{ACTOR} now governs {FIEF}." />
+<string id="CR_COUNCIL_NowServesAs" text="{ACTOR} now serves as your {ROLE}." />
+<string id="CR_COUNCIL_OathFailed" text="{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}" />
+<string id="CR_COUNCIL_PeaceWith" text="Peace with {TARGET}" />
+<string id="CR_COUNCIL_PledgeFailed" text="{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}" />
+<string id="CR_COUNCIL_PledgeNoRecord" text="{ACTOR}'s pledge ({DETAIL}) could not be carried out: no record of them was found." />
+<string id="CR_COUNCIL_PledgeNotActable" text="{ACTOR}'s pledge ({DETAIL}) was not carried out: the table cannot yet act on this kind of decision." />
+<string id="CR_COUNCIL_PledgesAgainst" text="{ACTOR} pledges to move against {TARGET}." />
+<string id="CR_COUNCIL_PledgesGold" text="{ACTOR} pledges {PAYABLE} denars to you." />
+<string id="CR_COUNCIL_PledgesGoldLess" text="{ACTOR} pledges gold to you: {PAYABLE} denars, all they could spare (less than the {PROPOSED} promised)." />
+<string id="CR_COUNCIL_Reinforce" text="You reinforce {ACTOR} with {COUNT} troops." />
+<string id="CR_COUNCIL_Rejoins" text="{ACTOR} rejoins your party." />
+<string id="CR_COUNCIL_SendsSoldiersArrived" text="{ACTOR} sends {COUNT} soldiers to you; word reaches you that riders slipped through in the night and they are already among your ranks." />
+<string id="CR_COUNCIL_SendsSoldiersOnRoad" text="{ACTOR} sends {COUNT} soldiers to you; a delegation is already on the road and should reach you before long." />
+<string id="CR_COUNCIL_SettleFailed" text="A pledge from the council could not be settled: something went wrong." />
+<string id="CR_COUNCIL_StepsDownRejoins" text="{ACTOR} steps down from governing {FIEF} and rejoins your party." />
+<string id="CR_COUNCIL_StrippedAndCastOut" text="{ACTOR} is stripped of the governorship of {FIEF} and cast out of your clan." />
+<string id="CR_COUNCIL_SwearsPay" text="{ACTOR} swears to pay you {AMOUNT} denars within {DAYS} days." />
+<string id="CR_COUNCIL_SwearsPeace" text="{ACTOR} swears to keep the peace with {FACTION} for {DAYS} days." />
+<string id="CR_COUNCIL_SwearsProtect" text="{ACTOR} swears to stand at your side in battle within {DAYS} days." />
+<string id="CR_COUNCIL_TakesProtege" text="{ACTOR} takes {PROTEGE} under their wing as a protege." />
+<string id="CR_COUNCIL_ThrowsWeight" text="{ACTOR} throws their house's weight behind you (+{AMOUNT} influence)." />
+<string id="CR_COUNCIL_VerdictAcquitted" text="The council acquits you." />
+<string id="CR_COUNCIL_VerdictGuilty" text="The council finds you guilty." />
+<string id="CR_COUNCIL_WarOn" text="War on {TARGET}" />
+<string id="CR_COUNCIL_Weds" text="{BRIDE} of the player's clan weds {GROOM} of {ACTOR}'s house, sealing the alliance. {PRICE}" />
+<string id="CR_COUNCIL_WillDrawStipend" text="{ACTOR} will draw {AMOUNT} denars a day from your coffers for the next {DAYS} days." />
+<string id="CR_COUNCIL_WillPayTribute" text="{ACTOR} will pay you {AMOUNT} denars a day for the next {DAYS} days." />
+<string id="CR_COUNCIL_YourPledgeFailed" text="Your pledge ({DETAIL}) could not be carried out: {REASON}" />
+<string id="CR_ERRAND_ATown" text="a town" />
+<string id="CR_ERRAND_Away" text="{NAME} is away on an errand." />
+<string id="CR_ERRAND_OutboundBarter" text="{NAME} rides for {TOWN} to trade for a profit." />
+<string id="CR_ERRAND_OutboundEnvoy" text="{NAME} rides for {TOWN} to carry your word as an envoy." />
+<string id="CR_ERRAND_OutboundNews" text="{NAME} rides for {TOWN} to bring back news." />
+<string id="CR_ERRAND_OutboundSpy" text="{NAME} rides for {TOWN} to scout it." />
+<string id="CR_ERRAND_OutboundSteal" text="{NAME} rides for {TOWN} to steal something worth bringing home." />
+<string id="CR_ERRAND_Reached" text="{NAME} has reached {TOWN}." />
+<string id="CR_ERRAND_Returning" text="{NAME} is on the way back to you." />
+<string id="CR_ERRAND_Waylaid" text="{NAME} was waylaid and taken captive; the errand waits until they are freed." />
+<string id="CR_ERRAND_YourCompanion" text="Your companion" />
+<string id="CR_ESCORT_EndCaptured" text="{WHO} has been taken prisoner and rides with you no longer." />
+<string id="CR_ESCORT_EndDead" text="{WHO} rides with you no longer." />
+<string id="CR_ESCORT_EndSummoned" text="{WHO} breaks off: his liege has called the muster, and he must answer it. He rides for the war." />
+<string id="CR_ESCORT_EndTerm" text="{WHO} has ridden with you as long as he agreed to, and returns to his own business." />
+<string id="CR_ESCORT_EndWar" text="{WHO} turns away. There is war between your realms now, and no promise outlives that." />
+<string id="CR_ESCORT_JointBrokenUp" text="The army you raised with {WHO} has broken up." />
+<string id="CR_ESCORT_JointDone" text="The attack is done. {WHO} returns to other business." />
+<string id="CR_ESCORT_JointPeace" text="Peace was made with the enemy. {WHO} returns to other business." />
+<string id="CR_ESCORT_JointTermOver" text="The days promised are spent, and {WHO} returns to other business." />
+<string id="CR_ESCORT_YourAlly" text="Your ally" />
+<string id="CR_ESCORT_YourEscort" text="Your escort" />
+<string id="CR_GRUDGE_FormedAgainstOther" text="{HOLDER} now holds a grievance against {TARGET}." />
+<string id="CR_GRUDGE_FormedAgainstYou" text="{HOLDER} now holds a grievance against you." />
+<string id="CR_LEAVEHOUSE_ChosenGiveAllHer" text="You will give {RULER} your lands and gold and wed her once this conversation is over and you are back at the map or a town's menu." />
+<string id="CR_LEAVEHOUSE_ChosenGiveAllHim" text="You will give {RULER} your lands and gold and wed him once this conversation is over and you are back at the map or a town's menu." />
+<string id="CR_LEAVEHOUSE_ChosenHeir" text="You will hand {HOUSE} to your heir and wed {RULER} once this conversation is over and you are back at the map or a town's menu." />
+<string id="CR_LEAVEHOUSE_ConfirmButton" text="Take this road" />
+<string id="CR_LEAVEHOUSE_InquiryTitle" text="Wed {RULER}: choose your road" />
+<string id="CR_LETTER_OpeningUnwritten" text="You break the seal of {SENDER}'s letter. It is being written, and opens when it is ready." />
+<string id="CR_LETTER_RegardCooler" text="{READER} read your letter and regards you more coldly. ({SHIFT})" />
+<string id="CR_LETTER_RegardWarmer" text="{READER} read your letter and regards you more warmly. ({SHIFT})" />
+<string id="CR_OUTCOME_TakesYourRefusal" text="{NAME} takes your refusal and lets you be." />
+<string id="CR_PLEA_JournalDidNotCome" text="You did not come to {PLACE}." />
+<string id="CR_PLEA_JournalSiegeOver" text="The siege of {PLACE} is over." />
+<string id="CR_PLEA_ReliefFood" text="Your train brings food into {PLACE}." />
+<string id="CR_PLEA_ReliefHeart" text="Your arrival gives {PLACE} heart: men come to the walls, and your train brings food." />
+<string id="CR_QUEST_Abandoned" text="You abandoned {GIVER}'s task ({DEED}). -{PENALTY} regard." />
+<string id="CR_QUEST_AlreadyCarry" text="No new task was recorded: you already carry one for {GIVER}." />
+<string id="CR_QUEST_AlreadyCarryFinishFirst" text="No new task was recorded: you already carry one for {GIVER}. Finish or renounce it first." />
+<string id="CR_QUEST_Declined" text="You decline {GIVER}'s task." />
+<string id="CR_QUEST_Garbled" text="No task was recorded: the offer came through garbled. Ask them to state it plainly again." />
+<string id="CR_QUEST_JournalAlreadyResolved" text="This task has already been resolved." />
+<string id="CR_QUEST_JournalChoseNot" text="You chose not to complete this task." />
+<string id="CR_QUEST_JournalGiverDead" text="{GIVER} is dead. This task can no longer be answered." />
+<string id="CR_QUEST_JournalGiverGone" text="The one who set you this task is gone." />
+<string id="CR_QUEST_JournalNoLongerNeeded" text="Circumstances changed: this task is no longer needed." />
+<string id="CR_QUEST_JournalOathBroken" text="You broke your oath to {NAME}." />
+<string id="CR_QUEST_JournalPeaceMade" text="Our realms have made peace; striking their lord now would break the treaty. This task is set aside." />
+<string id="CR_QUEST_JournalSetAside" text="This task has been set aside." />
+<string id="CR_QUEST_JournalTaleEnded" text="This tale has ended." />
+<string id="CR_QUEST_JournalTargetSlipped" text="{TARGET} slipped out of reach; no fault of yours. This task is set aside." />
+<string id="CR_QUEST_JournalTargetSlippedNoName" text="The target slipped out of reach; no fault of yours. This task is set aside." />
+<string id="CR_QUEST_JournalTimePassed" text="The time to act has passed." />
+<string id="CR_QUEST_JournalTooLate" text="You did not complete this task in time. {GIVER} is disappointed." />
+<string id="CR_QUEST_NoRewardDue" text="No reward was paid: no task of {GIVER}'s is verified complete and awaiting one." />
+<string id="CR_QUEST_OFFER_AskBargain" text="In return for what you asked, {GIVER} would have you {DEED}." />
+<string id="CR_QUEST_OFFER_AskTask" text="{GIVER} would have you {DEED}." />
+<string id="CR_QUEST_OFFER_Choice" text="It becomes your task only if you accept; declining breaks no word." />
+<string id="CR_QUEST_OFFER_DeadlineMany" text="You would have {DAYS} days." />
+<string id="CR_QUEST_OFFER_DeadlineOne" text="You would have 1 day." />
+<string id="CR_QUEST_OFFER_Gold" text="{GOLD} denars" />
+<string id="CR_QUEST_OFFER_GrantFief" text="the fief they promised" />
+<string id="CR_QUEST_OFFER_GrantGiveItem" text="the item you asked for" />
+<string id="CR_QUEST_OFFER_GrantGiveTroops" text="the troops you asked for" />
+<string id="CR_QUEST_OFFER_GrantJoinParty" text="they join your party" />
+<string id="CR_QUEST_OFFER_GrantMarriageConsent" text="their consent to the match" />
+<string id="CR_QUEST_OFFER_GrantMarriageReward" text="the marriage they promised" />
+<string id="CR_QUEST_OFFER_GrantReleasePrisoner" text="the prisoner's release" />
+<string id="CR_QUEST_OFFER_NoReward" text="No reward is promised." />
+<string id="CR_QUEST_OFFER_OnCompletion" text="On completion: {EARNS}." />
+<string id="CR_QUEST_OFFER_PeaceOther" text="You are at peace with {REALM}: carrying this out means attacking them." />
+<string id="CR_QUEST_OFFER_PeaceOwn" text="{REALM} is your own realm: carrying this out means attacking your own." />
+<string id="CR_QUEST_OFFER_Pending" text="{GIVER} puts a task to you: {DEED}. Accept or decline it." />
+<string id="CR_QUEST_OFFER_Regard" text="their regard" />
+<string id="CR_QUEST_OFFER_TitleBargain" text="{GIVER} names a price" />
+<string id="CR_QUEST_OFFER_TitleTask" text="{GIVER} asks a task of you" />
+<string id="CR_QUEST_REFUSAL_AFief" text="a fief" />
+<string id="CR_QUEST_REFUSAL_FiefNotTheirs" text="No task was recorded: {GIVER} offered {FIEF} as its price, which is not theirs to give (only a fief their own clan holds, given by its head)." />
+<string id="CR_QUEST_REFUSAL_FiefRewardsOff" text="No task was recorded: {GIVER} offered a fief as its price, and fiefs are not quest rewards in your settings (&quot;Allow Fief And Marriage Quest Rewards&quot;). Ask for another reward." />
+<string id="CR_QUEST_REFUSAL_GrantFavour" text="a favour" />
+<string id="CR_QUEST_REFUSAL_GrantItem" text="an item" />
+<string id="CR_QUEST_REFUSAL_GrantNotPayable" text="No task was recorded: {GIVER} offered {GRANT} as its price, which the game cannot pay yet. Ask for coin or their favour instead." />
+<string id="CR_QUEST_REFUSAL_GrantPrisoner" text="a prisoner" />
+<string id="CR_QUEST_REFUSAL_GrantTroops" text="troops" />
+<string id="CR_QUEST_REFUSAL_HandNotTheirs" text="No task was recorded: {GIVER} offered a hand in marriage that is not theirs to give." />
+<string id="CR_QUEST_REFUSAL_MarriageRewardsOff" text="No task was recorded: {GIVER} offered a marriage as its price, and marriages are not quest rewards in your settings (&quot;Allow Fief And Marriage Quest Rewards&quot;). Ask for another reward." />
+<string id="CR_QUEST_REFUSAL_NotHireable" text="No task was recorded: {GIVER} offered their service as its price, but they are not free to take service." />
+<string id="CR_QUEST_REFUSAL_NotPlaced" text="No task was recorded: what they offered could not be matched to the world. Ask them to restate it." />
+<string id="CR_QUEST_REFUSAL_PactProtects" text="No task was recorded: {GIVER} asked a deed against a realm your realm is bound to by a non-aggression pact." />
+<string id="CR_QUEST_REFUSAL_They" text="they" />
+<string id="CR_QUEST_RansomAdvance" text="{GIVER} hands you {GOLD} denars to buy back {TARGET}. What you do not spend is yours." />
+<string id="CR_QUEST_RepeatDoneOnDay" text="done on day {DAY}" />
+<string id="CR_QUEST_RepeatHeld" text="No task was recorded: you already carry this task for {GIVER} ({DEED}, {STATE})." />
+<string id="CR_QUEST_RepeatHeldShort" text="No task was recorded: you already carry this task for {GIVER}." />
+<string id="CR_QUEST_RepeatStillOpen" text="still open" />
+<string id="CR_QUEST_SettlementPromised" text="No task was recorded: {SETTLEMENT} is already promised elsewhere." />
+<string id="CR_QUEST_Thanks" text="{GIVER} thanks you for {DEED}." />

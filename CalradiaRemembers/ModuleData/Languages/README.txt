@@ -31,6 +31,10 @@ plural form has its own id (a line for a man, a line for a woman, a line for one
 one. What the characters write (letters, replies, memories) is written by the language model in the "Reply Language"
 chosen in the options, and is in no file.
 
+Since 2.9.2 each version also brings TRANSLATION_DELTA.txt in this folder: only the lines that changed in EN/ since the
+previous version (added, reworded under the same id, removed), grouped by file, the added ones ready to paste. A
+translation made for the previous version can be brought up to date from it alone, without translating everything again.
+
 To make a translation (example: Simplified Chinese, the game's "CNs" folder):
 
 1. Copy the EN folder and name the copy after the language, for example CNs.
