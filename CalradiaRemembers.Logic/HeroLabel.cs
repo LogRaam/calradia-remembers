@@ -61,7 +61,9 @@ namespace CalradiaRemembers.Logic
 
             if (!string.IsNullOrWhiteSpace(clanName) &&
                 !string.Equals(clanName.Trim(), "No clan", StringComparison.OrdinalIgnoreCase) &&
-                !string.Equals(clanName.Trim(), "Unaligned", StringComparison.OrdinalIgnoreCase))
+                !string.Equals(clanName.Trim(), "Unaligned", StringComparison.OrdinalIgnoreCase) &&
+                // "Drake Ashborne of Ashborne": the name already carries the house (whiskeypatt, 04/12/2026).
+                !NpcMemoryService.Core.Prompts.HouseInNamePolicy.NameCarriesHouse(label, clanName))
                 label += " of " + clanName.Trim();
 
             if (!string.IsNullOrWhiteSpace(cultureName))

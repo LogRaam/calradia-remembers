@@ -8,7 +8,7 @@ sentence beside each type is the first sentence of its own doc comment; `(no sum
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 735 types in 67 namespaces, 4 without a summary
 - **Logic (pure, `CalradiaRemembers.Logic`)**: 1923 types in 63 namespaces, 14 without a summary
-- **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 310 types in 17 namespaces, 9 without a summary
+- **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 311 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
 
@@ -3652,7 +3652,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SpeakerScriptVerdict` | public class | What a reply had to have removed from it, if anything. |
 | `StageDirectionDedupe` | public static class | Drops the second and later copies of the same *stage direction* in a reply. |
 
-### NpcMemoryService.Core.Prompts (54)
+### NpcMemoryService.Core.Prompts (55)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -3676,6 +3676,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `FloorJudgePresence` | public class | One person in the room, as the game knows them. |
 | `FloorJudgeVerdict` | public class | The judge's verdict for one listener. |
 | `GameActionDefinition` | public class | One action that the LLM may emit in an [ACTION] section. |
+| `HouseInNamePolicy` | public static class | Whether a character's name already carries their house as its last word or words. |
 | `IPromptBuilder` | public interface | Assembles the system prompt for a single NPC dialogue turn. |
 | `JudgedIntent` | public enum | How much a listener wants to speak. |
 | `KnowledgeBoundaryPolicy` | public static class | What a character may not claim to know, and may not claim to be able to do. |

@@ -18,6 +18,15 @@ namespace CalradiaRemembers.Tests
     [TestFixture]
     public sealed class HeroLabelTests
     {
+        // STAKE: whiskeypatt (04/12/2026), a hero named "Drake Ashborne" in clan Ashborne read "Drake Ashborne of Ashborne"
+        // in every memory and rumour, and the model doubled his family name.
+        [Test]
+        public void GIVEN_a_name_that_already_ends_with_the_clan_WHEN_describing_THEN_the_clan_is_not_written_twice()
+        {
+            HeroLabel.Describe(new HeroLabel.HeroNaming {Name = "Drake Ashborne", ClanName = "Ashborne", CultureName = "Vlandian"})
+                     .Should().Be("Drake Ashborne (Vlandian)");
+        }
+
         // The floor case: nothing to disambiguate with, so the label is just the name, unchanged.
         [Test]
         public void GIVEN_a_name_alone_WHEN_describing_THEN_the_label_is_the_bare_name()
