@@ -135,7 +135,7 @@ namespace CalradiaRemembers.Chat
             string attackKey = $"attack_together:{npc?.StringId}";
             if (_resolvedKeys.Contains(attackKey)) return ActionDisposition.Skip;
             _resolvedKeys.Add(attackKey);
-            _pending.Enqueue(new PendingConfirmation {Action = action, Npc = npc, Profile = profile, Context = context, Question = question});
+            _pending.Enqueue(new PendingConfirmation {Action = action, Npc = npc, Profile = profile, Context = context, Question = question, QuestionShown = Escort.JointAttackBehavior.QuestionShown(npc, named)});
 
             return ActionDisposition.Queued;
          }
@@ -330,7 +330,7 @@ namespace CalradiaRemembers.Chat
          }
 
          _awaiting = true;
-         host.AppendOoc($"» {_pending.Peek().Question} [Y/n]");
+         host.AppendOoc($"» {_pending.Peek().QuestionOnScreen} [Y/n]");
       }
 
       /// <summary>
@@ -423,7 +423,7 @@ namespace CalradiaRemembers.Chat
       /// </summary>
       private void DeclineAction(IActionConfirmationHost host, PendingConfirmation p)
       {
-         host.AppendOoc($"» Declined. \"{p.Question}\" was not carried out.");
+         host.AppendOoc($"» Declined. \"{p.QuestionOnScreen}\" was not carried out.");
          string note = $"(Out of character: I declined the offer \"{p.Question}\" It did not happen, nothing was carried out. Do not treat it as done.)";
          try { host.RecordTranscriptLine(true, "You", Hero.MainHero?.StringId, note); }
          catch (Exception ex) { ModLog.Error($"[CONFIRM] decline note failed: {ex.GetType().Name}: {ex.Message}"); }
@@ -438,6 +438,12 @@ namespace CalradiaRemembers.Chat
          public Hero Npc;
          public NpcProfile Profile;
          public string Question;
+
+         /// <summary>The question in the player's language, for the screen only; null when there is none (<see cref="Question" /> is shown then).</summary>
+         public string QuestionShown;
+
+         /// <summary>What the player reads: the translated question when one was made, else the English one.</summary>
+         public string QuestionOnScreen => QuestionShown ?? Question;
       }
    }
 }

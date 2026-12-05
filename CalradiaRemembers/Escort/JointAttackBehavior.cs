@@ -171,8 +171,20 @@ namespace CalradiaRemembers.Escort
             };
         }
 
-        /// <summary>The Y/n question for this lord's attack_together, or null when the bridge would refuse it (it says why).</summary>
+        /// <summary>
+        ///   The Y/n question for this lord's attack_together, in English, or null when the bridge would refuse it (it says why).
+        ///   English because the confirmation controller also writes it into the transcript a model reads when the player declines;
+        ///   <see cref="QuestionShown" /> is the copy the player reads.
+        /// </summary>
         public static string Question(Hero lord, string targetNamed)
+            => QuestionFacts(lord, targetNamed) is {} q ? JointAttackPolicy.Question(q.Leader, q.LordName, q.TargetName) : null;
+
+        /// <summary>The same question in the player's language, for the screen only; null when there is none.</summary>
+        public static string QuestionShown(Hero lord, string targetNamed)
+            => QuestionFacts(lord, targetNamed) is {} q ? EscortTextView.Question(q.Leader, q.LordName, q.TargetName) : null;
+
+        /// <summary>Who leads, the lord and the target the question names; null when the bridge would refuse the action.</summary>
+        private static (JointAttackLeader Leader, string LordName, string TargetName)? QuestionFacts(Hero lord, string targetNamed)
         {
             IReadOnlyList<JointAttackCandidate> candidates = CandidatesFor(lord);
             JointAttackFacts facts = FactsFor(lord, candidates);
@@ -180,16 +192,18 @@ namespace CalradiaRemembers.Escort
             JointAttackCandidate target = JointAttackPolicy.ResolveOrNearest(candidates, targetNamed);
             JointAttackLeader? leader = JointAttackPolicy.Leader(facts.Player, facts.Npc);
 
-            return target == null || leader == null ? null : JointAttackPolicy.Question(leader.Value, lord.Name?.ToString(), target.Name);
+            return target == null || leader == null ? null : (leader.Value, lord.Name?.ToString(), target.Name);
         }
 
         // ── The bridge's door ────────────────────────────────────────────────────────────────────────────────
 
         /// <summary>
         ///   attack_together, after the player's yes: re-checks the gate the teaching used, then raises the army once the
-        ///   player is back on the open map (the lord holds, waiting, until then). <paramref name="message" /> is what the player reads now, success or refusal.
+        ///   player is back on the open map (the lord holds, waiting, until then). <paramref name="message" /> is what the player is told now,
+        ///   success or refusal, in English: it also goes into the outcome a model reads. <paramref name="shown" /> is the same notice in the
+        ///   player's language, for the screen only.
         /// </summary>
-        public bool TryRaise(Hero lord, string targetNamed, out string message)
+        public bool TryRaise(Hero lord, string targetNamed, out string message, out string shown)
         {
             IReadOnlyList<JointAttackCandidate> candidates = CandidatesFor(lord);
             JointAttackFacts facts = FactsFor(lord, candidates);
@@ -198,6 +212,7 @@ namespace CalradiaRemembers.Escort
             if (refusal != JointAttackRefusal.None)
             {
                 message = _active != null ? "(You already march in a joint army.)" : JointAttackPolicy.Describe(refusal, lord?.Name?.ToString());
+                shown = _active != null ? EscortTextView.AlreadyInArmy() : EscortTextView.Refusal(refusal, lord?.Name?.ToString());
 
                 return false;
             }
@@ -213,6 +228,7 @@ namespace CalradiaRemembers.Escort
             message = leader == JointAttackLeader.Npc
                 ? $"Once you are back on the road, you march in {lord.Name}'s army against {target.Name}."
                 : $"Once you are back on the road, {lord.Name} joins your army against {target.Name}.";
+            shown = EscortTextView.RaisedLater(leader, lord.Name?.ToString(), target.Name);
 
             return true;
         }
@@ -260,7 +276,8 @@ namespace CalradiaRemembers.Escort
             if (refusal == JointAttackRefusal.None && targetSettlement == null && targetParty == null) refusal = JointAttackRefusal.NoTarget;
             if (refusal != JointAttackRefusal.None)
             {
-                Cancel(lord, refusal == JointAttackRefusal.NoTarget ? $"The enemy {lord?.Name} meant to attack can no longer be found." : JointAttackPolicy.Describe(refusal, lord?.Name?.ToString()));
+                Cancel(lord, refusal == JointAttackRefusal.NoTarget ? $"The enemy {lord?.Name} meant to attack can no longer be found." : JointAttackPolicy.Describe(refusal, lord?.Name?.ToString()),
+                       refusal == JointAttackRefusal.NoTarget ? EscortTextView.EnemyGone(lord?.Name?.ToString()) : EscortTextView.Refusal(refusal, lord?.Name?.ToString()));
 
                 return false;
             }
@@ -310,7 +327,7 @@ namespace CalradiaRemembers.Escort
             if (!_active.Raised)
             {
                 if ((int) CampaignTime.Now.ToDays - _active.RaisedDay >= JointAttackPolicy.RaiseWithinDays)
-                    Cancel(Hero.FindFirst(h => h.StringId == _active.LordId), "You did not set out in time; the army was never raised.");
+                    Cancel(Hero.FindFirst(h => h.StringId == _active.LordId), "You did not set out in time; the army was never raised.", EscortTextView.NotSetOutInTime());
 
                 return;
             }
@@ -402,13 +419,14 @@ namespace CalradiaRemembers.Escort
             catch (Exception ex) { ModLog.Error($"[JOINT ARMY] steering failed: {ex.GetType().Name}: {ex.Message}"); }
         }
 
-        private void Cancel(Hero lord, string why)
+        /// <summary>Drops the army that was never raised. <paramref name="why" /> is the English line for the log; <paramref name="shown" /> is what the player reads.</summary>
+        private void Cancel(Hero lord, string why, string shown)
         {
             _active = null;
             try { if (lord?.PartyBelongedTo != null) lord.PartyBelongedTo.Ai.SetDoNotMakeNewDecisions(false); }
             catch (Exception ex) { ModLog.Error($"[JOINT ARMY] release failed: {ex.Message}"); }
             ModLog.Info($"[JOINT ARMY] not raised: {why}");
-            Notify(why);
+            Notify(shown);
         }
 
         private static void Hold(MobileParty party)

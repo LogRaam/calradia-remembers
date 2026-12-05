@@ -242,20 +242,28 @@ namespace CalradiaRemembers.Letters
       {
          if (!OnTheMap()) return;
 
-         string reminder = DueReminder(WaitClock.Elapsed.TotalSeconds);
-         if (reminder != null) TaleWorlds.Library.InformationManager.DisplayMessage(new TaleWorlds.Library.InformationMessage(reminder));
+         double waited = WaitClock.Elapsed.TotalSeconds;
+         BoxedLetter waiting = _writing;
+         if (!ReminderCounted(waited)) return;
+
+         // Screen only: the English spec (DueReminder, the cr.test seam) is never shown, so a translated copy is what is read.
+         TaleWorlds.Library.InformationManager.DisplayMessage(new TaleWorlds.Library.InformationMessage(LetterNoticeView.Reminder(waiting.Sender?.Name?.ToString(), waited)));
       }
 
-      // The reminder due after this long, counted as shown; null when none is due or no letter is being written.
-      private static string DueReminder(double waited)
+      // Whether a reminder is due after this long, counted as shown; false when none is due or no letter is being written.
+      private static bool ReminderCounted(double waited)
       {
          BoxedLetter waiting = _writing;
-         if (waiting == null || !_waitWrites || !LetterWaitNotice.ReminderDue(waited, _remindersShown)) return null;
+         if (waiting == null || !_waitWrites || !LetterWaitNotice.ReminderDue(waited, _remindersShown)) return false;
 
          _remindersShown = (int) (waited / LetterWaitNotice.ReminderSeconds);
 
-         return LetterWaitNotice.Reminder(waiting.Sender?.Name, waited);
+         return true;
       }
+
+      // The reminder due after this long, in English (the specification: the cr.test seam reads it; the screen shows the view's copy).
+      private static string DueReminder(double waited)
+         => ReminderCounted(waited) ? LetterWaitNotice.Reminder(_writing.Sender?.Name, waited) : null;
 
       /// <summary>
       ///   cr.test seam: the reminders a letter being written for <paramref name="boxed" /> would show at each of these

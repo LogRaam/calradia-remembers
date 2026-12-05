@@ -4,7 +4,7 @@
 // notices were composed by Logic formatters, out of reach of the game's translation, and the untranslated-text map could
 // not see them until 82f22fa. This renders the same sentences by key, as QuestOfferView does for the task offer (batch J2).
 //
-// LetterRegardPolicy.Notice and LetterWaitNotice.Opening stay the English specification (their tests pin what they say);
+// LetterRegardPolicy.Notice and LetterWaitNotice.Opening and .Reminder stay the English specification (their tests pin what they say);
 // LetterRegardPolicyTranslationTests checks that every key's English, filled, is what they write.
 
 #region
@@ -34,5 +34,9 @@ namespace CalradiaRemembers.Letters
       /// <summary>The banner when a letter that is still being written is opened.</summary>
       internal static string Opening(string sender)
          => CrText.T("{=CR_LETTER_OpeningUnwritten}You break the seal of {SENDER}'s letter. It is being written, and opens when it is ready.", ("SENDER", sender));
+
+      /// <summary>The banner repeated while a letter is still being written, with the seconds waited so far.</summary>
+      internal static string Reminder(string sender, double waitedSeconds)
+         => CrText.T("{=CR_LETTER_WaitReminder}{SENDER}'s letter is still being written ({SECONDS} s)...", ("SENDER", sender), ("SECONDS", ((int) waitedSeconds).ToString(CultureInfo.InvariantCulture)));
    }
 }

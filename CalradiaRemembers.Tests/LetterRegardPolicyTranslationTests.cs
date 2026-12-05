@@ -43,14 +43,19 @@ namespace CalradiaRemembers.Tests
         public void GIVEN_the_opening_key_WHEN_filled_THEN_it_is_the_banner_the_wait_notice_writes()
             => Filled("CR_LETTER_OpeningUnwritten", ("SENDER", Reader)).Should().Be(LetterWaitNotice.Opening(Reader));
 
+        // STAKE: the reminder repeated while a letter is still being written is the sentence the specification writes, seconds included.
+        [Test]
+        public void GIVEN_the_wait_reminder_key_WHEN_filled_THEN_it_is_the_reminder_the_wait_notice_writes()
+            => Filled("CR_LETTER_WaitReminder", ("SENDER", Reader), ("SECONDS", "30")).Should().Be(LetterWaitNotice.Reminder(Reader, 30.9));
+
         // STAKE: a key added to these notices later must be guarded too, or the copies drift silently from that day. This view
         // shares the CR_LETTER_ prefix with other surfaces, so its own ids are named, not the prefix.
         [Test]
         public void GIVEN_every_letter_notice_key_in_the_template_WHEN_listed_THEN_each_is_checked_here()
         {
-            string[] viewOwn = {"CR_LETTER_RegardWarmer", "CR_LETTER_RegardCooler", "CR_LETTER_OpeningUnwritten"};
+            string[] viewOwn = {"CR_LETTER_RegardWarmer", "CR_LETTER_RegardCooler", "CR_LETTER_OpeningUnwritten", "CR_LETTER_WaitReminder"};
 
-            Template().Keys.Where(k => k.StartsWith("CR_LETTER_Regard") || k.StartsWith("CR_LETTER_Opening")).Should().BeEquivalentTo(viewOwn);
+            Template().Keys.Where(k => k.StartsWith("CR_LETTER_Regard") || k.StartsWith("CR_LETTER_Opening") || k.StartsWith("CR_LETTER_WaitReminder")).Should().BeEquivalentTo(viewOwn);
         }
 
         private static string Filled(string id, params (string Name, string Value)[] variables)

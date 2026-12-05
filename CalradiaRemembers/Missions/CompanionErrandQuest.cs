@@ -64,7 +64,7 @@ namespace CalradiaRemembers.Missions
       /// </summary>
       public override string SpecialQuestType => "CalradiaRemembers";
 
-      public override TextObject Title => new(CompanionErrandJournalText.BuildTitle(ResolveCompanionName()));
+      public override TextObject Title => new(CompanionErrandJournalView.Title(ResolveCompanionName()));
 
       /// <summary>The dispatched companion's StringId, exposed so a diagnostic can cross-check the mirror.</summary>
       internal string CompanionId => _companionId;
@@ -128,7 +128,7 @@ namespace CalradiaRemembers.Missions
       {
          CompanionMission live = CompanionMissionBehavior.Instance?.FindActive(_missionId);
 
-         return live?.CompanionName ?? QuestGiver?.Name?.ToString() ?? "Your companion";
+         return live?.CompanionName ?? QuestGiver?.Name?.ToString();
       }
 
       #endregion

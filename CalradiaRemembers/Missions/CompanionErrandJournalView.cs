@@ -36,7 +36,49 @@ namespace CalradiaRemembers.Missions
          }
       }
 
+      /// <summary>The journal entry's title, e.g. "Errand: Martira".</summary>
+      internal static string Title(string companionName)
+         => CrText.T("{=CR_ERRAND_Title}Errand: {NAME}", ("NAME", NameOrFallback(companionName)));
+
+      /// <summary>Closing line when the companion made it home and reported in.</summary>
+      internal static string ReturnedLine(string companionName)
+         => CrText.T("{=CR_ERRAND_Returned}{NAME} has returned and reported in.", ("NAME", NameOrFallback(companionName)));
+
+      /// <summary>
+      ///   Closing line when the companion was recalled and abandoned the errand. <paramref name="reason" /> is one of the fixed
+      ///   English reasons the callers give (see <see cref="Reason" />); none, or a blank one, reads as a clean single sentence.
+      /// </summary>
+      internal static string RecalledLine(string companionName, string reason)
+      {
+         string name = NameOrFallback(companionName);
+
+         return string.IsNullOrWhiteSpace(reason)
+            ? CrText.T("{=CR_ERRAND_Recalled}{NAME} abandoned the errand and returned to you.", ("NAME", name))
+            : CrText.T("{=CR_ERRAND_RecalledWhy}{NAME} abandoned the errand and returned to you ({REASON}).", ("NAME", name), ("REASON", Reason(reason.Trim())));
+      }
+
+      /// <summary>The closing note of a mirror whose errand is no longer tracked (found stale at a session launch).</summary>
+      internal static string NotTracked() => CrText.T("{=CR_ERRAND_NotTracked}The errand is no longer tracked.");
+
       #region private
+
+      /// <summary>
+      ///   A recall reason in the player's language. The callers give a small fixed set of English reasons (the same words the
+      ///   Logic formatter appends); one never seen here is shown as it came.
+      /// </summary>
+      private static string Reason(string english)
+      {
+         switch (english)
+         {
+            case "as your letter ordered": return CrText.T("{=CR_ERRAND_ReasonLetter}as your letter ordered");
+            case "no longer of your clan": return CrText.T("{=CR_ERRAND_ReasonNotOfClan}no longer of your clan");
+            case "made their own way back": return CrText.T("{=CR_ERRAND_ReasonOwnWay}made their own way back");
+            default: return english;
+         }
+      }
+
+      private static string NameOrFallback(string companionName)
+         => string.IsNullOrWhiteSpace(companionName) ? CrText.T("{=CR_ERRAND_YourCompanion}Your companion") : companionName;
 
       private static string Outbound(CompanionMissionType type, string name, string town)
       {

@@ -4545,11 +4545,11 @@ namespace CalradiaRemembers.GameState
          {
             if (npcHero == null || Hero.MainHero == null || Escort.JointAttackBehavior.Instance == null) return null;
             action.Parameters.TryGetValue("target", out string target);
-            if (!Escort.JointAttackBehavior.Instance.TryRaise(npcHero, target, out string message)) return ActionOutcome.Refused(message);
+            if (!Escort.JointAttackBehavior.Instance.TryRaise(npcHero, target, out string message, out string shown)) return ActionOutcome.Refused(message).Showing(shown);
 
             ModLog.Info($"[ACTION] attack_together: {npcHero.Name} agrees to attack with the player (named '{target}').");
 
-            return new ActionOutcome(message, true);
+            return new ActionOutcome(message, true).Showing(shown);
          }
          catch (Exception ex)
          {

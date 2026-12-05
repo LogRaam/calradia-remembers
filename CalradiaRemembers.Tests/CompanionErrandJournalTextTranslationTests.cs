@@ -11,6 +11,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using CalradiaRemembers.Logic.Companions;
 using CalradiaRemembers.Tests.Maps;
@@ -67,6 +68,56 @@ namespace CalradiaRemembers.Tests
             => Filled("CR_ERRAND_Reached", ("NAME", Filled("CR_ERRAND_YourCompanion")), ("TOWN", Filled("CR_ERRAND_ATown")))
                .Should().Be(CompanionErrandJournalText.BuildStatusLine(CompanionMissionType.Spy, CompanionErrandPhase.Lingering, null, null));
 
+        // STAKE: the title of the journal entry is the one the journal text writes, with the name filled in.
+        [Test]
+        public void GIVEN_the_title_key_WHEN_filled_THEN_it_is_the_title_the_journal_text_writes()
+            => Filled("CR_ERRAND_Title", ("NAME", Companion)).Should().Be(CompanionErrandJournalText.BuildTitle(Companion));
+
+        // STAKE: with no name the title falls back to the same words in both copies.
+        [Test]
+        public void GIVEN_no_name_WHEN_the_title_key_is_filled_with_the_fallback_THEN_it_is_the_title_the_journal_text_writes()
+            => Filled("CR_ERRAND_Title", ("NAME", Filled("CR_ERRAND_YourCompanion"))).Should().Be(CompanionErrandJournalText.BuildTitle(null));
+
+        // STAKE: the closing line of an errand that reached home is the one the journal text writes.
+        [Test]
+        public void GIVEN_the_returned_key_WHEN_filled_THEN_it_is_the_closing_line_the_journal_text_writes()
+            => Filled("CR_ERRAND_Returned", ("NAME", Companion)).Should().Be(CompanionErrandJournalText.BuildReturnedLine(Companion));
+
+        // STAKE: an immediate recall reads as one clean sentence, as the journal text writes it.
+        [Test]
+        public void GIVEN_the_recalled_key_WHEN_filled_THEN_it_is_the_line_of_a_recall_without_reason()
+            => Filled("CR_ERRAND_Recalled", ("NAME", Companion)).Should().Be(CompanionErrandJournalText.BuildRecalledLine(Companion, null));
+
+        // STAKE: each reason a recall is given by the mission behavior reads, in the whole line, as the journal text writes it.
+        [TestCase("as your letter ordered", "CR_ERRAND_ReasonLetter")]
+        [TestCase("no longer of your clan", "CR_ERRAND_ReasonNotOfClan")]
+        [TestCase("made their own way back", "CR_ERRAND_ReasonOwnWay")]
+        public void GIVEN_a_recall_reason_key_WHEN_filled_THEN_the_line_is_what_the_journal_text_writes(string englishReason, string reasonId)
+        {
+            Filled(reasonId).Should().Be(englishReason, "the reason key must say the words the mission behavior passes");
+
+            Filled("CR_ERRAND_RecalledWhy", ("NAME", Companion), ("REASON", Filled(reasonId)))
+               .Should().Be(CompanionErrandJournalText.BuildRecalledLine(Companion, englishReason));
+        }
+
+        // STAKE: the stale-mirror note is the words the reconciliation pass has always closed the journal with.
+        [Test]
+        public void GIVEN_the_not_tracked_key_WHEN_read_THEN_it_is_the_note_closing_a_stale_mirror()
+            => Filled("CR_ERRAND_NotTracked").Should().Be("The errand is no longer tracked.");
+
+        // STAKE: every recall reason the mission behavior passes is one this view translates, so none reaches the player in English.
+        [Test]
+        public void GIVEN_the_recall_reasons_in_the_mission_behavior_WHEN_listed_THEN_the_view_translates_each()
+        {
+            if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+            string source = File.ReadAllText(Path.Combine(SourceTree.ModRepo!, "CalradiaRemembers", "Missions", "CompanionMissionBehavior.cs"));
+            string[] passed = Regex.Matches(source, "(?:CloseMirrorRecalled|BringHomeAndCleanup)\\(m, companion, \"([^\"]+)\"\\)").Cast<Match>().Select(m => m.Groups[1].Value).ToArray();
+
+            passed.Should().NotBeEmpty();
+            string view = File.ReadAllText(Path.Combine(SourceTree.ModRepo!, "CalradiaRemembers", "Missions", "CompanionErrandJournalView.cs"));
+            foreach (string reason in passed) view.Should().Contain($"case \"{reason}\":", $"the reason \"{reason}\" needs its key in CompanionErrandJournalView.Reason");
+        }
+
         // STAKE: a key added to the view later must be guarded too, or the copies drift silently from that day.
         [Test]
         public void GIVEN_every_errand_key_in_the_template_WHEN_listed_THEN_each_is_checked_here()
@@ -74,7 +125,8 @@ namespace CalradiaRemembers.Tests
             var checkedHere = new HashSet<string> {
                 "CR_ERRAND_OutboundSpy", "CR_ERRAND_OutboundSteal", "CR_ERRAND_OutboundBarter", "CR_ERRAND_OutboundEnvoy",
                 "CR_ERRAND_OutboundNews", "CR_ERRAND_Reached", "CR_ERRAND_Returning", "CR_ERRAND_Waylaid", "CR_ERRAND_Away",
-                "CR_ERRAND_YourCompanion", "CR_ERRAND_ATown"
+                "CR_ERRAND_YourCompanion", "CR_ERRAND_ATown", "CR_ERRAND_Title", "CR_ERRAND_Returned", "CR_ERRAND_Recalled", "CR_ERRAND_RecalledWhy",
+                "CR_ERRAND_ReasonLetter", "CR_ERRAND_ReasonNotOfClan", "CR_ERRAND_ReasonOwnWay", "CR_ERRAND_NotTracked"
             };
 
             Template().Keys.Where(k => k.StartsWith("CR_ERRAND_")).Should().BeEquivalentTo(checkedHere);

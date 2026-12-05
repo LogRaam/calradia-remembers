@@ -148,7 +148,7 @@ namespace CalradiaRemembers.Chat
          {
             string reason = DescribeUnavailability(verdict.Reason, actorHero == null);
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -346,7 +346,7 @@ namespace CalradiaRemembers.Chat
          {
             string reason = $"the table named a deed ({questTypeToken.Trim()}) the game cannot set as a task.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
             ModLog.Info($"[COUNCIL] lift: quest pledge refused, unsupported quest_type '{questTypeToken}'.");
 
             return;
@@ -372,7 +372,7 @@ namespace CalradiaRemembers.Chat
          if (failed)
          {
             ledger.MarkFailed(entry.Id, failureMessage ?? "This could not be carried out.");
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", failureMessage)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(failureMessage))), false);
 
             return;
          }
@@ -408,7 +408,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "the player no longer leads the clan.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -417,7 +417,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "there is no fief of ours by that name left to govern.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -429,7 +429,7 @@ namespace CalradiaRemembers.Chat
                // the shared core, which the 1:1 path relies on for this guard, stays honest.
                const string reason = "they could not be found.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -440,7 +440,7 @@ namespace CalradiaRemembers.Chat
                // rather than silently evict them, and report it as a failed pledge, never a success.
                const string reason = "that fief already has a governor seated.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -451,7 +451,7 @@ namespace CalradiaRemembers.Chat
                // fief cannot be double-posted, so this is a failed pledge, not a success.
                const string reason = "they already govern another fief.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -462,7 +462,7 @@ namespace CalradiaRemembers.Chat
                // absentia. Reported as a failed pledge so it never falls through to the success path.
                const string reason = "they are away on an errand.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -510,7 +510,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they could not be found.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -519,7 +519,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they no longer ride in the player's own party.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -528,7 +528,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "no valid party role was named.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -572,7 +572,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they could not be found.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -581,7 +581,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they are held prisoner and cannot travel.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -590,7 +590,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they no longer belong to the player's clan as a companion.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -599,7 +599,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they already ride in the player's own party.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -608,7 +608,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they lead their own company; disband it first.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -656,7 +656,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they could not be found.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -665,7 +665,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they no longer belong to the player's clan as a companion.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -674,7 +674,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they no longer ride in the player's own party.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -683,7 +683,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "no mission system is available right now.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -692,7 +692,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they are already away on an errand.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -701,14 +701,14 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "no valid errand was named.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
 
             case DispatchMissionResult.DispatchFailed:
                ledger.MarkFailed(entry.Id, verdict.Message ?? "This could not be carried out.");
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", verdict.Message)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(verdict.Message))), false);
 
                return;
 
@@ -723,7 +723,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "the patrol named no real place to watch.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -763,7 +763,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no valid stipend amount was named.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -776,7 +776,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they could not be found.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -785,7 +785,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they no longer belong to the player's clan as a companion.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -794,7 +794,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "no stipend ledger is available right now.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -803,14 +803,14 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they already draw a stipend from your coffers.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
 
             case GrantStipendResult.CouldNotFund:
                ledger.MarkFailed(entry.Id, verdict.FailReason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", verdict.FailReason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(verdict.FailReason))), false);
 
                return;
 
@@ -839,7 +839,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they could not be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -848,7 +848,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no valid sum was named.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -859,7 +859,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they hold no gold to give.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -899,7 +899,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they could not be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -910,7 +910,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "their own house is the player's own; there is no influence to lend.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -919,7 +919,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "influence carries no weight outside a kingdom's court.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -930,7 +930,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they no longer hold the player in high enough regard.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -941,7 +941,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "their house cannot spare the influence just now.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -997,7 +997,7 @@ namespace CalradiaRemembers.Chat
          if (reason != null)
          {
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1052,7 +1052,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they could not be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1063,7 +1063,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they lead no party of their own to draw a gift from.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1072,7 +1072,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no item was named.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1083,7 +1083,7 @@ namespace CalradiaRemembers.Chat
          {
             string reason = $"{actorName} has no such item to give ('{entry.TargetHint}').";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1092,7 +1092,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "the player has nowhere to stow the gift.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1155,7 +1155,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they could not be found.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1164,7 +1164,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they belong to the player's own house; there is no fief to grant across houses.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1173,7 +1173,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they are not a vassal of the player's kingdom; a crown fief passes only to a lord sworn to the realm.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1182,7 +1182,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "the player no longer rules a kingdom to grant a crown fief from.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1191,7 +1191,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "there is no crown fief of ours by that name left to grant.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1241,7 +1241,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they could not be found.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1250,7 +1250,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they hold no separate house whose fief could be revoked.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1259,7 +1259,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they are not a vassal of the player's kingdom; a fief outside the realm cannot be revoked in its name.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1268,7 +1268,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "the player no longer rules a kingdom to revoke a fief in its name.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1277,7 +1277,7 @@ namespace CalradiaRemembers.Chat
             {
                string reason = $"{actorName} holds no fief of that name to revoke.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1332,7 +1332,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they could not be found.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1341,7 +1341,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "the player no longer leads the clan.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1350,7 +1350,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they no longer belong to the player's clan as a companion.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1359,7 +1359,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they are the player's own spouse; that bond can only be ended another way.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1368,7 +1368,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they are away on an errand; recall them before casting them out.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -1407,7 +1407,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they could not be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1418,7 +1418,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no commitment ledger is available right now.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1427,7 +1427,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they already have a pledge outstanding, one vow at a time.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1438,7 +1438,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no rival by that name is known to pledge against.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1447,7 +1447,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they will not move against their own kin.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1456,7 +1456,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "the rival named sits at this very council; that treachery is refused at this table.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1491,7 +1491,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they could not be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1500,7 +1500,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they belong to the player's own house; there is no cross-clan match to arrange.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1509,7 +1509,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no two kin were named plainly enough to arrange a match.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1520,7 +1520,7 @@ namespace CalradiaRemembers.Chat
          {
             string reason = DescribeArrangeMarriageFailure(verdict.Result, actorName);
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1557,12 +1557,12 @@ namespace CalradiaRemembers.Chat
       private static string DescribeArrangeMarriagePrice(ArrangeMarriageVerdict verdict)
       {
          if (verdict.A.Clan != verdict.AClanBefore)
-            return $"{verdict.A.Name} now belongs to {verdict.A.Clan?.Name}.";
+            return CrText.T("{=CR_COUNCIL_PriceBelongs}{NAME} now belongs to {CLAN}.", ("NAME", verdict.A.Name), ("CLAN", verdict.A.Clan?.Name));
 
          if (verdict.B.Clan != verdict.BClanBefore)
-            return $"{verdict.B.Name} now belongs to {verdict.B.Clan?.Name}.";
+            return CrText.T("{=CR_COUNCIL_PriceBelongs}{NAME} now belongs to {CLAN}.", ("NAME", verdict.B.Name), ("CLAN", verdict.B.Clan?.Name));
 
-         return "Neither joins the other's house by this match.";
+         return CrText.T("{=CR_COUNCIL_PriceNeither}Neither joins the other's house by this match.");
       }
 
       /// <summary>
@@ -1592,7 +1592,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they could not be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1601,7 +1601,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they belong to the player's own house; there is no cross-clan swap to make.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1610,7 +1610,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no two fiefs were named plainly enough to swap.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1640,7 +1640,7 @@ namespace CalradiaRemembers.Chat
                   ? "there is no fief of ours by that name left to offer."
                   : $"{actorName} holds no fief of that name to offer in exchange.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1654,7 +1654,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "one of the two fiefs is under siege and cannot change hands right now.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1701,7 +1701,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they could not be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1710,7 +1710,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they lead no house distinct from the player's own to pay tribute from.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1719,7 +1719,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no valid tribute amount was named.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1728,7 +1728,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no tribute ledger is available right now.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1736,7 +1736,7 @@ namespace CalradiaRemembers.Chat
          if (!CouncilTributeBehavior.Instance.TryStart(actorHero, amount, out string failReason))
          {
             ledger.MarkFailed(entry.Id, failReason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", failReason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(failReason))), false);
 
             return;
          }
@@ -1765,7 +1765,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they could not be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1774,7 +1774,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they lead no house distinct from the player's own to give a kinsman from.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1785,7 +1785,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no eligible kinsman by that name is known to give as a hostage.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1794,7 +1794,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no hostage ledger is available right now.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1802,7 +1802,7 @@ namespace CalradiaRemembers.Chat
          if (!CouncilHostageBehavior.Instance.TryStart(actorHero, hostage, out string failReason))
          {
             ledger.MarkFailed(entry.Id, failReason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", failReason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(failReason))), false);
 
             return;
          }
@@ -1839,7 +1839,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they could not be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1850,7 +1850,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "you hold no such captive to free.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1861,7 +1861,7 @@ namespace CalradiaRemembers.Chat
          {
             string reason = $"{prisoner.Name} does not belong to {actorName}'s own faction; freeing them would be no concession to this table.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1899,7 +1899,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "the player no longer leads a faction that can strike this pact.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1911,7 +1911,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no faction by that name could be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1920,7 +1920,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no pact ledger is available right now.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1928,7 +1928,7 @@ namespace CalradiaRemembers.Chat
          if (!CouncilPactBehavior.Instance.TryStart(playerFaction, enemyFaction, out string failReason))
          {
             ledger.MarkFailed(entry.Id, failReason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", failReason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(failReason))), false);
 
             return;
          }
@@ -1953,7 +1953,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they could not be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1962,7 +1962,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they no longer belong to the player's own clan to sponsor a ward from.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1973,7 +1973,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no eligible young companion by that name is known to take on as a ward.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1982,7 +1982,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no ward ledger is available right now.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -1990,7 +1990,7 @@ namespace CalradiaRemembers.Chat
          if (!CouncilWardBehavior.Instance.TryStart(actorHero, protege, out string failReason))
          {
             ledger.MarkFailed(entry.Id, failReason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", failReason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(failReason))), false);
 
             return;
          }
@@ -2022,7 +2022,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they could not be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2033,7 +2033,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they no longer lead a party of their own.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2043,7 +2043,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "your two houses are at war; they will not send you soldiers now.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2055,7 +2055,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they have no troops left to spare right now.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2065,7 +2065,7 @@ namespace CalradiaRemembers.Chat
          if (outcome == TroopDeliveryOutcome.Failed)
          {
             ledger.MarkFailed(entry.Id, failReason ?? "the pledge could not be carried out.");
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", failReason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(failReason))), false);
 
             return;
          }
@@ -2109,7 +2109,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they could not be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2120,7 +2120,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "they no longer lead a party of their own.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2131,7 +2131,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "you have no party of your own right now.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_YourPledgeFailed}Your pledge ({DETAIL}) could not be carried out: {REASON}", ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_YourPledgeFailed}Your pledge ({DETAIL}) could not be carried out: {REASON}", ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2140,7 +2140,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "that would just be your own troops changing hands with themselves.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_YourPledgeFailed}Your pledge ({DETAIL}) could not be carried out: {REASON}", ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_YourPledgeFailed}Your pledge ({DETAIL}) could not be carried out: {REASON}", ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2150,7 +2150,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "your two houses are at war; you will not reinforce them now.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2159,7 +2159,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "their party has no room left for more troops.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_PledgeFailed}{ACTOR}'s pledge ({DETAIL}) could not be carried out: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2171,7 +2171,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "you have no troops to spare right now.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_YourPledgeFailed}Your pledge ({DETAIL}) could not be carried out: {REASON}", ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_YourPledgeFailed}Your pledge ({DETAIL}) could not be carried out: {REASON}", ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2182,7 +2182,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "you had no troops left to spare right now.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_YourPledgeFailed}Your pledge ({DETAIL}) could not be carried out: {REASON}", ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_YourPledgeFailed}Your pledge ({DETAIL}) could not be carried out: {REASON}", ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2222,7 +2222,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no oath kind was named.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2235,7 +2235,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they could not be found.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -2244,7 +2244,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "no commitment ledger is available right now.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -2253,7 +2253,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they already have a pledge outstanding, one vow at a time.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -2265,7 +2265,7 @@ namespace CalradiaRemembers.Chat
                // whatever it superficially resembles.
                const string reason = "that is not an oath the table can hold anyone to.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -2274,7 +2274,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "no valid sum was named.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -2283,7 +2283,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "they do not lead a faction of their own to swear peace for.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -2292,7 +2292,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "no faction by that name could be found.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -2301,7 +2301,7 @@ namespace CalradiaRemembers.Chat
             {
                const string reason = "that is their own house.";
                ledger.MarkFailed(entry.Id, reason);
-               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", reason)), false);
+               report?.Invoke(CrText.T("{=CR_COUNCIL_OathFailed}{ACTOR}'s oath ({DETAIL}) could not be sworn: {REASON}", ("ACTOR", actorName), ("DETAIL", entry.Detail), ("REASON", CouncilReasonView.Shown(reason))), false);
 
                return;
             }
@@ -2367,7 +2367,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "the player no longer leads a faction that can declare war.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2378,7 +2378,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "the player belongs to no faction.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2389,7 +2389,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no faction by that name could be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2398,7 +2398,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "that is the player's own faction.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2407,7 +2407,7 @@ namespace CalradiaRemembers.Chat
          {
             string reason = $"the player is already at war with {target.Name}.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2452,7 +2452,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "the player no longer leads a faction that can make peace.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2463,7 +2463,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "the player belongs to no faction.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2474,7 +2474,7 @@ namespace CalradiaRemembers.Chat
          {
             const string reason = "no faction by that name could be found.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }
@@ -2483,7 +2483,7 @@ namespace CalradiaRemembers.Chat
          {
             string reason = $"the player is not at war with {target.Name}.";
             ledger.MarkFailed(entry.Id, reason);
-            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", reason)), false);
+            report?.Invoke(CrText.T("{=CR_COUNCIL_DecisionFailed}{LABEL} could not be carried out: {REASON}", ("LABEL", label), ("REASON", CouncilReasonView.Shown(reason))), false);
 
             return;
          }

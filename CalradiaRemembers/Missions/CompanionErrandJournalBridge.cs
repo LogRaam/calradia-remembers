@@ -39,7 +39,7 @@ namespace CalradiaRemembers.Missions
             CompanionErrandQuest mirror = FindMirror(mission.Id);
             if (mirror == null) return;
 
-            mirror.UpdateStatus(CompanionErrandJournalText.BuildReturnedLine(mission.CompanionName));
+            mirror.UpdateStatus(CompanionErrandJournalView.ReturnedLine(mission.CompanionName));
             mirror.CloseAsReturned();
          }
          catch (Exception ex)
@@ -61,7 +61,7 @@ namespace CalradiaRemembers.Missions
             CompanionErrandQuest mirror = FindMirror(mission.Id);
             if (mirror == null) return;
 
-            string line = CompanionErrandJournalText.BuildRecalledLine(mission.CompanionName, reason);
+            string line = CompanionErrandJournalView.RecalledLine(mission.CompanionName, reason);
             mirror.UpdateStatus(line);
             mirror.CloseAsRecalled(line);
          }
@@ -108,7 +108,7 @@ namespace CalradiaRemembers.Missions
             if (behavior.FindActive(q.MissionId) != null) continue;
 
             ModLog.Info($"[ERRAND-JOURNAL] closing stale mirror '{q.StringId}' at session launch, errand no longer active.");
-            q.CloseAsRecalled("The errand is no longer tracked.");
+            q.CloseAsRecalled(CompanionErrandJournalView.NotTracked());
             closed++;
          }
 

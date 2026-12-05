@@ -57,6 +57,51 @@ namespace CalradiaRemembers.Tests.Escort
         public void GIVEN_no_ally_name_WHEN_a_joint_army_ends_THEN_the_fallback_is_the_one_the_policy_writes()
             => Filled("CR_ESCORT_JointDone", ("WHO", Filled("CR_ESCORT_YourAlly"))).Should().Be(JointAttackPolicy.DescribeEnd(JointAttackEnd.TargetDone, null));
 
+        // STAKE: each door a lord keeps shut on a joint army is told in the sentence the specification writes.
+        [TestCase(JointAttackRefusal.NoPartyOfHisOwn, "CR_ESCORT_JointNoParty")]
+        [TestCase(JointAttackRefusal.NotTheSameRealm, "CR_ESCORT_JointOtherRealm")]
+        [TestCase(JointAttackRefusal.CommittedElsewhere, "CR_ESCORT_JointCommitted")]
+        [TestCase(JointAttackRefusal.PlayerNotFree, "CR_ESCORT_JointPlayerNotFree")]
+        [TestCase(JointAttackRefusal.NoOneMayLead, "CR_ESCORT_JointNoLeader")]
+        [TestCase(JointAttackRefusal.NoTarget, "CR_ESCORT_JointNoTarget")]
+        public void GIVEN_a_joint_army_refusal_key_WHEN_filled_THEN_it_is_the_sentence_the_policy_writes(JointAttackRefusal refusal, string id)
+            => Filled(id, ("WHO", Lord)).Should().Be(JointAttackPolicy.Describe(refusal, Lord));
+
+        // STAKE: the refusing lord is called by the same word when the game has no name, in both copies.
+        [Test]
+        public void GIVEN_no_lord_name_WHEN_a_joint_army_is_refused_THEN_the_fallback_is_the_one_the_policy_writes()
+            => Filled("CR_ESCORT_JointNoParty", ("WHO", Filled("CR_ESCORT_JointHe"))).Should().Be(JointAttackPolicy.Describe(JointAttackRefusal.NoPartyOfHisOwn, null));
+
+        // STAKE: the question before the army forms says who commands and against what, as the specification writes it.
+        [TestCase(JointAttackLeader.Npc, "CR_ESCORT_JointAskMarch")]
+        [TestCase(JointAttackLeader.Player, "CR_ESCORT_JointAskRaise")]
+        public void GIVEN_a_joint_army_question_key_WHEN_filled_THEN_it_is_the_question_the_policy_writes(JointAttackLeader leader, string id)
+            => Filled(id, ("WHO", Lord), ("WHAT", "Looters")).Should().Be(JointAttackPolicy.Question(leader, Lord, "Looters"));
+
+        // STAKE: with no lord and no target named the question falls back to the same words in both copies.
+        [Test]
+        public void GIVEN_no_names_WHEN_the_question_is_filled_with_the_fallbacks_THEN_it_is_the_question_the_policy_writes()
+            => Filled("CR_ESCORT_JointAskMarch", ("WHO", Filled("CR_ESCORT_JointThem")), ("WHAT", Filled("CR_ESCORT_JointTheEnemy")))
+               .Should().Be(JointAttackPolicy.Question(JointAttackLeader.Npc, null, null));
+
+        // STAKE: the notices the joint army raises that no Logic formatter writes are the words the English player has always read.
+        // They are literals in JointAttackBehavior (the English that goes to the model and the log), so the source is the specification.
+        [TestCase("CR_ESCORT_JointAlready", "(You already march in a joint army.)")]
+        [TestCase("CR_ESCORT_JointEnemyGone", "The enemy {NAME} meant to attack can no longer be found.")]
+        [TestCase("CR_ESCORT_JointNotSetOut", "You did not set out in time; the army was never raised.")]
+        [TestCase("CR_ESCORT_JointMarchLater", "Once you are back on the road, you march in {NAME}'s army against {TARGET}.")]
+        [TestCase("CR_ESCORT_JointJoinLater", "Once you are back on the road, {NAME} joins your army against {TARGET}.")]
+        public void GIVEN_a_joint_army_notice_key_WHEN_read_THEN_it_says_what_the_behavior_writes_in_english(string id, string english)
+        {
+            Template().Should().ContainKey(id);
+            Template()[id].Should().Be(english);
+            if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+            string source = File.ReadAllText(Path.Combine(SourceTree.ModRepo!, "CalradiaRemembers", "Escort", "JointAttackBehavior.cs"));
+            string inCode = english.Replace("{NAME}", english.StartsWith("The enemy") ? "{lord?.Name}" : "{lord.Name}").Replace("{TARGET}", "{target.Name}");
+
+            source.Should().Contain(inCode, "the English the model and the log read is still written at its source");
+        }
+
         // STAKE: a key added to the view later must be guarded too, or the copies drift silently from that day.
         [Test]
         public void GIVEN_every_escort_view_key_in_the_template_WHEN_listed_THEN_each_is_checked_here()
@@ -64,7 +109,10 @@ namespace CalradiaRemembers.Tests.Escort
             var checkedHere = new HashSet<string> {
                 "CR_ESCORT_YourEscort", "CR_ESCORT_YourAlly", "CR_ESCORT_EndSummoned", "CR_ESCORT_EndWar", "CR_ESCORT_EndCaptured",
                 "CR_ESCORT_EndDead", "CR_ESCORT_EndTerm", "CR_ESCORT_JointDone", "CR_ESCORT_JointPeace", "CR_ESCORT_JointBrokenUp",
-                "CR_ESCORT_JointTermOver"
+                "CR_ESCORT_JointTermOver", "CR_ESCORT_JointHe", "CR_ESCORT_JointNoParty", "CR_ESCORT_JointOtherRealm", "CR_ESCORT_JointCommitted",
+                "CR_ESCORT_JointPlayerNotFree", "CR_ESCORT_JointNoLeader", "CR_ESCORT_JointNoTarget", "CR_ESCORT_JointAskMarch", "CR_ESCORT_JointAskRaise",
+                "CR_ESCORT_JointThem", "CR_ESCORT_JointTheEnemy", "CR_ESCORT_JointAlready", "CR_ESCORT_JointEnemyGone", "CR_ESCORT_JointNotSetOut",
+                "CR_ESCORT_JointMarchLater", "CR_ESCORT_JointJoinLater"
             };
             var viewOwn = Template().Keys.Where(k => k.StartsWith("CR_ESCORT_End") || k.StartsWith("CR_ESCORT_Joint") || k.StartsWith("CR_ESCORT_Your"));
 
