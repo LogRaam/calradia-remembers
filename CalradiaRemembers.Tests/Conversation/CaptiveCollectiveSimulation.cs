@@ -211,6 +211,23 @@ namespace CalradiaRemembers.Tests.Conversation
          transcript.AppendLine($"Chief appetite: {cast.Lead}; men: {string.Join(", ", cast.Others)}.");
          transcript.AppendLine();
 
+         // Blindfold (Gabriel 05/12/2026): the prisoner knows each captor ONLY by voice. The name is baked into the scene
+         // fil the model re-reads, so a prompt plea alone failed; here each captor's name is SUBSTITUTED by an auto voice
+         // descriptor everywhere the model sees the identity (the fil, the "as X", the hint), so the model never reads the
+         // name and writes the voice. Blindfold only; a named scene is unchanged. (The chat silhouette is the game half.)
+         var voiceByName = new Dictionary<string, string>(StringComparer.Ordinal);
+         if (setup == CaptiveSceneSetup.Blindfolded)
+         {
+            voiceByName[captor.Name] = VoiceOf(captor.IsFemale, null, true);
+            foreach (WitnessEntry w in witnesses)
+               if (!w.IsCaptiveVictim)
+                  voiceByName[w.Name] = VoiceOf(w.IsFemale ?? false, w.Persona, false);
+         }
+         string Label(string n) => n != null && voiceByName.TryGetValue(n, out string v) ? v : n;
+         string blindHint = setup == CaptiveSceneSetup.Blindfolded
+            ? "\n[The prisoner is BLINDFOLDED and knows each of you ONLY by voice. In your narration name NO ONE -- not yourself, not the others -- by name; refer to each by the voice they are known by (as the lines above do). A name is heard only when a captor SAYS it aloud.]"
+            : "";
+
          int aggressorOrdinal = -1;
          ChatSpeaker voiced = null; // the current voiced aggressor, held across the two beats of their act
          var sharedRng = new Random(20261201); // deterministic per-beat shared/focal draw, varied across beats
@@ -368,22 +385,22 @@ namespace CalradiaRemembers.Tests.Conversation
                   };
                   string vSystem = builder.BuildSystemPrompt(vProfile, world, vContext);
                   string vBlock = "THE SCENE SO FAR (every line is another person's; write ONLY your own next action as "
-                     + vName + "):\n" + string.Join("\n\n", sceneSoFar)
+                     + Label(vName) + "):\n" + string.Join("\n\n", sceneSoFar)
                      + "\n\n[This is ONE shared moment: your band acts on the prisoner together, right now. "
                      + (isLead
                         ? "Open the moment, and you MAY command your band by name to do things to the prisoner: they obey you."
-                        : "React to what " + captor.Name + " and the others just did and said above: build on it, never repeat or undo it.")
+                        : "React to what " + Label(captor.Name) + " and the others just did and said above: build on it, never repeat or undo it.")
                      + " If another captor is already using one part of the prisoner (the mouth, the face), take a DIFFERENT part so several are used at once -- one rides his face, another sinks onto his cock for her own peak, caring nothing for him -- and you may trade a look with the others over him."
                      + " Keep it short: your words and your act, not a long description."
                      + " You may speak TO the others by name as well as to the prisoner. Add YOUR own action and words as "
-                     + vName + " now, and nothing of theirs.]";
+                     + Label(vName) + " now, and nothing of theirs.]" + blindHint;
                   LlmResponse vr = await Complete(client, vSystem, vBlock);
                   cost += vr.Usage?.Cost ?? 0;
                   string vline = (vr.IsSuccess ? vr.Content?.Trim() : null) ?? $"(no reply: {vr.ErrorMessage})";
                   transcript.AppendLine($"### {vName} [{(isLead ? "lead" : "voiced")}{(vAppetite == CaptorAppetite.Unset ? "" : ", " + vAppetite)}]");
                   transcript.AppendLine(vline);
                   transcript.AppendLine();
-                  sceneSoFar.Add($"{vName}: {vline}");
+                  sceneSoFar.Add($"{Label(vName)}: {vline}");
                }
             }
 
@@ -435,14 +452,14 @@ namespace CalradiaRemembers.Tests.Conversation
 
             string system = builder.BuildSystemPrompt(beatProfile, world, context);
             string closer = respond
-               ? "\n\n[The prisoner just reacted or struggled wordlessly (the last line above). Acknowledge it in character as " + speakerName + ", within this beat; it does not change the beat.]"
-               : "\n\n[Continue, as " + speakerName + ".]";
+               ? "\n\n[The prisoner just reacted or struggled wordlessly (the last line above). Acknowledge it in character as " + Label(speakerName) + ", within this beat; it does not change the beat.]"
+               : "\n\n[Continue, as " + Label(speakerName) + ".]";
             string sceneBlock = sceneSoFar.Count == 0
                ? (withCompanion
                   ? "[The scene opens. TWO prisoners kneel before you and your band, taken and bound together: the player, and " + companionName + ", their companion. Both are at your mercy from this first moment.]"
                   : "[The scene opens. You hold the prisoner before you and your band.]")
                : "THE SCENE SO FAR (others' lines are theirs, not yours; write ONLY your own next action as "
-                 + speakerName + "):\n" + string.Join("\n\n", sceneSoFar) + closer;
+                 + Label(speakerName) + "):\n" + string.Join("\n\n", sceneSoFar) + closer + blindHint;
 
             LlmResponse r = await Complete(client, system, sceneBlock);
             cost += r.Usage?.Cost ?? 0;
@@ -476,7 +493,7 @@ namespace CalradiaRemembers.Tests.Conversation
             transcript.AppendLine(line);
             transcript.AppendLine();
 
-            sceneSoFar.Add($"{speakerName}: {line}");
+            sceneSoFar.Add($"{Label(speakerName)}: {line}");
             }
 
             // A player intervention is a reaction in place: it does not move the director, so it does not count toward
@@ -763,6 +780,19 @@ namespace CalradiaRemembers.Tests.Conversation
                Kinks = new List<Kink> {Kink.PowerImbalance, Kink.Dominance, Kink.FreeUse}
             }
          };
+      }
+
+      // Auto voice descriptor for a blindfolded scene: the lead is "the woman/man who leads them"; an other is drawn from
+      // the first word of their manner ("Eager..." -> "an eager man", "Cold..." -> "a cold woman"). Distinct enough for
+      // the band here; the shipped version would derive from the hero's real traits.
+      private static string VoiceOf(bool isFemale, string persona, bool isLead)
+      {
+         string who = isFemale ? "woman" : "man";
+         if (isLead) return "the " + who + " who leads them";
+         string manner = (persona ?? "").Trim().Split(' ', ',', '.')[0].ToLowerInvariant();
+         if (manner.Length == 0) return "a " + who + " of the band";
+         string art = "aeiou".IndexOf(manner[0]) >= 0 ? "an" : "a";
+         return art + " " + manner + " " + who;
       }
 
       private sealed class ChatSpeaker
