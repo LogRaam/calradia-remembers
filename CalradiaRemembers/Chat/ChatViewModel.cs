@@ -2189,9 +2189,12 @@ namespace CalradiaRemembers.Chat
             CharacterObject witnessFace = null;
             if (witnessHero == null) _witnessPortraits.TryGetValue(witnessName, out witnessFace);
 
+            // lpsalce (Nexus, 04/12/2026): in the novel style a witness line kept its *asterisks*: shown through the same
+            // novel rewrite as the speaker's own lines (the transcript below keeps what the model wrote).
+            string shown = NovelShown(text);
             _messages.Add(witnessHero == null && witnessFace != null
-               ? new ChatMessageViewModel(witnessFace, witnessName, text, color)
-               : new ChatMessageViewModel(witnessHero, witnessName, text, color));
+               ? new ChatMessageViewModel(witnessFace, witnessName, shown, color)
+               : new ChatMessageViewModel(witnessHero, witnessName, shown, color));
             ChatManager.ScrollToBottom();
 
             // Record into the attributed transcript so every speaker's next rebuilt
