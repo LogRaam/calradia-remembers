@@ -90,6 +90,7 @@
     <string id="CR_APIKEY_CouldNotReachOpenRouter" text="Could not reach OpenRouter: {ERROR}" />
     <string id="CR_APIKEY_CouldNotReachProvider" text="Could not reach {PROVIDER}: {ERROR}" />
     <string id="CR_APIKEY_CustomAdvice" text="Make sure the server is running, the URL includes /v1, and the model ids are correct." />
+    <string id="CR_APIKEY_CustomKeyRefused" text="The server answered but refused the API key. Use a key made on that server's own site: an OpenRouter key does not work on DeepSeek, and the reverse. Check it was copied whole, with no space." />
     <string id="CR_APIKEY_EndpointReachable" text="Your endpoint is reachable" />
     <string id="CR_APIKEY_EnterOpenRouterModel" text="Enter an OpenRouter model id in the Model field first (e.g. x-ai/grok-4.20)." />
     <string id="CR_APIKEY_EnterServerModel" text="Enter your server's model id in the PROSE model field of the Mode &amp; Models section first." />
@@ -114,6 +115,7 @@
     <string id="CR_APIKEY_OpenRouterAdvice" text="Your key is valid; check the exact ids at openrouter.ai/models." />
     <string id="CR_APIKEY_OpenRouterHttp" text="OpenRouter returned HTTP {CODE}. Check your key and your account credits." />
     <string id="CR_APIKEY_OpenRouterKeyValid" text="Your OpenRouter key is valid" />
+    <string id="CR_APIKEY_OtherServiceId" text="'{ID}' reads like an OpenRouter id (company/model-name). This server may not serve it: use a model id from your server's own list." />
     <string id="CR_APIKEY_PasteOpenRouterKey" text="Paste your OpenRouter key in the field above first." />
     <string id="CR_APIKEY_PasteProviderKey" text="Paste your {PROVIDER} key in the field above first." />
     <string id="CR_APIKEY_PasteServerUrl" text="Paste the server URL in the Endpoint URL field first (e.g. http://localhost:1234/v1)." />

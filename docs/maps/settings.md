@@ -181,7 +181,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Dramaturge provider (`DramaturgeProvider`) | `LlmServices.ResolveKindForRole` | Connection or Chat setup | 1 |
 | Interpret model (`ActionInterpreterModel`) | `LlmServices.DebugDescribeRoleRouting`, `LlmServices.ResolveInterpreterModel`, `LlmServices.ResolveModel` | Connection or Chat setup | 3 |
 | Interpret provider (`ActionInterpreterProvider`) | `LlmServices.ResolveKindForRole` | Connection or Chat setup | 1 |
-| NSFW model (`CncModel`) | `ApiKeyTester.RunOpenRouterAsync`, `ApiKeyTester.TestConfiguredModelsAsync`, `LlmServices.DebugDescribeRoleRouting`, `LlmServices.ResolveModel`, `LlmServices.ResolveNsfwModel`, `LlmServices.ResolveProseFallbackModel` | Connection or Chat setup | 6 |
+| NSFW model (`CncModel`) | `ApiKeyTester.CustomAdvice`, `ApiKeyTester.RunOpenRouterAsync`, `ApiKeyTester.TestConfiguredModelsAsync`, `LlmServices.DebugDescribeRoleRouting`, `LlmServices.ResolveModel`, `LlmServices.ResolveNsfwModel`, `LlmServices.ResolveProseFallbackModel` | Connection or Chat setup | 6 |
 | NSFW provider (`CncProvider`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.ResolveKindForRole` | Connection or Chat setup | 2 |
 | PROSE model (`Model`) | `ApiKeyTester.RunCustomAsync`, `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.ResolveRoleplayModelForKind` | Connection or Chat setup | 1 |
 | Roleplay / Prose provider (`Provider`) | `ApiKeyTester.RunOpenRouterAsync`, `LlmServices.DefaultKind`, `LlmServices.ResolveKindForRole`, `LlmServices.ResolveProvider` | Connection or Chat setup | 3 |

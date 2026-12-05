@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 735 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1923 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1926 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 311 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2869,12 +2869,15 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `PrisonerTradePolicy` | public static class | Pure price discipline for a prisoner sale, either direction. |
 | `ReleaseBargainMode` | public enum | How a freedom bargain is honoured, decided by who holds the prisoner. |
 
-### CalradiaRemembers.Logic.Providers (16)
+### CalradiaRemembers.Logic.Providers (19)
 
 | Type | Kind | What it is |
 |---|---|---|
 | `ChatCompositionMode` | public enum | How a chat reply is composed. |
 | `ContextLengthPolicy` | public static class | The size of the Test button's context probe, which endpoints get it, and the plain advice for a server that refused a request longer than its context. |
+| `CustomTestAdvice` | public enum | The advice a failed Custom endpoint test closes on. |
+| `CustomTestAdvicePolicy` | public static class | Chooses the advice of a failed Custom endpoint test, and flags an id that belongs to another service. |
+| `CustomTestFacts` | public class | What the Custom endpoint test learned, read once every configured model was tried. |
 | `ManualModelMode` | public enum | The three-state in-chat model switch (21/08/2026, replaces the old binary manual toggle). |
 | `ModelIdProblem` | public enum | Why a model field cannot be a model id. |
 | `ModelIdShapePolicy` | public static class | Refuses only what cannot be a model id for the provider it goes to; anything else is left to the provider. |

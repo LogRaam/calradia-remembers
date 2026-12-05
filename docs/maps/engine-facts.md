@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-860 rules read 624 facts.
+861 rules read 625 facts.
 
 ## Facts read by more than one rule
 
@@ -334,6 +334,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `ModSettings.AllowFiefAndMarriageQuestRewards` (2) | `FiefRewardFacts`, `MarriageRewardFacts` |
 | `ModSettings.AllowOpenRouterProviderFallbacks` (2) | `ProviderPinFailurePolicy.Explain`, `ProviderPinFailurePolicy.RoutingJson` |
 | `ModSettings.AllowOtherModsLlm` (2) | `ExternalLlmRequestFacts`, `ExternalLlmRequestPolicy.Explain` |
+| `ModSettings.CncModel` (2) | `CustomTestFacts`, `RoleSettings` |
 | `ModSettings.EnableWarDuty` (2) | `LevyTroopFacts`, `TermsFacts` |
 | `ModSettings.GeneratedDepth` (2) | `GeneratedDepthFacts`, `GeneratedDepthPolicy.ShouldGenerate` |
 | `ModSettings.MarriageRegardThreshold` (2) | `ForcedMarriagePolicy.GrudgeMagnitude`, `ForcedMarriagePolicy.IsForcedUnion` |
@@ -599,6 +600,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `CraftWeaponPolicy.KindOfClass`: `EquipmentIndex.WeaponItemBeginSlot`
 - `CredulityFacts`: `Hero.Age`, `SocialStationReader.StationOf`
 - `CustodyReleaseFacts`: `EndCaptivityDetail.ReleasedByChoice`
+- `CustomTestFacts`: `Dictionary.ContainsKey`, `ModSettings.CncModel`
 - `DayMoodFactsPolicy.From`: `Clan.Kingdom`, `Hero.Clan`, `Hero.CurrentSettlement`, `Hero.IsPrisoner`, `Settlement.IsCastle`, `Settlement.IsTown`, `Settlement.IsUnderSiege`
 - `DayMoodReadings`: `Clan.Kingdom`, `Hero.Clan`, `Hero.CurrentSettlement`, `Hero.IsPrisoner`, `Settlement.IsCastle`, `Settlement.IsTown`, `Settlement.IsUnderSiege`
 - `DeclaredPatchTarget.Find`: `object.GetType`

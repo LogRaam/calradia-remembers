@@ -3,6 +3,7 @@
 #region
 
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
@@ -168,11 +169,19 @@ namespace CalradiaRemembers.Services
          try
          {
             string chatUrl = url.TrimEnd('/') + "/chat/completions";
+            // Each failed model's HTTP status, so the advice can tell a refused key from a wrong URL or id (CustomTestAdvicePolicy).
+            var failedStatus = new Dictionary<string, int?>(StringComparer.Ordinal);
             (title, body) = await TestConfiguredModelsAsync(
-               m => TestCustomChatAsync(chatUrl, key, m),
+               async m =>
+               {
+                  (bool ok, string err, int? status) = await TestCustomChatAsync(chatUrl, key, m).ConfigureAwait(false);
+                  if (!ok) failedStatus[m] = status;
+
+                  return (ok, err);
+               },
                model,
                CrText.T("{=CR_APIKEY_EndpointReachable}Your endpoint is reachable"),
-               CrText.T("{=CR_APIKEY_CustomAdvice}Make sure the server is running, the URL includes /v1, and the model ids are correct.")).ConfigureAwait(false);
+               () => CustomAdvice(url, model, failedStatus)).ConfigureAwait(false);
 
             int window = ModSettings.LocalContextTokens;
             if (title == CrText.T("{=CR_APIKEY_ConnectionOk}Connection OK") && ContextLengthPolicy.ShouldProbe(url, window))
@@ -264,7 +273,7 @@ namespace CalradiaRemembers.Services
          Func<string, Task<(bool ok, string err)>> testModel,
          string roleplayModel,
          string successPrefix,
-         string failureAdvice)
+         Func<string> failureAdvice)
       {
          (bool rpOk, string rpErr) = await testModel(roleplayModel).ConfigureAwait(false);
 
@@ -279,7 +288,7 @@ namespace CalradiaRemembers.Services
                      ? CrText.T("{=CR_APIKEY_ModelRespondedCovered}{PREFIX} and the model '{MODEL}' responded. The NSFW model is the same id, so it is covered. You're ready to play.", ("PREFIX", successPrefix), ("MODEL", roleplayModel))
                      : CrText.T("{=CR_APIKEY_ModelResponded}{PREFIX} and the model '{MODEL}' responded. You're ready to play.", ("PREFIX", successPrefix), ("MODEL", roleplayModel)))
                : (CrText.T("{=CR_APIKEY_ModelTestFailed}Model test failed"),
-                  CrText.T("{=CR_APIKEY_ModelDidNotWork}The model '{MODEL}' did not work:\n\n{ERROR}\n\n{ADVICE}", ("MODEL", roleplayModel), ("ERROR", rpErr), ("ADVICE", failureAdvice)));
+                  CrText.T("{=CR_APIKEY_ModelDidNotWork}The model '{MODEL}' did not work:\n\n{ERROR}\n\n{ADVICE}", ("MODEL", roleplayModel), ("ERROR", rpErr), ("ADVICE", failureAdvice())));
          }
 
          (bool consensualOk, string consensualErr) = await testModel(consensualModel).ConfigureAwait(false);
@@ -296,7 +305,7 @@ namespace CalradiaRemembers.Services
          sb.Append(consensualOk
             ? CrText.T("{=CR_APIKEY_NsfwOk}NSFW model '{MODEL}': OK.", ("MODEL", consensualModel))
             : CrText.T("{=CR_APIKEY_NsfwFailed}NSFW model '{MODEL}' FAILED:\n{ERROR}", ("MODEL", consensualModel), ("ERROR", consensualErr))).Append('\n');
-         sb.Append('\n').Append(failureAdvice);
+         sb.Append('\n').Append(failureAdvice());
 
          return (CrText.T("{=CR_APIKEY_ModelTestFailed}Model test failed"), sb.ToString());
       }
@@ -376,7 +385,7 @@ namespace CalradiaRemembers.Services
                m => TestOpenRouterModelAsync(key, m, string.Equals(m, model, StringComparison.Ordinal) ? prosePin : nsfwPin),
                model,
                CrText.T("{=CR_APIKEY_OpenRouterKeyValid}Your OpenRouter key is valid"),
-               CrText.T("{=CR_APIKEY_OpenRouterAdvice}Your key is valid; check the exact ids at openrouter.ai/models.")).ConfigureAwait(false);
+               () => CrText.T("{=CR_APIKEY_OpenRouterAdvice}Your key is valid; check the exact ids at openrouter.ai/models.")).ConfigureAwait(false);
          }
          catch (Exception ex)
          {
@@ -473,7 +482,31 @@ namespace CalradiaRemembers.Services
          ShowResult(title, body);
       }
 
-      private static async Task<(bool ok, string err)> TestCustomChatAsync(string chatUrl, string key, string model)
+      // The closing advice of a failed Custom test: the key when the server refused it, the shipped advice otherwise, and a
+      // line for each failed model whose id belongs to another service (a player on DeepSeek's own API, 05/12/2026).
+      private static string CustomAdvice(string url, string proseModel, Dictionary<string, int?> failedStatus)
+      {
+         string nsfw = ModSettings.CncModel;
+         bool distinctNsfw = nsfw.Length > 0 && !string.Equals(nsfw, proseModel, StringComparison.Ordinal);
+         failedStatus.TryGetValue(proseModel, out int? rpStatus);
+         int? nsfwStatus = null;
+         bool nsfwFailed = distinctNsfw && failedStatus.TryGetValue(nsfw, out nsfwStatus);
+
+         var sb = new StringBuilder(CustomTestAdvicePolicy.Advice(new CustomTestFacts {
+            RoleplayFailed = failedStatus.ContainsKey(proseModel), RoleplayStatus = rpStatus, NsfwFailed = nsfwFailed, NsfwStatus = nsfwStatus
+         }) == CustomTestAdvice.KeyRefused
+            ? CrText.T("{=CR_APIKEY_CustomKeyRefused}The server answered but refused the API key. Use a key made on that server's own site: an OpenRouter key does not work on DeepSeek, and the reverse. Check it was copied whole, with no space.")
+            : CrText.T("{=CR_APIKEY_CustomAdvice}Make sure the server is running, the URL includes /v1, and the model ids are correct."));
+
+         foreach (KeyValuePair<string, int?> failed in failedStatus)
+            if (CustomTestAdvicePolicy.LooksLikeAnotherServicesId(failed.Key, url, failed.Value))
+               sb.Append("\n\n").Append(CrText.T("{=CR_APIKEY_OtherServiceId}'{ID}' reads like an OpenRouter id (company/model-name). This server may not serve it: use a model id from your server's own list.",
+                  ("ID", failed.Key)));
+
+         return sb.ToString();
+      }
+
+      private static async Task<(bool ok, string err, int? status)> TestCustomChatAsync(string chatUrl, string key, string model)
       {
          // Mirror the runtime parameter policy so the test exercises the same wire shape: an OpenAI reasoning
          // model (gpt-5*, o1/o3/o4*) rejects "max_tokens", which is the exact 400 a player saw on this button.
@@ -491,8 +524,8 @@ namespace CalradiaRemembers.Services
                string respBody = await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
 
                return resp.IsSuccessStatusCode
-                  ? (true, null)
-                  : (false, ExtractError(respBody, (int) resp.StatusCode));
+                  ? (true, null, null)
+                  : (false, ExtractError(respBody, (int) resp.StatusCode), (int) resp.StatusCode);
             }
          }
       }

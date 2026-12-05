@@ -6,7 +6,7 @@ lacks simply shows in English: nothing breaks while you catch up. Keep every id 
 {NAME} in a line (the mod fills it in). How to make a translation: README.txt in this folder.
 This file is rewritten at each release and always describes the step from the previous version.
 
-Added: 290. Changed: 1. Removed: 0.
+Added: 292. Changed: 1. Removed: 0.
 
 ==============================================================================
 std_CalradiaRemembers_mcm.xml
@@ -28,7 +28,9 @@ std_CalradiaRemembers_setup.xml
 std_CalradiaRemembers_text.xml
 ==============================================================================
 
--- Added (288): paste inside <strings> in your copy of this file, then translate the text.
+-- Added (290): paste inside <strings> in your copy of this file, then translate the text.
+<string id="CR_APIKEY_CustomKeyRefused" text="The server answered but refused the API key. Use a key made on that server's own site: an OpenRouter key does not work on DeepSeek, and the reverse. Check it was copied whole, with no space." />
+<string id="CR_APIKEY_OtherServiceId" text="'{ID}' reads like an OpenRouter id (company/model-name). This server may not serve it: use a model id from your server's own list." />
 <string id="CR_COUNCIL_CastOut" text="{ACTOR} is cast out of your clan." />
 <string id="CR_COUNCIL_DecisionDeclareWar" text="The council's decision to declare war" />
 <string id="CR_COUNCIL_DecisionFailed" text="{LABEL} could not be carried out: {REASON}" />
