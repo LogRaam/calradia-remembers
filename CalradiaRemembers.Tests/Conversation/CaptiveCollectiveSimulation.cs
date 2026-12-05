@@ -148,6 +148,17 @@ namespace CalradiaRemembers.Tests.Conversation
          // the post-group roll 60 (>= ContinueChance(2)=35) concludes. The real game draws the arc at random and the
          // together/sequential split 50/50; both are forced here only for a clean read.
          bool together = Environment.GetEnvironmentVariable("CR_SIM_TOGETHER") == "1";
+         // CR_SIM_ENSEMBLE (experiment 05/12/2026, Gabriel): on a SHARED beat, run the present captors as a multi-voice
+         // ENSEMBLE -- each takes their own voiced turn in the one beat, seeing the others' lines, speaking to them --
+         // instead of the lead narrating the whole melee alone. Mixes the captive director with group-style turns.
+         bool ensembleShared = Environment.GetEnvironmentVariable("CR_SIM_ENSEMBLE") == "1";
+         // The scene's STAGING (Gabriel 05/12/2026): a random setup, never the same as last (the no-repeat marker is a
+         // host concern; one scene here, so no prior). CR_SIM_SETUP forces one (None/PublicCircle/Blindfolded/AsleepAmbush).
+         CaptiveSceneSetup forcedSetup = Enum.TryParse(Environment.GetEnvironmentVariable("CR_SIM_SETUP"), true, out CaptiveSceneSetup fs) ? fs : CaptiveSceneSetup.None;
+         CaptiveSceneSetup setup = forcedSetup != CaptiveSceneSetup.None ? forcedSetup : CaptiveSetupPolicy.Draw(new CaptiveSetupFacts {
+            Choices = new[] {CaptiveSceneSetup.PublicCircle, CaptiveSceneSetup.Blindfolded, CaptiveSceneSetup.AsleepAmbush},
+            LastSetup = CaptiveSceneSetup.None
+         }, new Random(909).Next);
          int[] seq = together ? new[] {30, 30, 60} : new[] {30, 60, 60, 60};
          var director = new CaptiveSceneDirector(true, 2, new SeqRandom(seq), true, CaptiveSceneIntent.PersonalDesire);
          var builder = new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false};
@@ -168,6 +179,9 @@ namespace CalradiaRemembers.Tests.Conversation
          transcript.AppendLine(together
             ? "Men take the prisoner TOGETHER (GroupTogether forced): the remaining men act at once after the lead."
             : "Men take the prisoner SEQUENTIALLY (default): each takes their own turn.");
+         if (ensembleShared)
+            transcript.AppendLine("ENSEMBLE SHARED ON: on a shared beat a subset of the present captors each take their OWN voiced turn (lead first), seeing and answering the others; the rest watch.");
+         transcript.AppendLine($"Staging: {setup}.");
          transcript.AppendLine();
 
          // A heroless captor scene threads the whole scene as ATTRIBUTED lines, never as the speaker's own assistant
@@ -200,6 +214,7 @@ namespace CalradiaRemembers.Tests.Conversation
          int aggressorOrdinal = -1;
          ChatSpeaker voiced = null; // the current voiced aggressor, held across the two beats of their act
          var sharedRng = new Random(20261201); // deterministic per-beat shared/focal draw, varied across beats
+         var ensembleRng = new Random(31337); // which of the present captors actually JOIN a shared beat (the rest watch)
          var playerRng = new Random(5150); // deterministic continue/respond draw for the prisoner
          bool forceFocalAct = false; // the close judge chose a specific captor to act next: that act is voiced (the hand-off), not a chief-narrated shared beat
          var cyclesDone = 0;
@@ -306,6 +321,74 @@ namespace CalradiaRemembers.Tests.Conversation
 
             if (voicedNow) servedNames.Add(voiced.Name); // this man has now taken (is taking) his own act
 
+            // ENSEMBLE SHARED: several captors, one beat. Each present captor takes their own voiced turn (lead first),
+            // each reading the lines the others have just spoken THIS beat (sceneSoFar), with CaptiveSharedBeat off so a
+            // voice writes only ITSELF -- the "several at once" comes from the voices stacking, not from one narrator.
+            // The lead may command the band by name; a man answers and acts on that. One director beat, several calls.
+            bool sharedEnsemble = sharedBeat && ensembleShared;
+            if (sharedEnsemble)
+            {
+               var voiceList = new List<(string Name, NpcProfile Profile, bool IsLead, CaptorAppetite Appetite)> {
+                  (captor.Name, captor, true, cast.Lead)
+               };
+               var others = new List<(string Name, NpcProfile Profile, CaptorAppetite Appetite)>();
+               for (var vi = 0; vi < witnesses.Count && vi < aggressorProfiles.Count; vi++)
+                  if (!witnesses[vi].IsCaptiveVictim)
+                     others.Add((witnesses[vi].Name, aggressorProfiles[vi], vi < cast.Others.Count ? cast.Others[vi] : CaptorAppetite.Unset));
+               // Not everyone joins every shared beat (Gabriel 05/12/2026: more often ONE other acts and the rest watch;
+               // all-at-once is the exception). Each present other joins on a draw; at least one does, or it is not shared.
+               var joining = others.Where(_ => ensembleRng.Next(100) < 55).ToList();
+               if (joining.Count == 0 && others.Count > 0) joining.Add(others[ensembleRng.Next(others.Count)]);
+               foreach ((string oName, NpcProfile oProfile, CaptorAppetite oApp) in joining)
+                  voiceList.Add((oName, oProfile, false, oApp));
+               transcript.AppendLine($"## Beat {beat} - ENSEMBLE [{voiceList.Count} voices] - stage {stage}, completedActs {director.CompletedActs}");
+
+               string ensContinuity = CaptiveSceneContinuityPolicy.NoteFor(new CaptiveSceneContinuityFacts {
+                  FeatureEnabled = true, CompletedActs = director.CompletedActs
+               });
+
+               foreach ((string vName, NpcProfile vProfile, bool isLead, CaptorAppetite vAppetite) in voiceList)
+               {
+                  servedNames.Add(vName);
+                  var vContext = new EncounterContext {
+                     PlayerStatus = PlayerStatusVsNpc.Captive,
+                     CaptiveIntent = CaptiveSceneIntent.PersonalDesire,
+                     CaptorIsBandit = true,
+                     CaptiveSetup = setup,
+                     SceneStage = stage,
+                     AggressorKind = isLead ? CaptiveAggressorKind.Lead : CaptiveAggressorKind.AnotherSingle,
+                     SpeakerIsSteppingUpAggressor = !isLead,
+                     LeadCaptorName = captor.Name,
+                     CaptiveNovelNarration = true,
+                     CaptiveAbuseTakesOnly = CaptiveSceneIntentRules.IsAbuse(CaptiveSceneIntent.PersonalDesire),
+                     CaptiveSharedBeat = false,
+                     CaptorAppetite = vAppetite,
+                     Witnesses = isLead ? witnesses : VoicedWitnesses(captor, witnesses, vName),
+                     SceneContinuityNote = ensContinuity
+                  };
+                  string vSystem = builder.BuildSystemPrompt(vProfile, world, vContext);
+                  string vBlock = "THE SCENE SO FAR (every line is another person's; write ONLY your own next action as "
+                     + vName + "):\n" + string.Join("\n\n", sceneSoFar)
+                     + "\n\n[This is ONE shared moment: your band acts on the prisoner together, right now. "
+                     + (isLead
+                        ? "Open the moment, and you MAY command your band by name to do things to the prisoner: they obey you."
+                        : "React to what " + captor.Name + " and the others just did and said above: build on it, never repeat or undo it.")
+                     + " If another captor is already using one part of the prisoner (the mouth, the face), take a DIFFERENT part so several are used at once -- one rides his face, another sinks onto his cock for her own peak, caring nothing for him -- and you may trade a look with the others over him."
+                     + " Keep it short: your words and your act, not a long description."
+                     + " You may speak TO the others by name as well as to the prisoner. Add YOUR own action and words as "
+                     + vName + " now, and nothing of theirs.]";
+                  LlmResponse vr = await Complete(client, vSystem, vBlock);
+                  cost += vr.Usage?.Cost ?? 0;
+                  string vline = (vr.IsSuccess ? vr.Content?.Trim() : null) ?? $"(no reply: {vr.ErrorMessage})";
+                  transcript.AppendLine($"### {vName} [{(isLead ? "lead" : "voiced")}{(vAppetite == CaptorAppetite.Unset ? "" : ", " + vAppetite)}]");
+                  transcript.AppendLine(vline);
+                  transcript.AppendLine();
+                  sceneSoFar.Add($"{vName}: {vline}");
+               }
+            }
+
+            if (!sharedEnsemble)
+            {
             NpcProfile beatProfile = voicedNow ? voiced.Profile : captor;
             string speakerName = voicedNow ? voiced.Name : captor.Name;
             // The acting captor's appetite: the voicing man's own (by ordinal) when a man voices, else the lead's.
@@ -330,6 +413,7 @@ namespace CalradiaRemembers.Tests.Conversation
                PlayerStatus = PlayerStatusVsNpc.Captive,
                CaptiveIntent = CaptiveSceneIntent.PersonalDesire,
                CaptorIsBandit = true,
+               CaptiveSetup = setup,
                SceneStage = stage,
                AggressorKind = who,
                SpeakerIsSteppingUpAggressor = voicedNow,
@@ -393,6 +477,7 @@ namespace CalradiaRemembers.Tests.Conversation
             transcript.AppendLine();
 
             sceneSoFar.Add($"{speakerName}: {line}");
+            }
 
             // A player intervention is a reaction in place: it does not move the director, so it does not count toward
             // the cycle wind-down. Only an advancing beat does.

@@ -1442,8 +1442,8 @@ to share a word; sometimes it is one concept that should have one home. Either w
 
 | Constant | Value | What it is |
 |---|---|---|
-| `FocalWeight` | 60 | (no summary) |
-| `SharedWeight` | 40 | (no summary) |
+| `FocalWeight` | 75 | (no summary) |
+| `SharedWeight` | 25 | (no summary) |
 
 ### CaptorAudiencePolicy
 

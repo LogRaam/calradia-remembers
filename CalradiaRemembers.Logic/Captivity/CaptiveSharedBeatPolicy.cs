@@ -34,9 +34,10 @@ namespace CalradiaRemembers.Logic.Captivity
    /// </summary>
    public static class CaptiveSharedBeatPolicy
    {
-      // Focal is the default and the common case; shared is rarer but genuinely reachable (tunable).
-      private const int FocalWeight = 60;
-      private const int SharedWeight = 40;
+      // Focal is the default and the COMMON case (Gabriel 05/12/2026: one acts and the others watch, more often than all
+      // at once); shared is the rarer, spicier draw. Tunable.
+      private const int FocalWeight = 75;
+      private const int SharedWeight = 25;
 
       /// <summary>
       ///   True when this beat should be SHARED (all present captors act at once). False for a focal beat, and
