@@ -31,7 +31,10 @@ def git(*args):
 if "--base" in sys.argv:
     BASE = sys.argv[sys.argv.index("--base") + 1]
 else:
-    BASE = (git("log", "--grep=^Release ", "-1", "--format=%H") or "").strip()
+    # The SUBJECT only: --grep reads every line of a message, and a body line opening "Release commit" once made this
+    # script take its own commit as the base.
+    BASE = next((line.split(" ", 1)[0] for line in (git("log", "--format=%H %s") or "").splitlines()
+                 if line.split(" ", 1)[-1].startswith("Release ")), "")
     if not BASE:
         sys.exit("no commit whose message starts 'Release ': pass --base <commit>")
 

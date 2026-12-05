@@ -333,7 +333,9 @@ namespace CalradiaRemembers.Logic.Setup
          "that can move by itself, always from what is true in the game.\n\nHow it works: everything Enhanced does, plus, with every reply:\n" +
          "- an inner life: a cheap reader follows what the character feels and wants, what they hide and how close they are to acting on it, and the next reply is written from that;\n" +
          "- a keeper: before you see a reply, it checks it for a lie, a repeat, a contradiction or an invention, and has it rewritten once if it finds one;\n" +
-         "- a dramaturge: it may bring a true event from the world into the scene, or end the scene once it has run its course; in a group, a judge decides who speaks next.\n\n" +
+         "- a dramaturge: it may bring a true event from the world into the scene, or end the scene once it has run its course;\n" +
+         "- in a group, every character taking part may take the floor on their own, answering you or each other: after each line a quick judge reads who wants " +
+         "to speak, and the one you address goes first without speaking alone. In the other modes they answer in a fixed order.\n\n" +
          "The price: two or three more cheap calls per reply, and slightly slower replies. It is new: what you notice helps it improve.\n\n" +
          "Next: the Dramaturge model, then the scene options that serve this mode, then how hard the model thinks.");
 

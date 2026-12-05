@@ -6,7 +6,7 @@ lacks simply shows in English: nothing breaks while you catch up. Keep every id 
 {NAME} in a line (the mod fills it in). How to make a translation: README.txt in this folder.
 This file is rewritten at each release and always describes the step from the previous version.
 
-Added: 146. Changed: 0. Removed: 0.
+Added: 290. Changed: 1. Removed: 0.
 
 ==============================================================================
 std_CalradiaRemembers_mcm.xml
@@ -17,10 +17,18 @@ std_CalradiaRemembers_mcm.xml
 <string id="CR_MCM_EnableTemptation_Hint" text="Off (default): nobody pursues you. On: while you are married, a character who genuinely desires you may set out to win you, as a consort or a hidden lover, by her own temperament. You can refuse her. Needs Adult Content on." />
 
 ==============================================================================
+std_CalradiaRemembers_setup.xml
+==============================================================================
+
+-- Changed (1): same id, new English. Your translation describes the old English: read it again.
+<string id="CR_WIZ_ModeDramaturge" text="Dramaturge (experimental): the scene as a play, with a director.&#xA;&#xA;What you get: a character who feels before speaking, a scene that holds together, and a story that can move by itself, always from what is true in the game.&#xA;&#xA;How it works: everything Enhanced does, plus, with every reply:&#xA;- an inner life: a cheap reader follows what the character feels and wants, what they hide and how close they are to acting on it, and the next reply is written from that;&#xA;- a keeper: before you see a reply, it checks it for a lie, a repeat, a contradiction or an invention, and has it rewritten once if it finds one;&#xA;- a dramaturge: it may bring a true event from the world into the scene, or end the scene once it has run its course;&#xA;- in a group, every character taking part may take the floor on their own, answering you or each other: after each line a quick judge reads who wants to speak, and the one you address goes first without speaking alone. In the other modes they answer in a fixed order.&#xA;&#xA;The price: two or three more cheap calls per reply, and slightly slower replies. It is new: what you notice helps it improve.&#xA;&#xA;Next: the Dramaturge model, then the scene options that serve this mode, then how hard the model thinks." />
+    was: Dramaturge (experimental): the scene as a play, with a director.&#xA;&#xA;What you get: a character who feels before speaking, a scene that holds together, and a story that can move by itself, always from what is true in the game.&#xA;&#xA;How it works: everything Enhanced does, plus, with every reply:&#xA;- an inner life: a cheap reader follows what the character feels and wants, what they hide and how close they are to acting on it, and the next reply is written from that;&#xA;- a keeper: before you see a reply, it checks it for a lie, a repeat, a contradiction or an invention, and has it rewritten once if it finds one;&#xA;- a dramaturge: it may bring a true event from the world into the scene, or end the scene once it has run its course; in a group, a judge decides who speaks next.&#xA;&#xA;The price: two or three more cheap calls per reply, and slightly slower replies. It is new: what you notice helps it improve.&#xA;&#xA;Next: the Dramaturge model, then the scene options that serve this mode, then how hard the model thinks.
+
+==============================================================================
 std_CalradiaRemembers_text.xml
 ==============================================================================
 
--- Added (144): paste inside <strings> in your copy of this file, then translate the text.
+-- Added (288): paste inside <strings> in your copy of this file, then translate the text.
 <string id="CR_COUNCIL_CastOut" text="{ACTOR} is cast out of your clan." />
 <string id="CR_COUNCIL_DecisionDeclareWar" text="The council's decision to declare war" />
 <string id="CR_COUNCIL_DecisionFailed" text="{LABEL} could not be carried out: {REASON}" />
@@ -48,6 +56,125 @@ std_CalradiaRemembers_text.xml
 <string id="CR_COUNCIL_PledgesAgainst" text="{ACTOR} pledges to move against {TARGET}." />
 <string id="CR_COUNCIL_PledgesGold" text="{ACTOR} pledges {PAYABLE} denars to you." />
 <string id="CR_COUNCIL_PledgesGoldLess" text="{ACTOR} pledges gold to you: {PAYABLE} denars, all they could spare (less than the {PROPOSED} promised)." />
+<string id="CR_COUNCIL_PriceBelongs" text="{NAME} now belongs to {CLAN}." />
+<string id="CR_COUNCIL_PriceNeither" text="Neither joins the other's house by this match." />
+<string id="CR_COUNCIL_ReasonAlreadyAtWar" text="the player is already at war with {TARGET}." />
+<string id="CR_COUNCIL_ReasonAlreadyAwayOnErrand" text="they are already away on an errand." />
+<string id="CR_COUNCIL_ReasonAlreadyDrawStipend" text="they already draw a stipend from your coffers." />
+<string id="CR_COUNCIL_ReasonAlreadyGovern" text="they already govern another fief." />
+<string id="CR_COUNCIL_ReasonAlreadyInParty" text="they already ride in the player's own party." />
+<string id="CR_COUNCIL_ReasonAtWarNoReinforce" text="your two houses are at war; you will not reinforce them now." />
+<string id="CR_COUNCIL_ReasonAtWarNoSoldiers" text="your two houses are at war; they will not send you soldiers now." />
+<string id="CR_COUNCIL_ReasonAwayOnErrand" text="they are away on an errand." />
+<string id="CR_COUNCIL_ReasonAwayOnMission" text="they are away on a mission right now." />
+<string id="CR_COUNCIL_ReasonAwayRecallFirst" text="they are away on an errand; recall them before casting them out." />
+<string id="CR_COUNCIL_ReasonCannotDeclareWar" text="the player no longer leads a faction that can declare war." />
+<string id="CR_COUNCIL_ReasonCannotLawfullyWed" text="the two named could not lawfully wed (age, kinship, or one is already promised elsewhere)." />
+<string id="CR_COUNCIL_ReasonCannotMakePeace" text="the player no longer leads a faction that can make peace." />
+<string id="CR_COUNCIL_ReasonCannotSpareInfluence" text="their house cannot spare the influence just now." />
+<string id="CR_COUNCIL_ReasonCannotStrikePact" text="the player no longer leads a faction that can strike this pact." />
+<string id="CR_COUNCIL_ReasonCannotWedNow" text="the two named cannot be wed now: not across a war, nor from captivity." />
+<string id="CR_COUNCIL_ReasonCaptiveNotTheirs" text="{PRISONER} does not belong to {ACTOR}'s own faction; freeing them would be no concession to this table." />
+<string id="CR_COUNCIL_ReasonCoffersShort" text="the player's coffers cannot cover the full {COST}-denar tranche." />
+<string id="CR_COUNCIL_ReasonCompanionNotEligible" text="they are not an eligible companion to take on as a ward right now." />
+<string id="CR_COUNCIL_ReasonCompanionNotFound" text="the named companion could not be found." />
+<string id="CR_COUNCIL_ReasonDeedUnknown" text="the table named a deed ({DEED}) the game cannot set as a task." />
+<string id="CR_COUNCIL_ReasonDied" text="they have since died." />
+<string id="CR_COUNCIL_ReasonFactionNotFound" text="no faction by that name could be found." />
+<string id="CR_COUNCIL_ReasonFiefHasGovernor" text="that fief already has a governor seated." />
+<string id="CR_COUNCIL_ReasonFiefUnderSiege" text="one of the two fiefs is under siege and cannot change hands right now." />
+<string id="CR_COUNCIL_ReasonHeldPrisonerCannotTravel" text="they are held prisoner and cannot travel." />
+<string id="CR_COUNCIL_ReasonInArmy" text="they are marching with an army right now." />
+<string id="CR_COUNCIL_ReasonInBattle" text="they are caught in a battle right now." />
+<string id="CR_COUNCIL_ReasonInfluenceNeedsCourt" text="influence carries no weight outside a kingdom's court." />
+<string id="CR_COUNCIL_ReasonKinAlreadyOfClan" text="the kin named is already of the player's own clan." />
+<string id="CR_COUNCIL_ReasonKinsmanNotEligible" text="they are not an eligible kinsman to give as a hostage right now." />
+<string id="CR_COUNCIL_ReasonKinsmanNotFound" text="the named kinsman could not be found." />
+<string id="CR_COUNCIL_ReasonLeadOwnCompany" text="they lead their own company; disband it first." />
+<string id="CR_COUNCIL_ReasonMarriageNoAuthority" text="{ACTOR} has no authority to promise that kin in marriage." />
+<string id="CR_COUNCIL_ReasonMarriageNoTargetKin" text="{ACTOR} names no one of their house to give." />
+<string id="CR_COUNCIL_ReasonMarriageStanding" text="{ACTOR}'s house will not give their kin to the player's house on its present standing." />
+<string id="CR_COUNCIL_ReasonMatchNeverThePlayer" text="an arranged match weds one of the player's kin, never the player." />
+<string id="CR_COUNCIL_ReasonMatchNotArranged" text="the match could not be arranged." />
+<string id="CR_COUNCIL_ReasonNoBackingToLend" text="their own house is the player's own; there is no backing to lend." />
+<string id="CR_COUNCIL_ReasonNoCommitmentLedger" text="no commitment ledger is available right now." />
+<string id="CR_COUNCIL_ReasonNoCompanionToWard" text="no eligible young companion by that name is known to take on as a ward." />
+<string id="CR_COUNCIL_ReasonNoCrownFiefToGrant" text="there is no crown fief of ours by that name left to grant." />
+<string id="CR_COUNCIL_ReasonNoErrandNamed" text="no valid errand was named." />
+<string id="CR_COUNCIL_ReasonNoFactionToSwearFor" text="they do not lead a faction of their own to swear peace for." />
+<string id="CR_COUNCIL_ReasonNoFiefInExchange" text="{ACTOR} holds no fief of that name to offer in exchange." />
+<string id="CR_COUNCIL_ReasonNoFiefToGovern" text="there is no fief of ours by that name left to govern." />
+<string id="CR_COUNCIL_ReasonNoFiefToOffer" text="there is no fief of ours by that name left to offer." />
+<string id="CR_COUNCIL_ReasonNoFiefToRevoke" text="{ACTOR} holds no fief of that name to revoke." />
+<string id="CR_COUNCIL_ReasonNoFiefsNamedToSwap" text="no two fiefs were named plainly enough to swap." />
+<string id="CR_COUNCIL_ReasonNoGoldToGive" text="they hold no gold to give." />
+<string id="CR_COUNCIL_ReasonNoHostageLedger" text="no hostage ledger is available right now." />
+<string id="CR_COUNCIL_ReasonNoHouseForKinsman" text="they lead no house distinct from the player's own to give a kinsman from." />
+<string id="CR_COUNCIL_ReasonNoHouseForTribute" text="they lead no house distinct from the player's own to pay tribute from." />
+<string id="CR_COUNCIL_ReasonNoInfluenceToLend" text="their own house is the player's own; there is no influence to lend." />
+<string id="CR_COUNCIL_ReasonNoItemNamed" text="no item was named." />
+<string id="CR_COUNCIL_ReasonNoKinNamedToMatch" text="no two kin were named plainly enough to arrange a match." />
+<string id="CR_COUNCIL_ReasonNoKingdomToGrant" text="the player no longer rules a kingdom to grant a crown fief from." />
+<string id="CR_COUNCIL_ReasonNoKingdomToRevoke" text="the player no longer rules a kingdom to revoke a fief in its name." />
+<string id="CR_COUNCIL_ReasonNoKingdomToSwap" text="the player no longer rules a kingdom to broker a fief swap in its name." />
+<string id="CR_COUNCIL_ReasonNoKinsmanToGive" text="no eligible kinsman by that name is known to give as a hostage." />
+<string id="CR_COUNCIL_ReasonNoLongerAvailable" text="they are no longer available." />
+<string id="CR_COUNCIL_ReasonNoLongerInParty" text="they no longer ride in the player's own party." />
+<string id="CR_COUNCIL_ReasonNoLongerLeadParty" text="they no longer lead a party of their own." />
+<string id="CR_COUNCIL_ReasonNoLongerLeadsClan" text="the player no longer leads the clan." />
+<string id="CR_COUNCIL_ReasonNoMissionSystem" text="no mission system is available right now." />
+<string id="CR_COUNCIL_ReasonNoOathNamed" text="no oath kind was named." />
+<string id="CR_COUNCIL_ReasonNoPactLedger" text="no pact ledger is available right now." />
+<string id="CR_COUNCIL_ReasonNoPartyForGift" text="they lead no party of their own to draw a gift from." />
+<string id="CR_COUNCIL_ReasonNoRivalKnown" text="no rival by that name is known to pledge against." />
+<string id="CR_COUNCIL_ReasonNoRoleNamed" text="no valid party role was named." />
+<string id="CR_COUNCIL_ReasonNoRoomForGift" text="the player has nowhere to stow the gift." />
+<string id="CR_COUNCIL_ReasonNoSeatInCourt" text="their house holds no seat in your own kingdom's court." />
+<string id="CR_COUNCIL_ReasonNoSeparateHouse" text="they hold no separate house whose fief could be revoked." />
+<string id="CR_COUNCIL_ReasonNoStipendAmount" text="no valid stipend amount was named." />
+<string id="CR_COUNCIL_ReasonNoStipendLedger" text="no stipend ledger is available right now." />
+<string id="CR_COUNCIL_ReasonNoSuchCaptive" text="you hold no such captive to free." />
+<string id="CR_COUNCIL_ReasonNoSuchItem" text="{ACTOR} has no such item to give ('{ITEM}')." />
+<string id="CR_COUNCIL_ReasonNoSumNamed" text="no valid sum was named." />
+<string id="CR_COUNCIL_ReasonNoTributeAmount" text="no valid tribute amount was named." />
+<string id="CR_COUNCIL_ReasonNoTributeLedger" text="no tribute ledger is available right now." />
+<string id="CR_COUNCIL_ReasonNoTroopsToSpare" text="they have no troops left to spare." />
+<string id="CR_COUNCIL_ReasonNoTroopsToSpareNow" text="they have no troops left to spare right now." />
+<string id="CR_COUNCIL_ReasonNoUnwedKin" text="no unwed kin of the player's own house could be named to this match." />
+<string id="CR_COUNCIL_ReasonNoWardLedger" text="no ward ledger is available right now." />
+<string id="CR_COUNCIL_ReasonNotACompanionAnymore" text="they no longer belong to the player's clan as a companion." />
+<string id="CR_COUNCIL_ReasonNotAtWar" text="the player is not at war with {TARGET}." />
+<string id="CR_COUNCIL_ReasonNotCarriedOut" text="This could not be carried out." />
+<string id="CR_COUNCIL_ReasonNotFound" text="they could not be found." />
+<string id="CR_COUNCIL_ReasonNotOfClanToSponsor" text="they no longer belong to the player's own clan to sponsor a ward from." />
+<string id="CR_COUNCIL_ReasonNotOfThisHouse" text="they no longer belong to this house." />
+<string id="CR_COUNCIL_ReasonNotVassalToGrant" text="they are not a vassal of the player's kingdom; a crown fief passes only to a lord sworn to the realm." />
+<string id="CR_COUNCIL_ReasonNotVassalToRevoke" text="they are not a vassal of the player's kingdom; a fief outside the realm cannot be revoked in its name." />
+<string id="CR_COUNCIL_ReasonNothingLeftAtPledge" text="their party had nothing left to send by the time the pledge was carried out." />
+<string id="CR_COUNCIL_ReasonNothingLeftForDelegation" text="their party had nothing left to send by the time the delegation could set out." />
+<string id="CR_COUNCIL_ReasonNowPrisoner" text="they are now held prisoner." />
+<string id="CR_COUNCIL_ReasonNowhereToSend" text="there is nowhere to send them right now." />
+<string id="CR_COUNCIL_ReasonOathNotHoldable" text="that is not an oath the table can hold anyone to." />
+<string id="CR_COUNCIL_ReasonOwnFactionNamed" text="that is the player's own faction." />
+<string id="CR_COUNCIL_ReasonOwnHouseNamed" text="that is their own house." />
+<string id="CR_COUNCIL_ReasonOwnHouseNoGrant" text="they belong to the player's own house; there is no fief to grant across houses." />
+<string id="CR_COUNCIL_ReasonOwnHouseNoMatch" text="they belong to the player's own house; there is no cross-clan match to arrange." />
+<string id="CR_COUNCIL_ReasonOwnHouseNoSwap" text="they belong to the player's own house; there is no cross-clan swap to make." />
+<string id="CR_COUNCIL_ReasonOwnSpouse" text="they are the player's own spouse; that bond can only be ended another way." />
+<string id="CR_COUNCIL_ReasonPactAgainstOwnHouse" text="a pact against one's own house makes no sense." />
+<string id="CR_COUNCIL_ReasonPactAlreadyBound" text="the two houses are already bound by such a pact." />
+<string id="CR_COUNCIL_ReasonPartyHasNoRoom" text="their party has no room left for more troops." />
+<string id="CR_COUNCIL_ReasonPatrolNoPlace" text="the patrol named no real place to watch." />
+<string id="CR_COUNCIL_ReasonPlayerNoFaction" text="the player belongs to no faction." />
+<string id="CR_COUNCIL_ReasonPledgeNotCarriedOut" text="the pledge could not be carried out." />
+<string id="CR_COUNCIL_ReasonPledgeOutstanding" text="they already have a pledge outstanding, one vow at a time." />
+<string id="CR_COUNCIL_ReasonRegardTooLow" text="they no longer hold the player in high enough regard." />
+<string id="CR_COUNCIL_ReasonRivalAtTable" text="the rival named sits at this very council; that treachery is refused at this table." />
+<string id="CR_COUNCIL_ReasonTroopsToYourself" text="that would just be your own troops changing hands with themselves." />
+<string id="CR_COUNCIL_ReasonWillNotMoveAgainstKin" text="they will not move against their own kin." />
+<string id="CR_COUNCIL_ReasonYouHadNoTroops" text="you had no troops left to spare right now." />
+<string id="CR_COUNCIL_ReasonYouHaveNoParty" text="you have no party of your own right now." />
+<string id="CR_COUNCIL_ReasonYouHaveNoTroops" text="you have no troops to spare right now." />
 <string id="CR_COUNCIL_Reinforce" text="You reinforce {ACTOR} with {COUNT} troops." />
 <string id="CR_COUNCIL_Rejoins" text="{ACTOR} rejoins your party." />
 <string id="CR_COUNCIL_SendsSoldiersArrived" text="{ACTOR} sends {COUNT} soldiers to you; word reaches you that riders slipped through in the night and they are already among your ranks." />
@@ -69,13 +196,21 @@ std_CalradiaRemembers_text.xml
 <string id="CR_COUNCIL_YourPledgeFailed" text="Your pledge ({DETAIL}) could not be carried out: {REASON}" />
 <string id="CR_ERRAND_ATown" text="a town" />
 <string id="CR_ERRAND_Away" text="{NAME} is away on an errand." />
+<string id="CR_ERRAND_NotTracked" text="The errand is no longer tracked." />
 <string id="CR_ERRAND_OutboundBarter" text="{NAME} rides for {TOWN} to trade for a profit." />
 <string id="CR_ERRAND_OutboundEnvoy" text="{NAME} rides for {TOWN} to carry your word as an envoy." />
 <string id="CR_ERRAND_OutboundNews" text="{NAME} rides for {TOWN} to bring back news." />
 <string id="CR_ERRAND_OutboundSpy" text="{NAME} rides for {TOWN} to scout it." />
 <string id="CR_ERRAND_OutboundSteal" text="{NAME} rides for {TOWN} to steal something worth bringing home." />
 <string id="CR_ERRAND_Reached" text="{NAME} has reached {TOWN}." />
+<string id="CR_ERRAND_ReasonLetter" text="as your letter ordered" />
+<string id="CR_ERRAND_ReasonNotOfClan" text="no longer of your clan" />
+<string id="CR_ERRAND_ReasonOwnWay" text="made their own way back" />
+<string id="CR_ERRAND_Recalled" text="{NAME} abandoned the errand and returned to you." />
+<string id="CR_ERRAND_RecalledWhy" text="{NAME} abandoned the errand and returned to you ({REASON})." />
+<string id="CR_ERRAND_Returned" text="{NAME} has returned and reported in." />
 <string id="CR_ERRAND_Returning" text="{NAME} is on the way back to you." />
+<string id="CR_ERRAND_Title" text="Errand: {NAME}" />
 <string id="CR_ERRAND_Waylaid" text="{NAME} was waylaid and taken captive; the errand waits until they are freed." />
 <string id="CR_ERRAND_YourCompanion" text="Your companion" />
 <string id="CR_ESCORT_EndCaptured" text="{WHO} has been taken prisoner and rides with you no longer." />
@@ -83,10 +218,26 @@ std_CalradiaRemembers_text.xml
 <string id="CR_ESCORT_EndSummoned" text="{WHO} breaks off: his liege has called the muster, and he must answer it. He rides for the war." />
 <string id="CR_ESCORT_EndTerm" text="{WHO} has ridden with you as long as he agreed to, and returns to his own business." />
 <string id="CR_ESCORT_EndWar" text="{WHO} turns away. There is war between your realms now, and no promise outlives that." />
+<string id="CR_ESCORT_JointAlready" text="(You already march in a joint army.)" />
+<string id="CR_ESCORT_JointAskMarch" text="March in {WHO}'s army against {WHAT}? Your party follows theirs until it is done." />
+<string id="CR_ESCORT_JointAskRaise" text="Raise an army with {WHO} against {WHAT}, under your command?" />
 <string id="CR_ESCORT_JointBrokenUp" text="The army you raised with {WHO} has broken up." />
+<string id="CR_ESCORT_JointCommitted" text="({WHO} is already in an army, a siege or a battle.)" />
 <string id="CR_ESCORT_JointDone" text="The attack is done. {WHO} returns to other business." />
+<string id="CR_ESCORT_JointEnemyGone" text="The enemy {NAME} meant to attack can no longer be found." />
+<string id="CR_ESCORT_JointHe" text="He" />
+<string id="CR_ESCORT_JointJoinLater" text="Once you are back on the road, {NAME} joins your army against {TARGET}." />
+<string id="CR_ESCORT_JointMarchLater" text="Once you are back on the road, you march in {NAME}'s army against {TARGET}." />
+<string id="CR_ESCORT_JointNoLeader" text="(Neither of you may lead an army: mercenaries cannot.)" />
+<string id="CR_ESCORT_JointNoParty" text="({WHO} leads no company to march with yours.)" />
+<string id="CR_ESCORT_JointNoTarget" text="(No enemy within reach could be named for the attack.)" />
+<string id="CR_ESCORT_JointNotSetOut" text="You did not set out in time; the army was never raised." />
+<string id="CR_ESCORT_JointOtherRealm" text="({WHO} can only share an army with a lord of the same realm.)" />
 <string id="CR_ESCORT_JointPeace" text="Peace was made with the enemy. {WHO} returns to other business." />
+<string id="CR_ESCORT_JointPlayerNotFree" text="(You are already in an army, a siege or a battle, or not free to march.)" />
 <string id="CR_ESCORT_JointTermOver" text="The days promised are spent, and {WHO} returns to other business." />
+<string id="CR_ESCORT_JointTheEnemy" text="the enemy" />
+<string id="CR_ESCORT_JointThem" text="them" />
 <string id="CR_ESCORT_YourAlly" text="Your ally" />
 <string id="CR_ESCORT_YourEscort" text="Your escort" />
 <string id="CR_GRUDGE_FormedAgainstOther" text="{HOLDER} now holds a grievance against {TARGET}." />
@@ -99,6 +250,7 @@ std_CalradiaRemembers_text.xml
 <string id="CR_LETTER_OpeningUnwritten" text="You break the seal of {SENDER}'s letter. It is being written, and opens when it is ready." />
 <string id="CR_LETTER_RegardCooler" text="{READER} read your letter and regards you more coldly. ({SHIFT})" />
 <string id="CR_LETTER_RegardWarmer" text="{READER} read your letter and regards you more warmly. ({SHIFT})" />
+<string id="CR_LETTER_WaitReminder" text="{SENDER}'s letter is still being written ({SECONDS} s)..." />
 <string id="CR_OUTCOME_TakesYourRefusal" text="{NAME} takes your refusal and lets you be." />
 <string id="CR_PLEA_JournalDidNotCome" text="You did not come to {PLACE}." />
 <string id="CR_PLEA_JournalSiegeOver" text="The siege of {PLACE} is over." />
