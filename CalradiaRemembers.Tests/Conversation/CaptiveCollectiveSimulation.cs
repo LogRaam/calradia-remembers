@@ -156,7 +156,11 @@ namespace CalradiaRemembers.Tests.Conversation
          // host concern; one scene here, so no prior). CR_SIM_SETUP forces one (None/PublicCircle/Blindfolded/AsleepAmbush).
          CaptiveSceneSetup forcedSetup = Enum.TryParse(Environment.GetEnvironmentVariable("CR_SIM_SETUP"), true, out CaptiveSceneSetup fs) ? fs : CaptiveSceneSetup.None;
          CaptiveSceneSetup setup = forcedSetup != CaptiveSceneSetup.None ? forcedSetup : CaptiveSetupPolicy.Draw(new CaptiveSetupFacts {
-            Choices = new[] {CaptiveSceneSetup.PublicCircle, CaptiveSceneSetup.Blindfolded, CaptiveSceneSetup.AsleepAmbush, CaptiveSceneSetup.BoundToTable, CaptiveSceneSetup.DarkCell, CaptiveSceneSetup.GamblingStake},
+            Choices = new[] {
+               CaptiveSceneSetup.PublicCircle, CaptiveSceneSetup.Blindfolded, CaptiveSceneSetup.AsleepAmbush, CaptiveSceneSetup.BoundToTable,
+               CaptiveSceneSetup.DarkCell, CaptiveSceneSetup.GamblingStake, CaptiveSceneSetup.ChiefsLesson, CaptiveSceneSetup.ColdOpen,
+               CaptiveSceneSetup.MarkingRitual, CaptiveSceneSetup.Suspended, CaptiveSceneSetup.ForcedOnCompanion
+            },
             LastSetup = CaptiveSceneSetup.None
          }, new Random(909).Next);
          int[] seq = together ? new[] {30, 30, 60} : new[] {30, 60, 60, 60};
