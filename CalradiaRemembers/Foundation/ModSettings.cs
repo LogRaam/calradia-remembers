@@ -599,6 +599,23 @@ namespace CalradiaRemembers.Foundation
       public static bool AllowOpenRouterProviderFallbacks => CrSettings.Instance?.AllowProviderFallbacks ?? false;
 
       /// <summary>
+      ///   How often a character's habit of speech shows (Thoragoros1, Nexus, 05/12/2026: "please, let us turn this off").
+      ///   Read live from the MCM menu; Rare when MCM has not loaded.
+      /// </summary>
+      public static CalradiaRemembers.Logic.Character.SpeechHabitFrequency SpeechHabits
+      {
+         get
+         {
+            switch (CrSettings.Instance?.SpeechHabits?.Choice())
+            {
+               case "Off": return CalradiaRemembers.Logic.Character.SpeechHabitFrequency.Off;
+               case "Normal": return CalradiaRemembers.Logic.Character.SpeechHabitFrequency.Normal;
+               default: return CalradiaRemembers.Logic.Character.SpeechHabitFrequency.Rare;
+            }
+         }
+      }
+
+      /// <summary>
       ///   How readily companions recover from a grievance: the player's own taste. Read live from the MCM menu;
       ///   Balanced when MCM has not loaded. Affects the recovery half of the loop only, never what a slight
       ///   costs, and no setting lets mere idleness carry a companion out of your service.

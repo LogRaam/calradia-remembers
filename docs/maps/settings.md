@@ -11,7 +11,7 @@ player says "I turned it off and it still happens", the readers listed here are 
 it is missing from the list. Read from syntax; blind spots in the header of `SettingsReadersMap.cs` (a value handed
 on to the SDK or a helper shows only where it is read).
 
-131 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
+132 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
 and so are the setup guides that set a setting (they write it, they do not obey it).
 
 ## Read by one member only
@@ -68,6 +68,7 @@ Fine when the setting governs one thing. Worth a look when its hint promises mor
 | Report unsupported actions (`ReportUnsupportedActions`) | `ChatViewModel.RunLlmExchangeAsync` |
 | Self-Esteem Climb (`SelfEsteemClimb`) | `SelfEsteemService.Record` |
 | Show secret memories (`ShowSecretMemories`) | `ChatViewModel.PanelShow` |
+| Speech Habits (`SpeechHabits`) | `EncounterContextBuilder.ResolveCharacterVoice` |
 | Story Log (`StoryLogging`) | `StoryLog.IsEnabled` |
 | Strategic Assessment (AI) (`EnableStrategicAssessment`) | `StrategicAssessmentService.Populate` |
 | War duty window (days) (`WarDutyWindowDays`) | `WarDutyBehavior.Live` |
@@ -92,6 +93,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 |---|---|---|---|
 | Custom Folder Path (`CustomFolderPath`) | `NarrativeLoader.CustomBaseFolder` | Companions guide | 0 |
 | Self-Esteem Climb (`SelfEsteemClimb`) | `SelfEsteemService.Record` | Companions guide | 1 |
+| Speech Habits (`SpeechHabits`) | `EncounterContextBuilder.ResolveCharacterVoice` | (none) | 0 |
 | Use custom traits (`UseCustomTraits`) | `CharacterLoreBehavior.OnSessionLaunched`, `CharacterLoreBehavior.OnSettingChanged`, `CharacterLoreBehavior.ReloadAndReapply`, `CharacterOverrideLoader.ActsFor`, `CharacterOverrideLoader.BackstoryFor`, `CharacterOverrideLoader.ConvictionFor`, `CharacterOverrideLoader.KinksFor`, `CharacterOverrideLoader.MattersMostFor`, `CharacterOverrideLoader.OrientationFor`, `CharacterOverrideLoader.PastBonds`, `CharacterOverrideLoader.PreferencesFor` | Companions guide | 9 |
 | Your Description Replaces The Game's (`YourDescriptionReplaces`) | `EncounterContextBuilder.ComposeAppearance`, `EncyclopediaHeroPageAppearanceMixin.ExecuteAddMoreInfo`, `EncyclopediaHeroPageAppearanceMixin.Refresh` | Companions guide | 2 |
 

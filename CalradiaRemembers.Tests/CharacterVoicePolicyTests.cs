@@ -3,7 +3,9 @@
 // how freely they curse, how their piety shows. Gabriel (10/11/2026) asked for a voice per character after reading AI
 // Influence 7.0.0; kurushimi00 (Nexus, 01/11/2026) heard characters recite alike. If this is wrong, a character's habit
 // changes between two conversations (nothing is saved, so the draw IS the memory), a preacher swears like a mercenary,
-// or every character of a station sounds the same again.
+// or every character of a station sounds the same again. Thoragoros1 (Nexus, 05/12/2026) heard the habits as tics
+// ("so repetitious and artificial sounding") and asked to turn them off: if this is wrong, the switch does nothing, or a
+// habit hands the model a phrase to say again and again.
 
 #region
 
@@ -67,8 +69,8 @@ namespace CalradiaRemembers.Tests
       [Test]
       public void GIVEN_a_young_or_an_old_character_WHEN_habits_are_listed_THEN_the_elder_habits_belong_to_the_old()
       {
-         CharacterVoicePolicy.HabitsFor("lord", 20).Should().NotContain(h => h.Contains("\"child\""));
-         CharacterVoicePolicy.HabitsFor("lord", 60).Should().Contain(h => h.Contains("\"child\""));
+         CharacterVoicePolicy.HabitsFor("lord", 20).Should().NotContain(h => h.Contains("child, lad"));
+         CharacterVoicePolicy.HabitsFor("lord", 60).Should().Contain(h => h.Contains("child, lad"));
          CharacterVoicePolicy.HabitsFor("lord", 60).Should().NotContain(h => h.Contains("older and harder than you are"));
       }
 
@@ -160,16 +162,61 @@ namespace CalradiaRemembers.Tests
 
       // STAKE: Calradia has no named faith of its own; a voice that names a god invents one (STAY WITHIN WHAT YOU KNOW).
       [Test]
-      public void GIVEN_any_voice_WHEN_rendered_THEN_it_names_no_god_and_holds_the_habit_to_now_and_then()
+      public void GIVEN_any_voice_WHEN_rendered_at_Normal_THEN_it_names_no_god_and_holds_the_habit_to_now_and_then()
       {
          foreach (Piety piety in new[] {Piety.Devout, Piety.Ordinary, Piety.ForShow})
          {
-            string text = CharacterVoicePolicy.Render(new CharacterVoice {Habit = "You speak in short sentences.", Piety = piety, Coarseness = Coarseness.Rarely});
+            string text = CharacterVoicePolicy.Render(new CharacterVoice {Habit = "You speak in short sentences.", Piety = piety, Coarseness = Coarseness.Rarely},
+                                                      SpeechHabitFrequency.Normal);
 
             text.Should().StartWith("You speak in short sentences.");
             text.Should().Contain("never in every line");
+            text.Should().Contain("never in the same words twice");
             text.Should().NotContainEquivalentOf(" god");
          }
+      }
+
+      // THE REPORT (Thoragoros1, Nexus, 05/12/2026): "please, please, please, let us turn this off." Off means no habit at
+      // all; how freely they curse and how their piety shows are not tics and stay.
+      [Test]
+      public void GIVEN_speech_habits_Off_WHEN_a_voice_is_rendered_THEN_the_habit_is_not_said_and_cursing_and_piety_stay()
+      {
+         string text = CharacterVoicePolicy.Render(new CharacterVoice {Habit = "You speak in short sentences.", Piety = Piety.Devout, Coarseness = Coarseness.Never},
+                                                   SpeechHabitFrequency.Off);
+
+         text.Should().NotContain("short sentences");
+         text.Should().NotContain("Let it show");
+         text.Should().StartWith("You never curse");
+         text.Should().Contain("You are devout");
+      }
+
+      // STAKE ("the last three women I talked to" each repeated hers all conversation): by default a habit is a moment the
+      // player notices once or twice, not the mark of every reply.
+      [Test]
+      public void GIVEN_the_default_frequency_WHEN_a_voice_is_rendered_THEN_the_habit_shows_once_or_twice_in_a_conversation()
+      {
+         string text = CharacterVoicePolicy.Render(new CharacterVoice {Habit = "You speak in short sentences.", Piety = Piety.Ordinary, Coarseness = Coarseness.Rarely});
+
+         text.Should().StartWith("You speak in short sentences.");
+         text.Should().Contain("once or twice in a whole conversation at most");
+         text.Should().Contain("never in the same words twice");
+      }
+
+      // THE REPORT (Thoragoros1, 05/12/2026): "one liked counting things, another kept saying how her 'thoughts are running
+      // ahead of me', and then the third kept saying how she had to be brief". A habit that hands the model words to say
+      // (a quoted formula, a pet word, an apology, a promise) comes back verbatim; none is left in the catalogue.
+      [Test]
+      public void GIVEN_every_habit_of_every_station_and_age_WHEN_read_THEN_none_hands_the_model_a_phrase_to_repeat()
+      {
+         string[] stations = {"ruler", "lord", "noble", "companion", "wanderer", "merchant", "artisan", "headman", "ruralnotable", "gangleader", "preacher"};
+         var all = stations.SelectMany(s => new[] {20, 35, 60}.SelectMany(a => CharacterVoicePolicy.HabitsFor(s, a))).Distinct().ToList();
+
+         all.Should().NotBeEmpty();
+         all.Should().NotContain(h => h.Contains("\""), "a quoted phrase is said as written, every time");
+         all.Should().NotContain(h => h.Contains("count things off"));
+         all.Should().NotContain(h => h.Contains("brief"));
+         all.Should().NotContain(h => h.Contains("apologize"));
+         all.Should().NotContain(h => h.Contains("pet word"));
       }
 
       // STAKE: a hero with no habit (nothing to say) must render nothing rather than a dangling rule.

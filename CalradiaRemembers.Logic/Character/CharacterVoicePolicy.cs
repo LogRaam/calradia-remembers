@@ -7,6 +7,13 @@
 // saved: the same hero always draws the same habit (the habit is drawn from their station and age only, so a trait moving
 // never changes it), while cursing and piety follow the traits and so may shift as a character grows. No faith is named:
 // Calradia has none of its own, so a believer speaks by "what their people hold holy" and the world supplies the rest.
+// Thoragoros1 (Nexus, 05/12/2026): "almost every female character I come across now has some sort of speech tick ... one
+// liked counting things, another kept saying how her 'thoughts are running ahead of me', and then the third kept saying
+// how she had to be brief ... please, let us turn this off. It is so repetitious and artificial sounding." All three were
+// habits of this catalogue, leaned on far more often than "now and then". So the habit obeys an MCM setting (Off, Rare by
+// default, Normal), the wording asks for never the same words twice, and every habit that handed the model a fixed phrase
+// to say (a quoted formula, a pet word, an apology, a promise) is gone: a habit shapes HOW a character talks, as
+// VonLemberg's audit (15/11/2026) already ruled for the authored backstory, never a line they keep saying.
 
 #region
 
@@ -50,6 +57,19 @@ namespace CalradiaRemembers.Logic.Character
       ForShow
    }
 
+   /// <summary>How often a character's habit of speech may show (MCM "Speech Habits").</summary>
+   public enum SpeechHabitFrequency
+   {
+      /// <summary>No habit at all: only cursing and piety are said.</summary>
+      Off,
+
+      /// <summary>Once or twice in a whole conversation (the default).</summary>
+      Rare,
+
+      /// <summary>Now and then, never in every line.</summary>
+      Normal
+   }
+
    /// <summary>A character's voice, as drawn.</summary>
    public sealed class CharacterVoice
    {
@@ -85,27 +105,20 @@ namespace CalradiaRemembers.Logic.Character
          H("You lean on the old sayings of your people, one now and then, and trust them more than argument."),
          H("You speak in short, clipped sentences and let silence say the rest."),
          H("You come at a point sideways, through a story or a comparison, before you reach it."),
-         H("You count things off as you say them: first this, second that, even feelings."),
-         H("You are given to dry understatement: a disaster is \"unfortunate\", a slaughter \"untidy\"."),
+         // Removed 05/12/2026 (Thoragoros1): counting things off, promising to be brief, a pet word, wagers, "is it not?",
+         // "may I speak plainly?", the simple soul, repeating the other's words, correcting yourself, using the other's name:
+         // each gave the model a phrase to repeat. Reworded: understatement and grumbling lost their quoted examples.
+         H("You are given to dry understatement: you call a disaster by a small, mild word."),
          H("You leave a hard sentence unfinished and let the other finish it in their own head."),
-         H("You repeat the other's last few words back to them while you weigh them."),
-         H("You correct yourself mid-sentence, hunting for the exact word."),
          H("You name things precisely: the weight, the price, the number of days."),
          H("You laugh at your own misfortunes before anyone else can."),
          H("You speak of the weather, the roads or the harvest before you come to anything that matters."),
-         H("You use the other's name often, as if to hold them by it."),
-         H("You put things as wagers: \"I would wager\", \"odds are\"."),
-         H("You grumble, mildly and constantly, about small things: your knees, the cold, the price of salt."),
+         H("You grumble, mildly, about small discomforts."),
          H("You speak slowly and plainly, in small words, and distrust fine speech."),
          H("You love a well-turned phrase and are visibly pleased when you find one."),
-         H("You call yourself a simple soul just before you say something shrewd."),
-         H("You end your points with a short question that wants agreement: \"is it not?\", \"yes?\"."),
          H("You tell the other what they are feeling before they say it, rightly or not."),
-         H("You have one pet word or phrase you lean on (choose it once and keep it), and catch yourself overusing it."),
          H("You exaggerate by habit: everything is the finest, the worst, the biggest you have ever seen."),
-         H("You keep promising to be brief, and are not."),
          H("You turn every compliment aside with a joke."),
-         H("You ask leave before anything blunt: \"may I speak plainly?\", and then do."),
          H("You frame things as debts: who owes whom, and what, and for how long."),
          H("You lower your voice for anything that matters, as if the walls had ears."),
          H("You speak with a soldier's bluntness: orders rather than requests, even in friendship.", Swords),
@@ -113,17 +126,17 @@ namespace CalradiaRemembers.Logic.Character
          // does not bring a subject into every reply. "to describe everything" and "see everything in terms of" did.
          H("When an image comes to you, it comes from the hunt and the horse; you do not turn the talk to them.", Swords),
          H("You speak of your house and your forebears as if they stood beside you, listening.", Nobles),
-         H("You say \"we\" for your house's interests, and \"I\" only for your own small wants.", Nobles),
+         H("You speak for your house in the plural, and of yourself alone only for your own small wants.", Nobles),
          H("You talk of yourself by name, as another would, when you are proud or angry.", Nobles),
          H("You haggle by habit, even over things that are not for sale.", Traders),
          H("When you need a comparison, you take it from the land: seasons, seed, rain and rot; you do not turn the talk to them.", LandFolk),
          H("You give everyone a nickname and name nothing outright that could hang you.", new[] {SocialStation.GangLeader}),
          H("You answer with teachings you know by heart, and the occasional pointed parable.", new[] {"preacher"}),
-         H("You speak fast and leap between thoughts, and apologize for it.", null, Young),
+         H("You speak fast and leap from one thought to the next.", null, Young),
          H("You try to sound older and harder than you are, and sometimes slip.", null, Young),
          H("You measure everything against your youth: things were harder, cheaper or braver then.", null, Elder),
          H("You give advice nobody asked for, kindly meant and at length.", null, Elder),
-         H("You call those younger than you \"child\" or \"lad\" or \"girl\", whatever their rank.", null, Elder)
+         H("You call those younger than you child, lad or girl, whatever their rank.", null, Elder)
       };
 
       /// <summary>The habits a character of this station and age may draw, in catalog order.</summary>
@@ -201,8 +214,11 @@ namespace CalradiaRemembers.Logic.Character
          return roll >= forShowFrom ? Piety.ForShow : Piety.Ordinary;
       }
 
-      /// <summary>The voice in the second person, for the prompt: the habit, then cursing, then piety.</summary>
-      public static string Render(CharacterVoice v)
+      /// <summary>
+      ///   The voice in the second person, for the prompt: the habit as often as <paramref name="frequency" /> allows (none when
+      ///   Off), then cursing, then piety.
+      /// </summary>
+      public static string Render(CharacterVoice v, SpeechHabitFrequency frequency = SpeechHabitFrequency.Rare)
       {
          if (v == null || string.IsNullOrWhiteSpace(v.Habit)) return null;
 
@@ -217,7 +233,13 @@ namespace CalradiaRemembers.Logic.Character
             _ => "You believe as your people do: a blessing or an oath by what they hold holy slips out now and then, no more."
          };
 
-         return $"{v.Habit} Let it show now and then, never in every line. {tongue} {faith}";
+         string habit = frequency switch {
+            SpeechHabitFrequency.Off => "",
+            SpeechHabitFrequency.Normal => $"{v.Habit} Let it show now and then, never in every line, and never in the same words twice. ",
+            _ => $"{v.Habit} Let it show once or twice in a whole conversation at most, only where it fits, and never in the same words twice. "
+         };
+
+         return $"{habit}{tongue} {faith}";
       }
 
       private static int StationCoarseness(string station) => station switch {

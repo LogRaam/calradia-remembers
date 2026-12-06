@@ -967,6 +967,12 @@ namespace CalradiaRemembers.Foundation
       public int SelfEsteemClimb { get; set; } = SelfEsteemPolicy.DefaultClimbExponent;
 
       // CatWithFourEyes (Discord, 26/11/2026): "can this thing be overriden with text description fully?"; Gabriel: "b puis a".
+      [SettingPropertyDropdown("{=CR_MCM_SpeechHabits}Speech Habits", RequireRestart = false, Order = 5,
+         HintText = "{=CR_MCM_SpeechHabits_Hint}Each character has one habit of speech (understatement, short sentences, old sayings...). Rare (default): once or twice a conversation. Normal: now and then. Off: no habit at all.")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Character}Character", GroupOrder = 6)]
+      public Dropdown<McmChoice> SpeechHabits { get; set; } =
+         McmChoice.List(1, "{=CR_MCM_SpeechHabits_Off}Off", "{=CR_MCM_SpeechHabits_Rare}Rare", "{=CR_MCM_SpeechHabits_Normal}Normal"); // default: Rare
+
       [SettingPropertyBool("{=CR_MCM_YourDescriptionReplaces}Your Description Replaces The Game's", RequireRestart = false, Order = 4,
          HintText = "{=CR_MCM_YourDescriptionReplaces_Hint}Off (default): your own appearance note (encyclopedia or cr.appearance) is added after what the game shows of you. On: your note alone is how characters see you, for a race or a look the game cannot show. Applies immediately.")]
       [SettingPropertyGroup("{=CR_MCM_Group_Character}Character", GroupOrder = 6)]

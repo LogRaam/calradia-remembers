@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 735 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1931 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1932 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 312 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -39,6 +39,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | 1000+ | Mod | `Chat/ChatViewModel.Council.cs` |
 | 1000+ | Mod | `Diagnostics/RoleplayBench.cs` |
 | 1000+ | Mod | `Foundation/CrSettings.cs` |
+| 1000+ | Mod | `Foundation/ModSettings.cs` |
 | 1000+ | Mod | `Letters/LetterTriggerEvaluator.cs` |
 | 1000+ | Mod | `Missions/CompanionMissionBehavior.cs` |
 | 1000+ | Sdk | `Parsing/SectionResponseParser.cs` |
@@ -2108,7 +2109,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `VoicedCaptiveAggressorFacts` | public class | The facts of a captive beat that decide whether a secondary aggressor voices it himself. |
 | `VoicedCaptiveAggressorPolicy` | public static class | Decides, for one captive beat, whether a stepped-up secondary aggressor PERFORMS it in his own voice instead of the lead captor narrating him. |
 
-### CalradiaRemembers.Logic.Character (45)
+### CalradiaRemembers.Logic.Character (46)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2157,6 +2158,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `Piety` | public enum | How a character's piety shows. |
 | `RosterItemKey` | public static class | Names one stack of goods by item and quality, and finds it again among what the party holds. |
 | `ScoreToSettle` | public class | Whether a character has a score to settle, and whether the player may be told so. |
+| `SpeechHabitFrequency` | public enum | How often a character's habit of speech may show (MCM "Speech Habits"). |
 
 ### CalradiaRemembers.Logic.Chat (70)
 

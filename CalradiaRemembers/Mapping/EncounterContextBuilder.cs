@@ -920,7 +920,7 @@ namespace CalradiaRemembers.Mapping
       ///   via the pure <see cref="PlayerDeedValence" />. The influence loop — the world reflecting the
       ///   player's acts back. Null when none have reached them, so the section is skipped entirely.
       /// </summary>
-      internal static string ResolveCharacterVoice(Hero hero)
+      internal static string ResolveCharacterVoice(Hero hero, Logic.Character.SpeechHabitFrequency? frequency = null)
       {
          if (hero == null || hero == Hero.MainHero) return null;
 
@@ -931,7 +931,7 @@ namespace CalradiaRemembers.Mapping
             Age = (int) hero.Age
          });
 
-         return Logic.Character.CharacterVoicePolicy.Render(voice);
+         return Logic.Character.CharacterVoicePolicy.Render(voice, frequency ?? Foundation.ModSettings.SpeechHabits);
       }
 
       /// <summary>How readily <paramref name="hero" /> believes the player (CredulityPolicy); null for the ordinary and the player.</summary>
