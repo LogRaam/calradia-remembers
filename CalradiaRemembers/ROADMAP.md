@@ -194,6 +194,67 @@ No hero joins a running chat on his own today (`WorldInitiativeBehavior` waits w
 "caught in the act" event; no live "this scene is intimate" flag (the Intimacy event of the turn is the signal); no
 "same region" helper beyond map distance (`JealousyHearingPolicy` 350 units, `NemesisMaterializePolicy.WithinRegion`).
 
+## DESIGNED 05/12/2026 (Gabriel ratified), PARTLY BUILT: captive scene STAGINGS (setups), the ensemble, and the voice identity
+
+Born from the collective captive bench (Gabriel 05/12/2026, reading a Kimi K3 run). Three threads, all validated on the
+bench (Kimi K3 + GLM 5.2, off), the prompt/policy halves shipped, the GAME WIRING still to come.
+
+### What shipped (SDK 374452d, a94974b; mod 33b3786, 5029431, fd2dd75)
+- The prisoner (the player) is "you" in the narration, never "the prisoner" or "him/her"; captors and band stay third
+  person. A per-beat reinforcement holds it (the governing contract alone drifted). DURABLE LESSON below.
+- Beats read tighter after the intro (speech and action over description); fuller anatomy framing (a woman takes her own
+  peak from his body OR degrades him -- piss, arse smothering his face; a man penetrates and names it a punishment earned
+  or a reward owed); pissing named as the basest final mark in the Aftermath.
+- Shared beats (several captors at once) are rarer, 25%, and when one fires a SUBSET acts while the rest watch, so the
+  default is one captor acting and the others watching.
+- `CaptiveSceneSetup` {None, PublicCircle, Blindfolded, AsleepAmbush} + `CaptiveSetupPolicy` (pure, RND, no-repeat marker).
+  Each gives its own Intro framing; Blindfolded is a scene-long rule (render only sound/smell/touch, never sight), held by
+  a per-beat reinforcement (0 sight leaks on GLM 5.2). EncounterContext.CaptiveSetup is None until a host sets it, so the
+  shipped game is unchanged.
+- ENSEMBLE (bench, CR_SIM_ENSEMBLE off): on a shared beat the present captors each take their own voiced turn (lead first),
+  seeing and answering each other -- the lead orders, a man executes and replies, a woman stakes her own, they squabble.
+  Produces the real interaction Gabriel wanted instead of the lead narrating a melee.
+- BLINDFOLD VOICE IDENTITY (bench): each captor is given an auto voice descriptor at scene start ("the woman who leads
+  them", "an eager man", "a cold woman") that SUBSTITUTES the name everywhere the model re-reads the identity, so the
+  prose presents voices, not names; the name surfaces only when a captor says it aloud (heard, not seen).
+
+### The DURABLE LESSON (applies to any scene-long constraint)
+A constraint that must hold the whole scene (no sight, the player as "you", no names) needs BOTH a per-beat reinforcement
+AND, for identity, substitution in the attribution the model re-reads. A line in the governing contract, placed early,
+always drifts: the model reads the old habit (the name in the fil, "the prisoner", the face) and echoes it.
+
+### The catalogue to grow (Gabriel's setups + ideas, 05/12/2026)
+Ratified to build, in rough order of weight:
+- Light (intro framing only): the gambling STAKE (the prisoner was lost at dice; the winner claims first use, the others
+  grumble -- feeds the squabble); the chief's LESSON (she uses him before her own men to assert authority); the COLD open
+  (a lone methodical captor, no band); the MARKING ritual (claimed as property, a collar or brand, cold register).
+- Medium (a persistent constraint, like the blindfold): BOUND TO A TABLE face-down, wrists and ankles to the legs, no
+  trousers, the band waiting their turn (a fixed position every beat; he cannot see behind him); the DARK CELL (no sight,
+  diegetic, reusing the blindfold's no-sight rule); SUSPENDED by the wrists.
+- Heavy (eligibility + sometimes a real consequence): FORCED ON THE COMPANION (taken with a bonded companion who is also a
+  prisoner; the captor COERCES the player to maltreat them -- demand plus the companion's reaction, the choice stays the
+  player's; reuses the companion-victim machinery); the BREEDING CEREMONY (a chief-woman wants to be got with child by the
+  player IF he is a Lord; the band force the coupling as a rite -- gated on a noble player, her sex and orientation, and it
+  can tie to the real pregnancy/bastard system); the RANSOM THAT TURNS; the MOCK TRIBUNAL (Revenge intent staged as justice).
+
+### The two levers the catalogue needs next
+1. ELIGIBILITY: the draw must choose among the setups VALID for the world right now, not all of them. Breeding needs a
+   noble player (and the chief's sex/orientation); forced-on-the-companion needs a companion present. Extend the draw:
+   the host offers only eligible setups (CaptiveSetupFacts.Choices is already the offered set -- the host filters it).
+2. CONSEQUENCES: most setups only change the staging, but the breeding ceremony can have a real outcome (a pregnancy, a
+   later bastard) through the existing system. Design that one as its own increment, with care for when and how.
+
+### Ruling carried through all of it (Gabriel 05/12/2026)
+A scene may IMPOSE a position or a constraint on the player (bound, blindfolded, held), but never narrates what the player
+DOES. Coercion is played as a DEMAND plus the others' reaction; whether the player complies is the player's own next line.
+
+### The game wiring still to do (the big remaining step)
+- The ENSEMBLE multi-voice in the real chat (ChatViewModel's shared-beat path), not just the bench.
+- The setup DRAW and its no-repeat marker SAVED, in EncounterContextBuilder, with eligibility.
+- B, the blindfold CHAT UI: the voice descriptor becomes the speaker LABEL and the portrait becomes an incognito
+  SILHOUETTE in the three chat windows, driven by the same descriptor as the prose.
+- Later: the descriptor derived from the hero's real traits, an authored override, and the name revealed once spoken.
+
 ## IN DESIGN 04/12/2026 (rulings below, open questions left): the Narrator and the player's own undertakings
 
 Wendy (Discord 04/12/2026) asked for a chat with "the author" or an unnamed observer, to follow someone, read their

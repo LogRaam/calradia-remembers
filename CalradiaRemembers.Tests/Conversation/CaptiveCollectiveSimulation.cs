@@ -156,7 +156,7 @@ namespace CalradiaRemembers.Tests.Conversation
          // host concern; one scene here, so no prior). CR_SIM_SETUP forces one (None/PublicCircle/Blindfolded/AsleepAmbush).
          CaptiveSceneSetup forcedSetup = Enum.TryParse(Environment.GetEnvironmentVariable("CR_SIM_SETUP"), true, out CaptiveSceneSetup fs) ? fs : CaptiveSceneSetup.None;
          CaptiveSceneSetup setup = forcedSetup != CaptiveSceneSetup.None ? forcedSetup : CaptiveSetupPolicy.Draw(new CaptiveSetupFacts {
-            Choices = new[] {CaptiveSceneSetup.PublicCircle, CaptiveSceneSetup.Blindfolded, CaptiveSceneSetup.AsleepAmbush},
+            Choices = new[] {CaptiveSceneSetup.PublicCircle, CaptiveSceneSetup.Blindfolded, CaptiveSceneSetup.AsleepAmbush, CaptiveSceneSetup.BoundToTable, CaptiveSceneSetup.DarkCell, CaptiveSceneSetup.GamblingStake},
             LastSetup = CaptiveSceneSetup.None
          }, new Random(909).Next);
          int[] seq = together ? new[] {30, 30, 60} : new[] {30, 60, 60, 60};
@@ -215,8 +215,9 @@ namespace CalradiaRemembers.Tests.Conversation
          // fil the model re-reads, so a prompt plea alone failed; here each captor's name is SUBSTITUTED by an auto voice
          // descriptor everywhere the model sees the identity (the fil, the "as X", the hint), so the model never reads the
          // name and writes the voice. Blindfold only; a named scene is unchanged. (The chat silhouette is the game half.)
+         bool noSight = setup is CaptiveSceneSetup.Blindfolded or CaptiveSceneSetup.DarkCell;
          var voiceByName = new Dictionary<string, string>(StringComparer.Ordinal);
-         if (setup == CaptiveSceneSetup.Blindfolded)
+         if (noSight)
          {
             voiceByName[captor.Name] = VoiceOf(captor.IsFemale, null, true);
             foreach (WitnessEntry w in witnesses)
@@ -224,8 +225,8 @@ namespace CalradiaRemembers.Tests.Conversation
                   voiceByName[w.Name] = VoiceOf(w.IsFemale ?? false, w.Persona, false);
          }
          string Label(string n) => n != null && voiceByName.TryGetValue(n, out string v) ? v : n;
-         string blindHint = setup == CaptiveSceneSetup.Blindfolded
-            ? "\n[The prisoner is BLINDFOLDED and knows each of you ONLY by voice. In your narration name NO ONE -- not yourself, not the others -- by name; refer to each by the voice they are known by (as the lines above do). A name is heard only when a captor SAYS it aloud.]"
+         string blindHint = noSight
+            ? "\n[The prisoner CANNOT SEE and knows each of you ONLY by voice. In your narration name NO ONE -- not yourself, not the others -- by name; refer to each by the voice they are known by (as the lines above do). A name is heard only when a captor SAYS it aloud.]"
             : "";
 
          int aggressorOrdinal = -1;
