@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 736 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1941 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1943 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 312 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2055,11 +2055,13 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SkirmishMemoryText` | public static class | Pure: the folded "small fights" memory a companion keeps of the skirmishes shared with the player. |
 | `TalliedFoe` | public class | One foe a hero put out of the fight, with the campaign's verdict on them afterwards. |
 
-### CalradiaRemembers.Logic.Captivity (51)
+### CalradiaRemembers.Logic.Captivity (53)
 
 | Type | Kind | What it is |
 |---|---|---|
 | `CaptiveActionOutcomePolicy` | public static class | Decides whether the player's physical attempt in a captive scene lands, this turn. |
+| `CaptiveCoercedActor` | public enum | Who the captors force to act in a coercion staging. |
+| `CaptiveCoercionPolicy` | public static class | Reads a captive staging as a coercion: who is forced to act, and whether the band acts on anyone. |
 | `CaptiveDisposition` | public enum | How readily she bargains. |
 | `CaptiveEncounterPolicy` | public static class | The pure decisions behind a captive encounter: the per-tick probability a captor acts (EncounterProbability) and the intent the scene takes (SelectIntent). |
 | `CaptiveEscapeResolution` | public enum | How a captive-escape encounter resolved. |

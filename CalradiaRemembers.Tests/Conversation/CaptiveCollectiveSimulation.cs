@@ -201,7 +201,7 @@ namespace CalradiaRemembers.Tests.Conversation
             LastSetup = CaptiveSceneSetup.None
          }, new Random(909).Next);
          int[] seq = together ? new[] {30, 30, 60} : new[] {30, 60, 60, 60};
-         var director = new CaptiveSceneDirector(true, 2, new SeqRandom(seq), true, CaptiveSceneIntent.PersonalDesire);
+         var director = new CaptiveSceneDirector(true, 2, new SeqRandom(seq), true, CaptiveSceneIntent.PersonalDesire, setup);
          var builder = new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false};
          var world = new WorldState {CurrentDay = 10};
 
@@ -306,6 +306,10 @@ namespace CalradiaRemembers.Tests.Conversation
          if (playerAccepts) transcript.AppendLine($"The player ACCEPTS the demand ({setup}): he gives in on the first beat after it, then goes through with it (CR_SIM_REFUSE=1 for the struggle lines).");
          // When the companion is the one made to act, her beats carry the act: she voices more often.
          int companionVoicePercent = setup == CaptiveSceneSetup.CompanionForcedOnPlayer ? 55 : 30;
+         // CR_SIM_NO_BOND=1 (Gabriel 06/12/2026): a companion who does NOT love the player, to whom being forced with him
+         // can read as an insult; the default is the bonded companion, to whom he stays a refuge.
+         bool bond = Environment.GetEnvironmentVariable("CR_SIM_NO_BOND") != "1";
+         if (!bond) transcript.AppendLine("The companion does NOT love the player (CR_SIM_NO_BOND=1).");
 
          for (var beat = 0; beat <= MaxBeats; beat++)
          {
@@ -350,7 +354,7 @@ namespace CalradiaRemembers.Tests.Conversation
                   CaptorIsBandit = true,
                   SceneStage = director.CurrentStage,
                   CaptiveVictimVoicing = true,
-                  CaptiveVictimBond = true,
+                  CaptiveVictimBond = bond,
                   CaptiveSetup = setup, // CompanionForcedOnPlayer: she is the one made to act
                   CaptiveVictimName = companionName,
                   CaptiveVictimIsFemale = true,
@@ -366,7 +370,9 @@ namespace CalradiaRemembers.Tests.Conversation
                transcript.AppendLine(hline);
                transcript.AppendLine();
                sceneSoFar.Add($"{companionName}: {hline}");
-               continue; // a reaction in place: the director does not advance
+               // When SHE is the one made to act, her beat carries the act: it moves the scene on like a captor's would.
+               if (director.CoercedActor == CaptiveCoercedActor.Companion && !director.IsConcluding) director.AdvanceStory();
+               continue; // otherwise a reaction in place: the director does not advance
             }
 
             CaptiveAggressorKind who = director.CurrentAggressor;
@@ -375,7 +381,7 @@ namespace CalradiaRemembers.Tests.Conversation
             // Per-beat draw: a SHARED beat (all present captors act at once) suppresses the single voiced aggressor,
             // so the beat is a melee the lead narrates with each captor named; a focal beat keeps the one-steps-up voicing.
             bool sharedBeat = !respond && !forceFocalAct && CaptiveSharedBeatPolicy.IsSharedBeat(
-               new CaptiveSharedBeatFacts {FeatureEnabled = true, OtherAggressorsPresentCount = witnesses.Count},
+               new CaptiveSharedBeatFacts {FeatureEnabled = director.BandActs, OtherAggressorsPresentCount = witnesses.Count},
                sharedRng.Next);
 
             // The voicing decision, mirroring ChatViewModel.ResolveVoicedAggressorForBeat: a new AnotherSingle act
@@ -509,7 +515,7 @@ namespace CalradiaRemembers.Tests.Conversation
                CaptiveVictimName = withCompanion ? companionName : null,
                CaptiveVictimIsFemale = withCompanion,
                CaptiveOpenBothTargets = withCompanion,
-               CaptiveVictimBond = withCompanion,
+               CaptiveVictimBond = withCompanion && bond,
                SceneContinuityNote = continuity
             };
 
@@ -615,7 +621,7 @@ namespace CalradiaRemembers.Tests.Conversation
                if (cyclesDone >= maxCycles) break; // end on this cycle's conclude (the real wind-down)
                // The game's "Please continue": the director restarts a fresh cycle (new arc, aggressors re-queued),
                // so a scene extends instead of cutting off at the first conclude.
-               director = new CaptiveSceneDirector(true, 2, new SeqRandom(seq), true, CaptiveSceneIntent.PersonalDesire);
+               director = new CaptiveSceneDirector(true, 2, new SeqRandom(seq), true, CaptiveSceneIntent.PersonalDesire, setup);
                aggressorOrdinal = -1;
                voiced = null;
                continue;

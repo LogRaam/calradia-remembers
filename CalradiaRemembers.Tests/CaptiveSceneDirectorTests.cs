@@ -407,6 +407,81 @@ namespace CalradiaRemembers.Tests
          director.IsConcluding.Should().BeFalse();
       }
 
+      // ── Coercion stagings (Gabriel 06/12/2026) ─────────────────────────────
+
+      // STAKE: in "only the prisoner acts" the band is the audience. Queued turns and the chief's repeat act are what
+      // made the captors take the prisoner or the companion themselves on the bench, after he had obeyed.
+      [Test]
+      public void GIVEN_the_prisoner_forced_on_his_companion_WHEN_the_coerced_act_climaxes_THEN_no_captor_takes_a_turn_and_the_scene_winds_down()
+      {
+         //Arrange
+         // AlwaysLow: every roll would queue the band and repeat the lead's act in an ordinary scene.
+         var director = new CaptiveSceneDirector(true, 2, StubRandomSource.AlwaysLow, true, CaptiveSceneIntent.PersonalDesire,
+                                                 CaptiveSceneSetup.ForcedOnCompanion);
+
+         //Act
+         var guard = 0;
+         while (director.CurrentStage != CaptiveSceneStage.Aftermath && guard++ < 20)
+         {
+            director.CurrentAggressor.Should().Be(CaptiveAggressorKind.Lead);
+            director.AdvanceStory();
+         }
+
+         //Assert
+         director.CurrentStage.Should().Be(CaptiveSceneStage.Aftermath);
+         director.CompletedActs.Should().Be(1); // the coerced act, and no other
+         director.BandActs.Should().BeFalse();
+         director.CoercedActor.Should().Be(CaptiveCoercedActor.Player);
+      }
+
+      // STAKE: the mirror scene, where the companion is made to act, would otherwise run the band after her too.
+      [Test]
+      public void GIVEN_the_companion_forced_on_the_prisoner_WHEN_the_director_opens_THEN_she_is_the_coerced_actor_and_the_band_stays_out()
+      {
+         //Arrange & Act
+         var director = new CaptiveSceneDirector(true, 2, StubRandomSource.AlwaysLow, true, CaptiveSceneIntent.PersonalDesire,
+                                                 CaptiveSceneSetup.CompanionForcedOnPlayer);
+
+         //Assert
+         director.CoercedActor.Should().Be(CaptiveCoercedActor.Companion);
+         director.BandActs.Should().BeFalse();
+      }
+
+      // STAKE: a close judge asking for "the rest together" must not bring the band back into a scene that has none.
+      [Test]
+      public void GIVEN_a_coercion_with_no_band_WHEN_a_judge_asks_for_the_others_together_THEN_the_scene_winds_down_instead()
+      {
+         //Arrange
+         var director = new CaptiveSceneDirector(true, 2, StubRandomSource.AlwaysLow, true, CaptiveSceneIntent.PersonalDesire,
+                                                 CaptiveSceneSetup.ForcedOnCompanion);
+
+         //Act
+         director.ContinueTogether();
+
+         //Assert
+         director.CurrentStage.Should().Be(CaptiveSceneStage.Aftermath);
+         director.CurrentAggressor.Should().Be(CaptiveAggressorKind.Lead);
+      }
+
+      // STAKE: "join the band or she hangs at dawn" is a scene WITH the band: their turns must still come.
+      [Test]
+      public void GIVEN_the_prisoner_made_to_join_the_band_WHEN_the_lead_act_ends_THEN_the_band_still_takes_its_turn()
+      {
+         //Arrange
+         var director = new CaptiveSceneDirector(true, 2, StubRandomSource.AlwaysLow, true, CaptiveSceneIntent.PersonalDesire,
+                                                 CaptiveSceneSetup.ForcedWithTheBand);
+
+         //Act
+         var guard = 0;
+         while (director.CurrentAggressor == CaptiveAggressorKind.Lead && director.CurrentStage != CaptiveSceneStage.Aftermath && guard++ < 20)
+            director.AdvanceStory();
+
+         //Assert
+         director.BandActs.Should().BeTrue();
+         director.CoercedActor.Should().Be(CaptiveCoercedActor.Player);
+         director.CurrentAggressor.Should().NotBe(CaptiveAggressorKind.Lead);
+      }
+
       private static void AdvancePastLeadArc(CaptiveSceneDirector director)
       {
          director.AdvanceStory(); // Initiate

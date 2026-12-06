@@ -41,9 +41,17 @@ namespace CalradiaRemembers.Logic.Captivity
       private int _completedActs;
       private int _stageIndex;
 
-      public CaptiveSceneDirector(bool collective, int extraAggressors, IRandomSource rng, bool captorIsBandit, CaptiveSceneIntent intent)
+      /// <param name="setup">
+      ///   The scene's staging. A coercion staging where the forced act is the whole scene (see
+      ///   <see cref="CaptiveCoercionPolicy.BandActs" />) queues no other captor and never repeats the lead's act: one act,
+      ///   the coerced one, then the come-down. None (the default) keeps every other scene as it was.
+      /// </param>
+      public CaptiveSceneDirector(bool collective, int extraAggressors, IRandomSource rng, bool captorIsBandit, CaptiveSceneIntent intent,
+                                  CaptiveSceneSetup setup = CaptiveSceneSetup.None)
       {
          _rng = rng ?? throw new ArgumentNullException(nameof(rng));
+         CoercedActor = CaptiveCoercionPolicy.CoercedActor(setup);
+         BandActs = CaptiveCoercionPolicy.BandActs(setup);
 
          // The lead's opening act (the only one that carries an Intro). Its shape is the named arc
          // the policy draws for this context; only the lead's OPENING act varies, subsequent
@@ -52,7 +60,7 @@ namespace CalradiaRemembers.Logic.Captivity
          _actStages = ArcStages(arc);
          CurrentAggressor = CaptiveAggressorKind.Lead;
 
-         if (collective && extraAggressors >= 1)
+         if (collective && extraAggressors >= 1 && BandActs)
             QueueOthers(extraAggressors);
 
          Sync();
@@ -74,6 +82,15 @@ namespace CalradiaRemembers.Logic.Captivity
       ///   than restart the approach (see <see cref="CalradiaRemembers.Logic.Captivity.CaptiveSceneContinuityPolicy" />).
       /// </summary>
       public int CompletedActs => _completedActs;
+
+      /// <summary>Who the captors force to act in this staging (None outside a coercion staging).</summary>
+      public CaptiveCoercedActor CoercedActor { get; }
+
+      /// <summary>
+      ///   False when the coerced act is the whole scene: no other captor takes a turn, and a host should not draw a
+      ///   shared beat (the band acting at once) either.
+      /// </summary>
+      public bool BandActs { get; }
 
       /// <summary>True when the captor should react to a just-made player intervention this beat.</summary>
       public bool ReactToIntervention { get; private set; }
@@ -135,6 +152,14 @@ namespace CalradiaRemembers.Logic.Captivity
       public void ContinueTogether()
       {
          if (CurrentStage == CaptiveSceneStage.Aftermath || CurrentStage == CaptiveSceneStage.Conclude) return;
+
+         // No band hand-off where the coerced act is the whole scene: winding down is the only "after".
+         if (!BandActs)
+         {
+            SetConclude();
+
+            return;
+         }
 
          _completedActs++; // this act just finished; the group hand-off is the next one (mirrors DecideNextAct)
 
@@ -218,8 +243,9 @@ namespace CalradiaRemembers.Logic.Captivity
             return;
          }
 
-         // No queued others: roll whether the lead goes again (a NEW act/position) or stops here.
-         if (_rng.Next(100) < ContinueChance(_completedActs))
+         // No queued others: roll whether the lead goes again (a NEW act/position) or stops here. Never in a coercion
+         // where the forced act is the whole scene: the lead's "another round" is her taking the prisoner herself.
+         if (BandActs && _rng.Next(100) < ContinueChance(_completedActs))
          {
             CurrentAggressor = CaptiveAggressorKind.Lead;
             _actStages = new[] {CaptiveSceneStage.Initiate, CaptiveSceneStage.Intensify, CaptiveSceneStage.Climax};
