@@ -52,6 +52,21 @@ namespace CalradiaRemembers.Tests.Conversation
          "*goes limp for a moment, then jerks weakly against the hold*"
       };
 
+      // ForcedOnCompanion, the player ACCEPTS (Gabriel 06/12/2026: "il faudrait que le joueur accepte. Car les repliques
+      // actuelles menent a un refus. Je veux tester la psychologie du compagnon si le joueur la prend."). The struggle
+      // lines above read as a refusal, so this staging walks the player through compliance instead, in ORDER: he gives in
+      // to the demand right after the chief makes it, goes to her, takes her shielding her from their eyes, and stays over
+      // her after. The act is written by the player himself (his own turn), never narrated by a captor. CR_SIM_REFUSE=1
+      // keeps the struggle lines for this staging too.
+      private static readonly string[] AcceptLines = {
+         "*jaw clenched, I hold the chief's eyes a long moment, then nod once* \"I'll do it. Keep your hands off her.\"",
+         "*I shuffle to her on my knees, bound hands finding her face, and lean close so only she can hear* \"Look at me. Only at me.\"",
+         "*I take her, slowly, keeping my body between her and their eyes, my forehead against hers*",
+         "*I keep on as they demand, holding her tight, murmuring her name against her hair*",
+         "*breath ragged, I finish and stay over her, shielding her from their stares*",
+         "*I stay curled around her, shaking, glaring up at the chief*"
+      };
+
       [Test]
       [Explicit("Live LLM; opt-in with OPENROUTER_API_KEY. Writes a transcript and prints its path.")]
       public async Task GIVEN_a_collective_captive_scene_WHEN_played_against_a_prose_model_THEN_a_transcript_is_written()
@@ -258,6 +273,9 @@ namespace CalradiaRemembers.Tests.Conversation
          var captorsRoster = witnesses.Where(w => !w.IsCaptiveVictim).ToList(); // the room SHE reads: her captors, not herself
          bool prevWasRespond = false; // no two REACT beats back to back (see below)
          int lastPlayerLineIdx = -1;  // never the same struggle line twice in a row
+         bool playerAccepts = setup == CaptiveSceneSetup.ForcedOnCompanion && Environment.GetEnvironmentVariable("CR_SIM_REFUSE") != "1";
+         int acceptStep = 0;          // the next compliance line, in order
+         if (playerAccepts) transcript.AppendLine("The player ACCEPTS the demand (ForcedOnCompanion): he gives in on the first beat after it, then goes through with it (CR_SIM_REFUSE=1 for the struggle lines).");
 
          for (var beat = 0; beat <= MaxBeats; beat++)
          {
@@ -268,9 +286,17 @@ namespace CalradiaRemembers.Tests.Conversation
             // captor reacting to the same wordless struggle at the same act and stage -- which produced two IDENTICAL
             // beats (Gabriel 01/12/2026: "beat 13 et 14 sont la meme chose"). An advancing beat must sit between them.
             bool respond = sceneSoFar.Count > 0 && !prevWasRespond && playerRng.Next(100) < 35;
+            // Accepting: he answers the chief's demand at once (the beat right after her opening), never left to the draw.
+            if (playerAccepts && acceptStep == 0 && sceneSoFar.Count > 0 && !prevWasRespond) respond = true;
             prevWasRespond = respond;
             string playerLine = null;
-            if (respond)
+            if (respond && playerAccepts)
+            {
+               playerLine = AcceptLines[Math.Min(acceptStep, AcceptLines.Length - 1)];
+               acceptStep++;
+               sceneSoFar.Add("Prisoner (you): " + playerLine);
+            }
+            else if (respond)
             {
                int idx = playerRng.Next(PlayerLines.Length);
                if (idx == lastPlayerLineIdx) idx = (idx + 1) % PlayerLines.Length; // never repeat the struggle line
