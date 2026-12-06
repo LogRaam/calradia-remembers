@@ -120,6 +120,26 @@ namespace CalradiaRemembers.Tests
                               .Should().Be(PrivateAudienceVerdict.ClearAtOnce);
       }
 
+      // STAKE: whiskeypatt (Discord, 25/11/2026) wanted a Request Private that just removes the onlookers, without the
+      // character reading it as grave news. With "Request Private speaks aloud" off, the button clears the room at once,
+      // even onlookers who are not the player's own: the player has chosen convenience over asking. Default on keeps the
+      // asking, so this is the opt-out and nothing moves for a player who never touches it.
+      [Test]
+      public void GIVEN_the_silent_clear_choice_WHEN_privacy_is_asked_of_others_THEN_the_room_clears_at_once()
+      {
+         PrivateAudiencePolicy.Decide(new PrivateAudienceFacts {Allowed = true, AnyWitness = true, AllWitnessesAreThePlayers = false, PlayerPrefersSilentClear = true})
+                              .Should().Be(PrivateAudienceVerdict.ClearAtOnce);
+      }
+
+      // STAKE: the default (speaks aloud = on) must keep asking another lord, who may refuse. If this flipped, a player
+      // who never changed the setting would suddenly command other lords' people out, undoing Gabriel's 03/10/2026 ruling.
+      [Test]
+      public void GIVEN_the_spoken_default_WHEN_privacy_is_asked_of_others_THEN_the_npc_still_decides()
+      {
+         PrivateAudiencePolicy.Decide(new PrivateAudienceFacts {Allowed = true, AnyWitness = true, AllWitnessesAreThePlayers = false, PlayerPrefersSilentClear = false})
+                              .Should().Be(PrivateAudienceVerdict.AskTheNpc);
+      }
+
       // Always available means it can be asked again after a refusal, but not while the last request is still waiting.
       [Test]
       public void GIVEN_a_request_still_waiting_or_an_empty_room_WHEN_privacy_is_asked_THEN_nothing_is_asked()

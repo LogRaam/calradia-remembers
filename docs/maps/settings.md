@@ -11,7 +11,7 @@ player says "I turned it off and it still happens", the readers listed here are 
 it is missing from the list. Read from syntax; blind spots in the header of `SettingsReadersMap.cs` (a value handed
 on to the SDK or a helper shows only where it is read).
 
-132 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
+133 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
 and so are the setup guides that set a setting (they write it, they do not obey it). **A new setting is also
 explained by a guide (a theme in `Logic/Setup/Guides`) or listed, with its reason, in `OptionGuidesTests.NotYetGuided`**;
 a guides cell of (none) is a setting no guide explains yet.
@@ -68,6 +68,7 @@ Fine when the setting governs one thing. Worth a look when its hint promises mor
 | Regard Warmth Cooldown (days) (`RegardDecayDays`) | `BannerlordGameStateBridge.ExecuteChangeRelation` |
 | Report button in the chat (`ShowReportButton`) | `ChatViewModel.ShowReportButton` |
 | Report unsupported actions (`ReportUnsupportedActions`) | `ChatViewModel.RunLlmExchangeAsync` |
+| Request Private speaks aloud (`RequestPrivateSpoken`) | `ChatViewModel.PrivacyVerdict` |
 | Self-Esteem Climb (`SelfEsteemClimb`) | `SelfEsteemService.Record` |
 | Show secret memories (`ShowSecretMemories`) | `ChatViewModel.PanelShow` |
 | Speech Habits (`SpeechHabits`) | `EncounterContextBuilder.ResolveCharacterVoice` |
@@ -148,6 +149,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Relationship Pacing (`RelationshipWarmth`) | `BannerlordGameStateBridge.BuildConsentFacts`, `BannerlordGameStateBridge.ExecuteChangeRelation`, `CompanionAffectionBehavior.EligibilityOf`, `CompanionAffectionBehavior.OnWeeklyTick`, `EncounterContextBuilder.SecretBondFactsFor`, `LetterRegardService.Apply`, `LetterTriggerEvaluator.CollectLoveConfessions`, `LlmServices.BuildChatService`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `LoveConfessionReader.RegisterOf` | Relationships guide | 5 |
 | Reply Language (`ReplyLanguage`) | `ChatViewModel.BuildCouncilPromptInput`, `ChatViewModel.EnsureTranscriptCompressedAsync`, `ChatViewModel.FinalizeConversationMemory`, `ChatViewModel.ReadComposedOpeningSheet`, `ChatViewModel.RunLlmExchangeAsync`, `ChatViewModel.WitnessSummaryJob`, `ChronicleIlluminationService.Run`, `ConversationSummaryService.GenerateAndApplyCaptiveSummaryAsync`, `ConversationSummaryService.GenerateAndApplyConversationSummaryAsync`, `LetterBox.WillTranslate`, `LetterGenerationService.RunDiagnosticAsync`, `LetterGenerationService.TranslateFixedLetterAsync`, `LetterGenerationService.WriteEnvelopeAsync`, `LetterMemoryFinalizer.GenerateAndApplyAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `MemoryCompressionService.CompressAsync` | Conversations guide | 4 |
 | Reply Length (`ReplyLength`) | `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | Conversations guide | 1 |
+| Request Private speaks aloud (`RequestPrivateSpoken`) | `ChatViewModel.PrivacyVerdict` | Conversations guide | 1 |
 | Scene Narration (`SceneNarration`) | `ChatViewModel.AppendModelNarration`, `ChatViewModel.ApplyDramaturgeReading`, `ChatViewModel.ComposedOpeningFactsFor`, `ChatViewModel.NarrateReactionAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | Connection or Chat setup, Conversations guide | 3 |
 | Strategic Assessment (AI) (`EnableStrategicAssessment`) | `StrategicAssessmentService.Populate` | World guide | 0 |
 | Unasked Letters (`UnaskedLetters`) | `LetterBox.IsSilenced`, `LetterTriggerEvaluator.EvaluateDaily`, `StanceConsequenceBehavior.TryWrite` | Letters guide | 2 |

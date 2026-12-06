@@ -41,6 +41,8 @@ namespace CalradiaRemembers.Logic.Setup
                N(3, SetupText.ConvNpcCrossTalkRounds3)),
             // source: hint + CrSettings.cs:750 comment (Gabriel 08/10/2026)
             Switch("AskCompanionsAtStart", "Ask Which Companions Come Along", SetupText.ConvAskCompanionsAtStart),
+            // source: hint + CrSettings.cs comment (whiskeypatt, Discord 25/11/2026)
+            Switch("RequestPrivateSpoken", "Request Private speaks aloud", SetupText.ConvRequestPrivateSpoken),
             // source: hint + CrSettings.cs:717 comment (Goeth, Gabriel 17/11/2026)
             Switch("LongMemory", "Long Memory", SetupText.ConvLongMemory),
             // source: hint (4000 is about 1,000 tokens; the other token figures are that ratio)
@@ -148,6 +150,13 @@ namespace CalradiaRemembers.Logic.Setup
          "Off, the default: a conversation opens with whoever is really there, and you bring in a companion, a lord riding with you " +
          "or a prisoner with the Invite button. On: each conversation first asks which companions join it.\n\n" +
          "Turn it on if you want the old question back, as before 2.7.5, instead of using the Invite button.");
+
+      /// <summary>Request Private speaks aloud.</summary>
+      public static readonly SetupLine ConvRequestPrivateSpoken = L("ConvRequestPrivateSpoken",
+         "The Request Private button clears onlookers so you can speak alone. On by default, it speaks a small gesture to " +
+         "the character, who can agree or refuse: you ask another lord to send their people out, you do not command them.\n\n" +
+         "Turn it off if you would rather the button empty the room at once, with no word and no refusal, even onlookers who " +
+         "are not your own. Your own companions and prisoners always step away at once either way.");
 
       /// <summary>Long Memory.</summary>
       public static readonly SetupLine ConvLongMemory = L("ConvLongMemory",

@@ -425,6 +425,13 @@ namespace CalradiaRemembers.Foundation
       /// <summary>A conversation opens by asking which companions come along (off by default since 2.7.5: the Invite button does it).</summary>
       public static bool AskCompanionsAtStart => CrSettings.Instance?.AskCompanionsAtStart ?? false;
 
+      /// <summary>
+      ///   Request Private speaks a gesture to the character, who may clear onlookers or refuse (on, the default and the
+      ///   behaviour before MCM loads); off clears the room silently, even onlookers who are not the player's own
+      ///   (whiskeypatt, Discord 25/11/2026). Read by <see cref="CalradiaRemembers.Chat.ChatViewModel" />.PrivacyVerdict.
+      /// </summary>
+      public static bool RequestPrivateSpoken => CrSettings.Instance?.RequestPrivateSpoken ?? true;
+
       /// <summary>Characters may offer a written tale (authored quests); on when MCM has not loaded. Off stops new offers only.</summary>
       public static bool AuthoredQuests => CrSettings.Instance?.AuthoredQuests ?? false;
 

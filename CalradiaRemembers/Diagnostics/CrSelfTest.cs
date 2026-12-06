@@ -562,7 +562,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("regard_given_back", Severity.Light, "Lordfadooboo (Nexus, 26/11/2026): a character who lost regard over a false accusation kept every point after admitting the mistake. Runs the REAL change_relation through the bridge on a living lord: a cold turn takes 3, noted in the same RegardTakenLedger the chat keeps; a warm turn of +5 then gives back exactly 3 even at a high resistance tier, and the tier does not move; with nothing owed a warm turn stays on the slow path. Restores the lord's regard and tiers", TestRegardGivenBack),
          new SelfTest("execution_reprieve", Severity.Light, "froggyluv (Nexus, 26/11/2026): a lord sentenced to death after a battle and spared when the order was rescinded later denied it had ever happened. Drives the REAL ExecutionReprieveBehavior with the game's own sentence ids (\"Off with your head!\", then \"Fine then. You are my prisoner now.\") and the execution scene's cancel, on a living lord, and checks each reprieve lands in his memory once and a plain prisoner line does not; then removes the test memories", TestExecutionReprieve),
          new SelfTest("description_replaces", Severity.Light, "CatWithFourEyes (Discord, 26/11/2026): \"can this thing be overriden with text description fully?\" Gabriel: MCM 'Your Description Replaces The Game's'. Writes a test note as the player's appearance, turns the switch on and builds the REAL appearance a character reads (EncounterContextBuilder.ComposeAppearance): the note alone, nothing from the face; switch off: the face first, the note after. Restores the player's own note and the switch", TestDescriptionReplaces),
-         new SelfTest("request_private_to_main", Severity.Light, "whiskeypatt (Discord, 25/11/2026): in a chat with Rhagaea another lord joined; Request Private went to him, his yes emptied the room and Rhagaea answered the next line. Seats a lord as host and another as a witness the player addressed, drives the REAL routing Request Private runs (AddressPrivacyRequestToMain) and checks the request goes back to the host, and that a witness's acceptance clears nothing (PrivateAudiencePolicy.ClearsTheRoom). Changes nothing", TestRequestPrivateGoesToMain),
+         new SelfTest("request_private_to_main", Severity.Light, "whiskeypatt (Discord, 25/11/2026): in a chat with Rhagaea another lord joined; Request Private went to him, his yes emptied the room and Rhagaea answered the next line. Seats a lord as host and another as a witness the player addressed, drives the REAL routing Request Private runs (AddressPrivacyRequestToMain) and checks the request goes back to the host, and that a witness's acceptance clears nothing (PrivateAudiencePolicy.ClearsTheRoom). Also drives the real verdict through the VM with the 'Request Private speaks aloud' setting flipped (on asks the lord, off clears the room at once), to catch an inverted silent-clear wiring. Restores the setting", TestRequestPrivateGoesToMain),
          new SelfTest("privacy_survives_interpreter", Severity.Light, "Lufaine and Maifailun (Nexus, 30/09/2026): a character agreed to speak privately and the room stayed full. In the two-call chat the interpreter's actions replaced the scene model's, which is the one taught request_privacy. Drives the real splice (ActionInterpreterComposer.WithInterpretedTags): the character's acceptance survives an interpreter that recorded none, and a gift the scene model tagged does not. No LLM.", TestPrivacySurvivesInterpreter),
          new SelfTest("no_tasks_from_enemies", Severity.Light, "fkasad (Nexus, 29/09/2026): an enemy lord buying back a prisoner slid into demanding a deed, then into invalid-quest messages. Builds the REAL context for a lord at war with the player: it says so, and the prompt built from it teaches no task to offer and no prisoner bargain. Declares a real war via DeclareWarAction when the player is at war with no one (GABRIEL'S RULE, 13/10/2026), made peace again after; MANUAL only when no living lord's faction exists at all. No LLM, nothing stored.", TestNoTasksFromEnemies),
          new SelfTest("quests_suppressed_in_nsfw", Severity.Light, "Mechanical: build the REAL EncounterContext in NSFW mode -> SuppressQuests is true (an intimate scene never mints a quest from a vow, player report); in Roleplay it stays false (quests remain). Restores the active mode. No LLM.", TestQuestsSuppressedInNsfw),
@@ -23748,6 +23748,31 @@ namespace CalradiaRemembers.Diagnostics
 
          // STAKE: the guest's own yes cannot empty the host's room (the reply side, read by the same rule the chat uses).
          t.Expect("theGuestsYesClearsNothing", PrivateAudiencePolicy.ClearsTheRoom(new PrivacyAnswerFacts {FromMainCharacter = false, Accepted = true}), false);
+
+         // STAKE: whiskeypatt (Discord, 25/11/2026) asked for a Request Private that just removes onlookers. The toggle
+         // "Request Private speaks aloud" off must clear the host's foreign guest at once; on must keep asking. The wiring
+         // is PlayerPrefersSilentClear = !RequestPrivateSpoken, and an inverted boolean is exactly the bug a pure policy
+         // test cannot see, so drive the REAL verdict through the VM with the live setting flipped.
+         var settings = CrSettings.Instance;
+         if (settings != null)
+         {
+            bool wasSpoken = settings.RequestPrivateSpoken;
+            try
+            {
+               settings.RequestPrivateSpoken = true;
+               t.Expect("spokenOnAsksTheNpc", vm.PrivacyVerdict(), PrivateAudienceVerdict.AskTheNpc);
+               settings.RequestPrivateSpoken = false;
+               t.Expect("silentOffClearsAtOnce", vm.PrivacyVerdict(), PrivateAudienceVerdict.ClearAtOnce);
+            }
+            finally
+            {
+               settings.RequestPrivateSpoken = wasSpoken;
+            }
+         }
+         else
+         {
+            t.Note("MCM not loaded; the spoken/silent verdict wiring was not driven.");
+         }
 
          return t.Line();
       }

@@ -125,6 +125,13 @@ namespace CalradiaRemembers.Logic
 
       /// <summary>Every witness is someone accompanying the player.</summary>
       public bool AllWitnessesAreThePlayers { get; init; }
+
+      /// <summary>
+      ///   The player has chosen (MCM, Request Private speaks aloud = off) that the button clears the room silently
+      ///   rather than asking. whiskeypatt (Discord, 25/11/2026) wanted a button that just removes the onlookers; this
+      ///   is that choice, and it clears the room even when the onlookers are not the player's own to command.
+      /// </summary>
+      public bool PlayerPrefersSilentClear { get; init; }
    }
 
    /// <summary>A reply that carried a request_privacy answer, judged on who gave it.</summary>
@@ -143,12 +150,18 @@ namespace CalradiaRemembers.Logic
    /// <summary>Decides a request for privacy. Pure.</summary>
    public static class PrivateAudiencePolicy
    {
-      /// <summary>The player's own people, or the player's prisoner, leave the decision to the player.</summary>
+      /// <summary>
+      ///   The player's own people, or the player's prisoner, leave the decision to the player. So does the silent-clear
+      ///   choice (Request Private speaks aloud = off): the player has said the button empties the room with no word,
+      ///   even onlookers who are not theirs. Otherwise the character is asked, and may refuse.
+      /// </summary>
       public static PrivateAudienceVerdict Decide(PrivateAudienceFacts f)
       {
          if (f == null || !f.Allowed || !f.AnyWitness || f.RequestPending) return PrivateAudienceVerdict.Unavailable;
 
-         return f.NpcIsPlayersPrisoner || f.AllWitnessesAreThePlayers ? PrivateAudienceVerdict.ClearAtOnce : PrivateAudienceVerdict.AskTheNpc;
+         return f.NpcIsPlayersPrisoner || f.AllWitnessesAreThePlayers || f.PlayerPrefersSilentClear
+            ? PrivateAudienceVerdict.ClearAtOnce
+            : PrivateAudienceVerdict.AskTheNpc;
       }
 
       /// <summary>

@@ -2524,19 +2524,26 @@ namespace CalradiaRemembers.Chat
 
          // The player commands the room: their own prisoner has no say over who stays (ApocalyptikGreen,
          // 2026-07-10), and when every witness is the player's own people they simply step away (Gabriel,
-         // 03/10/2026). No LLM round-trip, no chance of a "refusal".
+         // 03/10/2026). With "Request Private speaks aloud" off, the player has chosen that the button clears the
+         // room silently even when the onlookers are not their own (whiskeypatt, 25/11/2026). No LLM round-trip,
+         // no chance of a "refusal".
          if (verdict == PrivateAudienceVerdict.ClearAtOnce)
          {
             bool prisoner = NpcIsPlayerPrisoner();
+            bool mine = AllWitnessesAreMine();
             _witnesses.Clear();
             _currentSpeakerHeroId = null; // no witnesses left, back to the main NPC
             RefreshWitnessUi();
             AppendSystemMessage(prisoner
                ? CrText.T("{=CR_CHAT_OrderOthersOut}You order the others out. You are alone with your prisoner.")
-               : CrText.T("{=CR_CHAT_PeopleStepAway}Your people step away. You are alone with {NAME}.", ("NAME", _npcHero?.Name)), true);
+               : mine
+                  ? CrText.T("{=CR_CHAT_PeopleStepAway}Your people step away. You are alone with {NAME}.", ("NAME", _npcHero?.Name))
+                  : CrText.T("{=CR_CHAT_OthersWithdraw}The others withdraw, and you are alone with {NAME}.", ("NAME", _npcHero?.Name)), true);
             ModLog.Info(prisoner
                ? "[WITNESSES] private audience taken by force (the player's prisoner has no say)."
-               : "[WITNESSES] private audience: every witness was the player's own, cleared at once.");
+               : mine
+                  ? "[WITNESSES] private audience: every witness was the player's own, cleared at once."
+                  : "[WITNESSES] private audience: silent-clear setting, the room was emptied without asking.");
 
             return;
          }
@@ -2570,21 +2577,27 @@ namespace CalradiaRemembers.Chat
       internal const string PrivateAudienceRequestLine = "*I glance at the others, wishing for a moment alone with you.*";
 
       /// <summary>What a request for privacy would do right now (PrivateAudiencePolicy).</summary>
-      private PrivateAudienceVerdict PrivacyVerdict()
+      // Internal, not private, so cr.test (request_private_to_main) can drive the REAL verdict through the VM and catch
+      // an inverted PlayerPrefersSilentClear wiring, which a pure policy test cannot see.
+      internal PrivateAudienceVerdict PrivacyVerdict()
       {
-         bool allMine = false;
-         if (_witnesses.Count > 0)
-         {
-            HashSet<string> company = Witnesses.PlayerCompany.Ids();
-            allMine = PlayerCompanyPolicy.AllAreThePlayers(
-               _witnesses.Select(w => new PresentWitness {HeroId = w.HeroStringId, IsPlayerCompanion = w.IsPlayerCompanion, IsBroughtCaptive = w.IsBroughtCaptive}),
-               company);
-         }
-
          return PrivateAudiencePolicy.Decide(new PrivateAudienceFacts {
             Allowed = AllowsPrivacyRequest, AnyWitness = _witnesses.Count > 0, RequestPending = _privacyRequestPending,
-            NpcIsPlayersPrisoner = NpcIsPlayerPrisoner(), AllWitnessesAreThePlayers = allMine
+            NpcIsPlayersPrisoner = NpcIsPlayerPrisoner(), AllWitnessesAreThePlayers = AllWitnessesAreMine(),
+            PlayerPrefersSilentClear = !ModSettings.RequestPrivateSpoken
          });
+      }
+
+      /// <summary>Every onlooker is someone travelling with the player, so the room is the player's own to clear at once.</summary>
+      private bool AllWitnessesAreMine()
+      {
+         if (_witnesses.Count == 0) return false;
+
+         HashSet<string> company = Witnesses.PlayerCompany.Ids();
+
+         return PlayerCompanyPolicy.AllAreThePlayers(
+            _witnesses.Select(w => new PresentWitness {HeroId = w.HeroStringId, IsPlayerCompanion = w.IsPlayerCompanion, IsBroughtCaptive = w.IsBroughtCaptive}),
+            company);
       }
 
       /// <summary>
@@ -2696,7 +2709,8 @@ namespace CalradiaRemembers.Chat
        + "- Bag (give item) and Give Gold: hand over goods or coin, as a gift or to settle a deal.\n"
        + "- Actions: emit an action by hand (give gold, free a prisoner, appoint a governor, and so on) when you "
        + "want to be explicit, or the character missed what you meant.\n"
-       + "- Request Private: ask the character to clear any onlookers so you can speak alone.\n"
+       + "- Request Private: clear onlookers so you can speak alone. By default you ask the character, who can agree "
+       + "or refuse; turn off Request Private speaks aloud in options to empty the room at once instead.\n"
        + "- The gear: game options. The Model label beside it cycles how replies are written: Enhanced uses two "
        + "models for the best result (a writer plus a separate action reader), Roleplay uses one lighter model, and "
        + "NSFW uses the explicit model. Roleplay and NSFW are a single call with no action reader, so use Actions to "

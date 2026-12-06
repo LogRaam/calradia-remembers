@@ -830,6 +830,14 @@ namespace CalradiaRemembers.Foundation
       [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
       public bool AskCompanionsAtStart { get; set; } = false;
 
+      // whiskeypatt (Discord, 25/11/2026): wanted a Request Private that just removes the onlookers, not one that reads as
+      // grave news. On (default) keeps Gabriel's 03/10/2026 ruling (you ask another lord, who may refuse); off is the
+      // opt-out that clears the room silently, like cr.private.
+      [SettingPropertyBool("{=CR_MCM_RequestPrivateSpoken}Request Private speaks aloud", RequireRestart = false, Order = 7,
+         HintText = "{=CR_MCM_RequestPrivateSpoken_Hint}On (default): the Request Private button speaks a gesture to the character, who may clear onlookers or refuse. Off: it empties the room at once with no word, even onlookers who are not your own.")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
+      public bool RequestPrivateSpoken { get; set; } = true;
+
       // Player report (2026-08-05): in a scene with several NPCs, they kept talking to each other for a long
       // stretch before he could get a word in. This dial caps how many NPC-to-NPC exchanges fire per player
       // turn (was a hard-coded 3). 2 is the new shipped feel; 0 turns cross-talk off completely. See
