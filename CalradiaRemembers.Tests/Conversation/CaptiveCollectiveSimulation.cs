@@ -159,7 +159,8 @@ namespace CalradiaRemembers.Tests.Conversation
             Choices = new[] {
                CaptiveSceneSetup.PublicCircle, CaptiveSceneSetup.Blindfolded, CaptiveSceneSetup.AsleepAmbush, CaptiveSceneSetup.BoundToTable,
                CaptiveSceneSetup.DarkCell, CaptiveSceneSetup.GamblingStake, CaptiveSceneSetup.ChiefsLesson, CaptiveSceneSetup.ColdOpen,
-               CaptiveSceneSetup.MarkingRitual, CaptiveSceneSetup.Suspended, CaptiveSceneSetup.ForcedOnCompanion
+               CaptiveSceneSetup.MarkingRitual, CaptiveSceneSetup.Suspended, CaptiveSceneSetup.ForcedOnCompanion,
+               CaptiveSceneSetup.BreedingCeremony, CaptiveSceneSetup.RansomThatTurns, CaptiveSceneSetup.MockTribunal
             },
             LastSetup = CaptiveSceneSetup.None
          }, new Random(909).Next);
