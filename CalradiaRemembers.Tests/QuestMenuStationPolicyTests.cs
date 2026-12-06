@@ -75,6 +75,28 @@ namespace CalradiaRemembers.Tests
             QuestMenuStationPolicy.Shape(station, LordsMenu()).Should().NotContain(e => e.TypeToken == "attack_lord" || e.TypeToken == "plead_case");
       }
 
+      // THE RULING (Gabriel, 06/12/2026, a notable brings the ask himself): a merchant whose town lacks a good has that
+      // trouble to raise; it is the very entry her menu offers first.
+      [Test]
+      public void GIVEN_her_town_lacks_a_good_WHEN_a_merchants_pressing_need_is_read_THEN_it_is_that_need()
+      {
+         var need = new QuestMenuEntry {TypeToken = "provide_goods", IsLocalNeed = true, Topic = "Pravend's want of salt", Cue = "c"};
+         var menu = new List<QuestMenuEntry> {E("deliver_letter"), need, E("provide_goods")};
+
+         QuestMenuStationPolicy.PressingLocalNeed("merchant", menu).Should().BeSameAs(need);
+      }
+
+      // STAKE: a notable with nothing of his own ground to ask (only a letter, or the generic supply) does not seek the
+      // player out; and a lord never asks through this door.
+      [Test]
+      public void GIVEN_no_trouble_of_their_ground_or_a_lord_WHEN_the_pressing_need_is_read_THEN_there_is_none()
+      {
+         QuestMenuStationPolicy.PressingLocalNeed("headman", new List<QuestMenuEntry> {E("deliver_letter"), E("provide_goods")}).Should().BeNull();
+         var bandits = new QuestMenuEntry {TypeToken = "bandit_clear", Topic = "bandits around Pravend", Cue = "c"};
+         QuestMenuStationPolicy.PressingLocalNeed("lord", new List<QuestMenuEntry> {bandits}).Should().BeNull();
+         QuestMenuStationPolicy.PressingLocalNeed("headman", new List<QuestMenuEntry> {bandits}).Should().BeSameAs(bandits);
+      }
+
       // STAKE: the commoner's own words for the supply ask: no horses for a host they do not lead.
       [Test]
       public void GIVEN_the_commoners_supply_ask_WHEN_read_THEN_it_asks_no_horses_for_a_host()

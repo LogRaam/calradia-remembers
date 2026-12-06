@@ -221,6 +221,18 @@ namespace CalradiaRemembers.Interception
             bool holdsAppreciation = InterceptionBehavior.HoldsSignificantAppreciation(h, today, out string appreciationCause);
             bool hasNemesisBounty = InterceptionBehavior.HasNemesisBountyToOffer(h, out string nemesisDetail);
 
+            // A notable's trouble of their own ground, read from the same scan their quest menu is built from (06/12/2026).
+            Logic.Quests.QuestMenuEntry trouble = Quests.ViableQuestScanner.PressingLocalNeed(h);
+            bool raisesTrouble = FiefAudiencePolicy.RaisesLocalNeed(new LocalNeedAudienceFacts {
+               HasPressingNeed = trouble != null,
+               MayGiveTasks = Services.LlmServices.ActiveModelMode != Logic.Providers.ManualModelMode.Nsfw
+                              && !(h.MapFaction != null && Hero.MainHero?.MapFaction != null && FactionManager.IsAtWarAgainstFaction(h.MapFaction, Hero.MainHero.MapFaction)),
+               CarriesTaskFromThem = trouble != null && CarriesTaskFrom(h),
+               TroubleAskedRecently = trouble != null
+                                      && FiefAudiencePolicy.IsOnCooldown(_lastOfferedDay.TryGetValue(FiefAudiencePolicy.TroubleKey(trouble.Topic), out int asked) ? asked : FiefAudiencePolicy.NeverOffered,
+                                                                         today, ModSettings.LordsApproaching)
+            });
+
             var facts = new InterceptionFacts {
                OnCooldown = FiefAudiencePolicy.IsOnCooldown(lastOffered, today, ModSettings.LordsApproaching),
                AnotherPursuerActive = false, // already refused above (InterceptionBehavior.HasActivePursuer)
@@ -233,7 +245,8 @@ namespace CalradiaRemembers.Interception
                HasNemesisBountyToOffer = hasNemesisBounty,
                HoldsWarDutyReckoning = h == summoner,
                // An aim another mod registered for him (CrAims), open to audiences (Gabriel, 28/10/2026).
-               HoldsAimToRaise = Aims.AimsBehavior.Instance?.AimToRaise(h, Logic.Aims.AimChannels.Audience) != null
+               HoldsAimToRaise = Aims.AimsBehavior.Instance?.AimToRaise(h, Logic.Aims.AimChannels.Audience) != null,
+               HoldsLocalNeed = raisesTrouble
             };
 
             InterceptionTrigger trigger = FiefAudiencePolicy.ChooseFiefValid(facts);
@@ -250,6 +263,8 @@ namespace CalradiaRemembers.Interception
                InterceptionTrigger.WarDutySummons => "the war you have sat out",
                // The want is his to put; the invitation names only that it is his own matter.
                InterceptionTrigger.StandingAim => "a matter of their own",
+               // The trouble itself, named: the invitation says what it is about, the opener asks the deed for it.
+               InterceptionTrigger.LocalNeed => trouble?.Topic,
                _ => null
             };
 
@@ -259,6 +274,11 @@ namespace CalradiaRemembers.Interception
          return FiefAudiencePolicy.SelectCandidate(candidates);
       }
 
+      /// <summary>The player still carries an open task this person gave.</summary>
+      private static bool CarriesTaskFrom(Hero h)
+         => CalradiaRemembers.Behaviors.NpcMemoryCampaignBehavior.Instance?.Store?.Get(h.StringId)?.ActiveQuests?
+               .Any(q => q.Status == NpcMemoryService.Core.Models.QuestStatus.Active) == true;
+
       private void RequestAudience(Hero npc, InterceptionTrigger trigger, string detail = null)
       {
          // The cooldown starts the moment the popup is raised, whether or not the player answers it -- the same
@@ -266,6 +286,8 @@ namespace CalradiaRemembers.Interception
          // follows, so declining costs nothing BEYOND what the offer itself already started.
          _lastOfferedDay[npc.StringId] = Today;
          if (trigger == InterceptionTrigger.HeardOfDeed) InterceptionBehavior.NoteGossipOffered(npc, Today);
+         // One trouble, one asking: the other notables of the place do not queue up to raise it again (06/12/2026).
+         if (trigger == InterceptionTrigger.LocalNeed && !string.IsNullOrWhiteSpace(detail)) _lastOfferedDay[FiefAudiencePolicy.TroubleKey(detail)] = Today;
          _pendingHeroId = npc.StringId;
          _pendingTrigger = trigger;
          _pendingDetail = detail;

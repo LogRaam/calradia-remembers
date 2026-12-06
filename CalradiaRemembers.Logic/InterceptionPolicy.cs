@@ -78,7 +78,16 @@ namespace CalradiaRemembers.Logic
         ///   28/10/2026: "fait 2 et 1"). He seeks the player to put it to them. The least urgent reason of all.
         ///   Appended at the end of the enum (frozen ordinals).
         /// </summary>
-        StandingAim
+        StandingAim,
+
+        /// <summary>
+        ///   A notable has a trouble of their own ground the player could truly take on (their town lacks a good at its
+        ///   market, bandits roam near it, a lair infests its hills: the first entry of their grounded quest menu), and asks
+        ///   for a word when the player walks in (CatWithFourEyes, Discord 04/12/2026: notables with "local interests";
+        ///   Gabriel 06/12/2026: a notable brings the ask himself). Fief audience only: a notable has no party to ride with.
+        ///   Appended at the end of the enum (frozen ordinals).
+        /// </summary>
+        LocalNeed
     }
 
     /// <summary>The facts a single candidate lord's interception decision rests on — engine-gathered, pure to reason over.</summary>
@@ -137,6 +146,12 @@ namespace CalradiaRemembers.Logic
         ///   it now (AimRaisePolicy: not spent, not too soon, not toward an enemy, not in captivity).
         /// </summary>
         public bool HoldsAimToRaise { get; set; }
+
+        /// <summary>
+        ///   A notable whose grounded quest menu opens on a need of their own ground (QuestMenuStationPolicy.PressingLocalNeed),
+        ///   read from the same scan that builds the menu, so he never asks for a task the menu cannot give.
+        /// </summary>
+        public bool HoldsLocalNeed { get; set; }
 
         /// <summary>
         ///   This lord's realm is at open war with the player's (personal dislike alone is not war). A lord at war has no
@@ -340,7 +355,7 @@ namespace CalradiaRemembers.Logic
         ///   most important person of the realm). He calls the vassal to his hall, and the summons letter does the rest.
         /// </summary>
         public static bool IsRoadValid(InterceptionTrigger trigger)
-            => trigger != InterceptionTrigger.WarDutySummons;
+            => trigger != InterceptionTrigger.WarDutySummons && trigger != InterceptionTrigger.LocalNeed; // a notable has no party to ride with
 
         /// <summary>
         ///   The reason this lord would intercept the player now, or <see cref="InterceptionTrigger.None"/>.
@@ -387,6 +402,10 @@ namespace CalradiaRemembers.Logic
             // A matter of his own is the least urgent: anything the world has pressed on him comes first.
             if (f.HoldsAimToRaise)
                 return InterceptionTrigger.StandingAim;
+
+            // A notable's trouble of his own ground: asked of whoever walks in and could take it on.
+            if (f.HoldsLocalNeed)
+                return InterceptionTrigger.LocalNeed;
 
             return InterceptionTrigger.None;
         }

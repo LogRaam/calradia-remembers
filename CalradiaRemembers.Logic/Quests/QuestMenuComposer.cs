@@ -39,6 +39,12 @@ namespace CalradiaRemembers.Logic.Quests
         /// </summary>
         public bool IsLocalNeed { get; init; }
 
+        /// <summary>
+        ///   The trouble in a few plain words, for the invitation a notable raises when he asks for a word about it ("the
+        ///   bandits preying on travellers around Pravend"); null for deeds no notable raises unprompted.
+        /// </summary>
+        public string Topic { get; init; }
+
         /// <summary>A short in-fiction cue for why this task exists (e.g. "a lair infests the hills nearby").</summary>
         private readonly string _cue;
 

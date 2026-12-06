@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 736 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1940 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1941 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 312 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -17,7 +17,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 | Lines | Layer | File |
 |---|---|---|
-| 31500+ | Mod | `Diagnostics/CrSelfTest.cs` |
+| 32000+ | Mod | `Diagnostics/CrSelfTest.cs` |
 | 10500+ | Sdk | `Prompts/PromptBuilder.cs` |
 | 6500+ | Mod | `GameState/BannerlordGameStateBridge.cs` |
 | 5000+ | Mod | `Mapping/EncounterContextBuilder.cs` |
@@ -1123,7 +1123,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 ## Logic (pure, `CalradiaRemembers.Logic`)
 
-### CalradiaRemembers.Logic (546)
+### CalradiaRemembers.Logic (547)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1371,6 +1371,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `LlmCompatibilityMode` | public enum | How the host wants chat-completion sampling parameters shaped for the target model. |
 | `LlmParameterPolicy` | public static class | Resolves the chat-completion parameter wire shape for a target model. |
 | `LlmWireParameters` | public struct | The wire shape the request must use for its sampling parameters. |
+| `LocalNeedAudienceFacts` | public class | What decides whether a notable asks for a word about a trouble of their own ground. |
 | `LocationStandingFacts` | public class | Where the speaker is and what ties them to the place. |
 | `LocationStandingPolicy` | public static class | Words the speaker's standing in the place they are in: owner, governor, resident or guest. |
 | `LongTermHistoryPolicy` | public static class | Pure rules of the world's long-term memory (Gabriel, 17/10/2026; design 7.7a): which aged-out events are kept, who knows a kept one, and what goes first when the tier is full. |

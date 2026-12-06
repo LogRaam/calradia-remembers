@@ -242,6 +242,9 @@ namespace CalradiaRemembers.Interception
                       "asked them for a private word where you already stood. Open by putting it to them, in your own " +
                       "voice and your own manner, as set out under WHAT YOU WANT below; add nothing to it.";
 
+            if (trigger == InterceptionTrigger.LocalNeed)
+               return LocalNeedOpener(detail);
+
             return ComposeRecentMatterOpener(npc, RecentMatterApproach.FiefAudience);
          }
 
@@ -275,6 +278,10 @@ namespace CalradiaRemembers.Interception
             return "It is YOU who sought this meeting: you have a matter of your own to put to the player, and you rode " +
                    "out to find them. Open by putting it to them, in your own voice and your own manner, as set out " +
                    "under WHAT YOU WANT below; add nothing to it.";
+
+         // Never sent on the road (InterceptionPolicy.IsRoadValid); worded the same should it ever arrive here, never as news.
+         if (trigger == InterceptionTrigger.LocalNeed)
+            return LocalNeedOpener(detail);
 
          return ComposeRecentMatterOpener(npc, RecentMatterApproach.RoadPursuit);
       }
@@ -327,6 +334,7 @@ namespace CalradiaRemembers.Interception
             InterceptionTrigger.StandingAim =>
                "You rode out to find the player on a matter of your own, but the chase came to nothing, and now " +
                "they have come to YOU. If WHAT YOU WANT below leaves it to you, you may put it to them now.",
+            InterceptionTrigger.LocalNeed => LocalNeedOpener(detail),
             InterceptionTrigger.NemesisBounty =>
                "You rode out to find the player and warn them of a nemesis plaguing your region, but the chase " +
                "came to nothing — and now they have come to YOU. Name him now and where he operates, urgent " +
@@ -335,6 +343,16 @@ namespace CalradiaRemembers.Interception
             _ => ComposeRecentMatterOpener(npc, RecentMatterApproach.RememberedIntent)
          };
       }
+
+      /// <summary>
+      ///   A notable who asked for a word about a trouble of their own ground (Gabriel, 06/12/2026: a notable brings the ask
+      ///   himself): open on it and ask the deed, from the tasks the game checked for them, never another.
+      /// </summary>
+      internal static string LocalNeedOpener(string detail)
+         => "It is YOU who sought this meeting: a trouble of your own ground weighs on you, and when the player walked in you " +
+            $"asked them for a word.{DetailClause(detail)} Open by putting that trouble plainly, in your own voice and your own " +
+            "trade's worries, and ask them to deal with it: the task for it is the first one in your list of the tasks you may " +
+            "give; offer that one, with its [QUEST] block, and no other. If they decline, let it go.";
 
       /// <summary>Whether the reckoning that sent this ruler after the player still stands (something is still owed him).</summary>
       internal static bool WarDutyStillStands(Hero ruler) => GameState.WarLevyDesk.Owed(ruler) > 0;

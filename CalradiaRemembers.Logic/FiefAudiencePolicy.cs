@@ -43,6 +43,25 @@ namespace CalradiaRemembers.Logic
         public string Detail { get; }
     }
 
+    /// <summary>What decides whether a notable asks for a word about a trouble of their own ground.</summary>
+    public sealed class LocalNeedAudienceFacts
+    {
+        /// <summary>Their grounded quest menu opens on a trouble of their own ground (QuestMenuStationPolicy.PressingLocalNeed).</summary>
+        public bool HasPressingNeed { get; init; }
+
+        /// <summary>
+        ///   A task may be given in this talk at all: not in an intimate (NSFW) mode, not between two at war, the same gate the
+        ///   prompt keeps before it teaches any task (PromptBuilder.MayOfferTasks).
+        /// </summary>
+        public bool MayGiveTasks { get; init; }
+
+        /// <summary>The player already carries a task they gave, still open.</summary>
+        public bool CarriesTaskFromThem { get; init; }
+
+        /// <summary>Another notable (or they) already asked the player about this same trouble inside the cooldown window.</summary>
+        public bool TroubleAskedRecently { get; init; }
+    }
+
     /// <summary>Who a person standing in the settlement is, for whether they may ask for an audience at all.</summary>
     public sealed class FiefAudienceSeekerFacts
     {
@@ -103,7 +122,23 @@ namespace CalradiaRemembers.Logic
                || trigger == InterceptionTrigger.AppreciationOwed
                || trigger == InterceptionTrigger.NemesisBounty
                || trigger == InterceptionTrigger.WarDutySummons
-               || trigger == InterceptionTrigger.StandingAim;
+               || trigger == InterceptionTrigger.StandingAim
+               || trigger == InterceptionTrigger.LocalNeed;
+
+        /// <summary>
+        ///   Whether a notable asks for a word about the trouble of their own ground (Gabriel, 06/12/2026: a notable brings
+        ///   the ask himself). Not while the player still carries a task they gave (they would be asking twice), and not
+        ///   when the same trouble was put to the player lately (the bandits around a town are every notable's there: one
+        ///   asks, the others do not queue up to ask again on the next visits).
+        /// </summary>
+        public static bool RaisesLocalNeed(LocalNeedAudienceFacts f)
+            => f != null && f.HasPressingNeed && f.MayGiveTasks && !f.CarriesTaskFromThem && !f.TroubleAskedRecently;
+
+        /// <summary>
+        ///   The key a trouble's last asking is kept under, beside the per-person days: one trouble, one key, whoever asked.
+        ///   The prefix cannot collide with a hero id.
+        /// </summary>
+        public static string TroubleKey(string topic) => "trouble:" + (topic ?? "").Trim();
 
         /// <summary>The trigger <see cref="InterceptionPolicy.Choose" /> would pick for these facts, narrowed to the fief-valid subset, or None.</summary>
         public static InterceptionTrigger ChooseFiefValid(InterceptionFacts facts)

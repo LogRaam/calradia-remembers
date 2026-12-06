@@ -61,6 +61,27 @@ namespace CalradiaRemembers.Quests
          return menu;
       }
 
+      /// <summary>
+      ///   The trouble of their own ground a commoner would raise unprompted (the first line of their shaped menu), or null:
+      ///   the fief audience reads it from the same scan the menu is built from, so the notable never asks for a task the
+      ///   menu cannot give (Gabriel, 06/12/2026: a notable brings the ask himself).
+      /// </summary>
+      internal static QuestMenuEntry PressingLocalNeed(Hero giver)
+      {
+         if (giver == null) return null;
+
+         string station = Mapping.SocialStationReader.StationOf(giver);
+         if (!QuestMenuStationPolicy.IsCommoner(station)) return null;
+
+         try { return QuestMenuStationPolicy.PressingLocalNeed(station, ScanEntries(giver)); }
+         catch (Exception ex)
+         {
+            ModLog.Error($"[QUEST-MENU] local-need scan failed for {giver.Name}: {ex.GetType().Name}: {ex.Message}");
+
+            return null;
+         }
+      }
+
       #region private
 
       /// <summary>Every task this giver could offer now, before the menu's cap (the self-tests read it).</summary>
@@ -81,7 +102,8 @@ namespace CalradiaRemembers.Quests
             {
                Vec2 a = anchor.GetPosition2D, h = lair.GetPosition2D;
                string bearing = CardinalDirectionPolicy.Describe(new MapPoint(a.x, a.y).StepTo(new MapPoint(h.x, h.y)));
-               entries.Add(new QuestMenuEntry {TypeToken = "bandit_hideout", TargetField = "target_settlement", TargetName = anchor.Name?.ToString(), Cue = $"a bandit lair infests the country {bearing} of {anchor.Name}"});
+               entries.Add(new QuestMenuEntry {TypeToken = "bandit_hideout", TargetField = "target_settlement", TargetName = anchor.Name?.ToString(), Cue = $"a bandit lair infests the country {bearing} of {anchor.Name}",
+                                                Topic = $"the bandit lair in the country {bearing} of {anchor.Name}"});
             }
 
             // 2. Open-field bandit clearing near the same anchor: offered ONLY when a bandit party actually roams
@@ -89,7 +111,8 @@ namespace CalradiaRemembers.Quests
             // completable by construction (player report: a village sent me after bandits that were not there,
             // then turned hostile when I reported none). No roaming bandits nearby means no such task to give.
             if (BanditClearOfferPolicy.ShouldOffer(CountBanditPartiesNear(anchor)))
-               entries.Add(new QuestMenuEntry {TypeToken = "bandit_clear", TargetField = "target_settlement", TargetName = anchor.Name?.ToString(), Cue = $"bandits prey on travellers around {anchor.Name}"});
+               entries.Add(new QuestMenuEntry {TypeToken = "bandit_clear", TargetField = "target_settlement", TargetName = anchor.Name?.ToString(), Cue = $"bandits prey on travellers around {anchor.Name}",
+                                                Topic = $"the bandits preying on travellers around {anchor.Name}"});
          }
 
          // 3. Wartime deeds: only when the giver's realm truly wars, targets pulled from the live enemy.
@@ -124,7 +147,8 @@ namespace CalradiaRemembers.Quests
          // so the menu's cap keeps it.
          (Settlement Place, MarketReading Good)? need = Mapping.TownNeeds.MostLackingFor(giver);
          if (need != null)
-            entries.Add(new QuestMenuEntry {TypeToken = "provide_goods", TargetField = null, TargetName = null, IsLocalNeed = true, Cue = $"{need.Value.Place.Name} lacks {need.Value.Good.Name}, dear at its market: have the player bring it for the town (category: {need.Value.Good.Name}, set required_count)"});
+            entries.Add(new QuestMenuEntry {TypeToken = "provide_goods", TargetField = null, TargetName = null, IsLocalNeed = true, Cue = $"{need.Value.Place.Name} lacks {need.Value.Good.Name}, dear at its market: have the player bring it for the town (category: {need.Value.Good.Name}, set required_count)",
+                                             Topic = $"the want of {need.Value.Good.Name} at the market of {need.Value.Place.Name}"});
 
          // A commoner asks for grain or livestock for their house and trade, never horses for a host (CatWithFourEyes, 06/12/2026).
          entries.Add(new QuestMenuEntry {TypeToken = "provide_goods", TargetField = null, TargetName = null,

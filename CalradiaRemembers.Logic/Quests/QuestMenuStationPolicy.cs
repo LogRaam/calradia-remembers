@@ -33,6 +33,22 @@ namespace CalradiaRemembers.Logic.Quests
          => station is "merchant" or "artisan" or "headman" or "ruralnotable" or "preacher" or Social.SocialStationPolicy.GangLeader;
 
       /// <summary>
+      ///   The trouble a commoner would raise unprompted: the first entry of their shaped menu when it is a deed of their own
+      ///   ground (their place's need, the bandits near it, the lair in its hills) and names it (<see cref="QuestMenuEntry.Topic" />);
+      ///   null for anyone else, or when their menu opens on nothing of the kind (Gabriel, 06/12/2026: a notable brings the ask
+      ///   himself). Read from the shaped menu itself, so he never asks for a task the menu cannot give.
+      /// </summary>
+      public static QuestMenuEntry PressingLocalNeed(string station, IReadOnlyList<QuestMenuEntry> entries)
+      {
+         if (!IsCommoner(station)) return null;
+
+         QuestMenuEntry first = Shape(station, entries).FirstOrDefault();
+         bool ofTheirGround = first != null && (first.IsLocalNeed || first.TypeToken == "bandit_clear" || first.TypeToken == "bandit_hideout");
+
+         return ofTheirGround && !string.IsNullOrWhiteSpace(first.Topic) ? first : null;
+      }
+
+      /// <summary>
       ///   The menu as <paramref name="station" /> would offer it. A commoner keeps only the deeds of their own ground, the need
       ///   of their own place first and a generic supply ask only when there is no such need; anyone else keeps the menu as
       ///   scanned.
