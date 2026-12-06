@@ -6,21 +6,45 @@ lacks simply shows in English: nothing breaks while you catch up. Keep every id 
 {NAME} in a line (the mod fills it in). How to make a translation: README.txt in this folder.
 This file is rewritten at each release and always describes the step from the previous version.
 
-Added: 292. Changed: 1. Removed: 0.
+Added: 301. Changed: 8. Removed: 0.
 
 ==============================================================================
 std_CalradiaRemembers_mcm.xml
 ==============================================================================
 
--- Added (2): paste inside <strings> in your copy of this file, then translate the text.
+-- Added (9): paste inside <strings> in your copy of this file, then translate the text.
 <string id="CR_MCM_EnableTemptation" text="Enable Temptation" />
 <string id="CR_MCM_EnableTemptation_Hint" text="Off (default): nobody pursues you. On: while you are married, a character who genuinely desires you may set out to win you, as a consort or a hidden lover, by her own temperament. You can refuse her. Needs Adult Content on." />
+<string id="CR_MCM_RequestPrivateSpoken" text="Request Private speaks aloud" />
+<string id="CR_MCM_RequestPrivateSpoken_Hint" text="On (default): the Request Private button speaks a gesture to the character, who may clear onlookers or refuse. Off: it empties the room at once with no word, even onlookers who are not your own." />
+<string id="CR_MCM_SpeechHabits" text="Speech Habits" />
+<string id="CR_MCM_SpeechHabits_Hint" text="Each character has one habit of speech (understatement, short sentences, old sayings...). Rare (default): once or twice a conversation. Normal: now and then. Off: no habit at all." />
+<string id="CR_MCM_SpeechHabits_Off" text="Off" />
+<string id="CR_MCM_SpeechHabits_Rare" text="Rare" />
+<string id="CR_MCM_SpeechHabits_Normal" text="Normal" />
+
+-- Changed (1): same id, new English. Your translation describes the old English: read it again.
+<string id="CR_MCM_InterceptionPacing_Hint" text="How often someone seeks you out: a lord riding out on the road, or, as you enter a town, a lord or a notable with a local trouble. Never switches it off. Occasionally is the default. With The World's Initiative on, it sets their share of turns." />
+    was: How often a lord rides out to have a word with you on the road. Never switches it off entirely. Occasionally is the shipped feel. With The World's Initiative on, it sets how much of its turns lords get.
 
 ==============================================================================
 std_CalradiaRemembers_setup.xml
 ==============================================================================
 
--- Changed (1): same id, new English. Your translation describes the old English: read it again.
+-- Added (1): paste inside <strings> in your copy of this file, then translate the text.
+<string id="CR_WIZ_ConvRequestPrivateSpoken" text="The Request Private button clears onlookers so you can speak alone. On by default, it speaks a small gesture to the character, who can agree or refuse: you ask another lord to send their people out, you do not command them.&#xA;&#xA;Turn it off if you would rather the button empty the room at once, with no word and no refusal, even onlookers who are not your own. Your own companions and prisoners always step away at once either way." />
+
+-- Changed (6): same id, new English. Your translation describes the old English: read it again.
+<string id="CR_WIZ_WorldInterceptionPacing" text="How often someone seeks you out for a word: a lord who rides out to you on the road, or, as you walk into a town, a lord there or a notable with a trouble of their own ground (bandits near the town, a lair in its hills, a good its market lacks). It sets two things together: the chance that someone asks (each day on the road, each time you enter a town), and how long the same person waits before wanting another word. Never switches it off entirely.&#xA;&#xA;Change it if you are stopped too often, or would like people to start conversations more. Occasionally is the default. With The World's Initiative on, it also sets how many of its turns go to them." />
+    was: How often a lord rides out to talk with you on the road. It sets two things together: the daily chance that a lord sets out, and how long the same lord waits before wanting another word. Never switches it off entirely.&#xA;&#xA;Change it if you are stopped too often, or would like lords to start conversations more. Occasionally is the default. With The World's Initiative on, it also sets how many of its turns go to lords.
+<string id="CR_WIZ_WorldInterceptionPacingNever" text="No one seeks you out: no lord rides out to you, no one asks for a word as you enter a town." />
+    was: No lord rides out to you; the road is yours.
+<string id="CR_WIZ_WorldInterceptionPacingRarely" text="10% a day or a visit, the same person waits 60 days." />
+    was: 10% a day, the same lord waits 60 days.
+<string id="CR_WIZ_WorldInterceptionPacingOccasionally" text="25% a day or a visit, the same person waits 30 days (default)." />
+    was: 25% a day, the same lord waits 30 days (default).
+<string id="CR_WIZ_WorldInterceptionPacingOften" text="50% a day or a visit, the same person waits 15 days." />
+    was: 50% a day, the same lord waits 15 days.
 <string id="CR_WIZ_ModeDramaturge" text="Dramaturge (experimental): the scene as a play, with a director.&#xA;&#xA;What you get: a character who feels before speaking, a scene that holds together, and a story that can move by itself, always from what is true in the game.&#xA;&#xA;How it works: everything Enhanced does, plus, with every reply:&#xA;- an inner life: a cheap reader follows what the character feels and wants, what they hide and how close they are to acting on it, and the next reply is written from that;&#xA;- a keeper: before you see a reply, it checks it for a lie, a repeat, a contradiction or an invention, and has it rewritten once if it finds one;&#xA;- a dramaturge: it may bring a true event from the world into the scene, or end the scene once it has run its course;&#xA;- in a group, every character taking part may take the floor on their own, answering you or each other: after each line a quick judge reads who wants to speak, and the one you address goes first without speaking alone. In the other modes they answer in a fixed order.&#xA;&#xA;The price: two or three more cheap calls per reply, and slightly slower replies. It is new: what you notice helps it improve.&#xA;&#xA;Next: the Dramaturge model, then the scene options that serve this mode, then how hard the model thinks." />
     was: Dramaturge (experimental): the scene as a play, with a director.&#xA;&#xA;What you get: a character who feels before speaking, a scene that holds together, and a story that can move by itself, always from what is true in the game.&#xA;&#xA;How it works: everything Enhanced does, plus, with every reply:&#xA;- an inner life: a cheap reader follows what the character feels and wants, what they hide and how close they are to acting on it, and the next reply is written from that;&#xA;- a keeper: before you see a reply, it checks it for a lie, a repeat, a contradiction or an invention, and has it rewritten once if it finds one;&#xA;- a dramaturge: it may bring a true event from the world into the scene, or end the scene once it has run its course; in a group, a judge decides who speaks next.&#xA;&#xA;The price: two or three more cheap calls per reply, and slightly slower replies. It is new: what you notice helps it improve.&#xA;&#xA;Next: the Dramaturge model, then the scene options that serve this mode, then how hard the model thinks.
 
@@ -28,9 +52,10 @@ std_CalradiaRemembers_setup.xml
 std_CalradiaRemembers_text.xml
 ==============================================================================
 
--- Added (290): paste inside <strings> in your copy of this file, then translate the text.
+-- Added (291): paste inside <strings> in your copy of this file, then translate the text.
 <string id="CR_APIKEY_CustomKeyRefused" text="The server answered but refused the API key. Use a key made on that server's own site: an OpenRouter key does not work on DeepSeek, and the reverse. Check it was copied whole, with no space." />
 <string id="CR_APIKEY_OtherServiceId" text="'{ID}' reads like an OpenRouter id (company/model-name). This server may not serve it: use a model id from your server's own list." />
+<string id="CR_CHAT_OthersWithdraw" text="The others withdraw, and you are alone with {NAME}." />
 <string id="CR_COUNCIL_CastOut" text="{ACTOR} is cast out of your clan." />
 <string id="CR_COUNCIL_DecisionDeclareWar" text="The council's decision to declare war" />
 <string id="CR_COUNCIL_DecisionFailed" text="{LABEL} could not be carried out: {REASON}" />
@@ -319,3 +344,7 @@ std_CalradiaRemembers_text.xml
 <string id="CR_QUEST_RepeatStillOpen" text="still open" />
 <string id="CR_QUEST_SettlementPromised" text="No task was recorded: {SETTLEMENT} is already promised elsewhere." />
 <string id="CR_QUEST_Thanks" text="{GIVER} thanks you for {DEED}." />
+
+-- Changed (1): same id, new English. Your translation describes the old English: read it again.
+<string id="CR_CHAT_HelpText" text="Type anything you like and the character answers in their own voice. The whole conversation stays on screen, not just their last line.&#10;&#10;Buttons:&#10;- The portrait: left-click to open a panel about this character (their look and what you know of them); right-click to open their full encyclopedia page, without leaving the chat.&#10;- Memories: everything this character remembers of you, dated, oldest first.&#10;- The review panel (the left arrow by the text box): read your whole message back before you send it.&#10;- Quill (styles): choose the narrative voice the AI writes in.&#10;- Bag (give item) and Give Gold: hand over goods or coin, as a gift or to settle a deal.&#10;- Actions: emit an action by hand (give gold, free a prisoner, appoint a governor, and so on) when you want to be explicit, or the character missed what you meant.&#10;- Request Private: clear onlookers so you can speak alone. By default you ask the character, who can agree or refuse; turn off Request Private speaks aloud in options to empty the room at once instead.&#10;- The gear: game options. The Model label beside it cycles how replies are written: Enhanced uses two models for the best result (a writer plus a separate action reader), Roleplay uses one lighter model, and NSFW uses the explicit model. Roleplay and NSFW are a single call with no action reader, so use Actions to emit an action by hand in those modes.&#10;- Leave / End: close the conversation.&#10;&#10;In a captive or paced scene: Continue advances the moment, Try something lets you act in your own words, and Please continue nudges a stalled scene forward.&#10;&#10;What you say has real weight: relations shift, coin changes hands, and promises can become quests. The character remembers all of it next time you meet." />
+    was: Type anything you like and the character answers in their own voice. The whole conversation stays on screen, not just their last line.&#10;&#10;Buttons:&#10;- The portrait: left-click to open a panel about this character (their look and what you know of them); right-click to open their full encyclopedia page, without leaving the chat.&#10;- Memories: everything this character remembers of you, dated, oldest first.&#10;- The review panel (the left arrow by the text box): read your whole message back before you send it.&#10;- Quill (styles): choose the narrative voice the AI writes in.&#10;- Bag (give item) and Give Gold: hand over goods or coin, as a gift or to settle a deal.&#10;- Actions: emit an action by hand (give gold, free a prisoner, appoint a governor, and so on) when you want to be explicit, or the character missed what you meant.&#10;- Request Private: ask the character to clear any onlookers so you can speak alone.&#10;- The gear: game options. The Model label beside it cycles how replies are written: Enhanced uses two models for the best result (a writer plus a separate action reader), Roleplay uses one lighter model, and NSFW uses the explicit model. Roleplay and NSFW are a single call with no action reader, so use Actions to emit an action by hand in those modes.&#10;- Leave / End: close the conversation.&#10;&#10;In a captive or paced scene: Continue advances the moment, Try something lets you act in your own words, and Please continue nudges a stalled scene forward.&#10;&#10;What you say has real weight: relations shift, coin changes hands, and promises can become quests. The character remembers all of it next time you meet.

@@ -2,7 +2,7 @@
 
 All notable changes to the mod, newest first. Dates are calendar dates.
 
-## Next version: 2.9.2 (2.9.1 is live and frozen since 2026-12-04)
+## v2.9.2.. 2026-12-06
 
 - **Request Private can clear the room silently (new MCM toggle)** (whiskeypatt, Discord 25/11/2026: wanted a button that just removes the onlookers, not one the character reads as grave news). New setting Request Private speaks aloud, on by default: the button speaks a gesture to the character, who may clear onlookers or refuse (you ask another lord, you do not command their people, Gabriel's 03/10/2026 ruling). Turn it off and the button empties the room at once with no word and no refusal, even onlookers who are not your own, like cr.private. Your own companions and prisoners always step away at once either way. Guided in the Conversations setup. cr.test request_private_to_main.
 

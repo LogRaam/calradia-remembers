@@ -1,0 +1,38 @@
+Version 2.9.2
+
+Notables with their own troubles, news that follows who is listening, and a run of fixes from your reports.
+
+New
+
+- Notables come to you with the troubles of their own ground. When you walk into a town, a merchant, artisan, headman, gang leader or preacher whose town truly lacks a good at its market, or who has bandits roaming near it or a lair in its hills, may ask you for a word, and the invitation says what it is about. Accept and they ask you to deal with it. They do not ask again while you carry a task they gave you, and once one notable has asked about a trouble, the others of the town do not all line up to ask about the same one. It follows the Lords Approaching You setting. (Thank you, CatWithFourEyes.)
+- News follows who is listening. A merchant hears first what touches their own town and trade, a headman his village, a gang leader the gallows and the scandals, a lord his own house and his realm's fighting, a ruler the fate of realms. Rulers hear the furthest, and only rulers, lords and your own house open a conversation on the great news of the realm. (Thank you, CatWithFourEyes.)
+- Request Private can now clear the room silently: turn off Request Private speaks aloud (Conversations) and the button empties the room at once, with no word and no refusal. On by default, the character still decides as before. (Thank you, whiskeypatt.)
+- Speech Habits (Character): Rare by default, Normal as before, or Off. The habits no longer hand characters a catchphrase to repeat (counting things off, promising to be brief, racing thoughts and the like are gone). (Thank you, Thoragoros1.)
+- Temptation (Hardcore adult content, Relationships > Enable Temptation, off by default): while you are married, a character who truly desires you may set out to win you, as a consort beside your spouse or a hidden lover, depending on her culture and nature. She may write to you or ask for an audience, and a plain, final refusal ends it for a season.
+- Translators: ModuleData/Languages/TRANSLATION_DELTA.txt lists only the lines added, reworded or removed since the last version. (Thank you, AdaletNamluda55.)
+
+Fixed
+
+- Quitting to the main menu with a conversation open no longer leaves the header stuck on screen or crashes the next conversation after loading a save. (Thank you, lpsalce.)
+- A family name that is part of your hero's name is no longer doubled ("Drake Ashborne Ashborne"). (Thank you, whiskeypatt.)
+- A character's words no longer vanish behind a long narration: the speech written after the narration is shown. (Thank you, whiskeypatt.)
+- The task offer window and every task notice are now translated, along with about 300 more texts that were still in English: the council's settlement lines, journal lines, errands, letters, the joint army. (Thank you, AdaletNamluda55.)
+- The Custom endpoint test now says when the server refused your API key, instead of pointing you at the URL, and warns when a model id looks like an OpenRouter one sent to another service.
+
+Changed
+
+- Notables now ask only for what their own ground needs: what their town lacks at market, the bandits near it, the lair in its hills, or a letter. No more hunting enemy lords, pleading before the crown or bringing horses for a host from a merchant. A lord's tasks are unchanged. (Thank you, CatWithFourEyes.)
+- A task done for a notable now pays as the game's own notable quests do: on top of their gold and regard, your relation with them rises and so does their power in town. Abandoning it or letting it lapse costs the same the other way; a bandit lair that hid from you costs nothing. (Thank you, CatWithFourEyes.)
+- Characters speak with the worldliness of their age: the young greener and surer of themselves, elders measured and wise. (Thank you, whiskeypatt.)
+- Novel style: you are always "you" in the narration, and a companion reacting in someone else's conversation does so in plain prose, without asterisks. (Thank you, lpsalce.)
+- Adult content (Hardcore): in a captive scene you are "you", not "the prisoner", and the scenes read tighter, with fewer beats shared by several captors at once. (Thank you, lpsalce.)
+- The setup guides explain what Dramaturge mode does in a group, and Lords Approaching You now says that notables ask too.
+
+Developer tools
+
+- New cr.test all checks: notable_local_need, notable_task_standing, quest_menu_by_station, news_by_station, chat_game_end. Updated: character_voice, request_private_to_main, temptation, quest_consent, every_verb_taught.
+
+Notes
+
+- Everything in this version has been checked by tests and by cr.test all in game, but the new behaviours have not yet been tried in a long game: the notables' asks and rewards, the news by station, Temptation's letters and refusal, the quit-to-menu fix. If something feels off, please tell us on Discord.
+- Saves from 2.9.1 and older load as they are, and your MCM choices are kept.
