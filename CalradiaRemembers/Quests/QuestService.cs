@@ -318,6 +318,10 @@ namespace CalradiaRemembers.Quests
                if (leniency.SpendPromiseTrust)
                   Stance.StanceService.OnPromiseBroken(profile); // a lapsed deadline is a broken word too
 
+               // A notable's task let lapse costs relation and power as the game's own quests do (06/12/2026); a no-fault
+               // lapse (a lair that hid) is no broken word and costs nothing here.
+               GameState.NotableQuestStanding.Apply(giverHero, false, leniency.SpendPromiseTrust);
+
                if (leniency.RecordBrokenWordMemory)
                   AddEvent(profile, gameDay, NotableEventType.Conflict,
                      $"The player let the deadline lapse on the task to {Describe(quest)}, a disappointment.");
@@ -565,6 +569,8 @@ namespace CalradiaRemembers.Quests
 
          if (leniency.SpendPromiseTrust)
             Stance.StanceService.OnPromiseBroken(giver); // a broken word spends trust
+
+         GameState.NotableQuestStanding.Apply(giverHero, false, leniency.SpendPromiseTrust); // as the game's own quests (06/12/2026)
 
          store.Set(giver);
 

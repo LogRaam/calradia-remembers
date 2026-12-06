@@ -775,6 +775,10 @@ namespace CalradiaRemembers.GameState
       {
          if (npcHero == null || Hero.MainHero == null || profile == null) return null;
 
+         // A notable's task also moves the vanilla relation and the giver's power, as the game's own quests do (Gabriel,
+         // 06/12/2026: "comme les quetes"). Every completing caller comes through here.
+         NotableQuestStanding.Apply(npcHero, true, false);
+
          var parts = new List<string>();
          var shownParts = new List<string>();
 
@@ -1307,6 +1311,7 @@ namespace CalradiaRemembers.GameState
          }
 
          quest.Status = QuestStatus.Completed;
+         NotableQuestStanding.Apply(npcHero, true, false); // a notable's task, done: as the game's own quests (06/12/2026)
          profile.Events.Add(new NotableEvent(day, NotableEventType.Collaboration,
             $"The player gave {amountGiven} denars toward the support I asked of them."));
          QuestJournalBridge.CloseAsCompleted(quest, npcHero);

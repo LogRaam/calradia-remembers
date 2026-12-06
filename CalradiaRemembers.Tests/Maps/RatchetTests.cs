@@ -102,8 +102,12 @@ namespace CalradiaRemembers.Tests.Maps
       ///   Regard thresholds still written as a BARE NUMBER on 21/09/2026: 74 of the 91 the decision table lists, the
       ///   other 17 already pointing at a named rung on <c>Regard</c> or <c>VanillaRelation</c>. A bare number is the
       ///   duplication itself: the same rung declared again under a local name, free to drift from every other copy.
+      ///   Raised to 76 on 06/12/2026, by hand: NotableTaskStandingPolicy.RelationChangeOnSuccess (5) and
+      ///   RelationChangeOnFailure (-5) are not rungs but the game's own notable-quest relation CHANGES (vanilla
+      ///   RelationshipChangeWithQuestGiver), which no rung on VanillaRelation can name; the constant detector counts
+      ///   deltas by name as it already does for some twenty "...RelationHit" changes.
       /// </summary>
-      private const int BareNumberThresholdsOn21September = 74;
+      private const int BareNumberThresholdsOn21September = 76;
 
       /// <summary>
       ///   Pairs of namespaces that use each other DIRECTLY on 19/10/2026, the day the dependency map started listing them

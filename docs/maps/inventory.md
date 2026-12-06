@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 735 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1937 types in 63 namespaces, 14 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 736 types in 67 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1940 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 312 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -485,7 +485,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `PortraitData` | public struct | The flat portrait binding a widget renders from: image id, texture provider name, extra args. |
 | `PortraitTextureGuard` | public static class | The single gate for every character portrait the mod shows (chat lines, the courier letter). |
 
-### CalradiaRemembers.GameState (46)
+### CalradiaRemembers.GameState (47)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -517,6 +517,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ItemPreview` | public class | The roster item a give_item or sell_item would take, as the player's confirmation names it. |
 | `JsonCampaignState` | public static class | Shared byte[] JSON persistence for campaign behaviors, mirroring the pattern already proven in Storage.BannerlordNpcMemoryStore. |
 | `LordRecruitmentFactsBuilder` | public static class | Reads the live game state into a pure LordRecruitmentFacts for LordRecruitment. |
+| `NotableQuestStanding` | internal static class | Applies what a task changes in the vanilla standing of the notable who gave it. |
 | `OutcomeFragmentText` | internal static class | The clauses an outcome adds, worded in the player's language (the chat copy; the recorded English stays as it is). |
 | `PendingMatch` | public class | A match some lord has sent the player to broker, as the one with the say over the lady reads it. |
 | `PregnancyBirthBehavior` | public class | Tracks the mothers CR has made pregnant and, at birth, places their offspring in the MOTHER's clan. |
@@ -2900,7 +2901,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SceneContentKind` | public enum | The kind of scene that is opening. |
 | `ServiceRole` | public enum | A model ROLE the player can route to its own provider. |
 
-### CalradiaRemembers.Logic.Quests (32)
+### CalradiaRemembers.Logic.Quests (35)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2908,6 +2909,9 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ClanTaskRewardPolicy` | public static class | The coin a task pays, given who gives it. |
 | `HeldQuest` | public class | A task the game already holds for the player, as the repeat check and the council read it. |
 | `MirrorReconcileDecision` | public enum | What to do with one quest-journal mirror at session launch. |
+| `NotableTaskFacts` | public class | How a task ended, as the vanilla standing of its giver weighs it. |
+| `NotableTaskStanding` | public class | What a task changes in the vanilla standing of a notable who gave it. |
+| `NotableTaskStandingPolicy` | public static class | The vanilla standing a notable's task moves, as the game's own notable quests move it. |
 | `PeaceAttackFacts` | public class | What decides whether carrying out a task means attacking a realm the player is at peace with. |
 | `PeaceAttackPolicy` | public static class | Decides whether a task means attacking a realm the player is at peace with. |
 | `QuestFailureLeniency` | public class | How a failed or abandoned quest is charged: whether it grudges, remembers a broken word, spends trust, and by how much regard. |

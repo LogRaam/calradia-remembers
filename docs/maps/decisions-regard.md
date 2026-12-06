@@ -105,7 +105,7 @@ narrow is rarely a decision anybody made.
 
 ## What this table does not show yet, and why
 
-13 rules can be swept here. Against that, the code declares **99 regard-named thresholds**
+13 rules can be swept here. Against that, the code declares **101 regard-named thresholds**
 (constants whose name carries regard, relation or reputation). The difference is the gap: those thresholds are
 compared INLINE, at the place that wants the answer, so there is no function to call and nothing to sweep.
 
@@ -180,6 +180,8 @@ cannot. Each one moved into a rule adds a column here.
 - `NonAggressionPactPolicy.BreachRelationHit = -20`
 - `NotableRecruitmentPolicy.RegardFloor = Regard.DeepBondTier`
 - `NotableRecruitmentPolicy.StartingRelationBonus = 20`
+- `NotableTaskStandingPolicy.RelationChangeOnFailure = -5`
+- `NotableTaskStandingPolicy.RelationChangeOnSuccess = 5`
 - `OpenPartnerLoverBehavior.TrystRelationBump = 2`
 - `OpenPartnerLoverBehavior.TrystRelationCap = 30`
 - `PeaceMediationPolicy.RegardFloor = 30`

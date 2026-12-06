@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-866 rules read 627 facts.
+867 rules read 627 facts.
 
 ## Facts read by more than one rule
 
@@ -53,9 +53,9 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `Clan.Tier` (16) | `AuthoredPlayerFacts`, `CaptorAudienceFacts`, `CaptorAudiencePolicy.HardcoreShare`, `CaptorAudiencePolicy.Select`, `ExtortionPolicy.Yields`, `ExtortionResistanceFacts`, `JointAttackFacts`, `JointAttackPolicy.CanRaise`, `JointAttackPolicy.Describe`, `JointAttackPolicy.Leader`, `JointAttackPolicy.Refusal`, `JointAttackSide`, `MatchFacts`, `StandingAim`, `SummonsFacts`, `WarLevyFacts` |
 | `Hero.Name` (16) | `BattleMemoryText.AllySummary`, `BattleRecordNames`, `BattleSideFacts`, `BountyConfirmationFacts`, `ChildrenListText.Part`, `Edict`, `ExtortionLeverFacts`, `ExtortionResistanceFacts`, `KillAttemptResult`, `OutlawPolicy.BountyPrice`, `PrisonerTradePolicy.NotHisToSellNote`, `QuestMenuEntry`, `SkirmishFacts`, `SkirmishFoe`, `SkirmishLine`, `SkirmishMemoryText.CountIn` |
 | `Hero.IsChild` (15) | `ActorFacts`, `CompanionMatchFacts`, `DuelChallengeContext`, `DuelChallengePolicy.Evaluate`, `EarnRegardPolicy.MayBeNamed`, `EarnRegardTargetFacts`, `HiddenAffairCandidate`, `HostageCandidateFacts`, `HostageEligibilityPolicy.IsEligible`, `NotableRecruitmentFacts`, `NpcActionGate.Check`, `PleadCasePolicy.MayBePleadedTo`, `PrisonerExchangePolicy.IsExchangeable`, `RescueGratitudePolicy.CanFeelTheDebt`, `TournamentAudiencePolicy.Who` |
+| `Hero.IsNotable` (14) | `AudienceStationFacts`, `AudienceWhoFacts`, `GiverFacts`, `LocationStandingFacts`, `ManualActionAvailability.Describe`, `ManualActionAvailability.GetAvailable`, `ManualActionAvailability.MenuRows`, `ManualActionFacts`, `NotableRecruitmentFacts`, `NotableTaskFacts`, `PlayerFameFacts`, `PlayerFamePolicy.Line`, `PlayerFamePolicy.NameIsNews`, `PlayerFamePolicy.Read` |
 | `MobileParty.IsCurrentlyAtSea` (14) | `AuthoredMapTriggerPolicy.WhyNot`, `ChaseFacts`, `CourierGateFacts`, `DuelStagingSupport.CanStage`, `DuelVenuePolicy.Choose`, `InterceptionPolicy.CanMeetOnLand`, `InterceptionPolicy.ShouldWriteMissedMeetingLetter`, `LandfallFacts`, `LetterDeliveryPolicy.ShouldHoldDeliveryAtSea`, `MapTriggerFacts`, `PresenceDescriber.Describe`, `RoadAudienceFacts`, `StagingHostFacts`, `StagingHostPolicy.AnEnvoyCanReachThePlayer` |
 | `Settlement.IsTown` (14) | `CommonerChatContext`, `CourierHirePlacePolicy.OfferedInTheMenu`, `DayMoodFactsPolicy.From`, `DayMoodReadings`, `EdictDecreeFacts`, `FiefRewardFacts`, `ScoutPlaceFacts`, `ScoutPlacePolicy.MayAsk`, `ScoutPlacePolicy.Report`, `ScoutPlaceSighting`, `ScoutTownFacts`, `ScoutTownPolicy.MayAsk`, `SharedPastPairFacts`, `TownNeedsPolicy.MostLacking` |
-| `Hero.IsNotable` (13) | `AudienceStationFacts`, `AudienceWhoFacts`, `GiverFacts`, `LocationStandingFacts`, `ManualActionAvailability.Describe`, `ManualActionAvailability.GetAvailable`, `ManualActionAvailability.MenuRows`, `ManualActionFacts`, `NotableRecruitmentFacts`, `PlayerFameFacts`, `PlayerFamePolicy.Line`, `PlayerFamePolicy.NameIsNews`, `PlayerFamePolicy.Read` |
 | `Hero.PartyBelongedToAsPrisoner` (13) | `CaptiveKeepingFacts`, `CaptorAudiencePolicy.HardcoreShare`, `CaptorAudiencePolicy.Select`, `CaptureNorm.Line`, `ForcesInSight.SpeakerSeesWhatThePlayerSees`, `GiftEquipFacts`, `GiftEquipPolicy.WearsOnBattleSet`, `PlayerStandingFacts`, `PlayerStandingPolicy.Resolve`, `PrisonerRecruitmentPolicy.Evaluate`, `PrisonerTradePolicy.NotHisToSellNote`, `RansomEnvoyFacts`, `RansomEnvoyPolicy.MaySend` |
 | `PartyBelongedToAsPrisoner.LeaderHero` (13) | `DuelChallengeContext`, `DuelChallengePolicy.Evaluate`, `ExecutionFacts`, `HarmFacts`, `ManualActionAvailability.Describe`, `ManualActionAvailability.GetAvailable`, `ManualActionAvailability.MenuRows`, `ManualActionFacts`, `PlayerStandingFacts`, `PlayerStandingPolicy.Resolve`, `PrivacyAnswerFacts`, `PrivateAudienceFacts`, `RegardProposal` |
 | `Clan.Renown` (12) | `BastardPrestigePolicy.PrestigeScore`, `BastardPrestigePolicy.Resolve`, `FirstImpressionDescriber.Describe`, `FirstImpressionInputs`, `FirstImpressionPolicy.Resolve`, `InterceptionFacts`, `InterceptionPolicy.Choose`, `InterceptionPolicy.IsRoadValid`, `PlayerFameFacts`, `PlayerFamePolicy.Line`, `PlayerFamePolicy.NameIsNews`, `PlayerFamePolicy.Read` |
@@ -919,6 +919,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `NewsItemFacts`: `Event.Magnitude`, `Event.PlaceId`, `Id.StartsWith`
 - `NotHisToSellFacts`: `Hero.Clan`
 - `NotableRecruitmentFacts`: `Hero.Clan`, `Hero.CurrentSettlement`, `Hero.IsAlive`, `Hero.IsChild`, `Hero.IsLord`, `Hero.IsNotable`, `Hero.IsPlayerCompanion`, `Hero.IsPrisoner`, `Hero.PartyBelongedTo`, `Hero.Power`
+- `NotableTaskFacts`: `Hero.IsNotable`
 - `NotableTradeFacts`: `Hero.Children`, `Hero.Clan`, `Hero.CurrentSettlement`, `Hero.Father`, `Hero.HomeSettlement`, `Hero.MapFaction`, `Hero.Mother`, `Hero.Spouse`, `PairBondReader.Points`
 - `NovelStyleFacts`: `ModSettings.NovelStyle`
 - `NpcActionGate.Check`: `Hero.Age`, `Hero.IsAlive`, `Hero.IsChild`, `Hero.IsPrisoner`

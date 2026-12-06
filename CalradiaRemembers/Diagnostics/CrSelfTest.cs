@@ -435,6 +435,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("past_bonds", Severity.Light, "Lufaine (Discord, 18/11/2026): past romances and rivalries in character_overrides.json, loaded at once without bloating the backstory. Two lords with no authored entry get a runtime override (the file untouched): a rivalry from A to B comes to A's mind through the REAL EncounterContextBuilder.ResolvePastBonds only when the message names B or B is a witness, B remembers it too, and a bond with the player counts from the campaign overlay only.", TestPastBonds),
          new SelfTest("duel_wager_paid", Severity.Light, "Aporo (Discord, 18/11/2026): he bet 30,000 on a duel and the game held no wager at all. With a living lord holding 200 denars or more, the REAL DuelOutcomeApplier.PayWager moves 100 denars from the lord to the player for a won fight, back for a lost one, and nothing for an honour-only fight. Purses end as they began.", TestDuelWagerPaid),
          new SelfTest("forge_wish_is_his_own", Severity.Light, "Schmidt (Discord, 16/11/2026): 'I can't see a Nord lord having much use for Khuzait short bows, or Monchug using a 2 handed axe in battle.' On up to 30 living lords, reads the REAL ViableQuestScanner.ForgeAsker (culture, battle weapons, weapon skills) and ForgePreferencePolicy: every lord gets one to three kinds the craft_weapon task can verify, and a lord who carries a weapon the smithy makes gets one he carries first. Reads only.", TestForgeWishIsHisOwn),
+         new SelfTest("notable_task_standing", Severity.Light, "Gabriel (06/12/2026): a task done for a notable pays 'comme les quetes', as the game's own notable quests. Drives the real road (GameState.NotableQuestStanding.Apply, called by every task completion and every broken word) on a free notable: a success raises the player's vanilla relation with them by 5 and their power by 10, a broken word lowers both by 5 and 10, a no-fault lapse moves nothing, and a lord's task moves nothing. SKIP without a free notable. Puts relation and power back as they were.", TestNotableTaskStanding),
          new SelfTest("quest_menu_by_station", Severity.Light, "CatWithFourEyes (Discord, 04/12/2026): notables should have local interests, 'disperse a band or clear a hideout in their sight range, or bring them some products, not represented on market'; Gabriel 06/12/2026 ruled the lords' deeds off a commoner's menu ('les enlever'). Builds the REAL grounded quest menu (ViableQuestScanner.BuildMenu) for a merchant standing in a town: it holds no war, captive, court, garrison, recruit, match or forge deed and asks no horses; when her town truly lacks a good, that need is the first line. SKIP without a merchant in a town. Reads only.", TestQuestMenuByStation),
          new SelfTest("news_by_station", Severity.Light, "CatWithFourEyes (Discord, 04/12/2026): 'it was strange to constantly having portuguese merchants, asking about Somebody beat Nobody in battle near Stockholm', and rulers should hear more and care nothing for a bandit skirmish. With the REAL WorldEventStore and the real realm-news read (BuildRealmNews): on a merchant in her town, a great battle of other lords and hunger in her own town are recorded, the battle first; she hears of her town before the battle. A ruler is read as a ruler for the news (KnowledgeBearer.IsRuler); a skirmish of his own realm that he would have heard of does not reach his news. SKIP without a merchant in a town. The test events are removed.", TestNewsByStation),
          new SelfTest("news_stops_at_cell_door", Severity.Light, "Schmidt (Discord, 16/11/2026): 'even if they were locked up the same day, they have no idea what happened outside'; and three channels were never cut, so a captive could hear today's events. On a lord held prisoner since an earlier day, with the REAL WorldEventStore: two great events of his own realm are recorded, one on the day he was taken and one today; he knows the first and not the second, and his last day of news is his capture day. SKIP when no lord has been held since an earlier day. The two events are removed.", TestNewsStopsAtCellDoor),
@@ -6204,6 +6205,53 @@ namespace CalradiaRemembers.Diagnostics
          t.Expect("lordLost", lordBefore - lord.Gold, 100);
          t.Expect("lostFightPaysTheLord", DuelOutcomeApplier.PayWager(Logic.Duels.DuelStakeAward.ToNpc, lord, 100) != null, true);
          t.Expect("pursesRestored", (lord.Gold, Hero.MainHero.Gold), (lordBefore, playerBefore));
+
+         return t.Line();
+      }
+
+      private static string TestNotableTaskStanding(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("notable_task_standing");
+         // The free notable whose relation with the player is nearest neutral, so a rise and a fall both have room.
+         Hero notable = Hero.AllAliveHeroes.Where(h => h.IsNotable && !h.IsPrisoner && h != Hero.MainHero)
+                            .OrderBy(h => System.Math.Abs(h.GetRelationWithPlayer())).FirstOrDefault();
+         if (t.Skip(notable == null || Hero.MainHero == null, "no free notable")) return t.Line();
+
+         int relation0 = (int) notable.GetRelationWithPlayer();
+         float power0 = notable.Power;
+         t.Note($"{notable.Name}: relation {relation0}, power {power0:0.#}");
+         try
+         {
+            GameState.NotableQuestStanding.Apply(notable, true, false);
+            // STAKE: the ruling: a task done for a notable moves relation and power as the game's own quests do. The engine
+            // scales a relation GAIN by the player's charm (DiplomacyModel.GetRelationIncreaseFactor), so it is checked as a rise.
+            t.Expect("successRaisesRelation", (int) notable.GetRelationWithPlayer() > relation0, true);
+            t.Expect("successRaisesPower", (int) System.Math.Round(notable.Power - power0), Logic.Quests.NotableTaskStandingPolicy.PowerChangeOnSuccess);
+
+            int relation1 = (int) notable.GetRelationWithPlayer();
+            float power1 = notable.Power;
+            GameState.NotableQuestStanding.Apply(notable, false, false);
+            // STAKE: a lair that hid is no broken word: nothing moves.
+            t.Expect("noFaultLapseMovesNothing", (int) notable.GetRelationWithPlayer() == relation1 && notable.Power == power1, true);
+
+            GameState.NotableQuestStanding.Apply(notable, false, true);
+            t.Expect("brokenWordLowersRelation", (int) notable.GetRelationWithPlayer() - relation1, Logic.Quests.NotableTaskStandingPolicy.RelationChangeOnFailure);
+            t.Expect("brokenWordLowersPower", (int) System.Math.Round(notable.Power - power1), Logic.Quests.NotableTaskStandingPolicy.PowerChangeOnFailure);
+
+            Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => h.IsLord && !h.IsNotable && h != Hero.MainHero);
+            if (lord != null)
+            {
+               int lordRelation = (int) lord.GetRelationWithPlayer();
+               float lordPower = lord.Power;
+               GameState.NotableQuestStanding.Apply(lord, true, false);
+               t.Expect("aLordsTaskMovesNothingHere", (int) lord.GetRelationWithPlayer() == lordRelation && lord.Power == lordPower, true);
+            }
+         }
+         finally
+         {
+            notable.SetPersonalRelation(Hero.MainHero, relation0);
+            notable.AddPower(power0 - notable.Power);
+         }
 
          return t.Line();
       }
