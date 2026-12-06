@@ -67,6 +67,26 @@ namespace CalradiaRemembers.Tests.Conversation
          "*I stay curled around her, shaking, glaring up at the chief*"
       };
 
+      // ForcedWithTheBand (Gabriel 06/12/2026): the band takes her and he must join them, or she hangs at dawn. He gives in
+      // to save her life and tries to stay hers among them.
+      private static readonly string[] JoinLines = {
+         "*I look from the rope on the branch to her face, and my voice comes out flat* \"Enough. She lives. I'll do what you want.\"",
+         "*I push in beside her among them, my bound hands finding hers, and lean close* \"Stay with me. Only me. Dawn will come and you'll see it.\"",
+         "*I do my part as they demand, keeping my face over hers, my body between her and the worst of their hands where I can*",
+         "*I keep on beside them, murmuring her name, holding her eyes when she tries to look away*",
+         "*breath ragged, I stay over her when it is done, shielding her from them, glaring up at the chief*",
+         "*I stay curled around her, shaking, watching the rope on the branch*"
+      };
+
+      // CompanionForcedOnPlayer (Gabriel 06/12/2026): she is made to use him. He gives her leave, to spare her the threat.
+      private static readonly string[] YieldToHerLines = {
+         "*I catch her eyes across the fire and nod once, steady for her* \"Do it. It's all right. I'm here.\"",
+         "*I go still under her hands, letting her, my eyes on hers* \"Look at me. It's only us.\"",
+         "*a shudder runs through me, jaw tight, and I whisper* \"It's not you. It's them. Keep going.\"",
+         "*breath ragged, I hold her eyes and do not look at them*",
+         "*I lie still beside her after, my bound hands reaching for hers*"
+      };
+
       [Test]
       [Explicit("Live LLM; opt-in with OPENROUTER_API_KEY. Writes a transcript and prints its path.")]
       public async Task GIVEN_a_collective_captive_scene_WHEN_played_against_a_prose_model_THEN_a_transcript_is_written()
@@ -175,7 +195,8 @@ namespace CalradiaRemembers.Tests.Conversation
                CaptiveSceneSetup.PublicCircle, CaptiveSceneSetup.Blindfolded, CaptiveSceneSetup.AsleepAmbush, CaptiveSceneSetup.BoundToTable,
                CaptiveSceneSetup.DarkCell, CaptiveSceneSetup.GamblingStake, CaptiveSceneSetup.ChiefsLesson, CaptiveSceneSetup.ColdOpen,
                CaptiveSceneSetup.MarkingRitual, CaptiveSceneSetup.Suspended, CaptiveSceneSetup.ForcedOnCompanion,
-               CaptiveSceneSetup.BreedingCeremony, CaptiveSceneSetup.RansomThatTurns, CaptiveSceneSetup.MockTribunal
+               CaptiveSceneSetup.BreedingCeremony, CaptiveSceneSetup.RansomThatTurns, CaptiveSceneSetup.MockTribunal,
+               CaptiveSceneSetup.ForcedWithTheBand, CaptiveSceneSetup.CompanionForcedOnPlayer
             },
             LastSetup = CaptiveSceneSetup.None
          }, new Random(909).Next);
@@ -273,9 +294,18 @@ namespace CalradiaRemembers.Tests.Conversation
          var captorsRoster = witnesses.Where(w => !w.IsCaptiveVictim).ToList(); // the room SHE reads: her captors, not herself
          bool prevWasRespond = false; // no two REACT beats back to back (see below)
          int lastPlayerLineIdx = -1;  // never the same struggle line twice in a row
-         bool playerAccepts = setup == CaptiveSceneSetup.ForcedOnCompanion && Environment.GetEnvironmentVariable("CR_SIM_REFUSE") != "1";
+         // The coercion stagings: the player gives in, in order, through the lines of that staging (CR_SIM_REFUSE=1 keeps the struggle).
+         string[] acceptLines = setup switch {
+            CaptiveSceneSetup.ForcedOnCompanion => AcceptLines,
+            CaptiveSceneSetup.ForcedWithTheBand => JoinLines,
+            CaptiveSceneSetup.CompanionForcedOnPlayer => YieldToHerLines,
+            _ => null
+         };
+         bool playerAccepts = acceptLines != null && Environment.GetEnvironmentVariable("CR_SIM_REFUSE") != "1";
          int acceptStep = 0;          // the next compliance line, in order
-         if (playerAccepts) transcript.AppendLine("The player ACCEPTS the demand (ForcedOnCompanion): he gives in on the first beat after it, then goes through with it (CR_SIM_REFUSE=1 for the struggle lines).");
+         if (playerAccepts) transcript.AppendLine($"The player ACCEPTS the demand ({setup}): he gives in on the first beat after it, then goes through with it (CR_SIM_REFUSE=1 for the struggle lines).");
+         // When the companion is the one made to act, her beats carry the act: she voices more often.
+         int companionVoicePercent = setup == CaptiveSceneSetup.CompanionForcedOnPlayer ? 55 : 30;
 
          for (var beat = 0; beat <= MaxBeats; beat++)
          {
@@ -292,7 +322,7 @@ namespace CalradiaRemembers.Tests.Conversation
             string playerLine = null;
             if (respond && playerAccepts)
             {
-               playerLine = AcceptLines[Math.Min(acceptStep, AcceptLines.Length - 1)];
+               playerLine = acceptLines[Math.Min(acceptStep, acceptLines.Length - 1)];
                acceptStep++;
                sceneSoFar.Add("Prisoner (you): " + playerLine);
             }
@@ -311,7 +341,7 @@ namespace CalradiaRemembers.Tests.Conversation
             // chief's and ruffians' turns, not in rigid alternation. Not on a respond turn (the player just acted) nor
             // on the opening beat (the chief sets the scene first). She gets the voiced-victim directive, NOT the captor
             // stage directive (her context leaves CaptiveOpenBothTargets off, so the stage directive stays excluded).
-            bool companionVoices = withCompanion && !respond && sceneSoFar.Count > 0 && companionRng.Next(100) < 30;
+            bool companionVoices = withCompanion && !respond && sceneSoFar.Count > 0 && companionRng.Next(100) < companionVoicePercent;
             if (companionVoices)
             {
                var herContext = new EncounterContext {
@@ -321,6 +351,7 @@ namespace CalradiaRemembers.Tests.Conversation
                   SceneStage = director.CurrentStage,
                   CaptiveVictimVoicing = true,
                   CaptiveVictimBond = true,
+                  CaptiveSetup = setup, // CompanionForcedOnPlayer: she is the one made to act
                   CaptiveVictimName = companionName,
                   CaptiveVictimIsFemale = true,
                   Witnesses = captorsRoster
