@@ -529,6 +529,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("scout_town_quest", Severity.Light, "fkasad (Nexus, 01/10/2026): 'Make contact with local gang leader, negotiate with him for intel.' Finds an enemy town with a gang leader for some lord at war, issues the task through the real QuestFactory, expects it bound to that town, and builds the report its gang leader would give from the town's true state: naming him and the town. Records nothing.", TestScoutTownQuest),
          new SelfTest("local_context", Severity.Light, "A local model's declared context window (fkasad, 13/10/2026: LM Studio cut CR's oversized request in its middle and the rules for a give were lost). On a real character with a CR memory, sends a long conversation through the real prompt builder to a capturing client (no model is called) with an 8,192-token window, and expects what would go out to fit, to still teach GAME ACTIONS, to keep the recap and the new line, to open the raw lines on a player's turn and to carry the compact reply budget; with no window, expects the whole conversation to go as built. Tells the player nothing and keeps nothing.", TestLocalContext),
          new SelfTest("audience_who", Severity.Light, "Who is asking for a word (Lordfadooboo, 13/10/2026: \"who is that?\" and a way to open their encyclopedia page from the invitation). Expects the popup button and its patch in place; writes the Who line for a real lord and expects their name in it; raises a real test invitation and expects it to carry that lord and show the button on the map; then starts the encyclopedia detour without opening the page, expects the invitation hidden, lets the wait run out and expects the same invitation back. Closes it at the end. Checks InformationManager.IsAnyInquiryActive FIRST (GABRIEL'S RULE, 13/10/2026) so a real pre-existing popup is never queued behind or dismissed; MANUAL only then, never for an unexplained race.", TestAudienceWho),
+         new SelfTest("briefing_never_mind_waits", Severity.Light, "Windmolen (Nexus, 06/12/2026, Ask Which Companions Come Along on): Never Mind on 'Speak With Your Own People' reopened the meeting inside the picker's own callback, so 'Bring Companions?' opened while the briefing picker was still on screen and the engine's popup queue swapped the two in a loop. Drives the REAL CompanionBriefingCoordinator.ReturnToTheMeeting with the meeting opener and the frame queue swapped for recorders: asserts nothing opens during the callback, that exactly one opening waits for the next frame, and that running it opens the meeting for the right hero. Restores both seams in a finally; opens no window.", TestBriefingNeverMindWaits),
          new SelfTest("close_leaves_meeting", Severity.Light, "Wallace1067 (Nexus, 17/10/2026, on 2.7.12): CR never told the game a meeting was over, so its meeting menu started a battle with the party met after every chat on the road; recalling a companion while meeting his errand party left an empty battle with no way out. Drives MapEncounterClosePolicy.LeavesTheMeeting: a friendly party met leaves, a party gone leaves, an enemy at war stays on the encounter menu, a settlement visit and a briefing are not ended. Notes the live encounter facts if one is open. Changes no game state.", TestCloseLeavesMeeting),
          new SelfTest("close_settled_battle", Severity.Light, "Wallace1067 (Nexus, 13/10/2026): a friendly lord with no battle anywhere still left him on the vanilla encounter menu after every chat, because a MapEvent merely attached (already finalized, or already with a winner) read as a battle under way. Drives MapEncounterClosePolicy.IsLive on a live sighting, a finalized one and one with a winner, and MayFinish with BattleUnderWay computed from each, expecting a live fight kept and a settled one finished. Notes the real MapEvent on the player's own party if one is attached. Changes no game state.", TestCloseSettledBattle),
          new SelfTest("battle_memory_wording", Severity.Light, "tashmetu (Nexus, 13/10/2026, via cr.prompt_dump): a witness line read 'I saw you cut down 168 of them yourself at at the siege of Thorios Castle', doubling the preposition and addressing the player as 'you'. Builds the same siege place WorldEventFeeders builds and drives the REAL BattleFeatReporter the way it now wires it (the engagement noun phrase, not the already-shaped place clause), expecting exactly one 'at', no 'you', and the player named. Mutates nothing.", TestBattleMemoryWording),
@@ -23317,6 +23318,42 @@ namespace CalradiaRemembers.Diagnostics
       ///   so this walks the joins: what the picker decides, what the close writes, who can read it, and what
       ///   the return asks for.
       /// </summary>
+      private static string TestBriefingNeverMindWaits(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("briefing_never_mind_waits");
+
+         Hero target = Hero.AllAliveHeroes?.FirstOrDefault(h => h != null && h != Hero.MainHero);
+         if (t.Skip(target == null, "no hero to return to")) return t.Line();
+
+         Action<Hero> openWas = CompanionBriefingCoordinator.OpenTheMeeting;
+         Action<Action> deferWas = CompanionBriefingCoordinator.DeferToNextFrame;
+         var opened = new List<Hero>();
+         var queued = new List<Action>();
+         try
+         {
+            CompanionBriefingCoordinator.OpenTheMeeting = h => opened.Add(h);
+            CompanionBriefingCoordinator.DeferToNextFrame = a => queued.Add(a);
+
+            CompanionBriefingCoordinator.ReturnToTheMeeting(target);
+
+            t.Expect("nothingOpensInsideTheNeverMindCallback", opened.Count, 0);
+            t.Expect("oneOpeningWaitsForTheNextFrame", queued.Count, 1);
+
+            foreach (Action a in queued) a();
+
+            t.Expect("theNextFrameOpensTheMeeting", opened.Count, 1);
+            t.Expect("theMeetingIsWithTheHeroItWasFor", opened.FirstOrDefault() == target, true);
+         }
+         finally
+         {
+            CompanionBriefingCoordinator.OpenTheMeeting = openWas;
+            CompanionBriefingCoordinator.DeferToNextFrame = deferWas;
+            CompanionBriefingCoordinator.Forget();
+         }
+
+         return t.Line();
+      }
+
       private static string TestBriefingToChat(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("briefing_to_chat");

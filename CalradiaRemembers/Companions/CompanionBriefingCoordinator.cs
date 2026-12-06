@@ -271,8 +271,18 @@ namespace CalradiaRemembers.Companions
       /// </summary>
       internal static Action<Hero> OpenTheMeeting { get; set; }
 
+      /// <summary>
+      ///   How the way back waits for the next frame: the campaign's queue by default, a recorder in the self-test.
+      /// </summary>
+      internal static Action<Action> DeferToNextFrame { get; set; } = MainThreadDispatcher.EnqueueForCampaign;
+
       // Never Mind: the briefing is dropped and the conversation the player came for opens; ended only if it cannot.
-      private static void ReturnToTheMeeting(Hero target)
+      // Windmolen (Nexus, 06/12/2026, with Ask Which Companions Come Along on): the meeting used to open INSIDE the
+      // picker's own Never Mind callback. Opening it shows "Bring Companions?" with prioritize, and the engine
+      // (GauntletQueryManager.QueueAndShowNewData) re-queues the inquiry still on screen behind it; then the popup's
+      // own CloseQuery, which runs after the callback, closed the NEW picker and brought the briefing picker back,
+      // so the two swapped under the cursor in a loop. Waiting one frame lets the briefing picker close first.
+      internal static void ReturnToTheMeeting(Hero target)
       {
          Forget();
          if (OpenTheMeeting == null || target == null)
@@ -282,7 +292,8 @@ namespace CalradiaRemembers.Companions
             return;
          }
 
-         OpenTheMeeting(target);
+         Action<Hero> open = OpenTheMeeting;
+         DeferToNextFrame(() => open(target));
       }
 
       private static void AbandonBriefing(string why)
