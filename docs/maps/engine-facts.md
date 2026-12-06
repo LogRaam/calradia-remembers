@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-863 rules read 627 facts.
+866 rules read 627 facts.
 
 ## Facts read by more than one rule
 
@@ -71,6 +71,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `MapEvent.GetMapEventSide` (11) | `BattleMemoryText.AllySummary`, `BattleRecordNames`, `BattleSideFacts`, `BattleWorthFacts`, `Legend`, `LegendBattleFacts`, `LegendPolicy.MayRaise`, `LegendPolicy.Name`, `LiberationFacts`, `SkirmishFacts`, `SkirmishFoe` |
 | `MobileParty.Party` (11) | `CaptiveKeepingFacts`, `CaptureNorm.Line`, `ForcesInSight.SpeakerSeesWhatThePlayerSees`, `GiftEquipFacts`, `GiftEquipPolicy.WearsOnBattleSet`, `InterceptionFacts`, `InterceptionPolicy.Choose`, `InterceptionPolicy.IsRoadValid`, `PrisonerMemoryText.Released`, `RansomEnvoyFacts`, `RansomEnvoyPolicy.MaySend` |
 | `Romantic.IsConsort` (11) | `DivorceEligibilityFacts`, `DivorcePolicy.IsEligible`, `ManualActionAvailability.Describe`, `ManualActionAvailability.GetAvailable`, `ManualActionAvailability.MenuRows`, `ManualActionFacts`, `PluralAcceptanceFacts`, `PluralAcceptancePolicy.CanBeOffered`, `PluralAcceptancePolicy.WhyNot`, `SecretAffectionFacts`, `SecretBondEligibility.IsEligible` |
+| `SocialStationReader.StationOf` (11) | `BrawlInitiativeFacts`, `BrawlPolicy.KindFor`, `CharacterVoiceFacts`, `CredulityFacts`, `DuelChallengeContext`, `DuelChallengePolicy.Evaluate`, `NewsInterestPolicy.Order`, `QuestMenuComposer.Compose`, `QuestMenuEntry`, `QuestMenuStationPolicy.IsCommoner`, `QuestMenuStationPolicy.Shape` |
 | `Army.LeaderParty` (10) | `ArmyRosterFacts`, `ChaseFacts`, `HuntFacts`, `InterceptionFacts`, `InterceptionPolicy.Choose`, `InterceptionPolicy.IsOutnumbered`, `InterceptionPolicy.IsRoadValid`, `InterceptionPolicy.ShouldWriteMissedMeetingLetter`, `OwnCommandFacts`, `PlayerForcePolicy.Resolve` |
 | `Array.Empty` (10) | `AppreciationPolicy.SelectDominant`, `GrudgePolicy.SelectDominant`, `OptionGuideFlow.Start`, `PastBondRecallFacts`, `PromptProfileFolders.List`, `PromptProfileReader.Read`, `RecentMatterSelector.GossipAlreadyRaisedByAnyone`, `SceneChoiceMenu.Items`, `SceneChoiceMenu.Read`, `SceneChoiceMenuFacts` |
 | `Hero.Children` (10) | `DuelChallengeContext`, `DuelChallengePolicy.Evaluate`, `HeartFacts`, `MentionCandidate`, `NotableTradeFacts`, `RomanceBondPolicy.Read`, `SeductionFacts`, `ThirdPartyDescriptor.KnowledgeOf`, `ThirdPartyDescriptor.WhereaboutsClause`, `ThirdPartyFacts` |
@@ -108,7 +109,6 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `Party.PartySizeLimit` (7) | `CourtActionPolicy.IsPartyWeakened`, `GarrisonStrength.BandOf`, `LevyTroopFacts`, `RecruitTroopsPolicy.TroopsToAsk`, `ReinforceGarrisonPolicy.MayAsk`, `TroopGiftFacts`, `TroopLoanFacts` |
 | `PartyBase.Settlement` (7) | `CaptiveKeepingFacts`, `CaptorAudiencePolicy.HardcoreShare`, `CaptorAudiencePolicy.Select`, `CaptureNorm.Line`, `CourierSecretPolicy.WhoGetsTheSecret`, `RansomEnvoyFacts`, `RansomEnvoyPolicy.MaySend` |
 | `Romantic.Status` (7) | `CourtshipLapsePolicy.After`, `LoveConfessionLetterPolicy.IsStillHeartfelt`, `PluralAcceptanceFacts`, `PluralAcceptancePolicy.CanBeOffered`, `PluralAcceptancePolicy.WhyNot`, `SecretAffectionFacts`, `SecretBondEligibility.IsEligible` |
-| `SocialStationReader.StationOf` (7) | `BrawlInitiativeFacts`, `BrawlPolicy.KindFor`, `CharacterVoiceFacts`, `CredulityFacts`, `DuelChallengeContext`, `DuelChallengePolicy.Evaluate`, `NewsInterestPolicy.Order` |
 | `TimeSpan.FromSeconds` (7) | `ComposedOpeningComposer.ComposeAsync`, `ContextLengthPolicy.ExplainOverflow`, `DramaturgeTurnComposer.ReadSceneAsync`, `GeneratedDepthGenerator.GenerateAsync`, `GroupFloorListener`, `GroupFloorRound`, `GroupReactionPrompt.Read` |
 | `Town.Governor` (7) | `AppointmentOfferFacts`, `CompanionAmbitionFacts`, `CompanionAmbitionPolicy.Select`, `ManualActionAvailability.Describe`, `ManualActionFacts`, `ResolutionEligibilityPolicy.OfferedExecutableKeysForScope`, `ResolutionWorldFacts` |
 | `Event.InvolvesPlayer` (6) | `PlayerFameFacts`, `PlayerFamePolicy.Line`, `PlayerFamePolicy.NameIsNews`, `PlayerFamePolicy.Read`, `SpouseDivorceDemandFacts`, `SpouseDivorceDemandPolicy.ShouldDemand` |
@@ -1031,7 +1031,10 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `ProviderRolePolicy.ResolveRoleKind`: `CncProvider.SelectedValue`, `Provider.SelectedValue`
 - `QuestFailureLeniencyPolicy.Resolve`: `FactionManager.IsAtWarAgainstFaction`, `Hero.MapFaction`
 - `QuestJournalText.Title`: `ActiveQuests.Find`
-- `QuestMenuEntry`: `Book.ForNpc`, `Clan.Name`, `Culture.Name`, `FactionManager.IsAtWarAgainstFaction`, `Good.Name`, `Hero.MapFaction`, `Hero.Name`, `Kingdom.Leader`, `List.Last`, `List.Take`, `Place.Name`, `Settlement.Name`, `Vec2.x`, `Vec2.y`
+- `QuestMenuComposer.Compose`: `SocialStationReader.StationOf`
+- `QuestMenuEntry`: `Book.ForNpc`, `Clan.Name`, `Culture.Name`, `FactionManager.IsAtWarAgainstFaction`, `Good.Name`, `Hero.MapFaction`, `Hero.Name`, `Kingdom.Leader`, `List.Last`, `List.Take`, `Place.Name`, `Settlement.Name`, `SocialStationReader.StationOf`, `Vec2.x`, `Vec2.y`
+- `QuestMenuStationPolicy.IsCommoner`: `SocialStationReader.StationOf`
+- `QuestMenuStationPolicy.Shape`: `SocialStationReader.StationOf`
 - `QuestOfferFacts`: `Description.TrimEnd`, `FactionManager.IsAtWarAgainstFaction`, `Hero.MapFaction`
 - `QuestRescueCreditPolicy.CreditsPlayerRescue`: `EndCaptivityDetail.Death`, `EndCaptivityDetail.Ransom`, `EndCaptivityDetail.ReleasedAfterBattle`, `EndCaptivityDetail.ReleasedAfterEscape`, `EndCaptivityDetail.ReleasedAfterPeace`, `EndCaptivityDetail.ReleasedByChoice`, `EndCaptivityDetail.ReleasedByCompensation`
 - `RaceLook`: `Value.Female`, `Value.Line`, `Value.Male`, `Value.Noun`, `Value.Omit`

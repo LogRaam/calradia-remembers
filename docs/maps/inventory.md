@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 735 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1936 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1937 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 312 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2900,7 +2900,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SceneContentKind` | public enum | The kind of scene that is opening. |
 | `ServiceRole` | public enum | A model ROLE the player can route to its own provider. |
 
-### CalradiaRemembers.Logic.Quests (31)
+### CalradiaRemembers.Logic.Quests (32)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2917,6 +2917,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `QuestKillCreditPolicy` | public static class | Decides whether a hero's death satisfies a kill-target quest, given who struck the blow. |
 | `QuestMenuComposer` | public static class | Formats the grounded quest menu into compact prompt lines. |
 | `QuestMenuEntry` | public class | One task a giver can truly offer right now: its type token, its REAL target, and a short cue. |
+| `QuestMenuStationPolicy` | public static class | Which deeds of the grounded quest menu a giver of each station may ask for, and in what order. |
 | `QuestOfferFacts` | public class | A task put to the player, as the offer shows it. |
 | `QuestOfferText` | public static class | Composes the offer a character puts to the player. |
 | `QuestReconcilePolicy` | public static class | Pure decision for the session-launch quest-mirror reconciler. |

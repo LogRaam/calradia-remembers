@@ -435,6 +435,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("past_bonds", Severity.Light, "Lufaine (Discord, 18/11/2026): past romances and rivalries in character_overrides.json, loaded at once without bloating the backstory. Two lords with no authored entry get a runtime override (the file untouched): a rivalry from A to B comes to A's mind through the REAL EncounterContextBuilder.ResolvePastBonds only when the message names B or B is a witness, B remembers it too, and a bond with the player counts from the campaign overlay only.", TestPastBonds),
          new SelfTest("duel_wager_paid", Severity.Light, "Aporo (Discord, 18/11/2026): he bet 30,000 on a duel and the game held no wager at all. With a living lord holding 200 denars or more, the REAL DuelOutcomeApplier.PayWager moves 100 denars from the lord to the player for a won fight, back for a lost one, and nothing for an honour-only fight. Purses end as they began.", TestDuelWagerPaid),
          new SelfTest("forge_wish_is_his_own", Severity.Light, "Schmidt (Discord, 16/11/2026): 'I can't see a Nord lord having much use for Khuzait short bows, or Monchug using a 2 handed axe in battle.' On up to 30 living lords, reads the REAL ViableQuestScanner.ForgeAsker (culture, battle weapons, weapon skills) and ForgePreferencePolicy: every lord gets one to three kinds the craft_weapon task can verify, and a lord who carries a weapon the smithy makes gets one he carries first. Reads only.", TestForgeWishIsHisOwn),
+         new SelfTest("quest_menu_by_station", Severity.Light, "CatWithFourEyes (Discord, 04/12/2026): notables should have local interests, 'disperse a band or clear a hideout in their sight range, or bring them some products, not represented on market'; Gabriel 06/12/2026 ruled the lords' deeds off a commoner's menu ('les enlever'). Builds the REAL grounded quest menu (ViableQuestScanner.BuildMenu) for a merchant standing in a town: it holds no war, captive, court, garrison, recruit, match or forge deed and asks no horses; when her town truly lacks a good, that need is the first line. SKIP without a merchant in a town. Reads only.", TestQuestMenuByStation),
          new SelfTest("news_by_station", Severity.Light, "CatWithFourEyes (Discord, 04/12/2026): 'it was strange to constantly having portuguese merchants, asking about Somebody beat Nobody in battle near Stockholm', and rulers should hear more and care nothing for a bandit skirmish. With the REAL WorldEventStore and the real realm-news read (BuildRealmNews): on a merchant in her town, a great battle of other lords and hunger in her own town are recorded, the battle first; she hears of her town before the battle. A ruler is read as a ruler for the news (KnowledgeBearer.IsRuler); a skirmish of his own realm that he would have heard of does not reach his news. SKIP without a merchant in a town. The test events are removed.", TestNewsByStation),
          new SelfTest("news_stops_at_cell_door", Severity.Light, "Schmidt (Discord, 16/11/2026): 'even if they were locked up the same day, they have no idea what happened outside'; and three channels were never cut, so a captive could hear today's events. On a lord held prisoner since an earlier day, with the REAL WorldEventStore: two great events of his own realm are recorded, one on the day he was taken and one today; he knows the first and not the second, and his last day of news is his capture day. SKIP when no lord has been held since an earlier day. The two events are removed.", TestNewsStopsAtCellDoor),
          new SelfTest("campaign_work_survives_close", Severity.Light, "VonLemberg (Discord, 16/11/2026, addendum 'Dispatcher Quest Audience Blast Radius'): a tale's summoned meeting waiting out an open chat, and audiences granted, sat in the queue a chat close clears. With the REAL MainThreadDispatcher: work queued with EnqueueForCampaign, then Clear() as a chat close calls it, then Pump(): it runs, under the campaign that queued it. Changes nothing in the world", TestCampaignWorkSurvivesClose),
@@ -6203,6 +6204,28 @@ namespace CalradiaRemembers.Diagnostics
          t.Expect("lordLost", lordBefore - lord.Gold, 100);
          t.Expect("lostFightPaysTheLord", DuelOutcomeApplier.PayWager(Logic.Duels.DuelStakeAward.ToNpc, lord, 100) != null, true);
          t.Expect("pursesRestored", (lord.Gold, Hero.MainHero.Gold), (lordBefore, playerBefore));
+
+         return t.Line();
+      }
+
+      private static string TestQuestMenuByStation(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("quest_menu_by_station");
+         Hero merchant = Hero.AllAliveHeroes.FirstOrDefault(h => h.IsNotable && !h.IsPrisoner && h.CurrentSettlement is {IsTown: true}
+                                                                 && Mapping.SocialStationReader.StationOf(h) == "merchant");
+         if (t.Skip(merchant == null, "no merchant standing in a town")) return t.Line();
+
+         string menu = ViableQuestScanner.BuildMenu(merchant, behavior.GameStateBridge?.GetCurrentGameDay() ?? 0) ?? "";
+         t.Note($"{merchant.Name} of {merchant.CurrentSettlement.Name}, menu:\n{menu}");
+         List<string> lines = menu.Split('\n').Select(l => l.Trim()).Where(l => l.StartsWith("- ")).ToList();
+         string[] lordsDeeds = {"attack_lord", "attack_faction", "capture_prisoner", "deliver_prisoner", "raid_village", "siege", "scout_army", "scout_place", "scout_town",
+                                "rescue_prisoner", "ransom_envoy", "plead_case", "earn_regard", "reinforce_garrison", "recruit_troops", "arrange_match", "craft_weapon"};
+         // STAKE: the ruling itself: a merchant never asks the player to hunt a lord or plead before the crown.
+         t.Expect("noLordsDeedOnAMerchantsMenu", lines.Any(l => lordsDeeds.Any(d => l.StartsWith("- " + d))), false);
+         t.Expect("noHorsesForAHost", menu.Contains("horses"), false);
+         if (Mapping.TownNeeds.MostLackingFor(merchant) != null)
+            t.Expect("herTownsNeedComesFirst", lines.FirstOrDefault()?.Contains("lacks") == true, true);
+         else t.Note("her town lacks nothing today: the first-line check is not run");
 
          return t.Line();
       }

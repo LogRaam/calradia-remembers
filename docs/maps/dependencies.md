@@ -165,7 +165,7 @@ Used by the most: `CalradiaRemembers.Logic` (81), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Logic.Nemesis` | 2 | 4 |
 | `CalradiaRemembers.Logic.Prisoners` | 2 | 8 |
 | `CalradiaRemembers.Logic.Providers` | 2 | 11 |
-| `CalradiaRemembers.Logic.Quests` | 1 | 7 |
+| `CalradiaRemembers.Logic.Quests` | 2 | 7 |
 | `CalradiaRemembers.Logic.Raids` | 2 | 3 |
 | `CalradiaRemembers.Logic.RealmTidings` | 2 | 4 |
 | `CalradiaRemembers.Logic.Relations` | 2 | 3 |
@@ -174,7 +174,7 @@ Used by the most: `CalradiaRemembers.Logic` (81), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Logic.Saving` | 0 | 4 |
 | `CalradiaRemembers.Logic.Scenarios` | 2 | 2 |
 | `CalradiaRemembers.Logic.Setup` | 2 | 2 |
-| `CalradiaRemembers.Logic.Social` | 2 | 8 |
+| `CalradiaRemembers.Logic.Social` | 2 | 9 |
 | `CalradiaRemembers.Logic.StoryArchive` | 0 | 6 |
 | `CalradiaRemembers.Logic.Strategy` | 2 | 4 |
 | `CalradiaRemembers.Logic.Styles` | 0 | 1 |
@@ -1073,7 +1073,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 
 ### CalradiaRemembers.Logic.Quests
 
-- uses: `NpcMemoryService.Core.Models`
+- uses: `CalradiaRemembers.Logic.Social`, `NpcMemoryService.Core.Models`
 - used by: `CalradiaRemembers`, `CalradiaRemembers.Aims`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.GameState`, `CalradiaRemembers.Logic.Trauma`, `CalradiaRemembers.Quests`
 
 ### CalradiaRemembers.Logic.Raids
@@ -1119,7 +1119,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 ### CalradiaRemembers.Logic.Social
 
 - uses: `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Battles`
-- used by: `CalradiaRemembers`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Duels`, `CalradiaRemembers.Logic.Character`, `CalradiaRemembers.Logic.Duels`, `CalradiaRemembers.Logic.RealmTidings`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Social`
+- used by: `CalradiaRemembers`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Duels`, `CalradiaRemembers.Logic.Character`, `CalradiaRemembers.Logic.Duels`, `CalradiaRemembers.Logic.Quests`, `CalradiaRemembers.Logic.RealmTidings`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Social`
 
 ### CalradiaRemembers.Logic.StoryArchive
 

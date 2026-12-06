@@ -49,7 +49,7 @@ namespace CalradiaRemembers.Quests
          if (Cache.TryGetValue(giver.StringId, out (int Day, string Menu) hit) && hit.Day == gameDay) return hit.Menu;
 
          string menu;
-         try { menu = QuestMenuComposer.Compose(ScanEntries(giver)); }
+         try { menu = QuestMenuComposer.Compose(QuestMenuStationPolicy.Shape(Mapping.SocialStationReader.StationOf(giver), ScanEntries(giver))); }
          catch (Exception ex)
          {
             ModLog.Error($"[QUEST-MENU] scan failed for {giver.Name}: {ex.GetType().Name}: {ex.Message}");
@@ -124,9 +124,11 @@ namespace CalradiaRemembers.Quests
          // so the menu's cap keeps it.
          (Settlement Place, MarketReading Good)? need = Mapping.TownNeeds.MostLackingFor(giver);
          if (need != null)
-            entries.Add(new QuestMenuEntry {TypeToken = "provide_goods", TargetField = null, TargetName = null, Cue = $"{need.Value.Place.Name} lacks {need.Value.Good.Name}, dear at its market: have the player bring it for the town (category: {need.Value.Good.Name}, set required_count)"});
+            entries.Add(new QuestMenuEntry {TypeToken = "provide_goods", TargetField = null, TargetName = null, IsLocalNeed = true, Cue = $"{need.Value.Place.Name} lacks {need.Value.Good.Name}, dear at its market: have the player bring it for the town (category: {need.Value.Good.Name}, set required_count)"});
 
-         entries.Add(new QuestMenuEntry {TypeToken = "provide_goods", TargetField = null, TargetName = null, Cue = "have the player bring you a supply of horses, livestock, or grain (set category + required_count)"});
+         // A commoner asks for grain or livestock for their house and trade, never horses for a host (CatWithFourEyes, 06/12/2026).
+         entries.Add(new QuestMenuEntry {TypeToken = "provide_goods", TargetField = null, TargetName = null,
+            Cue = QuestMenuStationPolicy.IsCommoner(Mapping.SocialStationReader.StationOf(giver)) ? QuestMenuStationPolicy.CommonerSupplyCue : "have the player bring you a supply of horses, livestock, or grain (set category + required_count)"});
 
          // 7a. Someone an unwed lord would marry, of another house and at peace (fkasad's matchmaker, 01/10/2026).
          if (giver.IsLord && giver.Spouse == null && !giver.IsChild)

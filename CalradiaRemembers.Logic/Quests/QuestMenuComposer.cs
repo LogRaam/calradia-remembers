@@ -33,6 +33,12 @@ namespace CalradiaRemembers.Logic.Quests
         /// <summary>The REAL, resolvable target name the LLM must use verbatim, or null when the type needs none.</summary>
         public string TargetName { get; init; }
 
+        /// <summary>
+        ///   A need of the giver's own place (what his town lacks), which a commoner asks for first (QuestMenuStationPolicy,
+        ///   CatWithFourEyes, 06/12/2026).
+        /// </summary>
+        public bool IsLocalNeed { get; init; }
+
         /// <summary>A short in-fiction cue for why this task exists (e.g. "a lair infests the hills nearby").</summary>
         private readonly string _cue;
 
