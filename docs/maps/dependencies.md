@@ -167,14 +167,14 @@ Used by the most: `CalradiaRemembers.Logic` (81), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Logic.Providers` | 2 | 11 |
 | `CalradiaRemembers.Logic.Quests` | 1 | 7 |
 | `CalradiaRemembers.Logic.Raids` | 2 | 3 |
-| `CalradiaRemembers.Logic.RealmTidings` | 1 | 4 |
+| `CalradiaRemembers.Logic.RealmTidings` | 2 | 4 |
 | `CalradiaRemembers.Logic.Relations` | 2 | 3 |
 | `CalradiaRemembers.Logic.Rescue` | 2 | 1 |
 | `CalradiaRemembers.Logic.Romance` | 6 | 15 |
 | `CalradiaRemembers.Logic.Saving` | 0 | 4 |
 | `CalradiaRemembers.Logic.Scenarios` | 2 | 2 |
 | `CalradiaRemembers.Logic.Setup` | 2 | 2 |
-| `CalradiaRemembers.Logic.Social` | 2 | 7 |
+| `CalradiaRemembers.Logic.Social` | 2 | 8 |
 | `CalradiaRemembers.Logic.StoryArchive` | 0 | 6 |
 | `CalradiaRemembers.Logic.Strategy` | 2 | 4 |
 | `CalradiaRemembers.Logic.Styles` | 0 | 1 |
@@ -1083,7 +1083,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 
 ### CalradiaRemembers.Logic.RealmTidings
 
-- uses: `CalradiaRemembers.Logic`
+- uses: `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Social`
 - used by: `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.RealmTidings`, `CalradiaRemembers.WorldEvents`
 
 ### CalradiaRemembers.Logic.Relations
@@ -1119,7 +1119,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 ### CalradiaRemembers.Logic.Social
 
 - uses: `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Battles`
-- used by: `CalradiaRemembers`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Duels`, `CalradiaRemembers.Logic.Character`, `CalradiaRemembers.Logic.Duels`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Social`
+- used by: `CalradiaRemembers`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Duels`, `CalradiaRemembers.Logic.Character`, `CalradiaRemembers.Logic.Duels`, `CalradiaRemembers.Logic.RealmTidings`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Social`
 
 ### CalradiaRemembers.Logic.StoryArchive
 

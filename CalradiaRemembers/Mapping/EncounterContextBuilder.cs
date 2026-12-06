@@ -32,6 +32,7 @@ using CalradiaRemembers.Logic.Escort;
 using CalradiaRemembers.Logic.Grudges;
 using CalradiaRemembers.Logic.Items;
 using CalradiaRemembers.Logic.Marriage;
+using CalradiaRemembers.Logic.RealmTidings;
 using CalradiaRemembers.Logic.Providers;
 using CalradiaRemembers.Logic.Social;
 using CalradiaRemembers.Marriage;
@@ -2973,13 +2974,15 @@ namespace CalradiaRemembers.Mapping
       ///   in rather than recomputed: it is true exactly when the seat facts were actually read, so the pack's
       ///   "he would know this" cannot drift from the host's "here it is".
       /// </summary>
-      private static KnowledgeBearer BuildKnowledgeBearer(Hero hero, bool holdsASeat, bool hasAMarket,
+      internal static KnowledgeBearer BuildKnowledgeBearer(Hero hero, bool holdsASeat, bool hasAMarket,
                                                           PartyPost partyPost, bool ownsVentures)
       {
          if (hero == null) return null;
 
          return new KnowledgeBearer {
             IsLord = hero.IsLord,
+            // A rung above any lord in what word reaches them (CatWithFourEyes, Discord 04/12/2026).
+            IsRuler = SocialStationReader.StationOf(hero) == Logic.Social.SocialStationPolicy.Ruler,
             IsPlayerCompanion = hero.IsPlayerCompanion,
             IsOfPlayerClan = hero.Clan != null && hero.Clan == Clan.PlayerClan,
             IsNotable = hero.IsNotable,
@@ -3640,7 +3643,7 @@ namespace CalradiaRemembers.Mapping
       ///     The awareness filter underneath is geographic and temporal and never asked who was listening.
       ///   </para>
       /// </summary>
-      private static RealmNewsFacts BuildRealmNews(Hero hero)
+      internal static RealmNewsFacts BuildRealmNews(Hero hero)
       {
          if (hero == null) return null;
 
@@ -3652,14 +3655,32 @@ namespace CalradiaRemembers.Mapping
                WorldEventStore.Instance?.GetKnownEventsRated(hero, (int) CampaignTime.Now.ToDays, 12);
 
             if (rated != null)
-               foreach ((WorldEvent e, RumorConfidence confidence) in rated)
-               {
-                  // Player deeds go round the influence loop; realm-level war and peace ARE the headline.
-                  if (e.InvolvesPlayer || string.IsNullOrWhiteSpace(e.Summary)) continue;
-                  if (e.Type == WorldEventType.WarDeclared || e.Type == WorldEventType.PeaceDeclared) continue;
+            {
+               // Player deeds go round the influence loop; realm-level war and peace ARE the headline.
+               var heard = rated.Where(r => !r.Event.InvolvesPlayer && !string.IsNullOrWhiteSpace(r.Event.Summary)
+                                            && r.Event.Type != WorldEventType.WarDeclared && r.Event.Type != WorldEventType.PeaceDeclared)
+                                .ToList();
 
+               // WHICH news reaches them first follows their station (CatWithFourEyes, Discord 04/12/2026: merchants "asking
+               // about 'Somebody beat Nobody in battle near Stockholm'"); how MANY stays RealmNewsPack's cut.
+               string station = SocialStationReader.StationOf(hero);
+               HashSet<string> home = HomePlaceIds(hero);
+               HashSet<string> house = new HashSet<string>(hero.Clan?.Heroes?.Select(h => h.StringId) ?? Enumerable.Empty<string>());
+               string realm = hero.MapFaction?.StringId;
+               List<NewsItemFacts> items = heard.Select(r => new NewsItemFacts {
+                  Kind = NewsKindOf(r.Event),
+                  Magnitude = r.Event.Magnitude,
+                  AtHome = r.Event.PlaceId != null && home.Contains(r.Event.PlaceId),
+                  OwnHouse = r.Event.ActorIds?.Any(house.Contains) == true,
+                  OwnRealm = realm != null && r.Event.FactionIds?.Contains(realm) == true
+               }).ToList();
+
+               foreach (int i in NewsInterestPolicy.Order(station, items))
+               {
+                  (WorldEvent e, RumorConfidence confidence) = heard[i];
                   tidings.Add(new Tiding {Text = RumorDiscretion.TagFor(e.KnownOnlyToThoseInvolved) + RumorHedge.TagFor(e.OnlyAGuess) + e.Summary, Confidence = MapConfidence(confidence)});
                }
+            }
 
             var facts = new RealmNewsFacts {Headline = ResolveRealmNews(hero), Tidings = tidings};
 
@@ -4330,6 +4351,49 @@ namespace CalradiaRemembers.Mapping
       ///   of — "the talk of all the realm". Drawn from the same awareness store as the rumours, best-known
       ///   first; null when none has reached them. Surfaced apart from the personal rumour list.
       /// </summary>
+      /// <summary>
+      ///   The places that are home to <paramref name="hero" /> for the news: where they live or stand, the lands bound to it,
+      ///   and their house's fiefs.
+      /// </summary>
+      private static HashSet<string> HomePlaceIds(Hero hero)
+      {
+         var ids = new HashSet<string>();
+         Settlement here = hero?.CurrentSettlement ?? hero?.HomeSettlement;
+         if (here != null)
+         {
+            ids.Add(here.StringId);
+            if (here.IsVillage && here.Village?.Bound != null) ids.Add(here.Village.Bound.StringId);
+            foreach (Village v in here.BoundVillages ?? Enumerable.Empty<Village>()) if (v?.Settlement != null) ids.Add(v.Settlement.StringId);
+         }
+
+         foreach (Settlement fief in hero?.Clan?.Settlements ?? Enumerable.Empty<Settlement>()) if (fief != null) ids.Add(fief.StringId);
+
+         return ids;
+      }
+
+      /// <summary>The kind of a world event as a listener weighs it (NewsInterestPolicy).</summary>
+      private static NewsKind NewsKindOf(WorldEvent e)
+      {
+         switch (e.Type)
+         {
+            case WorldEventType.Battle:
+               return e.IsSiege || (e.Id?.StartsWith("cr_siege_") ?? false) ? NewsKind.Siege : NewsKind.Battle;
+            case WorldEventType.SettlementCaptured: return NewsKind.SettlementCaptured;
+            case WorldEventType.Rebellion: return NewsKind.Rebellion;
+            case WorldEventType.Execution: return NewsKind.Execution;
+            case WorldEventType.Marriage:
+            case WorldEventType.Divorce:
+               return NewsKind.Marriage;
+            case WorldEventType.Scandal:
+            case WorldEventType.Affront:
+            case WorldEventType.Rivalry:
+               return NewsKind.Scandal;
+            case WorldEventType.Hardship: return NewsKind.Hardship;
+            case WorldEventType.WarLooming: return NewsKind.WarLooming;
+            default: return NewsKind.Other;
+         }
+      }
+
       private static string ResolveRealmNews(Hero hero)
       {
          try

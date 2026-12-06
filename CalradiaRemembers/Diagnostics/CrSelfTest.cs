@@ -435,6 +435,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("past_bonds", Severity.Light, "Lufaine (Discord, 18/11/2026): past romances and rivalries in character_overrides.json, loaded at once without bloating the backstory. Two lords with no authored entry get a runtime override (the file untouched): a rivalry from A to B comes to A's mind through the REAL EncounterContextBuilder.ResolvePastBonds only when the message names B or B is a witness, B remembers it too, and a bond with the player counts from the campaign overlay only.", TestPastBonds),
          new SelfTest("duel_wager_paid", Severity.Light, "Aporo (Discord, 18/11/2026): he bet 30,000 on a duel and the game held no wager at all. With a living lord holding 200 denars or more, the REAL DuelOutcomeApplier.PayWager moves 100 denars from the lord to the player for a won fight, back for a lost one, and nothing for an honour-only fight. Purses end as they began.", TestDuelWagerPaid),
          new SelfTest("forge_wish_is_his_own", Severity.Light, "Schmidt (Discord, 16/11/2026): 'I can't see a Nord lord having much use for Khuzait short bows, or Monchug using a 2 handed axe in battle.' On up to 30 living lords, reads the REAL ViableQuestScanner.ForgeAsker (culture, battle weapons, weapon skills) and ForgePreferencePolicy: every lord gets one to three kinds the craft_weapon task can verify, and a lord who carries a weapon the smithy makes gets one he carries first. Reads only.", TestForgeWishIsHisOwn),
+         new SelfTest("news_by_station", Severity.Light, "CatWithFourEyes (Discord, 04/12/2026): 'it was strange to constantly having portuguese merchants, asking about Somebody beat Nobody in battle near Stockholm', and rulers should hear more and care nothing for a bandit skirmish. With the REAL WorldEventStore and the real realm-news read (BuildRealmNews): on a merchant in her town, a great battle of other lords and hunger in her own town are recorded, the battle first; she hears of her town before the battle. A ruler is read as a ruler for the news (KnowledgeBearer.IsRuler); a skirmish of his own realm that he would have heard of does not reach his news. SKIP without a merchant in a town. The test events are removed.", TestNewsByStation),
          new SelfTest("news_stops_at_cell_door", Severity.Light, "Schmidt (Discord, 16/11/2026): 'even if they were locked up the same day, they have no idea what happened outside'; and three channels were never cut, so a captive could hear today's events. On a lord held prisoner since an earlier day, with the REAL WorldEventStore: two great events of his own realm are recorded, one on the day he was taken and one today; he knows the first and not the second, and his last day of news is his capture day. SKIP when no lord has been held since an earlier day. The two events are removed.", TestNewsStopsAtCellDoor),
          new SelfTest("campaign_work_survives_close", Severity.Light, "VonLemberg (Discord, 16/11/2026, addendum 'Dispatcher Quest Audience Blast Radius'): a tale's summoned meeting waiting out an open chat, and audiences granted, sat in the queue a chat close clears. With the REAL MainThreadDispatcher: work queued with EnqueueForCampaign, then Clear() as a chat close calls it, then Pump(): it runs, under the campaign that queued it. Changes nothing in the world", TestCampaignWorkSurvivesClose),
          new SelfTest("late_letter_other_campaign", Severity.Light, "VonLemberg (Discord, 16/11/2026, audit 'Late Letter Completion Cross Campaign'): a letter reply still being written when another save loaded posted its closure after the session-launch clear, and that campaign ran it (a companion recalled by a letter it never sent). With the REAL LetterMutationQueue: a mutation owned by the loaded campaign and one owned by none (as from a campaign since unloaded), then a drain: the first runs, the second is set aside. Also drains any real pending letter work, which would have run at the next hour", TestLateLetterOtherCampaign),
@@ -6202,6 +6203,53 @@ namespace CalradiaRemembers.Diagnostics
          t.Expect("lordLost", lordBefore - lord.Gold, 100);
          t.Expect("lostFightPaysTheLord", DuelOutcomeApplier.PayWager(Logic.Duels.DuelStakeAward.ToNpc, lord, 100) != null, true);
          t.Expect("pursesRestored", (lord.Gold, Hero.MainHero.Gold), (lordBefore, playerBefore));
+
+         return t.Line();
+      }
+
+      private static string TestNewsByStation(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("news_by_station");
+         WorldEventStore store = WorldEventStore.Instance;
+         if (t.Skip(store == null, "no world-event store")) return t.Line();
+
+         var today = (int) CampaignTime.Now.ToDays;
+         Hero merchant = Hero.AllAliveHeroes.FirstOrDefault(h => h.IsNotable && !h.IsPrisoner && h.CurrentSettlement is {IsTown: true}
+                                                                 && Mapping.SocialStationReader.StationOf(h) == "merchant");
+         if (t.Skip(merchant == null, "no merchant standing in a town")) return t.Line();
+
+         Settlement town = merchant.CurrentSettlement;
+         t.Note($"{merchant.Name} of {town.Name}");
+         var battle = new WorldEvent {Type = WorldEventType.Battle, Day = today, Magnitude = 100, Summary = "[SELFTEST] two lords far away fought a great battle."};
+         var hunger = new WorldEvent {Type = WorldEventType.Hardship, Day = today, Magnitude = 100, PlaceId = town.StringId, Summary = $"[SELFTEST] hunger has come to {town.Name}."};
+         Hero ruler = Hero.AllAliveHeroes.FirstOrDefault(h => !h.IsPrisoner && h.MapFaction != null && Mapping.SocialStationReader.StationOf(h) == Logic.Social.SocialStationPolicy.Ruler);
+         var skirmish = ruler == null ? null : new WorldEvent {Type = WorldEventType.Battle, Day = today, Magnitude = 25, Summary = "[SELFTEST] a skirmish with bandits in his realm.", FactionIds = new List<string> {ruler.MapFaction.StringId}};
+         store.Record(battle);
+         store.Record(hunger);
+         if (skirmish != null) store.Record(skirmish);
+         try
+         {
+            List<string> heard = Mapping.EncounterContextBuilder.BuildRealmNews(merchant)?.Tidings?.Select(x => x.Text).ToList() ?? new List<string>();
+            int townAt = heard.FindIndex(x => x.Contains("[SELFTEST] hunger"));
+            int battleAt = heard.FindIndex(x => x.Contains("[SELFTEST] two lords"));
+            // STAKE: the report itself: her town before a battle of lords far away.
+            t.Expect("theMerchantHearsHerTownFirst", townAt >= 0 && (battleAt < 0 || townAt < battleAt), true);
+
+            if (ruler == null) t.Note("no free ruler: the ruler half is not checked");
+            else
+            {
+               t.Expect("aRulerIsReadAsARuler", Mapping.EncounterContextBuilder.BuildKnowledgeBearer(ruler, false, false, PartyPost.None, false)?.IsRuler == true, true);
+               if (store.IsAwareOf(ruler, skirmish, today))
+                  t.Expect("aSkirmishDoesNotReachTheRuler", Mapping.EncounterContextBuilder.BuildRealmNews(ruler)?.Tidings?.Any(x => x.Text.Contains("[SELFTEST] a skirmish")) == true, false);
+               else t.Note($"{ruler.Name} would not have heard of the skirmish anyway");
+            }
+         }
+         finally
+         {
+            store.Remove(battle.Id);
+            store.Remove(hunger.Id);
+            if (skirmish != null) store.Remove(skirmish.Id);
+         }
 
          return t.Line();
       }

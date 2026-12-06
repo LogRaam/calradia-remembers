@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 735 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1932 types in 63 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1936 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 312 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -18,7 +18,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | Lines | Layer | File |
 |---|---|---|
 | 31500+ | Mod | `Diagnostics/CrSelfTest.cs` |
-| 10000+ | Sdk | `Prompts/PromptBuilder.cs` |
+| 10500+ | Sdk | `Prompts/PromptBuilder.cs` |
 | 6500+ | Mod | `GameState/BannerlordGameStateBridge.cs` |
 | 5000+ | Mod | `Mapping/EncounterContextBuilder.cs` |
 | 4000+ | Mod | `Chat/ChatViewModel.cs` |
@@ -2945,10 +2945,14 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `RaidRestraintLedger` | public class | Every draw of the wars under way. |
 | `RaidRestraintPolicy` | public static class | Whether a lord at war with the player may spare the player's villages, and how likely he is to. |
 
-### CalradiaRemembers.Logic.RealmTidings (13)
+### CalradiaRemembers.Logic.RealmTidings (17)
 
 | Type | Kind | What it is |
 |---|---|---|
+| `NewsInterest` | public enum | How much a listener cares to hear an item: the order news reaches them in. |
+| `NewsInterestPolicy` | public static class | What each station listens for, and the order the news reaches them in. |
+| `NewsItemFacts` | public class | One piece of news as it stands toward one listener. |
+| `NewsKind` | public enum | The kind of a piece of news, as a listener weighs it. |
 | `RealmFace` | public class | The face a realm's queen wears, and the file it came from. |
 | `RealmFaceFacts` | public class | Who wears what now. |
 | `RealmFaceFile` | public static class | Reads and merges faces files. |

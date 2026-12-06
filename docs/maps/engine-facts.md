@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-861 rules read 625 facts.
+863 rules read 627 facts.
 
 ## Facts read by more than one rule
 
@@ -108,6 +108,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `Party.PartySizeLimit` (7) | `CourtActionPolicy.IsPartyWeakened`, `GarrisonStrength.BandOf`, `LevyTroopFacts`, `RecruitTroopsPolicy.TroopsToAsk`, `ReinforceGarrisonPolicy.MayAsk`, `TroopGiftFacts`, `TroopLoanFacts` |
 | `PartyBase.Settlement` (7) | `CaptiveKeepingFacts`, `CaptorAudiencePolicy.HardcoreShare`, `CaptorAudiencePolicy.Select`, `CaptureNorm.Line`, `CourierSecretPolicy.WhoGetsTheSecret`, `RansomEnvoyFacts`, `RansomEnvoyPolicy.MaySend` |
 | `Romantic.Status` (7) | `CourtshipLapsePolicy.After`, `LoveConfessionLetterPolicy.IsStillHeartfelt`, `PluralAcceptanceFacts`, `PluralAcceptancePolicy.CanBeOffered`, `PluralAcceptancePolicy.WhyNot`, `SecretAffectionFacts`, `SecretBondEligibility.IsEligible` |
+| `SocialStationReader.StationOf` (7) | `BrawlInitiativeFacts`, `BrawlPolicy.KindFor`, `CharacterVoiceFacts`, `CredulityFacts`, `DuelChallengeContext`, `DuelChallengePolicy.Evaluate`, `NewsInterestPolicy.Order` |
 | `TimeSpan.FromSeconds` (7) | `ComposedOpeningComposer.ComposeAsync`, `ContextLengthPolicy.ExplainOverflow`, `DramaturgeTurnComposer.ReadSceneAsync`, `GeneratedDepthGenerator.GenerateAsync`, `GroupFloorListener`, `GroupFloorRound`, `GroupReactionPrompt.Read` |
 | `Town.Governor` (7) | `AppointmentOfferFacts`, `CompanionAmbitionFacts`, `CompanionAmbitionPolicy.Select`, `ManualActionAvailability.Describe`, `ManualActionFacts`, `ResolutionEligibilityPolicy.OfferedExecutableKeysForScope`, `ResolutionWorldFacts` |
 | `Event.InvolvesPlayer` (6) | `PlayerFameFacts`, `PlayerFamePolicy.Line`, `PlayerFamePolicy.NameIsNews`, `PlayerFamePolicy.Read`, `SpouseDivorceDemandFacts`, `SpouseDivorceDemandPolicy.ShouldDemand` |
@@ -124,7 +125,6 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `PartyBelongedTo.MapEvent` (6) | `AssemblyInvitationFacts`, `AssemblyTravelFacts`, `AssemblyTravelOutcome.Evaluate`, `CouncilMembershipFacts`, `CouncilRosterPolicy.Evaluate`, `ReturnFacts` |
 | `Romantic.IsCompatibleWith` (6) | `CaptiveOfferFacts`, `JealousyTriggerPolicy.IsPlausibleCourtship`, `LoveConfessionLetterPolicy.IsStillHeartfelt`, `LoverCandidateFacts`, `SecretAffectionFacts`, `SecretBondEligibility.IsEligible` |
 | `Romantic.IsOpenArrangement` (6) | `LoverEligibilityFacts`, `OpenRelationshipPolicy.SuppressesJealousy`, `PartnerStanding`, `PluralAcceptanceFacts`, `PluralAcceptancePolicy.CanBeOffered`, `PluralAcceptancePolicy.WhyNot` |
-| `SocialStationReader.StationOf` (6) | `BrawlInitiativeFacts`, `BrawlPolicy.KindFor`, `CharacterVoiceFacts`, `CredulityFacts`, `DuelChallengeContext`, `DuelChallengePolicy.Evaluate` |
 | `Spouse.IsDead` (6) | `MattersMostFacts`, `MattersMostPolicy.Resolve`, `MattersMostPolicy.StillKnown`, `TemptationAimFacts`, `TemptationFacts`, `TemptationIntentPolicy.Evaluate` |
 | `Town.FoodChange` (6) | `FoodTradeFacts`, `ReliefSeat`, `ScoutPlacePolicy.Report`, `TownFoodFacts`, `TownFoodPolicy.IsHungry`, `TownFoodPolicy.ReliefDestination` |
 | `TroopRoster.GetTroopRoster` (6) | `CaptiveNameMatch.Best`, `CourtActionPolicy.IsPartyWeakened`, `Legend`, `PrisonerCustodyPolicy.HeldByPlayer`, `TroopGiftFacts`, `TroopLoanFacts` |
@@ -154,6 +154,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `EndCaptivityDetail.ReleasedAfterBattle` (4) | `EnvoyReleaseFacts`, `PrisonerMemoryText.Released`, `QuestRescueCreditPolicy.CreditsPlayerRescue`, `RescueEligibilityPolicy.CanBeARescue` |
 | `EndCaptivityDetail.ReleasedByChoice` (4) | `CustodyReleaseFacts`, `EnvoyReleaseFacts`, `QuestRescueCreditPolicy.CreditsPlayerRescue`, `RescueEligibilityPolicy.CanBeARescue` |
 | `Event.Day` (4) | `PastCandidateFacts`, `PastOnMentionPolicy.Block`, `SpouseDivorceDemandFacts`, `SpouseDivorceDemandPolicy.ShouldDemand` |
+| `Event.Magnitude` (4) | `NewsInterestPolicy.Order`, `NewsItemFacts`, `PastCandidateFacts`, `PastOnMentionPolicy.Block` |
 | `Event.OnlyAGuess` (4) | `EventDetailRecall.Render`, `EventDetailRecallFacts`, `EventDetailSource`, `RumorHedge.TagFor` |
 | `Facts.Exposure` (4) | `KillAttemptPolicy.FallbackNarration`, `KillAttemptPolicy.NarratorTask`, `KillAttemptPolicy.ReactionHint`, `KillNarrationFacts` |
 | `Found.Amount` (4) | `GiftBundlePolicy.WholeLotHeld`, `ItemSaleFacts`, `ItemSalePolicy.DifferenceNote`, `LaidOutGood` |
@@ -277,7 +278,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `Encoding.UTF8` (2) | `StoryArchiveBranch.Index`, `StoryArchiveBranch.Walk` |
 | `EndCaptivityDetail.Death` (2) | `EnvoyReleaseFacts`, `QuestRescueCreditPolicy.CreditsPlayerRescue` |
 | `EquipmentElement.ItemModifier` (2) | `GiftQuantityPolicy.Resolve`, `WarLevyPayment.Counts` |
-| `Event.Magnitude` (2) | `PastCandidateFacts`, `PastOnMentionPolicy.Block` |
+| `Event.PlaceId` (2) | `NewsInterestPolicy.Order`, `NewsItemFacts` |
 | `Event.Type` (2) | `SpouseDivorceDemandFacts`, `SpouseDivorceDemandPolicy.ShouldDemand` |
 | `Events.FindLastIndex` (2) | `SkirmishLine`, `SkirmishMemoryText.CountIn` |
 | `FaceColorReader.Read` (2) | `AppearanceFacts`, `RaceLookPolicy.Apply` |
@@ -297,6 +298,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `IAgentOriginBase.BattleCombatant` (2) | `RankSoldierFacts`, `WomenInRanksPolicy.IsWoman` |
 | `IAgentOriginBase.Seed` (2) | `RankSoldierFacts`, `WomenInRanksPolicy.IsWoman` |
 | `IAgentOriginBase.UniqueSeed` (2) | `RankSoldierFacts`, `WomenInRanksPolicy.IsWoman` |
+| `Id.StartsWith` (2) | `NewsInterestPolicy.Order`, `NewsItemFacts` |
 | `IsBusy.Invoke` (2) | `InitiativeGrant`, `WorldInitiativePolicy.Decide` |
 | `Item.Tier` (2) | `HeldItem`, `ScatteredLootItem` |
 | `ItemObject.IsCivilian` (2) | `GiftEquipFacts`, `GiftEquipPolicy.WearsOnBattleSet` |
@@ -913,6 +915,8 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `NemesisBountyRewardPolicy.ComputeRelation`: `Hero.OneToOneConversationHero`
 - `NemesisRumorLine.Compose`: `Hero.OneToOneConversationHero`
 - `NemesisTurnFacts`: `Hero.GetTraitLevel`
+- `NewsInterestPolicy.Order`: `Event.Magnitude`, `Event.PlaceId`, `Id.StartsWith`, `SocialStationReader.StationOf`
+- `NewsItemFacts`: `Event.Magnitude`, `Event.PlaceId`, `Id.StartsWith`
 - `NotHisToSellFacts`: `Hero.Clan`
 - `NotableRecruitmentFacts`: `Hero.Clan`, `Hero.CurrentSettlement`, `Hero.IsAlive`, `Hero.IsChild`, `Hero.IsLord`, `Hero.IsNotable`, `Hero.IsPlayerCompanion`, `Hero.IsPrisoner`, `Hero.PartyBelongedTo`, `Hero.Power`
 - `NotableTradeFacts`: `Hero.Children`, `Hero.Clan`, `Hero.CurrentSettlement`, `Hero.Father`, `Hero.HomeSettlement`, `Hero.MapFaction`, `Hero.Mother`, `Hero.Spouse`, `PairBondReader.Points`
