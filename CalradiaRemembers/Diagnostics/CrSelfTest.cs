@@ -29062,16 +29062,52 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
+      /// <summary>
+      ///   Temptation needs a married player. GABRIEL'S RULE (13/10/2026, self-tests inject their fixtures): when he is unwed, he is
+      ///   wed to a disposable test spouse through the shared SeedPlayerMarriage, as the divorce and council tests do, and the
+      ///   marriage is dissolved again through the real MarriageDissolutionService afterwards.
+      /// </summary>
       private static string TestTemptation(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("temptation");
+         Hero arrangedSpouse = null;
 
+         try
+         {
+            // Only when the test can run at all: no wedding arranged for a test that would abort on adult content off.
+            if (Hero.MainHero != null && Hero.MainHero.Spouse == null && Temptation.TemptationBehavior.Instance != null
+                && ModSettings.AdultContentLevel != AdultContentLevel.Off)
+            {
+               Hero candidate = FindTestSpouseForPlayer();
+               string seedPath = candidate != null ? SeedPlayerMarriage(candidate, viaCr: false) : null;
+               if (seedPath != null) arrangedSpouse = candidate;
+               t.Note($"arranged: the player was unwed, married to {candidate?.Name.ToString() ?? "nobody"} (seed path={seedPath ?? "none"})");
+            }
+
+            TestTemptationWed(behavior, t);
+         }
+         finally
+         {
+            if (arrangedSpouse != null)
+            {
+               bool dissolved = MarriageDissolutionService.TryDissolvePlayerMarriage(arrangedSpouse, out string why);
+               // STAKE: the test leaves the player as it found him: unwed again.
+               t.Expect("testMarriageDissolved", dissolved && Hero.MainHero.Spouse == null, true);
+               t.Note($"restore: dissolved the test marriage={dissolved} ({why ?? "ok"})");
+            }
+         }
+
+         return t.Line();
+      }
+
+      private static void TestTemptationWed(NpcMemoryCampaignBehavior behavior, TestRun t)
+      {
          var b = Temptation.TemptationBehavior.Instance;
-         if (t.Abort(b == null, "temptation behavior not active")) return t.Line();
+         if (t.Abort(b == null, "temptation behavior not active")) return;
          Hero player = Hero.MainHero;
-         if (t.Abort(player?.Spouse == null || player.Spouse.IsDead, "the player is not married (a marriage is not injected: too destructive)")) return t.Line();
-         if (t.Abort(ModSettings.AdultContentLevel == AdultContentLevel.Off, "adult content is off: the romantic register is Platonic, so nobody may pursue")) return t.Line();
-         if (t.Abort(CrSettings.Instance == null, "no MCM settings instance")) return t.Line();
+         if (t.Abort(player?.Spouse == null || player.Spouse.IsDead, "the player is not married and no test spouse could be arranged")) return;
+         if (t.Abort(ModSettings.AdultContentLevel == AdultContentLevel.Off, "adult content is off: the romantic register is Platonic, so nobody may pursue")) return;
+         if (t.Abort(CrSettings.Instance == null, "no MCM settings instance")) return;
 
          List<Hero> candidates = Hero.AllAliveHeroes.Where(h => h != null && h != player && h != player.Spouse && h.Spouse == null
                && Mapping.ActionGate.Allows(h, ActionKind.Temptation) && h.GetTraitLevel(DefaultTraits.Honor) < TemptationIntentPolicy.HonourRestraintLevel)
@@ -29082,7 +29118,7 @@ namespace CalradiaRemembers.Diagnostics
                       && p.Romantic.Status is not (RomanticStatus.SecretLover or RomanticStatus.Committed or RomanticStatus.Estranged or RomanticStatus.Broken);
             })
             .Take(2).ToList();
-         if (t.Abort(candidates.Count == 0, "no met, unmarried, compatible, not-honourable adult to exercise")) return t.Line();
+         if (t.Abort(candidates.Count == 0, "no met, unmarried, compatible, not-honourable adult to exercise")) return;
 
          Hero npc = candidates[0];
          NpcProfile profile = behavior.Store.Get(npc.StringId);
@@ -29158,7 +29194,7 @@ namespace CalradiaRemembers.Diagnostics
 
          t.Expect("attractionRestored", profile.Romantic.AttractionToPlayer, attractionBefore);
 
-         return t.Line();
+         return;
       }
 
       private static string TestStolenLove(NpcMemoryCampaignBehavior behavior)
