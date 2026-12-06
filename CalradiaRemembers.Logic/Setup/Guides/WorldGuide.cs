@@ -72,23 +72,25 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Lords Approaching You.</summary>
       public static readonly SetupLine WorldInterceptionPacing = L("WorldInterceptionPacing",
-         "How often a lord rides out to talk with you on the road. It sets two things together: the daily chance that a lord sets " +
-         "out, and how long the same lord waits before wanting another word. Never switches it off entirely.\n\n" +
-         "Change it if you are stopped too often, or would like lords to start conversations more. Occasionally is the default. With The " +
-         "World's Initiative on, it also sets how many of its turns go to lords.");
+         "How often someone seeks you out for a word: a lord who rides out to you on the road, or, as you walk into a town, a lord " +
+         "there or a notable with a trouble of their own ground (bandits near the town, a lair in its hills, a good its market lacks). " +
+         "It sets two things together: the chance that someone asks (each day on the road, each time you enter a town), and how long " +
+         "the same person waits before wanting another word. Never switches it off entirely.\n\n" +
+         "Change it if you are stopped too often, or would like people to start conversations more. Occasionally is the default. With The " +
+         "World's Initiative on, it also sets how many of its turns go to them.");
 
       /// <summary>Lords Approaching You: Never.</summary>
-      public static readonly SetupLine WorldInterceptionPacingNever = L("WorldInterceptionPacingNever", "No lord rides out to you; the road is yours.");
+      public static readonly SetupLine WorldInterceptionPacingNever = L("WorldInterceptionPacingNever", "No one seeks you out: no lord rides out to you, no one asks for a word as you enter a town.");
 
       /// <summary>Lords Approaching You: Rarely.</summary>
-      public static readonly SetupLine WorldInterceptionPacingRarely = L("WorldInterceptionPacingRarely", "10% a day, the same lord waits 60 days.");
+      public static readonly SetupLine WorldInterceptionPacingRarely = L("WorldInterceptionPacingRarely", "10% a day or a visit, the same person waits 60 days.");
 
       /// <summary>Lords Approaching You: Occasionally.</summary>
       public static readonly SetupLine WorldInterceptionPacingOccasionally = L("WorldInterceptionPacingOccasionally",
-         "25% a day, the same lord waits 30 days (default).");
+         "25% a day or a visit, the same person waits 30 days (default).");
 
       /// <summary>Lords Approaching You: Often.</summary>
-      public static readonly SetupLine WorldInterceptionPacingOften = L("WorldInterceptionPacingOften", "50% a day, the same lord waits 15 days.");
+      public static readonly SetupLine WorldInterceptionPacingOften = L("WorldInterceptionPacingOften", "50% a day or a visit, the same person waits 15 days.");
 
       /// <summary>Lords Hold Their Course.</summary>
       public static readonly SetupLine WorldLordsHoldTheirCourse = L("WorldLordsHoldTheirCourse",

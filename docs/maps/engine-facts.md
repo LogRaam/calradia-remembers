@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-869 rules read 627 facts.
+869 rules read 628 facts.
 
 ## Facts read by more than one rule
 
@@ -1021,7 +1021,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `PrisonerTradePolicy.NotHisToSellNote`: `Hero.Clan`, `Hero.Name`, `Hero.PartyBelongedToAsPrisoner`, `OwnerClan.Leader`, `PartyBase.LeaderHero`
 - `PrisonerTradePolicy.PriceDifferenceNote`: `Hero.Father`, `Hero.Gold`, `Hero.Mother`, `Hero.Spouse`, `PairBondReader.Points`
 - `PrivacyAnswerFacts`: `PartyBelongedToAsPrisoner.LeaderHero`
-- `PrivateAudienceFacts`: `PartyBelongedToAsPrisoner.LeaderHero`
+- `PrivateAudienceFacts`: `ModSettings.RequestPrivateSpoken`, `PartyBelongedToAsPrisoner.LeaderHero`
 - `PromptKindFacts`: `Hero.CompanionOf`, `Hero.IsClanLeader`, `Hero.IsLord`, `Hero.IsPlayerCompanion`, `Hero.Spouse`
 - `PromptProfileFolders.List`: `Array.Empty`, `Directory.Exists`, `Directory.GetDirectories`, `ModuleHelper.GetModuleFullPath`
 - `PromptProfileReader.Read`: `Array.Empty`, `Directory.Exists`, `Directory.GetFiles`

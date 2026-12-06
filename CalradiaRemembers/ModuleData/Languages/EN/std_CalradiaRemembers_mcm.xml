@@ -285,7 +285,7 @@
     <string id="CR_MCM_LongMemoryBudget" text="Long Memory Budget (characters)" />
     <string id="CR_MCM_LongMemoryBudget_Hint" text="How many characters of earlier words a reply may recall, at most. 4000 (default) is about 1,000 tokens per reply. Used only with Long Memory on." />
     <string id="CR_MCM_InterceptionPacing" text="Lords Approaching You" />
-    <string id="CR_MCM_InterceptionPacing_Hint" text="How often a lord rides out to have a word with you on the road. Never switches it off entirely. Occasionally is the shipped feel. With The World's Initiative on, it sets how much of its turns lords get." />
+    <string id="CR_MCM_InterceptionPacing_Hint" text="How often someone seeks you out: a lord riding out on the road, or, as you enter a town, a lord or a notable with a local trouble. Never switches it off. Occasionally is the default. With The World's Initiative on, it sets their share of turns." />
     <string id="CR_MCM_InterceptionPacing_Never" text="Never" />
     <string id="CR_MCM_InterceptionPacing_Rarely" text="Rarely" />
     <string id="CR_MCM_InterceptionPacing_Occasionally" text="Occasionally" />

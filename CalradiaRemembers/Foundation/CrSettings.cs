@@ -803,8 +803,8 @@ namespace CalradiaRemembers.Foundation
       public int LongMemoryBudget { get; set; } = 4000;
 
       [SettingPropertyDropdown("{=CR_MCM_InterceptionPacing}Lords Approaching You", RequireRestart = false, Order = 2,
-         HintText = "{=CR_MCM_InterceptionPacing_Hint}How often a lord rides out to have a word with you on the road. Never switches it off " +
-                    "entirely. Occasionally is the shipped feel. With The World's Initiative on, it sets how much of its turns lords get.")]
+         HintText = "{=CR_MCM_InterceptionPacing_Hint}How often someone seeks you out: a lord riding out on the road, or, as you enter a town, " +
+                    "a lord or a notable with a local trouble. Never switches it off. Occasionally is the default. With The World's Initiative on, it sets their share of turns.")]
       [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
       public Dropdown<McmChoice> InterceptionPacing { get; set; } =
          McmChoice.List(2, "{=CR_MCM_InterceptionPacing_Never}Never", "{=CR_MCM_InterceptionPacing_Rarely}Rarely", "{=CR_MCM_InterceptionPacing_Occasionally}Occasionally", "{=CR_MCM_InterceptionPacing_Often}Often"); // default: Occasionally (today's behaviour)
