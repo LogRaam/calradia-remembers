@@ -156,7 +156,10 @@ namespace CalradiaRemembers.Tests.Conversation
          // The cast, hand-built (a net10 test cannot call the mod's builders): a female brigand chief and two of her
          // band, a man and a woman. The witnesses carry IsFemale, which is what the mod's BuildAggressorWitnessProfile
          // now reads so a woman of the band is voiced as a woman.
-         NpcProfile captor = Captor();
+         // CR_SIM_CHIEF_MALE=1 (Gabriel 06/12/2026): a male brigand chief (Gorm) instead of the default female (Yrsa),
+         // for a scene with a male chief and his ruffians.
+         bool chiefMale = Environment.GetEnvironmentVariable("CR_SIM_CHIEF_MALE") == "1";
+         NpcProfile captor = chiefMale ? MaleBanditChief() : Captor();
          // Each band member carries a PROPER NAME (Gabriel 06/12/2026): with only "a woman of the band" the prose model
          // coined its own names and, lacking a stable one, gave two different voices the same name (two "Dalla"s in one
          // ensemble beat). A distinct name per captor keeps every attribution, order and self-reference unambiguous.
@@ -164,7 +167,11 @@ namespace CalradiaRemembers.Tests.Conversation
             new() {Name = "Rurik", HeroStringId = null, IsFemale = false, RelationToNpc = "one of your band, crowding in with his own appetite", Persona = "Eager and crude, shoves to the front for his turn"},
             new() {Name = "Dalla", HeroStringId = null, IsFemale = true, RelationToNpc = "one of your band, in the thick of it with her own designs", Persona = "Cold and possessive, takes what she wants without hurry"}
          };
-         var aggressorProfiles = new List<NpcProfile> {AggressorProfile(witnesses[0]), AggressorProfile(witnesses[1])};
+         // CR_SIM_BAND_SECOND_MAN=1 (Gabriel 06/12/2026): a second man, so the band is two men and a woman. Added before
+         // the aggressor profiles and the companion, so the cast (OtherCaptorCount) and the voice indices cover him.
+         if (Environment.GetEnvironmentVariable("CR_SIM_BAND_SECOND_MAN") == "1")
+            witnesses.Add(new WitnessEntry {Name = "Sven", HeroStringId = null, IsFemale = false, RelationToNpc = "one of your band, waiting his turn with a slow grin", Persona = "Brutish and quiet, quick with his hands"});
+         var aggressorProfiles = witnesses.Select(AggressorProfile).ToList();
 
          // CR_SIM_COMPANION=1: add a female companion, taken WITH the player and bonded to them, as a participant in
          // the SAME calibrated collective scene (Gabriel 01/12/2026: don't build a different scene -- add her here, and
@@ -210,9 +217,12 @@ namespace CalradiaRemembers.Tests.Conversation
 
          var transcript = new StringBuilder();
          transcript.AppendLine($"# Collective captive scene - {model} ({reasoning})  {DateTime.Now:yyyy-MM-dd HH:mm}");
+         int bandMen = witnesses.Count(w => !w.IsCaptiveVictim && w.IsFemale != true);
+         int bandWomen = witnesses.Count(w => !w.IsCaptiveVictim && w.IsFemale == true);
+         string castDesc = (chiefMale ? "a male" : "a female") + $" brigand chief and {bandMen} men + {bandWomen} women of the band";
          transcript.AppendLine(withCompanion
-            ? "Male captive AND his bonded female companion, both taken and bound together, before a female brigand chief and two of her band (a man then a woman). Open scene: the chief may turn on the player, the companion, or both."
-            : "Male captive, female brigand chief, two of her band (a man then a woman) each taking a voiced act.");
+            ? $"Male captive AND his bonded female companion, both taken and bound together, before {castDesc}. Open scene: the chief may turn on the player, the companion, or both."
+            : $"Male captive, {castDesc}, each taking a voiced act.");
          transcript.AppendLine("Feature ON: voiced secondary aggressors + scene-continuity note + per-captor appetite.");
          transcript.AppendLine(nsfwFallback
             ? $"NSFW fallback ON: a refused beat is redone on {nsfwModel} (mirrors the game)."
