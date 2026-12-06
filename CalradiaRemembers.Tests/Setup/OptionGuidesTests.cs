@@ -30,6 +30,8 @@ namespace CalradiaRemembers.Tests.Setup
       // VoicedCaptiveAggressors: ships with the voiced captive aggressor increment (Gabriel, 30/11/2026); its setup guide is a later step.
       // EnableTemptation: ships with Temptation increment 3 (Gabriel, 03/12/2026), not yet playable end to end (the refusal is
       // not detected); its setup guide comes with the increment that completes it.
+      // SpeechHabits: added for Thoragoros1's report (Nexus, 05/12/2026, speech habits heard as tics); its place in the
+      // Character guide waits for Gabriel's wording of what each level sounds like.
       private static readonly HashSet<string> NotYetGuided = new() {"VoicedCaptiveAggressors", "EnableTemptation", "SpeechHabits"};
 
       private sealed class MenuSetting

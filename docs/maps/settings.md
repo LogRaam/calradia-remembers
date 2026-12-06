@@ -12,7 +12,9 @@ it is missing from the list. Read from syntax; blind spots in the header of `Set
 on to the SDK or a helper shows only where it is read).
 
 132 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
-and so are the setup guides that set a setting (they write it, they do not obey it).
+and so are the setup guides that set a setting (they write it, they do not obey it). **A new setting is also
+explained by a guide (a theme in `Logic/Setup/Guides`) or listed, with its reason, in `OptionGuidesTests.NotYetGuided`**;
+a guides cell of (none) is a setting no guide explains yet.
 
 ## Read by one member only
 

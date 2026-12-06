@@ -25,6 +25,8 @@
 // which write some eighty settings by reflection from a property name, did not show at all. The theme guides are read from the
 // helper calls in Logic/Setup/Guides that name a setting (Switch("Property", ...), NumberWhen(condition, "Property", ...));
 // a setting a guide only reads for its conditions (OptionGuide.Reads) is not a write and is not listed.
+// 05/12/2026 (Speech Habits): the new setting reached this map with its reader, and only OptionGuidesTests, read later,
+// said it was in no guide; the header now says so where a new setting is first looked up.
 
 #region
 
@@ -94,7 +96,9 @@ namespace CalradiaRemembers.Tests.Maps
          sb.AppendLine("on to the SDK or a helper shows only where it is read).");
          sb.AppendLine();
          sb.AppendLine($"{settings.Count} settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),");
-         sb.AppendLine("and so are the setup guides that set a setting (they write it, they do not obey it).");
+         sb.AppendLine("and so are the setup guides that set a setting (they write it, they do not obey it). **A new setting is also");
+         sb.AppendLine("explained by a guide (a theme in `Logic/Setup/Guides`) or listed, with its reason, in `OptionGuidesTests.NotYetGuided`**;");
+         sb.AppendLine("a guides cell of (none) is a setting no guide explains yet.");
          sb.AppendLine();
 
          List<Setting> single = settings.Where(s => play[s.Property].Count == 1).ToList();

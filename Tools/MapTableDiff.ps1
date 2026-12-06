@@ -8,6 +8,11 @@
 # So a changed row is paired with its old self by its first non-number cell, and printed as "column: old -> new" under
 # its table's own section heading; a row whose only change is its rank is counted, not printed; new and gone rows are
 # named. Lines outside tables are left to the raw diff.
+#
+# 05/12/2026 (Speech Habits commit): inventory.md's "Files of 1000 lines or more" printed "new row: Mod", because its
+# first non-number cell is the LAYER ("| 1000+ | Mod | `Foundation/ModSettings.cs` |"), a label many rows share; the
+# reader had to open the raw diff to learn which file it was. A row is now named by its first cell in backticks (an
+# identifier: a file, a type, a member), and only by its first non-number cell when no cell has one.
 
 function Split-MapRow([string] $line)
 {
@@ -18,10 +23,12 @@ function Split-MapRow([string] $line)
    return , @($inner -split "\|" | ForEach-Object { $_.Trim() })
 }
 
-# The cell that names a row: the first that is not a number or a count ("29000+", "12%"), with a trailing count dropped
-# ("`Hero.Father` (32)" names the same row as "`Hero.Father` (31)": engine-facts.md, 19/11/2026).
+# The cell that names a row: the first holding an identifier in backticks, else the first that is not a number or a
+# count ("29000+", "12%"), with a trailing count dropped ("`Hero.Father` (32)" names the same row as "`Hero.Father` (31)":
+# engine-facts.md, 19/11/2026).
 function Get-MapRowKey([string[]] $cells)
 {
+   foreach ($c in $cells) { if ($c -match "``") { return ($c -replace "\s*\(\d+\)$", "") } }
    foreach ($c in $cells) { if ($c -ne "" -and $c -notmatch "^[\d.,+%\-]+$") { return ($c -replace "\s*\(\d+\)$", "") } }
 
    return ($cells -join "|")
