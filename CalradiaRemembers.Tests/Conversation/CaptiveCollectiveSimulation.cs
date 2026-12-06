@@ -157,9 +157,12 @@ namespace CalradiaRemembers.Tests.Conversation
          // band, a man and a woman. The witnesses carry IsFemale, which is what the mod's BuildAggressorWitnessProfile
          // now reads so a woman of the band is voiced as a woman.
          NpcProfile captor = Captor();
+         // Each band member carries a PROPER NAME (Gabriel 06/12/2026): with only "a woman of the band" the prose model
+         // coined its own names and, lacking a stable one, gave two different voices the same name (two "Dalla"s in one
+         // ensemble beat). A distinct name per captor keeps every attribution, order and self-reference unambiguous.
          var witnesses = new List<WitnessEntry> {
-            new() {Name = "One of the brigands", HeroStringId = null, IsFemale = false, RelationToNpc = "one of your band, crowding in with his own appetite", Persona = "Eager and crude, shoves to the front for his turn"},
-            new() {Name = "A woman of the band", HeroStringId = null, IsFemale = true, RelationToNpc = "one of your band, in the thick of it with her own designs", Persona = "Cold and possessive, takes what she wants without hurry"}
+            new() {Name = "Rurik", HeroStringId = null, IsFemale = false, RelationToNpc = "one of your band, crowding in with his own appetite", Persona = "Eager and crude, shoves to the front for his turn"},
+            new() {Name = "Dalla", HeroStringId = null, IsFemale = true, RelationToNpc = "one of your band, in the thick of it with her own designs", Persona = "Cold and possessive, takes what she wants without hurry"}
          };
          var aggressorProfiles = new List<NpcProfile> {AggressorProfile(witnesses[0]), AggressorProfile(witnesses[1])};
 
@@ -429,6 +432,10 @@ namespace CalradiaRemembers.Tests.Conversation
                   voiceList.Add((oName, oProfile, false, oApp));
                transcript.AppendLine($"## Beat {beat} - ENSEMBLE [{voiceList.Count} voices] - stage {stage}, completedActs {director.CompletedActs}");
 
+               // The fixed roster the model must keep to, so no voice coins a new band member or reuses another's name
+               // (Gabriel 06/12/2026). Label() so a no-sight scene lists voices, not names.
+               string presentCaptors = Label(captor.Name) + " (the chief)" + string.Concat(others.Select(o => ", " + Label(o.Name)));
+
                string ensContinuity = CaptiveSceneContinuityPolicy.NoteFor(new CaptiveSceneContinuityFacts {
                   FeatureEnabled = true, CompletedActs = director.CompletedActs
                });
@@ -457,8 +464,9 @@ namespace CalradiaRemembers.Tests.Conversation
                      + Label(vName) + "):\n" + string.Join("\n\n", sceneSoFar)
                      + "\n\n[This is ONE shared moment: your band acts on the prisoner together, right now. "
                      + (isLead
-                        ? "Open the moment, and you MAY command your band by name to do things to the prisoner: they obey you."
+                        ? "Open the moment. You MAY command your band by name, but whoever acts this beat speaks for themselves right after you, so give the ORDER and narrate only your OWN hands on the prisoner, never their deed for them."
                         : "React to what " + Label(captor.Name) + " and the others just did and said above: build on it, never repeat or undo it.")
+                     + " The only captors here are " + presentCaptors + "; name each by that and no other, and never invent a new band member or give one captor's name to another."
                      + " If another captor is already using one part of the prisoner (the mouth, the face), take a DIFFERENT part so several are used at once -- one rides his face, another sinks onto his cock for her own peak, caring nothing for him -- and you may trade a look with the others over him."
                      + " Keep it short: your words and your act, not a long description."
                      + " You may speak TO the others by name as well as to the prisoner. Add YOUR own action and words as "
