@@ -23534,6 +23534,8 @@ namespace CalradiaRemembers.Diagnostics
 
             int recordBefore = chat.TranscriptLineCountForDiagnostics;
             t.Expect("aPureObservationIsTakenOffTheConversation", chat.TryHandleObservation("+I look around for anything I could use+"), true);
+            // Gabriel 07/12/2026: the player sees the senses at work while the narrator is asked.
+            t.Expect("aWaitingLineShowsAtOnce", chat.Messages.Count == 2 && chat.Messages[1].DisplayText != "A loose rock lies by your foot.", true);
             WaitForTheAnswer();
             t.Expect("theAnswerIsShownInTheObservationColour", chat.Messages.Count == 2 && chat.Messages.All(m => m.AuthorColor == ChatViewModel.ObservationColor), true);
             t.Expect("theNarratorsWordsAreShown", chat.Messages.LastOrDefault()?.DisplayText, "A loose rock lies by your foot.");

@@ -417,30 +417,33 @@
                                             Text="@DisplayText"
                                             IsDisabled="true" />
 
-                            <ListPanel Id="MessageBlocks"
-                                       DataSource="{Blocks}"
-                                       IsVisible="@HasBlocks"
-                                       WidthSizePolicy="StretchToParent"
-                                       HeightSizePolicy="CoverChildren"
-                                       HorizontalAlignment="Left"
-                                       VerticalAlignment="Top"
-                                       MarginLeft="@TextMarginLeft"
-                                       MarginRight="18"
-                                       IsDisabled="true"
-                                       StackLayout.LayoutMethod="VerticalTopToBottom">
-                              <ItemTemplate>
-                                <RichTextWidget WidthSizePolicy="StretchToParent"
-                                                HeightSizePolicy="CoverChildren"
-                                                HorizontalAlignment="Left"
-                                                VerticalAlignment="Top"
-                                                MarginTop="@TopGap"
-                                                Brush="@ClassicMessageFontBrush"
-                                                Brush.FontColor="@Color"
-                                                Brush.TextHorizontalAlignment="Left"
-                                                Text="@Text"
-                                                IsDisabled="true" />
-                              </ItemTemplate>
-                            </ListPanel>
+                            <!-- The margin and visibility live here: a widget with DataSource="{Blocks}" binds on the list, not the message. -->
+                            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    MarginLeft="@TextMarginLeft" MarginRight="18" IsVisible="@HasBlocks" IsDisabled="true">
+                              <Children>
+                                <ListPanel Id="MessageBlocks"
+                                           DataSource="{Blocks}"
+                                           WidthSizePolicy="StretchToParent"
+                                           HeightSizePolicy="CoverChildren"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Top"
+                                           IsDisabled="true"
+                                           StackLayout.LayoutMethod="VerticalTopToBottom">
+                                  <ItemTemplate>
+                                    <RichTextWidget WidthSizePolicy="StretchToParent"
+                                                    HeightSizePolicy="CoverChildren"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Top"
+                                                    MarginTop="@TopGap"
+                                                    Brush="@ClassicMessageFontBrush"
+                                                    Brush.FontColor="@Color"
+                                                    Brush.TextHorizontalAlignment="Left"
+                                                    Text="@Text"
+                                                    IsDisabled="true" />
+                                  </ItemTemplate>
+                                </ListPanel>
+                              </Children>
+                            </Widget>
 
                           </Children>
                         </Widget>

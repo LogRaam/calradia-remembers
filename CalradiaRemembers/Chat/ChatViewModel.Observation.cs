@@ -86,9 +86,14 @@ namespace CalradiaRemembers.Chat
       internal async Task RunObservationAsync(string question)
       {
          _observing = true;
+         ChatMessageViewModel waiting = null;
          try
          {
             _messages.Add(new ChatMessageViewModel(CrText.T("{=CR_CHAT_ObserveLine}You observe:") + " " + question.Trim(), ObservationColor));
+            // Gabriel 07/12/2026: without a sign that the senses are at work, "on a l'impression que le jeu a un probleme". The
+            // waiting line becomes the answer, as an NPC's "(considering...)" becomes his words.
+            waiting = new ChatMessageViewModel(CrText.T("{=CR_CHAT_ObserveWaiting}(you look closer...)"), ObservationColor);
+            _messages.Add(waiting);
             ChatManager.ScrollToBottom();
 
             ObservationFacts facts = ReadObservationFacts(question);
@@ -123,12 +128,12 @@ namespace CalradiaRemembers.Chat
             if (string.IsNullOrWhiteSpace(answer))
             {
                ModLog.Error($"[OBSERVE] the observation got no answer: {error ?? "empty"}");
-               _messages.Add(new ChatMessageViewModel(CrText.T("{=CR_CHAT_ObserveFailed}Nothing comes clear; you may look again."), ObservationColor));
+               waiting.DisplayText = CrText.T("{=CR_CHAT_ObserveFailed}Nothing comes clear; you may look again.");
             }
             else
             {
                ModLog.Info($"[OBSERVE] answered ({answer.Length} chars).");
-               _messages.Add(new ChatMessageViewModel(answer, ObservationColor));
+               waiting.DisplayText = answer;
             }
 
             ChatManager.ScrollToBottom();
@@ -136,6 +141,8 @@ namespace CalradiaRemembers.Chat
          catch (Exception ex)
          {
             ModLog.Error($"[OBSERVE] failed: {ex.GetType().Name}: {ex.Message}");
+            // Never leave the waiting line hanging.
+            if (waiting != null) waiting.DisplayText = CrText.T("{=CR_CHAT_ObserveFailed}Nothing comes clear; you may look again.");
          }
          finally
          {
