@@ -80,6 +80,18 @@ namespace CalradiaRemembers.Logic.Assemblies
         ///   so it can overlap every other flag; the ordinary availability gates (battle/army/mission) still apply.
         /// </summary>
         public bool IsPartyMember { get; init; } = false;
+
+        /// <summary>
+        ///   The hero leads their own party escorting the player's on the map right now (follow_me), whatever their
+        ///   faction. Rides with the player, so the Party council seats them (whiskeypatt, 07/12/2026).
+        /// </summary>
+        public bool IsEscortingPlayer { get; init; } = false;
+
+        /// <summary>
+        ///   The hero's party marches in the SAME army as the player's own party (one the player leads or joined).
+        ///   Such a hero is at the player's camp, so the army gate does not bar them, and the Party council seats them.
+        /// </summary>
+        public bool IsInPlayersArmy { get; init; } = false;
     }
 
     /// <summary>Whether a hero is seated at a council, and if not, the reason to show on the roster.</summary>

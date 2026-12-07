@@ -28,8 +28,10 @@ namespace CalradiaRemembers.Tests.Assemblies
                                                      bool parleyTarget = false,
                                                      double etaDays = 1d,
                                                      int relation = 0,
-                                                     bool atWar = false)
+                                                     bool atWar = false,
+                                                     bool alongside = false)
             => new() {
+                IsRidingAlongside = alongside,
                 IsPrisoner = prisoner, IsInPlayerParty = inParty, IsPlayerFaction = playerFaction,
                 IsParleyTarget = parleyTarget, EtaDays = etaDays, RelationToPlayer = relation,
                 AtWarWithPlayer = atWar
@@ -157,6 +159,36 @@ namespace CalradiaRemembers.Tests.Assemblies
 
             r.Attendance.Should().Be(CouncilAttendance.Ambassador);
             r.Reason.Should().Be(CouncilAttendanceReason.ParleyEnvoy);
+        }
+
+        // ── Riding alongside the player ─────────────────────────────────────
+
+        // STAKE: whiskeypatt (07/12/2026), lords of various factions follow the player. One riding close by sits in
+        // person, though not of the player's faction; without this he would be 'not invited' and never at the table.
+        [Test]
+        public void GIVEN_an_other_faction_lord_riding_alongside_and_close_WHEN_deciding_THEN_he_attends_in_person()
+        {
+            CouncilAttendanceResult r = Decide(Facts(playerFaction: false, alongside: true, etaDays: 0.1d));
+
+            r.Attendance.Should().Be(CouncilAttendance.InPerson);
+            r.Reason.Should().Be(CouncilAttendanceReason.RidingAlongside);
+        }
+
+        // STAKE: an escort left far behind is not at the camp table; seating him would be the 'felt magic' bug again.
+        [Test]
+        public void GIVEN_a_lord_riding_alongside_but_left_far_behind_WHEN_deciding_THEN_he_is_absent_as_too_far()
+        {
+            CouncilAttendanceResult r = Decide(Facts(playerFaction: false, alongside: true, etaDays: ThresholdDays + 1d));
+
+            r.Attendance.Should().Be(CouncilAttendance.Absent);
+            r.Reason.Should().Be(CouncilAttendanceReason.TooFar);
+        }
+
+        // STAKE: a rider's regard does not send him home: he chose to ride with the player and is at the fire.
+        [Test]
+        public void GIVEN_a_cold_lord_riding_alongside_WHEN_deciding_THEN_he_still_sits()
+        {
+            Decide(Facts(alongside: true, relation: -60, etaDays: 0d)).Attendance.Should().Be(CouncilAttendance.InPerson);
         }
 
         // ── Other faction, not sought for a parley ──────────────────────────

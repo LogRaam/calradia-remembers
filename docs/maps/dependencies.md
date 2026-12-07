@@ -98,7 +98,7 @@ Used by the most: `CalradiaRemembers.Logic` (82), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Appearance` | 3 | 8 |
 | `CalradiaRemembers.Appreciations` | 5 | 14 |
 | `CalradiaRemembers.Arrests` | 12 | 7 |
-| `CalradiaRemembers.Assemblies` | 15 | 7 |
+| `CalradiaRemembers.Assemblies` | 16 | 7 |
 | `CalradiaRemembers.Bastards` | 12 | 4 |
 | `CalradiaRemembers.Battles` | 10 | 4 |
 | `CalradiaRemembers.Behaviors` | 31 | 44 |
@@ -113,7 +113,7 @@ Used by the most: `CalradiaRemembers.Logic` (82), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Dynasty` | 5 | 3 |
 | `CalradiaRemembers.Edicts` | 3 | 4 |
 | `CalradiaRemembers.Encyclopedia` | 17 | 0 |
-| `CalradiaRemembers.Escort` | 4 | 7 |
+| `CalradiaRemembers.Escort` | 4 | 8 |
 | `CalradiaRemembers.Foundation` | 14 | 64 |
 | `CalradiaRemembers.GUI` | 2 | 4 |
 | `CalradiaRemembers.GameState` | 44 | 22 |
@@ -739,7 +739,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 
 ### CalradiaRemembers.Assemblies
 
-- uses: `CalradiaRemembers.Arrests`, `CalradiaRemembers.Behaviors`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Foundation`, `CalradiaRemembers.GameState`, `CalradiaRemembers.Grudges`, `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Assemblies`, `CalradiaRemembers.Logic.Grudges`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Missions`, `CalradiaRemembers.Paths`, `CalradiaRemembers.Travel`, `CalradiaRemembers.WorldEvents`, `NpcMemoryService.Core.Models`
+- uses: `CalradiaRemembers.Arrests`, `CalradiaRemembers.Behaviors`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Escort`, `CalradiaRemembers.Foundation`, `CalradiaRemembers.GameState`, `CalradiaRemembers.Grudges`, `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Assemblies`, `CalradiaRemembers.Logic.Grudges`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Missions`, `CalradiaRemembers.Paths`, `CalradiaRemembers.Travel`, `CalradiaRemembers.WorldEvents`, `NpcMemoryService.Core.Models`
 - used by: `CalradiaRemembers`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.GameState`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Quests`, `CalradiaRemembers.WarCouncil`
 
 ### CalradiaRemembers.Bastards
@@ -815,7 +815,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 ### CalradiaRemembers.Escort
 
 - uses: `CalradiaRemembers.Foundation`, `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Escort`, `CalradiaRemembers.Mapping`
-- used by: `CalradiaRemembers`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.GameState`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Marriage`, `CalradiaRemembers.Witnesses`
+- used by: `CalradiaRemembers`, `CalradiaRemembers.Assemblies`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.GameState`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Marriage`, `CalradiaRemembers.Witnesses`
 
 ### CalradiaRemembers.Foundation
 

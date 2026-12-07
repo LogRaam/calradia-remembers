@@ -40,7 +40,9 @@ namespace CalradiaRemembers.Logic.Assemblies
             if (scope != CouncilScope.Parley)
             {
                 if (f.IsInBattle) return new CouncilEligibility(false, CouncilExclusionReason.InBattle);
-                if (f.IsInArmy) return new CouncilEligibility(false, CouncilExclusionReason.InArmy);
+                // An army the player marches in is not "away": its lords camp with the player (whiskeypatt, 07/12/2026;
+                // it also kept the player's own riders from a Party council whenever the player joined an army).
+                if (f.IsInArmy && !f.IsInPlayersArmy) return new CouncilEligibility(false, CouncilExclusionReason.InArmy);
                 if (f.IsOnMission) return new CouncilEligibility(false, CouncilExclusionReason.OnMission);
             }
 
@@ -65,7 +67,8 @@ namespace CalradiaRemembers.Logic.Assemblies
                     belongs = f.IsParleyCounterpart;
                     break;
                 case CouncilScope.Party:
-                    belongs = f.IsPartyMember;
+                    // Everyone riding with the player: in their party, escorting it with their own men, or in their army.
+                    belongs = f.IsPartyMember || f.IsEscortingPlayer || f.IsInPlayersArmy;
                     break;
                 default:
                     belongs = false;

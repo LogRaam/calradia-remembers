@@ -42,7 +42,10 @@ namespace CalradiaRemembers.Logic.Assemblies
         Declined,
 
         /// <summary>An other-faction candidate not sought for a parley: not a council candidate at all.</summary>
-        OtherFactionNotInvited
+        OtherFactionNotInvited,
+
+        /// <summary>Rides alongside the player with their own men (an escort, or a lord of the player's army) and is close: attends in person.</summary>
+        RidingAlongside
     }
 
     /// <summary>
@@ -72,6 +75,12 @@ namespace CalradiaRemembers.Logic.Assemblies
 
         /// <summary>The candidate's faction is at open war with the player right now.</summary>
         public bool AtWarWithPlayer { get; init; }
+
+        /// <summary>
+        ///   Rides alongside the player with their own party: escorting it (follow_me), or marching in the player's army.
+        ///   Whatever their faction; <see cref="EtaDays" /> still says whether they kept up.
+        /// </summary>
+        public bool IsRidingAlongside { get; init; }
     }
 
     /// <summary>The one outcome of an attendance decision: how the hero shows up, and why.</summary>
@@ -131,6 +140,12 @@ namespace CalradiaRemembers.Logic.Assemblies
 
             if (facts.IsParleyTarget)
                 return new CouncilAttendanceResult(CouncilAttendance.Ambassador, CouncilAttendanceReason.ParleyEnvoy);
+            // whiskeypatt (07/12/2026): lords who follow the player into the field sit with them, whatever their faction;
+            // they came of their own will, so only distance counts (an escort left far behind is not at the table).
+            if (facts.IsRidingAlongside)
+                return facts.EtaDays <= thresholdDays
+                    ? new CouncilAttendanceResult(CouncilAttendance.InPerson, CouncilAttendanceReason.RidingAlongside)
+                    : new CouncilAttendanceResult(CouncilAttendance.Absent, CouncilAttendanceReason.TooFar);
 
             if (facts.IsPlayerFaction)
             {

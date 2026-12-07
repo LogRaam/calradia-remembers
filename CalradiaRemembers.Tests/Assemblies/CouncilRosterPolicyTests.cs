@@ -26,8 +26,47 @@ namespace CalradiaRemembers.Tests.Assemblies
                                                      bool onMission = false,
                                                      bool alliedLeader = false,
                                                      bool parleyCounterpart = false,
-                                                     bool partyMember = false)
-            => new CouncilMembershipFacts {IsAlive = alive, IsPrisoner = prisoner, IsInBattle = inBattle, IsCompanion = companion, IsImmediateFamily = family, IsClanLord = clanLord, IsInArmy = inArmy, IsOnMission = onMission, IsAlliedLeader = alliedLeader, IsParleyCounterpart = parleyCounterpart, IsPartyMember = partyMember};
+                                                     bool partyMember = false,
+                                                     bool escorting = false,
+                                                     bool playersArmy = false)
+            => new CouncilMembershipFacts {IsEscortingPlayer = escorting, IsInPlayersArmy = playersArmy, IsAlive = alive, IsPrisoner = prisoner, IsInBattle = inBattle, IsCompanion = companion, IsImmediateFamily = family, IsClanLord = clanLord, IsInArmy = inArmy, IsOnMission = onMission, IsAlliedLeader = alliedLeader, IsParleyCounterpart = parleyCounterpart, IsPartyMember = partyMember};
+
+        // STAKE: whiskeypatt (07/12/2026), three lords follow the player hunting and only one can be talked to. A lord
+        // escorting the player with his own men, of any faction, sits at the council of those riding with them.
+        [Test]
+        public void GIVEN_a_lord_escorting_the_player_WHEN_the_party_council_is_gathered_THEN_he_is_seated()
+        {
+            CouncilRosterPolicy.Evaluate(CouncilScope.Party, Member(escorting: true)).Eligible.Should().BeTrue();
+        }
+
+        // STAKE: riding with the player is not belonging to their house; an escort must not vote at a clan lords' council.
+        [Test]
+        public void GIVEN_a_lord_escorting_the_player_WHEN_a_clan_lords_council_is_gathered_THEN_he_is_not_of_that_council()
+        {
+            CouncilRosterPolicy.Evaluate(CouncilScope.ClanLords, Member(escorting: true)).Reason.Should().Be(CouncilExclusionReason.NotOfThisCouncil);
+        }
+
+        // STAKE: a lord marching in the player's own army camps with them; the army gate, meant for lords away at war,
+        // must not bar him, and the council of those riding with the player seats him.
+        [Test]
+        public void GIVEN_a_lord_in_the_players_army_WHEN_the_party_council_is_gathered_THEN_he_is_seated()
+        {
+            CouncilRosterPolicy.Evaluate(CouncilScope.Party, Member(inArmy: true, playersArmy: true)).Eligible.Should().BeTrue();
+        }
+
+        // STAKE: when the player joins an army, their own party is in it too; their riders must still sit with them.
+        [Test]
+        public void GIVEN_the_player_rides_in_an_army_WHEN_their_party_council_is_gathered_THEN_their_riders_still_sit()
+        {
+            CouncilRosterPolicy.Evaluate(CouncilScope.Party, Member(partyMember: true, inArmy: true, playersArmy: true)).Eligible.Should().BeTrue();
+        }
+
+        // STAKE: an army the player is NOT in still keeps a lord from the table, as before.
+        [Test]
+        public void GIVEN_a_lord_in_another_army_WHEN_a_council_is_gathered_THEN_the_army_still_bars_him()
+        {
+            CouncilRosterPolicy.Evaluate(CouncilScope.ClanLords, Member(clanLord: true, inArmy: true)).Reason.Should().Be(CouncilExclusionReason.InArmy);
+        }
 
         // The straight case: a companion is seated at a companions' council. If this failed the right-hand roster
         // would be empty and the player would have no one to address.

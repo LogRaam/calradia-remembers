@@ -10,6 +10,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using CalradiaRemembers.Escort;
 using CalradiaRemembers.Foundation;
 using CalradiaRemembers.Logic.Assemblies;
 using CalradiaRemembers.Missions;
@@ -100,8 +101,9 @@ namespace CalradiaRemembers.Assemblies
             bool inMainParty = party != null && party == MobileParty.MainParty;
             bool leadsOwnParty = !inMainParty && party != null && party.LeaderHero == hero;
             string settlementName = party == null ? hero?.CurrentSettlement?.Name?.ToString() : null;
+            bool alongside = !inMainParty && (IsEscortingPlayer(hero) || IsInPlayersArmy(hero));
 
-            return MemberPresenceDescriber.Describe(new MemberPresenceFacts(inMainParty, leadsOwnParty, settlementName));
+            return MemberPresenceDescriber.Describe(new MemberPresenceFacts(inMainParty, leadsOwnParty, settlementName) {RidesAlongside = alongside});
          }
          catch (Exception ex)
          {
@@ -109,6 +111,18 @@ namespace CalradiaRemembers.Assemblies
 
             return MemberPresenceDescriber.Describe(new MemberPresenceFacts(false, false, null));
          }
+      }
+
+      /// <summary>True when this hero's own party escorts the player's on the map right now (follow_me), whatever their faction.</summary>
+      internal static bool IsEscortingPlayer(Hero hero)
+         => hero != null && hero.PartyBelongedTo != MobileParty.MainParty && FollowMeBehavior.Instance?.IsEscorting(hero.StringId) == true;
+
+      /// <summary>True when this hero's party marches in the same army as the player's own party.</summary>
+      internal static bool IsInPlayersArmy(Hero hero)
+      {
+         Army army = MobileParty.MainParty?.Army;
+
+         return army != null && hero?.PartyBelongedTo?.Army == army;
       }
 
       #region private
@@ -147,18 +161,37 @@ namespace CalradiaRemembers.Assemblies
       // Everyone riding WITH the player right now: every hero in the main party's roster (companions and any kin
       // or lord travelling along), except the player, old enough to sit. Gathered from PRESENCE, so a council of
       // the party seats exactly who is at hand, unlike Family/ClanLords which answer the ban wherever they stand.
+      // whiskeypatt (07/12/2026): "if you have multiple lords follow you out into the field and you talk to one,
+      // would love the option to include the ones around too". So the lords escorting the player with their own
+      // men (follow_me), whatever their faction, and the leaders of the parties in the player's army ride with
+      // them too. How close they kept is CouncilAttendancePolicy's to judge.
       private static IEnumerable<Hero> PartyMembers()
       {
          MobileParty main = MobileParty.MainParty;
          if (main?.MemberRoster == null) yield break;
 
+         var seen = new HashSet<Hero>();
          foreach (TroopRosterElement el in main.MemberRoster.GetTroopRoster())
          {
             Hero h = el.Character?.HeroObject;
-            if (h is {IsAlive: true} && h != Hero.MainHero && CouncilRosterPolicy.IsOldEnoughToSit((int) h.Age))
-               yield return h;
+            if (CanRideToTheTable(h) && seen.Add(h)) yield return h;
+         }
+
+         foreach (string id in FollowMeBehavior.Instance?.EscortingLordIds ?? Enumerable.Empty<string>())
+         {
+            Hero h = Hero.FindFirst(x => x.StringId == id);
+            if (CanRideToTheTable(h) && seen.Add(h)) yield return h;
+         }
+
+         foreach (MobileParty p in main.Army?.Parties ?? Enumerable.Empty<MobileParty>())
+         {
+            Hero h = p == main ? null : p?.LeaderHero;
+            if (CanRideToTheTable(h) && seen.Add(h)) yield return h;
          }
       }
+
+      private static bool CanRideToTheTable(Hero h)
+         => h is {IsAlive: true} && h != Hero.MainHero && CouncilRosterPolicy.IsOldEnoughToSit((int) h.Age);
 
       // A parley's roster (author's decision): a single-seat pool, the LEADER of the specific enemy faction the
       // parley was convened against, the negotiating counterpart. No target stored (or it no longer resolves,
@@ -262,7 +295,7 @@ namespace CalradiaRemembers.Assemblies
          bool isPartyMember = hero.PartyBelongedTo == MobileParty.MainParty && hero != player
                             && CouncilRosterPolicy.IsOldEnoughToSit((int) hero.Age);
 
-         return new CouncilMembershipFacts {IsAlive = hero.IsAlive, IsPrisoner = hero.IsPrisoner, IsInBattle = hero.PartyBelongedTo?.MapEvent != null, IsCompanion = hero.IsPlayerCompanion, IsImmediateFamily = isFamily, IsClanLord = clan != null && hero.Clan == clan && hero.IsLord && hero != player && CouncilRosterPolicy.IsOldEnoughToSit((int) hero.Age), IsInArmy = hero.PartyBelongedTo?.Army != null, IsOnMission = CompanionMissionBehavior.Instance?.IsAway(hero.StringId) ?? false, IsAlliedLeader = isAlliedLeader, IsParleyCounterpart = isParleyCounterpart, IsPartyMember = isPartyMember};
+         return new CouncilMembershipFacts {IsEscortingPlayer = IsEscortingPlayer(hero) && CanRideToTheTable(hero), IsInPlayersArmy = IsInPlayersArmy(hero) && CanRideToTheTable(hero), IsAlive = hero.IsAlive, IsPrisoner = hero.IsPrisoner, IsInBattle = hero.PartyBelongedTo?.MapEvent != null, IsCompanion = hero.IsPlayerCompanion, IsImmediateFamily = isFamily, IsClanLord = clan != null && hero.Clan == clan && hero.IsLord && hero != player && CouncilRosterPolicy.IsOldEnoughToSit((int) hero.Age), IsInArmy = hero.PartyBelongedTo?.Army != null, IsOnMission = CompanionMissionBehavior.Instance?.IsAway(hero.StringId) ?? false, IsAlliedLeader = isAlliedLeader, IsParleyCounterpart = isParleyCounterpart, IsPartyMember = isPartyMember};
       }
 
       #endregion

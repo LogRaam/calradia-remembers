@@ -200,7 +200,10 @@ namespace CalradiaRemembers.Assemblies
             EtaDays = isInPlayerParty || isWithPlayerArmy ? 0.0 : EstimateEtaDays(hero),
             RelationToPlayer = profile?.ReputationWithPlayer ?? 0,
             AtWarWithPlayer = hero.MapFaction != null && Hero.MainHero?.MapFaction != null
-                              && FactionManager.IsAtWarAgainstFaction(hero.MapFaction, Hero.MainHero.MapFaction)
+                              && FactionManager.IsAtWarAgainstFaction(hero.MapFaction, Hero.MainHero.MapFaction),
+            // An escort's distance is still measured: one left far behind is not at the table.
+            IsRidingAlongside = scope == CouncilScope.Party && !isInPlayerParty
+                                && (isWithPlayerArmy || CouncilRosterResolver.IsEscortingPlayer(hero))
          };
       }
 

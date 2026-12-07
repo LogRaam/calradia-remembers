@@ -25,6 +25,7 @@ using CalradiaRemembers.Witnesses;
 using CalradiaRemembers.Commitments;
 using CalradiaRemembers.Companions;
 using CalradiaRemembers.Duels;
+using CalradiaRemembers.Escort;
 using CalradiaRemembers.Dynasty;
 using CalradiaRemembers.Foundation;
 using CalradiaRemembers.GameState;
@@ -750,6 +751,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("assembly_arrival", Severity.Light, "Mechanical (ASSEMBLY Inc 1 slice 2): convenes + sets two lords EnRoute, then drives the two runtime transitions: one reaches the host and seats Present, the deadline turns the other into an ambassador; cancels after (no map travel, no LLM)", TestAssemblyArrival),
          new SelfTest("assembly_revalidate", Severity.Light, "Mechanical (ASSEMBLY Inc 1 robustness): the daily re-validation reads the live host + traveller state and leaves a healthy assembly intact (host/traveller edge combinations are pinned by the pure policy tests)", TestAssemblyRevalidate),
          new SelfTest("council_parley_snapshot", Severity.Light, "Mechanical (Parley council): CouncilSessionSnapshot's additive ParleyTargetFactionId field round-trips through the exact JsonConvert path CouncilSessionBehavior.SyncData uses, both WITH a value set and WITHOUT one present in the JSON at all (an old pre-Parley snapshot) -> the missing-field case must deserialize to null rather than throw. No live campaign state touched", TestCouncilParleySnapshot),
+         new SelfTest("council_seats_riders", Severity.Light, "Player wish (whiskeypatt, 07/12/2026): lords who follow the player into the field, whatever their faction, should sit at the council of those riding with them. Records a real lord of another clan (another faction when one exists) as escorting the player through FollowMeBehavior's seam (his party is not steered), asserts the Party council's roster seats him, that the lift's re-check (EvaluateNow) agrees, and that attendance judges him as a rider (in person when close, too far when left behind, never 'not invited'); then forgets the escort and asserts he is no longer seated. Restores the escort list", TestCouncilSeatsRiders),
          new SelfTest("council_attendance", Severity.Light, "Mechanical (Convergence Inc 2; the dead never sit, Maifailun 30/09/2026): drives the REAL CouncilAttendanceResolver.Resolve against the live campaign for CouncilScope.Party -> every hero it seats is InParty (skips if the party carries no other hero); then, mechanically, feeds CouncilAttendancePolicy.Decide a constructed far own-faction fact directly -> asserts Absent/TooFar and never Ambassador (the 'your own house never sends a stand-in' guarantee); a live prisoner, if any exists, resolves to Absent/Prisoner. No world mutation", TestCouncilAttendance),
          new SelfTest("council_roster_swap", Severity.Light, "Mechanical (Convergence Inc 3a): for a live NON-parley scope (ClanLords), every hero CouncilAttendanceResolver.SeatedInPersonHeroes seats is independently re-judged InPerson via DebugDecideFor, no seated hero is a prisoner, and no Absent-rated candidate from the scope's own pool got seated (the 'war council felt magic' fix: a far own-faction lord is now absent). For Parley, asserts the helper is still a pure pass-through to the OLD CouncilRosterResolver.Seated (identical set), proving this increment left that scope untouched. Marries the player to a disposable test spouse (GABRIEL'S RULE, 13/10/2026, dissolved after) when the campaign has no ClanLords candidate at all; MANUAL only if none could be arranged", TestCouncilRosterSwap),
          new SelfTest("envoy_identity", Severity.Light, "Mechanical (Convergence Inc 4): picks any live OTHER-faction kingdom leader, drives the REAL EnvoyFactory.Create -> asserts a non-null synthetic profile whose Name is 'Herald of {faction}', whose persona names both the faction and the leader, whose Id starts with 'cr_envoy_', and which was NEVER written to the store (Store.Get right after Create is null). Skips MANUAL when no other-faction kingdom has a live leader. No world mutation, nothing to clean up (never persisted)", TestEnvoyIdentity),
@@ -3136,6 +3138,50 @@ namespace CalradiaRemembers.Diagnostics
       // house never sends a stand-in to its own table, see CouncilAttendancePolicy's own header); a real
       // prisoner, if this campaign happens to have one, resolves Absent/Prisoner through the resolver's own
       // per-hero projection (DebugDecideFor), not just the pure policy called directly. No world mutation.
+      // whiskeypatt (07/12/2026): "if you have multiple lords follow you out into the field and you talk to one, would
+      // love the option to include the ones around too". The escort is recorded through a seam, so the lord's AI is
+      // never touched, and forgotten again at the end.
+      private static string TestCouncilSeatsRiders(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("council_seats_riders");
+         FollowMeBehavior follow = FollowMeBehavior.Instance;
+         if (t.Skip(follow == null || Hero.MainHero == null || MobileParty.MainParty == null, "no campaign or no escort behaviour")) return t.Line();
+
+         IFaction mine = Hero.MainHero.MapFaction;
+         List<Hero> lords = Hero.AllAliveHeroes.Where(h => h != null && h.IsLord && h != Hero.MainHero && h.Clan != Clan.PlayerClan
+                                                        && !h.IsPrisoner && h.PartyBelongedTo != null && h.PartyBelongedTo.LeaderHero == h
+                                                        && h.PartyBelongedTo.Army == null && h.PartyBelongedTo.MapEvent == null
+                                                        && CouncilRosterPolicy.IsOldEnoughToSit((int) h.Age) && !follow.IsEscorting(h.StringId)
+                                                        && Mapping.ActionGate.Allows(h, ActionKind.CouncilSeat)).ToList();
+         Hero rider = lords.FirstOrDefault(h => h.MapFaction != mine) ?? lords.FirstOrDefault();
+         if (t.Skip(rider == null, "no free lord leading his own party to ride with the player")) return t.Line();
+
+         t.Note($"rider={rider.Name} of {rider.MapFaction?.Name}, player's faction {mine?.Name}");
+         t.Expect("notSeatedBeforeRiding", CouncilRosterResolver.Seated(CouncilScope.Party).Contains(rider), false);
+
+         follow.MarkEscortingForDiagnostics(rider.StringId, true);
+         try
+         {
+            t.Expect("theRiderIsSeated", CouncilRosterResolver.Seated(CouncilScope.Party).Contains(rider), true);
+            t.Expect("theLiftAgrees", CouncilRosterResolver.EvaluateNow(CouncilScope.Party, rider).Eligible, true);
+            t.Expect("notOfAClanLordsCouncil", CouncilRosterResolver.Seated(CouncilScope.ClanLords).Contains(rider), false);
+
+            CouncilAttendanceResult v = CouncilAttendanceResolver.DebugDecideFor(rider, CouncilScope.Party, CouncilAttendanceResolver.DefaultThresholdDays);
+            t.Note($"attendance={v.Attendance}, reason={v.Reason}");
+            t.Expect("judgedAsARider", v.Reason == CouncilAttendanceReason.RidingAlongside || v.Reason == CouncilAttendanceReason.TooFar, true);
+            t.Expect("inPersonOnlyWhenClose", v.Attendance == CouncilAttendance.InPerson, v.Reason == CouncilAttendanceReason.RidingAlongside);
+            t.Expect("saidToRideAlongside", CouncilRosterResolver.DescribePresence(rider).Contains("alongside"), true);
+         }
+         finally
+         {
+            follow.MarkEscortingForDiagnostics(rider.StringId, false);
+         }
+
+         t.Expect("goneOnceTheEscortEnds", CouncilRosterResolver.Seated(CouncilScope.Party).Contains(rider), false);
+
+         return t.Line();
+      }
+
       private static string TestCouncilAttendance(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("council_attendance");

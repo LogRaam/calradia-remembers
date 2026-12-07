@@ -22,6 +22,7 @@ namespace CalradiaRemembers.Logic.Assemblies
             InMainParty = inMainParty;
             LeadsOwnParty = leadsOwnParty;
             SettlementName = settlementName;
+            RidesAlongside = false;
         }
 
         /// <summary>The member rides in the player's own party right now.</summary>
@@ -36,6 +37,9 @@ namespace CalradiaRemembers.Logic.Assemblies
         ///   not applicable.
         /// </summary>
         public string SettlementName { get; }
+
+        /// <summary>The member leads their own party riding alongside the player's (an escort, or a lord of the player's army).</summary>
+        public bool RidesAlongside { get; init; }
     }
 
     /// <summary>
@@ -55,6 +59,7 @@ namespace CalradiaRemembers.Logic.Assemblies
         public static string Describe(MemberPresenceFacts facts)
         {
             if (facts.InMainParty) return "at your side in your party";
+            if (facts.RidesAlongside) return "riding alongside you with their own company";
             if (facts.LeadsOwnParty) return "leading their own company";
 
             return string.IsNullOrWhiteSpace(facts.SettlementName)

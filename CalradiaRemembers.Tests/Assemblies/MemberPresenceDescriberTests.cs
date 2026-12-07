@@ -38,6 +38,15 @@ namespace CalradiaRemembers.Tests.Assemblies
                 .Should().Be("leading their own company");
         }
 
+        // STAKE: whiskeypatt (07/12/2026), a lord seated because he rides alongside with his own men must be told so,
+        // not as 'leading their own company' elsewhere, or he would speak as if far from the player's fire.
+        [Test]
+        public void GIVEN_a_member_riding_alongside_with_their_own_party_WHEN_describing_THEN_riding_alongside()
+        {
+            MemberPresenceDescriber.Describe(new MemberPresenceFacts(false, true, null) {RidesAlongside = true})
+                .Should().Be("riding alongside you with their own company");
+        }
+
         // A companion or family member with no command of their own, sitting in a named town, is a second
         // shape of "seated but not travelling with you" the prompt must name honestly and specifically.
         [Test]

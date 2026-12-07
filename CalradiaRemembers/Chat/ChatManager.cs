@@ -1312,7 +1312,7 @@ namespace CalradiaRemembers.Chat
             CouncilScope.ClanLords => "a lord of the player's clan, seated at this council",
             CouncilScope.WarCouncil => "an allied lord seated at this war council",
             CouncilScope.Parley => "the enemy leader this parley was sought with",
-            CouncilScope.Party => "one riding with the player, seated at this council",
+            CouncilScope.Party => "one riding with the player (in their party, or alongside it with their own men), seated at this council",
             CouncilScope.Trial => "a lord of the realm, sitting in judgement of the player",
             _ => "a companion in the player's service, seated at this council"
          };

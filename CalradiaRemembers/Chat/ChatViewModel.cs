@@ -1631,8 +1631,8 @@ namespace CalradiaRemembers.Chat
                "first word to the accused, as hard or as fair as their regard runs. No verdict yet: the accused has not " +
                "been heard.]",
             CouncilScope.Party =>
-               "[The player has gathered everyone riding with them: their companions, and any kin or lords " +
-               "travelling in the party, are together at the player's word. Describe the camp or hall settling in, " +
+               "[The player has gathered everyone riding with them: their companions, any kin or lords " +
+               "travelling in the party, and any lords riding alongside with their own men, are together at the player's word. Describe the camp or hall settling in, " +
                "briefly, then let EACH one present greet the player and settle in as the council opens, in their " +
                "own voice and true to their AGE and their bond.]",
             _ =>

@@ -58,6 +58,19 @@ namespace CalradiaRemembers.Escort
         /// <summary>The StringIds of every lord currently escorting the player (a snapshot copy, safe to enumerate).</summary>
         public IEnumerable<string> EscortingLordIds => _active.Select(e => e.LordId).ToList();
 
+        /// <summary>
+        ///   Test seam (cr.test council_seats_riders): records, or forgets, an escort WITHOUT steering the lord's party,
+        ///   so a self-test can seat a rider and leave the lord's own AI untouched. True when the record changed.
+        /// </summary>
+        internal bool MarkEscortingForDiagnostics(string lordId, bool escorting)
+        {
+            if (string.IsNullOrEmpty(lordId) || IsEscorting(lordId) == escorting) return false;
+            if (escorting) _active.Add(new EscortRecord {LordId = lordId, DaysRemaining = EscortEligibilityPolicy.TermDays});
+            else _active.RemoveAll(e => e.LordId == lordId);
+
+            return true;
+        }
+
         /// <summary>A one-line-per-escort summary, for diagnostics.</summary>
         public string DescribeActive()
         {
