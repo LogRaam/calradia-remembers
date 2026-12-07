@@ -2,7 +2,7 @@
 
 All notable changes to the mod, newest first. Dates are calendar dates.
 
-## Next version: 2.9.3 (2.9.2 is live and frozen since 2026-12-06)
+## Next version: 3.0.0 (2.9.2 is live and frozen since 2026-12-06)
 
 - **Paragraphs and gestures in your own lines: Shift+Enter, and blocks in the review panel and your bubble** (Modslave, Discord 06/12/2026: "I'd at least like to have the ability to provide format parity" with the NPC's paragraphed replies). Bannerlord's text box cannot hold a line break, so Shift+Enter types a paragraph mark (a pilcrow, or a bar in the Chinese, Japanese and Korean fonts, which have no pilcrow); it becomes a real paragraph break when the line is sent, once, at the top of `ExecuteSendMessage`, so the transcript, the model and every side path read the sent form. The review panel (the "<" button) now shows the text in blocks, and a sent line with a paragraph or an *asterisk* gesture shows the same blocks in its bubble: speech in the player's blue, each gesture in the scene narration's violet (Gabriel 06/12/2026: "les asterix creent un nouveau bloc de texte violet"). One rule cuts both: `PlayerTextLayoutPolicy`, which also reads `+observation+` spans for the observations to come (3.0.0). A plain one-line message keeps its ordinary bubble. Prefab changes: restart the game. Not play-verified.
 
