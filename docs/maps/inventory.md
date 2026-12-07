@@ -7,8 +7,8 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 737 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1947 types in 63 namespaces, 14 without a summary
-- **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 312 types in 17 namespaces, 9 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1960 types in 64 namespaces, 14 without a summary
+- **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 313 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
 
@@ -2857,6 +2857,24 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `NemesisRumorLine` | public static class | Pure text for the tavern-keeper's nemesis rumour line: takes the nemesis's display label and his region's display string (both already resolved by the caller, exactly like the lord bounty announcement resolves them) and... |
 | `NemesisSaying` | public class | One line of the nemesis dossier as a key: NemesisDossierBuilder.Sayings. |
 
+### CalradiaRemembers.Logic.Perception (13)
+
+| Type | Kind | What it is |
+|---|---|---|
+| `NoticingFacts` | public class | What the game knows when the player looks around. |
+| `PeopleReadingFacts` | public class | What the game knows when the player reads someone. |
+| `PerceptionDepth` | public enum | How much the player's eye takes in. |
+| `PerceptionPolicy` | public static class | How much the player perceives, by his skills. |
+| `SceneDistance` | public enum | How far an object of the sheet is from the player. |
+| `SceneObjectKind` | public enum | What an object of the sheet is good for. |
+| `SceneObjectSpec` | public class | One entry of the closed catalogue a sheet is drawn from. |
+| `ScenePlace` | public enum | The kind of place a conversation happens in, as far as what it can hold. |
+| `SceneSheet` | public class | The objects a scene holds, fixed for the whole conversation. |
+| `SceneSheetEntry` | public class | One object the game drew for this scene. |
+| `SceneSheetFacts` | public class | What the game knows when it draws a scene's sheet. |
+| `SceneSheetPolicy` | public static class | Draws a scene's sheet from the closed catalogue, with the game's dice. |
+| `SceneSheetText` | public static class | The scene's objects as a prompt block: fixed for the conversation, so it belongs in the cached prefix. |
+
 ### CalradiaRemembers.Logic.Prisoners (23)
 
 | Type | Kind | What it is |
@@ -3550,7 +3568,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `MemoryRecall` | public static class | Which memories carry a short code, and which of them a character has already discussed with the player. |
 | `SharedRecall` | public class | What a character may be shown to REMEMBER in front of others: their own memories, minus anything held in confidence, folded to a bounded recall. |
 
-### NpcMemoryService.Core.Models (95)
+### NpcMemoryService.Core.Models (96)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -3560,6 +3578,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `CaptiveSceneIntent` | public enum | The captor's intent in a captive encounter. |
 | `CaptiveSceneIntentRules` | public static class | What KIND of scene a captive intent opens, as distinct from the fact of captivity. |
 | `CaptiveSceneSetup` | public enum | The way a captive scene is set when it opens; its framing (and, for the blindfold, a scene-long rule). |
+| `CaptiveSceneSetupRules` | public static class | What a captive staging means for who the captors act on. |
 | `CaptiveSceneStage` | public enum | The dramatic beats of a captive scene, walked by the host's scene director. |
 | `CaptorAppetite` | public enum | What a captor WANTS from a captive scene, shaping how (and whether) they act. |
 | `ChatSession` | public class | Holds the in-progress conversation history for a single dialogue session. |
