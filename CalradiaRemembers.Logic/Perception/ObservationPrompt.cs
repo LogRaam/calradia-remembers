@@ -98,11 +98,16 @@ namespace CalradiaRemembers.Logic.Perception
          sb.AppendLine($"- Never ask {player} what they do next, and never end on a question.");
          // Gabriel 07/12/2026: "une observation ne devrait pas permettre d'actions". Measured the same day (3 models, 3 deeds,
          // 3 tries each): told only to look, the narrator still slipped the dagger into the boot and opened the chest, inventing
-         // what it held. A deed read as a look at the same thing stopped every one; a closing "it was only a look" sentence
-         // was dropped because it leaked onto plain looks too.
+         // what it held. Gabriel then: the deed as "une projection de son intention que se fait le joueur dans sa tete". Measured
+         // (GLM 4.6, DeepSeek V4.1 Flash): pictured, no deed was told as done; but the narrator invented a door the scene did
+         // not hold and decided whether the lord was watching, which the character, played by another call, never hears of.
+         // The last two sentences stopped both. An interpreter call classifying the deed first added nothing measurable.
          sb.AppendLine($"- {player} stays where they stand and touches nothing. A line worded as a deed (taking, opening, walking over, touching, "
-                       + $"saying) is read as a look at the same thing: tell what is seen of it from where {player} stands, untouched and "
-                       + "unchanged, and nothing that only the deed would reveal.");
+                       + $"saying) is only what {player} pictures doing, not what they do: say in a few words that they picture it, then "
+                       + "tell what the senses take in that bears on it, drawn only from what is listed below (who is here, how far things "
+                       + "are, the light). Never tell it as done, never say whether it would work, and never call it risky or safe. "
+                       + "Something the line names that is not listed below is not seen from here: say so plainly. Where anyone is looking "
+                       + $"is not given: never say whether they watch {player} or the thing pictured. A plain look is answered as a look.");
          bool tale = facts.TaleScene != null && facts.TaleScene.Count > 0;
          // Gabriel 07/12/2026 (3.0.1): observations in a tale's scene too. The tale's findings are its progress, turned up by
          // the player's actions through the tale's own narrator; a look never hands one over.

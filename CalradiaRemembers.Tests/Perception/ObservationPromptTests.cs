@@ -143,15 +143,28 @@ namespace CalradiaRemembers.Tests.Perception
       // and slip it into my boot+ came back with the dagger in the boot, and +I open the chest+ with the chest opened and its
       // contents invented. The player believes he holds a dagger the game never gave him, and the character never knew.
       [Test]
-      public void GIVEN_an_observation_worded_as_a_deed_WHEN_the_prompt_is_written_THEN_the_deed_is_read_as_a_look_from_where_the_player_stands()
+      public void GIVEN_an_observation_worded_as_a_deed_WHEN_the_prompt_is_written_THEN_the_deed_is_only_pictured_from_where_the_player_stands()
       {
          ObservationFacts facts = With();
          string prompt = ObservationPrompt.System(facts);
 
          prompt.Should().Contain("Arwa stays where they stand and touches nothing");
-         prompt.Should().Contain("is read as a look at the same thing");
-         prompt.Should().Contain("nothing that only the deed would reveal");
+         prompt.Should().Contain("is only what Arwa pictures doing, not what they do");
+         prompt.Should().Contain("Never tell it as done, never say whether it would work");
          ObservationPrompt.User(facts).Should().StartWith("(Arwa only looks, from where they stand)");
+      }
+
+      // STAKE: Gabriel 07/12/2026 wanted the deed told as the player's intention, pictured ("une projection de son intention").
+      // Measured that day, pictured deeds made the narrator invent a door the scene did not hold ("the door at your back is
+      // closed") and decide whether the lord was watching. The player would then act in the conversation on a lord "not
+      // looking" that the character, played by another call, never heard of, and on an exit that does not exist.
+      [Test]
+      public void GIVEN_a_pictured_deed_WHEN_the_prompt_is_written_THEN_nothing_unlisted_is_seen_and_nobody_s_gaze_is_decided()
+      {
+         string prompt = ObservationPrompt.System(With());
+
+         prompt.Should().Contain("Something the line names that is not listed below is not seen from here");
+         prompt.Should().Contain("Where anyone is looking is not given: never say whether they watch Arwa or the thing pictured");
       }
    }
 }
