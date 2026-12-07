@@ -546,6 +546,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("envoy_pacing", Severity.Light, "fkasad (Nexus, 12/10/2026): eight envoys about one prisoner in half an hour, each from another lord of his realm, the same offer every time. Drives the REAL envoy bookkeeping on made-up captives: after lord A's envoy, lord B waits out the captive's spacing and may come after it, and an envoy about another prisoner waits out the quiet days after any envoy (Gabriel, 12/10/2026); once enough envoys came and left without the captive, nobody comes even a year on. Touches no hero; the made-up captive's records are forgotten.", TestEnvoyPacing),
          new SelfTest("ransom_envoy_quest", Severity.Light, "fkasad (Nexus, 01/10/2026): 'Here is 5000 denars. Bring my lad alive. You can keep the change.' Finds a captive lord held by a realm the player is at peace with, whose own lord can afford the purse; issues the task through the real QuestFactory and expects it bound to him with the purse at half again his ransom value. SKIP when no such captive exists. Pays nothing, frees nobody.", TestRansomEnvoyQuest),
          new SelfTest("prison_break_rescue", Severity.Light, "01/10/2026: the game's own prison break names the player as the one who freed the captive, but the release event does not carry it. Expects CR's prefix to be attached to EndCaptivityAction.ApplyByEscape (a game update renaming it would silently lose every prison-break rescue), the mark to answer for the marked lord only and to clear, and the rescue evidence to name the prison. Frees nobody.", TestPrisonBreakRescue),
+         new SelfTest("player_text_layout", Severity.Light, "Modslave (Discord 06/12/2026) wanted format parity with the NPC's paragraphed replies; Gabriel ruled Shift+Enter paragraph marks and *gesture* blocks. Drives a REAL ChatViewModel: a sent line with a paragraph and a gesture shows as blocks in ONE bubble (author on the first, the gesture in its own colour, a gap on the second paragraph), a plain line keeps the ordinary bubble, and the review panel's blocks follow the typed text with its marks, updated in place. Cannot press Shift+Enter itself (the widget needs a live UI context). Adds no line to any open chat; releases its portraits.", TestPlayerTextLayout),
          new SelfTest("rescue_recredit_after_recapture", Severity.Light, "bdionysis80 (Discord, 06/12/2026): a lord the player had rescued once was never recorded as rescued again, because the once-per-lord credit is saved for the whole game and nothing ever cleared it. Marks a lord as already credited, drives the REAL HeroPrisonerTaken handler, and asserts that being taken prisoner again clears the credit, so a later genuine rescue can be recorded once more. Restores the lord's prior credit state.", TestRescueRecreditAfterRecapture),
          new SelfTest("bop_button_api", Severity.Light, "Bellum Civile bridge (Discord, 20/11/2026): open its own diplomacy and world-events screens from the Balance of Power buttons that said 'Available Soon', without patching CR. On a button no mod holds (History, else Rumors & Events, else Diplomacy): the REAL CrBalanceOfPower.RegisterButton gives it to a test mod, a second mod's claim is refused, the button's click (TryOpen) answers that a screen opens, the test mod's release gives it back, and a free button's click leaves 'Available Soon'. SKIP when other mods hold all three. The test mod's action only sets a flag.", TestBopButtonApi),
          new SelfTest("garrison_donation_counts", Severity.Light, "Lordfadooboo (Nexus, 20/11/2026): a castle asked for 20 soldiers; he left 30 on its walls through the game's own garrison screen and the task never moved. Standing in a town or castle held by another house, a garrison task for 5 men is set on its holder's profile, then the game's REAL DonateGarrisonDoneHandler (Harmony-patched by GarrisonDonationPatch) is called twice with the place's basic troop: 3 fit men are counted and the task stays open with 2 owed, then 2 more fit men complete it (awaiting the reward). SKIP outside a town or castle, and when a real garrison task for the place is open. The men are taken back off the walls and the task removed.", TestGarrisonDonationCounts),
@@ -23349,6 +23350,50 @@ namespace CalradiaRemembers.Diagnostics
       ///   so this walks the joins: what the picker decides, what the close writes, who can read it, and what
       ///   the return asks for.
       /// </summary>
+      private static string TestPlayerTextLayout(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("player_text_layout");
+         if (t.Skip(Hero.MainHero == null, "no player hero to speak")) return t.Line();
+
+         var chat = new ChatViewModel();
+         try
+         {
+            char mark = Logic.Chat.PlayerTextLayoutPolicy.ParagraphMark;
+            string typed = "Good evening, my lord. " + mark + " *I set the cup down* Now, the matter of the bridge.";
+            string sent = Logic.Chat.PlayerTextLayoutPolicy.ToSent(typed);
+            t.Expect("theMarkIsSentAsAParagraphBreak", sent.Contains("\n\n") && sent.IndexOf(mark) < 0, true);
+
+            chat.AppendPlayerMessage(sent, false);
+            ChatMessageViewModel line = chat.Messages.LastOrDefault();
+            if (t.Abort(line == null, "the line was not added")) return t.Line();
+
+            t.Expect("theLaidOutLineIsShownInBlocks", line.HasBlocks && !line.ShowPlainText, true);
+            t.Expect("itStaysOneBubble", chat.Messages.Count, 1);
+            t.Expect("theFirstBlockCarriesTheAuthor", line.Blocks.Count > 0 && line.Blocks[0].Text.StartsWith("You\n"), true);
+            t.Expect("theGestureHasItsOwnColour", line.Blocks.Any(b => b.Color == ChatMessageViewModel.GestureColor && b.Text == "I set the cup down"), true);
+            t.Expect("theSecondParagraphOpensWithAGap", line.Blocks.Count(b => b.TopGap > 0), 1);
+
+            chat.AppendPlayerMessage("Good evening, my lord.", false);
+            ChatMessageViewModel plain = chat.Messages.LastOrDefault();
+            t.Expect("aPlainLineKeepsTheOrdinaryBubble", plain != null && plain.ShowPlainText && !plain.HasBlocks, true);
+
+            chat.UpdateComposeBlocks("Hello" + mark + "*I reach for the");
+            t.Expect("thePanelShowsTheTypedBlocks", chat.ComposeBlocks.Count, 2);
+            ChatTextBlockViewModel first = chat.ComposeBlocks.FirstOrDefault();
+            t.Expect("anOpenGestureIsAlreadyAGesture", chat.ComposeBlocks.LastOrDefault()?.Color, ChatMessageViewModel.GestureColor);
+
+            chat.UpdateComposeBlocks("Hello there");
+            t.Expect("thePanelFollowsTheText", chat.ComposeBlocks.Count == 1 && chat.ComposeBlocks[0].Text == "Hello there", true);
+            t.Expect("thePanelUpdatesInPlace", ReferenceEquals(chat.ComposeBlocks.FirstOrDefault(), first), true);
+         }
+         finally
+         {
+            try { chat.ReleaseAllPortraits(); } catch { /* nothing of the game's was held */ }
+         }
+
+         return t.Line();
+      }
+
       private static string TestBriefingNeverMindWaits(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("briefing_never_mind_waits");
