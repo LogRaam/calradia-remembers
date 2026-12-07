@@ -432,6 +432,13 @@ namespace CalradiaRemembers.Foundation
       /// </summary>
       public static bool RequestPrivateSpoken => CrSettings.Instance?.RequestPrivateSpoken ?? true;
 
+      /// <summary>
+      ///   The vanilla opening the engine just showed (the player's intro, the NPC's lines) is carried into the CR chat
+      ///   as history and shown in the window (on, the default and the behaviour before MCM loads); off starts the chat
+      ///   fresh without it (whiskeypatt, Discord 04/12/2026). Read by <see cref="CalradiaRemembers.Dialogue.LlmDialogFlow" />.
+      /// </summary>
+      public static bool SeedVanillaIntro => CrSettings.Instance?.SeedVanillaIntro ?? true;
+
       /// <summary>Characters may offer a written tale (authored quests); on when MCM has not loaded. Off stops new offers only.</summary>
       public static bool AuthoredQuests => CrSettings.Instance?.AuthoredQuests ?? false;
 

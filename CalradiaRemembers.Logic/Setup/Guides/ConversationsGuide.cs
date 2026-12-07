@@ -43,6 +43,8 @@ namespace CalradiaRemembers.Logic.Setup
             Switch("AskCompanionsAtStart", "Ask Which Companions Come Along", SetupText.ConvAskCompanionsAtStart),
             // source: hint + CrSettings.cs comment (whiskeypatt, Discord 25/11/2026)
             Switch("RequestPrivateSpoken", "Request Private speaks aloud", SetupText.ConvRequestPrivateSpoken),
+            // source: hint + CrSettings.cs comment (whiskeypatt, Discord 04/12/2026)
+            Switch("SeedVanillaIntro", "Include the vanilla opening in chat", SetupText.ConvSeedVanillaIntro),
             // source: hint + CrSettings.cs:717 comment (Goeth, Gabriel 17/11/2026)
             Switch("LongMemory", "Long Memory", SetupText.ConvLongMemory),
             // source: hint (4000 is about 1,000 tokens; the other token figures are that ratio)
@@ -157,6 +159,14 @@ namespace CalradiaRemembers.Logic.Setup
          "the character, who can agree or refuse: you ask another lord to send their people out, you do not command them.\n\n" +
          "Turn it off if you would rather the button empty the room at once, with no word and no refusal, even onlookers who " +
          "are not your own. Your own companions and prisoners always step away at once either way.");
+
+      /// <summary>Include the vanilla opening in chat.</summary>
+      public static readonly SetupLine ConvSeedVanillaIntro = L("ConvSeedVanillaIntro",
+         "When you open a conversation, Bannerlord first shows its own standard lines (you introduce yourself, the character "
+         + "answers, the 'if you get a chance for glory' sort of thing). On by default, those lines are shown in the chat and "
+         + "handed to the character as what was just said, so you do not re-introduce yourself and they do not greet you again.\n\n"
+         + "Turn it off if you would rather each chat start fresh, with only the character's own opening and none of the vanilla "
+         + "lines. It changes nothing the character remembers afterwards; it only decides what opens the chat.");
 
       /// <summary>Long Memory.</summary>
       public static readonly SetupLine ConvLongMemory = L("ConvLongMemory",

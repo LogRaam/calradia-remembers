@@ -11,7 +11,7 @@ player says "I turned it off and it still happens", the readers listed here are 
 it is missing from the list. Read from syntax; blind spots in the header of `SettingsReadersMap.cs` (a value handed
 on to the SDK or a helper shows only where it is read).
 
-133 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
+134 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
 and so are the setup guides that set a setting (they write it, they do not obey it). **A new setting is also
 explained by a guide (a theme in `Logic/Setup/Guides`) or listed, with its reason, in `OptionGuidesTests.NotYetGuided`**;
 a guides cell of (none) is a setting no guide explains yet.
@@ -53,6 +53,7 @@ Fine when the setting governs one thing. Worth a look when its hint promises mor
 | Endpoint URL (Interpret) (`CustomEndpointUrlInterpret`) | `LlmServices.CustomEndpointOverrideFor` |
 | Endpoint URL (NSFW) (`CustomEndpointUrlNsfw`) | `LlmServices.CustomEndpointOverrideFor` |
 | Hidden Affairs Among Lords (`HiddenAffairs`) | `HiddenAffairBehavior.Enabled` |
+| Include the vanilla opening in chat (`SeedVanillaIntro`) | `LlmDialogFlow.SeedCapturedVanillaLinesIntoChat` |
 | Interpret provider (`ActionInterpreterProvider`) | `LlmServices.ResolveKindForRole` |
 | Invulnerable Couriers (`InvulnerableCouriers`) | `CourierService.ScanForWaylayers` |
 | Letter Riders on the Map (`LetterRidersOnMap`) | `CourierService.NoRiderWanted` |
@@ -131,6 +132,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Enable Council (`EnableCouncil`) | `CouncilEntry.CanConveneNow` | World guide | 0 |
 | Friends May Spare Your Villages (`RaidRestraint`) | `RaidRestraintBehavior.DrawForTheNewcomers`, `RaidRestraintBehavior.Spares`, `RaidRestraintBehavior.SparesThePlayer`, `VillagesSparedLetterBehavior.TellThePlayer` | World guide | 2 |
 | Hidden Affairs Among Lords (`HiddenAffairs`) | `HiddenAffairBehavior.Enabled` | World guide | 2 |
+| Include the vanilla opening in chat (`SeedVanillaIntro`) | `LlmDialogFlow.SeedCapturedVanillaLinesIntoChat` | Conversations guide | 0 |
 | Invulnerable Couriers (`InvulnerableCouriers`) | `CourierService.ScanForWaylayers` | Letters guide | 0 |
 | Legends (`Legends`) | `LegendBehavior.LineFor`, `LegendBehavior.OnMapEventEnded` | World guide | 2 |
 | Letter Riders on the Map (`LetterRidersOnMap`) | `CourierService.NoRiderWanted` | Letters guide | 1 |

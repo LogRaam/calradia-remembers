@@ -838,6 +838,14 @@ namespace CalradiaRemembers.Foundation
       [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
       public bool RequestPrivateSpoken { get; set; } = true;
 
+      // whiskeypatt (Discord, 04/12/2026): asked whether the vanilla intro the engine shows (the player's intro, the
+      // NPC's "if you get a chance for glory...") is part of the CR conversation. It is, always, until now. This lets a
+      // player who would rather start fresh turn it off. On keeps today's behaviour.
+      [SettingPropertyBool("{=CR_MCM_SeedVanillaIntro}Include the vanilla opening in chat", RequireRestart = false, Order = 8,
+         HintText = "{=CR_MCM_SeedVanillaIntro_Hint}On (default): the standard vanilla greeting you just had is shown and given to the character as context, so you need not re-introduce yourself or answer it again. Off: the chat starts fresh, without those lines.")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
+      public bool SeedVanillaIntro { get; set; } = true;
+
       // Player report (2026-08-05): in a scene with several NPCs, they kept talking to each other for a long
       // stretch before he could get a word in. This dial caps how many NPC-to-NPC exchanges fire per player
       // turn (was a hard-coded 3). 2 is the new shipped feel; 0 turns cross-talk off completely. See

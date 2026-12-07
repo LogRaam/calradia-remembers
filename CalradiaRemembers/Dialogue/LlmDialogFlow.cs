@@ -791,44 +791,55 @@ namespace CalradiaRemembers.Dialogue
 
       private void SeedCapturedVanillaLinesIntoChat(ChatViewModel vm, NpcMemoryCampaignBehavior behavior)
       {
-         IReadOnlyList<VanillaDialogueRecorder.CapturedLine> captured
-            = behavior.DialogueRecorder.GetCapturedLines();
-
-         ModLog.Info($"Seeding {captured.Count} vanilla lines into chat");
-
-         // The two channels are deliberately NOT the same any more. The player still SEES the vanilla exchange
-         // in the window, which is the visible bridge between the two conversations. The MODEL gets it as one
-         // block of history instead of as turns (Session.AddPriorExchange), because seeding it as turns is what
-         // made a wanderer restart the conversation at every reply: his nine-line vanilla backstory ritual opens
-         // with the player saying "My name is X, tell me about yourself", so the exchange the model saw began
-         // with an introduction and it spent the rest of the conversation answering it (player report and log,
-         // 2026-09-08). Gabriel's ruling: the vanilla conversation is history, and its only value is to bridge.
-         var history = new StringBuilder();
-         string npcName = Hero.OneToOneConversationHero?.Name?.ToString() ?? "They";
-         string playerName = Hero.MainHero?.Name?.ToString() ?? "You";
-
-         var carried = false;
-         // Gabriel (28/11/2026): 'Le joueur fait son intro en Vanille ou il se presente ... le mieux serait d'afficher l'intro, et ensuite remettre la conversation vanille ... le NPC nomme le joueur de voyageur comme si il ne l'avait jamais vu.'
-         // The game's lines stay on screen; the composed intro is placed above the first of them (ChatViewModel.ComposedOpening.cs).
-         int firstGameLine = vm.MessageCountForOpening;
-         foreach (VanillaDialogueRecorder.CapturedLine line in captured)
+         // MCM "Include the vanilla opening in chat" (Gabriel 06/12/2026): off, the CR conversation starts fresh --
+         // the vanilla greeting is neither shown in the window nor given to the model as history. The captured lines
+         // are still discarded below so they cannot leak into a later chat, and the CR greeting / scene opener that
+         // follows still opens the conversation.
+         var carried = false; // whether any vanilla line was carried; read by the scene opener below, false when off
+         if (ModSettings.SeedVanillaIntro)
          {
-            // Skip the CR-opener menu line: it is a UI trigger (the player chose to start a
-            // conversation), not a statement. Feeding it to the model made the NPC treat every
-            // chat as if the player were withholding a weighty secret.
-            if (line.IsPlayer && string.Equals(line.Text?.Trim(), CrText.T(OpenChatOptionText), StringComparison.Ordinal))
-               continue;
+            IReadOnlyList<VanillaDialogueRecorder.CapturedLine> captured
+               = behavior.DialogueRecorder.GetCapturedLines();
 
-            if (line.IsPlayer) vm.AppendPlayerMessage(line.Text);
-            else vm.AppendNpcMessage(line.Text);
-            carried |= !string.IsNullOrWhiteSpace(line.Text);
+            ModLog.Info($"Seeding {captured.Count} vanilla lines into chat");
 
-            if (!string.IsNullOrWhiteSpace(line.Text))
-               history.AppendLine($"{(line.IsPlayer ? playerName : npcName)}: {line.Text.Trim()}");
+            // The two channels are deliberately NOT the same any more. The player still SEES the vanilla exchange
+            // in the window, which is the visible bridge between the two conversations. The MODEL gets it as one
+            // block of history instead of as turns (Session.AddPriorExchange), because seeding it as turns is what
+            // made a wanderer restart the conversation at every reply: his nine-line vanilla backstory ritual opens
+            // with the player saying "My name is X, tell me about yourself", so the exchange the model saw began
+            // with an introduction and it spent the rest of the conversation answering it (player report and log,
+            // 2026-09-08). Gabriel's ruling: the vanilla conversation is history, and its only value is to bridge.
+            var history = new StringBuilder();
+            string npcName = Hero.OneToOneConversationHero?.Name?.ToString() ?? "They";
+            string playerName = Hero.MainHero?.Name?.ToString() ?? "You";
+
+            // Gabriel (28/11/2026): 'Le joueur fait son intro en Vanille ou il se presente ... le mieux serait d'afficher l'intro, et ensuite remettre la conversation vanille ... le NPC nomme le joueur de voyageur comme si il ne l'avait jamais vu.'
+            // The game's lines stay on screen; the composed intro is placed above the first of them (ChatViewModel.ComposedOpening.cs).
+            int firstGameLine = vm.MessageCountForOpening;
+            foreach (VanillaDialogueRecorder.CapturedLine line in captured)
+            {
+               // Skip the CR-opener menu line: it is a UI trigger (the player chose to start a
+               // conversation), not a statement. Feeding it to the model made the NPC treat every
+               // chat as if the player were withholding a weighty secret.
+               if (line.IsPlayer && string.Equals(line.Text?.Trim(), CrText.T(OpenChatOptionText), StringComparison.Ordinal))
+                  continue;
+
+               if (line.IsPlayer) vm.AppendPlayerMessage(line.Text);
+               else vm.AppendNpcMessage(line.Text);
+               carried |= !string.IsNullOrWhiteSpace(line.Text);
+
+               if (!string.IsNullOrWhiteSpace(line.Text))
+                  history.AppendLine($"{(line.IsPlayer ? playerName : npcName)}: {line.Text.Trim()}");
+            }
+
+            Session.AddPriorExchange(history.ToString());
+            if (carried) vm.MarkGameLinesFrom(firstGameLine);
          }
-
-         Session.AddPriorExchange(history.ToString());
-         if (carried) vm.MarkGameLinesFrom(firstGameLine);
+         else
+         {
+            ModLog.Info("Vanilla intro injection off (MCM): the conversation starts fresh, captured lines discarded.");
+         }
 
          behavior.DialogueRecorder.Clear();
 
