@@ -700,11 +700,37 @@
                                                     VerticalAlignment="Top"
                                                     MarginLeft="@TextMarginLeft"
                                                     MarginRight="14"
+                                                    IsVisible="@ShowPlainText"
                                                     Brush="@ManuscriptMessageFontBrush"
                                                     Brush.FontColor="@AuthorColor"
                                                     Brush.TextHorizontalAlignment="Left"
                                                     Text="@DisplayText"
                                                     IsDisabled="true" />
+
+                                    <ListPanel Id="MessageBlocks"
+                                               DataSource="{Blocks}"
+                                               IsVisible="@HasBlocks"
+                                               WidthSizePolicy="StretchToParent"
+                                               HeightSizePolicy="CoverChildren"
+                                               HorizontalAlignment="Left"
+                                               VerticalAlignment="Top"
+                                               MarginLeft="@TextMarginLeft"
+                                               MarginRight="14"
+                                               IsDisabled="true"
+                                               StackLayout.LayoutMethod="VerticalTopToBottom">
+                                      <ItemTemplate>
+                                        <RichTextWidget WidthSizePolicy="StretchToParent"
+                                                        HeightSizePolicy="CoverChildren"
+                                                        HorizontalAlignment="Left"
+                                                        VerticalAlignment="Top"
+                                                        MarginTop="@TopGap"
+                                                        Brush="@ManuscriptMessageFontBrush"
+                                                        Brush.FontColor="@Color"
+                                                        Brush.TextHorizontalAlignment="Left"
+                                                        Text="@Text"
+                                                        IsDisabled="true" />
+                                      </ItemTemplate>
+                                    </ListPanel>
 
                                   </Children>
                                 </Widget>
@@ -1161,20 +1187,38 @@
                                         WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
                                         MarginRight="32" AutoHideScrollBars="true"
                                         ClipRect="ComposeClipRect"
-                                        InnerPanel="ComposeClipRect\ComposePreview"
+                                        InnerPanel="ComposeClipRect\ComposeBlocksList"
                                         VerticalScrollbar="..\ComposeScrollbar\Scrollbar">
                   <Children>
                     <Widget Id="ComposeClipRect"
                             WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
                             ClipContents="true">
                       <Children>
-                        <RichTextWidget Id="ComposePreview"
-                                        WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
-                                        HorizontalAlignment="Left" VerticalAlignment="Top"
-                                        MarginLeft="14" MarginRight="14" MarginTop="10" MarginBottom="10"
-                                        Brush="Default" Brush.FontSize="20" Brush.FontColor="#e8d8b8FF"
-                                        Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Top"
-                                        Text="@ComposePreviewText" />
+                        <ListPanel Id="ComposeBlocksList"
+                                   DataSource="{ComposeBlocks}"
+                                   WidthSizePolicy="StretchToParent"
+                                   HeightSizePolicy="CoverChildren"
+                                   HorizontalAlignment="Left"
+                                   VerticalAlignment="Top"
+                                   MarginLeft="14"
+                                   MarginRight="14"
+                                   MarginTop="10"
+                                   MarginBottom="10"
+                                   StackLayout.LayoutMethod="VerticalTopToBottom">
+                          <ItemTemplate>
+                            <RichTextWidget WidthSizePolicy="StretchToParent"
+                                            HeightSizePolicy="CoverChildren"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top"
+                                            MarginTop="@TopGap"
+                                            Brush="Default"
+                                            Brush.FontSize="20"
+                                            Brush.FontColor="@Color"
+                                            Brush.TextHorizontalAlignment="Left"
+                                            Brush.TextVerticalAlignment="Top"
+                                            Text="@Text" />
+                          </ItemTemplate>
+                        </ListPanel>
                       </Children>
                     </Widget>
                   </Children>

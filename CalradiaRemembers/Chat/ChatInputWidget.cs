@@ -11,11 +11,12 @@ using TaleWorlds.InputSystem;
 namespace CalradiaRemembers.Chat
 {
     /// <summary>
-    ///   The chat's quick-input field. One behaviour on top of a plain <see cref="EditableTextWidget" />: while
-    ///   it holds focus, pressing Enter (or the numpad Enter) sends the message, exactly as clicking Send would
-    ///   (player request). The send guard lives in <see cref="ChatViewModel.ExecuteSendMessage" /> (empty text or
-    ///   a turn already in flight is ignored), so this only forwards the keystroke. The multi-line compose panel
-    ///   on the right is a different widget and deliberately keeps Enter as a newline for stage directions.
+    ///   The chat's quick-input field, on top of a plain <see cref="EditableTextWidget" />. While it holds focus, Enter
+    ///   (or the numpad Enter) sends the message, exactly as clicking Send would (player request); the send guard lives
+    ///   in <see cref="ChatViewModel.ExecuteSendMessage" />. Shift+Enter types a paragraph mark instead (Modslave, Discord
+    ///   06/12/2026, "format parity"; Gabriel's ruling the same day): the engine's box cannot hold a real line break,
+    ///   so the mark stands for one and becomes one when the message is sent
+    ///   (<see cref="Logic.Chat.PlayerTextLayoutPolicy.ToSent" />). The review panel on the left shows the text in blocks.
     /// </summary>
     public class ChatInputWidget : EditableTextWidget
     {
@@ -75,7 +76,42 @@ namespace CalradiaRemembers.Chat
             if (!_focused) return;
             if (!Input.IsKeyPressed(InputKey.Enter) && !Input.IsKeyPressed(InputKey.NumpadEnter)) return;
 
+            if (Input.IsKeyDown(InputKey.LeftShift) || Input.IsKeyDown(InputKey.RightShift))
+            {
+                TypeParagraphMark();
+
+                return;
+            }
+
             ChatManager.ActiveViewModel?.ExecuteSendMessage();
+        }
+
+        /// <summary>
+        ///   Types the paragraph mark at the cursor, replacing a selection as any typed character would. Internal so the
+        ///   self-test can drive the real insertion.
+        /// </summary>
+        internal void TypeParagraphMark()
+        {
+            if (_editableText != null && _editableText.SelectedTextBegin != _editableText.SelectedTextEnd)
+                DeleteText(_editableText.SelectedTextBegin, _editableText.SelectedTextEnd);
+
+            AppendCharacter(ParagraphMarkForThisFont());
+        }
+
+        // The pilcrow, or the bar where the font the game maps in for this language cannot draw one.
+        private char ParagraphMarkForThisFont()
+        {
+            try
+            {
+                var font = ReadOnlyBrush?.Font ?? Context?.FontFactory?.DefaultFont;
+                string mapped = font == null ? null : Context.FontFactory.GetMappedFontForLocalization(font.Name)?.Name;
+
+                return Logic.Chat.PlayerTextLayoutPolicy.MarkForFont(mapped ?? font?.Name);
+            }
+            catch
+            {
+                return Logic.Chat.PlayerTextLayoutPolicy.NarrowFontParagraphMark;
+            }
         }
     }
 }

@@ -39,7 +39,6 @@ Fine when the setting governs one thing. Worth a look when its hint promises mor
 | Conception Chance (%) (`ConceptionChancePercent`) | `PregnancyService.TryConceive` |
 | Contentment Pacing (`ContentmentPacing`) | `CompanionHappinessBehavior.OnWeeklyTick` |
 | Council Size (%) (`CouncilZoomPercent`) | `ChatManager.ArbitrateFocus` |
-| Council Text Size (%) (`CouncilTextSizePercent`) | `ChatMessageViewModel.CouncilMessageFontBrush` |
 | Council Voices (`CouncilVoices`) | `ChatViewModel.ActivateCouncil` |
 | Custom Folder Path (`CustomFolderPath`) | `NarrativeLoader.CustomBaseFolder` |
 | Dark Leather Size (%) (`DarkLeatherZoomPercent`) | `ChatManager.ArbitrateFocus` |
@@ -121,12 +120,12 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Captor Conversations (`CaptorConversations`) | `CaptiveEncounterService.TryCaptorAudience` | Adult guide | 0 |
 | Characters Set The Scene (`CharactersSetTheScene`) | `LlmDialogFlow.SceneFacts` | Connection or Chat setup, Conversations guide | 4 |
 | Characters can add news to the world (`EnableNpcWorldClaims`) | `ConversationSummaryService.HarvestWorldClaimsAsync` | World guide | 1 |
-| Chat Text Size (%) (`ChatTextSizePercent`) | `ChatMessageViewModel.ClassicMessageFontBrush`, `ChatMessageViewModel.ManuscriptMessageFontBrush`, `SceneChoiceItemViewModel.ClassicChoiceBrush`, `SceneChoiceItemViewModel.ManuscriptChoiceBrush` | ChatWindow guide | 0 |
+| Chat Text Size (%) (`ChatTextSizePercent`) | `ChatMessageViewModel.ClassicMessageFontBrush`, `ChatMessageViewModel.ManuscriptMessageFontBrush`, `ChatTextBlockViewModel.ClassicMessageFontBrush`, `ChatTextBlockViewModel.ManuscriptMessageFontBrush`, `SceneChoiceItemViewModel.ClassicChoiceBrush`, `SceneChoiceItemViewModel.ManuscriptChoiceBrush` | ChatWindow guide | 0 |
 | Chat Window Style (`ChatSkin`) | `ChatManager.MenuSkinPrefab` | ChatWindow guide | 0 |
 | Composed opening scene (`ComposedOpening`) | `ChatViewModel.ComposedOpeningFactsFor` | Connection or Chat setup | 2 |
 | Conception Chance (%) (`ConceptionChancePercent`) | `PregnancyService.TryConceive` | Adult guide | 1 |
 | Council Size (%) (`CouncilZoomPercent`) | `ChatManager.ArbitrateFocus` | ChatWindow guide | 0 |
-| Council Text Size (%) (`CouncilTextSizePercent`) | `ChatMessageViewModel.CouncilMessageFontBrush` | ChatWindow guide | 0 |
+| Council Text Size (%) (`CouncilTextSizePercent`) | `ChatMessageViewModel.CouncilMessageFontBrush`, `ChatTextBlockViewModel.CouncilMessageFontBrush` | ChatWindow guide | 0 |
 | Council Voices (`CouncilVoices`) | `ChatViewModel.ActivateCouncil` | World guide | 0 |
 | Dark Leather Size (%) (`DarkLeatherZoomPercent`) | `ChatManager.ArbitrateFocus` | ChatWindow guide | 0 |
 | Enable Council (`EnableCouncil`) | `CouncilEntry.CanConveneNow` | World guide | 0 |

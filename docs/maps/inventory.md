@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 736 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1943 types in 63 namespaces, 14 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 737 types in 67 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1947 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 312 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -21,7 +21,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | 10500+ | Sdk | `Prompts/PromptBuilder.cs` |
 | 6500+ | Mod | `GameState/BannerlordGameStateBridge.cs` |
 | 5000+ | Mod | `Mapping/EncounterContextBuilder.cs` |
-| 4000+ | Mod | `Chat/ChatViewModel.cs` |
+| 4500+ | Mod | `Chat/ChatViewModel.cs` |
 | 3000+ | Mod | `Chat/ChatViewModel.Exchanges.cs` |
 | 2500+ | Mod | `Chat/CouncilLift.cs` |
 | 2500+ | Sdk | `Models/EncounterContext.cs` |
@@ -232,7 +232,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `StoryArchiveWriter` | public static class | Writes letters and the mod's notices into the campaign's story archive. |
 | `WorkshopSaleMemoryBehavior` | public class | Gives a character who sold the player a workshop the memory of the sale. |
 
-### CalradiaRemembers.Chat (54)
+### CalradiaRemembers.Chat (55)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -244,7 +244,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ActionsScrollablePanel` | public class | A plain ScrollablePanel for the actions list. |
 | `CaptiveScenePayload` | public class | The captive-scene specifics; both the victim direction and the captor direction read these. |
 | `CaptiveSceneText` | public static class | Builds the opening and setting text for a captive scene. |
-| `ChatInputWidget` | public class | The chat's quick-input field. |
+| `ChatInputWidget` | public class | The chat's quick-input field, on top of a plain EditableTextWidget. |
 | `ChatManager` | public static class | Manages the lifecycle of the Calradia Remembers chat window as a non-blocking overlay. |
 | `ChatMessageViewModel` | public class | (no summary) |
 | `ChatOpening` | public enum | Which kind of chat is being opened. |
@@ -254,6 +254,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ChatScreen` | internal class | A minimal screen that carries the pre-built chat layer and takes focus when pushed. |
 | `ChatScrollablePanel` | public class | Custom ScrollablePanel that supports a deferred "scroll to bottom" request. |
 | `ChatSpeaker` | internal class | One participant of a chat exchange: the main NPC or a present witness, with the hero, stored profile and display colour used to route the turn and render the line. |
+| `ChatTextBlockViewModel` | public class | One coloured block of the player's text, shown as its own text widget. |
 | `ChatViewModel` | public class, partial over 20 files | (no summary) |
 | `CompanionAudiencePayload` | public class | The companion-audience specifics. |
 | `ComposeScrollablePanel` | public class | A plain ScrollablePanel for the composer's multi-line input. |
@@ -2164,7 +2165,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ScoreToSettle` | public class | Whether a character has a score to settle, and whether the player may be told so. |
 | `SpeechHabitFrequency` | public enum | How often a character's habit of speech may show (MCM "Speech Habits"). |
 
-### CalradiaRemembers.Logic.Chat (70)
+### CalradiaRemembers.Logic.Chat (74)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2229,6 +2230,10 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `NovelStylePolicy` | public static class | Decides how a reply in the novel style is shown and read. |
 | `NpcDossierText` | public static class | Formats the lines of the NPC dossier. |
 | `OverlayNeighbour` | public class | One layer beside the chat, as the arbiter needs to see it. |
+| `PlayerMessageKind` | public enum | What a message the player sends is, by its observation spans. |
+| `PlayerTextBlock` | public class | One block of the player's text as a panel or a bubble shows it. |
+| `PlayerTextBlockKind` | public enum | What a block of the player's text is. |
+| `PlayerTextLayoutPolicy` | public static class | Reads the player's typed text: paragraph marks, asterisk blocks and observation spans. |
 | `PresencePenaltyPolicy` | public static class | Pure: the presence penalty a conversation turn is sent with. |
 | `PromptPlayerIdentity` | public static class | The player identity a built character prompt is tied to. |
 | `PurseOfferText` | public static class | The words of the purse's windows: what giving coin from the bag does, and how a transaction is read. |

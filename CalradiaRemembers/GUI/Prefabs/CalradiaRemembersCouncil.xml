@@ -259,9 +259,35 @@
                                                 WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                                 HorizontalAlignment="Left" VerticalAlignment="Top"
                                                 MarginLeft="@TextMarginLeft" MarginRight="14"
+                                                IsVisible="@ShowPlainText"
                                                 Brush="@CouncilMessageFontBrush" Brush.FontColor="@AuthorColor"
                                                 Brush.TextHorizontalAlignment="Left"
                                                 Text="@DisplayText" IsDisabled="true" />
+
+                                <ListPanel Id="MessageBlocks"
+                                           DataSource="{Blocks}"
+                                           IsVisible="@HasBlocks"
+                                           WidthSizePolicy="StretchToParent"
+                                           HeightSizePolicy="CoverChildren"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Top"
+                                           MarginLeft="@TextMarginLeft"
+                                           MarginRight="14"
+                                           IsDisabled="true"
+                                           StackLayout.LayoutMethod="VerticalTopToBottom">
+                                  <ItemTemplate>
+                                    <RichTextWidget WidthSizePolicy="StretchToParent"
+                                                    HeightSizePolicy="CoverChildren"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Top"
+                                                    MarginTop="@TopGap"
+                                                    Brush="@CouncilMessageFontBrush"
+                                                    Brush.FontColor="@Color"
+                                                    Brush.TextHorizontalAlignment="Left"
+                                                    Text="@Text"
+                                                    IsDisabled="true" />
+                                  </ItemTemplate>
+                                </ListPanel>
 
                               </Children>
                             </Widget>

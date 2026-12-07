@@ -3,9 +3,11 @@
 #region
 
 using System;
+using System.Collections.Generic;
 using CalradiaRemembers.Foundation;
 using CalradiaRemembers.GUI;
 using CalradiaRemembers.Logic;
+using CalradiaRemembers.Logic.Chat;
 using CalradiaRemembers.Portraits;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Library;
@@ -18,6 +20,10 @@ namespace CalradiaRemembers.Chat
    {
       private const string NpcColor = "#e8d8b8FF"; // warm cream
       private const string PlayerColor = "#a8c8e0FF"; // cool blue
+
+      // The player's *gestures* in a laid-out line (Gabriel 06/12/2026: "les asterix creent un nouveau bloc de texte
+      // violet"): the scene narration's violet, so a gesture reads as narration, not as speech.
+      internal const string GestureColor = "#c0a8d0FF";
 
       private string _authorColor;
       private string _displayText;
@@ -49,6 +55,7 @@ namespace CalradiaRemembers.Chat
          _authorColor = isPlayer
             ? PlayerColor
             : NpcColor;
+         if (isPlayer) LayOut(authorName, messageText);
          ApplyCustomPortrait(speakerHero?.StringId, speakerHero?.Name?.ToString());
       }
 
@@ -64,6 +71,7 @@ namespace CalradiaRemembers.Chat
          _authorColor = isPlayer
             ? PlayerColor
             : NpcColor;
+         if (isPlayer) LayOut(authorName, messageText);
          ApplyCustomPortrait(portraitCharacter?.StringId, portraitCharacter?.Name?.ToString());
       }
 
@@ -138,6 +146,22 @@ namespace CalradiaRemembers.Chat
       /// <summary>The council-window twin of <see cref="ClassicMessageFontBrush" />, on its own independent step.</summary>
       [DataSourceProperty]
       public string CouncilMessageFontBrush => "CR.ChatText.Council." + ModSettings.CouncilTextSizeStep;
+
+      /// <summary>
+      ///   The player's laid-out line, block by block (paragraphs, and his *gestures* in their own colour), when it needs
+      ///   more than one plain text (Modslave, Discord 06/12/2026, "format parity"). Empty for every other line, which
+      ///   shows <see cref="DisplayText" /> as before. The first block carries the author's name, as DisplayText does.
+      /// </summary>
+      [DataSourceProperty]
+      public MBBindingList<ChatTextBlockViewModel> Blocks { get; } = new MBBindingList<ChatTextBlockViewModel>();
+
+      /// <summary>True when the line is shown as <see cref="Blocks" />.</summary>
+      [DataSourceProperty]
+      public bool HasBlocks => Blocks.Count > 0;
+
+      /// <summary>True when the line is shown as its one plain <see cref="DisplayText" />.</summary>
+      [DataSourceProperty]
+      public bool ShowPlainText => Blocks.Count == 0;
 
       [DataSourceProperty]
       public string DisplayText
@@ -360,6 +384,43 @@ namespace CalradiaRemembers.Chat
          _portraitId = "";
          _portraitTextureProviderName = "";
          _portraitAdditionalArgs = "";
+      }
+
+      /// <summary>
+      ///   The blocks a player's line shows as, with the author's name heading the first: the same split the review panel
+      ///   uses (<see cref="PlayerTextLayoutPolicy.Blocks" />). Internal so the review panel and the self-test share it.
+      /// </summary>
+      internal static List<ChatTextBlockViewModel> BlocksFor(string authorName, string messageText, string speechColor)
+      {
+         var result = new List<ChatTextBlockViewModel>();
+         IReadOnlyList<PlayerTextBlock> blocks = PlayerTextLayoutPolicy.Blocks(messageText);
+         string header = authorName;
+         if (header != null && blocks.Count > 0 && blocks[0].Kind != PlayerTextBlockKind.Speech)
+         {
+            result.Add(new ChatTextBlockViewModel(header, speechColor, 0f));
+            header = null;
+         }
+
+         foreach (PlayerTextBlock b in blocks)
+         {
+            string text = header != null ? header + "\n" + b.Text : b.Text;
+            header = null;
+            result.Add(new ChatTextBlockViewModel(text,
+                                                  b.Kind == PlayerTextBlockKind.Gesture ? GestureColor : speechColor,
+                                                  b.StartsParagraph ? ChatTextBlockViewModel.ParagraphGap : 0f));
+         }
+
+         return result;
+      }
+
+      // A player's line that needs more than one plain text (a paragraph, a gesture) is shown block by block.
+      private void LayOut(string authorName, string messageText)
+      {
+         string shown = Mapping.ShownText.Of(messageText);
+         if (!PlayerTextLayoutPolicy.NeedsBlocks(shown)) return;
+
+         foreach (ChatTextBlockViewModel block in BlocksFor(string.IsNullOrEmpty(authorName) ? "Inconnu" : authorName, shown, PlayerColor))
+            Blocks.Add(block);
       }
 
       private string BuildDisplayText(string authorName, string messageText)

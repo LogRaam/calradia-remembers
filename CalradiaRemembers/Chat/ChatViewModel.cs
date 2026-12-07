@@ -602,6 +602,38 @@ namespace CalradiaRemembers.Chat
          }
       }
 
+      // The review panel's speech colour (its old single text's cream).
+      private const string ComposeSpeechColor = "#e8d8b8FF";
+
+      /// <summary>
+      ///   The message being typed, block by block, for the review panel (Modslave, Discord 06/12/2026; Gabriel's ruling:
+      ///   Shift+Enter makes a new block, an *asterisk span* a violet one). Pushed with <see cref="ComposePreviewText" />,
+      ///   on the same throttle, and updated in place so a long message does not rebuild every widget.
+      /// </summary>
+      [DataSourceProperty]
+      public MBBindingList<ChatTextBlockViewModel> ComposeBlocks { get; } = new MBBindingList<ChatTextBlockViewModel>();
+
+      // Brings ComposeBlocks to the blocks of `typed`, touching only what changed.
+      internal void UpdateComposeBlocks(string typed)
+      {
+         List<ChatTextBlockViewModel> wanted = ChatMessageViewModel.BlocksFor(null, typed ?? "", ComposeSpeechColor);
+         for (int i = 0; i < wanted.Count; i++)
+         {
+            if (i < ComposeBlocks.Count)
+            {
+               ComposeBlocks[i].Text = wanted[i].Text;
+               ComposeBlocks[i].Color = wanted[i].Color;
+               ComposeBlocks[i].TopGap = wanted[i].TopGap;
+            }
+            else
+            {
+               ComposeBlocks.Add(wanted[i]);
+            }
+         }
+
+         while (ComposeBlocks.Count > wanted.Count) ComposeBlocks.RemoveAt(ComposeBlocks.Count - 1);
+      }
+
       /// <summary>
       ///   The hero ids of the witnesses standing in this conversation, for systems that must record what these
       ///   people SAW (player violence Inc 4). Skips the synthetic flavour witnesses, who have no hero behind them
@@ -2862,7 +2894,9 @@ namespace CalradiaRemembers.Chat
             return;
          }
 
-         string text = (InputText ?? "").Trim();
+         // Shift+Enter's paragraph marks become real paragraph breaks here, once, before anything reads the line
+         // (Modslave, Discord 06/12/2026): the transcript, the model, the bubble and every side path see the sent form.
+         string text = Logic.Chat.PlayerTextLayoutPolicy.ToSent(InputText ?? "");
 
          if (string.IsNullOrEmpty(text)) return;
          if (!IsSendEnabled) return;
@@ -3814,6 +3848,7 @@ namespace CalradiaRemembers.Chat
          _lastComposePreviewTicks = now;
          _composePreviewDirty = false;
          ComposePreviewText = _inputText ?? "";
+         UpdateComposeBlocks(_inputText);
       }
 
       /// <summary>
