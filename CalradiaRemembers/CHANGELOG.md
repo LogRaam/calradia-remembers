@@ -2,6 +2,10 @@
 
 All notable changes to the mod, newest first. Dates are calendar dates.
 
+## Next version: 3.0.1 (3.0.0 is cut, 05378ec; not yet confirmed live)
+
+- **Observations in a tale's scene and in a council** (Gabriel 07/12/2026: "les deux pour 3.0.1"). `+...+` no longer goes to the tale's narrator or the councillors as an ordinary line. In a tale's scene the perception narrator reads only what the scene shows anyone (`AuthoredQuestPrompt.Seen`: its setting and facts, the surroundings, what was already found, who is with the player) and is told that a look never hands over a find: the tale's findings, dangers and people still to be met stay its progress, turned up by acting through the tale's own narrator. In a council it reads everyone at the table, each as deeply as the player's Charm or Roguery allows, with the scene sheet of where the council sits. The narrator is also told never to end on a question (a tale's narrator does). `ExplorationSession.Seen`, `ObservationFacts.TaleScene`. cr.test `observation` gains the tale half.
+
 ## v3.0.0.. 2026-12-07
 
 - **Captive scenes (Hardcore): the captor's appetite is described, no longer listed** (Gabriel 06/12/2026: the act menus in the captivity prompt primed the model to reach for the same few acts every scene). SDK fe2203b: `AppendCaptorAnatomyRule` drops the long sex-specific act lists for the concept, and tells the model to invent the acts from who this captor is. What stays: the anatomy constraint, no mercy for the man's body, the cruel register. The stolen-child weaponising moved to the BreedingCeremony setup only. (Entry added at the 3.0.0 cut: the SDK commit shipped without one.)

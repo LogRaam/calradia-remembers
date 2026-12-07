@@ -109,6 +109,29 @@ namespace CalradiaRemembers.Tests.Perception
          prompt.Split('\n').Select(l => l.Trim()).Should().NotContain("Bob: line " + (20 - ObservationPrompt.RecentLineCount));
       }
 
+      // STAKE: Gabriel 07/12/2026 (3.0.1): in a tale the place is the tale's own. Its scene stands in place of the sheet, and the
+      // narrator is told a look never hands over a find.
+      [Test]
+      public void GIVEN_a_tale_scene_WHEN_the_prompt_is_written_THEN_the_scene_replaces_the_sheet_and_no_find_is_given()
+      {
+         var facts = new ObservationFacts {
+            Question = "q", PlayerScouting = PerceptionPolicy.KeenEyeSkill, Sheet = With().Sheet,
+            TaleScene = new List<string> {"Fresh boot prints in the mud lead into the wood."}
+         };
+
+         string prompt = ObservationPrompt.System(facts);
+
+         prompt.Should().Contain("boot prints").And.NotContain("a bench").And.NotContain("a key on a nail");
+         prompt.Should().Contain("Never reveal or invent a find");
+      }
+
+      // STAKE: the observation is not a turn; the narrator must not end by asking what the player does, as a tale's narrator would.
+      [Test]
+      public void GIVEN_any_observation_WHEN_the_prompt_is_written_THEN_it_never_ends_on_a_question()
+      {
+         ObservationPrompt.System(With()).Should().Contain("never end on a question");
+      }
+
       // STAKE: the player's own words are what is answered, in the user message, without the plus signs.
       [Test]
       public void GIVEN_an_observation_WHEN_the_user_message_is_written_THEN_it_carries_the_question()

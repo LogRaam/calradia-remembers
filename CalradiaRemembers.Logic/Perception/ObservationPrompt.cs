@@ -45,6 +45,12 @@ namespace CalradiaRemembers.Logic.Perception
       /// <summary>The scene sheet drawn when the conversation opened, or null.</summary>
       public SceneSheet Sheet { get; init; }
 
+      /// <summary>
+      ///   What a tale's scene shows anyone at this point (its setting, what was already found, who is with the player), or
+      ///   null outside a tale. When set it stands in place of the sheet: a tale's place is the tale's own.
+      /// </summary>
+      public IReadOnlyList<string> TaleScene { get; init; }
+
       /// <summary>The player's Scouting skill.</summary>
       public int PlayerScouting { get; init; }
 
@@ -89,16 +95,29 @@ namespace CalradiaRemembers.Logic.Perception
          sb.AppendLine("- People: read them only as deeply as allowed below. Where it says a feeling cannot be told, say it is hard to tell.");
          sb.AppendLine("- Never contradict what was said or done in the conversation. Vague is allowed; false never is.");
          sb.AppendLine("- Plain prose only: no quotation of speech, no tags, no lists, no advice on what to do.");
+         sb.AppendLine($"- Never ask {player} what they do next, and never end on a question.");
+         bool tale = facts.TaleScene != null && facts.TaleScene.Count > 0;
+         // Gabriel 07/12/2026 (3.0.1): observations in a tale's scene too. The tale's findings are its progress, turned up by
+         // the player's actions through the tale's own narrator; a look never hands one over.
+         if (tale)
+            sb.AppendLine("- This scene belongs to a tale: what is listed below is all there is to see now. Something looked for and not listed "
+                          + "does not show; turning things up takes searching, and this is only a look. Never reveal or invent a find.");
          if (facts.PlayerIsCaptive) sb.AppendLine($"- {player} is held prisoner: they can look about, not walk over to anything.");
          if (facts.IsNight) sb.AppendLine("- It is night: shapes and colours are poor at any distance.");
          sb.AppendLine();
 
          sb.AppendLine($"WHAT {player.ToUpperInvariant()} CAN SEE OF THE PLACE:");
-         PerceptionDepth eye = PerceptionPolicy.Noticing(new NoticingFacts {PlayerScouting = facts.PlayerScouting, IsNight = facts.IsNight});
-         IReadOnlyList<SceneSheetEntry> seen = PerceptionPolicy.Noticed(facts.Sheet, eye);
-         if (seen.Count == 0) sb.AppendLine("- nothing of use stands out.");
-         foreach (SceneSheetEntry e in seen)
-            sb.AppendLine("- " + e.Spec.Words + ", " + SceneSheetText.DistanceWords(e.Distance) + (e.Spec.Hidden ? " (half hidden; noticed only because the eye is good)" : ""));
+         if (tale)
+            foreach (string line in facts.TaleScene.Where(l => !string.IsNullOrWhiteSpace(l)))
+               sb.AppendLine("- " + line.Trim());
+         else
+         {
+            PerceptionDepth eye = PerceptionPolicy.Noticing(new NoticingFacts {PlayerScouting = facts.PlayerScouting, IsNight = facts.IsNight});
+            IReadOnlyList<SceneSheetEntry> seen = PerceptionPolicy.Noticed(facts.Sheet, eye);
+            if (seen.Count == 0) sb.AppendLine("- nothing of use stands out.");
+            foreach (SceneSheetEntry e in seen)
+               sb.AppendLine("- " + e.Spec.Words + ", " + SceneSheetText.DistanceWords(e.Distance) + (e.Spec.Hidden ? " (half hidden; noticed only because the eye is good)" : ""));
+         }
          sb.AppendLine();
 
          if (facts.People.Count > 0)

@@ -227,6 +227,33 @@ namespace CalradiaRemembers.Tests
          m.Parted.Should().Equal("escaped_girl");
       }
 
+      // STAKE: Gabriel 07/12/2026 (3.0.1), observations in a tale. A look shows the scene as anyone sees it, never the pelt still
+      // to be found nor the girl not yet met: those are the tale's progress, turned up by acting.
+      [Test]
+      public void GIVEN_a_scene_under_way_WHEN_an_observation_reads_it_THEN_it_gets_what_anyone_sees_and_nothing_still_to_find()
+      {
+         AuthoredQuest q = Wolf();
+         string seen = string.Join("\n", AuthoredQuestPrompt.Seen(Run(q, "the_tracks"), q));
+
+         seen.Should().Contain("boot prints");
+         seen.Should().NotContain("wolf pelt").And.NotContain("girl from").And.NotContain("[[");
+      }
+
+      // STAKE: what the player already found, and who walks with them, are part of what they see.
+      [Test]
+      public void GIVEN_a_finding_made_and_someone_met_WHEN_an_observation_reads_the_scene_THEN_both_are_there()
+      {
+         AuthoredQuest q = Wolf();
+         AuthoredQuestRun run = Run(q, "the_tracks");
+         run.Findings.Add("pelt");
+         run.Met.Add("escaped_girl");
+
+         string seen = string.Join("\n", AuthoredQuestPrompt.Seen(run, q));
+
+         seen.Should().Contain("Already found: A wolf pelt").And.Contain("With the player: a girl from Ortongard");
+         seen.Should().NotContain("iron collar");
+      }
+
       // STAKE (Schmidt): the narrator is told plainly that a finding shown needs its marker in that same reply.
       [Test]
       public void GIVEN_findings_left_WHEN_the_narrator_is_told_THEN_it_learns_the_marker_goes_in_the_same_reply()

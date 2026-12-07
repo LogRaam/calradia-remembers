@@ -6,7 +6,9 @@
 // joueur pourra accepter ou annuler son appel pour modifier ensuite son texte". So a `+...+` line never reaches the
 // characters: the perception narrator answers it from the scene sheet and the player's skills, in its own colour, and
 // nothing of it enters the transcript, the characters' prompts or their memories. Works in the captive scenes too (the
-// same window); a tale's scene and a council keep their own narrators and send the line as it is.
+// same window). Gabriel 07/12/2026 (3.0.1): in a tale's scene and in a council too. A tale's observation reads only what
+// the scene shows anyone (AuthoredQuestPrompt.Seen), never a finding still to be found; a council's reads everyone at
+// the table.
 #region
 using System;
 using System.Collections.Generic;
@@ -45,17 +47,18 @@ namespace CalradiaRemembers.Chat
       /// <summary>True while an observation waits for its answer (cr.test observation).</summary>
       internal bool IsObservingForDiagnostics => _observing;
 
+      /// <summary>Test seam (cr.test observation): makes this window a tale's scene, or none again with null. Opens nothing.</summary>
+      internal void UseTaleSceneForDiagnostics(ExplorationSession session) => _exploration = session;
+
       /// <summary>How many lines the conversation's record holds (cr.test observation: an observation adds none).</summary>
       internal int TranscriptLineCountForDiagnostics => _transcript?.Lines?.Count ?? 0;
 
       /// <summary>
       ///   Takes an observation off the ordinary send: a pure `+...+` line is answered at once; a line mixing it with speech or a
-      ///   gesture asks first. False for an ordinary line, and in the scenes that keep their own narrator.
+      ///   gesture asks first. False for an ordinary line.
       /// </summary>
       internal bool TryHandleObservation(string sent)
       {
-         if (_exploration != null || _councilScope != null) return false;
-
          PlayerMessageKind kind = PlayerTextLayoutPolicy.KindOf(sent);
          if (kind == PlayerMessageKind.Conversation) return false;
 
@@ -154,24 +157,32 @@ namespace CalradiaRemembers.Chat
       internal ObservationFacts ReadObservationFacts(string question)
       {
          Hero me = Hero.MainHero;
-         ChatSpeaker main = MainSpeaker();
          var people = new List<ObservedPerson>();
-         if (main?.Hero != null)
+         if (_councilScope != null)
          {
-            DayMoodNowOf(main.Hero, out string mood);
-            people.Add(new ObservedPerson {
-               Name = main.Name ?? main.Hero.Name?.ToString(),
-               Calculating = main.Hero.GetTraitLevel(DefaultTraits.Calculating),
-               Mood = mood,
-               // Only what the character lets show, never what it hides.
-               Shows = string.IsNullOrWhiteSpace(_dramaState?.Showing) ? null : _dramaState.Showing
-            });
+            // A council: everyone at the table, each read by their own nature; the dramaturge reads no one here.
+            foreach (CouncilParticipantViewModel seat in _councilParticipants)
+            {
+               Hero h = string.IsNullOrEmpty(seat?.HeroStringId) ? null : Hero.FindFirst(x => x.StringId == seat.HeroStringId);
+               if (h != null && h != me) people.Add(PersonOf(h, h.Name?.ToString(), null));
+            }
          }
+         else
+         {
+            ChatSpeaker main = MainSpeaker();
+            // Only what the character lets show, never what it hides.
+            if (main?.Hero != null) people.Add(PersonOf(main.Hero, main.Name ?? main.Hero.Name?.ToString(), string.IsNullOrWhiteSpace(_dramaState?.Showing) ? null : _dramaState.Showing));
+         }
+
+         IReadOnlyList<string> taleScene = null;
+         try { taleScene = _exploration?.Seen?.Invoke(); }
+         catch (Exception ex) { ModLog.Error($"[OBSERVE] the tale's scene could not be read: {ex.GetType().Name}: {ex.Message}"); }
 
          return new ObservationFacts {
             Question = question,
             PlayerName = me?.Name?.ToString(),
-            Sheet = SceneSheetStore.SheetNow(),
+            Sheet = _exploration != null ? null : SceneSheetStore.SheetNow(),
+            TaleScene = taleScene,
             PlayerScouting = me?.GetSkillValue(DefaultSkills.Scouting) ?? 0,
             PlayerCharm = me?.GetSkillValue(DefaultSkills.Charm) ?? 0,
             PlayerRoguery = me?.GetSkillValue(DefaultSkills.Roguery) ?? 0,
@@ -186,6 +197,13 @@ namespace CalradiaRemembers.Chat
       }
 
       #region private
+
+      private static ObservedPerson PersonOf(Hero hero, string name, string shows)
+      {
+         DayMoodNowOf(hero, out string mood);
+
+         return new ObservedPerson {Name = name, Calculating = hero.GetTraitLevel(DefaultTraits.Calculating), Mood = mood, Shows = shows};
+      }
 
       private static void DayMoodNowOf(Hero hero, out string words)
       {

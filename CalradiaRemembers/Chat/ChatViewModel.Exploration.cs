@@ -65,6 +65,9 @@ namespace CalradiaRemembers.Chat
 
       /// <summary>What has been found in the scene so far, as the file words it (for the companions' memory).</summary>
       public Func<IReadOnlyList<string>> FoundSoFar { get; set; }
+
+      /// <summary>What the scene shows anyone now, for an observation (3.0.1): never what is still to be found.</summary>
+      public Func<IReadOnlyList<string>> Seen { get; set; }
    }
 
    public sealed partial class ChatViewModel

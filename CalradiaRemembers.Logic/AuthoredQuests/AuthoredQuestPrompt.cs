@@ -88,6 +88,30 @@ namespace CalradiaRemembers.Logic.AuthoredQuests
       }
 
       /// <summary>
+      ///   What the scene under way shows anyone, for an observation (Gabriel 07/12/2026, 3.0.1): its setting and facts, the
+      ///   surroundings, what was already found, and who is with the player. Never what is still to be found, a danger not
+      ///   sprung or someone not yet met: those come from the player's actions, through the tale's narrator. Empty without a scene.
+      /// </summary>
+      public static IReadOnlyList<string> Seen(AuthoredQuestRun run, AuthoredQuest q, SceneSurroundingsFacts surroundings = null)
+      {
+         var lines = new List<string>();
+         AuthoredScene scene = run == null || q == null ? null : AuthoredQuestEngine.Current(run, q)?.Objective?.Scene;
+         if (scene == null) return lines;
+
+         if (!string.IsNullOrWhiteSpace(scene.Opening?.Canvas)) lines.Add("The scene: " + AuthoredQuestEngine.Fill(run, scene.Opening.Canvas));
+         foreach (string f in scene.Opening?.Facts ?? new List<string>()) lines.Add(AuthoredQuestEngine.Fill(run, f));
+         string around = SceneSurroundingsText.Compose(surroundings);
+         if (around != null) lines.Add(around);
+         foreach (AuthoredFinding f in scene.Findings.Where(f => run.Findings.Contains(f.Id)))
+            lines.Add("Already found: " + AuthoredQuestEngine.Fill(run, f.Text));
+         List<string> parted = run.Parted ?? new List<string>();
+         foreach (AuthoredEncounter e in scene.Encounters.Where(e => run.Met.Contains(e.Id) && !parted.Contains(e.Id)))
+            lines.Add("With the player: " + AuthoredQuestEngine.Fill(run, e.Name));
+
+         return lines;
+      }
+
+      /// <summary>
       ///   The narrator of an exploration scene: plain voice, second person; the opening; what is there to find (not yet
       ///   found), what the player's own choices could spring, who may be met, the ways out of the scene open now; and
       ///   how to report each.

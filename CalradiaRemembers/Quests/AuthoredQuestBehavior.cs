@@ -1249,6 +1249,8 @@ namespace CalradiaRemembers.Quests
 
                return path;
             },
+            // Gabriel 07/12/2026 (3.0.1): an observation in the scene reads only what anyone would see of it.
+            Seen = () => AuthoredQuestPrompt.Seen(_run, q, Surroundings()),
             FoundSoFar = () => (AuthoredQuestEngine.Current(_run, q)?.Objective?.Scene?.Findings ?? new List<AuthoredFinding>())
                                .Where(f => _run.Findings.Contains(f.Id)).Select(f => TaleWords.Of(_run, TaleTextIds.FindingText(q.Id, sceneStage, f), f.Text)).ToList()
          });
