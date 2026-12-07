@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 737 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1960 types in 64 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1947 types in 63 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 313 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2856,24 +2856,6 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `NemesisRosterPolicy` | public static class | Pure roster lookup: which (if any) living nemesis of a given band culture already claims a given region. |
 | `NemesisRumorLine` | public static class | Pure text for the tavern-keeper's nemesis rumour line: takes the nemesis's display label and his region's display string (both already resolved by the caller, exactly like the lord bounty announcement resolves them) and... |
 | `NemesisSaying` | public class | One line of the nemesis dossier as a key: NemesisDossierBuilder.Sayings. |
-
-### CalradiaRemembers.Logic.Perception (13)
-
-| Type | Kind | What it is |
-|---|---|---|
-| `NoticingFacts` | public class | What the game knows when the player looks around. |
-| `PeopleReadingFacts` | public class | What the game knows when the player reads someone. |
-| `PerceptionDepth` | public enum | How much the player's eye takes in. |
-| `PerceptionPolicy` | public static class | How much the player perceives, by his skills. |
-| `SceneDistance` | public enum | How far an object of the sheet is from the player. |
-| `SceneObjectKind` | public enum | What an object of the sheet is good for. |
-| `SceneObjectSpec` | public class | One entry of the closed catalogue a sheet is drawn from. |
-| `ScenePlace` | public enum | The kind of place a conversation happens in, as far as what it can hold. |
-| `SceneSheet` | public class | The objects a scene holds, fixed for the whole conversation. |
-| `SceneSheetEntry` | public class | One object the game drew for this scene. |
-| `SceneSheetFacts` | public class | What the game knows when it draws a scene's sheet. |
-| `SceneSheetPolicy` | public static class | Draws a scene's sheet from the closed catalogue, with the game's dice. |
-| `SceneSheetText` | public static class | The scene's objects as a prompt block: fixed for the conversation, so it belongs in the cached prefix. |
 
 ### CalradiaRemembers.Logic.Prisoners (23)
 

@@ -48,9 +48,11 @@ namespace CalradiaRemembers.Logic.Captivity
       /// <summary>
       ///   True when the band (the chief's men, and the chief herself) take turns on someone in this staging. False only
       ///   where the coerced act is the WHOLE scene: the prisoner alone on the companion, or the companion on the prisoner.
-      ///   <see cref="CaptiveSceneSetup.ForcedWithTheBand" /> keeps the band: there the prisoner joins them.
+      ///   <see cref="CaptiveSceneSetup.ForcedWithTheBand" /> keeps the band: there the prisoner joins them. The list lives
+      ///   in the SDK (<see cref="CaptiveSceneSetupRules.CaptorsActThemselves" />) because the prompt builder writes the
+      ///   captor's beat from the same fact (06/12/2026).
       /// </summary>
       public static bool BandActs(CaptiveSceneSetup setup)
-         => setup != CaptiveSceneSetup.ForcedOnCompanion && setup != CaptiveSceneSetup.CompanionForcedOnPlayer;
+         => CaptiveSceneSetupRules.CaptorsActThemselves(setup);
    }
 }
