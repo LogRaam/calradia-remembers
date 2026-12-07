@@ -70,6 +70,7 @@ namespace CalradiaRemembers.Rescue
             CampaignEvents.HeroPrisonerReleased.AddNonSerializedListener(this, OnHeroPrisonerReleased);
             CampaignEvents.MapEventEnded.AddNonSerializedListener(this, OnMapEventEnded);
             CampaignEvents.MapEventStarted.AddNonSerializedListener(this, OnMapEventStarted);
+            CampaignEvents.HeroPrisonerTaken.AddNonSerializedListener(this, OnHeroPrisonerTaken);
         }
 
         public override void SyncData(IDataStore dataStore)
@@ -114,6 +115,27 @@ namespace CalradiaRemembers.Rescue
         }
 
         #region private
+
+        // bdionysis80 (Discord, 06/12/2026): a lord the player rescued once (Lord Aleff) was never recorded as rescued
+        // again. _credited is a once-per-lord gate SAVED for the whole game and, until now, never cleared, so a second
+        // genuine rescue after a fresh capture emitted nothing. Clearing it when the lord is taken prisoner again makes
+        // it once-per-CAPTIVITY: each new captivity can be ended by a new rescue the player is credited for. Captured by
+        // the player's own party is harmless to clear (releasing from one's own dungeon is excluded downstream by
+        // BelongsToDefeatedSide, so it is still never miscredited as a rescue).
+        internal void OnHeroPrisonerTaken(PartyBase capturer, Hero prisoner)
+        {
+            if (prisoner == null) return;
+            _credited.Remove(prisoner.StringId);
+        }
+
+        /// <summary>True when the lord is currently marked as already rescued-and-credited. For cr.test only.</summary>
+        internal bool WasCredited(Hero lord) => lord != null && _credited.Contains(lord.StringId);
+
+        /// <summary>Marks the lord as already credited, without applying any gratitude. For cr.test only.</summary>
+        internal void MarkCreditedForTest(Hero lord)
+        {
+            if (lord != null) _credited.Add(lord.StringId);
+        }
 
         private void OnHeroPrisonerReleased(Hero prisoner, PartyBase party, IFaction faction, EndCaptivityDetail detail, bool showNotification)
         {

@@ -546,6 +546,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("envoy_pacing", Severity.Light, "fkasad (Nexus, 12/10/2026): eight envoys about one prisoner in half an hour, each from another lord of his realm, the same offer every time. Drives the REAL envoy bookkeeping on made-up captives: after lord A's envoy, lord B waits out the captive's spacing and may come after it, and an envoy about another prisoner waits out the quiet days after any envoy (Gabriel, 12/10/2026); once enough envoys came and left without the captive, nobody comes even a year on. Touches no hero; the made-up captive's records are forgotten.", TestEnvoyPacing),
          new SelfTest("ransom_envoy_quest", Severity.Light, "fkasad (Nexus, 01/10/2026): 'Here is 5000 denars. Bring my lad alive. You can keep the change.' Finds a captive lord held by a realm the player is at peace with, whose own lord can afford the purse; issues the task through the real QuestFactory and expects it bound to him with the purse at half again his ransom value. SKIP when no such captive exists. Pays nothing, frees nobody.", TestRansomEnvoyQuest),
          new SelfTest("prison_break_rescue", Severity.Light, "01/10/2026: the game's own prison break names the player as the one who freed the captive, but the release event does not carry it. Expects CR's prefix to be attached to EndCaptivityAction.ApplyByEscape (a game update renaming it would silently lose every prison-break rescue), the mark to answer for the marked lord only and to clear, and the rescue evidence to name the prison. Frees nobody.", TestPrisonBreakRescue),
+         new SelfTest("rescue_recredit_after_recapture", Severity.Light, "bdionysis80 (Discord, 06/12/2026): a lord the player had rescued once was never recorded as rescued again, because the once-per-lord credit is saved for the whole game and nothing ever cleared it. Marks a lord as already credited, drives the REAL HeroPrisonerTaken handler, and asserts that being taken prisoner again clears the credit, so a later genuine rescue can be recorded once more. Restores the lord's prior credit state.", TestRescueRecreditAfterRecapture),
          new SelfTest("bop_button_api", Severity.Light, "Bellum Civile bridge (Discord, 20/11/2026): open its own diplomacy and world-events screens from the Balance of Power buttons that said 'Available Soon', without patching CR. On a button no mod holds (History, else Rumors & Events, else Diplomacy): the REAL CrBalanceOfPower.RegisterButton gives it to a test mod, a second mod's claim is refused, the button's click (TryOpen) answers that a screen opens, the test mod's release gives it back, and a free button's click leaves 'Available Soon'. SKIP when other mods hold all three. The test mod's action only sets a flag.", TestBopButtonApi),
          new SelfTest("garrison_donation_counts", Severity.Light, "Lordfadooboo (Nexus, 20/11/2026): a castle asked for 20 soldiers; he left 30 on its walls through the game's own garrison screen and the task never moved. Standing in a town or castle held by another house, a garrison task for 5 men is set on its holder's profile, then the game's REAL DonateGarrisonDoneHandler (Harmony-patched by GarrisonDonationPatch) is called twice with the place's basic troop: 3 fit men are counted and the task stays open with 2 owed, then 2 more fit men complete it (awaiting the reward). SKIP outside a town or castle, and when a real garrison task for the place is open. The men are taken back off the walls and the task removed.", TestGarrisonDonationCounts),
          new SelfTest("garrison_men_read_as_give_troops", Severity.Light, "Aporo (Discord, 16/11/2026): Queen Rhagaea's task asked for men for the garrison of Onira; the reader wrote give_troops (a thin field party's reinforcement), refused 'no room or need', and the manual 'Give them troops' was locked, so the task could never close. Standing in a town or castle held by another house, a garrison task for that place is set on its holder's profile: ReinforceGarrisonVerb sees it waiting, GiveTroopsVerb is eligible (the manual menu opens) and TroopHandOverReadingPolicy carries a give_troops out as reinforce_garrison. SKIP outside a town or castle. Moves no troops; the task is taken back.", TestGarrisonMenReadAsGiveTroops),
@@ -20944,6 +20945,36 @@ namespace CalradiaRemembers.Diagnostics
          finally { Mapping.PlayerPrisonBreakPatch.DebugMark(null, null); }
 
          t.Expect("theMarkClears", Mapping.PlayerPrisonBreakPatch.IsUnderway(lord, out _), false);
+
+         return t.Line();
+      }
+
+      private static string TestRescueRecreditAfterRecapture(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("rescue_recredit_after_recapture");
+
+         Rescue.RescueBehavior rescue = Rescue.RescueBehavior.Instance;
+         if (t.Skip(rescue == null, "no rescue behavior")) return t.Line();
+
+         Hero lord = Hero.AllAliveHeroes?.FirstOrDefault(h => h != null && h != Hero.MainHero && h.IsLord && h.IsAlive);
+         if (t.Skip(lord == null, "no lord to credit")) return t.Line();
+
+         bool wasCredited = rescue.WasCredited(lord);
+         try
+         {
+            rescue.MarkCreditedForTest(lord);
+            // STAKE: bdionysis80 (06/12/2026) rescued a lord, the lord was later re-captured and rescued again, and the
+            // second rescue was never remembered because the once-per-lord credit is saved and was never cleared. A fresh
+            // capture must clear it, or a lord can only ever be a player-rescue once in a whole game.
+            t.Expect("creditedAfterAFirstRescue", rescue.WasCredited(lord), true);
+            rescue.OnHeroPrisonerTaken(null, lord);
+            t.Expect("takenPrisonerAgainClearsTheCredit", rescue.WasCredited(lord), false);
+         }
+         finally
+         {
+            if (wasCredited) rescue.MarkCreditedForTest(lord);
+            else rescue.DebugForgetCredit(lord);
+         }
 
          return t.Line();
       }
