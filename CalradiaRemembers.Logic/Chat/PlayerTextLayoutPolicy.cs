@@ -23,7 +23,10 @@ namespace CalradiaRemembers.Logic.Chat
       Speech,
 
       /// <summary>An *asterisk span*: what the player's character does.</summary>
-      Gesture
+      Gesture,
+
+      /// <summary>A +plus span+: what the player observes, answered by his senses and never by a character.</summary>
+      Observation
    }
 
    /// <summary>One block of the player's text as a panel or a bubble shows it.</summary>
@@ -117,6 +120,7 @@ namespace CalradiaRemembers.Logic.Chat
             bool any = false;
             var current = new StringBuilder();
             bool inGesture = false;
+            bool inObservation = false;
 
             void Flush()
             {
@@ -125,16 +129,26 @@ namespace CalradiaRemembers.Logic.Chat
                if (t.Length == 0) return;
                blocks.Add(new PlayerTextBlock
                {
-                  Kind = inGesture ? PlayerTextBlockKind.Gesture : PlayerTextBlockKind.Speech,
+                  Kind = inObservation ? PlayerTextBlockKind.Observation : inGesture ? PlayerTextBlockKind.Gesture : PlayerTextBlockKind.Speech,
                   Text = t,
                   StartsParagraph = startsParagraph && !any
                });
                any = true;
             }
 
-            foreach (char c in paragraph)
+            for (int k = 0; k < paragraph.Length; k++)
             {
-               if (c == '*')
+               char c = paragraph[k];
+               // A plus opens an observation where a word starts ("+I watch"), never inside "2+2" or before a space;
+               // the next plus closes it. One still open (the player is typing it) runs to the paragraph's end.
+               if (c == '+' && !inGesture && (inObservation || ((k == 0 || char.IsWhiteSpace(paragraph[k - 1])) && k + 1 < paragraph.Length && char.IsLetter(paragraph[k + 1]))))
+               {
+                  Flush();
+                  inObservation = !inObservation;
+                  continue;
+               }
+
+               if (c == '*' && !inObservation)
                {
                   Flush();
                   inGesture = !inGesture;
@@ -159,7 +173,7 @@ namespace CalradiaRemembers.Logic.Chat
       {
          IReadOnlyList<PlayerTextBlock> blocks = Blocks(text);
 
-         return blocks.Count > 1 || (blocks.Count == 1 && blocks[0].Kind == PlayerTextBlockKind.Gesture);
+         return blocks.Count > 1 || (blocks.Count == 1 && blocks[0].Kind != PlayerTextBlockKind.Speech);
       }
 
       /// <summary>

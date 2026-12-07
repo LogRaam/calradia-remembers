@@ -529,6 +529,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("scout_town_quest", Severity.Light, "fkasad (Nexus, 01/10/2026): 'Make contact with local gang leader, negotiate with him for intel.' Finds an enemy town with a gang leader for some lord at war, issues the task through the real QuestFactory, expects it bound to that town, and builds the report its gang leader would give from the town's true state: naming him and the town. Records nothing.", TestScoutTownQuest),
          new SelfTest("local_context", Severity.Light, "A local model's declared context window (fkasad, 13/10/2026: LM Studio cut CR's oversized request in its middle and the rules for a give were lost). On a real character with a CR memory, sends a long conversation through the real prompt builder to a capturing client (no model is called) with an 8,192-token window, and expects what would go out to fit, to still teach GAME ACTIONS, to keep the recap and the new line, to open the raw lines on a player's turn and to carry the compact reply budget; with no window, expects the whole conversation to go as built. Tells the player nothing and keeps nothing.", TestLocalContext),
          new SelfTest("audience_who", Severity.Light, "Who is asking for a word (Lordfadooboo, 13/10/2026: \"who is that?\" and a way to open their encyclopedia page from the invitation). Expects the popup button and its patch in place; writes the Who line for a real lord and expects their name in it; raises a real test invitation and expects it to carry that lord and show the button on the map; then starts the encyclopedia detour without opening the page, expects the invitation hidden, lets the wait run out and expects the same invitation back. Closes it at the end. Checks InformationManager.IsAnyInquiryActive FIRST (GABRIEL'S RULE, 13/10/2026) so a real pre-existing popup is never queued behind or dismissed; MANUAL only then, never for an unexplained race.", TestAudienceWho),
+         new SelfTest("observation", Severity.Light, "Gabriel 06/12/2026 (3.0.0): +...+ looks or acts without the character answering; it is not a beat and never mixes with the conversation; a line mixing it with words asks first (only the observation is sent, the rest is lost; Cancel keeps the text to edit). Drives a REAL ChatViewModel with the narrator client and the inquiry swapped for stand-ins: an ordinary line goes on to the characters; a pure observation is answered in its own colour with the player's words reaching the narrator and NO line added to the conversation's record; a mixed line sends nothing until accepted, Cancel keeps the box, Accept sends only the observation. Opens no window; restores both seams.", TestObservation),
          new SelfTest("scene_sheet", Severity.Light, "Gabriel 06/12/2026 (the observations, 3.0.0): the scene is drawn once when the conversation opens, from the game's context, the same for every character, in the cached prefix, for the chat AND the captive scenes. Drives the REAL EncounterContextBuilder.Build: with no chat window the prompt carries no sheet; once a window opens the first prompt draws one from where the player really stands (captive or free) and every later prompt carries the very same block; a dungeon sheet holds nothing of the open air. Skips while a chat is open (it would replace that conversation's sheet); closes the store in a finally.", TestSceneSheet),
          new SelfTest("briefing_never_mind_waits", Severity.Light, "Windmolen (Nexus, 06/12/2026, Ask Which Companions Come Along on): Never Mind on 'Speak With Your Own People' reopened the meeting inside the picker's own callback, so 'Bring Companions?' opened while the briefing picker was still on screen and the engine's popup queue swapped the two in a loop. Drives the REAL CompanionBriefingCoordinator.ReturnToTheMeeting with the meeting opener and the frame queue swapped for recorders: asserts nothing opens during the callback, that exactly one opening waits for the next frame, and that running it opens the meeting for the right hero. Restores both seams in a finally; opens no window.", TestBriefingNeverMindWaits),
          new SelfTest("close_leaves_meeting", Severity.Light, "Wallace1067 (Nexus, 17/10/2026, on 2.7.12): CR never told the game a meeting was over, so its meeting menu started a battle with the party met after every chat on the road; recalling a companion while meeting his errand party left an empty battle with no way out. Drives MapEncounterClosePolicy.LeavesTheMeeting: a friendly party met leaves, a party gone leaves, an enemy at war stays on the encounter menu, a settlement visit and a briefing are not ended. Notes the live encounter facts if one is open. Changes no game state.", TestCloseLeavesMeeting),
@@ -23429,6 +23430,71 @@ namespace CalradiaRemembers.Diagnostics
          finally
          {
             SceneSheetStore.Close();
+         }
+
+         return t.Line();
+      }
+
+      /// <summary>The observations (Gabriel 06/12/2026): answered apart, never recorded, a mixed line asks first.</summary>
+      private static string TestObservation(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("observation");
+         if (t.Skip(Hero.MainHero == null, "no player hero to look")) return t.Line();
+         if (t.Skip(ChatManager.IsOpen, "a chat is open; this drives a window of its own")) return t.Line();
+
+         var narrator = new CannedOpeningClient("A loose rock lies by your foot.");
+         Action<Action, Action> askWas = ChatViewModel.AskAboutMixedObservation;
+         Action accept = null, cancel = null;
+         int asked = 0;
+         var chat = new ChatViewModel();
+
+         void WaitForTheAnswer()
+         {
+            var clock = Stopwatch.StartNew();
+            while (chat.IsObservingForDiagnostics && clock.ElapsedMilliseconds < 5000)
+            {
+               Thread.Sleep(5);
+               MainThreadDispatcher.Pump();
+            }
+         }
+
+         try
+         {
+            ChatViewModel.ObservationNarratorForDiagnostics = narrator;
+            ChatViewModel.AskAboutMixedObservation = (a, c) =>
+            {
+               asked++;
+               accept = a;
+               cancel = c;
+            };
+
+            t.Expect("anOrdinaryLineGoesOnToTheCharacters", chat.TryHandleObservation("Good evening, my lord."), false);
+
+            int recordBefore = chat.TranscriptLineCountForDiagnostics;
+            t.Expect("aPureObservationIsTakenOffTheConversation", chat.TryHandleObservation("+I look around for anything I could use+"), true);
+            WaitForTheAnswer();
+            t.Expect("theAnswerIsShownInTheObservationColour", chat.Messages.Count == 2 && chat.Messages.All(m => m.AuthorColor == ChatViewModel.ObservationColor), true);
+            t.Expect("theNarratorsWordsAreShown", chat.Messages.LastOrDefault()?.DisplayText, "A loose rock lies by your foot.");
+            t.Expect("thePlayersWordsReachTheNarrator", narrator.LastUser?.Contains("I look around for anything I could use") == true, true);
+            t.Expect("nothingEntersTheConversationsRecord", chat.TranscriptLineCountForDiagnostics, recordBefore);
+
+            const string mixed = "Hello there. +I watch his hands+";
+            chat.InputText = mixed;
+            t.Expect("aMixedLineIsHeldBack", chat.TryHandleObservation(mixed), true);
+            t.Expect("thePlayerIsAskedOnce", asked, 1);
+            t.Expect("nothingIsSentBeforeTheAnswer", chat.Messages.Count, 2);
+            cancel?.Invoke();
+            t.Expect("cancelKeepsTheTextToEdit", chat.InputText, mixed);
+            accept?.Invoke();
+            WaitForTheAnswer();
+            t.Expect("acceptSendsOnlyTheObservation", narrator.LastUser?.Contains("I watch his hands") == true && narrator.LastUser?.Contains("Hello there") == false, true);
+            t.Expect("acceptEmptiesTheBox", chat.InputText ?? "", "");
+         }
+         finally
+         {
+            ChatViewModel.ObservationNarratorForDiagnostics = null;
+            ChatViewModel.AskAboutMixedObservation = askWas;
+            try { chat.ReleaseAllPortraits(); } catch { /* nothing of the game's was held */ }
          }
 
          return t.Line();

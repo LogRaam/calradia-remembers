@@ -2900,6 +2900,8 @@ namespace CalradiaRemembers.Chat
 
          if (string.IsNullOrEmpty(text)) return;
          if (!IsSendEnabled) return;
+         // An observation (+...+) is answered by the player's senses and never reaches the characters (Gabriel, 06/12/2026).
+         if (TryHandleObservation(text)) return;
          // The conversation log: what follows belongs to this turn (a no-op with the log off).
          NoteTurnBegins();
 

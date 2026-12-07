@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 738 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1962 types in 64 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1965 types in 64 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 313 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -255,7 +255,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ChatScrollablePanel` | public class | Custom ScrollablePanel that supports a deferred "scroll to bottom" request. |
 | `ChatSpeaker` | internal class | One participant of a chat exchange: the main NPC or a present witness, with the hero, stored profile and display colour used to route the turn and render the line. |
 | `ChatTextBlockViewModel` | public class | One coloured block of the player's text, shown as its own text widget. |
-| `ChatViewModel` | public class, partial over 20 files | (no summary) |
+| `ChatViewModel` | public class, partial over 21 files | (no summary) |
 | `CompanionAudiencePayload` | public class | The companion-audience specifics. |
 | `ComposeScrollablePanel` | public class | A plain ScrollablePanel for the composer's multi-line input. |
 | `ConversationMood` | public static class | How far the player has moved each character's mood in the current conversation. |
@@ -2858,11 +2858,14 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `NemesisRumorLine` | public static class | Pure text for the tavern-keeper's nemesis rumour line: takes the nemesis's display label and his region's display string (both already resolved by the caller, exactly like the lord bounty announcement resolves them) and... |
 | `NemesisSaying` | public class | One line of the nemesis dossier as a key: NemesisDossierBuilder.Sayings. |
 
-### CalradiaRemembers.Logic.Perception (15)
+### CalradiaRemembers.Logic.Perception (18)
 
 | Type | Kind | What it is |
 |---|---|---|
 | `NoticingFacts` | public class | What the game knows when the player looks around. |
+| `ObservationFacts` | public class | What the game knows when the player observes. |
+| `ObservationPrompt` | public static class | The perception narrator's prompt. |
+| `ObservedPerson` | public class | Someone in the scene the player may watch. |
 | `PeopleReadingFacts` | public class | What the game knows when the player reads someone. |
 | `PerceptionDepth` | public enum | How much the player's eye takes in. |
 | `PerceptionPolicy` | public static class | How much the player perceives, by his skills. |

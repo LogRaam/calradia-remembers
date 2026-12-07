@@ -1,0 +1,149 @@
+// Code written by Gabriel Mailhot, 06/12/2026.
+// WHY: the observation mode (Gabriel 06/12/2026): "la possibilite de 'regarder' ou 'd'agir' sans que le NPC reponde...
+// +j'observe Bob, est-ce qu'il semble nerveux?+ la reponse du LLM ne devrait pas etre un beat de la conversation". A
+// perception narrator answers it: the player's senses, never a character, never a turn of the scene. It reads the scene
+// sheet drawn when the conversation opened ("un objet ne compte pas": a story fact, no modifier) and the player's skills
+// ("les competences aident"). The eye's depth decides what the narrator is GIVEN, not only what it is told to do with it:
+// a hidden object the player cannot notice, or a mood a clumsy reader cannot read, never reaches the prompt, so it
+// cannot leak. NPCs never lie, and neither do the senses: vague is allowed, false is not.
+
+#region
+
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+#endregion
+
+namespace CalradiaRemembers.Logic.Perception
+{
+   /// <summary>Someone in the scene the player may watch.</summary>
+   public sealed class ObservedPerson
+   {
+      /// <summary>The name as the scene uses it.</summary>
+      public string Name { get; init; }
+
+      /// <summary>The Calculating trait (-2 to 2): above 0, the feelings are better hidden.</summary>
+      public int Calculating { get; init; }
+
+      /// <summary>The mood of the day in plain words ("grim", "short-tempered"), or null on an ordinary day.</summary>
+      public string Mood { get; init; }
+
+      /// <summary>What the character truly lets show right now (the dramaturge's reading), or null when nothing is kept.</summary>
+      public string Shows { get; init; }
+   }
+
+   /// <summary>What the game knows when the player observes.</summary>
+   public sealed class ObservationFacts
+   {
+      /// <summary>The player's observation, without its plus signs.</summary>
+      public string Question { get; init; }
+
+      /// <summary>The player character's name.</summary>
+      public string PlayerName { get; init; }
+
+      /// <summary>The scene sheet drawn when the conversation opened, or null.</summary>
+      public SceneSheet Sheet { get; init; }
+
+      /// <summary>The player's Scouting skill.</summary>
+      public int PlayerScouting { get; init; }
+
+      /// <summary>The player's Charm skill.</summary>
+      public int PlayerCharm { get; init; }
+
+      /// <summary>The player's Roguery skill.</summary>
+      public int PlayerRoguery { get; init; }
+
+      /// <summary>True at night.</summary>
+      public bool IsNight { get; init; }
+
+      /// <summary>True when the player is held prisoner (he can look, not walk about).</summary>
+      public bool PlayerIsCaptive { get; init; }
+
+      /// <summary>The people in the scene.</summary>
+      public IReadOnlyList<ObservedPerson> People { get; init; } = new List<ObservedPerson>();
+
+      /// <summary>The last lines of the conversation, oldest first ("Name: words").</summary>
+      public IReadOnlyList<string> RecentLines { get; init; } = new List<string>();
+   }
+
+   /// <summary>The perception narrator's prompt. Pure.</summary>
+   public static class ObservationPrompt
+   {
+      /// <summary>TUNE: how many of the last lines of the conversation the narrator reads.</summary>
+      public const int RecentLineCount = 8;
+
+      /// <summary>The system prompt: who the narrator is, what the player can perceive, and the rules.</summary>
+      public static string System(ObservationFacts facts)
+      {
+         facts ??= new ObservationFacts();
+         string player = string.IsNullOrWhiteSpace(facts.PlayerName) ? "the player" : facts.PlayerName.Trim();
+         var sb = new StringBuilder();
+
+         sb.AppendLine($"You are {player}'s senses in a scene of a medieval world. You are not a character and you take no turn in the scene.");
+         sb.AppendLine($"{player} looks, listens or takes something in without a word. Tell {player}, in the second person and the present tense, what they perceive, in one to three short sentences.");
+         sb.AppendLine();
+         sb.AppendLine("RULES:");
+         sb.AppendLine("- Describe only what the senses take in. Nobody speaks, moves, notices the look or answers it: the scene does not go on.");
+         sb.AppendLine("- Things: only those listed below are there to be found. Anything else of use asked for is not there, or not seen.");
+         sb.AppendLine("- People: read them only as deeply as allowed below. Where it says a feeling cannot be told, say it is hard to tell.");
+         sb.AppendLine("- Never contradict what was said or done in the conversation. Vague is allowed; false never is.");
+         sb.AppendLine("- Plain prose only: no quotation of speech, no tags, no lists, no advice on what to do.");
+         if (facts.PlayerIsCaptive) sb.AppendLine($"- {player} is held prisoner: they can look about, not walk over to anything.");
+         if (facts.IsNight) sb.AppendLine("- It is night: shapes and colours are poor at any distance.");
+         sb.AppendLine();
+
+         sb.AppendLine($"WHAT {player.ToUpperInvariant()} CAN SEE OF THE PLACE:");
+         PerceptionDepth eye = PerceptionPolicy.Noticing(new NoticingFacts {PlayerScouting = facts.PlayerScouting, IsNight = facts.IsNight});
+         IReadOnlyList<SceneSheetEntry> seen = PerceptionPolicy.Noticed(facts.Sheet, eye);
+         if (seen.Count == 0) sb.AppendLine("- nothing of use stands out.");
+         foreach (SceneSheetEntry e in seen)
+            sb.AppendLine("- " + e.Spec.Words + ", " + SceneSheetText.DistanceWords(e.Distance) + (e.Spec.Hidden ? " (half hidden; noticed only because the eye is good)" : ""));
+         sb.AppendLine();
+
+         if (facts.People.Count > 0)
+         {
+            sb.AppendLine("THE PEOPLE, AND HOW DEEPLY THEY CAN BE READ:");
+            foreach (ObservedPerson p in facts.People.Where(p => p != null && !string.IsNullOrWhiteSpace(p.Name)))
+               sb.AppendLine("- " + PersonLine(p, facts));
+            sb.AppendLine();
+         }
+
+         IEnumerable<string> lines = (facts.RecentLines ?? new List<string>()).Where(l => !string.IsNullOrWhiteSpace(l));
+         List<string> recent = lines.Skip(global::System.Math.Max(0, lines.Count() - RecentLineCount)).ToList();
+         if (recent.Count > 0)
+         {
+            sb.AppendLine("THE LAST WORDS OF THE CONVERSATION (for what is going on; never quote them):");
+            foreach (string l in recent) sb.AppendLine(l.Trim());
+         }
+
+         return sb.ToString().TrimEnd();
+      }
+
+      /// <summary>The user message: the observation itself.</summary>
+      public static string User(ObservationFacts facts)
+         => "(" + (facts?.PlayerName ?? "The player") + " observes) " + (facts?.Question ?? "").Trim();
+
+      /// <summary>The line about one person, cut to what this reader can see.</summary>
+      public static string PersonLine(ObservedPerson person, ObservationFacts facts)
+      {
+         PerceptionDepth depth = PerceptionPolicy.ReadingPeople(new PeopleReadingFacts {
+            PlayerCharm = facts?.PlayerCharm ?? 0, PlayerRoguery = facts?.PlayerRoguery ?? 0, TargetCalculating = person?.Calculating ?? 0
+         });
+         string name = person?.Name?.Trim() ?? "someone";
+
+         switch (depth)
+         {
+            case PerceptionDepth.Keen:
+               string keen = name + ": the small tells can be read.";
+               if (!string.IsNullOrWhiteSpace(person?.Mood)) keen += " Their mood today: " + person.Mood.Trim() + ".";
+               if (!string.IsNullOrWhiteSpace(person?.Shows)) keen += " What they let show: " + person.Shows.Trim();
+               return string.IsNullOrWhiteSpace(person?.Mood) && string.IsNullOrWhiteSpace(person?.Shows) ? keen + " Nothing unusual shows." : keen;
+            case PerceptionDepth.Fair:
+               return name + ": only the plain mood can be read" + (string.IsNullOrWhiteSpace(person?.Mood) ? "; nothing unusual shows." : ": " + person.Mood.Trim() + ".");
+            default:
+               return name + ": what they feel cannot be told; only what anyone would see.";
+         }
+      }
+   }
+}

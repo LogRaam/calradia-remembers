@@ -8,6 +8,7 @@
 
 #region
 
+using System.Collections.Generic;
 using System.Linq;
 using CalradiaRemembers.Logic.Chat;
 using FluentAssertions;
@@ -138,6 +139,24 @@ namespace CalradiaRemembers.Tests.Chat
          PlayerTextLayoutPolicy.KindOf("Two+two is four, +1 to that.").Should().Be(PlayerMessageKind.Conversation);
          PlayerTextLayoutPolicy.KindOf("A lone + here.").Should().Be(PlayerMessageKind.Conversation);
          PlayerTextLayoutPolicy.KindOf("+ 3 +").Should().Be(PlayerMessageKind.Conversation);
+      }
+
+      // STAKE: the review panel shows the observation apart, in its own colour, before it is sent (Gabriel: "le ++ ne devrait pas se melanger").
+      [Test]
+      public void GIVEN_an_observation_beside_speech_WHEN_it_is_laid_out_THEN_the_observation_is_its_own_block()
+      {
+         IReadOnlyList<PlayerTextBlock> blocks = PlayerTextLayoutPolicy.Blocks("Hello there. +I watch his hands+");
+
+         blocks.Select(b => b.Kind).Should().Equal(PlayerTextBlockKind.Speech, PlayerTextBlockKind.Observation);
+         blocks[1].Text.Should().Be("I watch his hands");
+         PlayerTextLayoutPolicy.NeedsBlocks("+I look around+").Should().BeTrue();
+      }
+
+      // STAKE: arithmetic and stray plus signs in an ordinary line must stay speech, not turn grey-green.
+      [Test]
+      public void GIVEN_plus_signs_that_open_no_observation_WHEN_laid_out_THEN_the_line_stays_speech()
+      {
+         PlayerTextLayoutPolicy.Blocks("Two+two is four, and + 3 more.").Should().OnlyContain(b => b.Kind == PlayerTextBlockKind.Speech);
       }
    }
 }

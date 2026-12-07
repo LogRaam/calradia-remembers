@@ -406,7 +406,7 @@ namespace CalradiaRemembers.Chat
             string text = header != null ? header + "\n" + b.Text : b.Text;
             header = null;
             result.Add(new ChatTextBlockViewModel(text,
-                                                  b.Kind == PlayerTextBlockKind.Gesture ? GestureColor : speechColor,
+                                                  b.Kind == PlayerTextBlockKind.Gesture ? GestureColor : b.Kind == PlayerTextBlockKind.Observation ? ChatViewModel.ObservationColor : speechColor,
                                                   b.StartsParagraph ? ChatTextBlockViewModel.ParagraphGap : 0f));
          }
 

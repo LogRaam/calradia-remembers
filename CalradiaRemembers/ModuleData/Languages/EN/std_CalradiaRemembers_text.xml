@@ -256,11 +256,17 @@
     <string id="CR_CHAT_MarriageUnsealed" text="({NAME} spoke of a marriage that was never actually sealed, no wedding took place. Run cr.marry_check {NAME} to see why.)" />
     <string id="CR_CHAT_Memories" text="Memories" />
     <string id="CR_CHAT_MessageRestored" text="Your message did not reach the AI. It has been restored below. Press Send to try again." />
+    <string id="CR_CHAT_MixedObserveEdit" text="Edit my line" />
+    <string id="CR_CHAT_MixedObserveSend" text="Send the observation" />
+    <string id="CR_CHAT_MixedObserveText" text="Your line mixes an observation (+...+) with words or a gesture. Only the observation will be sent, and the rest is lost. Send it anyway, or go back to edit your line?" />
+    <string id="CR_CHAT_MixedObserveTitle" text="Only the observation is sent" />
     <string id="CR_CHAT_ModelMode" text="Model: {MODE}" />
     <string id="CR_CHAT_NoOneToInvite" text="No one travelling with you or standing here can be brought in." />
     <string id="CR_CHAT_NoPictureYet" text="No picture yet." />
     <string id="CR_CHAT_NoStyles" text="No narrative styles found. Add a .txt file to {FOLDER}." />
     <string id="CR_CHAT_NothingToCopy" text="Nothing to copy yet." />
+    <string id="CR_CHAT_ObserveFailed" text="Nothing comes clear; you may look again." />
+    <string id="CR_CHAT_ObserveLine" text="You observe:" />
     <string id="CR_CHAT_Options" text="Options" />
     <string id="CR_CHAT_OrdealToll" text="The ordeal leaves its mark: you lose {LOST} health." />
     <string id="CR_CHAT_OrderOthersOut" text="You order the others out. You are alone with your prisoner." />
