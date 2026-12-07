@@ -9,6 +9,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using CalradiaRemembers.Behaviors;
 using CalradiaRemembers.Foundation;
 using CalradiaRemembers.Interception;
@@ -166,7 +167,10 @@ namespace CalradiaRemembers.Stance
                favorsSent++;
 
          // A friendly letter waits for a deeper bond than the Favor rung itself (Gabriel, 30/10/2026): null writes none.
-         string friendly = StanceConsequencePolicy.WarrantsFriendlyLetter(StanceService.ToStance(profile)) ? StanceFavorLetterText.For(hero.StringId, favorsSent) : null;
+         // bdionysis80 (Discord, 07/12/2026): nor to someone who loves the player or shares a child with them; they write in their own voice.
+         string friendly = StanceConsequencePolicy.WarrantsFriendlyLetter(StanceService.ToStance(profile)) && StanceFavorLetterText.FitsTheBond(BondOf(hero, profile))
+            ? StanceFavorLetterText.For(hero.StringId, favorsSent)
+            : null;
          string content = LetterFor(verdict, variant, friendly, out LetterReason reason);
 
          if (content == null) return false; // nothing warranted (neutral, mild, or a secret hatred biding its time)
@@ -202,6 +206,17 @@ namespace CalradiaRemembers.Stance
             return false;
 
          return true;
+      }
+
+      /// <summary>What ties this writer to the player, for the fixed friendly note (cr.test letters_know_the_bond).</summary>
+      internal static FriendlyNoteBond BondOf(Hero hero, NpcProfile profile)
+      {
+         Hero me = Hero.MainHero;
+         return new FriendlyNoteBond {
+            IsSpouse = hero != null && me != null && hero == me.Spouse,
+            InRomance = profile?.Romantic != null && profile.Romantic.Status.IsCourtingOrDeeper(),
+            SharesAChild = hero?.Children != null && me != null && hero.Children.Any(c => c != null && (c.Father == me || c.Mother == me))
+         };
       }
 
       /// <summary>M-S3: threat-letter templates, rotated by send count so a lasting enmity varies its word.</summary>

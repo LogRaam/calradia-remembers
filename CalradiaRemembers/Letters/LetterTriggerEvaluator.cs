@@ -408,6 +408,7 @@ namespace CalradiaRemembers.Letters
 
             // Find a delivered romantic letter with no player reply after half a year (AwaitingReplyPolicy).
             PendingLetter unanswered = null;
+            ContactDays contact = ContactDaysOf(profile);
             foreach (PendingLetter l in profile.SentLetters)
             {
                if (l.Reason != LetterReason.RomanticCorrespondence) continue;
@@ -417,6 +418,8 @@ namespace CalradiaRemembers.Letters
                // weighs on me" fire the day after a late arrival). EffectiveDeliveredDay falls back to DeliveryDay
                // on old saves.
                if (!AwaitingReplyPolicy.SilenceIsLongEnough(today, l.EffectiveDeliveredDay)) continue;
+               // bdionysis80 (Discord, 07/12/2026): a reply in another thread, a letter of the player's own or a talk ends it too.
+               if (AwaitingReplyPolicy.PlayerSpokeSince(contact.Since(l.EffectiveDeliveredDay))) continue;
 
                unanswered = l;
 
@@ -487,6 +490,25 @@ namespace CalradiaRemembers.Letters
                ModLog.Info($"[LETTER] {capturedProfile.Name} sends awaiting-reply follow-up ({daysSince}d of silence).");
             };
          }
+      }
+
+      /// <summary>Every day the player reached this character since: answers to her letters, letters of their own, talks.</summary>
+      internal static ContactDays ContactDaysOf(NpcProfile profile)
+         => new ContactDays {
+            Answered = profile.SentLetters.Where(l => l != null && l.IsDelivered && !string.IsNullOrWhiteSpace(l.PlayerReply)).Select(l => l.EffectiveDeliveredDay).ToList(),
+            OwnLetters = profile.ReceivedPlayerLetters.Where(l => l != null && !l.IsLost).Select(l => l.SentOnDay).ToList(),
+            Talks = profile.Events.Where(e => e != null && !string.IsNullOrEmpty(e.SessionId)).Select(e => e.gameDay).ToList()
+         };
+
+      /// <summary>The days read once per character, then judged against each unanswered love letter.</summary>
+      internal sealed class ContactDays
+      {
+         internal List<int> Answered;
+         internal List<int> OwnLetters;
+         internal List<int> Talks;
+
+         internal PlayerContactFacts Since(int deliveredDay)
+            => new PlayerContactFacts {DeliveredDay = deliveredDay, AnsweredLetterDeliveryDays = Answered, OwnLetterSentDays = OwnLetters, ConversationDays = Talks};
       }
 
       /// <summary>

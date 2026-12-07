@@ -529,6 +529,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("scout_town_quest", Severity.Light, "fkasad (Nexus, 01/10/2026): 'Make contact with local gang leader, negotiate with him for intel.' Finds an enemy town with a gang leader for some lord at war, issues the task through the real QuestFactory, expects it bound to that town, and builds the report its gang leader would give from the town's true state: naming him and the town. Records nothing.", TestScoutTownQuest),
          new SelfTest("local_context", Severity.Light, "A local model's declared context window (fkasad, 13/10/2026: LM Studio cut CR's oversized request in its middle and the rules for a give were lost). On a real character with a CR memory, sends a long conversation through the real prompt builder to a capturing client (no model is called) with an 8,192-token window, and expects what would go out to fit, to still teach GAME ACTIONS, to keep the recap and the new line, to open the raw lines on a player's turn and to carry the compact reply budget; with no window, expects the whole conversation to go as built. Tells the player nothing and keeps nothing.", TestLocalContext),
          new SelfTest("audience_who", Severity.Light, "Who is asking for a word (Lordfadooboo, 13/10/2026: \"who is that?\" and a way to open their encyclopedia page from the invitation). Expects the popup button and its patch in place; writes the Who line for a real lord and expects their name in it; raises a real test invitation and expects it to carry that lord and show the button on the map; then starts the encyclopedia detour without opening the page, expects the invitation hidden, lets the wait run out and expects the same invitation back. Closes it at the end. Checks InformationManager.IsAnyInquiryActive FIRST (GABRIEL'S RULE, 13/10/2026) so a real pre-existing popup is never queued behind or dismissed; MANUAL only then, never for an unexplained race.", TestAudienceWho),
+         new SelfTest("letters_know_the_bond", Severity.Light, "Player report (bdionysis80, Discord 07/12/2026): Dame Silvina, his secret lover and mother of his son, sent the fixed 'I think well of you' friendship note, and wrote 'near a month, no answer' two days after they exchanged letters in another thread. Builds an in-memory profile for a real lord (never stored): the REAL StanceConsequenceBehavior.BondOf reads a courting romance as a bond the fixed note does not fit; the REAL LetterTriggerEvaluator.ContactDaysOf counts a reply to another of her letters, after the love letter, as breaking the silence, and nothing before it. Touches no saved state.", TestLettersKnowTheBond),
          new SelfTest("observation", Severity.Light, "Gabriel 06/12/2026 (3.0.0): +...+ looks or acts without the character answering; it is not a beat and never mixes with the conversation; a line mixing it with words asks first (only the observation is sent, the rest is lost; Cancel keeps the text to edit). Drives a REAL ChatViewModel with the narrator client and the inquiry swapped for stand-ins: an ordinary line goes on to the characters; a pure observation is answered in its own colour with the player's words reaching the narrator and NO line added to the conversation's record; a mixed line sends nothing until accepted, Cancel keeps the box, Accept sends only the observation. Opens no window; restores both seams.", TestObservation),
          new SelfTest("scene_sheet", Severity.Light, "Gabriel 06/12/2026 (the observations, 3.0.0): the scene is drawn once when the conversation opens, from the game's context, the same for every character, in the cached prefix, for the chat AND the captive scenes. Drives the REAL EncounterContextBuilder.Build: with no chat window the prompt carries no sheet; once a window opens the first prompt draws one from where the player really stands (captive or free) and every later prompt carries the very same block; a dungeon sheet holds nothing of the open air. Skips while a chat is open (it would replace that conversation's sheet); closes the store in a finally.", TestSceneSheet),
          new SelfTest("briefing_never_mind_waits", Severity.Light, "Windmolen (Nexus, 06/12/2026, Ask Which Companions Come Along on): Never Mind on 'Speak With Your Own People' reopened the meeting inside the picker's own callback, so 'Bring Companions?' opened while the briefing picker was still on screen and the engine's popup queue swapped the two in a loop. Drives the REAL CompanionBriefingCoordinator.ReturnToTheMeeting with the meeting opener and the frame queue swapped for recorders: asserts nothing opens during the callback, that exactly one opening waits for the next frame, and that running it opens the meeting for the right hero. Restores both seams in a finally; opens no window.", TestBriefingNeverMindWaits),
@@ -23467,6 +23468,31 @@ namespace CalradiaRemembers.Diagnostics
          {
             SceneSheetStore.Close();
          }
+
+         return t.Line();
+      }
+
+      /// <summary>bdionysis80 (07/12/2026): the fixed friendship note skips loved ones; any reply ends a love letter's silence.</summary>
+      private static string TestLettersKnowTheBond(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("letters_know_the_bond");
+         Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => h != null && h.IsLord && h != Hero.MainHero && h.Spouse != Hero.MainHero
+                                                             && (h.Children == null || h.Children.All(c => c.Father != Hero.MainHero && c.Mother != Hero.MainHero)));
+         if (t.Skip(lord == null, "no lord without a tie to the player")) return t.Line();
+
+         // A profile of our own, never stored: nothing of the save is touched.
+         NpcProfile p = Mapping.HeroProfileMapper.FromHero(lord);
+         t.Expect("aPlainFriendGetsTheFixedNote", StanceFavorLetterText.FitsTheBond(Stance.StanceConsequenceBehavior.BondOf(lord, p)), true);
+         p.Romantic = new RomanticProfile {Status = RomanticStatus.Courting};
+         t.Expect("aRomanceGetsNoFixedNote", StanceFavorLetterText.FitsTheBond(Stance.StanceConsequenceBehavior.BondOf(lord, p)), false);
+
+         p.SentLetters.Add(new PendingLetter {Reason = LetterReason.RomanticCorrespondence, SentOnDay = 8, DeliveryDay = 10, DeliveredOnDay = 10, IsDelivered = true});
+         var other = new PendingLetter {Reason = LetterReason.BastardMotherNote, SentOnDay = 50, DeliveryDay = 52, DeliveredOnDay = 52, IsDelivered = true};
+         p.SentLetters.Add(other);
+         t.Expect("noReplyAnywhereKeepsTheSilence", AwaitingReplyPolicy.PlayerSpokeSince(LetterTriggerEvaluator.ContactDaysOf(p).Since(10)), false);
+         other.PlayerReply = "He is well, and so am I.";
+         t.Expect("aReplyInAnotherThreadEndsIt", AwaitingReplyPolicy.PlayerSpokeSince(LetterTriggerEvaluator.ContactDaysOf(p).Since(10)), true);
+         t.Expect("butNotTheSilenceOfALaterLetter", AwaitingReplyPolicy.PlayerSpokeSince(LetterTriggerEvaluator.ContactDaysOf(p).Since(60)), false);
 
          return t.Line();
       }

@@ -54,6 +54,32 @@ namespace CalradiaRemembers.Tests
          }).Should().BeFalse();
       }
 
+      // STAKE: bdionysis80 (Discord, 07/12/2026): Dame Silvina wrote "near a month, no answer has come" two days after they
+      // had exchanged letters about their son. A reply in another thread ends the silence of an older love letter.
+      [Test]
+      public void GIVEN_a_reply_to_another_of_her_letters_after_the_love_letter_WHEN_judging_THEN_the_player_has_spoken()
+      {
+         AwaitingReplyPolicy.PlayerSpokeSince(new PlayerContactFacts {DeliveredDay = 10, AnsweredLetterDeliveryDays = new[] {52}}).Should().BeTrue();
+      }
+
+      // STAKE: a letter the player wrote her unbidden, or a talk face to face, is an answer too.
+      [Test]
+      public void GIVEN_an_own_letter_or_a_talk_after_the_love_letter_WHEN_judging_THEN_the_player_has_spoken()
+      {
+         AwaitingReplyPolicy.PlayerSpokeSince(new PlayerContactFacts {DeliveredDay = 10, OwnLetterSentDays = new[] {30}}).Should().BeTrue();
+         AwaitingReplyPolicy.PlayerSpokeSince(new PlayerContactFacts {DeliveredDay = 10, ConversationDays = new[] {10}}).Should().BeTrue();
+      }
+
+      // STAKE: a real silence must still draw its follow-up: what the player said BEFORE the love letter arrived answers nothing.
+      [Test]
+      public void GIVEN_only_contact_from_before_the_love_letter_WHEN_judging_THEN_the_silence_holds()
+      {
+         AwaitingReplyPolicy.PlayerSpokeSince(new PlayerContactFacts {
+            DeliveredDay = 10, AnsweredLetterDeliveryDays = new[] {5}, OwnLetterSentDays = new[] {9}, ConversationDays = new[] {2}
+         }).Should().BeFalse();
+         AwaitingReplyPolicy.PlayerSpokeSince(new PlayerContactFacts {DeliveredDay = 10}).Should().BeFalse();
+      }
+
       [Test]
       public void GIVEN_no_follow_up_yet_WHEN_judging_THEN_one_may_be_written()
       {

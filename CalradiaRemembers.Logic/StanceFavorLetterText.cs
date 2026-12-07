@@ -32,6 +32,15 @@ namespace CalradiaRemembers.Logic
         };
 
         /// <summary>
+        ///   True when the fixed friendly note suits the bond. bdionysis80 (Discord, 07/12/2026): Dame Silvina, his secret
+        ///   lover and the mother of his son, sent "I think well of you" as if they were acquaintances, beside her own loving
+        ///   letters. A spouse, a romance under way and the mother or father of the player's child already write in their own
+        ///   voice; the crowd's note is not theirs.
+        /// </summary>
+        public static bool FitsTheBond(FriendlyNoteBond bond)
+            => bond == null || !(bond.IsSpouse || bond.InRomance || bond.SharesAChild);
+
+        /// <summary>
         ///   The text this lord sends now. <paramref name="sentBefore" /> is how many friendly letters he has already sent the
         ///   player: each new one moves to the next text. <paramref name="senderId" /> shifts where his own sequence starts.
         /// </summary>
@@ -42,5 +51,18 @@ namespace CalradiaRemembers.Logic
 
             return Letters[(start + step) % Letters.Length];
         }
+    }
+
+    /// <summary>What ties the writer to the player, read before a fixed friendly note is sent.</summary>
+    public sealed class FriendlyNoteBond
+    {
+        /// <summary>The writer is the player's spouse.</summary>
+        public bool IsSpouse { get; init; }
+
+        /// <summary>A romance with the player is under way (courting or deeper).</summary>
+        public bool InRomance { get; init; }
+
+        /// <summary>The writer and the player have a child together.</summary>
+        public bool SharesAChild { get; init; }
     }
 }

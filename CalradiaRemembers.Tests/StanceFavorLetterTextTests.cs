@@ -38,6 +38,24 @@ namespace CalradiaRemembers.Tests
             sent.Distinct().Count().Should().Be(StanceFavorLetterText.Letters.Length);
         }
 
+        // STAKE: bdionysis80 (Discord, 07/12/2026): his secret lover, mother of his son, sent "I think well of you" as if they
+        // were acquaintances. A spouse, a romance or the other parent of the player's child gets no fixed note.
+        [Test]
+        public void GIVEN_someone_who_loves_the_player_or_shares_a_child_WHEN_a_friendly_note_is_due_THEN_the_fixed_note_does_not_fit()
+        {
+            StanceFavorLetterText.FitsTheBond(new FriendlyNoteBond {IsSpouse = true}).Should().BeFalse();
+            StanceFavorLetterText.FitsTheBond(new FriendlyNoteBond {InRomance = true}).Should().BeFalse();
+            StanceFavorLetterText.FitsTheBond(new FriendlyNoteBond {SharesAChild = true}).Should().BeFalse();
+        }
+
+        // STAKE: the ordinary friendly lord the note was made for still writes it.
+        [Test]
+        public void GIVEN_a_friend_with_no_closer_tie_WHEN_a_friendly_note_is_due_THEN_it_fits()
+        {
+            StanceFavorLetterText.FitsTheBond(new FriendlyNoteBond()).Should().BeTrue();
+            StanceFavorLetterText.FitsTheBond(null).Should().BeTrue();
+        }
+
         // STAKE: the same save read in another session (or on another machine) gives the lord the same letter: the choice
         // must not ride on string.GetHashCode, which .NET randomises per process.
         [Test]

@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 738 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1967 types in 64 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1969 types in 64 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 313 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -1125,7 +1125,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 ## Logic (pure, `CalradiaRemembers.Logic`)
 
-### CalradiaRemembers.Logic (547)
+### CalradiaRemembers.Logic (548)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1296,6 +1296,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ForeignDivorceDetection` | public static class | Finds the marriages another mod ended. |
 | `ForgeAskerFacts` | public class | What the game says about the man who would ask for a forged weapon. |
 | `ForgePreferencePolicy` | public static class | The smithy kinds a lord would ask for, best suited first (at most MaxSuggested). |
+| `FriendlyNoteBond` | public class | What ties the writer to the player, read before a fixed friendly note is sent. |
 | `GameCalendar` | public class | The game's own calendar, as the running campaign set it (0 when no campaign has set it yet). |
 | `GameRelationFacts` | public class | The game's relations with the player that one character's standing is read from. |
 | `GameRelationReading` | public static class | Reads a character's clan standing and own relation with the player. |
@@ -2725,7 +2726,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `LegendPolicy` | public static class | Which battles pass into legend, who has heard of them, and how each tells it. |
 | `LegendTellerFacts` | public class | What ties one character to a legend. |
 
-### CalradiaRemembers.Logic.Letters (51)
+### CalradiaRemembers.Logic.Letters (52)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2774,6 +2775,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `LoveLetterState` | public struct | What the follow-up rule reads of one love letter a character sent the player. |
 | `ModLetterFacts` | public class | What a mod's letter has become, as far as the player's side of it goes. |
 | `ModLetterStatusPolicy` | public static class | The status words CrLetters.GetStatus answers with. |
+| `PlayerContactFacts` | public class | When the player last reached a character who wrote them a love letter, by every road. |
 | `ReplyRiderPolicy` | public static class | When a rider bound for the player is steered again, and the pace that lets it catch them. |
 | `RiderChaseFacts` | public class | What a rider's chase is read from, in map units. |
 | `SecretDefeaterFacts` | public class | Who answers for the troop that defeated a secret's carrier. |
