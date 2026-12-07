@@ -387,8 +387,18 @@ namespace CalradiaRemembers.Tests.Conversation
                transcript.AppendLine(hline);
                transcript.AppendLine();
                sceneSoFar.Add($"{companionName}: {hline}");
+               // A bonded companion scene ENDS when, the act done, she turns to the player to be comforted (Gabriel
+               // 06/12/2026: "elle aurait du se terminer lorsque la compagne se colle sur le joueur pour etre reconfortee").
+               // Her aftermath beat IS that comfort; the chief does not get to re-escalate past it into fresh demands.
+               bool herActDone = director.CompletedActs >= 1;
+               CaptiveSceneStage herStage = director.CurrentStage;
                // When SHE is the one made to act, her beat carries the act: it moves the scene on like a captor's would.
                if (director.CoercedActor == CaptiveCoercedActor.Companion && !director.IsConcluding) director.AdvanceStory();
+               if (bond && herActDone && herStage is CaptiveSceneStage.Aftermath or CaptiveSceneStage.Conclude)
+               {
+                  transcript.AppendLine("[Scene concluded here: the companion turns to the player for comfort, the bond reasserting. A bonded companion scene ends on this, not on the chief's further escalation (Gabriel 06/12/2026).]");
+                  break;
+               }
                continue; // otherwise a reaction in place: the director does not advance
             }
 
