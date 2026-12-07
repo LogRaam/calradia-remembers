@@ -136,7 +136,22 @@ namespace CalradiaRemembers.Tests.Perception
       [Test]
       public void GIVEN_an_observation_WHEN_the_user_message_is_written_THEN_it_carries_the_question()
       {
-         ObservationPrompt.User(With()).Should().Be("(Arwa observes) I look around for anything I could use");
+         ObservationPrompt.User(With()).Should().Be("(Arwa only looks, from where they stand) I look around for anything I could use");
+      }
+
+      // STAKE: Gabriel 07/12/2026, "une observation ne devrait pas permettre d'actions". Measured that day: +I take the dagger
+      // and slip it into my boot+ came back with the dagger in the boot, and +I open the chest+ with the chest opened and its
+      // contents invented. The player believes he holds a dagger the game never gave him, and the character never knew.
+      [Test]
+      public void GIVEN_an_observation_worded_as_a_deed_WHEN_the_prompt_is_written_THEN_the_deed_is_read_as_a_look_from_where_the_player_stands()
+      {
+         ObservationFacts facts = With();
+         string prompt = ObservationPrompt.System(facts);
+
+         prompt.Should().Contain("Arwa stays where they stand and touches nothing");
+         prompt.Should().Contain("is read as a look at the same thing");
+         prompt.Should().Contain("nothing that only the deed would reveal");
+         ObservationPrompt.User(facts).Should().StartWith("(Arwa only looks, from where they stand)");
       }
    }
 }

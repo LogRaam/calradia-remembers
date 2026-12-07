@@ -96,6 +96,13 @@ namespace CalradiaRemembers.Logic.Perception
          sb.AppendLine("- Never contradict what was said or done in the conversation. Vague is allowed; false never is.");
          sb.AppendLine("- Plain prose only: no quotation of speech, no tags, no lists, no advice on what to do.");
          sb.AppendLine($"- Never ask {player} what they do next, and never end on a question.");
+         // Gabriel 07/12/2026: "une observation ne devrait pas permettre d'actions". Measured the same day (3 models, 3 deeds,
+         // 3 tries each): told only to look, the narrator still slipped the dagger into the boot and opened the chest, inventing
+         // what it held. A deed read as a look at the same thing stopped every one; a closing "it was only a look" sentence
+         // was dropped because it leaked onto plain looks too.
+         sb.AppendLine($"- {player} stays where they stand and touches nothing. A line worded as a deed (taking, opening, walking over, touching, "
+                       + $"saying) is read as a look at the same thing: tell what is seen of it from where {player} stands, untouched and "
+                       + "unchanged, and nothing that only the deed would reveal.");
          bool tale = facts.TaleScene != null && facts.TaleScene.Count > 0;
          // Gabriel 07/12/2026 (3.0.1): observations in a tale's scene too. The tale's findings are its progress, turned up by
          // the player's actions through the tale's own narrator; a look never hands one over.
@@ -139,9 +146,12 @@ namespace CalradiaRemembers.Logic.Perception
          return sb.ToString().TrimEnd();
       }
 
-      /// <summary>The user message: the observation itself.</summary>
+      /// <summary>
+      ///   The user message: the observation itself, framed as a look from where the player stands (07/12/2026: worded "observes",
+      ///   a line such as "I take the dagger" still read as a deed to narrate).
+      /// </summary>
       public static string User(ObservationFacts facts)
-         => "(" + (facts?.PlayerName ?? "The player") + " observes) " + (facts?.Question ?? "").Trim();
+         => "(" + (facts?.PlayerName ?? "The player") + " only looks, from where they stand) " + (facts?.Question ?? "").Trim();
 
       /// <summary>The line about one person, cut to what this reader can see.</summary>
       public static string PersonLine(ObservedPerson person, ObservationFacts facts)
