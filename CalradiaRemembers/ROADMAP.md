@@ -255,6 +255,52 @@ DOES. Coercion is played as a DEMAND plus the others' reaction; whether the play
   SILHOUETTE in the three chat windows, driven by the same descriptor as the prose.
 - Later: the descriptor derived from the hero's real traits, an authored override, and the name revealed once spoken.
 
+## DESIGNED 07/12/2026 (Gabriel ratified), INC 1 BUILT: the captive player can TRY to get out -- convince, use leverage, or escape
+
+Gabriel 07/12/2026: today the captive Director plays to a fixed loss (the captors take, the player endures). With the new
+observation spans (`+...+`) and the scene injections, the player should be able to TRY to convince a captor, use real
+leverage, or (later) escape, and SOMETIMES come out unharmed. Agency with stakes, not a scripted defeat.
+
+### The problem
+A win must be POSSIBLE but EARNED and UNCERTAIN. "Type the magic words and win" is the model's whim (exploitable, kills the
+stakes); "always lose" is the state today (no agency). The fair engine is Gabriel's Narrator pattern: game DICE + a JUDGE
+over a CLOSED catalogue of outcomes, never the model deciding alone.
+
+### The shape (ratified)
+- Channel: the player states an attempt in "Try something" / an observation span (`+...+`) -- persuade, plead, bluff, use a
+  secret or a bond or a ransom, set the band against itself, or break free physically.
+- A judge classifies the free text into a LEVER from a closed set: persuasion/plea, real leverage (a secret, a bond, allies
+  near, a ransom), sow discord in the band, physical escape. An empty plea is not a lever (the judge sees it).
+- The game rolls DICE against odds built from concrete facts: the player's relevant skill (Charm/Roguery...), how hard the
+  captor is to move (temper + appetite), whether a real lever is actually present, and the setup's constraints (bound,
+  blindfolded or suspended block a physical break; a lone captor is more persuadable than a mob).
+- Graduated outcomes: clean escape; DE-ESCALATE (the captor relents, the scene ends without the act); MITIGATE (a delay, a
+  lesser fate, better terms); FAIL. A failed attempt COSTS (the captor hardens), so attempts are not free spam.
+- The Director gains a "player prevails / de-escalates" conclusion, not only the forced loss; the adjudication sets it.
+
+### Guards / rulings
+- NPCs never lie: the captor's response is honest; a sadist does not suddenly go soft.
+- The setup constrains the levers (bound/blindfolded blocks the physical break; a lone captor is more persuadable than a mob).
+- Terms-exits already exist (the captor audiences: ransom/oath/exchange); this is agency WITHIN the scene, not a duplicate.
+- Player experience over simulation: the win is rare and EARNED, but real.
+
+### Defaults taken (Claude, Gabriel accepted 07/12)
+- Start with persuasion + real-leverage levers; physical escape later (and never in a constraining setup).
+- Success rare and earned: the captor's resistance, the player's skill, and whether a real lever is present dominate.
+- A failed attempt hardens the captor (the caller applies the cost; it is not in the pure policy).
+- First outcome pair: DE-ESCALATE vs FAIL (the full four tiers later).
+
+### Increments, test-first
+1. The adjudication policy (pure, Logic) + tests. BUILT 07/12/2026: `CaptiveEscapeAttemptPolicy` (Logic/Captivity) with
+   `CaptiveEscapeLever` (None/Persuasion/RealLeverage/SowDiscord/PhysicalEscape), `CaptiveAttemptOutcome`
+   (Fail/Mitigate/DeEscalate/Escape), and `CaptiveAttemptFacts`. Chance = base + skill - captor resistance, a real present
+   lever a strong bonus and a called bluff a penalty, capped so even the best case is never a sure thing and floored to a
+   sliver; None or a physical break the staging forbids fails outright. 8 tests. Returns DeEscalate vs Fail for now.
+2. The judge that classifies a free-text attempt into a lever (SDK, a closed catalogue), fed below the CURRENT ENCOUNTER marker.
+3. The Director branch (a player-prevails / de-escalate conclusion) + the game wiring: the roll at the attempt, the cost on
+   a fail, mapping the captor's appetite/temper to resistance and the player's skill, and the setup constraints.
+4. cr.test, the odds tuning on the bench, play-verify. Then the Mitigate and clean-Escape tiers.
+
 ## RULED 06/12/2026, for 3.0.0: multi-line formatting, the composed scene sheet, and observations
 
 Modslave (Discord 06/12/2026): "I'd at least like to have the ability to provide format parity" with the NPC's
