@@ -86,6 +86,8 @@ namespace CalradiaRemembers.Tests.Perception
          string block = SceneSheetText.Compose(sheet);
 
          block.Should().Contain("nothing else of use").And.Contain("the same for everyone");
+         // Not a list to recite: the objects come up when someone looks, reaches or uses one.
+         block.Should().Contain("only when someone looks for it");
          foreach (SceneSheetEntry e in sheet.Entries) block.Should().Contain(e.Spec.Words + ", " + SceneSheetText.DistanceWords(e.Distance));
       }
 

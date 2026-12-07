@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 737 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1960 types in 64 namespaces, 14 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 738 types in 67 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1962 types in 64 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 313 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -232,7 +232,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `StoryArchiveWriter` | public static class | Writes letters and the mod's notices into the campaign's story archive. |
 | `WorkshopSaleMemoryBehavior` | public class | Gives a character who sold the player a workshop the memory of the sale. |
 
-### CalradiaRemembers.Chat (55)
+### CalradiaRemembers.Chat (56)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -291,6 +291,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ProseFallbackComposer` | public static class | PROSE FALLBACK (Prose + Interpreter composition, truncation safety net): when the PROSE model returns a beat that did not finish cleanly (see Logic.TruncationFallbackPolicy), the caller skips the slow double-budget retry... |
 | `RoundTableController` | internal class | Owns the round-table (group-lap) feature so it no longer threads through the shared ChatViewModel partials (which forced a surgical-commit dance every release). |
 | `SceneChoiceItemViewModel` | public class | One clickable line of a scene's way-out list. |
+| `SceneSheetStore` | internal static class | The scene sheet of the open chat window: drawn once at its first prompt, cleared when it closes. |
 
 ### CalradiaRemembers.Chronicle (5)
 
@@ -2857,7 +2858,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `NemesisRumorLine` | public static class | Pure text for the tavern-keeper's nemesis rumour line: takes the nemesis's display label and his region's display string (both already resolved by the caller, exactly like the lord bounty announcement resolves them) and... |
 | `NemesisSaying` | public class | One line of the nemesis dossier as a key: NemesisDossierBuilder.Sayings. |
 
-### CalradiaRemembers.Logic.Perception (13)
+### CalradiaRemembers.Logic.Perception (15)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2869,6 +2870,8 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SceneObjectKind` | public enum | What an object of the sheet is good for. |
 | `SceneObjectSpec` | public class | One entry of the closed catalogue a sheet is drawn from. |
 | `ScenePlace` | public enum | The kind of place a conversation happens in, as far as what it can hold. |
+| `ScenePlaceFacts` | public class | Where the player stands, as the game knows it, when a conversation opens. |
+| `ScenePlaceRules` | public static class | The kind of place a conversation or a captive scene happens in. |
 | `SceneSheet` | public class | The objects a scene holds, fixed for the whole conversation. |
 | `SceneSheetEntry` | public class | One object the game drew for this scene. |
 | `SceneSheetFacts` | public class | What the game knows when it draws a scene's sheet. |

@@ -323,6 +323,7 @@ namespace CalradiaRemembers.Logic.Perception
          };
          foreach (SceneSheetEntry e in sheet.Entries)
             lines.Add("- " + e.Spec.Words + ", " + DistanceWords(e.Distance) + (e.Spec.Hidden ? " (easy to miss)" : ""));
+         lines.Add("Bring one up only when someone looks for it, reaches for it or uses it; never list them.");
 
          return string.Join("\n", lines);
       }

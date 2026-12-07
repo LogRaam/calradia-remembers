@@ -614,7 +614,7 @@ namespace CalradiaRemembers.GameState
       ///   the complex is unavailable (on the map, mid-transition). Fail-soft: an unknown room simply falls
       ///   back to the settlement's own type.
       /// </summary>
-      private static string CurrentLocationId()
+      internal static string CurrentLocationId()
       {
          try
          {

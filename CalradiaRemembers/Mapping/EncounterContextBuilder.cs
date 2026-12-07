@@ -491,6 +491,8 @@ namespace CalradiaRemembers.Mapping
             MeetingMemoryFrozen = freezeMeetingMemory,
             MeetingMemoryAtOpening = meetingMemoryAtOpening,
             ComposedOpening = composedOpening,
+            // What the place holds, drawn once when the chat window opened (null outside a chat and in a tale's scene).
+            SceneSheet = Chat.SceneSheetStore.TextNow(),
             GeneratedDepthHidden = hideGeneratedDepth,
             QuestsKnownThrough = questsKnownThrough,
             IsLastWitnessExchange = isLastWitnessExchange,

@@ -216,6 +216,7 @@ namespace CalradiaRemembers.Chat
       {
          AudiencePromises.Clear();
          if (IsOpen) ModLog.Compat("ChatManager: a chat was still recorded as open at session launch; clearing it.");
+         SceneSheetStore.Close();
 
          _activeLayer = null;
          _activeMovieId = null;
@@ -1693,6 +1694,7 @@ namespace CalradiaRemembers.Chat
          _chatHoldsFocus = false;
          // One conversation's scenery must never excuse the next one's modal.
          _backdropFocusClaimers.Clear();
+         SceneSheetStore.Close();
       }
 
       private static bool _artFallbackNoticed;
@@ -1710,6 +1712,7 @@ namespace CalradiaRemembers.Chat
       {
          ActiveViewModel = new ChatViewModel {OnCloseRequested = Close};
          ConversationMood.Reset(); // a new conversation starts again from each character's day
+         SceneSheetStore.Open(); // its scene sheet is drawn at its first prompt, captive scenes included
 
          var conversationHero = Hero.OneToOneConversationHero;
          if (conversationHero != null)
