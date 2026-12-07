@@ -255,6 +255,51 @@ DOES. Coercion is played as a DEMAND plus the others' reaction; whether the play
   SILHOUETTE in the three chat windows, driven by the same descriptor as the prose.
 - Later: the descriptor derived from the hero's real traits, an authored override, and the name revealed once spoken.
 
+## RULED 06/12/2026, for 3.0.0: multi-line formatting, the composed scene sheet, and observations
+
+Modslave (Discord 06/12/2026): "I'd at least like to have the ability to provide format parity" with the NPC's
+paragraphed, coloured replies; his own text is one line with everything in asterisks. Then Gabriel, the same evening:
+the chat has CONVERSATION/INTERACTION but no OBSERVATION mode, "je regarde autour de moi, est-ce que je vois une arme
+que je pourrais utiliser?" answered by the player's senses, not by an NPC beat.
+
+### 1. Formatting (Gabriel's option, 06/12/2026)
+
+- Bannerlord's EditableTextWidget cannot be multi-line (tested long ago, Gabriel). No control from scratch: cursor,
+  selection, clipboard and wrapping would all have to be rebuilt.
+- The vanilla box keeps the input. Shift+Enter inserts a visible paragraph mark at the cursor (the engine filters
+  control characters, so a real newline cannot be typed; `AppendCharacter` is protected, so ChatInputWidget can).
+- The left review panel (ComposePreviewText) becomes the composition view: a list of blocks, one TextWidget each,
+  because colour inside one text is impossible. A paragraph mark starts a block; an *asterisk span* is a violet
+  block; speech stays blue.
+- The sent bubble splits the same way. The transcript keeps ONE player line (marks turned into line breaks).
+- The split is one pure Logic policy, shared by the panel and the bubble.
+
+### 2. The composed scene sheet (Gabriel 06/12/2026)
+
+- Composed ONCE when the conversation opens, from the game's context (place, terrain, season and hour, who is
+  present, what they wear, what the place holds: objects, ways out, dangers), the way a tale's scene is.
+- The game decides the content before the model writes (dice on what the place can offer); the model only describes.
+- Fixed for the whole conversation, so it sits ABOVE the `CURRENT ENCOUNTER:` marker: the cache serves it at almost no
+  cost every turn ("tout envoye ne coute pas cher si on pense au CACHE.. alors qu'une scene qui se developpe au fur
+  et a mesure ne profite pas du CACHE"). Every NPC gets it WHOLE: the dagger exists for everyone from turn one.
+- Only what happens during the scene (someone took the dagger) goes below the marker, as today.
+
+### 3. Observations, `+...+` (Gabriel 06/12/2026)
+
+- A message in `+plus signs+` goes to a perception narrator, not to the NPCs: second person, short, its own colour
+  (neither the player's blue nor the scene narration's violet). It is NOT a beat: the director does not advance, no
+  NPC answers, turn-taking does not move.
+- It never mixes with the conversation: out of the transcript the NPCs read, out of their memory summaries, marked
+  "perception" in a resumed chat and in the conversation log. Bob never hears the player's thoughts.
+- A message mixing an observation with speech or a gesture: a confirmation window says only the observation will be
+  sent and the rest is lost; Accept sends it, Cancel sends nothing and leaves the text in the box. Shown one frame
+  late, never from inside another engine popup's callback (Windmolen, 06/12/2026).
+- The narrator reads the scene sheet and real facts only, vague but never false: "is Bob nervous?" comes from his
+  Bearing, traits, Heart, trauma, regard and the scene state, and Bob then plays what he let show.
+- Rulings: an object found does NOT count in a kill or escape attempt (story only). Skills HELP: how much the player
+  reads of people (and notices) depends on his skills.
+- Built for 3.0.0, alongside an extension of the captive-scene mechanism Gabriel is doing in another session.
+
 ## IN DESIGN 04/12/2026 (rulings below, open questions left): the Narrator and the player's own undertakings
 
 Wendy (Discord 04/12/2026) asked for a chat with "the author" or an unnamed observer, to follow someone, read their
