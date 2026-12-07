@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 738 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1965 types in 64 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1967 types in 64 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 313 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2312,7 +2312,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ConditionBands` | public static class | How a seat and a company are faring, on the engine's own scales. |
 | `PlayerImportancePolicy` | public static class | Whether the player looks important to a captor. |
 
-### CalradiaRemembers.Logic.Conversation (49)
+### CalradiaRemembers.Logic.Conversation (51)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2364,6 +2364,8 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SilenceResponse` | public enum | Whether an ordered participant yields the floor or holds it. |
 | `SummaryEnqueueOutcome` | public enum | What ConversationSummaryQueue.Enqueue actually did with the new job. |
 | `TurnArbiter` | public static class | Decides who holds the floor next in a group conversation. |
+| `WitnessDismissalFacts` | public class | Per-witness facts weighed to decide whether the main character's authority forces that witness out of a private audience. |
+| `WitnessDismissalPolicy` | public static class | Decides, per witness, whether the main character's authority sends them out of a requested private audience. |
 | `WitnessExchangePolicy` | public static class | Decides whether the bystander exchange must stop and leave the floor to the player. |
 
 ### CalradiaRemembers.Logic.Diagnostics (53)

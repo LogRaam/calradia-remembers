@@ -251,6 +251,7 @@
     <string id="CR_CHAT_KillTitle" text="Take the life of {NAME}?" />
     <string id="CR_CHAT_LeaveSceneText" text="The scene ends here, and the tale moves on with what you found. You cannot come back to it." />
     <string id="CR_CHAT_LeaveSceneTitle" text="Leave the scene?" />
+    <string id="CR_CHAT_LesserLordsWithdraw" text="The others withdraw at {NAME}'s word. You are alone." />
     <string id="CR_CHAT_LlmFailed" text="Calradia Remembers: the AI did not respond, an LLM call failed.{DETAIL} Check your model and endpoint; for a small local model, raise its context length and max output tokens. Enable File Logging (Mod Options -&gt; Calradia Remembers) for the exact error." />
     <string id="CR_CHAT_LongSceneSummary" text="Time slips away. Whatever your captors mean to do, they tire of it eventually (the threats, the handling, the long dragging hours) and at last they leave you bound and spent, the ordeal blurring into exhaustion behind you, over for now." />
     <string id="CR_CHAT_MarriageUnsealed" text="({NAME} spoke of a marriage that was never actually sealed, no wedding took place. Run cr.marry_check {NAME} to see why.)" />

@@ -2551,8 +2551,19 @@ namespace CalradiaRemembers.Chat
       /// </summary>
       public void ExecuteRequestPrivate()
       {
+         // Authority first: the main character sends out at once any witness they are liege of, or any standing in
+         // their own hall -- no asking, no refusal (Modslave, Discord 07/12/2026: a lord defied his queen's grant,
+         // would not leave, and took over the talk). Only witnesses the main cannot command out are left for the ask.
+         int dismissedByAuthority = DismissWitnessesTheMainOutranks();
+
          PrivateAudienceVerdict verdict = PrivacyVerdict();
-         if (verdict == PrivateAudienceVerdict.Unavailable) return;
+         if (verdict == PrivateAudienceVerdict.Unavailable)
+         {
+            if (dismissedByAuthority > 0 && _witnesses.Count == 0)
+               AppendSystemMessage(CrText.T("{=CR_CHAT_LesserLordsWithdraw}The others withdraw at {NAME}'s word. You are alone.", ("NAME", _npcHero?.Name)), true);
+
+            return;
+         }
 
          // The player commands the room: their own prisoner has no say over who stays (ApocalyptikGreen,
          // 2026-07-10), and when every witness is the player's own people they simply step away (Gabriel,
@@ -2609,6 +2620,52 @@ namespace CalradiaRemembers.Chat
       internal const string PrivateAudienceRequestLine = "*I glance at the others, wishing for a moment alone with you.*";
 
       /// <summary>What a request for privacy would do right now (PrivateAudiencePolicy).</summary>
+      // The main character sends out, at once and without asking, every witness they outrank: a vassal of theirs, or
+      // anyone standing in their own hall (Modslave, 07/12/2026). A promoted participant is forgotten from the cast too,
+      // so a lord who had inserted himself cannot keep the floor. Witnesses the main does NOT outrank are left in place
+      // for the ordinary ask. Internal so cr.test can drive it. Returns how many were dismissed.
+      internal int DismissWitnessesTheMainOutranks()
+      {
+         if (_npcHero == null || _witnesses.Count == 0) return 0;
+
+         List<WitnessEntry> leaving = _witnesses
+            .Where(w => w != null && !w.IsPlayerCompanion && !w.IsBroughtCaptive && MainOutranksWitness(w))
+            .ToList();
+         if (leaving.Count == 0) return 0;
+
+         foreach (WitnessEntry w in leaving) _witnesses.Remove(w);
+         ForgetDepartedFromCast();     // a lord who had been promoted must not keep speaking after the dismissal
+         _currentSpeakerHeroId = null; // address returns to the main NPC, the room now theirs
+         RefreshWitnessUi();
+         ModLog.Info($"[WITNESSES] {leaving.Count} lesser lord(s) dismissed by {_npcName}'s authority (their liege, or their own hall).");
+
+         return leaving.Count;
+      }
+
+      private bool MainOutranksWitness(WitnessEntry w)
+      {
+         Hero witness = Hero.FindFirst(h => h.StringId == w.HeroStringId);
+         if (witness == null || witness == _npcHero) return false;
+
+         return WitnessDismissalPolicy.MustLeave(new WitnessDismissalFacts {
+            MainIsWitnessLiege = MainIsLiegeOf(witness),
+            MainOwnsTheVenue = MainOwnsTheVenue()
+         });
+      }
+
+      /// <summary>The main character is this witness's liege: the leader of their clan, or the ruler of their realm.</summary>
+      private bool MainIsLiegeOf(Hero witness)
+         => _npcHero != null && witness != null
+            && (witness.Clan?.Leader == _npcHero || (witness.MapFaction != null && witness.MapFaction.Leader == _npcHero));
+
+      /// <summary>The talk is in a settlement the main character's clan holds: their own hall, where a lesser guest has no standing to stay.</summary>
+      private bool MainOwnsTheVenue()
+      {
+         var venue = _npcHero?.CurrentSettlement;
+
+         return venue != null && _npcHero.Clan != null && venue.OwnerClan == _npcHero.Clan;
+      }
+
       // Internal, not private, so cr.test (request_private_to_main) can drive the REAL verdict through the VM and catch
       // an inverted PlayerPrefersSilentClear wiring, which a pure policy test cannot see.
       internal PrivateAudienceVerdict PrivacyVerdict()

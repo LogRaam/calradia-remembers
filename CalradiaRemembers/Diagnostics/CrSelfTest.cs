@@ -550,6 +550,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("prison_break_rescue", Severity.Light, "01/10/2026: the game's own prison break names the player as the one who freed the captive, but the release event does not carry it. Expects CR's prefix to be attached to EndCaptivityAction.ApplyByEscape (a game update renaming it would silently lose every prison-break rescue), the mark to answer for the marked lord only and to clear, and the rescue evidence to name the prison. Frees nobody.", TestPrisonBreakRescue),
          new SelfTest("player_text_layout", Severity.Light, "Modslave (Discord 06/12/2026) wanted format parity with the NPC's paragraphed replies; Gabriel ruled Shift+Enter paragraph marks and *gesture* blocks. Drives a REAL ChatViewModel: a sent line with a paragraph and a gesture shows as blocks in ONE bubble (author on the first, the gesture in its own colour, a gap on the second paragraph), a plain line keeps the ordinary bubble, and the review panel's blocks follow the typed text with its marks, updated in place. Cannot press Shift+Enter itself (the widget needs a live UI context). Adds no line to any open chat; releases its portraits.", TestPlayerTextLayout),
          new SelfTest("rescue_recredit_after_recapture", Severity.Light, "bdionysis80 (Discord, 06/12/2026): a lord the player had rescued once was never recorded as rescued again, because the once-per-lord credit is saved for the whole game and nothing ever cleared it. Marks a lord as already credited, drives the REAL HeroPrisonerTaken handler, and asserts that being taken prisoner again clears the credit, so a later genuine rescue can be recorded once more. Restores the lord's prior credit state.", TestRescueRecreditAfterRecapture),
+         new SelfTest("witness_dismissed_by_authority", Severity.Light, "Modslave (Discord, 07/12/2026): in Rhagaea's hall he asked her for a private word and a lesser lord refused to leave and took over the talk. The privacy path modelled no rank. Seats a reigning ruler as the main character with one of their own vassals and a foreign lord as witnesses, drives the REAL authority dismissal (WitnessDismissalPolicy via ChatViewModel.DismissWitnessesTheMainOutranks), and asserts the vassal is sent out at once while the foreign lord stays unless the talk is in the ruler's own hall. Changes nothing persistent", TestWitnessDismissedByAuthority),
          new SelfTest("bop_button_api", Severity.Light, "Bellum Civile bridge (Discord, 20/11/2026): open its own diplomacy and world-events screens from the Balance of Power buttons that said 'Available Soon', without patching CR. On a button no mod holds (History, else Rumors & Events, else Diplomacy): the REAL CrBalanceOfPower.RegisterButton gives it to a test mod, a second mod's claim is refused, the button's click (TryOpen) answers that a screen opens, the test mod's release gives it back, and a free button's click leaves 'Available Soon'. SKIP when other mods hold all three. The test mod's action only sets a flag.", TestBopButtonApi),
          new SelfTest("garrison_donation_counts", Severity.Light, "Lordfadooboo (Nexus, 20/11/2026): a castle asked for 20 soldiers; he left 30 on its walls through the game's own garrison screen and the task never moved. Standing in a town or castle held by another house, a garrison task for 5 men is set on its holder's profile, then the game's REAL DonateGarrisonDoneHandler (Harmony-patched by GarrisonDonationPatch) is called twice with the place's basic troop: 3 fit men are counted and the task stays open with 2 owed, then 2 more fit men complete it (awaiting the reward). SKIP outside a town or castle, and when a real garrison task for the place is open. The men are taken back off the walls and the task removed.", TestGarrisonDonationCounts),
          new SelfTest("garrison_men_read_as_give_troops", Severity.Light, "Aporo (Discord, 16/11/2026): Queen Rhagaea's task asked for men for the garrison of Onira; the reader wrote give_troops (a thin field party's reinforcement), refused 'no room or need', and the manual 'Give them troops' was locked, so the task could never close. Standing in a town or castle held by another house, a garrison task for that place is set on its holder's profile: ReinforceGarrisonVerb sees it waiting, GiveTroopsVerb is eligible (the manual menu opens) and TroopHandOverReadingPolicy carries a give_troops out as reinforce_garrison. SKIP outside a town or castle. Moves no troops; the task is taken back.", TestGarrisonMenReadAsGiveTroops),
@@ -20978,6 +20979,41 @@ namespace CalradiaRemembers.Diagnostics
             if (wasCredited) rescue.MarkCreditedForTest(lord);
             else rescue.DebugForgetCredit(lord);
          }
+
+         return t.Line();
+      }
+
+      private static string TestWitnessDismissedByAuthority(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("witness_dismissed_by_authority");
+
+         Hero ruler = Hero.AllAliveHeroes?.FirstOrDefault(h => h != null && h != Hero.MainHero && h.IsAlive
+                                                               && h.MapFaction != null && h.MapFaction.IsKingdomFaction && h.MapFaction.Leader == h);
+         if (t.Skip(ruler == null, "no reigning ruler to seat")) return t.Line();
+
+         Hero vassal = Hero.AllAliveHeroes?.FirstOrDefault(h => h != null && h != ruler && h != Hero.MainHero && h.IsAlive
+                                                               && h.IsLord && h.MapFaction == ruler.MapFaction && h.Clan != ruler.Clan);
+         Hero foreigner = Hero.AllAliveHeroes?.FirstOrDefault(h => h != null && h != ruler && h != Hero.MainHero && h.IsAlive
+                                                                  && h.IsLord && h.Clan != ruler.Clan && (h.MapFaction == null || h.MapFaction.Leader != ruler));
+         if (t.Skip(vassal == null || foreigner == null, "no vassal and foreign lord to seat")) return t.Line();
+
+         // The venue fact the code reads: true only when the ruler stands in a settlement their own clan holds.
+         bool rulersHall = ruler.CurrentSettlement != null && ruler.CurrentSettlement.OwnerClan == ruler.Clan;
+         t.Note($"{ruler.Name} (ruler) hosts; vassal {vassal.Name}, foreign lord {foreigner.Name}; in own hall: {rulersHall}");
+
+         var vmVassal = new ChatViewModel();
+         vmVassal.SetNpcHero(ruler);
+         vmVassal.AddWitness(new WitnessEntry {Name = vassal.Name?.ToString(), HeroStringId = vassal.StringId, IsFemale = vassal.IsFemale, RelationToNpc = "a sworn lord of the host, present in the hall"});
+         // STAKE: Modslave (07/12/2026). A ruler sends out their own vassal at once, no asking. If this were 0, a lord
+         // could defy his queen's grant of a private word and stay, which is exactly what the player reported.
+         t.Expect("aVassalIsDismissedByTheirLiege", vmVassal.DismissWitnessesTheMainOutranks(), 1);
+
+         var vmForeign = new ChatViewModel();
+         vmForeign.SetNpcHero(ruler);
+         vmForeign.AddWitness(new WitnessEntry {Name = foreigner.Name?.ToString(), HeroStringId = foreigner.StringId, IsFemale = foreigner.IsFemale, RelationToNpc = "a lord of another realm, present in the hall"});
+         // STAKE: the ruler cannot command a foreign lord out of a neutral room (Gabriel's 03/10/2026 ruling), so he stays
+         // for the ordinary ask -- UNLESS the talk is in the ruler's own hall, where even a guest has no standing to insist.
+         t.Expect("aForeignLordStaysUnlessItIsTheRulersOwnHall", vmForeign.DismissWitnessesTheMainOutranks(), rulersHall ? 1 : 0);
 
          return t.Line();
       }
