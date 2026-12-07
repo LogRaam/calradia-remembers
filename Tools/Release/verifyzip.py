@@ -655,6 +655,24 @@ MUST = [
     ("sdk",   b"IntimateActNames"),
     ("sdk",   b"LessFondActs"),
     ("sdk",   "Gestures they are less fond of:".encode("utf-16-le")),
+    # 3.0.0
+    ("logic", b"ObservationPrompt"),
+    ("logic", b"SceneSheetPolicy"),
+    ("logic", b"ScenePlaceRules"),
+    ("logic", b"PerceptionPolicy"),
+    ("logic", b"PlayerTextLayoutPolicy"),
+    ("logic", b"WitnessDismissalPolicy"),
+    ("logic", b"FriendlyNoteBond"),
+    ("logic", b"PlayerContactFacts"),
+    ("logic", b"CaptiveCoercionPolicy"),
+    ("mod",   b"SceneSheetStore"),
+    ("mod",   b"TryHandleObservation"),
+    ("mod",   "{=CR_CHAT_ObserveWaiting}(observing...)".encode("utf-16-le")),
+    ("mod",   b"ReturnToTheMeeting"),
+    ("mod",   b"SeedVanillaIntro"),
+    ("mod",   b"TestLettersKnowTheBond"),
+    ("sdk",   b"AppendSceneSheet"),
+    ("sdk",   b"CaptorsActThemselves"),
     # 2.9.2
     ("logic", b"QuestMenuStationPolicy"),
     ("logic", b"PressingLocalNeed"),
@@ -1222,6 +1240,10 @@ for path, needle in [("CalradiaRemembers/ModuleData/Quests/wolf_of_the_wood/wolf
                      ("CalradiaRemembers/GUI/Brushes/CalradiaRemembersChatText.xml", "CR.MemoryRow"),
                      ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat.xml", "Brush=\"CR.MemoryRow\""),
                      ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat_Manuscript.xml", "Brush=\"CR.MemoryRow\""),
+                     # 3.0.0: player lines in blocks keep their margin (the wrapper around the block list)
+                     ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat.xml", "binds on the list, not the message"),
+                     ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat_Manuscript.xml", "binds on the list, not the message"),
+                     ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersCouncil.xml", "binds on the list, not the message"),
                      # 2.9.2: the lines changed since the previous version, for translators (AdaletNamluda55)
                      ("CalradiaRemembers/ModuleData/Languages/TRANSLATION_DELTA.txt", "TRANSLATABLE TEXT CHANGED IN"),
                      # 2.9.1

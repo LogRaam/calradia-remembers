@@ -2,7 +2,9 @@
 
 All notable changes to the mod, newest first. Dates are calendar dates.
 
-## Next version: 3.0.0 (2.9.2 is live and frozen since 2026-12-06)
+## v3.0.0.. 2026-12-07
+
+- **Captive scenes (Hardcore): the captor's appetite is described, no longer listed** (Gabriel 06/12/2026: the act menus in the captivity prompt primed the model to reach for the same few acts every scene). SDK fe2203b: `AppendCaptorAnatomyRule` drops the long sex-specific act lists for the concept, and tells the model to invent the acts from who this captor is. What stays: the anatomy constraint, no mercy for the man's body, the cruel register. The stolen-child weaponising moved to the BreedingCeremony setup only. (Entry added at the 3.0.0 cut: the SDK commit shipped without one.)
 
 - **The player's own lines with gestures sit beside the portrait again, and an observation shows it is being looked into** (Gabriel 07/12/2026, screenshots). A line drawn in blocks (a gesture, paragraphs or an observation) ran over the player's portrait in the classic, manuscript and council windows: the block list carries `DataSource="{Blocks}"`, so its `@TextMarginLeft` was read on the list and fell to 0. The margin and visibility now sit on a plain wrapper. And an observation shows "(observing...)" at once, in its colour, which becomes the narrator's answer (Gabriel: without it "on a l'impression que le jeu a un probleme"), like an NPC's "(considering...)"; a failure turns it into "Nothing comes clear; you may look again." cr.test `observation` checks the waiting line.
 
