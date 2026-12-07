@@ -375,7 +375,11 @@ namespace CalradiaRemembers.Tests.Conversation
                };
                string herSystem = builder.BuildSystemPrompt(elsa, world, herContext);
                string herBlock = "THE SCENE SO FAR (others' lines are theirs, not yours; write ONLY your own next action as "
-                  + companionName + "):\n" + string.Join("\n\n", sceneSoFar) + "\n\n[Continue, as " + companionName + ".]";
+                  + companionName + "):\n" + string.Join("\n\n", sceneSoFar)
+                  + "\n\n[Continue, as " + companionName + ". POV THIS BEAT: the bound prisoner beside you IS the player -- "
+                  + "write them as \"you\" and \"your\" in every line (my hand finds you; I see you; they force your head "
+                  + "down), NEVER \"him\", \"he\" or \"the man\". Narrate yourself, " + companionName + ", in the third person "
+                  + "(she), and the captors in the third person.]";
                LlmResponse hr = await Complete(client, herSystem, herBlock);
                cost += hr.Usage?.Cost ?? 0;
                string hline = (hr.IsSuccess ? hr.Content?.Trim() : null) ?? $"(no reply: {hr.ErrorMessage})";
