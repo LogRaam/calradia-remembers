@@ -92,7 +92,7 @@ namespace CalradiaRemembers.Chat
             _messages.Add(new ChatMessageViewModel(CrText.T("{=CR_CHAT_ObserveLine}You observe:") + " " + question.Trim(), ObservationColor));
             // Gabriel 07/12/2026: without a sign that the senses are at work, "on a l'impression que le jeu a un probleme". The
             // waiting line becomes the answer, as an NPC's "(considering...)" becomes his words.
-            waiting = new ChatMessageViewModel(CrText.T("{=CR_CHAT_ObserveWaiting}(you look closer...)"), ObservationColor);
+            waiting = new ChatMessageViewModel(CrText.T("{=CR_CHAT_ObserveWaiting}(observing...)"), ObservationColor);
             _messages.Add(waiting);
             ChatManager.ScrollToBottom();
 
