@@ -296,7 +296,12 @@ over a CLOSED catalogue of outcomes, never the model deciding alone.
    (Fail/Mitigate/DeEscalate/Escape), and `CaptiveAttemptFacts`. Chance = base + skill - captor resistance, a real present
    lever a strong bonus and a called bluff a penalty, capped so even the best case is never a sure thing and floored to a
    sliver; None or a physical break the staging forbids fails outright. 8 tests. Returns DeEscalate vs Fail for now.
-2. The judge that classifies a free-text attempt into a lever (SDK, a closed catalogue), fed below the CURRENT ENCOUNTER marker.
+2. The judge that classifies a free-text attempt into a lever (a closed catalogue). BUILT 07/12/2026:
+   `CaptiveAttemptJudgePolicy` (Logic/Captivity, pure, mirroring SceneCloseJudgePolicy): `JudgePrompt(attempt)` presents the
+   closed catalogue to a cheap judge model (name the KIND of lever, never decide the outcome), and `Classify(reply)` reads
+   the free-text answer into `CaptiveEscapeLever`, falling to None on anything unreadable. Whether a LEVERAGE claim is
+   actually backed stays the GAME's to verify (RealLeverPresent), never the judge's word. The LLM call itself is increment 3.
+   12 tests.
 3. The Director branch (a player-prevails / de-escalate conclusion) + the game wiring: the roll at the attempt, the cost on
    a fail, mapping the captor's appetite/temper to resistance and the player's skill, and the setup constraints.
 4. cr.test, the odds tuning on the bench, play-verify. Then the Mitigate and clean-Escape tiers.
