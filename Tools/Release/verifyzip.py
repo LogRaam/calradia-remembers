@@ -673,6 +673,14 @@ MUST = [
     ("mod",   b"TestLettersKnowTheBond"),
     ("sdk",   b"AppendSceneSheet"),
     ("sdk",   b"CaptorsActThemselves"),
+    # 3.0.0 re-cut
+    ("logic", b"TaleScene"),
+    ("logic", b"RidingAlongside"),
+    ("logic", b"IsInPlayersArmy"),
+    ("logic", b"CaptiveEscapeAttemptPolicy"),
+    ("logic", " only looks, from where they stand) ".encode("utf-16-le")),
+    ("mod",   b"MarkEscortingForDiagnostics"),
+    ("sdk",   "do not reach for the same gesture every".encode("utf-16-le")),
     # 2.9.2
     ("logic", b"QuestMenuStationPolicy"),
     ("logic", b"PressingLocalNeed"),

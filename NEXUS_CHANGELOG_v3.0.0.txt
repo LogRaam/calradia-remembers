@@ -4,10 +4,11 @@ Your own lines get paragraphs and gestures, every scene now knows what its place
 
 New
 
-- Observations. Write a line between plus signs, such as +I look around for anything I could use+ or +I watch her face, does she seem nervous?+, and nobody in the scene answers or even notices: your own senses tell you what you see, in a colour of their own. Nothing of it enters the conversation or anyone's memories. Your skills decide what you can notice: Scouting finds what others walk past (harder at night), and the better of Charm and Roguery reads people (harder against a calculating character). A clumsy eye is told only what anyone would see. A line that mixes an observation with words or a gesture asks first, since only the observation is sent; you can go back and edit it.
+- Observations. Write a line between plus signs, such as +I look around for anything I could use+ or +I watch her face, does she seem nervous?+, and nobody in the scene answers or even notices: your own senses tell you what you see, in a colour of their own. Nothing of it enters the conversation or anyone's memories. Your skills decide what you can notice: Scouting finds what others walk past (harder at night), and the better of Charm and Roguery reads people (harder against a calculating character). A clumsy eye is told only what anyone would see. A line that mixes an observation with words or a gesture asks first, since only the observation is sent; you can go back and edit it. A line worded as a deed, such as +I take the dagger+, is only what you picture doing: nothing is taken or opened, and you are told what you see that bears on it. Observations also work in a tale's scene (a look never hands you what the tale wants you to find by acting) and in a council, where you can read everyone at the table.
 - Every conversation and every captive scene now has a scene: when the conversation opens, the place is drawn from where you really stand (a tavern, a lord's hall, a dungeon, a bandit camp, the open road, an army's camp...), with a few things in it, a way out, some cover, now and then something you could use. Every character reads the same scene, so the room stays the same room. Objects come up only when someone looks for them or uses them.
 - Paragraphs and gestures in your own lines. Shift+Enter starts a new paragraph, and *words between asterisks* show as your gesture, apart from your speech, both in the review panel (the "<" button) and in your bubble. (Thank you, Modslave.)
 - New setting, Include the vanilla opening in chat (Conversations, on by default): turn it off and each chat starts fresh with only the character's own opening, without the game's standard greeting. (Thank you, whiskeypatt.)
+- The council of those riding with you now seats the lords who follow you into the field with their own men, and the leaders of the parties in your army. A lord left more than a day behind is absent. A companion in your party can now sit at a council while you are in an army, too. (Thank you, whiskeypatt.)
 
 Fixed
 
@@ -18,14 +19,14 @@ Fixed
 
 Changed
 
-- Adult content (Hardcore): captors in a captive scene are no longer steered toward the same handful of acts every time; the scene is invented from who the captor is.
+- Adult content (Hardcore): captors in a captive scene are no longer steered toward the same handful of acts every time; the scene is invented from who the captor is, and the aftermath no longer ends on the same degradation every time.
 
 Developer tools
 
-- New cr.test all checks: observation, scene_sheet, letters_know_the_bond, witness_dismissed_by_authority, rescue_recredit_after_recapture, player_text_layout, briefing_never_mind_waits.
+- New cr.test all checks: observation, scene_sheet, letters_know_the_bond, witness_dismissed_by_authority, rescue_recredit_after_recapture, player_text_layout, briefing_never_mind_waits, council_seats_riders.
 
 Notes
 
 - The windows changed: if the game was running when you installed, restart it.
-- Everything in this version has been checked by tests, but the new behaviours have not yet been tried in a long game: observations, the scene, the private word, the letters. If something feels off, please tell us on Discord.
+- Everything in this version has been checked by tests, but the new behaviours have not yet been tried in a long game: observations, the scene, the private word, the letters, the council riders. If something feels off, please tell us on Discord.
 - Saves from 2.9.2 and older load as they are, and your MCM choices are kept.
