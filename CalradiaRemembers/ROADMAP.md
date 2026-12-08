@@ -378,7 +378,7 @@ BEGAN, and if the talk has moved on (outside, another room, the road) the charac
 the scene back; what was said already wins over the list. `cr.scene` remains the manual lever to reshape the place. A
 heavier re-draw on a detected move was judged not worth the cache cost. SceneSheetPolicyTests + the observation path.
 
-### A director / OOC channel -- DESIGNED, NOT BUILT
+### A director / OOC channel -- INC 1 BUILT 08/12/2026 (pure: recognise + prompt)
 Wendy: `+...+` is unreliable for "what is the NPC doing while I sleep / off-screen", but `[OOC: ...?]` works every time.
 Why: `+...+` is bound to the player's PRESENT senses by design (no omniscience, no invention -- it fixed real bugs), so an
 off-sense question falls outside it and the model wavers. `[OOC:]` is NOT handled by CR at all (checked 08/12): it goes to
@@ -391,6 +391,13 @@ the model as a plain message, which answers the meta question freely. So Wendy f
   workaround into something reliable and consistently coloured, and it belongs with the Narrator pillar below (the map-bar
   Narrator is the same omniscient voice). Guard: a director answer is about what IS (honest, no invention of game facts),
   never a way for the player to author advantage, the same wall as the observation and the captive-agency pillar.
+- INC 1 BUILT 08/12/2026 (pure Logic, mirroring the observation split): `DirectorQueryPolicy` recognises a typed `[OOC: ...]`
+  line (forgiving of case and spaces, rejecting "[OOColor]") and pulls out the question; `DirectorPrompt.System(DirectorFacts)`
+  builds the omniscient voice's instruction -- speak of the off-screen, but answer only what IS, NEVER invent a scheme,
+  whereabouts or tie, report never grant, out of character. `DirectorFacts.Known` is the grounding the caller hands in from
+  the real game; empty, the director is told to say a thing is not known rather than guess. 22 tests. NOT wired yet: inc 2 is
+  the call (route an `[OOC: ...]` line to the director instead of a normal reply, render in OocColor) and the grounding (feed
+  Known from what the game actually knows: the NPC's real activity, schemes, whereabouts, so answers are true, not vague).
 - WHY IT MATTERS (Wendy, Discord 08/12/2026, on hearing it is planned): this is not only a RP convenience, it opens
   INTRIGUE and INVESTIGATION. An omniscient director the player can question ("what is X plotting?", "where did he go after
   he left?", "what passed in the hall while I slept?") turns off-screen life into something the player can probe, which is
