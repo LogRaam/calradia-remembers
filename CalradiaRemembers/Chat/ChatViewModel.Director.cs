@@ -155,6 +155,17 @@ namespace CalradiaRemembers.Chat
             if (!string.IsNullOrWhiteSpace(place)) known.Add($"This conversation is at {place}.");
          }
 
+         // Third parties the player names in the question: the SAME knowledge-gated resolver the NPC prompts use, read from
+         // the PLAYER's perspective, so whereabouts and ties come out as what the player has EARNED to know (What You Know,
+         // knowledge packs, courier secrets), never free intel. Gabriel's ruling (08/12/2026): the director stays within
+         // earned knowledge for game secrets. Prisoner status is a public fact and comes through plainly.
+         try
+         {
+            string named = Mapping.ContextualNameResolver.Resolve(me, question, NpcMemoryCampaignBehavior.Instance?.GameStateBridge);
+            if (!string.IsNullOrWhiteSpace(named)) known.Add(named.Trim());
+         }
+         catch (Exception ex) { ModLog.Error($"[DIRECTOR] the people named could not be read: {ex.GetType().Name}: {ex.Message}"); }
+
          List<string> talk = (_transcript?.Lines ?? new List<Logic.TranscriptLine>())
                              .Where(l => l != null && !string.IsNullOrWhiteSpace(l.Text))
                              .Select(l => (l.IsNarration ? "(narration)" : l.IsPlayer ? me?.Name?.ToString() ?? "You" : l.SpeakerName ?? "Someone") + ": " + l.Text.Trim())

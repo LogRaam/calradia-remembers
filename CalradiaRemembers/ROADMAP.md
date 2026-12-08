@@ -398,6 +398,17 @@ the model as a plain message, which answers the meta question freely. So Wendy f
   the real game; empty, the director is told to say a thing is not known rather than guess. 22 tests. NOT wired yet: inc 2 is
   the call (route an `[OOC: ...]` line to the director instead of a normal reply, render in OocColor) and the grounding (feed
   Known from what the game actually knows: the NPC's real activity, schemes, whereabouts, so answers are true, not vague).
+- INC 2 BUILT 08/12/2026 (ChatViewModel.Director.cs): a whole `[OOC: ...]` line is routed to the director, OocColor, nothing
+  recorded, no NPC turn; grounded by ReadDirectorFacts (partner clan/realm, war, place, transcript tail). MCM toggle
+  DirectorChannelEnabled, default OFF until a live accept check confirms it beats the plain line (DirectorChannelLiveTests;
+  blocked 08/12 by a capped OpenRouter key). cr.test director_channel.
+- INC 3 BUILT 08/12/2026, the third-party grounding, EARNED (Gabriel's ruling 08/12/2026): a hero the player names in the
+  question is grounded through the SAME knowledge-gated resolver the NPC prompts use (ContextualNameResolver.Resolve), read
+  from the player's own perspective, so whereabouts and ties come out as what the player has EARNED to know (What You Know,
+  knowledge packs, courier secrets), never free map intel. The director is "omniscient" of the PRIVATE and the ordinary
+  (which the game does not track, so no advantage), but for game SECRETS it stays within earned knowledge -- which is exactly
+  the never-grant-advantage guard. Prisoner status is a public fact and comes through plainly. Still OFF, still not
+  play-verified. Next: the live accept check once the key is clear; a dedicated prompt block for named people if Known gets busy.
 - WHY IT MATTERS (Wendy, Discord 08/12/2026, on hearing it is planned): this is not only a RP convenience, it opens
   INTRIGUE and INVESTIGATION. An omniscient director the player can question ("what is X plotting?", "where did he go after
   he left?", "what passed in the hall while I slept?") turns off-screen life into something the player can probe, which is
