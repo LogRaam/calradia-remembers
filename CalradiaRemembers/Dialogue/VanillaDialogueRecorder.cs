@@ -52,6 +52,9 @@ namespace CalradiaRemembers.Dialogue
 
       public IReadOnlyList<CapturedLine> GetCapturedLines() => _captured;
 
+      /// <summary>cr.test vanilla_intro_toggle: puts lines in the buffer as if the game had just spoken them.</summary>
+      internal void AddForDiagnostics(CapturedLine line) => _captured.Add(line);
+
       /// <summary>
       ///   Subscribes to the ConversationManager events. Must be called once
       ///   the campaign is live (during behavior RegisterEvents).

@@ -860,6 +860,31 @@ namespace CalradiaRemembers.Dialogue
          _pendingGreeting = null;
       }
 
+      /// <summary>
+      ///   cr.test vanilla_intro_toggle: seeds whatever the recorder holds into <paramref name="vm" /> through the real
+      ///   path, on a fresh session with no greeting waiting, and returns that session. The flow's own state is put back.
+      /// </summary>
+      internal ChatSession SeedVanillaForDiagnostics(ChatViewModel vm, NpcMemoryCampaignBehavior behavior)
+      {
+         ChatSession sessionBefore = Session;
+         string greetingBefore = _pendingGreeting;
+         string sceneBefore = _sceneGreeting;
+         try
+         {
+            Session = new ChatSession();
+            _pendingGreeting = null;
+            SeedCapturedVanillaLinesIntoChat(vm, behavior);
+
+            return Session;
+         }
+         finally
+         {
+            Session = sessionBefore;
+            _pendingGreeting = greetingBefore;
+            _sceneGreeting = sceneBefore;
+         }
+      }
+
       #endregion
    }
 }

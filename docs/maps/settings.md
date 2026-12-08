@@ -133,7 +133,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Enable Council (`EnableCouncil`) | `CouncilEntry.CanConveneNow` | World guide | 0 |
 | Friends May Spare Your Villages (`RaidRestraint`) | `RaidRestraintBehavior.DrawForTheNewcomers`, `RaidRestraintBehavior.Spares`, `RaidRestraintBehavior.SparesThePlayer`, `VillagesSparedLetterBehavior.TellThePlayer` | World guide | 2 |
 | Hidden Affairs Among Lords (`HiddenAffairs`) | `HiddenAffairBehavior.Enabled` | World guide | 2 |
-| Include the vanilla opening in chat (`SeedVanillaIntro`) | `LlmDialogFlow.SeedCapturedVanillaLinesIntoChat` | Conversations guide | 0 |
+| Include the vanilla opening in chat (`SeedVanillaIntro`) | `LlmDialogFlow.SeedCapturedVanillaLinesIntoChat` | Conversations guide | 1 |
 | Invulnerable Couriers (`InvulnerableCouriers`) | `CourierService.ScanForWaylayers` | Letters guide | 0 |
 | Legends (`Legends`) | `LegendBehavior.LineFor`, `LegendBehavior.OnMapEventEnded` | World guide | 2 |
 | Letter Riders on the Map (`LetterRidersOnMap`) | `CourierService.NoRiderWanted` | Letters guide | 1 |

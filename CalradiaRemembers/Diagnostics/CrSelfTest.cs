@@ -299,6 +299,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("character_text", Severity.Light, "Bhelogan (Discord, 14/11/2026): \"The per-character text source you described, yes please ... Appearance: shown in the panel, given to the model; Private: model only, never in the panel ... the same for the player\". Registers a CrCharacterText source for one lord and the player, then through the real readers asserts: the lord's appearance block and panel carry the mod's appearance, the prompt carries the secret and the panel never does, the player's text reaches the prompt. Unregisters the source", TestCharacterText),
          new SelfTest("player_report", Severity.Light, "Gabriel (14/11/2026): a report-a-problem button whose report carries the whole context, saved to a file and written into the log. Records one exchange through the real recorder (a prompt holding a fake key), gathers and composes a report through the real service, writes it, and asserts the file holds the player text, the prompt and the reply with the key masked, and that the log holds the report. Deletes the file (the log keeps a [SELFTEST] report)", TestPlayerReport),
          new SelfTest("setup_wizard", Severity.Light, "AdaletNamluda55 (Discord, 29/11/2026) typed the mod's name as the PROSE model and read OpenRouter's 401 as a bad key; Gabriel: a guide from MCM that fills the fields. Checks both MCM buttons open a guide, then drives the REAL Connection guide (a local server, its context, the compact prompt, a typed model, every role the same as PROSE) and the Chat guide (Standard) and writes them into the LIVE settings with the save to disk replaced: the provider drop-down moved, the model, context and compact prompt set, the NSFW model blank, the composition Standard, no key touched, one save. Then the theme guides (Gabriel 29/11/2026: 'les autres setups qui manquent'): every guided setting exists, and the Diagnostics guide flips Story Log through the real read and write by name. Puts every field back; never writes the settings file", TestSetupWizard),
+         new SelfTest("vanilla_intro_toggle", Severity.Light, "whiskeypatt (Discord, 08/12/2026): \"despite switching the vanilla text off from the setup they still talk\"; Gabriel: \"On a des tests automatises sur ce toggle?\" (there were none). Puts two test lines in the vanilla recorder and seeds a fresh chat through the REAL path (LlmDialogFlow.SeedCapturedVanillaLinesIntoChat), switch on then off: on, the lines are shown and reach the model as one block of history; off, neither the window nor the model gets them; both ways the recorder is emptied. Then walks the REAL Conversations setup guide to the opposite value and writes it (save to disk replaced): the setting moved and the guide reads it back. Puts the switch and the recorder's lines back; never writes the settings file", TestVanillaIntroToggle),
          new SelfTest("closed_chat_turn_stops", Severity.Light, "lllyx (Discord, 28/11/2026, second freeze): he closed a chat during a bystander exchange and opened a letter; 17 seconds later the closed chat woke at the end of its recap fold, built a new prompt, added a line with a fresh portrait and scrolled the letter window, and the game froze at that second. On a lord's chat view-model that is not the window on screen and whose replies were cancelled as a close does, runs the REAL bystander exchange on one spoken reaction: it ends and adds no line (no placeholder, no portrait). Needs a configured provider (no model call is made); opens no window", TestClosedChatTurnStops),
          new SelfTest("conversation_log", Severity.Light, "Gabriel (28/11/2026): \"une option MCM qui permet de créer un log d'une conversation ... et qui explique le Why each turn went as it did\". With the switch forced on, opens a chat view-model as the window does, begins a turn as the send does, records a player line, a character line and the game's refusal note through the real transcript funnel, hands one exchange to the real model recorder (a prompt holding a fake key) and one deed, then writes the log at once: the file holds the scene, the why section with the call under turn 1 and the deed, never the prompt or the key, and the recorder stops listening. Restores the switch and deletes the file", TestConversationLog),
          new SelfTest("diplomacy_door", Severity.Light, "VonLemberg's Bellum Civile bridge RFC (14/11/2026, P0-B): every war, peace and change of realm CR makes asks the registered authorities first. With a [SELFTEST] authority over two realms at war: Rejected and Pending leave the change unmade and give an honest line, Applied is not applied again, PassThrough applies it; the request carries both realms and this save. The change itself is a stand-in (nothing in the world moves). Unregisters the authority", TestDiplomacyDoor),
@@ -8128,6 +8129,75 @@ namespace CalradiaRemembers.Diagnostics
 
             c.StoryLogging = storyBefore;
             UI.SetupWizard.SaveForDiagnostics = null;
+         }
+
+         return t.Line();
+      }
+
+      private static string TestVanillaIntroToggle(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("vanilla_intro_toggle");
+         CrSettings c = CrSettings.Instance;
+         if (t.Abort(c == null, "no MCM settings instance")) return t.Line();
+         if (t.Abort(behavior.DialogueRecorder == null, "no vanilla recorder")) return t.Line();
+
+         const string npcLine = "[SELFTEST] Who goes there?";
+         const string playerLine = "[SELFTEST] A friend.";
+         bool wasOn = c.SeedVanillaIntro;
+         List<Dialogue.VanillaDialogueRecorder.CapturedLine> heldLines = behavior.DialogueRecorder.GetCapturedLines().ToList();
+         var saves = 0;
+         UI.SetupWizard.SaveForDiagnostics = _ => saves++;
+         try
+         {
+            foreach (bool on in new[] {true, false})
+            {
+               string side = on ? "On" : "Off";
+               c.SeedVanillaIntro = on;
+               behavior.DialogueRecorder.Clear();
+               behavior.DialogueRecorder.AddForDiagnostics(new Dialogue.VanillaDialogueRecorder.CapturedLine("Selftest Lord", npcLine, false));
+               behavior.DialogueRecorder.AddForDiagnostics(new Dialogue.VanillaDialogueRecorder.CapturedLine("You", playerLine, true));
+               var chat = new ChatViewModel();
+               chat.SetNpcName("Selftest Lord");
+               ChatSession session = behavior.DialogFlow.SeedVanillaForDiagnostics(chat, behavior);
+
+               bool shown = chat.Messages.Any(m => (m?.DisplayText ?? "").Contains(npcLine)) && chat.Messages.Any(m => (m?.DisplayText ?? "").Contains(playerLine));
+               bool toModel = session.Messages.Any(m => m.Content.Contains(npcLine) && m.Content.Contains(playerLine));
+               // THE REPORT: switched off, the game's opening is neither on screen nor in what the character is given.
+               t.Expect($"theLinesAreShown{side}", shown, on);
+               t.Expect($"theModelGetsThem{side}", toModel, on);
+               // STAKE: lines left in the recorder would surface in the next conversation, whatever the switch says.
+               t.Expect($"theRecorderIsEmptied{side}", behavior.DialogueRecorder.GetCapturedLines().Count, 0);
+            }
+
+            // THE ROAD whiskeypatt took: the Conversations setup guide writes the switch into the live settings.
+            c.SeedVanillaIntro = wasOn;
+            Logic.Setup.OptionGuide conversations = Logic.Setup.OptionGuides.Conversations;
+            Logic.Setup.OptionSession guide = Logic.Setup.OptionGuideFlow.Start(conversations, UI.SetupWizard.ReadOptions(c, conversations), UI.SetupWizard.MenuValues(c, conversations));
+            string want = wasOn ? "false" : "true";
+            for (var guard = 0; guard < 60 && !guide.IsOver; guard++)
+            {
+               string step = guide.StepId;
+               string answer = step == "SeedVanillaIntro" ? want
+                  : step == "confirm" ? Logic.Setup.SetupFlow.WriteValue
+                  : step == "intro" || step == "summary" ? ""
+                  : guide.Draft[step];
+               Logic.Setup.OptionGuideFlow.Answer(guide, answer);
+               if (t.Abort(!guide.IsOver && guide.StepId == step, $"the Conversations guide did not take '{answer}' at {step}")) return t.Line();
+            }
+
+            IReadOnlyList<string> written = UI.SetupWizard.WriteOptions(c, guide);
+            t.Expect("theGuideWritesTheSwitch", c.SeedVanillaIntro, !wasOn);
+            t.Expect("theGuideNamesItAmongTheWrites", written.Contains("SeedVanillaIntro"), true);
+            t.Expect("theGameReadsTheGuidesValue", ModSettings.SeedVanillaIntro, !wasOn);
+            t.Expect("theGuideReadsItBack", UI.SetupWizard.ReadOptions(c, conversations).TryGetValue("SeedVanillaIntro", out string readBack) ? readBack : null, want);
+            t.Expect("savedOnce", saves, 1);
+         }
+         finally
+         {
+            c.SeedVanillaIntro = wasOn;
+            UI.SetupWizard.SaveForDiagnostics = null;
+            behavior.DialogueRecorder.Clear();
+            foreach (Dialogue.VanillaDialogueRecorder.CapturedLine line in heldLines) behavior.DialogueRecorder.AddForDiagnostics(line);
          }
 
          return t.Line();
