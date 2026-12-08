@@ -8181,6 +8181,9 @@ namespace CalradiaRemembers.Diagnostics
                   : step == "confirm" ? Logic.Setup.SetupFlow.WriteValue
                   : step == "intro" || step == "summary" ? ""
                   : guide.Draft[step];
+               // A number off the guide's presets (a Long Memory Budget of 8074) is offered as "keep", as the player sees it.
+               Logic.Setup.SetupStep shownStep = Logic.Setup.OptionGuideFlow.Describe(guide);
+               if (shownStep.Kind == Logic.Setup.SetupStepKind.Choice && shownStep.Choices.All(ch => ch.Value != answer)) answer = Logic.Setup.SetupFlow.KeepValue;
                Logic.Setup.OptionGuideFlow.Answer(guide, answer);
                if (t.Abort(!guide.IsOver && guide.StepId == step, $"the Conversations guide did not take '{answer}' at {step}")) return t.Line();
             }
