@@ -391,6 +391,11 @@ the model as a plain message, which answers the meta question freely. So Wendy f
   workaround into something reliable and consistently coloured, and it belongs with the Narrator pillar below (the map-bar
   Narrator is the same omniscient voice). Guard: a director answer is about what IS (honest, no invention of game facts),
   never a way for the player to author advantage, the same wall as the observation and the captive-agency pillar.
+- WHY IT MATTERS (Wendy, Discord 08/12/2026, on hearing it is planned): this is not only a RP convenience, it opens
+  INTRIGUE and INVESTIGATION. An omniscient director the player can question ("what is X plotting?", "where did he go after
+  he left?", "what passed in the hall while I slept?") turns off-screen life into something the player can probe, which is
+  the seed of an investigation / scheming layer. So the value to weigh is depth of play, not just answering a stray
+  question. The honesty guard above is exactly what keeps it an investigation (what IS) rather than a wish granted.
 
 ## IN DESIGN 04/12/2026 (rulings below, open questions left): the Narrator and the player's own undertakings
 
