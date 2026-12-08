@@ -8,6 +8,8 @@
 // "everything of use here" would contradict them.
 #region
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using CalradiaRemembers.Foundation;
 using CalradiaRemembers.Logic.Perception;
 using TaleWorlds.CampaignSystem;
@@ -68,6 +70,53 @@ namespace CalradiaRemembers.Chat
          _text = SceneSheetText.Compose(_sheet);
       }
 
+      /// <summary>The entries of the open scene, for listing (cr.scene), or null when there is no editable sheet.</summary>
+      internal static IReadOnlyList<SceneSheetEntry> EntriesNow()
+      {
+         EnsureDrawn();
+         return InATale() ? null : _sheet?.Entries;
+      }
+
+      /// <summary>
+      ///   Adds a detail to the open scene (cr.scene add): a plain furnishing by default, a few paces off, so the
+      ///   narrator and the characters see it from the next turn. Recomposes the shared block. False when no sheet is open.
+      /// </summary>
+      internal static bool AddDetail(string words, SceneObjectKind kind, SceneDistance distance)
+      {
+         EnsureDrawn();
+         if (_sheet == null || InATale() || string.IsNullOrWhiteSpace(words)) return false;
+
+         var entry = new SceneSheetEntry {
+            Spec = new SceneObjectSpec {Key = KeyFrom(words), Words = words.Trim(), Kind = kind},
+            Distance = distance
+         };
+         var entries = new List<SceneSheetEntry>(_sheet.Entries) {entry};
+         _sheet = new SceneSheet {Place = _sheet.Place, Entries = entries};
+         _text = SceneSheetText.Compose(_sheet);
+         ModLog.Info($"[SCENE] console added: {words.Trim()} ({kind}, {distance}); {entries.Count} object(s).");
+
+         return true;
+      }
+
+      /// <summary>Removes every detail of the open scene whose words or key contain <paramref name="match" /> (cr.scene remove). Returns how many went.</summary>
+      internal static int RemoveDetail(string match)
+      {
+         EnsureDrawn();
+         if (_sheet == null || InATale() || string.IsNullOrWhiteSpace(match)) return 0;
+
+         string m = match.Trim();
+         var kept = _sheet.Entries.Where(e => !MatchesEntry(e, m)).ToList();
+         int removed = _sheet.Entries.Count - kept.Count;
+         if (removed > 0)
+         {
+            _sheet = new SceneSheet {Place = _sheet.Place, Entries = kept};
+            _text = SceneSheetText.Compose(_sheet);
+            ModLog.Info($"[SCENE] console removed {removed} matching '{m}'; {kept.Count} object(s).");
+         }
+
+         return removed;
+      }
+
       /// <summary>Where the player stands, as the game knows it now.</summary>
       internal static ScenePlaceFacts PlaceFactsNow()
       {
@@ -89,6 +138,14 @@ namespace CalradiaRemembers.Chat
       }
 
       #region private
+
+      private static bool MatchesEntry(SceneSheetEntry e, string match)
+         => e?.Spec != null
+            && ((e.Spec.Key != null && e.Spec.Key.IndexOf(match, StringComparison.OrdinalIgnoreCase) >= 0)
+                || (e.Spec.Words != null && e.Spec.Words.IndexOf(match, StringComparison.OrdinalIgnoreCase) >= 0));
+
+      private static string KeyFrom(string words)
+         => "console_" + new string(words.Trim().ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray());
 
       private static bool InATale() => ChatManager.ActiveViewModel?.IsExplorationScene == true;
 

@@ -112,6 +112,47 @@ namespace CalradiaRemembers
       }
 
       /// <summary>
+      ///   cr.scene [add &lt;detail&gt; | remove &lt;detail&gt;]
+      ///   Lists, adds to, or removes from the open conversation's scene sheet (the things the narrator and the characters
+      ///   may see and the player may interact with). An added detail is a plain furnishing a few paces off, visible from the
+      ///   next turn. A tale's scene has its own findings and is not editable.
+      /// </summary>
+      [CommandLineFunctionality.CommandLineArgumentFunction("scene", "cr")]
+      public static string Scene(List<string> args)
+      {
+         if (ChatManager.ActiveViewModel == null) return "No chat window is open. Open a conversation first.";
+
+         string verb = args != null && args.Count > 0 ? args[0].ToLowerInvariant() : "list";
+
+         if (verb == "add")
+         {
+            string words = args.Count > 1 ? string.Join(" ", args.Skip(1)) : "";
+            if (string.IsNullOrWhiteSpace(words)) return "Usage: cr.scene add <detail>.";
+
+            return SceneSheetStore.AddDetail(words, Logic.Perception.SceneObjectKind.Fixture, Logic.Perception.SceneDistance.AFewPaces)
+               ? $"Added to the scene: {words}."
+               : "No editable scene sheet here (a tale's scene, or none drawn yet).";
+         }
+
+         if (verb == "remove" || verb == "rm")
+         {
+            string match = args.Count > 1 ? string.Join(" ", args.Skip(1)) : "";
+            if (string.IsNullOrWhiteSpace(match)) return "Usage: cr.scene remove <detail>.";
+
+            int gone = SceneSheetStore.RemoveDetail(match);
+
+            return gone > 0 ? $"Removed {gone} scene detail(s) matching '{match}'." : $"No scene detail matched '{match}'.";
+         }
+
+         System.Collections.Generic.IReadOnlyList<Logic.Perception.SceneSheetEntry> entries = SceneSheetStore.EntriesNow();
+         if (entries == null) return "No editable scene sheet here (a tale's scene, or none drawn yet).";
+         if (entries.Count == 0) return "The scene has no details listed.";
+
+         return "Scene details:\n" + string.Join("\n", entries.Select(e =>
+            $"- {e.Spec?.Words} ({e.Spec?.Kind}, {e.Distance}{(e.Spec?.Hidden == true ? ", hidden" : "")})"));
+      }
+
+      /// <summary>
       ///   cr.witness [witnessName]
       ///   Adds a named witness to the currently open chat session. Primary test path
       ///   for the multi-NPC feature — validates prompt injection, header UI, and the

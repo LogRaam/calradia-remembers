@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-881 rules read 633 facts.
+882 rules read 637 facts.
 
 ## Facts read by more than one rule
 
@@ -1120,6 +1120,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `ScenePlaceFacts`: `Hero.CurrentSettlement`, `LocationEncounter.Settlement`, `MobileParty.Army`, `MobileParty.IsBandit`, `PartyBase.IsSettlement`, `PartyBase.Settlement`, `PlayerCaptivity.CaptorParty`, `PlayerCaptivity.IsCaptive`, `Settlement.IsCastle`, `Settlement.IsHideout`, `Settlement.IsTown`, `Settlement.IsVillage`
 - `ScenePlaceRules.From`: `Hero.CurrentSettlement`, `LocationEncounter.Settlement`, `MobileParty.Army`, `MobileParty.IsBandit`, `PartyBase.IsSettlement`, `PartyBase.Settlement`, `PlayerCaptivity.CaptorParty`, `PlayerCaptivity.IsCaptive`, `Settlement.IsCastle`, `Settlement.IsHideout`, `Settlement.IsTown`, `Settlement.IsVillage`
 - `ScenePlayerFacts`: `MobileParty.MemberRoster`
+- `SceneSheet`: `Key.IndexOf`, `Spec.Key`, `Spec.Words`, `Words.IndexOf`
 - `SceneSheetFacts`: `Hero.CurrentSettlement`, `LocationEncounter.Settlement`, `MobileParty.Army`, `MobileParty.IsBandit`, `PartyBase.IsSettlement`, `PartyBase.Settlement`, `PlayerCaptivity.CaptorParty`, `PlayerCaptivity.IsCaptive`, `Settlement.IsCastle`, `Settlement.IsHideout`, `Settlement.IsTown`, `Settlement.IsVillage`
 - `SceneSurroundingsFacts`: `Current.MapSceneWrapper`, `MobileParty.Position`
 - `SchemeAdvancer.Advance`: `Hero.GetTraitLevel`, `PairBondReader.Points`

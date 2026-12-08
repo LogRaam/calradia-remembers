@@ -534,6 +534,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("letter_knows_pregnancy", Severity.Light, "Player report (bdionysis80, Discord 07/12/2026): Dame Silvina, his secret lover with one son by him already born, wrote of 'the boy who kicks' and then of a second child near her time, though the game had no pregnancy: a letter never carried her pregnancy state, and nothing anywhere said she was NOT with child. Builds an in-memory profile for a living woman who is not pregnant and has no tie to the player (never stored) and reads the REAL context a letter is written with (EncounterContextBuilder.StandingContextFor): no tie, no pregnancy line; a courting romance, the line 'As far as you know, you are not with child' and never to claim one. Touches no saved state.", TestLetterKnowsPregnancy),
          new SelfTest("observation", Severity.Light, "Gabriel 06/12/2026 (3.0.0): +...+ looks or acts without the character answering; it is not a beat and never mixes with the conversation; a line mixing it with words asks first (only the observation is sent, the rest is lost; Cancel keeps the text to edit). Drives a REAL ChatViewModel with the narrator client and the inquiry swapped for stand-ins: an ordinary line goes on to the characters; a pure observation is answered in its own colour with the player's words reaching the narrator and NO line added to the conversation's record; a mixed line sends nothing until accepted, Cancel keeps the box, Accept sends only the observation; the narrator is told a deed inside +...+ is only pictured from where the player stands, never told as done (Gabriel 07/12/2026: \"une observation ne devrait pas permettre d'actions\"). 3.0.1: a tale's scene takes the observation too, its narrator reading the scene's own lines and told never to hand over a find. Opens no window; restores every seam.", TestObservation),
          new SelfTest("scene_sheet", Severity.Light, "Gabriel 06/12/2026 (the observations, 3.0.0): the scene is drawn once when the conversation opens, from the game's context, the same for every character, in the cached prefix, for the chat AND the captive scenes. Drives the REAL EncounterContextBuilder.Build: with no chat window the prompt carries no sheet; once a window opens the first prompt draws one from where the player really stands (captive or free) and every later prompt carries the very same block; a dungeon sheet holds nothing of the open air. Skips while a chat is open (it would replace that conversation's sheet); closes the store in a finally.", TestSceneSheet),
+         new SelfTest("scene_console_edit", Severity.Light, "Gabriel 08/12/2026: a console command to list, add and remove a scene's details (cr.scene). Draws a sheet and drives the REAL store (SceneSheetStore.AddDetail / RemoveDetail / EntriesNow): the added detail is listed and reaches the shared block every character reads, and removing it restores the original count. Skips while a chat is open; closes the store in a finally.", TestSceneConsoleEdit),
          new SelfTest("briefing_never_mind_waits", Severity.Light, "Windmolen (Nexus, 06/12/2026, Ask Which Companions Come Along on): Never Mind on 'Speak With Your Own People' reopened the meeting inside the picker's own callback, so 'Bring Companions?' opened while the briefing picker was still on screen and the engine's popup queue swapped the two in a loop. Drives the REAL CompanionBriefingCoordinator.ReturnToTheMeeting with the meeting opener and the frame queue swapped for recorders: asserts nothing opens during the callback, that exactly one opening waits for the next frame, and that running it opens the meeting for the right hero. Restores both seams in a finally; opens no window.", TestBriefingNeverMindWaits),
          new SelfTest("close_leaves_meeting", Severity.Light, "Wallace1067 (Nexus, 17/10/2026, on 2.7.12): CR never told the game a meeting was over, so its meeting menu started a battle with the party met after every chat on the road; recalling a companion while meeting his errand party left an empty battle with no way out. Drives MapEncounterClosePolicy.LeavesTheMeeting: a friendly party met leaves, a party gone leaves, an enemy at war stays on the encounter menu, a settlement visit and a briefing are not ended. Notes the live encounter facts if one is open. Changes no game state.", TestCloseLeavesMeeting),
          new SelfTest("close_settled_battle", Severity.Light, "Wallace1067 (Nexus, 13/10/2026): a friendly lord with no battle anywhere still left him on the vanilla encounter menu after every chat, because a MapEvent merely attached (already finalized, or already with a winner) read as a battle under way. Drives MapEncounterClosePolicy.IsLive on a live sighting, a finalized one and one with a winner, and MayFinish with BattleUnderWay computed from each, expecting a live fight kept and a settled one finished. Notes the real MapEvent on the player's own party if one is attached. Changes no game state.", TestCloseSettledBattle),
@@ -23512,6 +23513,37 @@ namespace CalradiaRemembers.Diagnostics
                Place = Logic.Perception.ScenePlace.Dungeon, Surroundings = Quests.AuthoredQuestBehavior.Surroundings()
             });
             t.Expect("aDungeonHoldsNothingOfTheOpenAir", SceneSheetStore.SheetNow()?.Entries.Any(e => e.Spec.OutdoorsOnly) == false, true);
+         }
+         finally
+         {
+            SceneSheetStore.Close();
+         }
+
+         return t.Line();
+      }
+
+      private static string TestSceneConsoleEdit(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("scene_console_edit");
+         if (t.Skip(ChatManager.IsOpen, "a chat is open; editing here would touch its sheet")) return t.Line();
+
+         try
+         {
+            SceneSheetStore.DrawFrom(new Logic.Perception.SceneSheetFacts {
+               Place = Logic.Perception.ScenePlace.Dungeon, Surroundings = Quests.AuthoredQuestBehavior.Surroundings()
+            });
+            int before = SceneSheetStore.EntriesNow()?.Count ?? 0;
+
+            const string words = "a cracked oil lamp the console put here";
+            // STAKE: Gabriel 08/12/2026 wants to list, add and remove a scene's details from the console (cr.scene). An
+            // added detail must show in the list AND reach the shared block every character reads, or a tester cannot
+            // shape a scene; and remove must take exactly what was added, leaving the drawn sheet as it was.
+            t.Expect("addReportsSuccess", SceneSheetStore.AddDetail(words, Logic.Perception.SceneObjectKind.Fixture, Logic.Perception.SceneDistance.AFewPaces), true);
+            t.Expect("theDetailIsListed", SceneSheetStore.EntriesNow()?.Any(e => e.Spec?.Words == words) == true, true);
+            t.Expect("theDetailReachesTheSharedBlock", SceneSheetStore.TextNow()?.Contains("oil lamp the console put here") == true, true);
+
+            t.Expect("removeTakesExactlyTheOneAdded", SceneSheetStore.RemoveDetail("console put here"), 1);
+            t.Expect("backToTheOriginalCount", SceneSheetStore.EntriesNow()?.Count ?? 0, before);
          }
          finally
          {
