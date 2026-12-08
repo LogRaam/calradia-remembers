@@ -23711,6 +23711,8 @@ namespace CalradiaRemembers.Diagnostics
             CrSettings.Instance.DirectorChannelEnabled = true;
             t.Expect("anOrdinaryLineIsNotTaken", chat.TryHandleDirectorQuery("Good evening, my lord."), false);
 
+            // Seed a line of talk so the grounding (the transcript tail) is real: the empty VM alone would send none.
+            chat.AddTranscriptLineForDiagnostics(false, "Rhagaea", "I have not slept a full night since Lycaron fell.");
             int recordBefore = chat.TranscriptLineCountForDiagnostics;
             int messagesBefore = chat.Messages.Count;
             t.Expect("anOocLineIsTakenOffTheConversation", chat.TryHandleDirectorQuery("[OOC: what is she doing while I sleep?]"), true);
@@ -23720,6 +23722,8 @@ namespace CalradiaRemembers.Diagnostics
             t.Expect("theDirectorsWordsAreShown", chat.Messages.LastOrDefault()?.DisplayText, "The camp is quiet; she sharpens a blade by the fire and says little.");
             t.Expect("theQuestionReachesTheDirector", narrator.LastUser?.Contains("what is she doing while I sleep") == true, true);
             t.Expect("theSystemPromptCarriesTheDirectorFraming", narrator.LastSystem?.Contains("DIRECTOR") == true && narrator.LastSystem.Contains("never invent one"), true);
+            // The grounding reaches the prompt: the seeded line of talk is in it, under the transcript-tail block.
+            t.Expect("theGroundingReachesThePrompt", narrator.LastSystem?.Contains("THE TALK SO FAR") == true && narrator.LastSystem.Contains("I have not slept a full night since Lycaron fell"), true);
             t.Expect("nothingEntersTheConversationsRecord", chat.TranscriptLineCountForDiagnostics, recordBefore);
          }
          finally

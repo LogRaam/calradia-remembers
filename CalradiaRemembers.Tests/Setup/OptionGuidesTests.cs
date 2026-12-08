@@ -32,7 +32,9 @@ namespace CalradiaRemembers.Tests.Setup
       // not detected); its setup guide comes with the increment that completes it.
       // SpeechHabits: added for Thoragoros1's report (Nexus, 05/12/2026, speech habits heard as tics); its place in the
       // Character guide waits for Gabriel's wording of what each level sounds like.
-      private static readonly HashSet<string> NotYetGuided = new() {"VoicedCaptiveAggressors", "EnableTemptation", "SpeechHabits"};
+      // DirectorChannelEnabled: the [OOC: ...] director channel (Wendy, Discord 08/12/2026), shipped OFF and not yet
+      // play-verified; its setup guide comes with the increment that confirms it beats the plain [OOC: ...] line.
+      private static readonly HashSet<string> NotYetGuided = new() {"VoicedCaptiveAggressors", "EnableTemptation", "SpeechHabits", "DirectorChannelEnabled"};
 
       private sealed class MenuSetting
       {

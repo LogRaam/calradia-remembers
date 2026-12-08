@@ -35,6 +35,10 @@ namespace CalradiaRemembers.Chat
       /// <summary>True while a director query is out, so the self-test can see the channel is at work.</summary>
       internal bool IsConsultingDirectorForDiagnostics => _consultingDirector;
 
+      /// <summary>A test may seed a line of talk, so the grounding the director reads (the transcript tail) can be checked.</summary>
+      internal void AddTranscriptLineForDiagnostics(bool isPlayer, string name, string text)
+         => RecordTranscript(isPlayer, name, isPlayer ? Hero.MainHero?.StringId : null, text);
+
       /// <summary>
       ///   Takes a whole-line <c>[OOC: ...]</c> off the ordinary send and answers it as the director, when the channel is on.
       ///   False for an ordinary line, for a line that only mixes <c>[OOC:]</c> with speech, or when the channel is off: those
