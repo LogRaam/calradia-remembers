@@ -11,7 +11,7 @@ player says "I turned it off and it still happens", the readers listed here are 
 it is missing from the list. Read from syntax; blind spots in the header of `SettingsReadersMap.cs` (a value handed
 on to the SDK or a helper shows only where it is read).
 
-134 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
+135 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
 and so are the setup guides that set a setting (they write it, they do not obey it). **A new setting is also
 explained by a guide (a theme in `Logic/Setup/Guides`) or listed, with its reason, in `OptionGuidesTests.NotYetGuided`**;
 a guides cell of (none) is a setting no guide explains yet.
@@ -28,6 +28,7 @@ Fine when the setting governs one thing. Worth a look when its hint promises mor
 | API Key (Interpret) (`CustomApiKeyInterpret`) | `LlmServices.CustomApiKeyOverrideFor` |
 | API Key (NSFW) (`CustomApiKeyNsfw`) | `LlmServices.CustomApiKeyOverrideFor` |
 | Ask Which Companions Come Along (`AskCompanionsAtStart`) | `WitnessResolver.ShowCompanionPickerIfNeeded` |
+| Ask the director with [OOC: ...] (`DirectorChannelEnabled`) | `ChatViewModel.TryHandleDirectorQuery` |
 | Background model (`HousekeepingModel`) | `LlmServices.ResolveHousekeepingModel` |
 | Background provider (`HousekeepingProvider`) | `LlmServices.ResolveKindForRole` |
 | Captor Conversations (`CaptorConversations`) | `CaptiveEncounterService.TryCaptorAudience` |
@@ -116,6 +117,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Allow Captor Executions (`AllowCaptorExecutions`) | `BannerlordGameStateBridge.ExecuteExecutePlayer`, `EncounterContextBuilder.ResolveCaptorMayExecutePlayer` | Adult guide | 0 |
 | Allow Fief And Marriage Quest Rewards (`AllowFiefAndMarriageQuestRewards`) | `BannerlordGameStateBridge.ExecuteGrantFief`, `BannerlordGameStateBridge.GrantFiefReward`, `BannerlordGameStateBridge.GrantMarriageRewardDirect`, `EncounterContextBuilder.Build`, `QuestFactory.ResolveReward` | World guide | 1 |
 | Ask Which Companions Come Along (`AskCompanionsAtStart`) | `WitnessResolver.ShowCompanionPickerIfNeeded` | Conversations guide | 0 |
+| Ask the director with [OOC: ...] (`DirectorChannelEnabled`) | `ChatViewModel.TryHandleDirectorQuery` | (none) | 1 |
 | Authored Quests (experimental) (`AuthoredQuests`) | `AuthoredQuestBehavior.OnConversationStarted`, `AuthoredQuestBehavior.TickMapTrigger` | World guide | 0 |
 | Captor Conversations (`CaptorConversations`) | `CaptiveEncounterService.TryCaptorAudience` | Adult guide | 0 |
 | Characters Set The Scene (`CharactersSetTheScene`) | `LlmDialogFlow.SceneFacts` | Connection or Chat setup, Conversations guide | 4 |
@@ -236,7 +238,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Compress after (memories) (`MemoryCompressionThreshold`) | `MemoryCompressionService.CompressAsync`, `MemoryCompressionService.PickCandidate` | Memory guide | 2 |
 | Compress old memories (`MemoryCompression`) | `MemoryCompressionBehavior.OnDailyTick`, `MemoryCompressionBehavior.RunNow`, `MemoryCompressionService.CompressAsync` | Memory guide | 1 |
 | Deeper characters (`GeneratedDepth`) | `ChatViewModel.GeneratedDepthFactsFor`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | Connection or Chat setup | 2 |
-| LLM Response Timeout (s) (`LlmTimeoutSeconds`) | `ActionInterpreterComposer.AttemptAsync`, `ApiKeyTester.ProbeContextAsync`, `ChatViewModel.CallNarratorAsync`, `ChatViewModel.RunComposedOpeningAsync`, `ChatViewModel.RunCouncilTurnAsync`, `ChatViewModel.RunEnvoyTurnAsync`, `ChatViewModel.RunObservationAsync`, `ChatViewModel.StartDramaturgeRead`, `ConversationSummaryService.GenerateAndApplyCaptiveSummaryAsync`, `ConversationSummaryService.GenerateAndApplyConversationSummaryAsync`, `ConversationSummaryService.HarvestWorldClaimsAsync`, `ConversationSummaryService.ProcessConversationJobAsync`, `CourierSecretBehavior.JudgeAndReactAsync`, `GeneratedDepthService.GenerateAndKeepAsync`, `LetterGenerationService.LetterLlmTimeoutSeconds`, `LetterMemoryFinalizer.GenerateAndApplyAsync`, `LlmServices.BuildHousekeepingClient`, `LlmServices.BuildInterpreterClient`, `LlmServices.BuildRoleClient`, `LlmServices.Initialize`, `MeetingMemoryService.UpdateAsync`, `ProseFallbackComposer.RunIntegratedFallbackAsync` | Memory guide | 11 |
+| LLM Response Timeout (s) (`LlmTimeoutSeconds`) | `ActionInterpreterComposer.AttemptAsync`, `ApiKeyTester.ProbeContextAsync`, `ChatViewModel.CallNarratorAsync`, `ChatViewModel.RunComposedOpeningAsync`, `ChatViewModel.RunCouncilTurnAsync`, `ChatViewModel.RunDirectorAsync`, `ChatViewModel.RunEnvoyTurnAsync`, `ChatViewModel.RunObservationAsync`, `ChatViewModel.StartDramaturgeRead`, `ConversationSummaryService.GenerateAndApplyCaptiveSummaryAsync`, `ConversationSummaryService.GenerateAndApplyConversationSummaryAsync`, `ConversationSummaryService.HarvestWorldClaimsAsync`, `ConversationSummaryService.ProcessConversationJobAsync`, `CourierSecretBehavior.JudgeAndReactAsync`, `GeneratedDepthService.GenerateAndKeepAsync`, `LetterGenerationService.LetterLlmTimeoutSeconds`, `LetterMemoryFinalizer.GenerateAndApplyAsync`, `LlmServices.BuildHousekeepingClient`, `LlmServices.BuildInterpreterClient`, `LlmServices.BuildRoleClient`, `LlmServices.Initialize`, `MeetingMemoryService.UpdateAsync`, `ProseFallbackComposer.RunIntegratedFallbackAsync` | Memory guide | 11 |
 | Lasting memory of meetings (`MeetingMemory`) | `GeneratedDepthService.GenerateAndKeepAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService`, `MeetingMemoryService.UpdateAsync` | Connection or Chat setup | 2 |
 | Local model context (tokens) (`LocalContextTokens`) | `ApiKeyTester.RunCustomAsync`, `ChatViewModel.NotifyLlmFailure`, `LlmServices.ContextWindowFor`, `LocalContextState.CompactThisSession` | Connection or Chat setup | 2 |
 | Memories in the prompt (`PromptMemoryLimit`) | `EncounterContextBuilder.Build`, `EncounterContextBuilder.StandingContextFor` | Memory guide | 1 |

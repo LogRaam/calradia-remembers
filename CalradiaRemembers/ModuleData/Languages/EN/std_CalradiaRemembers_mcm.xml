@@ -300,6 +300,8 @@
     <string id="CR_MCM_RequestPrivateSpoken_Hint" text="On (default): the Request Private button speaks a gesture to the character, who may clear onlookers or refuse. Off: it empties the room at once with no word, even onlookers who are not your own." />
     <string id="CR_MCM_SeedVanillaIntro" text="Include the vanilla opening in chat" />
     <string id="CR_MCM_SeedVanillaIntro_Hint" text="On (default): the standard vanilla greeting you just had is shown and given to the character as context, so you need not re-introduce yourself or answer it again. Off: the chat starts fresh, without those lines." />
+    <string id="CR_MCM_DirectorChannelEnabled" text="Ask the director with [OOC: ...]" />
+    <string id="CR_MCM_DirectorChannelEnabled_Hint" text="Off (default): [OOC: ...] reaches the character like any line. On: a whole [OOC: your question] line steps out and the omniscient director answers in the out-of-character colour, about the off-screen world, never a scene beat." />
     <string id="CR_MCM_NpcCrossTalkRounds" text="NPC Cross-Talk" />
     <string id="CR_MCM_NpcCrossTalkRounds_Hint" text="How many times NPCs may talk amongst themselves (one reacting to another) before the turn comes back to you, in a scene with witnesses. 2 is the default; 0 turns it off so only the NPC you spoke to replies. Applies on your next message." />
     <string id="CR_MCM_InvulnerableCouriers" text="Invulnerable Couriers" />

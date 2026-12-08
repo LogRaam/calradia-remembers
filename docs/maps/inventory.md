@@ -17,7 +17,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 | Lines | Layer | File |
 |---|---|---|
-| 32000+ | Mod | `Diagnostics/CrSelfTest.cs` |
+| 32500+ | Mod | `Diagnostics/CrSelfTest.cs` |
 | 10500+ | Sdk | `Prompts/PromptBuilder.cs` |
 | 6500+ | Mod | `GameState/BannerlordGameStateBridge.cs` |
 | 5000+ | Mod | `Mapping/EncounterContextBuilder.cs` |
@@ -255,7 +255,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `ChatScrollablePanel` | public class | Custom ScrollablePanel that supports a deferred "scroll to bottom" request. |
 | `ChatSpeaker` | internal class | One participant of a chat exchange: the main NPC or a present witness, with the hero, stored profile and display colour used to route the turn and render the line. |
 | `ChatTextBlockViewModel` | public class | One coloured block of the player's text, shown as its own text widget. |
-| `ChatViewModel` | public class, partial over 21 files | (no summary) |
+| `ChatViewModel` | public class, partial over 22 files | (no summary) |
 | `CompanionAudiencePayload` | public class | The companion-audience specifics. |
 | `ComposeScrollablePanel` | public class | A plain ScrollablePanel for the composer's multi-line input. |
 | `ConversationMood` | public static class | How far the player has moved each character's mood in the current conversation. |

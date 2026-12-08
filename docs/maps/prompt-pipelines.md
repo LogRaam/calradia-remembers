@@ -10,7 +10,7 @@ other than `NarrativeLoader` (tales, scenarios, styles, prompt profiles) is not 
 
 ## Where the model is called
 
-32 methods call the model. `tool` marks a developer command or bench (`Diagnostics`, `ModCheats`, a `*Bench*` file), never run in play.
+33 methods call the model. `tool` marks a developer command or bench (`Diagnostics`, `ModCheats`, a `*Bench*` file), never run in play.
 
 | Pipeline | Layer | Use | Prompt from | What it is |
 |---|---|---|---|---|
@@ -18,6 +18,7 @@ other than `NarrativeLoader` (tales, scenarios, styles, prompt profiles) is not 
 | `ChatViewModel.AskJudgeAsync` | Mod | play |  | (no summary) |
 | `ChatViewModel.CallNarratorAsync` | Mod | play |  | One narrator call on client: the text, the finish reason, or why there is none. |
 | `ChatViewModel.RunCouncilTurnAsync` | Mod | play | `BuildCouncilPromptInput()`, `CouncilPromptBuilder` | Runs ONE council turn as a group scene: builds the dedicated council prompt from the seated roster, makes a single LLM call on the prose client, parses the multi-speaker reply, and renders each member's contribution as i... |
+| `ChatViewModel.RunDirectorAsync` | Mod | play |  | Shows the question, asks the director, shows the answer in the OOC colour; nothing is recorded anywhere. |
 | `ChatViewModel.RunEnvoyTurnAsync` | Mod | play | `EnvoyPromptBuilder` | One envoy turn: his own prompt, one call, his line, and at most one deal run in his lord's name. |
 | `ChatViewModel.RunObservationAsync` | Mod | play |  | Shows the question, asks the narrator, shows the answer; nothing is recorded anywhere. |
 | `ChronicleIlluminator.IlluminateAsync` | Sdk | play | `BuildSystemPrompt()` | Rewrites deeds into chronicler prose. |

@@ -439,6 +439,13 @@ namespace CalradiaRemembers.Foundation
       /// </summary>
       public static bool SeedVanillaIntro => CrSettings.Instance?.SeedVanillaIntro ?? true;
 
+      /// <summary>
+      ///   A line that is only <c>[OOC: ...]</c> steps out of the scene and the omniscient director answers it, instead of
+      ///   reaching the character (Wendy, Discord 08/12/2026). Off by default, and off when MCM has not loaded, until it is
+      ///   verified to beat the plain line it replaces. Read by <see cref="CalradiaRemembers.Chat.ChatViewModel" />.
+      /// </summary>
+      public static bool DirectorChannelEnabled => CrSettings.Instance?.DirectorChannelEnabled ?? false;
+
       /// <summary>Characters may offer a written tale (authored quests); on when MCM has not loaded. Off stops new offers only.</summary>
       public static bool AuthoredQuests => CrSettings.Instance?.AuthoredQuests ?? false;
 

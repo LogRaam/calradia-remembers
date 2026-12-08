@@ -54,7 +54,7 @@ namespace CalradiaRemembers.Chat
       // Cream color matching ChatMessageViewModel's default NPC hue, used when the
       // main NPC appears as a reacting witness (while another participant speaks).
       private const string NpcCreamColor = "#e8d8b8FF";
-      private const string OocColor = "#8fb8c8FF"; // muted slate-cyan, clearly out-of-character (terminal prompts)
+      internal const string OocColor = "#8fb8c8FF"; // muted slate-cyan, clearly out-of-character (terminal prompts)
       private const string PlaceholderText = "(considering...)";
 
       /// <summary>
@@ -2957,6 +2957,9 @@ namespace CalradiaRemembers.Chat
 
          if (string.IsNullOrEmpty(text)) return;
          if (!IsSendEnabled) return;
+         // A whole-line [OOC: ...] steps out to the omniscient director and never reaches the characters (Wendy, 08/12/2026);
+         // off by default, and a no-op for any other line, so ordinary play is untouched.
+         if (TryHandleDirectorQuery(text)) return;
          // An observation (+...+) is answered by the player's senses and never reaches the characters (Gabriel, 06/12/2026).
          if (TryHandleObservation(text)) return;
          // The conversation log: what follows belongs to this turn (a no-op with the log off).

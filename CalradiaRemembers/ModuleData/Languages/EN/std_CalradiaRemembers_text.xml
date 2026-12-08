@@ -210,6 +210,9 @@
     <string id="CR_CHAT_ContentFilter" text="The model host's own content filter cut this reply short. This is the provider, not the mod; another attempt, model, or provider usually passes." />
     <string id="CR_CHAT_Continue" text="Continue" />
     <string id="CR_CHAT_Copied" text="Conversation copied to the clipboard ({COUNT} messages)." />
+    <string id="CR_CHAT_DirectorFailed" text="The director is silent; you may ask again." />
+    <string id="CR_CHAT_DirectorLine" text="You step out and ask the director:" />
+    <string id="CR_CHAT_DirectorWaiting" text="(the director considers...)" />
     <string id="CR_CHAT_Done" text="Done" />
     <string id="CR_CHAT_DossierAccords" text="Standing accords" />
     <string id="CR_CHAT_DossierAppearance" text="Appearance" />

@@ -846,6 +846,15 @@ namespace CalradiaRemembers.Foundation
       [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
       public bool SeedVanillaIntro { get; set; } = true;
 
+      // Wendy (Discord, 08/12/2026): [OOC: ...] answered off-screen questions ("what is the NPC doing while I sleep")
+      // reliably where an in-character look wavered. This turns [OOC: ...] into a director channel: an omniscient voice,
+      // out of character, that reports game facts truthfully and colours the private. OFF by default until it is verified
+      // in play to beat the plain [OOC: ...] line it replaces (it must not answer "not known" to Wendy's own case).
+      [SettingPropertyBool("{=CR_MCM_DirectorChannelEnabled}Ask the director with [OOC: ...]", RequireRestart = false, Order = 9,
+         HintText = "{=CR_MCM_DirectorChannelEnabled_Hint}Off (default): [OOC: ...] reaches the character like any line. On: a whole [OOC: your question] line steps out and the omniscient director answers in the out-of-character colour, about the off-screen world, never a scene beat.")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
+      public bool DirectorChannelEnabled { get; set; } = false;
+
       // Player report (2026-08-05): in a scene with several NPCs, they kept talking to each other for a long
       // stretch before he could get a word in. This dial caps how many NPC-to-NPC exchanges fire per player
       // turn (was a hard-coded 3). 2 is the new shipped feel; 0 turns cross-talk off completely. See
