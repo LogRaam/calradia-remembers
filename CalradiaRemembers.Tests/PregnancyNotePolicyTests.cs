@@ -227,6 +227,39 @@ namespace CalradiaRemembers.Tests
                 .Should().NotContain("new pregnancy");
         }
 
+        // STAKE: bdionysis80 (Discord, 07/12/2026): his lover, mother of his one son, wrote of "the boy who kicks" and then of a
+        // second child near her time, though the game had no pregnancy. He believed in a child that never comes, and the
+        // claim stayed in her memories. A woman bound to the player who is not with child must be told so, with her
+        // child already born.
+        [Test]
+        public void GIVEN_a_lover_who_is_not_with_child_WHEN_describing_THEN_she_is_told_she_is_not_and_never_to_claim_it()
+        {
+            string note = PregnancyNotePolicy.Describe(new PregnancyNotePolicy.PregnancyFacts {IsPregnant = false, BoundToPlayer = true, EarlierChildren = 1});
+
+            note.Should().Contain("As far as you know, you are not with child.");
+            note.Should().Contain("The child you bore is already born, and no other is coming.");
+            note.Should().Contain("Never claim, announce or describe a pregnancy of your own, in talk or in a letter");
+        }
+
+        // STAKE: a lord's wife the player never courted gets no line about pregnancy: it would only add a subject to every
+        // prompt where none was ever invented.
+        [Test]
+        public void GIVEN_a_woman_not_bound_to_the_player_WHEN_she_is_not_with_child_THEN_nothing_is_said()
+        {
+            PregnancyNotePolicy.Describe(new PregnancyNotePolicy.PregnancyFacts {IsPregnant = false, EarlierChildren = 2}).Should().BeEmpty();
+        }
+
+        // STAKE: Gabriel (24/11/2026): she takes a while to know she is with child. Before then she is bound to the player
+        // and is told only "as far as you know", which is true, never the pregnancy itself.
+        [Test]
+        public void GIVEN_a_lover_whose_pregnancy_is_too_young_to_know_WHEN_describing_THEN_she_is_told_only_as_far_as_she_knows()
+        {
+            string note = PregnancyNotePolicy.Describe(new PregnancyNotePolicy.PregnancyFacts {IsPregnant = true, BoundToPlayer = true, FatherIsPlayer = true, DaysRemaining = 36, TotalDurationDays = 36});
+
+            note.Should().StartWith("As far as you know, you are not with child.");
+            note.Should().NotContain("pregnant").And.NotContain("carrying");
+        }
+
         // STAKE: with several children before, the line speaks of them all, not of one.
         [Test]
         public void GIVEN_several_earlier_children_WHEN_describing_THEN_they_are_all_said_to_be_born()

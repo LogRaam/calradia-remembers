@@ -23,7 +23,6 @@ a move that removes a link and adds none is worth making; the others are listed 
 | `OutcomeFragmentText` | `CalradiaRemembers.GameState` | `CalradiaRemembers.Verbs` | a few | a few | removes nothing, adds nothing |
 | `PromptDataReload` | `CalradiaRemembers.Lore` | `CalradiaRemembers` | a few | none | removes nothing, adds nothing |
 | `DossierReader` | `CalradiaRemembers.Mapping` | `CalradiaRemembers.Encyclopedia` | a few | none | removes nothing, adds `CalradiaRemembers.Chat` -> `CalradiaRemembers.Encyclopedia`, `CalradiaRemembers.Diagnostics` -> `CalradiaRemembers.Encyclopedia` |
-| `StanceConsequenceBehavior` | `CalradiaRemembers.Stance` | `CalradiaRemembers` | a few | a few | removes nothing, adds `CalradiaRemembers.Stance` -> `CalradiaRemembers` |
 | `CompanionHappiness` | `CalradiaRemembers.Logic` | `CalradiaRemembers.Logic.Companions` | a few | a few | removes nothing, adds `CalradiaRemembers.Logic` -> `CalradiaRemembers.Logic.Companions` |
 | `HappinessBand` | `CalradiaRemembers.Logic` | `CalradiaRemembers.Logic.Companions` | a few | none | removes nothing, adds nothing |
 | `RomanticTraits` | `CalradiaRemembers.Logic` | `CalradiaRemembers.Logic.Character` | a few | a few | removes nothing, adds `CalradiaRemembers.Logic` -> `CalradiaRemembers.Logic.Character`, `CalradiaRemembers.Logic.Companions` -> `CalradiaRemembers.Logic.Character` |

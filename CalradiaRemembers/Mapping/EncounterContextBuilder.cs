@@ -909,7 +909,7 @@ namespace CalradiaRemembers.Mapping
             BastardBlackmailDemand = BastardBehavior.Instance?.BlackmailDemandOver(hero) ?? 0,
             // Fixes a player report: a pregnant NPC woman denied being with child in chat because her
             // pregnancy state was never injected into the prompt. See ResolvePregnancyNote.
-            PregnancyNote = ResolvePregnancyNote(hero),
+            PregnancyNote = ResolvePregnancyNote(hero, profile),
             ExtraActionTeachings = ResolveExtraActionTeachings(hero, profile, playerStatus, bridge, playerMessage, witnesses),
             UnavailableDeeds = ResolveUnavailableDeeds(hero, profile, playerStatus, bridge, playerMessage)
             // PlayerPurseGold is deliberately NOT fed: an NPC cannot see the player's liquid
@@ -1463,11 +1463,18 @@ namespace CalradiaRemembers.Mapping
       ///   lord, or the hidden "Unknown" bandit father) stays a secret, preserving the hidden-bastard
       ///   pillar. Empty string when she is not pregnant or nothing could be resolved.
       /// </summary>
-      private static string ResolvePregnancyNote(Hero npcHero)
+      private static string ResolvePregnancyNote(Hero npcHero, NpcProfile profile)
       {
          try
          {
-            if (npcHero is not {IsFemale: true, IsPregnant: true}) return "";
+            if (npcHero is not {IsFemale: true}) return "";
+            // bdionysis80 (Discord, 07/12/2026): a lover not with child invented a second pregnancy in her letters. The same
+            // bond the fixed friendship note reads (spouse, romance, a child together) now also tells her she is not.
+            FriendlyNoteBond bond = global::CalradiaRemembers.Stance.StanceConsequenceBehavior.BondOf(npcHero, profile);
+            bool bound = bond.IsSpouse || bond.InRomance || bond.SharesAChild;
+            int bore = npcHero.Children?.Count(c => c != null && c.Mother == npcHero) ?? 0;
+            if (!npcHero.IsPregnant)
+               return PregnancyNotePolicy.Describe(new PregnancyNotePolicy.PregnancyFacts {IsPregnant = false, BoundToPlayer = bound, EarlierChildren = bore});
 
             if (!PregnancyService.TryGetPregnancyInfo(npcHero, out Hero father, out int daysRemaining)) return "";
 
@@ -1478,10 +1485,8 @@ namespace CalradiaRemembers.Mapping
                : "";
             var totalDuration = (int) (Campaign.Current?.Models?.PregnancyModel?.PregnancyDurationInDays ?? 0f);
 
-            // The children she already bore: this pregnancy is then a new one (bdionysis80, 17/11/2026).
-            int earlier = npcHero.Children?.Count(c => c != null && c.Mother == npcHero) ?? 0;
-
-            return PregnancyNotePolicy.Describe(new PregnancyNotePolicy.PregnancyFacts {IsPregnant = true, FatherIsPlayer = fatherIsPlayer, FatherName = fatherName, FatherNamable = fatherNamable, DaysRemaining = daysRemaining, TotalDurationDays = totalDuration, EarlierChildren = earlier});
+            // The children she already bore (bore, above): this pregnancy is then a new one (bdionysis80, 17/11/2026).
+            return PregnancyNotePolicy.Describe(new PregnancyNotePolicy.PregnancyFacts {IsPregnant = true, FatherIsPlayer = fatherIsPlayer, FatherName = fatherName, FatherNamable = fatherNamable, DaysRemaining = daysRemaining, TotalDurationDays = totalDuration, EarlierChildren = bore, BoundToPlayer = bound});
          }
          catch { return ""; }
       }
@@ -3965,7 +3970,10 @@ namespace CalradiaRemembers.Mapping
                ExternalPromptVariables = ResolveExternalPromptVariables(hero, profile, lean),
                // An envelope written when opened knows only what its sender knew the day he sent it (31/10/2026).
                HistoryKnownThrough = historyKnownThrough,
-               HistoryMemoryCap = ModSettings.PromptMemoryLimit > 0 ? ModSettings.PromptMemoryLimit : null
+               HistoryMemoryCap = ModSettings.PromptMemoryLimit > 0 ? ModSettings.PromptMemoryLimit : null,
+               // bdionysis80 (Discord, 07/12/2026): a letter never carried her pregnancy, nor that she had none, and a lover
+               // wrote of a second child the game never made. A letter now knows what a talk knows.
+               PregnancyNote = ResolvePregnancyNote(hero, profile)
             };
          }
          catch (Exception ex)

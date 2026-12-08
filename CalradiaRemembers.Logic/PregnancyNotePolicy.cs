@@ -10,6 +10,12 @@
 // end of the same conversation, spoke of "a new child come spring". Gabriel (24/11/2026): "ça prend un délai avant que
 // le NPC se rende compte qu'elle est enceinte." Before AwarenessThreshold of the term has run, no line is written: she
 // does not know yet, so the prompt says nothing that would let her know.
+//
+// And the other way round. bdionysis80 (Discord, 07/12/2026): Dame Silvina, his secret lover with one son by him already
+// born, began writing of "the boy who kicks", and when he objected, of a second child near her time. The game had no
+// pregnancy. Nothing said she was NOT with child, and letters did not even carry this note. A woman bound to the
+// player (wife, romance, mother of his child) who is not with child, or does not know it yet, is now told so, plainly,
+// in talk and in letters: the world decides a pregnancy, never her pen.
 
 namespace CalradiaRemembers.Logic
 {
@@ -72,6 +78,12 @@ namespace CalradiaRemembers.Logic
          ///   "kept going back to the first pregnancy"; above zero the line says this one is new and the earlier is over.
          /// </summary>
          public int EarlierChildren { get; set; }
+
+         /// <summary>
+         ///   She is bound to the player: his spouse, in a romance with him (courting or deeper), or the mother of his child.
+         ///   Not with child (or not knowing it yet), she is then told so, since that is where a pregnancy gets invented.
+         /// </summary>
+         public bool BoundToPlayer { get; set; }
       }
 
       /// <summary>
@@ -94,11 +106,12 @@ namespace CalradiaRemembers.Logic
          int daysRemaining = facts.DaysRemaining;
          int totalDurationDays = facts.TotalDurationDays;
 
-         if (!isPregnant || totalDurationDays <= 0) return "";
+         if (!isPregnant) return NotWithChild(facts);
+         if (totalDurationDays <= 0) return "";
 
          int elapsed = totalDurationDays - daysRemaining;
          double fraction = Clamp((double) elapsed / totalDurationDays, 0d, 1d);
-         if (fraction < AwarenessThreshold) return "";
+         if (fraction < AwarenessThreshold) return NotWithChild(facts);
 
          string stage = fraction < EarlyStageThreshold
             ? "in the early weeks of a pregnancy"
@@ -123,6 +136,24 @@ namespace CalradiaRemembers.Logic
 
          return $"You are {stage}{fatherClause}.{newOne} You are aware of this and never deny being with child, " +
                 "though you may be private about the details.";
+      }
+
+      /// <summary>
+      ///   The line for a woman bound to the player who is not with child, or does not know it yet ("as far as you know" is
+      ///   true either way, so it never lets her learn a pregnancy before her time). "" when she is not bound to him.
+      /// </summary>
+      private static string NotWithChild(PregnancyFacts facts)
+      {
+         if (!facts.BoundToPlayer) return "";
+
+         string born = facts.EarlierChildren <= 0
+            ? ""
+            : facts.EarlierChildren == 1
+               ? " The child you bore is already born, and no other is coming."
+               : " The children you bore are already born, and no other is coming.";
+
+         return "As far as you know, you are not with child." + born + " Never claim, announce or describe a pregnancy of " +
+                "your own, in talk or in a letter: whether you carry a child is for the world to decide, not for you.";
       }
 
       #region private
