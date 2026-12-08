@@ -324,6 +324,10 @@ namespace CalradiaRemembers.Logic.Perception
          foreach (SceneSheetEntry e in sheet.Entries)
             lines.Add("- " + e.Spec.Words + ", " + DistanceWords(e.Distance) + (e.Spec.Hidden ? " (easy to miss)" : ""));
          lines.Add("Bring one up only when someone looks for it, reaches for it or uses it; never list them.");
+         // Wendy (Discord, 08/12/2026): she left the tavern with an NPC, and the scene kept being described as the tavern.
+         // The sheet is the OPENING place; if the talk has since moved, what was said wins over this list.
+         lines.Add("This is where the talk BEGAN. If the conversation has since moved on -- outside, to another room, onto the "
+                   + "road -- follow where it has gone; these things stayed behind, and you do not pull the scene back here.");
 
          return string.Join("\n", lines);
       }

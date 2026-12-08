@@ -366,6 +366,32 @@ que je pourrais utiliser?" answered by the player's senses, not by an NPC beat.
   reads of people (and notices) depends on his skills.
 - Built for 3.0.0, alongside an extension of the captive-scene mechanism Gabriel is doing in another session.
 
+## FROM PLAY (Wendy, Discord 08/12/2026): the scene sticks to its opening place, and a director/OOC channel for off-sense questions
+
+Two observations from Wendy, one fixed, one a new channel to design.
+
+### Scene stickiness -- FIXED 08/12/2026
+Wendy left a tavern mid-conversation with an NPC; the scene kept being described as the tavern. The scene sheet is drawn
+ONCE at the conversation's open (SceneSheetStore) and does not follow narrative movement. Fix (prompt only, 3.0.1): the
+shared block (SceneSheetText.Compose) and the observation narrator (ObservationPrompt) now say the sheet is where the talk
+BEGAN, and if the talk has moved on (outside, another room, the road) the characters follow where it went and do not pull
+the scene back; what was said already wins over the list. `cr.scene` remains the manual lever to reshape the place. A
+heavier re-draw on a detected move was judged not worth the cache cost. SceneSheetPolicyTests + the observation path.
+
+### A director / OOC channel -- DESIGNED, NOT BUILT
+Wendy: `+...+` is unreliable for "what is the NPC doing while I sleep / off-screen", but `[OOC: ...?]` works every time.
+Why: `+...+` is bound to the player's PRESENT senses by design (no omniscience, no invention -- it fixed real bugs), so an
+off-sense question falls outside it and the model wavers. `[OOC:]` is NOT handled by CR at all (checked 08/12): it goes to
+the model as a plain message, which answers the meta question freely. So Wendy found a real GAP: there is no first-class
+"ask the director" channel for off-screen / omniscient questions, distinct from the in-character look.
+- The design: recognise `[OOC: ...]` (or a dedicated syntax) as a DIRECTOR query -- an omniscient narrator that answers
+  meta and off-screen questions (what a character is doing elsewhere, what passed while the player slept), NOT gated by the
+  player's senses, rendered in the existing OOC colour (ChatViewModel.OocColor), never a beat of the scene.
+- Keep the split clean: `+...+` = my senses, in character; `[OOC:]` = step out, ask the director. This formalises Wendy's
+  workaround into something reliable and consistently coloured, and it belongs with the Narrator pillar below (the map-bar
+  Narrator is the same omniscient voice). Guard: a director answer is about what IS (honest, no invention of game facts),
+  never a way for the player to author advantage, the same wall as the observation and the captive-agency pillar.
+
 ## IN DESIGN 04/12/2026 (rulings below, open questions left): the Narrator and the player's own undertakings
 
 Wendy (Discord 04/12/2026) asked for a chat with "the author" or an unnamed observer, to follow someone, read their

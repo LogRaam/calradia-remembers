@@ -94,6 +94,9 @@ namespace CalradiaRemembers.Logic.Perception
          sb.AppendLine("- Things: only those listed below are there to be found. Anything else of use asked for is not there, or not seen.");
          sb.AppendLine("- People: read them only as deeply as allowed below. Where it says a feeling cannot be told, say it is hard to tell.");
          sb.AppendLine("- Never contradict what was said or done in the conversation. Vague is allowed; false never is.");
+         // Wendy (Discord, 08/12/2026): left the tavern mid-talk; the look still described the tavern.
+         sb.AppendLine("- If the talk has moved to another place since it opened (outside, another room, the road), the senses are of "
+                       + "WHERE IT IS NOW; the things listed below stayed at the opening place, so do not set the scene back there.");
          // whiskeypatt (Discord 07/12/2026): "+I glance at his angry expression+". A model tends to echo what a question takes
          // for granted; the player would then read an anger the character does not feel. Gabriel: "oui".
          sb.AppendLine($"- {player}'s line may take for granted what it expects to see (an angry face, a knife under a cloak). That is a guess, "

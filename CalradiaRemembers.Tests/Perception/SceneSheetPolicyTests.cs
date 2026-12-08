@@ -91,6 +91,17 @@ namespace CalradiaRemembers.Tests.Perception
          foreach (SceneSheetEntry e in sheet.Entries) block.Should().Contain(e.Spec.Words + ", " + SceneSheetText.DistanceWords(e.Distance));
       }
 
+      // STAKE: Wendy (Discord, 08/12/2026) left the tavern mid-talk and the scene kept being described as the tavern. The
+      // block is the OPENING place; it must tell the characters that if the talk has moved, they follow it, or the scene
+      // stays stuck where it began.
+      [Test]
+      public void GIVEN_a_sheet_WHEN_it_is_written_THEN_it_says_to_follow_the_talk_if_it_has_moved_from_the_opening_place()
+      {
+         string block = SceneSheetText.Compose(SceneSheetPolicy.Draw(At(ScenePlace.Tavern), StubRandomSource.AlwaysLow));
+
+         block.Should().Contain("where the talk BEGAN").And.Contain("follow where it has gone");
+      }
+
       // STAKE: an empty sheet must add no block at all, rather than a header promising objects that are not there.
       [Test]
       public void GIVEN_an_empty_sheet_WHEN_it_is_written_THEN_there_is_no_block()
