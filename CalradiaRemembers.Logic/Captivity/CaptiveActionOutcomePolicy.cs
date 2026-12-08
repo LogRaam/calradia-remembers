@@ -46,5 +46,32 @@ namespace CalradiaRemembers.Logic.Captivity
         ///   the mod (never by the model, whose "dice" bend toward the story it wants to tell).
         /// </summary>
         public static bool Succeeds(int rollPercent, int healthPercent) => rollPercent < SuccessChance(healthPercent);
+
+        /// <summary>
+        ///   The SINGLE per-turn adjudication for a captive player's attempt (Gabriel 07/12/2026). His new wish -- that the
+        ///   player be able to convince or get out, not only endure -- revises the 2026-07-20 ruling that an attempt never
+        ///   frees. Rather than add a second die beside <see cref="Succeeds" /> (which would contradict it every turn), the
+        ///   escape levers are folded in here and the judge's LEVER routes the one roll:
+        ///   <list type="bullet">
+        ///     <item>None (bare defiance, a struggle, no lever): the ratified health rule stands -- it LANDS or fails, the
+        ///       scene answers it, it never frees.</item>
+        ///     <item>Persuasion / RealLeverage / SowDiscord: <see cref="CaptiveEscapeAttemptPolicy" /> decides, and can
+        ///       DE-ESCALATE (the captor relents) or fail.</item>
+        ///     <item>PhysicalEscape: NOT decided here. The escape_attempt action and its coordinator own a real body-break
+        ///       (one per captivity), so this returns Fail and the caller routes a physical bid there instead.</item>
+        ///   </list>
+        ///   One roll, one outcome the prompt reads; no double dice. Whether a leverage claim is truly backed is the
+        ///   caller's to set on the facts (RealLeverPresent), never the judge's word.
+        /// </summary>
+        public static CaptiveAttemptOutcome ResolveTurn(CaptiveAttemptFacts facts, int healthPercent, int roll)
+        {
+            if (facts == null || facts.Lever == CaptiveEscapeLever.None)
+                return Succeeds(roll, healthPercent) ? CaptiveAttemptOutcome.Lands : CaptiveAttemptOutcome.Fail;
+
+            if (facts.Lever == CaptiveEscapeLever.PhysicalEscape)
+                return CaptiveAttemptOutcome.Fail; // the escape_attempt coordinator owns a body-break, not this roll
+
+            return CaptiveEscapeAttemptPolicy.Resolve(facts, roll); // DeEscalate or Fail: persuasion, leverage, discord
+        }
     }
 }

@@ -302,8 +302,23 @@ over a CLOSED catalogue of outcomes, never the model deciding alone.
    the free-text answer into `CaptiveEscapeLever`, falling to None on anything unreadable. Whether a LEVERAGE claim is
    actually backed stays the GAME's to verify (RealLeverPresent), never the judge's word. The LLM call itself is increment 3.
    12 tests.
-3. The Director branch (a player-prevails / de-escalate conclusion) + the game wiring: the roll at the attempt, the cost on
-   a fail, mapping the captor's appetite/temper to resistance and the player's skill, and the setup constraints.
+3. MERGE + the Director branch + the game wiring.
+   - MERGE, BUILT 07/12/2026 (Gabriel: his new wish revises the ratified 2026-07-20 rule that an attempt never frees, so the
+     two must be ONE die, not two that contradict): `CaptiveActionOutcomePolicy.ResolveTurn(facts, health, roll)` is now the
+     single per-turn adjudication. The judge's lever routes the one roll -- None (bare defiance) keeps the ratified health
+     rule (Lands or Fail, never frees); Persuasion/RealLeverage/SowDiscord go to `CaptiveEscapeAttemptPolicy` (DeEscalate or
+     Fail); PhysicalEscape is NOT decided here (the existing escape_attempt + CaptiveEscapeCoordinator own a body-break, one
+     per captivity). A `Lands` tier was added to `CaptiveAttemptOutcome`. `CaptiveAttemptMapping` maps appetite -> resistance
+     (Sadist high, Voyeur/Follower low; Unset neutral) and the physical-blocking stagings. Tests cover the dispatch.
+   - WIRING, NOT BUILT (the risky engine half, from the cr-trace 07/12): on a real captive player turn, gate on a new MCM
+     toggle, call the judge (reuse the group-floor judge client, reasoning off) -> lever, build the facts (appetite ->
+     resistance via CaptiveAttemptMapping; player Charm/Roguery scaled to 0-100; RealLeverPresent GAME-verified; health),
+     call ResolveTurn in place of the lone `Succeeds`, and act: Lands/Fail keep today's `playerAttemptSucceeds` note;
+     DeEscalate ends the scene WITHOUT the act (a new director "the captor relents" aftermath framing + SKIP the forced-scene
+     toll at window close); harden the captor on a failed lever (a per-scene note). Known gotchas: setup is None in game
+     today (treat SetupBlocksPhysical as false; physical goes to the coordinator anyway); appetite is Unset unless
+     VoicedCaptiveAggressors is on (resistance neutral then); ConcludeAfterClimax still plays an Aftermath beat, so the
+     de-escalation needs its own close or a direct end. Not play-verifiable by Claude: lean on cr.test + a bench read.
 4. cr.test, the odds tuning on the bench, play-verify. Then the Mitigate and clean-Escape tiers.
 
 ## RULED 06/12/2026, for 3.0.0: multi-line formatting, the composed scene sheet, and observations

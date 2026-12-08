@@ -64,5 +64,43 @@ namespace CalradiaRemembers.Tests
             CaptiveActionOutcomePolicy.SuccessChance(-40).Should().Be(CaptiveActionOutcomePolicy.BaseChancePercent);
             CaptiveActionOutcomePolicy.SuccessChance(500).Should().Be(100);
         }
+
+        // THE MERGE (Gabriel 07/12/2026): ResolveTurn is the one per-turn roll. Bare defiance (None) keeps the ratified
+        // health rule -- it LANDS (the scene answers it) or fails, and never frees. STAKE: if a struggle no longer "landed",
+        // the anti-railroad behaviour Gabriel ratified on 2026-07-20 would be lost.
+        // SuccessChance(50) = 60, so with no lever roll 59 lands and roll 60 fails.
+        [Test]
+        public void GIVEN_bare_defiance_WHEN_resolving_the_turn_THEN_it_lands_or_fails_by_health_and_never_frees()
+        {
+            var struggle = new CaptiveAttemptFacts {Lever = CaptiveEscapeLever.None};
+            CaptiveActionOutcomePolicy.ResolveTurn(struggle, healthPercent: 50, roll: 59).Should().Be(CaptiveAttemptOutcome.Lands);
+            CaptiveActionOutcomePolicy.ResolveTurn(struggle, healthPercent: 50, roll: 60).Should().Be(CaptiveAttemptOutcome.Fail);
+        }
+
+        // STAKE: the new agency. A real, backed lever worked by a skilled player on a persuadable captor can DE-ESCALATE
+        // through the one roll -- the outcome Gabriel's new wish adds. chance = 12 + 20 - 20 + 35 = 47; roll 46 lands.
+        [Test]
+        public void GIVEN_a_backed_lever_WHEN_resolving_the_turn_THEN_it_can_de_escalate()
+        {
+            var lever = new CaptiveAttemptFacts {Lever = CaptiveEscapeLever.RealLeverage, CaptorResistance = 20, PlayerSkillPercent = 80, RealLeverPresent = true};
+            CaptiveActionOutcomePolicy.ResolveTurn(lever, healthPercent: 100, roll: 46).Should().Be(CaptiveAttemptOutcome.DeEscalate);
+            CaptiveActionOutcomePolicy.ResolveTurn(lever, healthPercent: 100, roll: 47).Should().Be(CaptiveAttemptOutcome.Fail);
+        }
+
+        // STAKE: no double dice. A physical break is the escape_attempt coordinator's to run (one per captivity), not this
+        // roll; ResolveTurn always defers it (Fail here) so the two paths cannot both fire on one turn.
+        [Test]
+        public void GIVEN_a_physical_escape_WHEN_resolving_the_turn_THEN_it_defers_and_this_roll_fails()
+        {
+            var physical = new CaptiveAttemptFacts {Lever = CaptiveEscapeLever.PhysicalEscape, CaptorResistance = 0, PlayerSkillPercent = 100};
+            CaptiveActionOutcomePolicy.ResolveTurn(physical, healthPercent: 100, roll: 0).Should().Be(CaptiveAttemptOutcome.Fail);
+        }
+
+        // STAKE: a null fact must fall to the safe health path (bare defiance), never to a free pass.
+        [Test]
+        public void GIVEN_no_facts_WHEN_resolving_the_turn_THEN_it_takes_the_health_path()
+        {
+            CaptiveActionOutcomePolicy.ResolveTurn(null, healthPercent: 50, roll: 59).Should().Be(CaptiveAttemptOutcome.Lands);
+        }
     }
 }

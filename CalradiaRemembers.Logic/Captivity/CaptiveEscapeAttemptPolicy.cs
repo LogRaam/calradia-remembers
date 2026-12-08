@@ -36,6 +36,13 @@ namespace CalradiaRemembers.Logic.Captivity
       /// <summary>The attempt failed; the scene proceeds (and the caller may harden the captor as the cost of trying).</summary>
       Fail = 0,
 
+      /// <summary>
+      ///   The attempt LANDED as a real act of defiance/struggle and the scene ANSWERS it (the captor reacts, the men
+      ///   close in), but it never frees: the ratified behaviour of a bare physical attempt (CaptiveActionOutcomePolicy),
+      ///   folded in so the single per-turn roll can still say "your defiance was real" without a second die.
+      /// </summary>
+      Lands,
+
       /// <summary>The attempt landed enough to STALL or soften the captor: a lesser fate or better terms (a later tier).</summary>
       Mitigate,
 
