@@ -98,6 +98,12 @@ namespace CalradiaRemembers.Logic.Perception
          // for granted; the player would then read an anger the character does not feel. Gabriel: "oui".
          sb.AppendLine($"- {player}'s line may take for granted what it expects to see (an angry face, a knife under a cloak). That is a guess, "
                        + "never a fact: confirm it only if what is listed below says so; otherwise describe what is really there, or say it is hard to tell.");
+         // Gabriel 08/12/2026, on whiskeypatt setting his own scene: honour the player's COLOUR (the mood, not the facts).
+         // A thing of use, a person, or a way out stays only what is listed (the deny-in-fiction rules above hold); but
+         // incidental atmosphere the player brings and that contradicts nothing may be taken as true -- never a meta note.
+         sb.AppendLine($"- Incidental colour {player}'s own line brings, that contradicts nothing listed -- the chill of the hall, a smell, the "
+                       + "cast of the light, the hush or din of the place -- you may take as true and weave in. It never conjures a thing of use, "
+                       + "a person, or a way out; those are only what is listed.");
          sb.AppendLine("- Plain prose only: no quotation of speech, no tags, no lists, no advice on what to do.");
          sb.AppendLine($"- Never ask {player} what they do next, and never end on a question.");
          // Gabriel 07/12/2026: "une observation ne devrait pas permettre d'actions". Measured the same day (3 models, 3 deeds,
