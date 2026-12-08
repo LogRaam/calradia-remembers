@@ -125,6 +125,14 @@ namespace CalradiaRemembers.Tests.Perception
          prompt.Should().Contain("Never reveal or invent a find");
       }
 
+      // STAKE: whiskeypatt (Discord 07/12/2026), "+I glance at his angry expression+". The player's guess must not come back
+      // as a fact: a calm character read as angry is a falsehood told to the player.
+      [Test]
+      public void GIVEN_a_look_that_assumes_a_mood_WHEN_the_prompt_is_written_THEN_the_guess_is_never_taken_for_a_fact()
+      {
+         ObservationPrompt.System(With()).Should().Contain("That is a guess, never a fact");
+      }
+
       // STAKE: the observation is not a turn; the narrator must not end by asking what the player does, as a tale's narrator would.
       [Test]
       public void GIVEN_any_observation_WHEN_the_prompt_is_written_THEN_it_never_ends_on_a_question()

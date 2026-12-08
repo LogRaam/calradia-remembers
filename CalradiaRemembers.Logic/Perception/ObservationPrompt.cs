@@ -94,6 +94,10 @@ namespace CalradiaRemembers.Logic.Perception
          sb.AppendLine("- Things: only those listed below are there to be found. Anything else of use asked for is not there, or not seen.");
          sb.AppendLine("- People: read them only as deeply as allowed below. Where it says a feeling cannot be told, say it is hard to tell.");
          sb.AppendLine("- Never contradict what was said or done in the conversation. Vague is allowed; false never is.");
+         // whiskeypatt (Discord 07/12/2026): "+I glance at his angry expression+". A model tends to echo what a question takes
+         // for granted; the player would then read an anger the character does not feel. Gabriel: "oui".
+         sb.AppendLine($"- {player}'s line may take for granted what it expects to see (an angry face, a knife under a cloak). That is a guess, "
+                       + "never a fact: confirm it only if what is listed below says so; otherwise describe what is really there, or say it is hard to tell.");
          sb.AppendLine("- Plain prose only: no quotation of speech, no tags, no lists, no advice on what to do.");
          sb.AppendLine($"- Never ask {player} what they do next, and never end on a question.");
          // Gabriel 07/12/2026: "une observation ne devrait pas permettre d'actions". Measured the same day (3 models, 3 deeds,

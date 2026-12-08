@@ -23626,6 +23626,8 @@ namespace CalradiaRemembers.Diagnostics
             WaitForTheAnswer();
             t.Expect("acceptSendsOnlyTheObservation", narrator.LastUser?.Contains("I watch his hands") == true && narrator.LastUser?.Contains("Hello there") == false, true);
             t.Expect("acceptEmptiesTheBox", chat.InputText ?? "", "");
+            // whiskeypatt (07/12/2026): a look that assumes a mood gets it checked, never echoed.
+            t.Expect("aGuessIsNeverTakenForAFact", narrator.LastSystem?.Contains("That is a guess, never a fact") == true, true);
 
             // Gabriel 07/12/2026 (3.0.1): in a tale's scene too, reading only what the scene shows anyone.
             chat.UseTaleSceneForDiagnostics(new ExplorationSession {Seen = () => new List<string> {"Fresh boot prints lead into the wood."}});
