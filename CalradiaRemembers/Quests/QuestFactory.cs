@@ -825,7 +825,9 @@ namespace CalradiaRemembers.Quests
 
                if (category == null) return false;
                quest.RequiredItemCategory = category;
-               quest.RequiredItemCount = ProvideGoodsPolicy.ClampCount(proposal.RequiredCount);
+               // Per-category cap: inert goods (grain, food, a market good) may run to a thousand, animals stay a modest herd
+               // (whiskeypatt, 09/12/2026: a thousand sacks of grain was cut to 200 by the single old cap).
+               quest.RequiredItemCount = ProvideGoodsPolicy.ClampCount(proposal.RequiredCount, category);
 
                return true;
 

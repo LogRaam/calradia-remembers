@@ -29,8 +29,15 @@ namespace CalradiaRemembers.Logic
         /// <summary>TUNE: the smallest supply count a task may demand.</summary>
         public const int MinCount = 1;
 
-        /// <summary>TUNE: the largest supply count a task may demand (a lord does not ask for a herd of a thousand).</summary>
+        /// <summary>TUNE: the largest count for ANIMALS (horses, livestock) and for a tale's one named item: a lord does not ask for a herd of hundreds. Also the default cap.</summary>
         public const int MaxCount = 200;
+
+        /// <summary>
+        ///   TUNE: the largest count for INERT goods (grain, food, a town's market good). whiskeypatt (Discord, 09/12/2026):
+        ///   asked for a thousand sacks of grain, the task card said 200, because this cap cut it. A thousand sacks of grain
+        ///   is plausible where a herd of a thousand beasts is not, so inert goods get a higher ceiling than animals.
+        /// </summary>
+        public const int MaxCountGoods = 1000;
 
         /// <summary>
         ///   Normalizes a raw category word (as the LLM wrote it, plus common synonyms) to one of the three
@@ -78,7 +85,22 @@ namespace CalradiaRemembers.Logic
             }
         }
 
-        /// <summary>Clamps a demanded count into the sane band.</summary>
+        /// <summary>
+        ///   The ceiling for a category key: the animal cap for horses and livestock and a named item, the higher goods cap
+        ///   for grain, food and a town's market good.
+        /// </summary>
+        public static int MaxCountFor(string key)
+            => key == Horses || key == Livestock || ItemIdOf(key) != null ? MaxCount : MaxCountGoods;
+
+        /// <summary>Clamps a demanded count into the sane band for its category (animals lower, inert goods higher).</summary>
+        public static int ClampCount(int count, string key)
+        {
+            int max = MaxCountFor(key);
+
+            return count < MinCount ? MinCount : count > max ? max : count;
+        }
+
+        /// <summary>Clamps a demanded count with the default (animal) cap, for a caller with no category to hand.</summary>
         public static int ClampCount(int count)
             => count < MinCount ? MinCount : count > MaxCount ? MaxCount : count;
 

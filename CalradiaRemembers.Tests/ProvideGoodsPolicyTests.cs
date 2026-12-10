@@ -66,6 +66,30 @@ namespace CalradiaRemembers.Tests
             ProvideGoodsPolicy.ClampCount(20).Should().Be(20);
         }
 
+        // whiskeypatt (Discord, 09/12/2026): asked a thousand sacks of grain, the task card said 200, because ONE cap of 200
+        // cut every category. Inert goods (grain, food, a town's market good) now run to a thousand, where ANIMALS stay a
+        // modest herd. If the goods cap silently drops back to the animal cap, the mismatch the player reported returns.
+        [TestCase("grain", 1000)]
+        [TestCase("food", 1000)]
+        [TestCase("market:iron", 1000)]
+        [TestCase("horses", 200)]
+        [TestCase("livestock", 200)]
+        [TestCase("item:sumpter_horse", 200)]
+        public void GIVEN_a_category_WHEN_asking_the_ceiling_THEN_inert_goods_run_higher_than_animals(string key, int expectedMax)
+        {
+            ProvideGoodsPolicy.MaxCountFor(key).Should().Be(expectedMax);
+            ProvideGoodsPolicy.ClampCount(99999, key).Should().Be(expectedMax);
+        }
+
+        // A thousand sacks of grain must now pass through unclamped (the exact number whiskeypatt asked), while a thousand
+        // horses is still cut to the herd cap.
+        [Test]
+        public void GIVEN_a_thousand_WHEN_clamping_by_category_THEN_grain_passes_but_a_herd_is_cut()
+        {
+            ProvideGoodsPolicy.ClampCount(1000, ProvideGoodsPolicy.Grain).Should().Be(1000);
+            ProvideGoodsPolicy.ClampCount(1000, ProvideGoodsPolicy.Horses).Should().Be(ProvideGoodsPolicy.MaxCount);
+        }
+
         // Completion is a strict count comparison against real handed-over goods, the "verified by a real
         // hand-over, never the model's word" guarantee this whole quest type exists to deliver.
         [Test]
