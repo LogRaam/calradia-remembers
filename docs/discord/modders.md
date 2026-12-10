@@ -54,6 +54,7 @@ Call them on the **game thread** (a campaign event, a tick, a menu), never from 
 ## The other doors
 - `CrPrompt.RegisterVariable`: a `{{variable}}` filled at every reply, for knowledge that changes all the time.
 - `CrLetters.Deliver`: a letter from a lord, in CR's letter window, carried by courier. The player can answer, and the lord replies.
+- `CrLetters.SendBetween` (3.0.1): a letter from one lord to another, carried by a courier on the map that can be chased and caught (`Intercept`, the `Delivered` and `Intercepted` events).
 - `CrTales`: follow a written tale's stages and endings. `CrMatches`: hand the player a marriage to broker. `CrPatrols`, `CrAims`, `CrRomance`, `CrPairRegard`, `CrFolklore`, `CrAppearance`, `CrConception`...: each has its section in `EXTENSION_API.md`.
 - `CrNpcMemory.GetRegard` and the `RegardChanged` event: read and follow a character's regard for the player.
 

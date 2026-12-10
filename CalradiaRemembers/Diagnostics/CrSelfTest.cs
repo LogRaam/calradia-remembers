@@ -300,6 +300,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("player_report", Severity.Light, "Gabriel (14/11/2026): a report-a-problem button whose report carries the whole context, saved to a file and written into the log. Records one exchange through the real recorder (a prompt holding a fake key), gathers and composes a report through the real service, writes it, and asserts the file holds the player text, the prompt and the reply with the key masked, and that the log holds the report. Deletes the file (the log keeps a [SELFTEST] report)", TestPlayerReport),
          new SelfTest("setup_wizard", Severity.Light, "AdaletNamluda55 (Discord, 29/11/2026) typed the mod's name as the PROSE model and read OpenRouter's 401 as a bad key; Gabriel: a guide from MCM that fills the fields. Checks both MCM buttons open a guide, then drives the REAL Connection guide (a local server, its context, the compact prompt, a typed model, every role the same as PROSE) and the Chat guide (Standard) and writes them into the LIVE settings with the save to disk replaced: the provider drop-down moved, the model, context and compact prompt set, the NSFW model blank, the composition Standard, no key touched, one save. Then the theme guides (Gabriel 29/11/2026: 'les autres setups qui manquent'): every guided setting exists, and the Diagnostics guide flips Story Log through the real read and write by name. Puts every field back; never writes the settings file", TestSetupWizard),
          new SelfTest("vanilla_intro_toggle", Severity.Light, "whiskeypatt (Discord, 08/12/2026): \"despite switching the vanilla text off from the setup they still talk\"; Gabriel: \"On a des tests automatises sur ce toggle?\" (there were none). Puts two test lines in the vanilla recorder and seeds a fresh chat through the REAL path (LlmDialogFlow.SeedCapturedVanillaLinesIntoChat), switch on then off: on, the lines are shown and reach the model as one block of history; off, neither the window nor the model gets them; both ways the recorder is emptied. Then walks the REAL Conversations setup guide to the opposite value and writes it (save to disk replaced): the setting moved and the guide reads it back. Puts the switch and the recorder's lines back; never writes the settings file", TestVanillaIntroToggle),
+         new SelfTest("letters_between", Severity.Light, "tashmetu (Discord, 08/12/2026): lords writing to each other through CR's couriers, letters that can be caught on the road; Gabriel: \"go\". Through the REAL CrLetters with three free lords: a letter to the player or to oneself is refused; a letter sent with SendBetween is on the road, its courier (when one can ride) is a courier in the sender's colours, the sender remembers writing it and the recipient not yet; handed over, it reads delivered, the Delivered event names both, the recipient remembers it and the courier leaves the map. A second letter caught with Intercept reads intercepted, the event names the reader, the reader remembers reading it, the recipient never gets it, and it is never delivered after. A third whose courier is beaten on the map reads intercepted with no one named (a band). A letter sent in days has no rider. Every letter, courier and test memory is removed", TestLettersBetween),
          new SelfTest("closed_chat_turn_stops", Severity.Light, "lllyx (Discord, 28/11/2026, second freeze): he closed a chat during a bystander exchange and opened a letter; 17 seconds later the closed chat woke at the end of its recap fold, built a new prompt, added a line with a fresh portrait and scrolled the letter window, and the game froze at that second. On a lord's chat view-model that is not the window on screen and whose replies were cancelled as a close does, runs the REAL bystander exchange on one spoken reaction: it ends and adds no line (no placeholder, no portrait). Needs a configured provider (no model call is made); opens no window", TestClosedChatTurnStops),
          new SelfTest("conversation_log", Severity.Light, "Gabriel (28/11/2026): \"une option MCM qui permet de créer un log d'une conversation ... et qui explique le Why each turn went as it did\". With the switch forced on, opens a chat view-model as the window does, begins a turn as the send does, records a player line, a character line and the game's refusal note through the real transcript funnel, hands one exchange to the real model recorder (a prompt holding a fake key) and one deed, then writes the log at once: the file holds the scene, the why section with the call under turn 1 and the deed, never the prompt or the key, and the recorder stops listening. Restores the switch and deletes the file", TestConversationLog),
          new SelfTest("diplomacy_door", Severity.Light, "VonLemberg's Bellum Civile bridge RFC (14/11/2026, P0-B): every war, peace and change of realm CR makes asks the registered authorities first. With a [SELFTEST] authority over two realms at war: Rejected and Pending leave the change unmade and give an honest line, Applied is not applied again, PassThrough applies it; the request carries both realms and this save. The change itself is a stand-in (nothing in the world moves). Unregisters the authority", TestDiplomacyDoor),
@@ -8201,6 +8202,103 @@ namespace CalradiaRemembers.Diagnostics
             UI.SetupWizard.SaveForDiagnostics = null;
             behavior.DialogueRecorder.Clear();
             foreach (Dialogue.VanillaDialogueRecorder.CapturedLine line in heldLines) behavior.DialogueRecorder.AddForDiagnostics(line);
+         }
+
+         return t.Line();
+      }
+
+      private static string TestLettersBetween(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("letters_between");
+         Letters.BetweenLetterBehavior between = Letters.BetweenLetterBehavior.Instance;
+         if (t.Abort(between == null || behavior.Store == null, "BetweenLetterBehavior not active")) return t.Line();
+         List<Hero> lords = Hero.AllAliveHeroes.Where(h => h != Hero.MainHero && h.IsLord && h.Clan != null && h.Clan != Clan.PlayerClan
+                                                          && Mapping.HeroPresence.IsInTheWorld(h) && !h.IsPrisoner && !h.IsChild
+                                                          && Mapping.ActionGate.Allows(h, Logic.ActionKind.Letter) && Letters.CourierService.CanReceiveLetter(h))
+                                           .Take(3).ToList();
+         if (t.Skip(lords.Count < 3, "fewer than three free lords in the world")) return t.Line();
+
+         Hero sender = lords[0], recipient = lords[1], reader = lords[2];
+         var store = behavior.Store;
+         HashSet<string> hadProfile = new(lords.Where(h => store.Get(h.StringId) != null).Select(h => h.StringId));
+         var ids = new List<string>();
+         var delivered = new List<(string id, Hero from, Hero to)>();
+         var caught = new List<(string id, Hero by)>();
+         Action<string, Hero, Hero> onDelivered = (i, s, r) => delivered.Add((i, s, r));
+         Action<string, Hero> onCaught = (i, h) => caught.Add((i, h));
+         bool Remembers(Hero h, string opening, string words) => store.Get(h.StringId)?.Events?.Any(e => e.summary != null && e.summary.StartsWith(opening) && e.summary.Contains(words)) == true;
+         string Send(string body) { string id = CrLetters.SendBetween(sender, recipient, body, "selftest"); if (id != null) ids.Add(id); return id; }
+
+         CrLetters.Delivered += onDelivered;
+         CrLetters.Intercepted += onCaught;
+         try
+         {
+            // STAKE: a letter to the player has its own door; sent here it would ride to no one.
+            t.Expect("aLetterToThePlayerIsRefused", CrLetters.SendBetween(sender, Hero.MainHero, "[SELFTEST] x", "selftest") == null, true);
+            t.Expect("aLetterToOneselfIsRefused", CrLetters.SendBetween(sender, sender, "[SELFTEST] x", "selftest") == null, true);
+
+            // THE REQUEST: one lord writes to another, and the letter rides.
+            string first = Send("[SELFTEST] Come to the council before the frost.");
+            if (t.Abort(first == null, "the letter was refused")) return t.Line();
+            t.Expect("theLetterIsOnTheRoad", CrLetters.GetStatus(first), "on_the_road");
+            MobileParty courier = CrLetters.GetCourierParty(first);
+            t.Note(courier == null ? "no rider could ride (no land route or no place): it arrives by date" : $"courier {courier.StringId}");
+            if (courier != null)
+            {
+               // STAKE: in the player's colours the player could not attack it, and its loss would be read against the wrong clan.
+               t.Expect("theCourierRidesInTheSendersColours", courier.ActualClan == sender.Clan, true);
+               t.Expect("itRidesAsACourier", Letters.CourierService.IsCourier(courier.StringId), true);
+            }
+
+            t.Expect("theSenderRemembersWritingIt", Remembers(sender, "Wrote a letter to", "before the frost"), true);
+            t.Expect("theRecipientHasNotHadItYet", Remembers(recipient, "Received a letter", "before the frost"), false);
+            between.DeliverNowForDiagnostics(first);
+            t.Expect("itIsDelivered", CrLetters.GetStatus(first), "delivered");
+            t.Expect("theDeliveredEventNamesBoth", delivered.Any(d => d.id == first && d.from == sender && d.to == recipient), true);
+            t.Expect("theRecipientRemembersIt", Remembers(recipient, "Received a letter", "before the frost"), true);
+            t.Expect("theCourierLeavesTheMap", courier == null || !courier.IsActive, true);
+
+            // THE REQUEST: a letter caught on the road never arrives, and whoever took it has read it.
+            string second = Send("[SELFTEST] The east gate is weak.");
+            t.Expect("itIsCaught", CrLetters.Intercept(second, reader), true);
+            t.Expect("itReadsIntercepted", CrLetters.GetStatus(second), "intercepted");
+            t.Expect("theEventNamesTheReader", caught.Any(c => c.id == second && c.by == reader), true);
+            t.Expect("theReaderRemembersReadingIt", Remembers(reader, "Took on the road", "east gate"), true);
+            between.DeliverNowForDiagnostics(second);
+            t.Expect("aCaughtLetterNeverArrives", CrLetters.GetStatus(second) == "intercepted" && !Remembers(recipient, "Received a letter", "east gate"), true);
+            t.Expect("itCannotBeCaughtTwice", CrLetters.Intercept(second, reader), false);
+
+            // A courier beaten on the map, as a band's catch destroys it: the letter is lost to a band, no one named.
+            string third = Send("[SELFTEST] Third.");
+            MobileParty thirdCourier = CrLetters.GetCourierParty(third);
+            if (thirdCourier != null)
+            {
+               Travel.TravelingParty.Destroy(thirdCourier);
+               t.Expect("aBeatenCourierLosesItsLetter", CrLetters.GetStatus(third), "intercepted");
+               t.Expect("aBandIsNamedAsNoOne", caught.Any(c => c.id == third && c.by == null), true);
+            }
+            else t.Note("no rider for the third letter: the capture on the map was not driven");
+
+            // tashmetu's lighter version: a delay of the mod's own, no rider of CR's.
+            string fourth = CrLetters.SendBetweenInDays(sender, recipient, "[SELFTEST] Fourth.", "selftest", 3);
+            if (fourth != null) ids.Add(fourth);
+            t.Expect("aLetterInDaysHasNoRider", fourth != null && CrLetters.GetCourierParty(fourth) == null, true);
+            t.Expect("aLetterInDaysIsOnTheRoad", CrLetters.GetStatus(fourth), "on_the_road");
+         }
+         finally
+         {
+            CrLetters.Delivered -= onDelivered;
+            CrLetters.Intercepted -= onCaught;
+            foreach (string id in ids) between.ForgetForDiagnostics(id);
+            foreach (Hero h in lords)
+            {
+               NpcProfile p = store.Get(h.StringId);
+               if (p == null) continue;
+               if (!hadProfile.Contains(h.StringId)) store.Remove(h.StringId);
+               else if (p.Events.RemoveAll(e => e.summary != null && e.summary.Contains("[SELFTEST]")) > 0) store.Set(p);
+            }
+
+            t.Expect("everyLetterIsGone", ids.All(id => CrLetters.GetStatus(id) == "unknown"), true);
          }
 
          return t.Line();

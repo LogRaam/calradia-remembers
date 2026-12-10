@@ -67,5 +67,20 @@ namespace CalradiaRemembers.Tests
       {
          ModLetterStatusPolicy.Of(new ModLetterFacts {IsDelivered = true, InBox = true}).Should().Be(ModLetterStatusPolicy.InTheBox);
       }
+
+      // STAKE (tashmetu, 08/12/2026): a letter between two lords caught on the road never arrives; the mod that sent it must
+      // read "intercepted", not "on_the_road" forever, or it waits on an answer that cannot come.
+      [Test]
+      public void GIVEN_a_letter_between_two_characters_taken_on_the_road_WHEN_asked_THEN_it_is_intercepted()
+      {
+         ModLetterStatusPolicy.Of(new ModLetterFacts {IsIntercepted = true}).Should().Be(ModLetterStatusPolicy.Intercepted);
+      }
+
+      // STAKE: a recipient who died on the way is a different story from a letter caught; the mod is told which.
+      [Test]
+      public void GIVEN_a_letter_whose_recipient_died_on_the_way_WHEN_asked_THEN_it_is_undeliverable()
+      {
+         ModLetterStatusPolicy.Of(new ModLetterFacts {IsUndeliverable = true}).Should().Be(ModLetterStatusPolicy.Undeliverable);
+      }
 }
 }

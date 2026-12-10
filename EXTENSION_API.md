@@ -321,6 +321,43 @@ been read but not dealt with yet. Since 2.8.0 a letter that reached the player b
 courier was lost and CR sends it again. All of these name no Calradia Remembers type, so a mod that keeps CR optional
 can use them (see the regard sources below). Letters delivered before 2.7.19 have no id.
 
+### A letter between two characters, through CR's couriers (`CrLetters.SendBetween`, since 3.0.1)
+
+```csharp
+string id = CrLetters.SendBetween(lordA, lordB, "Cousin, the Battanians gather at Marunath...", "MyMod");
+
+MobileParty courier = CrLetters.GetCourierParty(id);   // the rider on the map, to chase; null when none rides
+bool caught = CrLetters.Intercept(id, byHero);         // the letter never arrives; byHero has read it
+
+CrLetters.Delivered   += (letterId, sender, recipient) => { if (letterId == id) { /* it arrived */ } };
+CrLetters.Intercepted += (letterId, byHero)            => { if (letterId == id) { /* taken; byHero null for a band */ } };
+
+string status = CrLetters.GetStatus(id);  // "on_the_road", "delivered", "intercepted", "undeliverable", "unknown"
+```
+
+Neither of the two may be the player (a letter to the player is `Deliver`). The body is yours, up to 4000 characters.
+A courier in the SENDER's colours rides from where the sender is to wherever the recipient goes, at the speed of CR's
+couriers, and bandits may catch it as they catch CR's (unless the player turned Invulnerable Couriers on). The sender
+remembers writing it from the moment it leaves; on arrival the recipient remembers receiving it (with the start of the
+body, so they can speak of it). Null when refused: the player as one of the two, the same character twice, no body or
+one too long, a sender who cannot write now or a recipient who cannot receive (dead, captive, out of the world).
+
+- **Caught on the road.** `Intercept(id, byHero)`, or the courier beaten on the map by the player, a lord's party or a
+  band: the status becomes `intercepted`, the letter never arrives and is never sent again, neither the sender nor the
+  recipient remembers it delivered, and whoever took it remembers having read it (the player has no memory). CR's own
+  courier secrets do not react to your letters: what follows is yours, through `Intercepted`. `Intercept` is not stopped
+  by Invulnerable Couriers, which only keeps bandits off.
+- **The courier party** is a real party, and the player can attack it; attacking a party of a realm at peace has the
+  game's usual consequences. It is replaced by a new party around every save (CR's couriers are never in the save, they
+  ride on again from where they stood), so ask `GetCourierParty` again rather than keeping the party.
+- **No rider.** With no land route, or a sender with no clan or no place, the letter arrives on the courier's day with
+  no rider. `SendBetweenInDays(sender, recipient, body, "MyMod", days)` asks for that on purpose (0 to 60 days), for a
+  mod that puts its own rider on the map and calls `Intercept` when it is caught.
+- **`undeliverable`**: the recipient died or left the world before it arrived.
+- A finished letter is kept 120 days, then forgotten: `GetStatus` then answers `unknown`.
+
+Not yet: a letter the player catches shown in CR's letter window (planned).
+
 ### Lords with aims of their own (`CrAims`, since 2.7.19)
 
 ```csharp

@@ -23,7 +23,7 @@ formatter handed straight to a display call (or through a local), with its own t
 (`Refused`, `RefusedUnknownVerb`, `new ActionOutcome`) with no `.Showing(...)` after it: the outcome's Message stays English for the model's
 transcript note and the story archive, and the chat shows the copy `Showing` sets.
 
-**15 raw texts** in 8 places; **1786 texts tagged** so far.
+**15 raw texts** in 8 places; **1787 texts tagged** so far.
 
 ## (prefabs) (1)
 

@@ -401,6 +401,8 @@ namespace CalradiaRemembers
          // Courier secrets (raphareish, 24/09/2026; Gabriel): an intercepted letter travels with its captors to whoever
          // beats them, and up to the lord who answers for that troop.
          campaignStarter.AddBehavior(new Letters.CourierSecretBehavior());
+         // Letters between two characters through CR's couriers (CrLetters.SendBetween, tashmetu 08/12/2026).
+         campaignStarter.AddBehavior(new Letters.BetweenLetterBehavior());
          // The mod's transient parties (sergeants, bounty hunters): one save despawn, one loss report (26/09/2026, the
          // event-listeners map's proposal). Before its owners.
          campaignStarter.AddBehavior(new Travel.TransientPartyRegistry());
@@ -563,6 +565,8 @@ namespace CalradiaRemembers
          // What the player does with another mod's letter reaches the public door (Letters cannot name it).
          Letters.ModLetterNotices.Replied = CrLetters.OnReplied;
          Letters.ModLetterNotices.SetAside = CrLetters.OnSetAside;
+         Letters.ModLetterNotices.BetweenDelivered = CrLetters.OnBetweenDelivered;
+         Letters.ModLetterNotices.BetweenIntercepted = CrLetters.OnBetweenIntercepted;
          // A lord given the floor for another mod's aim is announced through the public door (static, once per process).
          Aims.AimsBehavior.Raised += CrAims.OnRaised;
          // A peace made in a conversation reaches the public door (Verbs cannot name it).

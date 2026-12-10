@@ -8,6 +8,7 @@
 using System;
 using CalradiaRemembers.Foundation;
 using NpcMemoryService.Core.Models;
+using TaleWorlds.CampaignSystem;
 
 #endregion
 
@@ -21,6 +22,12 @@ namespace CalradiaRemembers.Letters
 
       /// <summary>The player read it and set it aside without replying. Set by the submodule at load.</summary>
       internal static Action<PendingLetter> SetAside;
+
+      /// <summary>A letter between two characters reached its recipient (id, sender, recipient). Set by the submodule at load.</summary>
+      internal static Action<string, Hero, Hero> BetweenDelivered;
+
+      /// <summary>A letter between two characters was taken on the road (id, who took it or null). Set by the submodule at load.</summary>
+      internal static Action<string, Hero> BetweenIntercepted;
 
       /// <summary>Tells the door the player answered another mod's letter; nothing for CR's own letters.</summary>
       internal static void OnReplied(PendingLetter letter)

@@ -24,6 +24,12 @@ namespace CalradiaRemembers.Logic.Letters
 
         /// <summary>It reached the player and waits, unopened, in the letter box (since 2.8.0).</summary>
         public bool InBox { get; init; }
+
+        /// <summary>A letter between two characters (CrLetters.SendBetween, since 3.0.1) was taken on the road and never arrives.</summary>
+        public bool IsIntercepted { get; init; }
+
+        /// <summary>A letter between two characters could not be delivered: its recipient died or left the world on the way.</summary>
+        public bool IsUndeliverable { get; init; }
     }
 
     /// <summary>The status words CrLetters.GetStatus answers with.</summary>
@@ -53,10 +59,21 @@ namespace CalradiaRemembers.Logic.Letters
         /// <summary>The player sealed a reply (CrLetters.GetReply gives its text).</summary>
         public const string Answered = "answered";
 
+        /// <summary>
+        ///   A letter between two characters was taken on the road (CrLetters.Intercept, or its courier beaten on the map); it
+        ///   never arrives and is never sent again (tashmetu, 08/12/2026: the interception is the point). Since 3.0.1.
+        /// </summary>
+        public const string Intercepted = "intercepted";
+
+        /// <summary>A letter between two characters whose recipient died or left the world before it arrived. Since 3.0.1.</summary>
+        public const string Undeliverable = "undeliverable";
+
         /// <summary>The furthest this letter has come: an answer outranks setting it aside, which outranks having it.</summary>
         public static string Of(ModLetterFacts f)
         {
             if (f == null) return Unknown;
+            if (f.IsIntercepted) return Intercepted;
+            if (f.IsUndeliverable) return Undeliverable;
             if (f.HasReply) return Answered;
             if (f.SetAside) return SetAsideStatus;
             if (f.IsDelivered && f.InBox) return InTheBox;

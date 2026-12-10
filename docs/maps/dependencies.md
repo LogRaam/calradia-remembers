@@ -353,7 +353,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 #### `CalradiaRemembers.Behaviors` and `CalradiaRemembers.Letters`
 
 - `CalradiaRemembers.Behaviors` uses `CalradiaRemembers.Letters` in 1 file(s): `Behaviors/NpcMemoryCampaignBehavior.cs`
-- `CalradiaRemembers.Letters` uses `CalradiaRemembers.Behaviors` in 12 files: `Letters/CourierSecretBehavior.cs`, `Letters/CourierService.cs`, `Letters/LetterBox.cs`, and 9 more
+- `CalradiaRemembers.Letters` uses `CalradiaRemembers.Behaviors` in 13 files: `Letters/BetweenLetterBehavior.cs`, `Letters/CourierSecretBehavior.cs`, `Letters/CourierService.cs`, and 10 more
 
 #### `CalradiaRemembers.Behaviors` and `CalradiaRemembers.Missions`
 

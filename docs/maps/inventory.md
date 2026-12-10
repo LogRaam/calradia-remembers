@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 738 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1978 types in 64 namespaces, 14 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 740 types in 67 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1982 types in 64 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 313 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -595,10 +595,12 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `JealousyCultureLoader` | public static class | Loads and caches jealousy_cultures.json from the mod's ModuleData folder, keyed by culture display name ("Khuzait", "Battania", …) to match Mapping.CulturalTraditionsLoader and stay interoperable with conversion mods. |
 | `JealousyCultureProfile` | public class | The on-disk shape of a culture's stance on romantic exclusivity, deserialized from jealousy_cultures.json. |
 
-### CalradiaRemembers.Letters (40)
+### CalradiaRemembers.Letters (42)
 
 | Type | Kind | What it is |
 |---|---|---|
+| `BetweenLetter` | public class | One letter between two characters, as the save keeps it. |
+| `BetweenLetterBehavior` | public class | Sends, carries, delivers and lets be caught the letters between two characters (CrLetters.SendBetween). |
 | `BoxedLetter` | public class | One letter waiting in the box, with its sender's profile (the same instances the store holds). |
 | `CaptiveEncounterService` | public static class | Sprint 17 — Captive Encounter System. |
 | `CarriedSecret` | public class | An intercepted letter, and where it is now. |
@@ -2732,11 +2734,15 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `LegendPolicy` | public static class | Which battles pass into legend, who has heard of them, and how each tells it. |
 | `LegendTellerFacts` | public class | What ties one character to a legend. |
 
-### CalradiaRemembers.Logic.Letters (52)
+### CalradiaRemembers.Logic.Letters (56)
 
 | Type | Kind | What it is |
 |---|---|---|
 | `AwaitingReplyPolicy` | public static class | How long a sweetheart or a spouse waits for an answer to a love letter before writing that the silence weighs on them. tashmetu relayed a player's report (03/12/2026): his wife's letters filled with unanswered letters an... |
+| `BetweenLetterNames` | public class | The two names a letter between two characters joins, as a memory names them. |
+| `BetweenLetterPolicy` | public static class | The rules of a letter between two characters, neither of them the player (CrLetters.SendBetween). |
+| `BetweenLetterRequest` | public class | A request to send a letter between two characters, as CrLetters.SendBetween reads it. |
+| `BetweenLetterTiming` | public class | When a letter between two characters is due. |
 | `CourierDispatchPolicy` | public static class | Pure gate for the reply-courier dispatch: whether a sender already has a courier on the road. |
 | `CourierHirePlace` | public enum | The kind of place the player stands in. |
 | `CourierHirePlacePolicy` | public static class | Where the courier is offered from the settlement's own menu. |

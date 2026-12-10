@@ -262,13 +262,19 @@ _One world event a character knows of._
 
 _Another mod's letters, delivered through CR's courier and letter window._
 
-- `const int MaxBodyLength = 4000`
+- `const int MaxBodyLength = Logic.Letters.BetweenLetterPolicy.MaxBodyLength`
+- `static MobileParty GetCourierParty(string letterId)`
 - `static bool Deliver(Hero sender, string body, string sourceMod)`
+- `static bool Intercept(string letterId, Hero byHero)`
+- `static event Action<string, Hero, Hero> Delivered`
 - `static event Action<string, Hero, string> Replied`
+- `static event Action<string, Hero> Intercepted`
 - `static event Action<string, Hero> SetAside`
 - `static string DeliverWithId(Hero sender, string body, string sourceMod)`
 - `static string GetReply(string letterId)`
 - `static string GetStatus(string letterId)`
+- `static string SendBetween(Hero sender, Hero recipient, string body, string sourceMod)`
+- `static string SendBetweenInDays(Hero sender, Hero recipient, string body, string sourceMod, int days)`
 
 ### CrLlm
 

@@ -67,7 +67,7 @@ namespace CalradiaRemembers.Letters
       private static readonly Dictionary<string, HashSet<string>> RolledBandits = new();
 
       // Grace days past DeliveryDay before we force-deliver a stuck courier (anti-soft-lock).
-      private const int ForceDeliveryGraceDays = 4;
+      private const int ForceDeliveryGraceDays = BetweenLetterPolicy.GraceDays; // the same grace the letters between two characters get
 
       // ── Courier robustness batch (ROADMAP 2026-07-20, from the Realistic Courier decompile) ──
       // The DECISIONS live in tested Logic policies (CourierStuckPolicy, ReplyCourierGatePolicy,
@@ -146,6 +146,8 @@ namespace CalradiaRemembers.Letters
 
          TopUpRations(courier); // a long errand (the M5 landfall wait) can outlast the spawn rations
          ScanForWaylayers(courier); // some bandit bands nearby may decide to give chase this hour
+         // A letter between two characters (CrLetters.SendBetween, tashmetu 08/12/2026) rides the same couriers.
+         if (courier is not {IsActive: true} || BetweenLetterBehavior.Instance?.OnCourierHour(courier) == true) return;
          if (CheckPlayerLetterCourierArrival(courier, store)) return;
 
          CheckReplyCourierArrival(courier, store);
@@ -628,8 +630,86 @@ namespace CalradiaRemembers.Letters
             RebuildCourierForNpcToPlayer(profile);
          }
 
+         // The letters between two characters keep their own store: their live couriers join the set again here, so the
+         // clear above never leaves one slow and unrolled for (whatever order the behaviors launch in).
+         BetweenLetterBehavior.Instance?.ReadoptCouriers();
          ModLog.Info($"[COURIER] rebuilt active set: {ActiveCourierIds.Count} courier(s) in flight.");
       }
+
+      // ── Letters between two characters (CrLetters.SendBetween, tashmetu 08/12/2026) ──
+      // BetweenLetterBehavior owns those letters; these are the courier's own steps it borrows, so the riders are the
+      // same: speed, bandit rolls, rations, the Invulnerable Couriers switch, steering to a roaming recipient.
+
+      /// <summary>
+      ///   A courier from <paramref name="sender" /> to <paramref name="recipient" />, in the SENDER's colours (so the player
+      ///   may attack it, and its loss is read against the sender's clan), from <paramref name="at" /> or where the sender is.
+      ///   Null when no courier can ride: a sender with no clan or no place, or no land route; the letter then arrives on its day.
+      /// </summary>
+      internal static MobileParty SpawnBetweenCourier(Hero sender, Hero recipient, Vec2? at = null)
+      {
+         try
+         {
+            if (sender?.Clan == null || recipient == null) return null;
+            // Never the player's position, GetSenderPosition's last resort: a lord with no place sends no rider.
+            if (at == null && sender.PartyBelongedTo == null && sender.CurrentSettlement == null && sender.StayingInSettlement == null) return null;
+
+            Vec2 spawnPos = at ?? GetSenderPosition(sender);
+            if (!LandPathExists(spawnPos, CourierDestinationPoint(recipient, spawnPos)))
+            {
+               ModLog.Info($"[COURIER-BETWEEN] no land route from {sender.Name} to {recipient.Name}: no rider, the letter arrives on its day.");
+
+               return null;
+            }
+
+            Settlement home = sender.HomeSettlement ?? sender.CurrentSettlement ?? sender.StayingInSettlement;
+            var name = CrText.Of("{=CR_COURIER_CourierOf}Courier of {NAME}", ("NAME", sender.Name));
+            MobileParty courier = TravelingParty.Spawn(spawnPos, home, name, CourierBaseSpeed, sender.Culture, true, TravelingParty.EscortSize, sender.Clan, sender);
+            if (courier == null) return null;
+
+            DirectCourierToRecipient(courier, recipient);
+            courier.IgnoreByOtherPartiesTill(CampaignTime.DaysFromNow(3f)); // ignored until a band is rolled to chase it
+            ActiveCourierIds.Add(courier.StringId);
+            ModLog.Info($"[COURIER-BETWEEN] spawned '{courier.StringId}': {sender.Name} -> {recipient.Name}.");
+
+            return courier;
+         }
+         catch (Exception ex)
+         {
+            ModLog.Error($"[COURIER-BETWEEN] spawn failed: {ex.GetType().Name}: {ex.Message}");
+
+            return null;
+         }
+      }
+
+      /// <summary>Sends a between-letter courier on toward its recipient, wherever they are now.</summary>
+      internal static void SteerBetweenCourier(MobileParty courier, Hero recipient)
+      {
+         try { if (courier is {IsActive: true} && recipient != null) DirectCourierToRecipient(courier, recipient); }
+         catch (Exception ex) { ModLog.Error($"[COURIER-BETWEEN] steering failed: {ex.GetType().Name}: {ex.Message}"); }
+      }
+
+      /// <summary>The between-letter courier has reached its recipient (as a player-letter courier does).</summary>
+      internal static bool BetweenCourierArrived(MobileParty courier, Hero recipient) => courier != null && recipient != null && HasArrived(courier, recipient);
+
+      /// <summary>Takes a between-letter courier off the map on purpose (delivered, or its letter ended): never reported as a loss.</summary>
+      internal static void RetireBetweenCourier(MobileParty courier) => Disband(courier);
+
+      /// <summary>A live between-letter courier joins the courier set again (after RebuildActiveCourierSet cleared it).</summary>
+      internal static void AdoptBetweenCourier(string partyId)
+      {
+         if (!string.IsNullOrEmpty(partyId)) ActiveCourierIds.Add(partyId);
+      }
+
+      /// <summary>A between-letter courier that is gone (beaten, or taken off the map by a save) leaves the courier set.</summary>
+      internal static void ForgetBetweenCourier(string partyId)
+      {
+         if (string.IsNullOrEmpty(partyId)) return;
+         ActiveCourierIds.Remove(partyId);
+         ForgetWaylayRolls(partyId);
+      }
+
+      /// <summary>The live courier party with this id, or null.</summary>
+      internal static MobileParty FindBetweenCourier(string partyId) => FindCourier(partyId) is {IsActive: true} p ? p : null;
 
       // ── Daily management ──────────────────────────────────────────────────
 

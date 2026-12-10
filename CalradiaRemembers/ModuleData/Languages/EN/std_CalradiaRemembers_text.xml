@@ -527,6 +527,7 @@
     <string id="CR_COUNCIL_YourPledgeFailed" text="Your pledge ({DETAIL}) could not be carried out: {REASON}" />
     <!-- COURIER -->
     <string id="CR_COURIER_CannotReceive" text="{NAME} can no longer receive letters." />
+    <string id="CR_COURIER_CourierOf" text="Courier of {NAME}" />
     <string id="CR_COURIER_CourierTo" text="Courier to {NAME}" />
     <string id="CR_COURIER_FastTrack" text="Courier fast-track" />
     <string id="CR_COURIER_FreshCourier" text="A fresh, guarded courier carries your letter to {NAME}." />
