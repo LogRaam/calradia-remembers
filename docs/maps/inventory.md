@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 740 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1982 types in 64 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1987 types in 64 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 313 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2734,7 +2734,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `LegendPolicy` | public static class | Which battles pass into legend, who has heard of them, and how each tells it. |
 | `LegendTellerFacts` | public class | What ties one character to a legend. |
 
-### CalradiaRemembers.Logic.Letters (56)
+### CalradiaRemembers.Logic.Letters (58)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2793,6 +2793,8 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SecretDefeaterFacts` | public class | Who answers for the troop that defeated a secret's carrier. |
 | `SecretHandoff` | public class | Where a secret went, and to whom. |
 | `SecretHandoffKind` | public enum | How a carried secret changes hands. |
+| `SpouseLongingFacts` | public class | What decides whether a spouse or consort writes that she misses the player. |
+| `SpouseLongingPolicy` | public static class | When a spouse or consort away from the player writes that she misses the player: once a half-year, near its end. |
 | `WhereaboutsFacts` | public class | Where someone is, as the letter needs it. |
 
 ### CalradiaRemembers.Logic.Marriage (46)
@@ -3238,7 +3240,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `StyleCatalogPolicy` | public static class | Resolves which narrative style NAME applies, given the player's request and the set of style files that currently exist on disk (one .txt per style under ModuleData/Styles). |
 | `StylePersistencePolicy` | public static class | Pure rules for persisting and restoring the chat-picked narrative style SELECTION (a single global name). |
 
-### CalradiaRemembers.Logic.Tournaments (14)
+### CalradiaRemembers.Logic.Tournaments (17)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -3246,6 +3248,9 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `TournamentAftermath` | public enum | What the encounter leaves behind between the hero and the player. |
 | `TournamentAudiencePolicy` | public static class | Pure: who watched, and the spectator's memory line. |
 | `TournamentBout` | public class | One match the PLAYER fought in a tournament: which round, the heroes they faced, and whether they advanced. |
+| `TournamentFighterWriter` | public class | A fighter of a lost tournament who would crow over it by letter. |
+| `TournamentFriendWriter` | public class | A friend who would congratulate a won tournament by letter. |
+| `TournamentLetterPolicy` | public static class | Who, if anyone, writes the player the single letter a tournament earns. |
 | `TournamentMemoryPolicy` | public static class | Decides a hero's standing in a tournament relative to the player, and how they would carry it. |
 | `TournamentMemoryTone` | public enum | How a hero would speak of their tournament result against the player. |
 | `TournamentOnlooker` | public class | One hero in the town when the tournament ended. |

@@ -35,9 +35,11 @@ namespace CalradiaRemembers.Tournaments
    public static class TournamentMemoryFeeder
    {
       private const int ChampionGossipMagnitude = 55; // clears the recent-matter WorldGossip threshold (55)
-      private const int MaxTournamentLetters = 2;      // a couple of grounded notes at most, so a tourney never floods the mailbox
-
-      /// <summary>Records a first-hand tournament memory on every hero the player had a decisive result against, queues up to a couple of grounded letters (brag / gracious), and seeds a gossip event for a champion who beat the player.</summary>
+      /// <summary>
+      ///   Records a first-hand tournament memory on every hero the player had a decisive result against, queues the one
+      ///   crowing letter a lost tournament may draw (Gabriel 10/12/2026: one letter per tournament; a win's is the friends'
+      ///   congratulation, see <see cref="TournamentLetterPolicy" />), and seeds a gossip event for a champion who beat the player.
+      /// </summary>
       public static void Apply(TournamentResult result, Settlement town = null)
       {
          NpcMemoryCampaignBehavior behavior = NpcMemoryCampaignBehavior.Instance;
@@ -46,16 +48,17 @@ namespace CalradiaRemembers.Tournaments
          // The tournament's own combat journal: the mission is still running when the final resolves.
          BattleFeatJournal journal = BattleFeatJournal.Current;
          var seen = new HashSet<string>();
-         var lettersLeft = MaxTournamentLetters;
+         var writers = new List<PendingFighterLetter>();
 
          foreach (TournamentBout bout in result.Bouts)
             foreach (string heroId in bout.OpponentHeroIds)
-               if (!string.IsNullOrEmpty(heroId) && seen.Add(heroId) && RecordMemoryFor(behavior, result, heroId, lettersLeft > 0, journal))
-                  lettersLeft--;
+               if (!string.IsNullOrEmpty(heroId) && seen.Add(heroId))
+                  AddWriter(writers, RecordMemoryFor(behavior, result, heroId, journal));
 
-         if (!string.IsNullOrEmpty(result.ChampionHeroId) && seen.Add(result.ChampionHeroId) && RecordMemoryFor(behavior, result, result.ChampionHeroId, lettersLeft > 0, journal))
-            lettersLeft--;
+         if (!string.IsNullOrEmpty(result.ChampionHeroId) && seen.Add(result.ChampionHeroId))
+            AddWriter(writers, RecordMemoryFor(behavior, result, result.ChampionHeroId, journal));
 
+         QueueTheOneFighterLetter(behavior, writers);
          RecordChampionGossip(result);
          RecordAudience(behavior, result, town, seen);
       }
@@ -100,18 +103,42 @@ namespace CalradiaRemembers.Tournaments
          return written;
       }
 
-      // Writes the LIVED memory and, when allowed, may queue a grounded letter (brag/gracious). Returns true only
-      // when a letter was actually queued, so the caller can hold the tournament to a small letter budget.
-      private static bool RecordMemoryFor(NpcMemoryCampaignBehavior behavior, TournamentResult result, string heroId, bool mayQueueLetter, BattleFeatJournal journal = null)
+      private static void AddWriter(List<PendingFighterLetter> writers, PendingFighterLetter writer)
+      {
+         if (writer != null) writers.Add(writer);
+      }
+
+      // The tournament's one fighter letter: of every fighter who would crow, TournamentLetterPolicy picks one.
+      private static void QueueTheOneFighterLetter(NpcMemoryCampaignBehavior behavior, List<PendingFighterLetter> writers)
+      {
+         string pick = TournamentLetterPolicy.PickCrowingFighter(writers.Select(w => w.Writer));
+         PendingFighterLetter chosen = writers.FirstOrDefault(w => w.Writer.HeroId == pick);
+         NpcProfile profile = chosen == null ? null : behavior.Store.Get(chosen.Writer.HeroId);
+         if (profile == null) return;
+
+         profile.LetterCandidates.Add(chosen.Intent);
+         behavior.Store.Set(profile);
+         Foundation.ModLog.Info($"[TOURNEY] {profile.Name} will crow by letter ({writers.Count} could have).");
+      }
+
+      // A fighter who would write, and the letter they would send, held until the tournament's one letter is chosen.
+      private sealed class PendingFighterLetter
+      {
+         internal TournamentFighterWriter Writer;
+         internal LetterCandidateIntent Intent;
+      }
+
+      // Writes the LIVED memory and returns the letter this fighter would send, or null: the caller queues only one.
+      private static PendingFighterLetter RecordMemoryFor(NpcMemoryCampaignBehavior behavior, TournamentResult result, string heroId, BattleFeatJournal journal = null)
       {
          TournamentStanding standing = TournamentMemoryPolicy.Classify(result, heroId);
-         if (standing.Relation == TournamentRelation.None) return false;
+         if (standing.Relation == TournamentRelation.None) return null;
 
          Hero hero = Hero.AllAliveHeroes?.FirstOrDefault(h => h != null && h.StringId == heroId);
-         if (hero == null) return false;
+         if (hero == null) return null;
 
          NpcProfile profile = behavior.Store.Get(heroId) ?? HeroProfileMapper.FromHero(hero);
-         if (profile == null) return false;
+         if (profile == null) return null;
 
          string ownPart = BattleFeatReporter.OwnPartOf(journal, heroId, arena: true);
          string memory = ComposeMemory(result, standing);
@@ -127,30 +154,32 @@ namespace CalradiaRemembers.Tournaments
          if (standing.Relation == TournamentRelation.LostToThePlayer)
             BattleFeatReporter.TryRecordExploit(hero, CombatFeatOutcome.Bested, TourneyEngagement(result));
 
-         bool letterQueued = mayQueueLetter && TryQueueLetter(profile, hero, result, standing);
          behavior.Store.Set(profile);
 
-         return letterQueued;
+         return LetterIfAny(hero, result, standing);
       }
 
-      // A lord who came away with something to SAY writes a grounded note: a braggart crows, a gracious soul
-      // congratulates or is magnanimous. A measured or sore lord says nothing by letter (in person, or a rivalry,
-      // carries that). A lord travelling with the player never writes; they would just speak.
-      private static bool TryQueueLetter(NpcProfile profile, Hero hero, TournamentResult result, TournamentStanding standing)
+      // Only a lost tournament draws a fighter's letter, and only a braggart's (Gabriel 10/12/2026: "qu'une seule lettre de
+      // depreciation par tournois perdu"). A gracious, measured or sore lord says nothing by letter (in person, or a
+      // rivalry, carries that). A lord travelling with the player never writes; they would just speak.
+      private static PendingFighterLetter LetterIfAny(Hero hero, TournamentResult result, TournamentStanding standing)
       {
-         if (hero.PartyBelongedTo == MobileParty.MainParty) return false;
+         if (hero.PartyBelongedTo == MobileParty.MainParty) return null;
 
          TournamentMemoryTone tone = TournamentMemoryPolicy.Tone(standing, TraitsOf(hero));
-         if (tone != TournamentMemoryTone.Brag && tone != TournamentMemoryTone.Gracious) return false;
+         if (!TournamentLetterPolicy.FighterMayWrite(result.PlayerWonTournament, tone)) return null;
 
-         profile.LetterCandidates.Add(new LetterCandidateIntent {
-            Reason = LetterReason.TournamentResult,
-            Context = ComposeLetterContext(result, standing, tone),
-            EligibleSinceDay = result.Day,
-            BaseWeightOverride = 0 // derive from LetterWeights.BaseWeight(TournamentResult)
-         });
-
-         return true;
+         return new PendingFighterLetter {
+            Writer = new TournamentFighterWriter {
+               HeroId = hero.StringId, EliminatedThePlayer = standing.Relation == TournamentRelation.BeatThePlayer, Round = standing.Round
+            },
+            Intent = new LetterCandidateIntent {
+               Reason = LetterReason.TournamentResult,
+               Context = ComposeLetterContext(result, standing, tone),
+               EligibleSinceDay = result.Day,
+               BaseWeightOverride = 0 // derive from LetterWeights.BaseWeight(TournamentResult)
+            }
+         };
       }
 
       private static TournamentTraitFacts TraitsOf(Hero hero)

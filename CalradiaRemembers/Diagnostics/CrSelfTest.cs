@@ -233,7 +233,8 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("hover_glow", Severity.Light, "Gabriel (31/10/2026): the chat's buttons should answer the cursor; Dark Leather's tool buttons were transparent hotspots over painted tiles. Checks the glow widget can be built by the engine and that both installed chat skins carry it. Mutates nothing; the rule itself is pinned by ButtonGlowPolicyTests", TestHoverGlow),
          new SelfTest("kill_roll", Severity.Light, "zhenja1 (Nexus, 31/10/2026): he confirmed a killing twice and the man lived, because the roll failed and nothing on screen said there was a roll. Gabriel: the window names the chance, a number rolls to the score, the model tells the scene, then the end of the conversation or the character's answer. Builds a REAL chat ViewModel on a live lord and drives its killing window through the strike seam (nobody is harmed, no model call): the window names the measured chance and holds the chat, staying your hand leaves nothing open, a strike is made with the forced roll, the number lands on that roll and shows the verdict, then a failure hands the turn back for the character's answer and a kill leaves only Leave", TestKillRoll),
          new SelfTest("battle_feat", Severity.Light, "Battle-memory enrichment (Gabriel 2026-09-06, Inc 1): reads LIVE hero fighting facts through the real BattleFeatFacts bridge and asserts they yield a real prowess score; then pins the exploit ruling on synthetic extremes (besting a champion is an Exploit and travels as gossip, stomping a weakling is Unremarkable and never travels); then drives the REAL mission journal through its debug seam and asserts it keeps the felled hero (deduplicated), who downed the player, and the troop tally apart; and asserts a bested lord is never called killed (the truth rule). Mutates nothing", TestBattleFeat),
-         new SelfTest("tournament_memory", Severity.Light, "Tournament memory (player suggestion, Inc 2): build a synthetic arena result (the player bested one lord, another beat the player and took the crown) and drive the REAL feeder (TournamentMemoryFeeder.Apply). Asserts a first-hand LIVED memory lands on each lord's profile (the loser recalls losing, the champion recalls besting the player and taking the crown) so the recent-matter interception makes them approach, and a champion gossip world event is recorded (player not involved). Trims the memories and removes the event afterwards", TestTournamentMemory),
+         new SelfTest("tournament_memory", Severity.Light, "Tournament memory (player suggestion, Inc 2): build a synthetic arena result (the player bested one lord, another beat the player and took the crown) and drive the REAL feeder (TournamentMemoryFeeder.Apply). Asserts a first-hand LIVED memory lands on each lord's profile (the loser recalls losing, the champion recalls besting the player and taking the crown) so the recent-matter interception makes them approach, and a champion gossip world event is recorded (player not involved). Then one letter per tournament (whiskeypatt, Discord 10/12/2026: three congratulations for one win; Gabriel: one congratulation per win, one depreciation per loss): on the loss a braggart champion queues the only fighter letter, a gracious one none; on a win no fighter writes, and the REAL congratulation road queues at most one letter across the whole store. Trims the memories, letters and regard, and removes the event afterwards", TestTournamentMemory),
+         new SelfTest("spouse_longing", Severity.Light, "Player report (Kamen, Discord 10/12/2026): 'My wife literally wrote me 3 letters bcs i didnt reply'; Gabriel: a wife writes that she misses you once a half-year, near its end. Builds an in-memory profile for a real lord (never stored) and reads the REAL LetterTriggerEvaluator.LongingFactsOf: her own longing letter is not contact, an answer to another of her letters is; she does not write early in the absence nor within a half-year of her last such letter, and does near the end. Touches no saved state.", TestSpouseLonging),
          new SelfTest("tournament_rivalry", Severity.Light, "Tournament memory (player suggestion, Inc 4): force a low-honour lord and record three arena head-to-heads via the REAL rivalry behavior; asserts no rivalry forms before the threshold, it crystallizes at the threshold, the tally is right, and a BITTER rivalry plants a light grudge. Clears the grudge, forgets the tally, and restores the trait afterwards", TestTournamentRivalry),
          new SelfTest("affair_veto", Severity.Light, "tashmetu 03/11 (Romance & Seduction): one lord should never carry an affair in each mod, and Gabriel wants CR to depend on no mod. Registers a veto through CrRomance against a married lord and a free lord and asserts CR refuses that pair, allows it once withdrawn and past a veto that throws; then begins and ends an affair and asserts HiddenAffairChanged told both, and GetHiddenAffair read it on the lover side. Restores the ledger and the veto list", TestAffairVeto),
          new SelfTest("personal_worth", Severity.Light, "Thoragoros1 03/11: a captive is worth more to their own kin than the game's ransom. Takes a lord whose clan leader is his parent, child, spouse or sibling, reads the most the leader may offer in the turn's sum tokens, has the leader buy him through the real buy_prisoner at an absurd price, and asserts the token, the payment and the policy agree and stand above the ordinary band. Restores both purses and frees the captive", TestPersonalWorth),
@@ -14655,6 +14656,44 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
+      private static int FighterLetters(NpcProfile p)
+         => p?.LetterCandidates?.Count(c => c.Reason == NpcMemoryService.Core.Models.LetterReason.TournamentResult) ?? 0;
+
+      private static void StripTourneyLetters(NpcProfile p, int keep)
+      {
+         if (p?.LetterCandidates == null) return;
+         while (p.LetterCandidates.Count > keep) p.LetterCandidates.RemoveAt(p.LetterCandidates.Count - 1);
+      }
+
+      /// <summary>Kamen (10/12/2026): a wife writes that she misses the player once a half-year, near its end.</summary>
+      private static string TestSpouseLonging(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("spouse_longing");
+         Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => h != null && h.IsLord && h != Hero.MainHero);
+         if (t.Skip(lord == null, "no lord to stand in as a spouse")) return t.Line();
+
+         // A profile of our own, never stored: nothing of the save is touched.
+         NpcProfile p = Mapping.HeroProfileMapper.FromHero(lord);
+         p.SentLetters.Clear();
+         p.ReceivedPlayerLetters.Clear();
+         p.Events.Clear();
+         int half = SpouseLongingPolicy.HalfYearDays;
+
+         p.SentLetters.Add(new PendingLetter {Reason = LetterReason.SpouseCorrespondence, SentOnDay = 100, DeliveryDay = 102, DeliveredOnDay = 102, IsDelivered = true});
+         SpouseLongingFacts early = LetterTriggerEvaluator.LongingFactsOf(p, 120);
+         t.Expect("herOwnLetterIsNotContact", early.LastContactDay.HasValue, false);
+         t.Expect("herLastLongingLetterIsRead", early.LastLongingLetterDay, 100);
+         t.Expect("noSecondLetterWithinTheHalfYear", SpouseLongingPolicy.MayWrite(early), false);
+
+         var other = new PendingLetter {Reason = LetterReason.BastardMotherNote, SentOnDay = 108, DeliveryDay = 110, DeliveredOnDay = 110, IsDelivered = true, PlayerReply = "I think of you."};
+         p.SentLetters.Add(other);
+         t.Expect("anAnswerIsContact", LetterTriggerEvaluator.LongingFactsOf(p, 120).LastContactDay, 110);
+         t.Expect("notEarlyInTheAbsence", SpouseLongingPolicy.MayWrite(LetterTriggerEvaluator.LongingFactsOf(p, 110 + SpouseLongingPolicy.AbsenceBeforeWriting - 1)), false);
+         t.Expect("nearTheEndOfTheHalfYear", SpouseLongingPolicy.MayWrite(LetterTriggerEvaluator.LongingFactsOf(p, Math.Max(110 + SpouseLongingPolicy.AbsenceBeforeWriting, 100 + half))), true);
+
+         return t.Line();
+      }
+
       private static string TestTournamentMemory(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("tournament_memory");
@@ -14672,7 +14711,14 @@ namespace CalradiaRemembers.Diagnostics
          int beatenBefore = beatenP.Events?.Count ?? 0;
          int champBefore = champP.Events?.Count ?? 0;
          int champLettersBefore = champP.LetterCandidates?.Count ?? 0;
+         int beatenLettersBefore = beatenP.LetterCandidates?.Count ?? 0;
          int champHonor0 = champion.GetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Honor);
+         int champValor0 = champion.GetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Valor);
+         int champMercy0 = champion.GetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Mercy);
+         int beatenHonor0 = beaten.GetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Honor);
+         int beatenRegard0 = beatenP.ReputationWithPlayer;
+         int champRegard0 = champP.ReputationWithPlayer;
+         const string congratsContext = "SelfTest: player won a tournament at SelfTestArena.";
 
          var today = (int) CampaignTime.Now.ToDays;
          const string town = "SelfTestArena";
@@ -14689,9 +14735,10 @@ namespace CalradiaRemembers.Diagnostics
 
          try
          {
-            // Force the champion gracious so the grounded-letter path is exercised (default traits yield a measured
-            // tone that writes no letter).
-            champion.SetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Honor, 2);
+            // Force the champion a braggart (Valor 1, Honor 0, Mercy 0): on a loss only crowing is written (Gabriel 10/12/2026).
+            champion.SetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Valor, 1);
+            champion.SetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Honor, 0);
+            champion.SetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Mercy, 0);
 
             CalradiaRemembers.Tournaments.TournamentMemoryFeeder.Apply(result);
 
@@ -14708,9 +14755,45 @@ namespace CalradiaRemembers.Diagnostics
             t.Expect("a champion gossip event is recorded", gossip != null, true);
             t.Expect("the gossip does not involve the player", gossip?.InvolvesPlayer, false);
             t.Expect("a grounded tournament letter is queued", letterQueued, true);
+            t.Expect("the loss draws one fighter letter only", FighterLetters(champP) + FighterLetters(beatenP), 1);
+
+            // A gracious champion of the same loss writes nothing: the one letter of a loss is a depreciation.
+            StripTourneyLetters(champP, champLettersBefore);
+            champion.SetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Honor, 2);
+            CalradiaRemembers.Tournaments.TournamentMemoryFeeder.Apply(result);
+            t.Expect("a gracious champion writes no letter on a loss", FighterLetters(champP), 0);
+
+            // A win: the lord the player bested is gracious, yet no fighter writes; the friends' road sends at most one.
+            beaten.SetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Honor, 2);
+            var won = new CalradiaRemembers.Logic.Tournaments.TournamentResult(
+               town, today, playerWonTournament: true, playerEliminatedRound: 0, championHeroId: null,
+               bouts: new List<CalradiaRemembers.Logic.Tournaments.TournamentBout> {new(2, new List<string> {beaten.StringId}, playerAdvanced: true)});
+            CalradiaRemembers.Tournaments.TournamentMemoryFeeder.Apply(won);
+            t.Expect("no fighter writes on a win", FighterLetters(beatenP), 0);
+
+            beatenP.ReputationWithPlayer = 90;
+            champP.ReputationWithPlayer = 90;
+            behavior.Store.Set(beatenP);
+            behavior.Store.Set(champP);
+            LetterTriggerEvaluator.NpcCongratulatePlayerForTournamentVictory(behavior, today, congratsContext);
+            int congrats = behavior.Store.ListIds().Select(id => behavior.Store.Get(id)).Count(p => p?.LetterCandidates != null && p.LetterCandidates.Any(c => c.Context == congratsContext));
+            t.Note($"congratulations queued={congrats}");
+            t.Expect("a win draws at most one congratulation in the whole store", congrats <= 1, true);
          }
          finally
          {
+            foreach (string id in behavior.Store.ListIds())
+            {
+               NpcProfile p = behavior.Store.Get(id);
+               if (p?.LetterCandidates != null && p.LetterCandidates.RemoveAll(c => c.Context == congratsContext) > 0) behavior.Store.Set(p);
+            }
+
+            beatenP.ReputationWithPlayer = beatenRegard0;
+            champP.ReputationWithPlayer = champRegard0;
+            StripTourneyLetters(beatenP, beatenLettersBefore);
+            beaten.SetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Honor, beatenHonor0);
+            champion.SetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Valor, champValor0);
+            champion.SetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Mercy, champMercy0);
             champion.SetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Honor, champHonor0);
             if (beatenP.Events != null) while (beatenP.Events.Count > beatenBefore) beatenP.Events.RemoveAt(beatenP.Events.Count - 1);
             if (champP.Events != null) while (champP.Events.Count > champBefore) champP.Events.RemoveAt(champP.Events.Count - 1);

@@ -17,6 +17,7 @@ using CalradiaRemembers.Foundation;
 using CalradiaRemembers.Logic;
 using CalradiaRemembers.Logic.Letters;
 using CalradiaRemembers.Logic.Prisoners;
+using CalradiaRemembers.Logic.Tournaments;
 using NpcMemoryService.Core.Standing;
 using CalradiaRemembers.Mapping;
 using CalradiaRemembers.Marriage;
@@ -57,9 +58,6 @@ namespace CalradiaRemembers.Letters
 
       // Minimum days between two letters from the same NPC (anti-spam).
       private const int DefaultCooldownDays = 15;
-
-      // We cap how many letters queue up from a single event.
-      private const int MaxLettersPerEvent = 2;
 
       // B1: persisted per-subject and global correspondence-interest dampers (see CorrespondenceInterestPolicy).
       // Keyed by (int)LetterReason; values are dampers <= 0, moved only through the clamped accessors below.
@@ -289,6 +287,9 @@ namespace CalradiaRemembers.Letters
 
             if (hero is not {IsAlive: true}) continue;
             if (IsWithPlayer(hero)) continue; // travelling companion, no letter needed
+            // A spouse or committed consort writes of missing the player through the spouse road only, once a half-year
+            // (Gabriel 10/12/2026), so this ten-day road must not send her longing letters around it.
+            if (IsSpouseOrConsort(hero, profile)) continue;
 
             if (!CanSendLetter(profile, today, 10)) continue;
             if (DaysSinceLastEvent(profile, today) < 3) continue; // met recently
@@ -841,10 +842,10 @@ namespace CalradiaRemembers.Letters
          if (spouse is {IsAlive: true} && !IsWithPlayer(spouse))
          {
             NpcProfile profile = store.Get(spouse.StringId);
-            if (profile != null && CanSendLetter(profile, today, 7) && DaysSinceLastEvent(profile, today) >= 5
+            if (profile != null && CanSendLetter(profile, today, 7) && SpouseLongingPolicy.MayWrite(LongingFactsOf(profile, today))
                 && PassesAbsenceDistanceRoll(spouse))
             {
-               int daysSince = DaysSinceLastEvent(profile, today);
+               int daysSince = DaysApart(profile, today);
                var ctx = $"Player's spouse. Has not seen the player in {daysSince} days." + $" Your feeling toward the player right now: {ThirdPartyDescriptor.DescribeRelation(profile.ReputationWithPlayer)}. Write in a tone true to that feeling: a warm marriage writes with warmth, never generic reproach.";
 
                int baseWeight = LetterWeights.BaseWeight(LetterReason.SpouseCorrespondence);
@@ -880,10 +881,10 @@ namespace CalradiaRemembers.Letters
             if (hero is not {IsAlive: true}) continue;
             if (IsWithPlayer(hero)) continue;
             if (!CanSendLetter(profile, today, 10)) continue;
-            if (DaysSinceLastEvent(profile, today) < 7) continue;
+            if (!SpouseLongingPolicy.MayWrite(LongingFactsOf(profile, today))) continue;
             if (!PassesAbsenceDistanceRoll(hero)) continue;
 
-            var context = $"Player's consort. Has not seen the player in {DaysSinceLastEvent(profile, today)} days.";
+            var context = $"Player's consort. Has not seen the player in {DaysApart(profile, today)} days.";
 
             int baseWeight = LetterWeights.BaseWeight(LetterReason.SpouseCorrespondence);
             int weight = LetterWeights.WeightWithInterest(new LetterWeights.InterestDampers {BaseWeight = baseWeight, SenderInterest = profile.CorrespondenceInterest, SubjectInterest = GetSubjectInterest(LetterReason.SpouseCorrespondence), GlobalInterest = GlobalInterest});
@@ -903,6 +904,33 @@ namespace CalradiaRemembers.Letters
                   capturedProfile, capturedHero, LetterReason.SpouseCorrespondence, context,
                   llmServices, store, today);
          }
+      }
+
+      /// <summary>True for the player's own spouse or a committed consort: the ones the spouse road speaks for.</summary>
+      private static bool IsSpouseOrConsort(Hero hero, NpcProfile profile)
+         => (hero != null && Hero.MainHero?.Spouse == hero)
+            || (profile?.Romantic?.IsConsort == true && profile.Romantic.Status == RomanticStatus.Committed);
+
+      /// <summary>
+      ///   Kamen (Discord, 10/12/2026): a wife wrote three near-identical letters. The absence is measured from the last
+      ///   time the player truly reached her (a talk, a letter of theirs, an answer to one of hers), never from her own
+      ///   sealed letter; her last longing letter is the latest spouse correspondence she sent.
+      /// </summary>
+      internal static SpouseLongingFacts LongingFactsOf(NpcProfile profile, int today) // internal: cr.test spouse_longing
+      {
+         ContactDays contact = ContactDaysOf(profile);
+         int? lastContact = contact.Answered.Concat(contact.OwnLetters).Concat(contact.Talks).Select(d => (int?) d).Max();
+         int? lastLonging = profile.SentLetters.Where(l => l != null && l.Reason == LetterReason.SpouseCorrespondence).Select(l => (int?) l.SentOnDay).Max();
+
+         return new SpouseLongingFacts {Today = today, LastContactDay = lastContact, LastLongingLetterDay = lastLonging};
+      }
+
+      // The days the letter says they have been apart: since the last real contact, or the old proxy when none is recorded.
+      private static int DaysApart(NpcProfile profile, int today)
+      {
+         int? last = LongingFactsOf(profile, today).LastContactDay;
+
+         return last.HasValue ? today - last.Value : DaysSinceLastEvent(profile, today);
       }
 
       // ── B1: correspondence interest (persisted; B2 wires this into the mailbox's weighting) ────
@@ -1169,17 +1197,17 @@ namespace CalradiaRemembers.Letters
       private static bool IsWithPlayer(Hero hero) => HeroProximity.IsNearPlayer(hero);
 
       /// <summary>
-      ///   B2: tournament congratulations no longer fire immediately: each eligible NPC (same guards, same
-      ///   cap of <see cref="MaxLettersPerEvent" />) ENQUEUES a <see cref="LetterCandidateIntent" /> instead,
-      ///   for the mailbox scheduler to weigh against everything else pending on its next daily tick.
+      ///   B2: tournament congratulations no longer fire immediately: the one chosen NPC ENQUEUES a
+      ///   <see cref="LetterCandidateIntent" /> for the mailbox scheduler's next daily tick. whiskeypatt (Discord,
+      ///   10/12/2026): "I won a tourney and got 3 letters congratulating me literally a second later"; Gabriel: one letter
+      ///   per tournament won. Every friend who could write is weighed and only the warmest writes
+      ///   (<see cref="TournamentLetterPolicy.PickCongratulatingFriend" />); the fighters write nothing on a win.
       /// </summary>
-      private static void NpcCongratulatePlayerForTournamentVictory(NpcMemoryCampaignBehavior behavior, int today, string context)
+      internal static void NpcCongratulatePlayerForTournamentVictory(NpcMemoryCampaignBehavior behavior, int today, string context) // internal: cr.test tournament_memory
       {
-         var queued = 0;
+         var friends = new List<TournamentFriendWriter>();
          foreach (string id in behavior.Store.ListIds())
          {
-            if (queued >= MaxLettersPerEvent) break;
-
             NpcProfile profile = behavior.Store.Get(id);
 
             if (profile == null) continue;
@@ -1193,15 +1221,21 @@ namespace CalradiaRemembers.Letters
             // Friendly NPCs congratulate; rivals or hostiles might challenge.
             if (profile.ReputationWithPlayer < Regard.FriendlyTier) continue;
 
-            profile.LetterCandidates.Add(new LetterCandidateIntent {
-               Reason = LetterReason.TournamentVictory,
-               Context = context,
-               EligibleSinceDay = today,
-               BaseWeightOverride = 0 // derive from LetterWeights.BaseWeight(TournamentVictory)
-            });
-            behavior.Store.Set(profile);
-            queued++;
+            friends.Add(new TournamentFriendWriter {HeroId = id, Regard = profile.ReputationWithPlayer});
          }
+
+         string writer = TournamentLetterPolicy.PickCongratulatingFriend(friends);
+         NpcProfile chosen = writer == null ? null : behavior.Store.Get(writer);
+         if (chosen == null) return;
+
+         chosen.LetterCandidates.Add(new LetterCandidateIntent {
+            Reason = LetterReason.TournamentVictory,
+            Context = context,
+            EligibleSinceDay = today,
+            BaseWeightOverride = 0 // derive from LetterWeights.BaseWeight(TournamentVictory)
+         });
+         behavior.Store.Set(chosen);
+         ModLog.Info($"[LETTER] tournament won: {chosen.Name} will congratulate ({friends.Count} could have).");
       }
 
       /// <summary>
