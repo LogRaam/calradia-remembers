@@ -22,6 +22,12 @@ namespace CalradiaRemembers.Logic.Setup
             Switch("InvulnerableCouriers", "Invulnerable Couriers", SetupText.LettersInvulnerableCouriers),
             // source: hint + default at CrSettings.cs:787
             Switch("UnaskedLetters", "Unasked Letters", SetupText.LettersUnaskedLetters),
+            // source: hint + CrSettings.cs comment (Dutch [CHIM], Gabriel 10/12/2026); spacing UnaskedLetterPacePolicy; read only with unasked letters on
+            ChoiceWhen(d => On(d, "UnaskedLetters"), "UnaskedLetterPace", "Unasked Letters Pace", SetupText.LettersUnaskedLetterPace,
+               Pick("UnaskedLetterPace", "One in Ten Days", "One in Ten Days", SetupText.LettersUnaskedLetterPaceRarely),
+               Pick("UnaskedLetterPace", "One in Five Days", "One in Five Days", SetupText.LettersUnaskedLetterPaceBalanced),
+               Pick("UnaskedLetterPace", "One in Two Days", "One in Two Days", SetupText.LettersUnaskedLetterPaceOften),
+               Pick("UnaskedLetterPace", "No Limit", "No Limit", SetupText.LettersUnaskedLetterPaceNoLimit)),
             // source: hint + CrSettings.cs:789 comment (SgtAlexGreen)
             Switch("WriteLettersOnArrival", "Write Letters on Arrival", SetupText.LettersWriteLettersOnArrival)
          }
@@ -57,6 +63,26 @@ namespace CalradiaRemembers.Logic.Setup
          "Characters write to you on their own, without being asked. It is on by default.\n\n" +
          "Turn it off to stop letters nobody asked for. These still come: replies to your letters, war summons and levies, divorce, news of " +
          "your children and their support, blackmail, threats, a courtship's answer, patrol reports, farewells, and other mods' letters.");
+
+      /// <summary>Unasked Letters Pace.</summary>
+      public static readonly SetupLine LettersUnaskedLetterPace = L("LettersUnaskedLetterPace",
+         "How often characters may write to you of their own accord, all writers together. A letter enriches the world but takes you out " +
+         "of it for a moment, so they are spaced. A letter held back is not lost: it waits for a later day, the weightiest first.\n\n" +
+         "Replies to your letters, war summons, divorce, blackmail and news of your children are never held. One in five days is the " +
+         "shipped balance.");
+
+      /// <summary>Unasked Letters Pace: one in ten days.</summary>
+      public static readonly SetupLine LettersUnaskedLetterPaceRarely = L("LettersUnaskedLetterPaceRarely", "At most one unasked letter every ten days.");
+
+      /// <summary>Unasked Letters Pace: one in five days.</summary>
+      public static readonly SetupLine LettersUnaskedLetterPaceBalanced = L("LettersUnaskedLetterPaceBalanced", "At most one unasked letter every five days. The default.");
+
+      /// <summary>Unasked Letters Pace: one in two days.</summary>
+      public static readonly SetupLine LettersUnaskedLetterPaceOften = L("LettersUnaskedLetterPaceOften", "At most one unasked letter every two days.");
+
+      /// <summary>Unasked Letters Pace: no limit.</summary>
+      public static readonly SetupLine LettersUnaskedLetterPaceNoLimit = L("LettersUnaskedLetterPaceNoLimit",
+         "Every letter ready on a day is sent, one per writer, as before 3.0.1.");
 
       /// <summary>Write Letters on Arrival.</summary>
       public static readonly SetupLine LettersWriteLettersOnArrival = L("LettersWriteLettersOnArrival",

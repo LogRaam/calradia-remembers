@@ -235,6 +235,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("battle_feat", Severity.Light, "Battle-memory enrichment (Gabriel 2026-09-06, Inc 1): reads LIVE hero fighting facts through the real BattleFeatFacts bridge and asserts they yield a real prowess score; then pins the exploit ruling on synthetic extremes (besting a champion is an Exploit and travels as gossip, stomping a weakling is Unremarkable and never travels); then drives the REAL mission journal through its debug seam and asserts it keeps the felled hero (deduplicated), who downed the player, and the troop tally apart; and asserts a bested lord is never called killed (the truth rule). Mutates nothing", TestBattleFeat),
          new SelfTest("tournament_memory", Severity.Light, "Tournament memory (player suggestion, Inc 2): build a synthetic arena result (the player bested one lord, another beat the player and took the crown) and drive the REAL feeder (TournamentMemoryFeeder.Apply). Asserts a first-hand LIVED memory lands on each lord's profile (the loser recalls losing, the champion recalls besting the player and taking the crown) so the recent-matter interception makes them approach, and a champion gossip world event is recorded (player not involved). Then one letter per tournament (whiskeypatt, Discord 10/12/2026: three congratulations for one win; Gabriel: one congratulation per win, one depreciation per loss): on the loss a braggart champion queues the only fighter letter, a gracious one none; on a win no fighter writes, and the REAL congratulation road queues at most one letter across the whole store. Trims the memories, letters and regard, and removes the event afterwards", TestTournamentMemory),
          new SelfTest("spouse_longing", Severity.Light, "Player report (Kamen, Discord 10/12/2026): 'My wife literally wrote me 3 letters bcs i didnt reply'; Gabriel: a wife writes that she misses you once a half-year, near its end. Builds an in-memory profile for a real lord (never stored) and reads the REAL LetterTriggerEvaluator.LongingFactsOf: her own longing letter is not contact, an answer to another of her letters is; she does not write early in the absence nor within a half-year of her last such letter, and does near the end. Touches no saved state.", TestSpouseLonging),
+         new SelfTest("unasked_letter_pace", Severity.Light, "Player report (Dutch [CHIM], Discord 10/12/2026): 'you'll have a lord/lady spam 3 letters in a row'; Gabriel: an MCM pace for letters, its default the best balance. Builds in-memory profiles for real lords (never stored): the REAL LetterTriggerEvaluator.LastUnaskedSentDay reads the last unasked letter and ignores a reply; under the pace read from the REAL settings, three unasked letters ready on a day send at most one (all three at No Limit), a reply always goes. Touches no saved state.", TestUnaskedLetterPace),
          new SelfTest("tournament_rivalry", Severity.Light, "Tournament memory (player suggestion, Inc 4): force a low-honour lord and record three arena head-to-heads via the REAL rivalry behavior; asserts no rivalry forms before the threshold, it crystallizes at the threshold, the tally is right, and a BITTER rivalry plants a light grudge. Clears the grudge, forgets the tally, and restores the trait afterwards", TestTournamentRivalry),
          new SelfTest("affair_veto", Severity.Light, "tashmetu 03/11 (Romance & Seduction): one lord should never carry an affair in each mod, and Gabriel wants CR to depend on no mod. Registers a veto through CrRomance against a married lord and a free lord and asserts CR refuses that pair, allows it once withdrawn and past a veto that throws; then begins and ends an affair and asserts HiddenAffairChanged told both, and GetHiddenAffair read it on the lover side. Restores the ledger and the veto list", TestAffairVeto),
          new SelfTest("personal_worth", Severity.Light, "Thoragoros1 03/11: a captive is worth more to their own kin than the game's ransom. Takes a lord whose clan leader is his parent, child, spouse or sibling, reads the most the leader may offer in the turn's sum tokens, has the leader buy him through the real buy_prisoner at an absurd price, and asserts the token, the payment and the policy agree and stand above the ordinary band. Restores both purses and frees the captive", TestPersonalWorth),
@@ -14663,6 +14664,39 @@ namespace CalradiaRemembers.Diagnostics
       {
          if (p?.LetterCandidates == null) return;
          while (p.LetterCandidates.Count > keep) p.LetterCandidates.RemoveAt(p.LetterCandidates.Count - 1);
+      }
+
+      /// <summary>Dutch [CHIM] (10/12/2026): unasked letters are spaced by the pace the player chose; asked letters never wait.</summary>
+      private static string TestUnaskedLetterPace(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("unasked_letter_pace");
+         List<Hero> lords = Hero.AllAliveHeroes?.Where(h => h != null && h.IsLord && h != Hero.MainHero).Take(2).ToList();
+         if (t.Skip(lords == null || lords.Count < 2, "need two lords to stand in as writers")) return t.Line();
+
+         // Profiles of our own, never stored: nothing of the save is touched.
+         NpcProfile a = Mapping.HeroProfileMapper.FromHero(lords[0]);
+         NpcProfile b = Mapping.HeroProfileMapper.FromHero(lords[1]);
+         a.SentLetters.Clear();
+         b.SentLetters.Clear();
+         a.SentLetters.Add(new PendingLetter {Reason = LetterReason.RealmTidings, SentOnDay = 40, DeliveryDay = 42});
+         b.SentLetters.Add(new PendingLetter {Reason = LetterReason.PlayerLetterReply, SentOnDay = 48, DeliveryDay = 50});
+         t.Expect("lastUnaskedIgnoresAReply", LetterTriggerEvaluator.LastUnaskedSentDay(new[] {a, b}), 40);
+
+         UnaskedLetterPace pace = ModSettings.UnaskedLetterPace;
+         t.Note($"pace={pace}");
+         var ready = new List<LetterCandidate> {
+            new LetterCandidate {SenderId = "x", Reason = LetterReason.SpouseCorrespondence},
+            new LetterCandidate {SenderId = "y", Reason = LetterReason.TournamentVictory},
+            new LetterCandidate {SenderId = "z", Reason = LetterReason.RealmTidings},
+            new LetterCandidate {SenderId = "r", Reason = LetterReason.PlayerLetterReply}
+         };
+         List<LetterCandidate> sent = UnaskedLetterPacePolicy.Released(ready, new UnaskedLetterPaceFacts {Pace = pace, Today = 100, LastUnaskedSentDay = 40});
+         int unasked = sent.Count(c => LetterBoxPolicy.IsUnasked(c.Reason));
+         t.Expect("unaskedSentToday", unasked, pace == UnaskedLetterPace.NoLimit ? 3 : 1);
+         t.Expect("aReplyAlwaysGoes", sent.Any(c => c.Reason == LetterReason.PlayerLetterReply), true);
+         t.Expect("noneWithinTheSpacing", UnaskedLetterPacePolicy.Released(ready, new UnaskedLetterPaceFacts {Pace = pace, Today = 100, LastUnaskedSentDay = 100}).Count(c => LetterBoxPolicy.IsUnasked(c.Reason)), pace == UnaskedLetterPace.NoLimit ? 3 : 0);
+
+         return t.Line();
       }
 
       /// <summary>Kamen (10/12/2026): a wife writes that she misses the player once a half-year, near its end.</summary>

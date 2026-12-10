@@ -887,6 +887,14 @@ namespace CalradiaRemembers.Foundation
       [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
       public bool UnaskedLetters { get; set; } = true;
 
+      // Dutch [CHIM] (Discord, 10/12/2026): three letters in a row from one lord, and several writers on the same day. Gabriel:
+      // a letter enriches the world but takes the player out of it; a setting, its default the best balance.
+      [SettingPropertyDropdown("{=CR_MCM_UnaskedLetterPace}Unasked Letters Pace", RequireRestart = false, Order = 13,
+         HintText = "{=CR_MCM_UnaskedLetterPace_Hint}How often characters may write to you of their own accord, all writers together. A letter held back waits for a later day. Replies to your letters, summons, divorce, blackmail and news of your children are never held.")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
+      public Dropdown<McmChoice> UnaskedLetterPace { get; set; } =
+         McmChoice.List(1, "{=CR_MCM_UnaskedLetterPace_Rarely}One in Ten Days", "{=CR_MCM_UnaskedLetterPace_Balanced}One in Five Days", "{=CR_MCM_UnaskedLetterPace_Often}One in Two Days", "{=CR_MCM_UnaskedLetterPace_NoLimit}No Limit"); // default: One in Five Days
+
       // SgtAlexGreen (Nexus, 04/11/2026): "letters being written when they are sent instead of opened? ... I click to open a
       // letter and then have to wait for it to be generated". Off by default: a letter never opened then costs nothing.
       [SettingPropertyBool("{=CR_MCM_WriteLettersOnArrival}Write Letters on Arrival", RequireRestart = false, Order = 13,

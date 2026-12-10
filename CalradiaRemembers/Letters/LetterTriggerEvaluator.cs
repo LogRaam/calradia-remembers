@@ -111,10 +111,12 @@ namespace CalradiaRemembers.Letters
          // The ribbon bookmark: a correspondent the player awaits writes first (priority only).
          foreach (LetterCandidate c in pool) c.Awaited = store.Get(c.SenderId)?.LettersAwaited == true;
 
-         // The letter box, step 4 (Gabriel, 31/10/2026, "sans reglage pour le moment"): no budget and no turn asked of the
-         // world's initiative. A letter costs nothing until opened and waits unopened, so every ready letter is sent today,
-         // one per sender; each sender's own wait between letters (CanSendLetter) is what spaces a correspondence.
-         IReadOnlyList<LetterCandidate> released = LetterMailboxPolicy.ReleasedToday(pool, today);
+         // The letter box, step 4 (Gabriel, 31/10/2026, "sans reglage pour le moment"): one per sender. Then the pace of
+         // unasked letters (Dutch [CHIM], 10/12/2026; Gabriel: a letter enriches the world but takes the player out of it):
+         // across every writer, an unasked letter only when its turn has come; the others wait for a later day.
+         IReadOnlyList<LetterCandidate> released = UnaskedLetterPacePolicy.Released(
+            LetterMailboxPolicy.ReleasedToday(pool, today),
+            new UnaskedLetterPaceFacts {Pace = ModSettings.UnaskedLetterPace, Today = today, LastUnaskedSentDay = LastUnaskedSentDay(store.ListIds().Select(store.Get))});
          foreach (LetterCandidate c in released)
          {
             if (!release.TryGetValue(c, out Action act)) continue;
@@ -905,6 +907,14 @@ namespace CalradiaRemembers.Letters
                   llmServices, store, today);
          }
       }
+
+      /// <summary>The day the last letter written to the player of a character's own accord was sealed, by anyone; null if none.</summary>
+      internal static int? LastUnaskedSentDay(IEnumerable<NpcProfile> profiles) // internal: cr.test unasked_letter_pace
+         => profiles?.Where(p => p?.SentLetters != null)
+                    .SelectMany(p => p.SentLetters)
+                    .Where(l => l != null && LetterBoxPolicy.IsUnasked(l.Reason))
+                    .Select(l => (int?) l.SentOnDay)
+                    .Max();
 
       /// <summary>True for the player's own spouse or a committed consort: the ones the spouse road speaks for.</summary>
       private static bool IsSpouseOrConsort(Hero hero, NpcProfile profile)

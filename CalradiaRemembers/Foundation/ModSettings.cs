@@ -101,6 +101,14 @@ namespace CalradiaRemembers.Foundation
       /// <summary>Characters write to the player of their own accord; off, only the letters that matter still come (on without MCM).</summary>
       public static bool UnaskedLetters => CrSettings.Instance?.UnaskedLetters ?? true;
 
+      /// <summary>How often characters may write of their own accord (Dutch [CHIM], 10/12/2026); one in five days without MCM.</summary>
+      public static Logic.Letters.UnaskedLetterPace UnaskedLetterPace => CrSettings.Instance?.UnaskedLetterPace?.Choice() switch {
+         "One in Ten Days" => Logic.Letters.UnaskedLetterPace.Rarely,
+         "One in Two Days" => Logic.Letters.UnaskedLetterPace.Often,
+         "No Limit" => Logic.Letters.UnaskedLetterPace.NoLimit,
+         _ => Logic.Letters.UnaskedLetterPace.Balanced
+      };
+
       /// <summary>Each letter is written as it reaches the box (SgtAlexGreen, 04/11/2026); off: written when opened.</summary>
       public static bool WriteLettersOnArrival => CrSettings.Instance?.WriteLettersOnArrival ?? false;
 

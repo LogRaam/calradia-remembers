@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 740 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1987 types in 64 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1990 types in 64 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 313 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2734,7 +2734,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `LegendPolicy` | public static class | Which battles pass into legend, who has heard of them, and how each tells it. |
 | `LegendTellerFacts` | public class | What ties one character to a legend. |
 
-### CalradiaRemembers.Logic.Letters (58)
+### CalradiaRemembers.Logic.Letters (61)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2795,6 +2795,9 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `SecretHandoffKind` | public enum | How a carried secret changes hands. |
 | `SpouseLongingFacts` | public class | What decides whether a spouse or consort writes that she misses the player. |
 | `SpouseLongingPolicy` | public static class | When a spouse or consort away from the player writes that she misses the player: once a half-year, near its end. |
+| `UnaskedLetterPace` | public enum | How often characters may write to the player of their own accord. |
+| `UnaskedLetterPaceFacts` | public class | What the pace of unasked letters reads. |
+| `UnaskedLetterPacePolicy` | public static class | Which of today's letters the pace lets through: every asked one, and an unasked one only when its turn has come. |
 | `WhereaboutsFacts` | public class | Where someone is, as the letter needs it. |
 
 ### CalradiaRemembers.Logic.Marriage (46)

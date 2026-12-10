@@ -310,6 +310,12 @@
     <string id="CR_MCM_LetterRidersOnMap_Hint" text="On: a rider carries each letter to you across the map. Off: no rider comes; a letter reaches your box on its date instead and cannot be intercepted on the way. Riders already out turn back within a day. Your own letters still ride." />
     <string id="CR_MCM_UnaskedLetters" text="Unasked Letters" />
     <string id="CR_MCM_UnaskedLetters_Hint" text="Off: characters stop writing of their own accord. Still come: replies to your letters, war summons and levies, divorce, news of your children and their support, blackmail, threats, a courtship's answer, patrol reports, farewells, other mods' letters." />
+    <string id="CR_MCM_UnaskedLetterPace" text="Unasked Letters Pace" />
+    <string id="CR_MCM_UnaskedLetterPace_Hint" text="How often characters may write to you of their own accord, all writers together. A letter held back waits for a later day. Replies to your letters, summons, divorce, blackmail and news of your children are never held." />
+    <string id="CR_MCM_UnaskedLetterPace_Rarely" text="One in Ten Days" />
+    <string id="CR_MCM_UnaskedLetterPace_Balanced" text="One in Five Days" />
+    <string id="CR_MCM_UnaskedLetterPace_Often" text="One in Two Days" />
+    <string id="CR_MCM_UnaskedLetterPace_NoLimit" text="No Limit" />
     <string id="CR_MCM_WriteLettersOnArrival" text="Write Letters on Arrival" />
     <string id="CR_MCM_WriteLettersOnArrival_Hint" text="On: each letter is written as it reaches your box, so it opens at once. Off: written when you open it, so a letter you throw away or never open costs nothing. The text is as of the day it was sent either way." />
     <string id="CR_MCM_CaptorConversations" text="Captor Conversations" />

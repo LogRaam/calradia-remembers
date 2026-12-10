@@ -11,7 +11,7 @@ player says "I turned it off and it still happens", the readers listed here are 
 it is missing from the list. Read from syntax; blind spots in the header of `SettingsReadersMap.cs` (a value handed
 on to the SDK or a helper shows only where it is read).
 
-135 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
+136 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
 and so are the setup guides that set a setting (they write it, they do not obey it). **A new setting is also
 explained by a guide (a theme in `Logic/Setup/Guides`) or listed, with its reason, in `OptionGuidesTests.NotYetGuided`**;
 a guides cell of (none) is a setting no guide explains yet.
@@ -75,6 +75,7 @@ Fine when the setting governs one thing. Worth a look when its hint promises mor
 | Speech Habits (`SpeechHabits`) | `EncounterContextBuilder.ResolveCharacterVoice` |
 | Story Log (`StoryLogging`) | `StoryLog.IsEnabled` |
 | Strategic Assessment (AI) (`EnableStrategicAssessment`) | `StrategicAssessmentService.Populate` |
+| Unasked Letters Pace (`UnaskedLetterPace`) | `LetterTriggerEvaluator.EvaluateDaily` |
 | War duty window (days) (`WarDutyWindowDays`) | `WarDutyBehavior.Live` |
 | War levy scale (%) (`WarLevyScalePercent`) | `WarDutyBehavior.Open` |
 | Witness Density (`WitnessDensity`) | `WitnessResolver.ResolveAutoWitnesses` |
@@ -156,6 +157,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Scene Narration (`SceneNarration`) | `ChatViewModel.AppendModelNarration`, `ChatViewModel.ApplyDramaturgeReading`, `ChatViewModel.ComposedOpeningFactsFor`, `ChatViewModel.NarrateReactionAsync`, `LlmServices.BuildPromptBuilder`, `LlmServices.ChatService` | Connection or Chat setup, Conversations guide | 3 |
 | Strategic Assessment (AI) (`EnableStrategicAssessment`) | `StrategicAssessmentService.Populate` | World guide | 0 |
 | Unasked Letters (`UnaskedLetters`) | `LetterBox.IsSilenced`, `LetterTriggerEvaluator.EvaluateDaily`, `StanceConsequenceBehavior.TryWrite` | Letters guide | 2 |
+| Unasked Letters Pace (`UnaskedLetterPace`) | `LetterTriggerEvaluator.EvaluateDaily` | Letters guide | 1 |
 | Voiced captive aggressors (`VoicedCaptiveAggressors`) | `ChatViewModel.CaptiveVictimBondNow`, `ChatViewModel.CaptorAppetiteForBeat`, `ChatViewModel.DrawCaptorAppetites`, `ChatViewModel.ResolveVoicedAggressorForBeat`, `ChatViewModel.RunCaptiveSceneContinuationAsync`, `ChatViewModel.RunLlmExchangeAsync`, `ChatViewModel.SceneContinuityNoteNow`, `ChatViewModel.SharedBeatNow` | (none) | 0 |
 | Witness Density (`WitnessDensity`) | `WitnessResolver.ResolveAutoWitnesses` | Conversations guide | 1 |
 | Women In The Ranks (`WomenInRanks`) | `WomenInRanksPatch.Postfix` | World guide | 0 |

@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-883 rules read 637 facts.
+884 rules read 638 facts.
 
 ## Facts read by more than one rule
 
@@ -1245,6 +1245,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `TroopGiftFacts`: `Hero.GetRelation`, `MemberRoster.TotalManCount`, `MobileParty.MemberRoster`, `Party.PartySizeLimit`, `TroopRoster.GetTroopRoster`
 - `TroopLoanFacts`: `Hero.GetRelation`, `MemberRoster.TotalManCount`, `MobileParty.MemberRoster`, `Party.PartySizeLimit`, `TroopRoster.GetTroopRoster`
 - `TurnArbiter.WhoToJudge`: `StatureReader.Player`
+- `UnaskedLetterPaceFacts`: `ModSettings.UnaskedLetterPace`
 - `UnionChildFacts`: `Hero.Clan`, `Hero.Spouse`
 - `UnionFacts`: `Clan.Kingdom`, `Kingdom.Culture`, `Kingdom.RulingClan`
 - `UnknownActionNotice.Compose`: `ModSettings.ReportUnsupportedActions`
