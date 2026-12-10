@@ -354,9 +354,10 @@ one too long, a sender who cannot write now or a recipient who cannot receive (d
   no rider. `SendBetweenInDays(sender, recipient, body, "MyMod", days)` asks for that on purpose (0 to 60 days), for a
   mod that puts its own rider on the map and calls `Intercept` when it is caught.
 - **`undeliverable`**: the recipient died or left the world before it arrived.
+- **The player catches it** (beats the courier, or you call `Intercept(id, Hero.MainHero)`): on the first quiet hour on
+  the map it opens in CR's letter window as a letter read, not addressed to them (from whom, to whom, how long ago), with
+  no Reply. It joins no correspondence and no letter box, and raises no `SetAside`.
 - A finished letter is kept 120 days, then forgotten: `GetStatus` then answers `unknown`.
-
-Not yet: a letter the player catches shown in CR's letter window (planned).
 
 ### Lords with aims of their own (`CrAims`, since 2.7.19)
 

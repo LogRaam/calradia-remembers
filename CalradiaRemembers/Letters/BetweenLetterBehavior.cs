@@ -93,8 +93,11 @@ namespace CalradiaRemembers.Letters
       /// <summary>The day it turned out undeliverable (the recipient died or left the world on the way).</summary>
       public int? UndeliverableOnDay { get; set; }
 
-      /// <summary>The player took it and has it to read in the letter window (increment 3).</summary>
+      /// <summary>The player took it, so it opens in the letter window once the map is quiet.</summary>
       public bool TakenByPlayer { get; set; }
+
+      /// <summary>The player has had it shown in the letter window.</summary>
+      public bool ShownToPlayer { get; set; }
 
       /// <summary>The day it ended, whichever way: null while it is on the road.</summary>
       [JsonIgnore]
@@ -130,6 +133,7 @@ namespace CalradiaRemembers.Letters
       public override void RegisterEvents()
       {
          CampaignEvents.DailyTickEvent.AddNonSerializedListener(this, OnDailyTick);
+         CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, ShowWhatThePlayerTook);
          CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, _ => SendRidersAgain());
       }
 
@@ -310,7 +314,42 @@ namespace CalradiaRemembers.Letters
          _letters.Remove(letter);
       }
 
+      /// <summary>
+      ///   The letter as the letter window shows it to the player who took it: a copy, kept nowhere, so it joins no
+      ///   correspondence and no letter box (cr.test letters_between reads it too).
+      /// </summary>
+      internal static PendingLetter AsShown(BetweenLetter letter)
+         => letter == null
+            ? null
+            : new PendingLetter {
+               Id = letter.Id, SenderId = letter.SenderId, SenderName = letter.SenderName, Content = letter.Body, SentOnDay = letter.SentOnDay,
+               DispatchDay = letter.SentOnDay, DeliveryDay = letter.DeliveryDay, Reason = LetterReason.FromAnotherMod, IsDelivered = true
+            };
+
       #region private
+
+      /// <summary>
+      ///   tashmetu (08/12/2026): a letter the player took "in your letter window as a letter read, not addressed to them".
+      ///   Opened on the first quiet hour on the map after the fight, one at a time, never over a menu, a mission or another
+      ///   letter.
+      /// </summary>
+      private void ShowWhatThePlayerTook()
+      {
+         try
+         {
+            BetweenLetter taken = _letters.FirstOrDefault(l => l.TakenByPlayer && !l.ShownToPlayer);
+            if (taken == null || !LetterBox.OnTheMap() || LetterWindowManager.IsOpen
+                || TaleWorlds.CampaignSystem.Encounters.PlayerEncounter.Current != null) return;
+
+            taken.ShownToPlayer = true;
+            ModLog.Info($"[LETTER-BETWEEN] the player reads the letter they took: {taken.SenderName} -> {taken.RecipientName} ({taken.Id}).");
+            LetterWindowManager.OpenCaught(AsShown(taken), HeroById(taken.SenderId), taken.RecipientName);
+         }
+         catch (Exception ex)
+         {
+            ModLog.Error($"[LETTER-BETWEEN] showing a taken letter failed: {ex.GetType().Name}: {ex.Message}");
+         }
+      }
 
       private void OnDailyTick()
       {

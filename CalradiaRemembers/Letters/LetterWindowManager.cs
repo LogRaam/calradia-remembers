@@ -74,6 +74,10 @@ namespace CalradiaRemembers.Letters
       public static void OpenRead(PendingLetter letter, NpcProfile senderProfile)
          => OpenWith(vm => vm.SetupRead(letter, senderProfile));
 
+      /// <summary>Reads a letter between two other characters the player took on the road: no Reply, nothing answered.</summary>
+      public static void OpenCaught(PendingLetter letter, Hero sender, string recipientName)
+         => OpenWith(vm => vm.SetupReadCaught(letter, sender, recipientName));
+
       /// <summary>Opens a reply parchment showing the received letter above the player's answer.</summary>
       public static void OpenReply(PendingLetter letter, NpcProfile profile, Hero npcHero)
          => OpenWith(vm => vm.SetupReply(letter, profile, npcHero));

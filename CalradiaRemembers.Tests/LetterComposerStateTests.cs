@@ -116,5 +116,19 @@ namespace CalradiaRemembers.Tests
             state.ShowsAcknowledge.Should().BeFalse();
             state.ShowsReplyButton.Should().BeFalse();
         }
+
+        // tashmetu (08/12/2026): a letter the player caught on the road shows "as a letter read, not addressed to them". It
+        // was written to someone else, so a Reply would answer the sender as if the player were its recipient; only putting
+        // it down is offered.
+        [Test]
+        public void GIVEN_a_letter_caught_on_the_road_WHEN_laying_out_THEN_it_can_be_read_and_put_down_but_not_answered()
+        {
+            var state = new LetterComposerState(LetterWindowMode.ReadCaught);
+            state.ShowsReceivedBody.Should().BeTrue();
+            state.ShowsAcknowledge.Should().BeTrue();
+            state.ShowsReplyButton.Should().BeFalse();
+            state.ShowsInput.Should().BeFalse();
+            state.ShowsSend.Should().BeFalse();
+        }
     }
 }

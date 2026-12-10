@@ -66,7 +66,7 @@ namespace CalradiaRemembers.Letters
       public string AcknowledgeButtonText => CrText.T("{=CR_LETTER_Acknowledge}Acknowledge");
 
       [DataSourceProperty]
-      public string CloseButtonText => _state.Mode == LetterWindowMode.Read
+      public string CloseButtonText => _state.Mode == LetterWindowMode.Read || _state.Mode == LetterWindowMode.ReadCaught
          ? CrText.T("{=CR_COMMON_Close}Close")
          : CrText.T("{=CR_COMMON_Cancel}Cancel");
 
@@ -653,6 +653,27 @@ namespace CalradiaRemembers.Letters
          _senderHeading = ComposeSenderHeading(letter, senderProfile?.Name);
          _panelHeight = ReadHeight;
          ResolvePortrait(Hero.FindFirst(h => h.StringId == senderProfile?.Id));
+         RefreshFromState();
+      }
+
+      /// <summary>
+      ///   A letter between two other characters the player took on the road (tashmetu, 08/12/2026): shown as a letter read,
+      ///   not addressed to them. No sender profile is bound, so putting it down moves no correspondence and raises no
+      ///   set-aside notice; there is no Reply.
+      /// </summary>
+      public void SetupReadCaught(PendingLetter letter, Hero sender, string recipientName)
+      {
+         _letter = letter;
+         _profile = null;
+         _state = new LetterComposerState(LetterWindowMode.ReadCaught);
+         string from = letter?.SenderName ?? sender?.Name?.ToString() ?? "?";
+         _title = $"A LETTER FROM {from.ToUpperInvariant()} TO {(recipientName ?? "?").ToUpperInvariant()}";
+         string age = letter == null ? null : LetterAgeDescriber.Describe(letter.SentOnDay, (int) CampaignTime.Now.ToDays);
+         _senderHeading = string.IsNullOrEmpty(age)
+            ? $"Taken from {from}'s courier, written to {recipientName}"
+            : $"Taken from {from}'s courier, written to {recipientName}, {age}";
+         _panelHeight = ReadHeight;
+         ResolvePortrait(sender);
          RefreshFromState();
       }
 

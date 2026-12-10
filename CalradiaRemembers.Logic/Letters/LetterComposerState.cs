@@ -19,7 +19,14 @@ namespace CalradiaRemembers.Logic.Letters
         Compose,
 
         /// <summary>Replying to a received letter (its body shown above the reply).</summary>
-        Reply
+        Reply,
+
+        /// <summary>
+        ///   Reading a letter between two other characters the player took on the road (CrLetters.SendBetween, tashmetu
+        ///   08/12/2026: "showing it in your letter window as a letter read, not addressed to them"): it is not theirs to
+        ///   answer, so it can only be put down.
+        /// </summary>
+        ReadCaught
     }
 
     /// <summary>
@@ -45,10 +52,10 @@ namespace CalradiaRemembers.Logic.Letters
         public bool ShowsInput => Mode == LetterWindowMode.Compose || Mode == LetterWindowMode.Reply;
 
         /// <summary>The received letter's body is shown when reading it or replying to it.</summary>
-        public bool ShowsReceivedBody => Mode == LetterWindowMode.Read || Mode == LetterWindowMode.Reply;
+        public bool ShowsReceivedBody => Mode == LetterWindowMode.Read || Mode == LetterWindowMode.Reply || Mode == LetterWindowMode.ReadCaught;
 
         /// <summary>Acknowledge / Reply choices belong only to a just-delivered letter being read.</summary>
-        public bool ShowsAcknowledge => Mode == LetterWindowMode.Read;
+        public bool ShowsAcknowledge => Mode == LetterWindowMode.Read || Mode == LetterWindowMode.ReadCaught;
 
         /// <summary>The Reply button (turns a read into a reply) shows only while reading.</summary>
         public bool ShowsReplyButton => Mode == LetterWindowMode.Read;
