@@ -457,6 +457,9 @@ namespace CalradiaRemembers.Letters
          BetweenLetter letter = Find(letterId);
          if (letter is not {OnTheRoad: true}) return;
 
+         // The engine raises MobilePartyDestroyed BEFORE RemoveParty (DestroyPartyAction, 1.5.7): the party is still active
+         // here, so Intercept must not find it and disband it a second time inside its own destruction.
+         letter.CourierPartyId = null;
          Hero by = destroyer?.MobileParty == MobileParty.MainParty ? Hero.MainHero : destroyer?.LeaderHero ?? destroyer?.Owner;
          if (by?.Clan?.IsBanditFaction == true) by = null;
          Intercept(letterId, by, destroyer == null ? "caught by a band" : $"courier beaten by {destroyer.Name}");

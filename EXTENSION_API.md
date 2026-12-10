@@ -342,8 +342,8 @@ remembers writing it from the moment it leaves; on arrival the recipient remembe
 body, so they can speak of it). Null when refused: the player as one of the two, the same character twice, no body or
 one too long, a sender who cannot write now or a recipient who cannot receive (dead, captive, out of the world).
 
-- **Caught on the road.** `Intercept(id, byHero)`, or the courier beaten on the map by the player, a lord's party or a
-  band: the status becomes `intercepted`, the letter never arrives and is never sent again, neither the sender nor the
+- **Caught on the road.** On their own, only bands (CR's courier roll) and the player catch a courier: other lords' parties
+  pass it by, as they pass CR's couriers. A lord catches one when your mod calls `Intercept(id, lord)`. Either way the status becomes `intercepted`, the letter never arrives and is never sent again, neither the sender nor the
   recipient remembers it delivered, and whoever took it remembers having read it (the player has no memory). CR's own
   courier secrets do not react to your letters: what follows is yours, through `Intercepted`. `Intercept` is not stopped
   by Invulnerable Couriers, which only keeps bandits off.
@@ -353,7 +353,8 @@ one too long, a sender who cannot write now or a recipient who cannot receive (d
 - **No rider.** With no land route, or a sender with no clan or no place, the letter arrives on the courier's day with
   no rider. `SendBetweenInDays(sender, recipient, body, "MyMod", days)` asks for that on purpose (0 to 60 days), for a
   mod that puts its own rider on the map and calls `Intercept` when it is caught.
-- **`undeliverable`**: the recipient died or left the world before it arrived.
+- **`undeliverable`**: the recipient died, left the world or was taken prisoner before it arrived; the letter ends there
+  and is not held for their release.
 - **The player catches it** (beats the courier, or you call `Intercept(id, Hero.MainHero)`): on the first quiet hour on
   the map it opens in CR's letter window as a letter read, not addressed to them (from whom, to whom, how long ago), with
   no Reply. It joins no correspondence and no letter box, and raises no `SetAside`.
