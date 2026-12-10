@@ -25,6 +25,14 @@ namespace CalradiaRemembers.Logic.Letters
 
       /// <summary>Their home settlement, for someone with no party who is nowhere else; null when none.</summary>
       public string HomeName { get; set; }
+
+      /// <summary>
+      ///   The settlement they are nearest to while travelling (no settlement of their own), so a writer on the march
+      ///   names a real place instead of only "in the field". Modslave (Discord, 09/12/2026): letters said "come to X"
+      ///   while the writer was on patrol elsewhere; told only "in the field", the model invented a town. Null when in
+      ///   a settlement already, or when no nearby place can be read.
+      /// </summary>
+      public string NearbyPlaceName { get; set; }
    }
 
    /// <summary>The whereabouts wording of a letter. Pure.</summary>
@@ -39,7 +47,15 @@ namespace CalradiaRemembers.Logic.Letters
          if (f == null) return null;
          if (!string.IsNullOrWhiteSpace(f.SettlementName)) return $"within {f.SettlementName}";
          if (f.InParty)
-            return f.InArmy ? "on campaign with the army, in the field" : "in the field, on the march with your own retinue";
+         {
+            // Modslave (Discord, 09/12/2026): a writer on the march told only "in the field" led the model to invent a
+            // town. Name the nearest place when it is known, so the writer can ground an honest "I am near X" instead.
+            string near = string.IsNullOrWhiteSpace(f.NearbyPlaceName) ? "" : $" near {f.NearbyPlaceName.Trim()}";
+
+            return f.InArmy
+               ? $"on campaign with the army, in the field{near}"
+               : $"in the field{near}, on the march with your own retinue";
+         }
 
          return string.IsNullOrWhiteSpace(f.HomeName) ? null : $"at home in {f.HomeName}";
       }

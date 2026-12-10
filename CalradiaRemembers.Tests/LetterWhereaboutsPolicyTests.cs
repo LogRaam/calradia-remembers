@@ -47,11 +47,33 @@ namespace CalradiaRemembers.Tests
          LetterWhereaboutsPolicy.ForWriter(new WhereaboutsFacts {SettlementName = "Pravend"}).Should().Be("within Pravend");
       }
 
-      // The writer's own phrase is unchanged: it is addressed to the writer, so "your own retinue" is theirs.
+      // The writer's own phrase is unchanged when no nearby place is known: it is addressed to the writer, so "your own
+      // retinue" is theirs, and a traveller with nowhere named still reads as before.
       [Test]
       public void GIVEN_the_writer_on_the_march_WHEN_placed_THEN_it_is_the_writers_own_retinue()
       {
          LetterWhereaboutsPolicy.ForWriter(new WhereaboutsFacts {InParty = true, MenInParty = 30}).Should().Be("in the field, on the march with your own retinue");
+      }
+
+      // STAKE: Modslave (Discord, 09/12/2026): a letter said "come to X" while the writer was on patrol elsewhere. Told
+      // only "in the field", the model invented a town. When the nearest place is known, the writer names it, so it can
+      // ground an honest "I am near X" instead of a made-up destination. Both the lone march and the army march carry it.
+      [Test]
+      public void GIVEN_a_writer_on_the_march_near_a_place_WHEN_placed_THEN_that_place_is_named()
+      {
+         LetterWhereaboutsPolicy.ForWriter(new WhereaboutsFacts {InParty = true, MenInParty = 30, NearbyPlaceName = "Lycaron"})
+            .Should().Be("in the field near Lycaron, on the march with your own retinue");
+         LetterWhereaboutsPolicy.ForWriter(new WhereaboutsFacts {InParty = true, InArmy = true, NearbyPlaceName = "Lycaron"})
+            .Should().Be("on campaign with the army, in the field near Lycaron");
+      }
+
+      // STAKE: a writer safe within a settlement names that settlement, never the "nearby" one: being IN a town wins, so
+      // the nearby hint is ignored when there is a real location, and the writer never reads as merely "near" where they are.
+      [Test]
+      public void GIVEN_a_writer_inside_a_town_WHEN_also_near_another_THEN_the_town_they_are_in_wins()
+      {
+         LetterWhereaboutsPolicy.ForWriter(new WhereaboutsFacts {SettlementName = "Pravend", NearbyPlaceName = "Lycaron"})
+            .Should().Be("within Pravend");
       }
    }
 }

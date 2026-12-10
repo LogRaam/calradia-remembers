@@ -56,7 +56,7 @@ shipped). `sealed`: cannot be turned off, moved or reworded; `required`: cannot 
 | 39 | `legend` | `AppendLegend` | prefix |  |  |  | The player, a vassal who sat out the war, stands before this liege to answer for it (Maifailun and Gabriel, 15/10/2026: a summons, then a levy in coin, else troops, horses or arms, else a fief). |
 | 40 | `active_quests` | `AppendActiveQuests` | prefix |  |  | s.Context?.PlayerStatus != PlayerStatusVsNpc.Captive && s.Context?.SuppressQuests != true | (no summary) |
 | 41 | `native_quest_note` | `AppendNativeQuestNote` | prefix |  |  | s.Context?.PlayerStatus != PlayerStatusVsNpc.Captive && s.Context?.SuppressQuests != true | Surfaces the tasks this NPC has given the player, split by state: outstanding (not yet done — the NPC may ask after it but has no proof), done-and-ready (the host verified the deed; the NPC may acknowledge it and emit [Q... |
-| 42 | `no_appointments` | `AppendNoAppointments` | prefix |  |  |  | The one promise the game cannot keep. yozakura12 (Nexus, 19/09/2026): "NPCs tell me when and where to meet them. |
+| 42 | `no_appointments` | `AppendNoAppointments` | prefix |  | aware |  | The one promise the game cannot keep. yozakura12 (Nexus, 19/09/2026): "NPCs tell me when and where to meet them. |
 | 43 | `current_stance` | `AppendCurrentStance` | prefix |  |  |  | (no summary) |
 | 44 | `regard_shadow_note` | `AppendRegardShadowNote` | prefix |  |  |  | Renders EncounterContext.GrudgeNote verbatim, when the host supplied one for this NPC this conversation. |
 | 45 | `stance_note` | `AppendStanceNote` | prefix |  |  |  | Posture block. |

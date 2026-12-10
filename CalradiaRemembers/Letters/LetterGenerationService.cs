@@ -19,6 +19,7 @@ using NpcMemoryService.Core.Prompts;
 using NpcMemoryService.Core.Services;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
+using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
 
 #endregion
@@ -67,6 +68,9 @@ namespace CalradiaRemembers.Letters
       /// <summary>Test seam (cr.test all): the phrase a letter places the player with right now.</summary>
       internal static string DebugPlayerWhereabouts() => Hero.MainHero == null ? null : LetterWhereaboutsPolicy.ForPlayer(WhereaboutsOf(Hero.MainHero));
 
+      /// <summary>Test seam (cr.test all): the phrase a letter places a given WRITER with right now.</summary>
+      internal static string DebugWriterWhereabouts(Hero hero) => WhereaboutsForHero(hero);
+
       /// <summary>Where a hero is, as facts for LetterWhereaboutsPolicy (the writer's phrase and the player's differ).</summary>
       private static WhereaboutsFacts WhereaboutsOf(Hero hero)
       {
@@ -79,8 +83,37 @@ namespace CalradiaRemembers.Letters
             InArmy = party?.Army != null,
             MenInParty = party?.MemberRoster?.TotalManCount ?? 0,
             // No settlement and no party: a settled notable or lady is at her own hall.
-            HomeName = hero.HomeSettlement?.Name?.ToString()
+            HomeName = hero.HomeSettlement?.Name?.ToString(),
+            // On the march with no settlement of their own: the nearest town or castle, so the writer can ground an
+            // honest "I am near X" instead of inventing a town to be summoned to (Modslave, Discord 09/12/2026).
+            NearbyPlaceName = settlement == null && party != null ? NearestTownOrCastleName(party) : null
          };
+      }
+
+      /// <summary>The nearest town or castle to a travelling party, by map distance, or null when none can be read.</summary>
+      private static string NearestTownOrCastleName(MobileParty party)
+      {
+         try
+         {
+            var pos = party.GetPosition2D;
+            Settlement best = null;
+            var bestDist = float.MaxValue;
+            foreach (Settlement s in Settlement.All)
+            {
+               if (!(s.IsTown || s.IsCastle)) continue;
+               float d = s.GetPosition2D.Distance(pos);
+               if (!(d < bestDist)) continue;
+
+               bestDist = d;
+               best = s;
+            }
+
+            return best?.Name?.ToString();
+         }
+         catch
+         {
+            return null;
+         }
       }
 
       /// <summary>
