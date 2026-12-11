@@ -672,6 +672,22 @@ namespace CalradiaRemembers.Letters
          return string.Join("\n", kept).TrimEnd();
       }
 
+      /// <summary>
+      ///   Opens a courtship once the player has answered the admirer's letters often enough (Gabriel 10/12/2026: "Oui une
+      ///   romance mais seulement si il y a un fil de conversation avec disons 3 repliques du joueur"). Ordinary romance
+      ///   rules carry it from there. Returns true when it opened.
+      /// </summary>
+      internal static bool OpenAdmirerRomanceIfDue(NpcProfile profile, int playerReplies) // internal: cr.test tournament_admirer
+      {
+         if (profile?.Romantic == null) return false;
+         if (!Logic.Tournaments.TournamentAdmirerPolicy.OpensRomance(playerReplies, profile.Romantic.Status)) return false;
+
+         profile.Romantic.Status = RomanticStatus.Courting;
+         ModLog.Info($"[LETTER] {profile.Name}: the admirer's letters became a courtship ({playerReplies} replies).");
+
+         return true;
+      }
+
       private static async Task GenerateReplyAsync(
          NpcProfile profile,
          Hero giverHero,
@@ -688,6 +704,11 @@ namespace CalradiaRemembers.Letters
          // IdentityCrysys (08/10/2026): a reply to the "why no reply?" follow-up is about the thread, not the silence the
          // player has just broken; with the follow-up's reason, every reply after it reproached the player again.
          LetterReason replyReason = CalradiaRemembers.Logic.Letters.LetterReplyReason.Of(originalLetter.Reason);
+         // Gabriel 10/12/2026: the admirer's thread opens a romance at the player's third reply, and is ordinary romantic
+         // correspondence from then.
+         bool admirerThread = originalLetter.Reason == LetterReason.TournamentAdmirer;
+         int admirerReplies = admirerThread ? Logic.Tournaments.TournamentAdmirerPolicy.PlayerRepliesInThread(profile.SentLetters) : 0;
+         if (admirerThread) replyReason = Logic.Tournaments.TournamentAdmirerPolicy.ReplyReason(admirerReplies);
          string writtenBy = CorrespondenceRank.WrittenByFor(giverHero, profile, replyReason);
          bool onPatrol = Missions.CompanionPatrolBehavior.Instance?.IsPatrolling(profile.Id) == true;
          string message = LetterPromptBuilder.BuildReplyLetterMessage(
@@ -731,6 +752,7 @@ namespace CalradiaRemembers.Letters
          {
             profile.SentLetters.Add(reply);
             LetterRegardService.Apply(profile, tone, today);
+            if (admirerThread) OpenAdmirerRomanceIfDue(profile, admirerReplies);
             store.Set(profile);
             ModLog.Info($"[LETTER] reply queued from {profile.Name}, courier dispatches day {today}.");
          });

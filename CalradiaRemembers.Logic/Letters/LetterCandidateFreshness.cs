@@ -39,6 +39,8 @@ namespace CalradiaRemembers.Logic.Letters
             {
                 case LetterReason.BattleVictory:
                 case LetterReason.TournamentVictory:
+                case LetterReason.TournamentResult:
+                case LetterReason.TournamentAdmirer:
                     return CongratulationFreshnessDays;
 
                 case LetterReason.BirthAnnouncement:

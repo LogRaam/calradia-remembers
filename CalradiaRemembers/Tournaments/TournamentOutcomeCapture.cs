@@ -51,6 +51,7 @@ namespace CalradiaRemembers.Tournaments
          if (rounds == null) return null;
 
          var bouts = new List<TournamentBout>();
+         var field = new List<string>();
          var eliminatedRound = 0;
 
          for (var r = 0; r < rounds.Length; r++)
@@ -60,7 +61,16 @@ namespace CalradiaRemembers.Tournaments
 
             foreach (TournamentMatch match in round.Matches)
             {
-               if (match == null || !MatchHasPlayer(match)) continue;
+               if (match == null) continue;
+
+               foreach (TournamentParticipant p in match.Participants)
+               {
+                  CharacterObject c = p?.Character;
+                  if (c != null && !c.IsPlayerCharacter && c.IsHero && c.HeroObject != null && !field.Contains(c.HeroObject.StringId))
+                     field.Add(c.HeroObject.StringId);
+               }
+
+               if (!MatchHasPlayer(match)) continue;
 
                var opponents = new List<string>();
                foreach (TournamentParticipant p in match.Participants)
@@ -86,7 +96,7 @@ namespace CalradiaRemembers.Tournaments
             : null;
          string town = behavior.Settlement?.Name?.ToString() ?? "";
 
-         return new TournamentResult(town, (int) CampaignTime.Now.ToDays, playerWon, eliminatedRound, championHeroId, bouts);
+         return new TournamentResult(town, (int) CampaignTime.Now.ToDays, playerWon, eliminatedRound, championHeroId, bouts) {FieldHeroIds = field};
       }
 
       private static bool MatchHasPlayer(TournamentMatch match)

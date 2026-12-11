@@ -24,7 +24,7 @@ the subject of news, and the verbs a model emits in conversation have their own 
 | `FiefAudience` | `FiefAudienceBehavior.EligibleHeroes` |
 | `HeldScene` | `ChatSceneStager.ReceiveOneAwaitingLandfall`, `ChatSceneStager.ReceiveOneAwaitingTheScreen` |
 | `Hostage` | `CouncilHostageBehavior.TryStart`, `HostageCandidateResolver.IsEligible` |
-| `Letter` | `BastardBehavior.SendDemandLetter`, `BastardBehavior.SendMotherNote`, `BetweenLetterBehavior.Send`, `CompanionHappinessBehavior.SendFarewell`, `CrLetters.DeliverWithId`, `HelpPleaBehavior.BestWriter`, `HelpPleaBehavior.SendReproaches`, `LetterGenerationService.QueueInitialLetter`, `LetterTriggerEvaluator.CanSendLetter`, `LetterTriggerEvaluator.CollectAimLetters`, `PrisonerEnvoyBehavior.OnHourlyTick`, `VillagesSparedLetterBehavior.RegardOfAWriter` |
+| `Letter` | `BastardBehavior.SendDemandLetter`, `BastardBehavior.SendMotherNote`, `BetweenLetterBehavior.Send`, `CompanionHappinessBehavior.SendFarewell`, `CrLetters.DeliverWithId`, `HelpPleaBehavior.BestWriter`, `HelpPleaBehavior.SendReproaches`, `LetterGenerationService.QueueInitialLetter`, `LetterTriggerEvaluator.CanSendLetter`, `LetterTriggerEvaluator.CollectAimLetters`, `PrisonerEnvoyBehavior.OnHourlyTick`, `TournamentMemoryFeeder.QueueAnAdmirerLetter`, `TournamentMemoryFeeder.QueueTheRivalLetter`, `VillagesSparedLetterBehavior.RegardOfAWriter` |
 | `MarriageProspect` | `MarriageProspectResolver.Build`, `MarriageProspectResolver.ResolveCandidate` |
 | `Plot` | `SchemeStore.SelectOvershadowingTargetFor` |
 | `RealmTidings` | `RealmTidingsBehavior.CanRelay` |

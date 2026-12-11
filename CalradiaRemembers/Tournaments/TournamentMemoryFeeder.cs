@@ -9,6 +9,10 @@
 // chmidt (Nexus, 23/10/2026): the lady of Hargard forgot the tournament the player won in her town. The lords and ladies
 // in town and the notables the player knows now keep a spectator's memory (TournamentAudiencePolicy), and each fighter's
 // memory ends with their own part in the lists, read from the combat journal of the tournament.
+// Gabriel 10/12/2026 ("il faut alimenter la competition [...] Donc 1 lettre et potentiellement deux"): this feeder is the
+// tournament's one letter decider. Won or lost, ONE rival writes in their own spirit (TournamentLetterPolicy); a win
+// with no hero to write falls back to a friend's congratulation; on a win an admirer may add a second letter
+// (TournamentAdmirerPolicy).
 
 #region
 
@@ -16,6 +20,8 @@ using System.Collections.Generic;
 using System.Linq;
 using CalradiaRemembers.Battles;
 using CalradiaRemembers.Behaviors;
+using CalradiaRemembers.Foundation;
+using CalradiaRemembers.Letters;
 using CalradiaRemembers.Logic;
 using CalradiaRemembers.Logic.Battles;
 using CalradiaRemembers.Logic.Tournaments;
@@ -26,6 +32,7 @@ using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
+using TaleWorlds.Core;
 
 #endregion
 
@@ -36,9 +43,9 @@ namespace CalradiaRemembers.Tournaments
    {
       private const int ChampionGossipMagnitude = 55; // clears the recent-matter WorldGossip threshold (55)
       /// <summary>
-      ///   Records a first-hand tournament memory on every hero the player had a decisive result against, queues the one
-      ///   crowing letter a lost tournament may draw (Gabriel 10/12/2026: one letter per tournament; a win's is the friends'
-      ///   congratulation, see <see cref="TournamentLetterPolicy" />), and seeds a gossip event for a champion who beat the player.
+      ///   Records a first-hand tournament memory on every hero the player had a decisive result against, decides the
+      ///   tournament's letters (one rival, or a friend on a win with no hero to write, and maybe an admirer on a win), and
+      ///   seeds a gossip event for a champion who beat the player.
       /// </summary>
       public static void Apply(TournamentResult result, Settlement town = null)
       {
@@ -48,17 +55,22 @@ namespace CalradiaRemembers.Tournaments
          // The tournament's own combat journal: the mission is still running when the final resolves.
          BattleFeatJournal journal = BattleFeatJournal.Current;
          var seen = new HashSet<string>();
-         var writers = new List<PendingFighterLetter>();
+         var fought = new List<FoughtHero>();
 
          foreach (TournamentBout bout in result.Bouts)
             foreach (string heroId in bout.OpponentHeroIds)
                if (!string.IsNullOrEmpty(heroId) && seen.Add(heroId))
-                  AddWriter(writers, RecordMemoryFor(behavior, result, heroId, journal));
+                  AddFought(fought, RecordMemoryFor(behavior, result, heroId, journal));
 
          if (!string.IsNullOrEmpty(result.ChampionHeroId) && seen.Add(result.ChampionHeroId))
-            AddWriter(writers, RecordMemoryFor(behavior, result, result.ChampionHeroId, journal));
+            AddFought(fought, RecordMemoryFor(behavior, result, result.ChampionHeroId, journal));
 
-         QueueTheOneFighterLetter(behavior, writers);
+         int? knockdowns = PlayerKnockdowns(journal);
+         string rival = QueueTheRivalLetter(behavior, result, fought, seen, knockdowns);
+         if (rival == null && result.PlayerWonTournament)
+            LetterTriggerEvaluator.NpcCongratulatePlayerForTournamentVictory(behavior, result.Day, FriendContext(result, knockdowns));
+         if (result.PlayerWonTournament) QueueAnAdmirerLetter(behavior, result, town, rival, knockdowns);
+
          RecordChampionGossip(result);
          RecordAudience(behavior, result, town, seen);
       }
@@ -103,33 +115,196 @@ namespace CalradiaRemembers.Tournaments
          return written;
       }
 
-      private static void AddWriter(List<PendingFighterLetter> writers, PendingFighterLetter writer)
+      private static void AddFought(List<FoughtHero> fought, FoughtHero hero)
       {
-         if (writer != null) writers.Add(writer);
+         if (hero != null) fought.Add(hero);
       }
 
-      // The tournament's one fighter letter: of every fighter who would crow, TournamentLetterPolicy picks one.
-      private static void QueueTheOneFighterLetter(NpcMemoryCampaignBehavior behavior, List<PendingFighterLetter> writers)
-      {
-         string pick = TournamentLetterPolicy.PickCrowingFighter(writers.Select(w => w.Writer));
-         PendingFighterLetter chosen = writers.FirstOrDefault(w => w.Writer.HeroId == pick);
-         NpcProfile profile = chosen == null ? null : behavior.Store.Get(chosen.Writer.HeroId);
-         if (profile == null) return;
+      // The player's own knockdowns across the tournament, from the journal; null when there is no journal (never guessed).
+      internal static int? PlayerKnockdowns(BattleFeatJournal journal) // internal: cr.test tournament_memory
+         => journal == null || !journal.IsTournament ? (int?) null : journal.TroopsFelled + journal.HeroesDowned.Count;
 
-         profile.LetterCandidates.Add(chosen.Intent);
+      // What the journal proved of how a won crown was taken, or empty.
+      private static string HowTheCrownWasWon(TournamentResult result, int? knockdowns)
+         => TournamentLetterPolicy.WonWithoutMuchFighting(result.PlayerWonTournament, knockdowns) ? TournamentLetterPolicy.FewKnockdownsLine(knockdowns.Value) : string.Empty;
+
+      // The friend's congratulation, for a win no hero of the tournament writes about.
+      private static string FriendContext(TournamentResult result, int? knockdowns)
+      {
+         string atTown = string.IsNullOrEmpty(result.TownName) ? "a tournament" : $"a tournament at {result.TownName}";
+         string how = HowTheCrownWasWon(result, knockdowns);
+
+         return string.IsNullOrEmpty(how) ? $"Player won {atTown}." : $"Player won {atTown}. {how}";
+      }
+
+      /// <summary>
+      ///   The tournament's one rival letter (Gabriel 10/12/2026: "il faut alimenter la competition"): of every hero who met
+      ///   the player, took the crown or (on a win) only shared the lists, TournamentLetterPolicy picks one, and they write
+      ///   in their own spirit. Returns the writer's id, or null when no hero writes.
+      /// </summary>
+      internal static string QueueTheRivalLetter(NpcMemoryCampaignBehavior behavior, TournamentResult result, List<FoughtHero> fought, ISet<string> seen, int? knockdowns) // internal: cr.test tournament_memory
+      {
+         var heroes = new Dictionary<string, FoughtHero>();
+         foreach (FoughtHero f in fought) heroes[f.Hero.StringId] = f;
+
+         if (result.PlayerWonTournament && result.FieldHeroIds != null)
+            foreach (string id in result.FieldHeroIds)
+            {
+               if (string.IsNullOrEmpty(id) || seen.Contains(id) || heroes.ContainsKey(id)) continue;
+
+               Hero hero = Hero.AllAliveHeroes?.FirstOrDefault(h => h != null && h.StringId == id);
+               if (hero == null || hero == Hero.MainHero) continue;
+
+               heroes[id] = new FoughtHero {Hero = hero, Standing = new TournamentStanding(TournamentRelation.None, false, 0)};
+            }
+
+         var candidates = heroes.Values.Select(f => CandidateOf(f)).ToList();
+         string pick = TournamentLetterPolicy.PickRival(candidates, result.PlayerWonTournament);
+         if (pick == null) return null;
+
+         FoughtHero chosen = heroes[pick];
+         if (!Mapping.HeroPresence.IsInTheWorld(chosen.Hero) || !Mapping.ActionGate.Allows(chosen.Hero, ActionKind.Letter)) return null;
+
+         NpcProfile profile = behavior.Store.Get(pick) ?? HeroProfileMapper.FromHero(chosen.Hero);
+         if (profile == null) return null;
+
+         RivalryTally tally = TournamentRivalryBehavior.Instance?.Tally(pick);
+         var meetings = new TournamentMeetings {
+            PlayerWins = tally?.PlayerWins ?? 0, YourWins = tally?.HeroWins ?? 0, RivalryFormed = tally?.Formed == true,
+            ThisBoutPlayerWon = chosen.Standing.Relation == TournamentRelation.LostToThePlayer ? true
+               : chosen.Standing.Relation == TournamentRelation.BeatThePlayer ? false
+               : (bool?) null
+         };
+
+         TournamentMemoryTone tone = RivalTone(chosen);
+         var parts = new List<string> {ComposeLetterContext(result, chosen.Standing, tone)};
+         string earlier = TournamentLetterPolicy.EarlierMeetingsLine(meetings);
+         if (!string.IsNullOrEmpty(earlier)) parts.Add(earlier);
+         string how = HowTheCrownWasWon(result, knockdowns);
+         if (!string.IsNullOrEmpty(how)) parts.Add(how);
+
+         profile.LetterCandidates.Add(new LetterCandidateIntent {
+            Reason = LetterReason.TournamentResult,
+            Context = string.Join(" ", parts),
+            EligibleSinceDay = result.Day,
+            BaseWeightOverride = 0 // derive from LetterWeights.BaseWeight(TournamentResult)
+         });
          behavior.Store.Set(profile);
-         Foundation.ModLog.Info($"[TOURNEY] {profile.Name} will crow by letter ({writers.Count} could have).");
+         ModLog.Info($"[TOURNEY] {profile.Name} will write as the rival ({tone}, {candidates.Count} could have).");
+
+         return pick;
       }
 
-      // A fighter who would write, and the letter they would send, held until the tournament's one letter is chosen.
-      private sealed class PendingFighterLetter
+      private static TournamentRivalCandidate CandidateOf(FoughtHero f)
       {
-         internal TournamentFighterWriter Writer;
-         internal LetterCandidateIntent Intent;
+         RivalryTally tally = TournamentRivalryBehavior.Instance?.Tally(f.Hero.StringId);
+         bool faced = f.Standing.Relation == TournamentRelation.BeatThePlayer || f.Standing.Relation == TournamentRelation.LostToThePlayer;
+         int total = (tally?.PlayerWins ?? 0) + (tally?.HeroWins ?? 0);
+
+         return new TournamentRivalCandidate {
+            HeroId = f.Hero.StringId, FacedThePlayer = faced, EliminatedThePlayer = f.Standing.Relation == TournamentRelation.BeatThePlayer,
+            IsChampion = f.Standing.IsChampion, Round = f.Standing.Round, RivalryFormed = tally?.Formed == true,
+            EarlierMeetings = faced ? System.Math.Max(0, total - 1) : total,
+            TravelsWithThePlayer = f.Hero.PartyBelongedTo == MobileParty.MainParty
+         };
       }
 
-      // Writes the LIVED memory and returns the letter this fighter would send, or null: the caller queues only one.
-      private static PendingFighterLetter RecordMemoryFor(NpcMemoryCampaignBehavior behavior, TournamentResult result, string heroId, BattleFeatJournal journal = null)
+      // The rival's spirit from their character. A hero who only shared the lists of a won tournament carries it as one the
+      // player outdid, so a proud low-honour one needles and an honourable one is gracious.
+      private static TournamentMemoryTone RivalTone(FoughtHero f)
+      {
+         TournamentStanding standing = f.Standing.Relation == TournamentRelation.None
+            ? new TournamentStanding(TournamentRelation.LostToThePlayer, false, 0)
+            : f.Standing;
+
+         return TournamentMemoryPolicy.Tone(standing, TraitsOf(f.Hero));
+      }
+
+      /// <summary>
+      ///   The admirer's letter on a won tournament (Gabriel 10/12/2026: "une lettre d'un ou d'une admiratrice [...] seduite
+      ///   par le succes et la visibilite du joueur"): drawn by chance from the win's visibility, written by the lord or lady
+      ///   in town most drawn to the player. Returns the admirer's id, or null.
+      /// </summary>
+      internal static string QueueAnAdmirerLetter(NpcMemoryCampaignBehavior behavior, TournamentResult result, Settlement town, string rivalId, int? knockdowns, bool forceTheDraw = false) // internal: cr.test tournament_admirer
+      {
+         Hero player = Hero.MainHero;
+         if (player == null || town == null) return null;
+
+         bool adultOn = ModSettings.AdultContentLevel != AdultContentLevel.Off;
+         Hero spouse = player.Spouse != null && Mapping.HeroPresence.IsInTheWorld(player.Spouse) ? player.Spouse : null;
+         if (!TournamentAdmirerPolicy.MayAnyoneWrite(new AdmirerOccasionFacts {
+                PlayerWonTournament = result.PlayerWonTournament, PlayerIsMarried = spouse != null, TemptationOn = ModSettings.EnableTemptation, AdultContentOn = adultOn
+             })) return null;
+
+         int arenaRank = Campaign.Current?.TournamentManager?.GetLeaderBoardRank(player) ?? 0;
+         int chance = TournamentAdmirerPolicy.ChancePercent(new AdmirerChanceFacts {ArenaRank = arenaRank, PlayerClanTier = Clan.PlayerClan?.Tier ?? 0});
+         if (!forceTheDraw && MBRandom.RandomInt(100) >= chance) return null;
+
+         var inTown = new List<Hero>();
+         if (town.HeroesWithoutParty != null) inTown.AddRange(town.HeroesWithoutParty);
+         if (town.Parties != null) inTown.AddRange(town.Parties.Select(p => p?.LeaderHero));
+         List<Hero> spectators = inTown.Where(h => h != null && h != player && h.IsLord && Mapping.HeroPresence.IsInTheWorld(h)).Distinct().ToList();
+
+         var profiles = new Dictionary<string, NpcProfile>();
+         var candidates = new List<AdmirerCandidate>();
+         foreach (Hero h in spectators)
+         {
+            NpcProfile profile = behavior.Store.Get(h.StringId) ?? HeroProfileMapper.FromHero(h);
+            if (profile == null) continue;
+
+            profiles[h.StringId] = profile;
+            candidates.Add(new AdmirerCandidate {
+               HeroId = h.StringId,
+               IsAdult = Mapping.ActionGate.Allows(h, ActionKind.Letter),
+               CouldBeDrawnToThePlayer = profile.Romantic?.IsCompatibleWith(player.IsFemale) ?? h.IsFemale != player.IsFemale,
+               IsMarried = h.Spouse != null,
+               IsKin = IsKinOfThePlayer(h, player),
+               TravelsWithThePlayer = h.PartyBelongedTo == MobileParty.MainParty,
+               IsTheRivalWriter = h.StringId == rivalId,
+               Status = profile.Romantic?.Status ?? RomanticStatus.None,
+               AttractionToPlayer = profile.Romantic?.AttractionToPlayer ?? 0
+            });
+         }
+
+         string pick = TournamentAdmirerPolicy.PickAdmirer(candidates);
+         if (pick == null)
+         {
+            ModLog.Info($"[TOURNEY] an admirer could have written ({chance}%), but no one in {result.TownName} may.");
+            return null;
+         }
+
+         NpcProfile admirer = profiles[pick];
+         admirer.LetterCandidates.Add(new LetterCandidateIntent {
+            Reason = LetterReason.TournamentAdmirer,
+            Context = TournamentAdmirerPolicy.Context(new AdmirerLetterFacts {
+               TownName = result.TownName, AdultContentOn = adultOn,
+               PlayerSpouseName = spouse == null ? string.Empty : HeroLabel.Describe(new HeroLabel.HeroNaming {Name = spouse.Name?.ToString(), ClanName = spouse.Clan?.Name?.ToString(), CultureName = spouse.Culture?.Name?.ToString()}),
+               HowTheCrownWasWon = HowTheCrownWasWon(result, knockdowns)
+            }),
+            EligibleSinceDay = result.Day,
+            BaseWeightOverride = 0 // derive from LetterWeights.BaseWeight(TournamentAdmirer)
+         });
+         behavior.Store.Set(admirer);
+         ModLog.Info($"[TOURNEY] {admirer.Name} was taken by the win and will write as an admirer ({chance}%).");
+
+         return pick;
+      }
+
+      // Close kin, or of the player's own house: never an admirer.
+      private static bool IsKinOfThePlayer(Hero h, Hero player)
+         => h.Clan != null && h.Clan == player.Clan
+            || h == player.Father || h == player.Mother || h.Father == player || h.Mother == player
+            || (player.Siblings != null && player.Siblings.Contains(h));
+
+      // A hero with a decisive result in the tournament, kept until its one rival letter is chosen.
+      internal sealed class FoughtHero
+      {
+         internal Hero Hero;
+         internal TournamentStanding Standing;
+      }
+
+      // Writes the LIVED memory and returns the hero and their standing, or null: the caller picks the one rival writer.
+      private static FoughtHero RecordMemoryFor(NpcMemoryCampaignBehavior behavior, TournamentResult result, string heroId, BattleFeatJournal journal = null)
       {
          TournamentStanding standing = TournamentMemoryPolicy.Classify(result, heroId);
          if (standing.Relation == TournamentRelation.None) return null;
@@ -156,30 +331,7 @@ namespace CalradiaRemembers.Tournaments
 
          behavior.Store.Set(profile);
 
-         return LetterIfAny(hero, result, standing);
-      }
-
-      // Only a lost tournament draws a fighter's letter, and only a braggart's (Gabriel 10/12/2026: "qu'une seule lettre de
-      // depreciation par tournois perdu"). A gracious, measured or sore lord says nothing by letter (in person, or a
-      // rivalry, carries that). A lord travelling with the player never writes; they would just speak.
-      private static PendingFighterLetter LetterIfAny(Hero hero, TournamentResult result, TournamentStanding standing)
-      {
-         if (hero.PartyBelongedTo == MobileParty.MainParty) return null;
-
-         TournamentMemoryTone tone = TournamentMemoryPolicy.Tone(standing, TraitsOf(hero));
-         if (!TournamentLetterPolicy.FighterMayWrite(result.PlayerWonTournament, tone)) return null;
-
-         return new PendingFighterLetter {
-            Writer = new TournamentFighterWriter {
-               HeroId = hero.StringId, EliminatedThePlayer = standing.Relation == TournamentRelation.BeatThePlayer, Round = standing.Round
-            },
-            Intent = new LetterCandidateIntent {
-               Reason = LetterReason.TournamentResult,
-               Context = ComposeLetterContext(result, standing, tone),
-               EligibleSinceDay = result.Day,
-               BaseWeightOverride = 0 // derive from LetterWeights.BaseWeight(TournamentResult)
-            }
-         };
+         return new FoughtHero {Hero = hero, Standing = standing};
       }
 
       private static TournamentTraitFacts TraitsOf(Hero hero)
@@ -221,16 +373,31 @@ namespace CalradiaRemembers.Tournaments
             case TournamentRelation.LostToThePlayer:
                fact = $"The player bested you in {round} of {atTown}.";
                break;
-            default:
+            case TournamentRelation.CoCompetitor:
                fact = $"You took the crown at {atTown}, where the player also competed.";
+               break;
+            default: // shared the lists of a tournament the player won, never met in a bout
+               fact = $"The player took the crown at {atTown}, where you also competed, and the two of you never met in a bout.";
                break;
          }
 
-         string spirit = tone == TournamentMemoryTone.Brag
-            ? "You write to crow over it, rubbing the victory in as your nature dictates."
-            : standing.Relation == TournamentRelation.LostToThePlayer
-               ? "You write to congratulate them, gracious in defeat."
-               : "You write a magnanimous note, praising how they fought.";
+         bool theyWon = standing.Relation == TournamentRelation.LostToThePlayer || standing.Relation == TournamentRelation.None;
+         string spirit;
+         switch (tone)
+         {
+            case TournamentMemoryTone.Brag:
+               spirit = "You write to crow over it, rubbing the victory in as your nature dictates.";
+               break;
+            case TournamentMemoryTone.Sore:
+               spirit = "You have not swallowed it: you write to needle them, and to make plain you mean to have it back next time.";
+               break;
+            case TournamentMemoryTone.Gracious:
+               spirit = theyWon ? "You write to congratulate them, gracious in defeat, and look forward to meeting them again." : "You write a magnanimous note, praising how they fought.";
+               break;
+            default:
+               spirit = "You write a measured note between competitors: you acknowledge the contest and promise them a harder one next time.";
+               break;
+         }
 
          return fact + " " + spirit;
       }

@@ -1209,9 +1209,9 @@ namespace CalradiaRemembers.Letters
       /// <summary>
       ///   B2: tournament congratulations no longer fire immediately: the one chosen NPC ENQUEUES a
       ///   <see cref="LetterCandidateIntent" /> for the mailbox scheduler's next daily tick. whiskeypatt (Discord,
-      ///   10/12/2026): "I won a tourney and got 3 letters congratulating me literally a second later"; Gabriel: one letter
-      ///   per tournament won. Every friend who could write is weighed and only the warmest writes
-      ///   (<see cref="TournamentLetterPolicy.PickCongratulatingFriend" />); the fighters write nothing on a win.
+      ///   10/12/2026): "I won a tourney and got 3 letters congratulating me literally a second later". Called by
+      ///   TournamentMemoryFeeder only when no hero of the tournament writes as the rival; every friend who could write is
+      ///   weighed and only the warmest writes (<see cref="TournamentLetterPolicy.PickCongratulatingFriend" />).
       /// </summary>
       internal static void NpcCongratulatePlayerForTournamentVictory(NpcMemoryCampaignBehavior behavior, int today, string context) // internal: cr.test tournament_memory
       {
@@ -1422,15 +1422,9 @@ namespace CalradiaRemembers.Letters
 
          if (behavior == null) return;
 
+         // The tournament's letters are decided once, by TournamentMemoryFeeder from the bracket (Gabriel 10/12/2026: one
+         // rival, maybe an admirer; a friend only when no hero writes). Only the chronicle is written here.
          var today = (int) CampaignTime.Now.ToDays;
-         int arenaRank = behavior.GameStateBridge != null
-            ? Campaign.Current?.TournamentManager?.GetLeaderBoardRank(Hero.MainHero) ?? 0
-            : 0;
-
-         var context = $"Player won a tournament at {town?.Name}.";
-         if (arenaRank > 0) context += $" They are now ranked #{arenaRank} in the tournament leaderboard.";
-
-         NpcCongratulatePlayerForTournamentVictory(behavior, today, context);
          RecordTournamentVictoryChronicle(today, town);
       }
 

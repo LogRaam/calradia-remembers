@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 740 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1990 types in 64 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1996 types in 64 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 313 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -3243,22 +3243,28 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | `StyleCatalogPolicy` | public static class | Resolves which narrative style NAME applies, given the player's request and the set of style files that currently exist on disk (one .txt per style under ModuleData/Styles). |
 | `StylePersistencePolicy` | public static class | Pure rules for persisting and restoring the chat-picked narrative style SELECTION (a single global name). |
 
-### CalradiaRemembers.Logic.Tournaments (17)
+### CalradiaRemembers.Logic.Tournaments (23)
 
 | Type | Kind | What it is |
 |---|---|---|
+| `AdmirerCandidate` | public class | A spectator who might write as the admirer. |
+| `AdmirerChanceFacts` | public class | How visible the player's win is. |
+| `AdmirerLetterFacts` | public class | What the admirer's letter is told. |
+| `AdmirerOccasionFacts` | public class | The tournament and the player's situation, for whether any admirer may write. |
 | `HeldTournament` | public class | A tournament being held, as a character might hear of it. |
+| `TournamentAdmirerPolicy` | public static class | Whether a won tournament draws an admirer's letter, who writes it, how far it goes, and when it becomes a romance. |
 | `TournamentAftermath` | public enum | What the encounter leaves behind between the hero and the player. |
 | `TournamentAudiencePolicy` | public static class | Pure: who watched, and the spectator's memory line. |
 | `TournamentBout` | public class | One match the PLAYER fought in a tournament: which round, the heroes they faced, and whether they advanced. |
-| `TournamentFighterWriter` | public class | A fighter of a lost tournament who would crow over it by letter. |
 | `TournamentFriendWriter` | public class | A friend who would congratulate a won tournament by letter. |
-| `TournamentLetterPolicy` | public static class | Who, if anyone, writes the player the single letter a tournament earns. |
+| `TournamentLetterPolicy` | public static class | Who writes the player the rival letter a tournament earns, and what the tournament proved of how they won. |
+| `TournamentMeetings` | public class | The arena tally between the rival and the player, as the rivalry ledger holds it after this tournament. |
 | `TournamentMemoryPolicy` | public static class | Decides a hero's standing in a tournament relative to the player, and how they would carry it. |
 | `TournamentMemoryTone` | public enum | How a hero would speak of their tournament result against the player. |
 | `TournamentOnlooker` | public class | One hero in the town when the tournament ended. |
 | `TournamentRelation` | public enum | How a given hero stands relative to the PLAYER in a tournament, which decides what they would carry away. |
 | `TournamentResult` | public class | A whole tournament read from the player's point of view: their bouts, who took the crown, and where they fell. |
+| `TournamentRivalCandidate` | public class | A hero of the tournament who might write the rival letter. |
 | `TournamentRivalryFlavor` | public enum | What a standing tournament rivalry has become between a lord and the player. |
 | `TournamentRivalryPolicy` | public static class | Decides when repeated arena meetings become a rivalry, and of which flavor. |
 | `TournamentStanding` | public class | A hero's standing in one tournament relative to the player: the decisive relation, whether they took the crown, and the round it turned on. |

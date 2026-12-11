@@ -233,7 +233,8 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("hover_glow", Severity.Light, "Gabriel (31/10/2026): the chat's buttons should answer the cursor; Dark Leather's tool buttons were transparent hotspots over painted tiles. Checks the glow widget can be built by the engine and that both installed chat skins carry it. Mutates nothing; the rule itself is pinned by ButtonGlowPolicyTests", TestHoverGlow),
          new SelfTest("kill_roll", Severity.Light, "zhenja1 (Nexus, 31/10/2026): he confirmed a killing twice and the man lived, because the roll failed and nothing on screen said there was a roll. Gabriel: the window names the chance, a number rolls to the score, the model tells the scene, then the end of the conversation or the character's answer. Builds a REAL chat ViewModel on a live lord and drives its killing window through the strike seam (nobody is harmed, no model call): the window names the measured chance and holds the chat, staying your hand leaves nothing open, a strike is made with the forced roll, the number lands on that roll and shows the verdict, then a failure hands the turn back for the character's answer and a kill leaves only Leave", TestKillRoll),
          new SelfTest("battle_feat", Severity.Light, "Battle-memory enrichment (Gabriel 2026-09-06, Inc 1): reads LIVE hero fighting facts through the real BattleFeatFacts bridge and asserts they yield a real prowess score; then pins the exploit ruling on synthetic extremes (besting a champion is an Exploit and travels as gossip, stomping a weakling is Unremarkable and never travels); then drives the REAL mission journal through its debug seam and asserts it keeps the felled hero (deduplicated), who downed the player, and the troop tally apart; and asserts a bested lord is never called killed (the truth rule). Mutates nothing", TestBattleFeat),
-         new SelfTest("tournament_memory", Severity.Light, "Tournament memory (player suggestion, Inc 2): build a synthetic arena result (the player bested one lord, another beat the player and took the crown) and drive the REAL feeder (TournamentMemoryFeeder.Apply). Asserts a first-hand LIVED memory lands on each lord's profile (the loser recalls losing, the champion recalls besting the player and taking the crown) so the recent-matter interception makes them approach, and a champion gossip world event is recorded (player not involved). Then one letter per tournament (whiskeypatt, Discord 10/12/2026: three congratulations for one win; Gabriel: one congratulation per win, one depreciation per loss): on the loss a braggart champion queues the only fighter letter, a gracious one none; on a win no fighter writes, and the REAL congratulation road queues at most one letter across the whole store. Trims the memories, letters and regard, and removes the event afterwards", TestTournamentMemory),
+         new SelfTest("tournament_memory", Severity.Light, "Tournament memory (player suggestion, Inc 2): build a synthetic arena result (the player bested one lord, another beat the player and took the crown) and drive the REAL feeder (TournamentMemoryFeeder.Apply). Asserts a first-hand LIVED memory lands on each lord's profile (the loser recalls losing, the champion recalls besting the player and taking the crown) so the recent-matter interception makes them approach, and a champion gossip world event is recorded (player not involved). Then one rival letter per tournament (whiskeypatt, Discord 10/12/2026: three congratulations for one win; Gabriel 10/12/2026: \"il faut alimenter la competition\"): on the loss the champion who put the player out writes the only one, crowing when a braggart and gracious when honourable; on a win the lord the player bested writes it and no friend congratulates; on a win with no hero in the player's bouts a hero of the field writes that they never met; with no hero at all, the REAL friend road queues at most one congratulation across the whole store. Trims the memories, letters and regard, and removes the event afterwards", TestTournamentMemory),
+         new SelfTest("tournament_admirer", Severity.Light, "Tournament admirer (Gabriel 10/12/2026: \"une lettre d'un ou d'une admiratrice qui pourrait etre seduite par le succes et la visibilite du joueur\"): drives the REAL admirer road on a won tournament in a town with lords present, the draw forced. Asserts a married player draws none unless Temptation and adult content are on; otherwise, when a spectator may admire, one TournamentAdmirer letter is queued whose Context matches the adult setting (chaste when Off, daring otherwise). Then the REAL courtship opener on a profile of our own: two replies leave it closed, the third opens a courtship. Removes the letter (and a profile the test created) afterwards", TestTournamentAdmirer),
          new SelfTest("spouse_longing", Severity.Light, "Player report (Kamen, Discord 10/12/2026): 'My wife literally wrote me 3 letters bcs i didnt reply'; Gabriel: a wife writes that she misses you once a half-year, near its end. Builds an in-memory profile for a real lord (never stored) and reads the REAL LetterTriggerEvaluator.LongingFactsOf: her own longing letter is not contact, an answer to another of her letters is; she does not write early in the absence nor within a half-year of her last such letter, and does near the end. Touches no saved state.", TestSpouseLonging),
          new SelfTest("unasked_letter_pace", Severity.Light, "Player report (Dutch [CHIM], Discord 10/12/2026): 'you'll have a lord/lady spam 3 letters in a row'; Gabriel: an MCM pace for letters, its default the best balance. Builds in-memory profiles for real lords (never stored): the REAL LetterTriggerEvaluator.LastUnaskedSentDay reads the last unasked letter and ignores a reply; under the pace read from the REAL settings, three unasked letters ready on a day send at most one (all three at No Limit), a reply always goes. Touches no saved state.", TestUnaskedLetterPace),
          new SelfTest("tournament_rivalry", Severity.Light, "Tournament memory (player suggestion, Inc 4): force a low-honour lord and record three arena head-to-heads via the REAL rivalry behavior; asserts no rivalry forms before the threshold, it crystallizes at the threshold, the tally is right, and a BITTER rivalry plants a light grudge. Clears the grudge, forgets the tally, and restores the trait afterwards", TestTournamentRivalry),
@@ -14660,6 +14661,78 @@ namespace CalradiaRemembers.Diagnostics
       private static int FighterLetters(NpcProfile p)
          => p?.LetterCandidates?.Count(c => c.Reason == NpcMemoryService.Core.Models.LetterReason.TournamentResult) ?? 0;
 
+      private static string LastTourneyContext(NpcProfile p)
+         => p?.LetterCandidates?.LastOrDefault(c => c.Reason == NpcMemoryService.Core.Models.LetterReason.TournamentResult)?.Context ?? "";
+
+      private static bool IsSelfTestCongratulation(LetterCandidateIntent c, string town)
+         => c.Reason == NpcMemoryService.Core.Models.LetterReason.TournamentVictory && (c.Context ?? "").Contains(town);
+
+      private static int FriendCongratulations(NpcMemoryCampaignBehavior behavior, string town)
+         => behavior.Store.ListIds().Select(id => behavior.Store.Get(id)).Count(p => p?.LetterCandidates != null && p.LetterCandidates.Any(c => IsSelfTestCongratulation(c, town)));
+
+      /// <summary>Gabriel (10/12/2026): on a won tournament a spectator may write as an admirer, and the player's third reply opens a courtship.</summary>
+      private static string TestTournamentAdmirer(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("tournament_admirer");
+         if (t.Abort(behavior?.Store == null, "store not initialized")) return t.Line();
+
+         // A town with a lord or lady present, as a real tournament would have.
+         Settlement town = Settlement.All?.FirstOrDefault(s => s != null && s.IsTown
+            && ((s.HeroesWithoutParty?.Any(h => h != null && h.IsLord && h != Hero.MainHero) ?? false)
+                || (s.Parties?.Any(p => p?.LeaderHero != null && p.LeaderHero.IsLord && p.LeaderHero != Hero.MainHero) ?? false)));
+         if (t.Skip(town == null, "no town has a lord or lady in it right now")) return t.Line();
+
+         var today = (int) CampaignTime.Now.ToDays;
+         string townName = town.Name?.ToString() ?? "";
+         var won = new CalradiaRemembers.Logic.Tournaments.TournamentResult(townName, today, true, 0, null, new List<CalradiaRemembers.Logic.Tournaments.TournamentBout>());
+         bool married = Hero.MainHero?.Spouse != null && Mapping.HeroPresence.IsInTheWorld(Hero.MainHero.Spouse);
+         bool adultOn = ModSettings.AdultContentLevel != AdultContentLevel.Off;
+         bool mayAny = !married || (ModSettings.EnableTemptation && adultOn);
+         var existed = new HashSet<string>(behavior.Store.ListIds());
+         t.Note($"town={townName} married={married} temptation={ModSettings.EnableTemptation} adult={ModSettings.AdultContentLevel}");
+
+         string admirer = null;
+         try
+         {
+            admirer = CalradiaRemembers.Tournaments.TournamentMemoryFeeder.QueueAnAdmirerLetter(behavior, won, town, null, null, forceTheDraw: true);
+            if (!mayAny) t.Expect("a married player draws no admirer without Temptation", admirer == null, true);
+            else if (admirer == null) t.Note("no spectator in town may admire the player (orientation, marriage, kin or romance)");
+            else
+            {
+               LetterCandidateIntent letter = behavior.Store.Get(admirer)?.LetterCandidates?.LastOrDefault(c => c.Reason == LetterReason.TournamentAdmirer);
+               t.Expect("one admirer letter is queued", letter != null, true);
+               t.Expect("it says they watched the win", (letter?.Context ?? "").Contains("You watched the player win"), true);
+               t.Expect("its boldness matches the adult setting", (letter?.Context ?? "").Contains(adultOn ? "daring" : "chaste"), true);
+            }
+         }
+         finally
+         {
+            NpcProfile p = admirer == null ? null : behavior.Store.Get(admirer);
+            if (p != null)
+            {
+               if (!existed.Contains(admirer)) behavior.Store.Remove(admirer);
+               else if (p.LetterCandidates.RemoveAll(c => c.Reason == LetterReason.TournamentAdmirer && c.EligibleSinceDay == today) > 0) behavior.Store.Set(p);
+            }
+         }
+
+         // The courtship opener, on a profile of our own (never stored).
+         Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => h != null && h.IsLord && h != Hero.MainHero);
+         NpcProfile own = lord == null ? null : Mapping.HeroProfileMapper.FromHero(lord);
+         if (t.Skip(own?.Romantic == null, "no romantic profile to stand in as the admirer")) return t.Line();
+
+         own.Romantic.Status = RomanticStatus.None;
+         own.SentLetters.Clear();
+         for (var i = 0; i < 2; i++) own.SentLetters.Add(new PendingLetter {Reason = LetterReason.TournamentAdmirer, SentOnDay = i, PlayerReply = "Thank you."});
+         int two = CalradiaRemembers.Logic.Tournaments.TournamentAdmirerPolicy.PlayerRepliesInThread(own.SentLetters);
+         t.Expect("two replies leave it an admirer's letter", LetterGenerationService.OpenAdmirerRomanceIfDue(own, two), false);
+         own.SentLetters.Add(new PendingLetter {Reason = LetterReason.TournamentAdmirer, SentOnDay = 3, PlayerReply = "Write again."});
+         int three = CalradiaRemembers.Logic.Tournaments.TournamentAdmirerPolicy.PlayerRepliesInThread(own.SentLetters);
+         t.Expect("the third reply opens a courtship", LetterGenerationService.OpenAdmirerRomanceIfDue(own, three), true);
+         t.Expect("they are courting now", own.Romantic.Status, RomanticStatus.Courting);
+
+         return t.Line();
+      }
+
       private static void StripTourneyLetters(NpcProfile p, int keep)
       {
          if (p?.LetterCandidates == null) return;
@@ -14752,7 +14825,6 @@ namespace CalradiaRemembers.Diagnostics
          int beatenHonor0 = beaten.GetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Honor);
          int beatenRegard0 = beatenP.ReputationWithPlayer;
          int champRegard0 = champP.ReputationWithPlayer;
-         const string congratsContext = "SelfTest: player won a tournament at SelfTestArena.";
 
          var today = (int) CampaignTime.Now.ToDays;
          const string town = "SelfTestArena";
@@ -14789,37 +14861,55 @@ namespace CalradiaRemembers.Diagnostics
             t.Expect("a champion gossip event is recorded", gossip != null, true);
             t.Expect("the gossip does not involve the player", gossip?.InvolvesPlayer, false);
             t.Expect("a grounded tournament letter is queued", letterQueued, true);
-            t.Expect("the loss draws one fighter letter only", FighterLetters(champP) + FighterLetters(beatenP), 1);
+            t.Expect("the loss draws one rival letter only", FighterLetters(champP) + FighterLetters(beatenP), 1);
+            t.Expect("the braggart crows", LastTourneyContext(champP).Contains("crow"), true);
 
-            // A gracious champion of the same loss writes nothing: the one letter of a loss is a depreciation.
+            // A gracious champion of the same loss still writes the one rival letter, in their own spirit.
             StripTourneyLetters(champP, champLettersBefore);
             champion.SetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Honor, 2);
             CalradiaRemembers.Tournaments.TournamentMemoryFeeder.Apply(result);
-            t.Expect("a gracious champion writes no letter on a loss", FighterLetters(champP), 0);
+            t.Expect("a gracious champion writes the one rival letter", FighterLetters(champP) + FighterLetters(beatenP), 1);
+            t.Expect("the gracious champion is magnanimous", LastTourneyContext(champP).Contains("magnanimous"), true);
+            StripTourneyLetters(champP, champLettersBefore);
 
-            // A win: the lord the player bested is gracious, yet no fighter writes; the friends' road sends at most one.
-            beaten.SetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Honor, 2);
-            var won = new CalradiaRemembers.Logic.Tournaments.TournamentResult(
-               town, today, playerWonTournament: true, playerEliminatedRound: 0, championHeroId: null,
-               bouts: new List<CalradiaRemembers.Logic.Tournaments.TournamentBout> {new(2, new List<string> {beaten.StringId}, playerAdvanced: true)});
-            CalradiaRemembers.Tournaments.TournamentMemoryFeeder.Apply(won);
-            t.Expect("no fighter writes on a win", FighterLetters(beatenP), 0);
-
+            // A win: the lord the player bested writes the rival letter, and no friend congratulates as well.
             beatenP.ReputationWithPlayer = 90;
             champP.ReputationWithPlayer = 90;
             behavior.Store.Set(beatenP);
             behavior.Store.Set(champP);
-            LetterTriggerEvaluator.NpcCongratulatePlayerForTournamentVictory(behavior, today, congratsContext);
-            int congrats = behavior.Store.ListIds().Select(id => behavior.Store.Get(id)).Count(p => p?.LetterCandidates != null && p.LetterCandidates.Any(c => c.Context == congratsContext));
+            var won = new CalradiaRemembers.Logic.Tournaments.TournamentResult(
+               town, today, playerWonTournament: true, playerEliminatedRound: 0, championHeroId: null,
+               bouts: new List<CalradiaRemembers.Logic.Tournaments.TournamentBout> {new(2, new List<string> {beaten.StringId}, playerAdvanced: true)});
+            CalradiaRemembers.Tournaments.TournamentMemoryFeeder.Apply(won);
+            t.Expect("on a win the bested lord writes the rival letter", FighterLetters(beatenP), 1);
+            t.Expect("on a win with a rival, no friend congratulates", FriendCongratulations(behavior, town), 0);
+            StripTourneyLetters(beatenP, beatenLettersBefore);
+
+            // A win with no hero in the player's bouts: a hero of the field writes that they never met.
+            var unmet = new CalradiaRemembers.Logic.Tournaments.TournamentResult(
+               town, today, playerWonTournament: true, playerEliminatedRound: 0, championHeroId: null,
+               bouts: new List<CalradiaRemembers.Logic.Tournaments.TournamentBout> {new(1, new List<string>(), playerAdvanced: true)})
+               {FieldHeroIds = new List<string> {champion.StringId}};
+            CalradiaRemembers.Tournaments.TournamentMemoryFeeder.Apply(unmet);
+            t.Expect("a hero of the field writes as the rival", FighterLetters(champP), 1);
+            t.Expect("they say they never met", LastTourneyContext(champP).Contains("never met in a bout"), true);
+            StripTourneyLetters(champP, champLettersBefore);
+
+            // A win with no hero at all: the REAL friend road queues at most one congratulation in the whole store.
+            var alone = new CalradiaRemembers.Logic.Tournaments.TournamentResult(
+               town, today, playerWonTournament: true, playerEliminatedRound: 0, championHeroId: null,
+               bouts: new List<CalradiaRemembers.Logic.Tournaments.TournamentBout> {new(1, new List<string>(), playerAdvanced: true)});
+            CalradiaRemembers.Tournaments.TournamentMemoryFeeder.Apply(alone);
+            int congrats = FriendCongratulations(behavior, town);
             t.Note($"congratulations queued={congrats}");
-            t.Expect("a win draws at most one congratulation in the whole store", congrats <= 1, true);
+            t.Expect("a win no hero writes about draws at most one congratulation in the whole store", congrats <= 1, true);
          }
          finally
          {
             foreach (string id in behavior.Store.ListIds())
             {
                NpcProfile p = behavior.Store.Get(id);
-               if (p?.LetterCandidates != null && p.LetterCandidates.RemoveAll(c => c.Context == congratsContext) > 0) behavior.Store.Set(p);
+               if (p?.LetterCandidates != null && p.LetterCandidates.RemoveAll(c => IsSelfTestCongratulation(c, town)) > 0) behavior.Store.Set(p);
             }
 
             beatenP.ReputationWithPlayer = beatenRegard0;

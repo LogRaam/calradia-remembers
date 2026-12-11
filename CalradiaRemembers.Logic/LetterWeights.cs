@@ -115,6 +115,9 @@ namespace CalradiaRemembers.Logic
         /// <summary>A grounded per-opponent tournament note (brag / gracious / congrats): flavor, same tier as a victory acclaim.</summary>
         public const int WeightTournamentResult = 30;
 
+        /// <summary>An admirer taken by a tournament win (Gabriel, 10/12/2026): flavor, the same tier as the rival's letter.</summary>
+        public const int WeightTournamentAdmirer = 30;
+
         /// <summary>
         ///   A battle congratulation's FLOOR before <see cref="BattleVictoryWeight" /> adds the underdog
         ///   bonus: an even fight is still just flavor, so it starts no higher than a tournament win.
@@ -203,6 +206,7 @@ namespace CalradiaRemembers.Logic
                 case LetterReason.BirthAnnouncement: return WeightBirthAnnouncement;
                 case LetterReason.TournamentVictory: return WeightTournamentVictory;
                 case LetterReason.TournamentResult: return WeightTournamentResult;
+                case LetterReason.TournamentAdmirer: return WeightTournamentAdmirer;
                 case LetterReason.BattleVictory: return BattleBaseWeight;
 
                 case LetterReason.ChildSupportRequest:

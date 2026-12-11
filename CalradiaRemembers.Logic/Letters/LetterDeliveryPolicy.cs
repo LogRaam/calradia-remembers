@@ -36,6 +36,7 @@ namespace CalradiaRemembers.Logic.Letters
         {
             return reason == LetterReason.RomanticCorrespondence
                 || reason == LetterReason.LoveConfession
+                || reason == LetterReason.TournamentAdmirer
                 || reason == LetterReason.SpouseCorrespondence
                 || reason == LetterReason.AwaitingReply;
         }

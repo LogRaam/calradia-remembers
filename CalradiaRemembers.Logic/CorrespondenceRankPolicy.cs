@@ -65,6 +65,7 @@ namespace CalradiaRemembers.Logic
             case LetterReason.RomanticCorrespondence:
             case LetterReason.SpouseCorrespondence:
             case LetterReason.AwaitingReply:
+            case LetterReason.TournamentAdmirer:
             case LetterReason.MarriageProposal:
             case LetterReason.BirthAnnouncement:
             case LetterReason.ChildSupportRequest:

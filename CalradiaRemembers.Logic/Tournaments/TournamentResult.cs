@@ -64,6 +64,12 @@ namespace CalradiaRemembers.Logic.Tournaments
 
       /// <summary>The player's own matches, in order.</summary>
       public IReadOnlyList<TournamentBout> Bouts { get; }
+
+      /// <summary>
+      ///   Every HERO who fought in the tournament, met by the player or not (Gabriel 10/12/2026: on a won tournament with no
+      ///   hero in the player's bouts, one of them writes as the rival). Empty when not read.
+      /// </summary>
+      public IReadOnlyList<string> FieldHeroIds { get; init; } = new List<string>();
    }
 
    /// <summary>How a given hero stands relative to the PLAYER in a tournament, which decides what they would carry away.</summary>
