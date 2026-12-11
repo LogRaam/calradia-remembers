@@ -105,6 +105,21 @@ namespace CalradiaRemembers.Tests.Romance
       public void GIVEN_an_honourable_npc_WHEN_judged_THEN_she_will_not_set_out_to_break_a_marriage()
          => TemptationIntentPolicy.Evaluate(Facts(honor: 1)).Block.Should().Be(TemptationBlock.TooHonourable);
 
+      // STAKE: Gabriel 10/12/2026: a married player's tournament admirer "si Temptation": its restraints hold even when
+      // the win, not a long desire, is what drew her (another pursuer, a fresh refusal, an honourable heart).
+      [Test]
+      public void GIVEN_a_restraint_WHEN_an_advance_is_weighed_without_desire_THEN_it_is_restrained()
+      {
+         TemptationIntentPolicy.RestrainsAnAdvance(Facts(attraction: 0, anotherActive: true)).Should().BeTrue();
+         TemptationIntentPolicy.RestrainsAnAdvance(Facts(attraction: 0, cooldown: true)).Should().BeTrue();
+         TemptationIntentPolicy.RestrainsAnAdvance(Facts(attraction: 0, honor: 1)).Should().BeTrue();
+      }
+
+      // STAKE: with none of them, the restraints alone do not forbid the admirer's letter.
+      [Test]
+      public void GIVEN_no_restraint_WHEN_an_advance_is_weighed_THEN_it_is_not_restrained()
+         => TemptationIntentPolicy.RestrainsAnAdvance(Facts(attraction: 0)).Should().BeFalse();
+
       // STAKE: Gabriel 03/12, "une femme ouverte a la polygamie voudra etre une seconde ou meme une tierce femme". Where
       // her culture shares partners at her station, she aims to be a consort beside the marriage, not to replace it.
       [Test]

@@ -14825,6 +14825,8 @@ namespace CalradiaRemembers.Diagnostics
          int beatenHonor0 = beaten.GetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Honor);
          int beatenRegard0 = beatenP.ReputationWithPlayer;
          int champRegard0 = champP.ReputationWithPlayer;
+         // Apply records real head-to-heads in the rivalry ledger; the test puts the tallies back as they were.
+         var rivalryBefore = new[] {beaten, champion}.ToDictionary(h => h.StringId, h => CalradiaRemembers.Tournaments.TournamentRivalryBehavior.Instance?.Tally(h.StringId) is { } r ? new CalradiaRemembers.Tournaments.RivalryTally {PlayerWins = r.PlayerWins, HeroWins = r.HeroWins, Formed = r.Formed} : null);
 
          var today = (int) CampaignTime.Now.ToDays;
          const string town = "SelfTestArena";
@@ -14910,6 +14912,18 @@ namespace CalradiaRemembers.Diagnostics
             {
                NpcProfile p = behavior.Store.Get(id);
                if (p?.LetterCandidates != null && p.LetterCandidates.RemoveAll(c => IsSelfTestCongratulation(c, town)) > 0) behavior.Store.Set(p);
+            }
+
+            foreach (KeyValuePair<string, CalradiaRemembers.Tournaments.RivalryTally> kept in rivalryBefore)
+            {
+               CalradiaRemembers.Tournaments.RivalryTally now = CalradiaRemembers.Tournaments.TournamentRivalryBehavior.Instance?.Tally(kept.Key);
+               if (kept.Value == null) CalradiaRemembers.Tournaments.TournamentRivalryBehavior.Instance?.ForgetTally(kept.Key);
+               else if (now != null)
+               {
+                  now.PlayerWins = kept.Value.PlayerWins;
+                  now.HeroWins = kept.Value.HeroWins;
+                  now.Formed = kept.Value.Formed;
+               }
             }
 
             beatenP.ReputationWithPlayer = beatenRegard0;

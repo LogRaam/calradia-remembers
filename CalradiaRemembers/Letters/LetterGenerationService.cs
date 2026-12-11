@@ -688,6 +688,18 @@ namespace CalradiaRemembers.Letters
          return true;
       }
 
+      // The admirer's boundary as it stands today (adult setting, the player's marriage), for their answers to the player.
+      private static string AdmirerBoundary()
+      {
+         Hero spouse = Hero.MainHero?.Spouse;
+         if (spouse != null && !Mapping.HeroPresence.IsInTheWorld(spouse)) spouse = null;
+
+         return Logic.Tournaments.TournamentAdmirerPolicy.Boundary(new Logic.Tournaments.AdmirerLetterFacts {
+            AdultContentOn = ModSettings.AdultContentLevel != AdultContentLevel.Off,
+            PlayerSpouseName = spouse == null ? string.Empty : HeroLabel.Describe(new HeroLabel.HeroNaming {Name = spouse.Name?.ToString(), ClanName = spouse.Clan?.Name?.ToString(), CultureName = spouse.Culture?.Name?.ToString()})
+         });
+      }
+
       private static async Task GenerateReplyAsync(
          NpcProfile profile,
          Hero giverHero,
@@ -709,12 +721,13 @@ namespace CalradiaRemembers.Letters
          bool admirerThread = originalLetter.Reason == LetterReason.TournamentAdmirer;
          int admirerReplies = admirerThread ? Logic.Tournaments.TournamentAdmirerPolicy.PlayerRepliesInThread(profile.SentLetters) : 0;
          if (admirerThread) replyReason = Logic.Tournaments.TournamentAdmirerPolicy.ReplyReason(admirerReplies);
+         string replyContext = replyReason == LetterReason.TournamentAdmirer ? AdmirerBoundary() : null;
          string writtenBy = CorrespondenceRank.WrittenByFor(giverHero, profile, replyReason);
          bool onPatrol = Missions.CompanionPatrolBehavior.Instance?.IsPatrolling(profile.Id) == true;
          string message = LetterPromptBuilder.BuildReplyLetterMessage(
             profile, originalLetter.PlayerReply ?? "", replyReason, playerName, WhereaboutsFor(profile), PlayerSituationFor(profile), writtenBy,
             Mapping.DayMoodReader.Draw(giverHero).Mood, onPatrol,
-            originalLetter.Reason == LetterReason.FromAnotherMod ? originalLetter.Content : null);
+            originalLetter.Reason == LetterReason.FromAnotherMod ? originalLetter.Content : null, replyContext);
 
          string raw = await CallLlmForLetterAsync(llmServices, profile, message);
 

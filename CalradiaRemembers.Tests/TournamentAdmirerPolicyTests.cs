@@ -78,7 +78,8 @@ namespace CalradiaRemembers.Tests
          TournamentAdmirerPolicy.PickAdmirer(new[] {Free("cool", 5), Free("taken", 40)}).Should().Be("taken");
       }
 
-      // STAKE: a kinsman, a married lord, a child, one of the wrong inclination, a lover already, or the rival is no admirer.
+      // STAKE: a kinsman, a married lord, a child, one of the wrong inclination, a lover already, the rival, or one Temptation
+      // restrains from a married player is no admirer.
       [Test]
       public void GIVEN_spectators_who_may_not_admire_WHEN_picking_THEN_nobody_writes()
       {
@@ -89,7 +90,8 @@ namespace CalradiaRemembers.Tests
             new AdmirerCandidate {HeroId = "other", IsAdult = true, CouldBeDrawnToThePlayer = false},
             new AdmirerCandidate {HeroId = "lover", IsAdult = true, CouldBeDrawnToThePlayer = true, Status = RomanticStatus.Courting},
             new AdmirerCandidate {HeroId = "rival", IsAdult = true, CouldBeDrawnToThePlayer = true, IsTheRivalWriter = true},
-            new AdmirerCandidate {HeroId = "beside", IsAdult = true, CouldBeDrawnToThePlayer = true, TravelsWithThePlayer = true}
+            new AdmirerCandidate {HeroId = "beside", IsAdult = true, CouldBeDrawnToThePlayer = true, TravelsWithThePlayer = true},
+            new AdmirerCandidate {HeroId = "restrained", IsAdult = true, CouldBeDrawnToThePlayer = true, TemptationRestrains = true}
          };
 
          TournamentAdmirerPolicy.PickAdmirer(barred).Should().BeNull();
@@ -109,6 +111,14 @@ namespace CalradiaRemembers.Tests
       {
          TournamentAdmirerPolicy.Context(new AdmirerLetterFacts {TownName = "Poros", AdultContentOn = true, PlayerSpouseName = "Ira"})
             .Should().Contain("daring").And.Contain("The player is married to Ira, and you know it.");
+      }
+
+      // STAKE: the admirer's answers keep the first letter's boundary; a chaste game's second letter stays chaste.
+      [Test]
+      public void GIVEN_adult_off_WHEN_the_boundary_for_a_reply_is_read_THEN_it_is_chaste_and_names_the_marriage()
+      {
+         TournamentAdmirerPolicy.Boundary(new AdmirerLetterFacts {AdultContentOn = false, PlayerSpouseName = "Ira"})
+            .Should().Contain("chaste").And.Contain("married to Ira").And.NotContain("You watched");
       }
 
       // STAKE: "disons 3 repliques du joueur": two answers are politeness, the third opens a courtship.

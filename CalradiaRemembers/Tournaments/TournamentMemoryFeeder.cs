@@ -261,6 +261,7 @@ namespace CalradiaRemembers.Tournaments
                IsKin = IsKinOfThePlayer(h, player),
                TravelsWithThePlayer = h.PartyBelongedTo == MobileParty.MainParty,
                IsTheRivalWriter = h.StringId == rivalId,
+               TemptationRestrains = spouse != null && (Temptation.TemptationBehavior.Instance?.RestrainsAnAdvance(h, profile) ?? true),
                Status = profile.Romantic?.Status ?? RomanticStatus.None,
                AttractionToPlayer = profile.Romantic?.AttractionToPlayer ?? 0
             });
@@ -278,7 +279,7 @@ namespace CalradiaRemembers.Tournaments
             Reason = LetterReason.TournamentAdmirer,
             Context = TournamentAdmirerPolicy.Context(new AdmirerLetterFacts {
                TownName = result.TownName, AdultContentOn = adultOn,
-               PlayerSpouseName = spouse == null ? string.Empty : HeroLabel.Describe(new HeroLabel.HeroNaming {Name = spouse.Name?.ToString(), ClanName = spouse.Clan?.Name?.ToString(), CultureName = spouse.Culture?.Name?.ToString()}),
+               PlayerSpouseName = SpouseName(spouse),
                HowTheCrownWasWon = HowTheCrownWasWon(result, knockdowns)
             }),
             EligibleSinceDay = result.Day,
@@ -290,11 +291,13 @@ namespace CalradiaRemembers.Tournaments
          return pick;
       }
 
-      // Close kin, or of the player's own house: never an admirer.
+      /// <summary>The player's spouse as a letter names them, or empty.</summary>
+      internal static string SpouseName(Hero spouse)
+         => spouse == null ? string.Empty : HeroLabel.Describe(new HeroLabel.HeroNaming {Name = spouse.Name?.ToString(), ClanName = spouse.Clan?.Name?.ToString(), CultureName = spouse.Culture?.Name?.ToString()});
+
+      // Close kin (the court's own test: spouse, child, parent, sibling), or of the player's own house: never an admirer.
       private static bool IsKinOfThePlayer(Hero h, Hero player)
-         => h.Clan != null && h.Clan == player.Clan
-            || h == player.Father || h == player.Mother || h.Father == player || h.Mother == player
-            || (player.Siblings != null && player.Siblings.Contains(h));
+         => h.Clan != null && h.Clan == player.Clan || GameState.CourtActionResolver.IsCloseKin(player, h);
 
       // A hero with a decisive result in the tournament, kept until its one rival letter is chosen.
       internal sealed class FoughtHero

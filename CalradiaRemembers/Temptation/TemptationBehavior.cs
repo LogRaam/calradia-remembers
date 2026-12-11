@@ -314,6 +314,13 @@ namespace CalradiaRemembers.Temptation
             or TemptationBlock.PlayerNotMarried or TemptationBlock.NpcMarried or TemptationBlock.TooHonourable
             or TemptationBlock.NotAdult;
 
+      /// <summary>
+      ///   True when Temptation's own restraints keep this hero from a fresh advance on the married player (another
+      ///   pursuer, a fresh refusal, too much honour): the tournament admirer of a married player answers to them.
+      /// </summary>
+      internal bool RestrainsAnAdvance(Hero hero, NpcProfile profile)
+         => hero != null && profile != null && TemptationIntentPolicy.RestrainsAnAdvance(FactsFor(hero, profile, ArcFor(hero.StringId)));
+
       private TemptationArcFacts ArcFor(string npcId)
          => new() {
             NpcId = npcId,

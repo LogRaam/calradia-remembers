@@ -81,7 +81,7 @@ namespace CalradiaRemembers.Logic.Tournaments
       {
          if (c == null || string.IsNullOrEmpty(c.HeroId)) return false;
          if (!c.IsAdult || !c.CouldBeDrawnToThePlayer) return false;
-         if (c.IsMarried || c.IsKin || c.TravelsWithThePlayer || c.IsTheRivalWriter) return false;
+         if (c.IsMarried || c.IsKin || c.TravelsWithThePlayer || c.IsTheRivalWriter || c.TemptationRestrains) return false;
 
          return c.Status == RomanticStatus.None || c.Status == RomanticStatus.Curious;
       }
@@ -106,13 +106,25 @@ namespace CalradiaRemembers.Logic.Tournaments
          string atTown = string.IsNullOrEmpty(facts.TownName) ? "a tournament" : $"the tournament at {facts.TownName}";
          var lines = new List<string> {$"You watched the player win {atTown}."};
          if (facts.ArenaRank > 0) lines.Add($"They are now ranked #{facts.ArenaRank} in the tournament leaderboard.");
-         lines.Add(facts.AdultContentOn
-            ? "You may be forward, even daring: hint at more than admiration and invite them to answer, as far as your nature allows."
-            : "Keep it a courteous, chaste letter of congratulation and admiration: no proposition, nothing improper.");
-         if (!string.IsNullOrEmpty(facts.PlayerSpouseName)) lines.Add($"The player is married to {facts.PlayerSpouseName}, and you know it.");
+         lines.Add(Boundary(facts));
          if (!string.IsNullOrEmpty(facts.HowTheCrownWasWon)) lines.Add(facts.HowTheCrownWasWon);
 
          return string.Join(" ", lines);
+      }
+
+      /// <summary>
+      ///   How far the admirer may go, and the player's marriage: the part of the Context their answers to the player keep
+      ///   until the thread becomes a courtship.
+      /// </summary>
+      public static string Boundary(AdmirerLetterFacts facts)
+      {
+         if (facts == null) return string.Empty;
+
+         string bound = facts.AdultContentOn
+            ? "You may be forward, even daring: hint at more than admiration and invite them to answer, as far as your nature allows."
+            : "Keep it a courteous, chaste letter of congratulation and admiration: no proposition, nothing improper.";
+
+         return string.IsNullOrEmpty(facts.PlayerSpouseName) ? bound : $"{bound} The player is married to {facts.PlayerSpouseName}, and you know it.";
       }
 
       /// <summary>
@@ -183,6 +195,12 @@ namespace CalradiaRemembers.Logic.Tournaments
 
       /// <summary>True when they already write this tournament's rival letter.</summary>
       public bool IsTheRivalWriter { get; init; }
+
+      /// <summary>
+      ///   True when the player is married and Temptation's own restraints forbid this hero an advance (another pursuer, a
+      ///   fresh refusal, too much honour).
+      /// </summary>
+      public bool TemptationRestrains { get; init; }
 
       /// <summary>Where they stand romantically with the player in the mod's own ledger.</summary>
       public RomanticStatus Status { get; init; }

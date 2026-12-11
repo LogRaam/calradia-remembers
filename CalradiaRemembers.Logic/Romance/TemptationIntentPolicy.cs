@@ -164,6 +164,14 @@ namespace CalradiaRemembers.Logic.Romance
          };
       }
 
+      /// <summary>
+      ///   True when Temptation's own restraints forbid a fresh advance on the married player whatever she feels: another
+      ///   already pursues him, a refusal is still fresh, or she is too honourable. The tournament admirer answers to these
+      ///   (Gabriel 10/12/2026: "oui un joueur marie si Temptation"); the win stands in for the desire gate.
+      /// </summary>
+      public static bool RestrainsAnAdvance(TemptationFacts facts)
+         => facts != null && (facts.AnotherTemptationActive || facts.RefusalCooldownActive || facts.NpcHonor >= HonourRestraintLevel);
+
       #region private
 
       private static TemptationBlock FirstBlock(TemptationFacts facts)
