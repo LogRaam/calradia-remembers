@@ -87,7 +87,7 @@ namespace CalradiaRemembers
             return $"{npc.Name} already has a pledge outstanding — one vow at a time.";
 
          Hero target = Hero.AllAliveHeroes.FirstOrDefault(h =>
-            h != Hero.MainHero && h != npc && h.IsLord && h.IsAlive && !CourtActionResolver.IsCloseKin(npc, h));
+            h != Hero.MainHero && h != npc && h.IsLord && h.IsAlive && !Mapping.Kinship.IsCloseKin(npc, h));
          if (target == null) return $"No kin-safe rival found for {npc.Name}.";
 
          int relBefore = Mapping.PairBondReader.Points(npc, target);

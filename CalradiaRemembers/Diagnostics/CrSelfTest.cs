@@ -235,6 +235,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("battle_feat", Severity.Light, "Battle-memory enrichment (Gabriel 2026-09-06, Inc 1): reads LIVE hero fighting facts through the real BattleFeatFacts bridge and asserts they yield a real prowess score; then pins the exploit ruling on synthetic extremes (besting a champion is an Exploit and travels as gossip, stomping a weakling is Unremarkable and never travels); then drives the REAL mission journal through its debug seam and asserts it keeps the felled hero (deduplicated), who downed the player, and the troop tally apart; and asserts a bested lord is never called killed (the truth rule). Mutates nothing", TestBattleFeat),
          new SelfTest("tournament_memory", Severity.Light, "Tournament memory (player suggestion, Inc 2): build a synthetic arena result (the player bested one lord, another beat the player and took the crown) and drive the REAL feeder (TournamentMemoryFeeder.Apply). Asserts a first-hand LIVED memory lands on each lord's profile (the loser recalls losing, the champion recalls besting the player and taking the crown) so the recent-matter interception makes them approach, and a champion gossip world event is recorded (player not involved). Then one rival letter per tournament (whiskeypatt, Discord 10/12/2026: three congratulations for one win; Gabriel 10/12/2026: \"il faut alimenter la competition\"): on the loss the champion who put the player out writes the only one, crowing when a braggart and gracious when honourable; on a win the lord the player bested writes it and no friend congratulates; on a win with no hero in the player's bouts a hero of the field writes that they never met; with no hero at all, the REAL friend road queues at most one congratulation across the whole store. Trims the memories, letters and regard, and removes the event afterwards", TestTournamentMemory),
          new SelfTest("tournament_admirer", Severity.Light, "Tournament admirer (Gabriel 10/12/2026: \"une lettre d'un ou d'une admiratrice qui pourrait etre seduite par le succes et la visibilite du joueur\"): drives the REAL admirer road on a won tournament in a town with lords present, the draw forced. Asserts a married player draws none unless Temptation and adult content are on; otherwise, when a spectator may admire, one TournamentAdmirer letter is queued whose Context matches the adult setting (chaste when Off, daring otherwise). Then the REAL courtship opener on a profile of our own: two replies leave it closed, the third opens a courtship. Removes the letter (and a profile the test created) afterwards", TestTournamentAdmirer),
+         new SelfTest("kinship", Severity.Light, "One answer to kin (Gabriel 11/12/2026: the predicates map found the close-kin question answered in five places; merged into Mapping.Kinship). Takes a real lord with a living parent, child, sibling or spouse and asserts the REAL Kinship: a parent, child or sibling is blood kin and close kin, either way round; a spouse is close kin and never blood kin; a lord of another clan with no tie is neither; nobody is their own kin. Reads only, touches nothing", TestKinship),
          new SelfTest("spouse_longing", Severity.Light, "Player report (Kamen, Discord 10/12/2026): 'My wife literally wrote me 3 letters bcs i didnt reply'; Gabriel: a wife writes that she misses you once a half-year, near its end. Builds an in-memory profile for a real lord (never stored) and reads the REAL LetterTriggerEvaluator.LongingFactsOf: her own longing letter is not contact, an answer to another of her letters is; she does not write early in the absence nor within a half-year of her last such letter, and does near the end. Touches no saved state.", TestSpouseLonging),
          new SelfTest("unasked_letter_pace", Severity.Light, "Player report (Dutch [CHIM], Discord 10/12/2026): 'you'll have a lord/lady spam 3 letters in a row'; Gabriel: an MCM pace for letters, its default the best balance. Builds in-memory profiles for real lords (never stored): the REAL LetterTriggerEvaluator.LastUnaskedSentDay reads the last unasked letter and ignores a reply; under the pace read from the REAL settings, three unasked letters ready on a day send at most one (all three at No Limit), a reply always goes. Touches no saved state.", TestUnaskedLetterPace),
          new SelfTest("tournament_rivalry", Severity.Light, "Tournament memory (player suggestion, Inc 4): force a low-honour lord and record three arena head-to-heads via the REAL rivalry behavior; asserts no rivalry forms before the threshold, it crystallizes at the threshold, the tally is right, and a BITTER rivalry plants a light grudge. Clears the grudge, forgets the tally, and restores the trait afterwards", TestTournamentRivalry),
@@ -1576,10 +1577,6 @@ namespace CalradiaRemembers.Diagnostics
          }
       }
 
-      /// <summary>True when <paramref name="candidate" /> is <paramref name="npc" />'s spouse, child, parent, or sibling.</summary>
-      private static bool IsCloseKin(Hero npc, Hero candidate)
-         => npc.Spouse == candidate || npc.Father == candidate || npc.Mother == candidate || npc.Children != null && npc.Children.Contains(candidate) || npc.Siblings != null && npc.Siblings.Contains(candidate);
-
       /// <summary>Records the shared Continue-quality assertions: every beat replied, and no verbatim phrase reuse.</summary>
       private static void JudgeContinueQuality(TestRun t, List<ParsedResponse> beats)
       {
@@ -1780,7 +1777,7 @@ namespace CalradiaRemembers.Diagnostics
          if (pool.Count == 0) return null;
 
          List<CourtActionPolicy.SwayCandidate> candidates = pool.Select(h =>
-            new CourtActionPolicy.SwayCandidate(h.StringId, Mapping.PairBondReader.Points(npc, h), IsCloseKin(npc, h), h.MapFaction?.Leader == h)).ToList();
+            new CourtActionPolicy.SwayCandidate(h.StringId, Mapping.PairBondReader.Points(npc, h), Mapping.Kinship.IsCloseKin(npc, h), h.MapFaction?.Leader == h)).ToList();
 
          string targetId = CourtActionPolicy.SelectSwayTarget(candidates);
 
@@ -14671,6 +14668,35 @@ namespace CalradiaRemembers.Diagnostics
          => behavior.Store.ListIds().Select(id => behavior.Store.Get(id)).Count(p => p?.LetterCandidates != null && p.LetterCandidates.Any(c => IsSelfTestCongratulation(c, town)));
 
       /// <summary>Gabriel (10/12/2026): on a won tournament a spectator may write as an admirer, and the player's third reply opens a courtship.</summary>
+      private static string TestKinship(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("kinship");
+         bool Here(Hero h) => Mapping.HeroPresence.IsInTheWorld(h);
+
+         Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => h != null && h.IsLord && h != Hero.MainHero
+            && (Here(h.Father) || Here(h.Mother) || (h.Children?.Any(Here) ?? false) || (h.Siblings?.Any(Here) ?? false))
+            && h.Spouse != null && Here(h.Spouse));
+         if (t.Skip(lord == null, "no living lord has both a spouse and a living parent, child or sibling")) return t.Line();
+
+         Hero blood = (Here(lord.Father) ? lord.Father : null) ?? (Here(lord.Mother) ? lord.Mother : null)
+                      ?? lord.Children?.FirstOrDefault(Here) ?? lord.Siblings?.FirstOrDefault(Here);
+         Hero stranger = Hero.AllAliveHeroes.FirstOrDefault(h => h != null && h.IsLord && h.Clan != null && h.Clan != lord.Clan
+            && h != lord.Spouse && h != blood && !(lord.Siblings?.Contains(h) ?? false) && !(lord.Children?.Contains(h) ?? false)
+            && h != lord.Father && h != lord.Mother && h.Spouse != lord);
+         t.Note($"lord={lord.Name}, blood={blood?.Name}, spouse={lord.Spouse.Name}, stranger={stranger?.Name}");
+
+         t.Expect("bloodIsBloodKin", Mapping.Kinship.IsBloodKin(lord, blood), true);
+         t.Expect("bloodIsBloodKinEitherWay", Mapping.Kinship.IsBloodKin(blood, lord), true);
+         t.Expect("bloodIsCloseKin", Mapping.Kinship.IsCloseKin(lord, blood), true);
+         t.Expect("spouseIsCloseKin", Mapping.Kinship.IsCloseKin(lord, lord.Spouse), true);
+         t.Expect("spouseIsCloseKinEitherWay", Mapping.Kinship.IsCloseKin(lord.Spouse, lord), true);
+         t.Expect("spouseIsNotBloodKin", Mapping.Kinship.IsBloodKin(lord, lord.Spouse), false);
+         t.Expect("nobodyIsTheirOwnKin", Mapping.Kinship.IsCloseKin(lord, lord), false);
+         if (stranger != null) t.Expect("strangerIsNotKin", Mapping.Kinship.IsCloseKin(lord, stranger), false);
+
+         return t.Line();
+      }
+
       private static string TestTournamentAdmirer(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("tournament_admirer");
@@ -16925,7 +16951,7 @@ namespace CalradiaRemembers.Diagnostics
             t.Note($"{own.Leader.Name} would plot against {target?.Name} of {target?.Clan?.Name}");
             t.Expect("theTargetsHouseIsTwiceAsStrong", target?.Clan != null && target.Clan.CurrentTotalStrength >= 2f * Math.Max(own.CurrentTotalStrength, 1f), true);
             t.Expect("neverARuler", target?.MapFaction?.Leader == target, false);
-            t.Expect("neverKin", target != null && GameState.CourtActionResolver.IsCloseKin(own.Leader, target), false);
+            t.Expect("neverKin", target != null && Mapping.Kinship.IsCloseKin(own.Leader, target), false);
             t.Expect("aRivalOfHisRealmOrAnEnemy", target != null && (target.MapFaction == own.Leader.MapFaction || FactionManager.IsAtWarAgainstFaction(own.Leader.MapFaction, target.MapFaction)), true);
 
             return t.Line();

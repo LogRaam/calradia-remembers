@@ -1443,7 +1443,7 @@ namespace CalradiaRemembers.Chat
             return;
          }
 
-         if (CourtActionResolver.IsCloseKin(actorHero, target))
+         if (Mapping.Kinship.IsCloseKin(actorHero, target))
          {
             const string reason = "they will not move against their own kin.";
             ledger.MarkFailed(entry.Id, reason);

@@ -332,7 +332,7 @@ namespace CalradiaRemembers.GameState
          foreach (Hero other in Hero.AllAliveHeroes)
          {
             if (other == npc || other == Hero.MainHero || !other.IsLord) continue;
-            candidates.Add(new CourtActionPolicy.SwayCandidate(other.StringId, Mapping.PairBondReader.Points(npc, other), IsCloseKin(npc, other), other.MapFaction?.Leader == other));
+            candidates.Add(new CourtActionPolicy.SwayCandidate(other.StringId, Mapping.PairBondReader.Points(npc, other), Mapping.Kinship.IsCloseKin(npc, other), other.MapFaction?.Leader == other));
          }
 
          string targetId = CourtActionPolicy.SelectPledgeTarget(candidates);
@@ -356,16 +356,9 @@ namespace CalradiaRemembers.GameState
          string query = name.Trim();
 
          return Hero.AllAliveHeroes.FirstOrDefault(h =>
-            h != Hero.MainHero && h != npc && h.IsLord && !IsCloseKin(npc, h) &&
+            h != Hero.MainHero && h != npc && h.IsLord && !Mapping.Kinship.IsCloseKin(npc, h) &&
             h.Name != null && h.Name.ToString().IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0);
       }
-
-      /// <summary>True when <paramref name="candidate" /> is <paramref name="npc" />'s spouse, child, parent, or sibling.</summary>
-      public static bool IsCloseKin(Hero npc, Hero candidate)
-         => npc != null && candidate != null &&
-            (npc.Spouse == candidate || npc.Father == candidate || npc.Mother == candidate ||
-             npc.Children != null && npc.Children.Contains(candidate) ||
-             npc.Siblings != null && npc.Siblings.Contains(candidate));
 
       /// <summary>
       ///   Launches the pledge's underlying scheme and records its <see cref="TrackedCommitment" />: the ONE

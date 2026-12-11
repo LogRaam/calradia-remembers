@@ -2,7 +2,7 @@
 // ASSEMBLY pillar, Council module, Partie 8 (COUNCIL_ACTIONS.md's Kimi review, "give_hostage", v1 "invite
 // d'honneur"): the engine side of HostageEligibilityPolicy, mirroring CourtActionResolver's own split between a
 // pure predicate (Logic) and the Hero/Clan-reading glue that flattens live state into it (mod). Eligible
-// relatives are drawn from the SAME close-kin pool CourtActionResolver.IsCloseKin already reads for
+// relatives are drawn from the SAME close-kin pool Mapping.Kinship.IsCloseKin already reads for
 // pledge_against (spouse, children, siblings) MINUS parents (COUNCIL_ACTIONS.md names "enfant majeur, frere/soeur,
 // epouse" only - a parent given as a hostage by their own child is not the "invite d'honneur" Kimi's design
 // describes, and vanilla's own succession model already treats a parent as senior to the pledger, not a pledge

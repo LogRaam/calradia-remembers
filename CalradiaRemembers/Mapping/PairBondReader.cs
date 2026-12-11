@@ -45,7 +45,7 @@ namespace CalradiaRemembers.Mapping
             var facts = new PairBondFacts {
                Personal = CharacterRelationManager.GetHeroRelation(a, b),
                Baseline = RelationLedgerBehavior.Instance?.Ledger.BaselineOf(a.StringId, b.StringId),
-               IsKin = AreKin(a, b),
+               IsKin = Kinship.IsCloseKin(a, b),
                SameHouse = a.Clan != null && a.Clan == b.Clan,
                SameRealm = a.MapFaction != null && a.MapFaction == b.MapFaction,
                RealmsAtWar = a.MapFaction != null && b.MapFaction != null && a.MapFaction != b.MapFaction && FactionManager.IsAtWarAgainstFaction(a.MapFaction, b.MapFaction),
@@ -133,10 +133,6 @@ namespace CalradiaRemembers.Mapping
       }
 
       #region private
-
-      private static bool AreKin(Hero a, Hero b)
-         => a.Spouse == b || b.Spouse == a || a.Father == b || a.Mother == b || b.Father == a || b.Mother == a
-            || (a.Siblings != null && a.Siblings.Contains(b));
 
       // Realms change their lands slowly: their neighbours are measured once a day.
       private static bool RealmsAreNeighbours(IFaction a, IFaction b)

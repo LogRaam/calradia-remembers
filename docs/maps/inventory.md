@@ -6,7 +6,7 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 740 types in 67 namespaces, 4 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 741 types in 67 namespaces, 4 without a summary
 - **Logic (pure, `CalradiaRemembers.Logic`)**: 1996 types in 64 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 313 types in 17 namespaces, 9 without a summary
 
@@ -50,11 +50,11 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 ## Engine predicates (Mod layer)
 
-298 static `bool` methods that judge an engine object, grouped by the first engine type they take. Read it
+294 static `bool` methods that judge an engine object, grouped by the first engine type they take. Read it
 BEFORE writing a test on heroes, clans or settlements in engine glue (kin, presence, rank, beside the player): the
 same question may already have its answer here under another name. Private ones are listed too.
 
-### Hero (251)
+### Hero (247)
 
 | Predicate | Access | What it answers |
 |---|---|---|
@@ -116,7 +116,6 @@ same question may already have its answer here under another name. Private ones 
 | `CourtActionResolver.CanTeachSway(Hero npc, NpcProfile profile)` | public | True whenever the conversation partner is a lord or notable with a tracked profile — cheap, always-on teaching. |
 | `CourtActionResolver.HoldsCourt(Hero h)` | public | A lord or a notable: someone a case can be made to. |
 | `CourtActionResolver.HousesAtWar(Hero a, Hero b)` | private | Whether the two prospective spouses' houses are on opposite sides of an active war (finding 1's war half). |
-| `CourtActionResolver.IsCloseKin(Hero npc, Hero candidate)` | public | True when candidate is npc's spouse, child, parent, or sibling. |
 | `CourtActionResolver.IsHeldByClan(Hero prisoner, Clan clan)` | private | (no summary) |
 | `CourtActionResolver.IsHeldByPlayerClan(Hero prisoner)` | public | True when this prisoner is currently held by the player's OWN clan, whether in a party or in a fief dungeon. |
 | `CourtActionResolver.TryGiveInfluence(Hero npc, NpcProfile profile, int amount)` | public | True when this lord would currently lend the player political influence, with the amount they would grant. |
@@ -128,7 +127,6 @@ same question may already have its answer here under another name. Private ones 
 | `CrLetters.Intercept(string letterId, Hero byHero)` | public | Takes the letter SendBetween gave this id on the road: it never arrives and is never sent again, its status becomes "intercepted", neither the sender nor the recipient remembers it delivered, and byHero remembers having... |
 | `CrSelfTest.HasOutstandingQuest(NpcMemoryCampaignBehavior behavior, Hero hero)` | private | True when this hero already holds a task the player has not settled, which bars a new one. |
 | `CrSelfTest.HeroHasWeaponEquipped(Hero hero, ItemObject item)` | private | (no summary) |
-| `CrSelfTest.IsCloseKin(Hero npc, Hero candidate)` | private | True when candidate is npc's spouse, child, parent, or sibling. |
 | `CrSelfTest.IsKinOf(Hero h, Hero of)` | private | (no summary) |
 | `CrSelfTest.RunOneCaptiveBeat(NpcMemoryCampaignBehavior behavior, string label, Hero npc, NpcProfile profile, CaptiveSceneIntent intent, CaptiveSceneDirector director, string stimulus, ChatSession session, List<ParsedResponse> beats, string victimName, bool victimIsFemale, IReadOnlyList<WitnessEntry> witnesses, string captiveSceneStyle)` | private | One captive beat: builds the runtime context for the director's current stage and runs it. |
 | `CrSelfTest.SeedPledgeEligible(NpcMemoryCampaignBehavior behavior, NpcProfile profile, Hero npc, Hero target)` | private | Seeds a real pledge_against through the SAME bridge dispatch a conversation uses (not a reimplementation), so the underlying scheme is genuinely launched and the vow is genuinely recorded. |
@@ -207,8 +205,9 @@ same question may already have its answer here under another name. Private ones 
 | `InterceptionBehavior.TouchesTheSpeaker(WorldEvent we, Hero lord)` | private | Whether a world event happened in this lord's own place or to his own people: the settlement he is standing in, one his clan holds, or a faction he belongs to. |
 | `InterceptionBehavior.WarDutyStillStands(Hero ruler)` | internal | Whether the reckoning that sent this ruler after the player still stands (something is still owed him). |
 | `IntimacyBargainEligibility.IsEligible(Hero npc)` | public | (no summary) |
-| `JealousPartyResolver.IsCloseKin(Hero a, Hero b)` | private | True when a and b are close blood kin (parent/child or siblings), who can never court or marry each other (romance audit M-J3). |
 | `JealousyBehavior.IsWithPlayer(Hero hero)` | private | Whether a partner is beside the player right now (party, army, or settlement), via the single presence authority. |
+| `Kinship.IsBloodKin(Hero a, Hero b)` | public | Parent and child, either way round, or siblings. |
+| `Kinship.IsCloseKin(Hero a, Hero b)` | public | Blood kin, or married to each other. |
 | `LeaderlessFeudGuard.Prefix(Hero victim)` | public | False (skip the feud) when the executed hero's clan has no leader; the engine runs as written otherwise. |
 | `LeaveHouseForRulerBehavior.AreKin(MarriageModel model, Hero a, Hero b)` | private | The marriage model's own kinship test (three generations), private in DefaultMarriageModel, read by reflection so a refused wedding is caught BEFORE the hand-over. |
 | `LeaveHouseForRulerBehavior.TheGameWouldWedThemAfter(Hero player, Hero ruler)` | private | Every clause of DefaultMarriageModel.IsCoupleSuitableForMarriage the hand-over does not itself lift (it lifts only the two-heads-of-houses bar). |
@@ -226,19 +225,16 @@ same question may already have its answer here under another name. Private ones 
 | `MarriageProspectResolver.HeadsOfTwoHouses(Hero player, Hero candidate)` | public | Whether the game would refuse the match because both head their house, read with the engine's own test (Clan.Leader == hero, as DefaultMarriageModel asks it). |
 | `MarriageProspectResolver.IsMarriageable(Hero player, Hero candidate)` | public | Whether candidate could marry the player: unwed, adult, of the opposite sex (Bannerlord marries opposite-sex only), and within a believable age gap. |
 | `MarriageProspectResolver.IsOfferableProspect(Hero player, Hero candidate)` | public | Whether a house would name this kin as a prospect UNPROMPTED: lawful to wed, and young enough for the long alliance the match is meant to buy. |
-| `MarryCompanionResolver.IsBloodKinOfPlayer(Hero hero)` | public | Best-effort blood-kin check between hero and the player: the one same-clan case the SameClan bar must ALWAYS keep barring (you cannot wed blood family). |
 | `MarryCompanionResolver.IsEligibleCompanionMatch(Hero hero)` | public | True when hero is one of the player's OWN clan companions the mod would let the player wed despite the ordinary SameClan bar: a hired wanderer of the player's clan (the one same-clan case that is not kin), alive, adult,... |
 | `MarryCompanionResolver.IsPlayerCompanion(Hero hero)` | public | True when hero is one of the player's own clan companions (a hired wanderer of the player's clan). |
 | `MatchmakerResolver.IsGiveableKin(Hero candidate, Hero player)` | private | Alive, unwed, adult, and not the player themselves. |
 | `ModCheats.IsAtWarWithPlayerForCheck(Hero npc)` | private | Mirrors BannerlordGameStateBridge.IsAtWarWithPlayer exactly (that one is private to the bridge): true when the NPC's faction is on the opposite side of an active war from the player's. |
-| `ModCheats.IsBloodKinOfPlayer(Hero hero)` | private | Best-effort blood-kin check between hero and the player: the one same-clan case the SameClan bar must always keep barring. |
 | `ModCheats.IsPlayerCompanionHero(Hero hero)` | private | True when hero is one of the player's own clan companions (a hired wanderer). |
 | `ModCheats.IsTestSpouseCandidate(Hero h, Hero npc)` | private | (no summary) |
 | `NatureReader.LovesKindOf(ItemObject item, Hero hero, NpcProfile profile)` | internal | Whether this item is of a kind the character loves, so they would pay more for it (Thoragoros1, 03/11/2026). |
 | `OpenPartnerLoverBehavior.ConceiveByLover(Hero partner, NpcProfile profile, Hero lover, int today, bool forced)` | private | Inc 3c: rolls (or forces, via the debug seam) a conception BY THE LOVER when the partner is fertile, and, on a conception, attributes the child to the lover (its genetic father) and the mother, NEVER the player-husband. |
 | `OpenPartnerLoverBehavior.DebugSurfaceOpenLover(Hero partner)` | public | Test / console seam (cr.tryst, cr.test all): runs the OPEN-lover awareness step for partner now (word of an openly held lover reaching the player), the same one the weekly pass runs. |
 | `OpenPartnerLoverBehavior.IsHaremCulture(Hero partner)` | private | True when partner's culture is a harem / patriarchal (submissive-wife) culture: she keeps a lover SECRET and may stray even without an open arrangement. |
-| `PairBondReader.AreKin(Hero a, Hero b)` | private | (no summary) |
 | `PairBondReader.CouldReach(Hero a, Hero b, Func<int, bool> tier)` | internal | Whether the pair could stand where tier asks, read cheaply before the whole bond: with no change ever seen the believed points are the pair's own value or nothing, so its value alone decides. |
 | `PairRegardReader.HoldsPardonableAgainst(Hero speaker, Hero other)` | public | True when speaker still holds against other something a peace made in conversation could lay to rest: what reconcile_with is taught for, and refused without. |
 | `PlayerDungeons.LeftThereByThePlayer(Hero prisoner)` | public | True when the player left this prisoner in the dungeon where he sits now. |
@@ -1007,7 +1003,7 @@ same question may already have its answer here under another name. Private ones 
 | `LetterBoxNavigationItemVM` | internal class | A genuine nav-bar item that opens the letter box, its badge counting the letters waiting. |
 | `MapNavigationCouncilItemPatch` | internal static class | Adds the council nav item to MapNavigationVM.NavigationItems at construction, before the bar binds. |
 
-### CalradiaRemembers.Mapping (70)
+### CalradiaRemembers.Mapping (71)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1040,6 +1036,7 @@ same question may already have its answer here under another name. Private ones 
 | `HousesText` | internal static class | The houses list's own words, by key, in the player's language. |
 | `IntimacyBargainEligibility` | public static class | Resolves the adult-gated, archetype-filtered eligibility for the intimacy-as-currency dynamic. |
 | `IntimateActApplier` | internal static class | Teaches the reader a character's tastes in bed, and carries out a reported gesture. |
+| `Kinship` | public static class | Whether two heroes are kin, read from the engine's own family tree, in either direction. |
 | `KnownPageReader` | internal static class | Reads the What You Know lines of a hero's page. |
 | `KnownText` | internal static class | The What You Know section as the player reads it: the keys of the Logic policies, worded in the player's language. |
 | `LoverSelector` | internal static class | Finds the lover a character would take. |

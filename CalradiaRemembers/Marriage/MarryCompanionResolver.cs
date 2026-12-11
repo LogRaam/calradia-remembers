@@ -44,7 +44,7 @@ namespace CalradiaRemembers.Marriage
          // would only promise a union MarriageAction would silently drop.
          bool orientationCompatible = hero.IsFemale != player.IsFemale;
          bool alreadyWed = hero.Spouse != null;
-         bool bloodKin = IsBloodKinOfPlayer(hero);
+         bool bloodKin = Mapping.Kinship.IsBloodKin(Hero.MainHero, hero);
          bool playerFree = player.Spouse == null;
 
          return MarryCompanionEligibilityPolicy.CanMarry(new MarryCompanionEligibilityPolicy.MarryCompanionFacts {
@@ -62,23 +62,5 @@ namespace CalradiaRemembers.Marriage
       public static bool IsPlayerCompanion(Hero hero)
          => hero != null && hero != Hero.MainHero && hero.IsAlive
             && (hero.IsPlayerCompanion || (hero.Clan == Clan.PlayerClan && hero.IsWanderer));
-
-      /// <summary>
-      ///   Best-effort blood-kin check between <paramref name="hero" /> and the player: the one same-clan case
-      ///   the SameClan bar must ALWAYS keep barring (you cannot wed blood family). A hired wanderer companion
-      ///   is essentially never kin, so this is a safety floor rather than a live concern; it reads only the
-      ///   immediate family links the engine exposes.
-      /// </summary>
-      public static bool IsBloodKinOfPlayer(Hero hero)
-      {
-         Hero player = Hero.MainHero;
-
-         if (hero == null || player == null) return false;
-
-         return hero.Father == player || hero.Mother == player
-             || player.Father == hero || player.Mother == hero
-             || (player.Siblings?.Contains(hero) ?? false)
-             || (player.Children?.Contains(hero) ?? false);
-      }
    }
 }

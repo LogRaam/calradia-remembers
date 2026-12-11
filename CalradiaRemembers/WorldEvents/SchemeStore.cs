@@ -700,7 +700,7 @@ namespace CalradiaRemembers.WorldEvents
             if (!Mapping.HeroPresence.IsInTheWorld(head)) continue;
 
             candidates.Add(new AutonomousSchemePolicy.SchemeTargetCandidate {
-               Id = head.StringId, Relation = Mapping.PairBondReader.Points(instigator, head), IsKin = CourtActionResolver.IsCloseKin(instigator, head),
+               Id = head.StringId, Relation = Mapping.PairBondReader.Points(instigator, head), IsKin = Mapping.Kinship.IsCloseKin(instigator, head),
                IsPlayerSide = head == Hero.MainHero || house == Clan.PlayerClan, IsFactionLeader = head.MapFaction?.Leader == head,
                IsHouseHead = true, SameHouse = house == own, HouseStrength = house.CurrentTotalStrength, OwnHouseStrength = own.CurrentTotalStrength,
                RivalRealm = realm != null && (head.MapFaction == realm || FactionManager.IsAtWarAgainstFaction(realm, head.MapFaction)),
@@ -720,7 +720,7 @@ namespace CalradiaRemembers.WorldEvents
             if (other == instigator || !other.IsLord) continue;
 
             bool isPlayerSide = other == Hero.MainHero || other.Clan != null && other.Clan == Clan.PlayerClan;
-            bool isKin = CourtActionResolver.IsCloseKin(instigator, other);
+            bool isKin = Mapping.Kinship.IsCloseKin(instigator, other);
             bool isFactionLeader = other.MapFaction?.Leader == other;
 
             candidates.Add(new AutonomousSchemePolicy.SchemeTargetCandidate {Id = other.StringId, Relation = Mapping.PairBondReader.Points(instigator, other), IsKin = isKin, IsPlayerSide = isPlayerSide, IsFactionLeader = isFactionLeader});

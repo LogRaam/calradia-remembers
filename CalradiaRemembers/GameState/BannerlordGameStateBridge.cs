@@ -4445,7 +4445,7 @@ namespace CalradiaRemembers.GameState
                return ActionOutcome.Refused("(No rival by that name is known to pledge against.)")
                   .Showing(CrText.Of("{=CR_OUTCOME_NoRivalByThatName}(No rival by that name is known to pledge against.)"));
 
-            if (CourtActionResolver.IsCloseKin(npcHero, target))
+            if (Mapping.Kinship.IsCloseKin(npcHero, target))
                return ActionOutcome.Refused($"({npcHero.Name} will not move against their own kin.)")
                   .Showing(CrText.Of("{=CR_OUTCOME_WillNotMoveAgainstTheir}({NAME} will not move against their own kin.)", ("NAME", npcHero.Name)));
 

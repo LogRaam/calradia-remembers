@@ -297,7 +297,7 @@ namespace CalradiaRemembers.Tournaments
 
       // Close kin (the court's own test: spouse, child, parent, sibling), or of the player's own house: never an admirer.
       private static bool IsKinOfThePlayer(Hero h, Hero player)
-         => h.Clan != null && h.Clan == player.Clan || GameState.CourtActionResolver.IsCloseKin(player, h);
+         => h.Clan != null && h.Clan == player.Clan || Mapping.Kinship.IsCloseKin(player, h);
 
       // A hero with a decisive result in the tournament, kept until its one rival letter is chosen.
       internal sealed class FoughtHero
