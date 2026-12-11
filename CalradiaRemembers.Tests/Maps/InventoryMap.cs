@@ -2,6 +2,10 @@
 // docs/maps/inventory.md: every type in the system, by layer and namespace, with the one sentence that says what it
 // is. This is the GENERIC net. A specialised map only watches the dimension it was built for; a new mechanism nobody
 // planned a map for still adds a type, renames one or moves one, and shows up here.
+// Gabriel 10/12/2026 (skill feedback): a second close-kin test was written beside CourtActionResolver.IsCloseKin because no
+// map showed it. engine-facts lists only the readers of facts objects and Logic policies; a predicate written in engine
+// glue, a static bool over a Hero, was in no map at all. The engine predicates section lists them by the engine type they
+// judge, so "is X kin of Y", "is this hero beside the player" is found by its signature before a second one is written.
 
 #region
 
@@ -46,6 +50,7 @@ namespace CalradiaRemembers.Tests.Maps
 
          sb.AppendLine();
          AppendLargeFiles(sb, files);
+         AppendEnginePredicates(sb, files);
 
          foreach (Layer layer in Enum.GetValues<Layer>())
          {
@@ -130,6 +135,69 @@ namespace CalradiaRemembers.Tests.Maps
          };
 
          return string.Join(" ", modifiers.Append(keyword));
+      }
+
+      /// <summary>The engine types a predicate may judge; a static bool taking one of them is listed.</summary>
+      private static readonly string[] EngineTypes = {
+         "Hero", "Clan", "Kingdom", "IFaction", "Settlement", "Town", "Village", "MobileParty", "PartyBase", "CharacterObject", "Army", "MapEvent"
+      };
+
+      private sealed record Predicate(string EngineType, string Signature, string Where, string Summary);
+
+      /// <summary>
+      ///   Every static bool method of the Mod layer that takes an engine type, private ones included (a duplicate hides
+      ///   there as easily as anywhere), grouped by the first engine type it takes.
+      /// </summary>
+      private static void AppendEnginePredicates(StringBuilder sb, IReadOnlyList<SourceFile> files)
+      {
+         var found = new List<Predicate>();
+         foreach (SourceFile file in files.Where(f => f.Layer == Layer.Mod))
+            foreach (MethodDeclarationSyntax m in file.Root.DescendantNodes().OfType<MethodDeclarationSyntax>())
+            {
+               if (!m.Modifiers.Any(SyntaxKind.StaticKeyword) || m.ReturnType.ToString() != "bool") continue;
+
+               List<string> paramTypes = m.ParameterList.Parameters.Select(p => Bare(p.Type?.ToString())).ToList();
+               string? engine = paramTypes.FirstOrDefault(t => EngineTypes.Contains(t));
+               if (engine == null) continue;
+
+               string owner = (m.Parent as BaseTypeDeclarationSyntax)?.Identifier.Text ?? "?";
+               string parameters = string.Join(", ", m.ParameterList.Parameters.Select(p => $"{Bare(p.Type?.ToString())} {p.Identifier.Text}"));
+               string access = m.Modifiers.Any(SyntaxKind.PublicKeyword) ? "public"
+                  : m.Modifiers.Any(SyntaxKind.InternalKeyword) ? "internal"
+                  : "private";
+               found.Add(new Predicate(engine, $"{owner}.{m.Identifier.Text}({parameters})", access, DocText.FirstSentenceOf(m)));
+            }
+
+         sb.AppendLine("## Engine predicates (Mod layer)");
+         sb.AppendLine();
+         sb.AppendLine($"{found.Count} static `bool` methods that judge an engine object, grouped by the first engine type they take. Read it");
+         sb.AppendLine("BEFORE writing a test on heroes, clans or settlements in engine glue (kin, presence, rank, beside the player): the");
+         sb.AppendLine("same question may already have its answer here under another name. Private ones are listed too.");
+         sb.AppendLine();
+
+         foreach (IGrouping<string, Predicate> group in found.GroupBy(p => p.EngineType).OrderBy(g => Array.IndexOf(EngineTypes, g.Key)))
+         {
+            sb.AppendLine($"### {group.Key} ({group.Count()})");
+            sb.AppendLine();
+            sb.AppendLine("| Predicate | Access | What it answers |");
+            sb.AppendLine("|---|---|---|");
+
+            foreach (Predicate p in group.OrderBy(p => p.Signature, StringComparer.Ordinal))
+               sb.AppendLine($"| `{DocText.Cell(p.Signature)}` | {p.Where} | {DocText.Cell(p.Summary)} |");
+
+            sb.AppendLine();
+         }
+      }
+
+      // The type's own name: namespace qualifiers and a nullable mark do not change what it judges.
+      private static string Bare(string? type)
+      {
+         if (string.IsNullOrEmpty(type)) return "";
+
+         string t = type.TrimEnd('?');
+         int dot = t.LastIndexOf('.');
+
+         return dot < 0 ? t : t.Substring(dot + 1);
       }
 
       private static void AppendLargeFiles(StringBuilder sb, IReadOnlyList<SourceFile> files)

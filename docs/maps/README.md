@@ -19,7 +19,7 @@ project internals.
 
 | Map | Read it to answer |
 |---|---|
-| [`inventory.md`](inventory.md) | Does this concept already exist, and where does it live? Every type, by layer and namespace, with one sentence each. Also the files of 1000 lines and more. |
+| [`inventory.md`](inventory.md) | Does this concept already exist, and where does it live? Every type, by layer and namespace, with one sentence each. Also the files of 1000 lines and more, and the engine predicates: every static `bool` of the mod over a Hero, Clan, Settlement... (privates included), by the type it judges, so "is X kin of Y" is found before a second one is written. |
 | [`dependencies.md`](dependencies.md) | Who knows whom? Cycles first, then who uses the most and who is used the most, then the pairs that use each other with the files that make each side (where to cut a cycle), then every edge. |
 | [`placement.md`](placement.md) | Is this namespace one module or several, and does this type live where it is used? Types whose users are mostly in one other namespace (the cheapest cut for a cycle), then how many parts each namespace falls into. |
 | [`../../RULES.md`](../../RULES.md) | What does the MOD promise to do? Every test name as a sentence, with each fixture's reason for existing. |

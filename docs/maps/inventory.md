@@ -48,6 +48,350 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | 1000+ | Mod | `Services/LlmServices.cs` |
 | 1000+ | Mod | `Witnesses/WitnessResolver.cs` |
 
+## Engine predicates (Mod layer)
+
+298 static `bool` methods that judge an engine object, grouped by the first engine type they take. Read it
+BEFORE writing a test on heroes, clans or settlements in engine glue (kin, presence, rank, beside the player): the
+same question may already have its answer here under another name. Private ones are listed too.
+
+### Hero (251)
+
+| Predicate | Access | What it answers |
+|---|---|---|
+| `ActionGate.Allows(Hero hero, ActionKind kind, bool log)` | public | True when hero may take this initiative toward the player. |
+| `AimsBehavior.IsEnemyOfPlayer(Hero hero)` | internal | (no summary) |
+| `AmbushCaptivityBehavior.DebugLordAudience(Hero paymaster)` | public | Console/test seam: open the 3.2b gloating audience with a lord now (skips the convoy journey). |
+| `AmbushCaptivityBehavior.TryOpenLordAudience(Hero paymaster)` | private | Opens the captive encounter with the paymaster lord as captor (the reproachful gloat). |
+| `AssemblyBehavior.IsHeroOccupied(Hero h)` | private | (no summary) |
+| `AssemblyConvener.HasSufficientEscort(Hero invitee)` | public | True when the invitee leads their own party and it carries enough troops to travel unafraid. |
+| `AssemblyConvener.TravelsInPerson(Hero invitee, Hero initiator)` | public | True only when the invitee belongs to the summoner's OWN household and so would cross the map in person: a companion, a family member, or a lord of the player's clan. |
+| `AssemblyInvitationFactsBuilder.AtWar(Hero a, Hero b)` | private | (no summary) |
+| `AssemblyInvitationFactsBuilder.HostIsEnemyGround(Hero invitee, Settlement host)` | private | (no summary) |
+| `AssemblyInvitationFactsBuilder.IsCompanionOf(Hero invitee, Hero initiator)` | private | The invitee rides in the initiator's own party (a companion): present without a journey. |
+| `AssemblyInvitationFactsBuilder.IsOccupied(Hero h)` | private | Pinned in a field battle, or besieged inside a settlement: cannot leave to travel. |
+| `AssemblyMenuBehavior.Eligible(Hero h)` | private | (no summary) |
+| `AuthoredQuestBehavior.HasATaskOfTheirOwn(Hero giver)` | private | The giver already has a task for the player: a vanilla issue on offer, or a quest of theirs under way (any but a tale). fkasad (06/10/2026): two errands from one mouth tangle the conversation. |
+| `AuthoredQuestBehavior.TryBind(AuthoredQuest q, Hero giver, Dictionary<string, string> ids, Dictionary<string, string> names, string whyNot)` | private | Binds the quest's roles around this giver, or false when they do not qualify. |
+| `BannerlordGameStateBridge.IsAtWarWithPlayer(Hero npc)` | internal | True when npc's faction is on the opposite side of an active war from the player's (romance audit M-B3/M-B5 guards). |
+| `BannerlordGameStateBridge.IsHeldByPlayer(Hero prisoner)` | public | True when this hero is a prisoner genuinely held by the player right now: either in the player's own party, or in a settlement the player's clan owns. |
+| `BannerlordGameStateBridge.IsPlayersFamily(Hero hero)` | private | Whether hero is the player's family, per HouseholdKinPolicy: blood kin within three generations, or married to one of them. |
+| `BannerlordGameStateBridge.IsPlayersFamilyForGate(Hero hero)` | public | The teaching gate (EncounterContextBuilder) runs the same family rule; one copy, no drift. |
+| `BannerlordGameStateBridge.SharesTheStores(Hero hero)` | internal | Someone in the player's own party, not a prisoner: they draw on the same stores. |
+| `BannerlordGameStateBridge.TryBequeathNotableRole(Hero departing, Hero successor, Settlement settlement, Occupation role)` | private | Hands the departing notable's role to the chosen successor, mirroring the engine's own death-succession (NotablesCampaignBehavior.ChangeDeadNotable): the gang leader's alleys and any open issue pass to the successor, the... |
+| `BannerlordGameStateBridge.TryPromoteCompanionForMarriage(Hero companion, string refusal)` | private | "Marry your own companion": promotes a wanderer companion out of Occupation.Wanderer into Occupation.Lord in the player's own clan so the engine's Hero.CanMarry() / IsSuitableForMarriage will accept the union (a wanderer... |
+| `BastardBehavior.BlackmailLetterDelivered(Hero mother, int sinceDay)` | private | True once a blackmail-demand letter from mother sent on or after sinceDay (this demand's own letter) has actually reached the player, and was not lost (romance audit M-G6b). |
+| `BastardBehavior.IsPlayersBastard(Hero child)` | private | A player-parented child born outside any marriage (romance audit M-G2: a posthumous heir of a marriage the spouse died out of is NOT a bastard, even though the player's Spouse now reads null). |
+| `BattleFeatReporter.TryRecordExploit(Hero foe, CombatFeatOutcome outcome, string engagement)` | public | Rates one victory and, when it is an EXPLOIT, lets word of it leave the field. |
+| `BuyPrisonerVerb.GoesHomeTo(Hero captive, Hero receiver)` | internal | Taken by his OWN side (his house, his realm), a captive goes home free (fkasad, 26/09/2026): a lord held captive by his own side is let go by the engine and reported "escaped". |
+| `BuyPrisonerVerb.IsEchoOfLastTrade(Hero captive, Hero counterpart)` | internal | True when trading captive with counterpart again echoes the trade just made. |
+| `CampaignWorld.StillAtWar(Hero sender)` | private | (no summary) |
+| `CaptorTermsBehavior.GrantExchange(Hero captor)` | internal | The captor took his man back for the player: the captive goes home now, and the player as the scene closes. |
+| `CaptorTermsBehavior.GrantParole(Hero captor)` | internal | The captor took the player's word: they go free as the scene closes, and the word now binds. |
+| `CaptorTermsBehavior.GrantRansom(Hero captor)` | internal | The captor agreed the price: the gold changes hands now, and the player goes free as the scene closes. |
+| `CaptorTermsBehavior.Release(Hero captor)` | private | (no summary) |
+| `CharacterOverrideLoader.LiftAuthoredTastes(NpcProfile profile, Hero hero)` | public | Lifts a gesture lock that had landed on the profile (custom traits turned off): the three lists go back to null so the next HeroProfileMapper.UpgradeIfNeeded rolls the character's own tastes again from their id. |
+| `CharacterOverrideLoader.SyncAuthoredPreferences(NpcProfile profile, Hero hero)` | private | Lays the authored romantic-preference lock on the profile, wherever the gestures are laid (a profile brought up to date, a reload, each turn). |
+| `CharacterOverrideLoader.SyncAuthoredTastes(NpcProfile profile, Hero hero)` | public | Lays the authored gesture lock ("loves", "lessFond", "dislikes") onto the profile, the ONE place it is written (Tene21, Nexus, 03/11/2026: cr.acts still showed the roll after cr.reload_lore, because the lock was copied o... |
+| `ChatSceneStager.OtherConversationLive(Hero partner)` | private | A conversation with someone other than partner is live or starting. |
+| `CompanionAudienceTopicResolver.HoldsAnyPartyRole(Hero companion)` | private | Whether this companion currently serves as ANY of the party's four roles (the engine's own EffectiveX properties). |
+| `CompanionBriefingCoordinator.HasBriefableCompanions(Hero target)` | public | Ruling #4: the vanilla dialogue option must appear ONLY when the player actually has companions to brief, never as dead noise in an already-crowded menu. |
+| `CompanionHappinessBehavior.IsIdle(Hero h)` | private | True when the companion holds no charge at all in your service. |
+| `CompanionHappinessBehavior.IsKeptFromLovedOne(Hero h)` | private | (no summary) |
+| `CompanionMissionBehavior.IsUsableCompanion(Hero h)` | private | (no summary) |
+| `CompanionPatrolBehavior.CannotTalkWhileChoosing(Hero hero, TroopType type, PartyRosterSide side, PartyBase leftOwnerParty, TextObject reason)` | private | (no summary) |
+| `CompanionPatrolBehavior.IsTransferable(Hero leader, CharacterObject character, TroopType type)` | private | Soldiers move freely; of the heroes, only the player's companions other than the leader (the leader stays put). |
+| `CompanionPatrolBehavior.IsUsableCompanion(Hero h)` | private | (no summary) |
+| `ContextualNameResolver.AreRivalGangLeaders(Hero npc, Hero other)` | private | Two DIFFERENT gang leaders whose turf is the same settlement are structural rivals, so the NPC is told so rather than left to hallucinate a same-culture friendship (player report). |
+| `CorrespondenceRank.DealsInPerson(Hero sender, NpcProfile profile, LetterReason reason)` | public | Whether sender deals with the player in person; reason null for a meeting on the road. |
+| `CorrespondenceRank.PersonalBond(Hero sender, Hero player, NpcProfile profile)` | private | A romance, a spouse, the player's own house, or close blood. |
+| `CouncilAttendanceResolver.IsPlayerFactionMember(Hero hero, Clan playerClan)` | private | (no summary) |
+| `CouncilRosterResolver.CanRideToTheTable(Hero h)` | private | (no summary) |
+| `CouncilRosterResolver.IsEscortingPlayer(Hero hero)` | internal | True when this hero's own party escorts the player's on the map right now (follow_me), whatever their faction. |
+| `CouncilRosterResolver.IsInPlayersArmy(Hero hero)` | internal | True when this hero's party marches in the same army as the player's own party. |
+| `CourierService.CanReceiveLetter(Hero recipient)` | public | True when the recipient can actually receive a letter — alive, present, and not a prisoner. |
+| `CourierService.RecipientAtSea(Hero recipient)` | private | M5 (courier audit): the recipient is sailing, so a land courier cannot reach them where they float. |
+| `CourierService.TrySpawnCourier(PlayerLetter letter, Hero recipient, float speedOverride, bool avoidHostile, Vec2 spawnOverride, bool escorted)` | public | Spawns a courier party at the player's position bound for recipient and stamps its party id onto the letter. |
+| `CourierService.TrySpawnReplyCourier(PendingLetter letter, Hero sender, Vec2 spawnOverride, bool escorted)` | public | Spawns a visible courier at the NPC sender's location that travels toward the player. |
+| `CourtActionResolver.CanRelease(Hero target, Hero npc)` | public | Re-validates that target is genuinely held by this NPC's clan right now AND is not a member of the player's own house (a captured relative is never merchandise the player buys back into their own cage). |
+| `CourtActionResolver.CanTeachSway(Hero npc, NpcProfile profile)` | public | True whenever the conversation partner is a lord or notable with a tracked profile — cheap, always-on teaching. |
+| `CourtActionResolver.HoldsCourt(Hero h)` | public | A lord or a notable: someone a case can be made to. |
+| `CourtActionResolver.HousesAtWar(Hero a, Hero b)` | private | Whether the two prospective spouses' houses are on opposite sides of an active war (finding 1's war half). |
+| `CourtActionResolver.IsCloseKin(Hero npc, Hero candidate)` | public | True when candidate is npc's spouse, child, parent, or sibling. |
+| `CourtActionResolver.IsHeldByClan(Hero prisoner, Clan clan)` | private | (no summary) |
+| `CourtActionResolver.IsHeldByPlayerClan(Hero prisoner)` | public | True when this prisoner is currently held by the player's OWN clan, whether in a party or in a fief dungeon. |
+| `CourtActionResolver.TryGiveInfluence(Hero npc, NpcProfile profile, int amount)` | public | True when this lord would currently lend the player political influence, with the amount they would grant. |
+| `CourtActionResolver.TryGiveTroops(Hero npc, NpcProfile profile, int count)` | public | True when the player could currently reinforce this NPC's own (genuinely under-strength) party with some of the player's own spare troops, with the count that would be offered. |
+| `CourtActionResolver.TryLendTroops(Hero npc, NpcProfile profile, int count)` | public | True when this NPC (leading their own party) would currently lend the player some troops, with the count they would part with. |
+| `CourtActionResolver.TrySpendInfluence(Hero npc, NpcProfile profile, int amount)` | public | True when the player's own clan could currently spend some influence to back this needy lord's clan at court, with the amount that would transfer. |
+| `CourtshipLapseBehavior.Lapse(Hero wed, Hero spouse)` | internal | Ends wed's bond with the player as they wed spouse; returns whether it moved. cr.test seam. |
+| `CrLetters.Deliver(Hero sender, string body, string sourceMod)` | public | Sends body, written in full by your mod, from sender to the player. |
+| `CrLetters.Intercept(string letterId, Hero byHero)` | public | Takes the letter SendBetween gave this id on the road: it never arrives and is never sent again, its status becomes "intercepted", neither the sender nor the recipient remembers it delivered, and byHero remembers having... |
+| `CrSelfTest.HasOutstandingQuest(NpcMemoryCampaignBehavior behavior, Hero hero)` | private | True when this hero already holds a task the player has not settled, which bars a new one. |
+| `CrSelfTest.HeroHasWeaponEquipped(Hero hero, ItemObject item)` | private | (no summary) |
+| `CrSelfTest.IsCloseKin(Hero npc, Hero candidate)` | private | True when candidate is npc's spouse, child, parent, or sibling. |
+| `CrSelfTest.IsKinOf(Hero h, Hero of)` | private | (no summary) |
+| `CrSelfTest.RunOneCaptiveBeat(NpcMemoryCampaignBehavior behavior, string label, Hero npc, NpcProfile profile, CaptiveSceneIntent intent, CaptiveSceneDirector director, string stimulus, ChatSession session, List<ParsedResponse> beats, string victimName, bool victimIsFemale, IReadOnlyList<WitnessEntry> witnesses, string captiveSceneStyle)` | private | One captive beat: builds the runtime context for the director's current stage and runs it. |
+| `CrSelfTest.SeedPledgeEligible(NpcMemoryCampaignBehavior behavior, NpcProfile profile, Hero npc, Hero target)` | private | Seeds a real pledge_against through the SAME bridge dispatch a conversation uses (not a reimplementation), so the underlying scheme is genuinely launched and the vow is genuinely recorded. |
+| `DivorceEligibilityResolver.IsEligible(Hero npc, string reason)` | public | True when the NPC could currently begin an estrangement process, with the first failing reason when not. |
+| `DivorceEligibilityResolver.IsRomanticallyBoundToPlayer(Hero npc)` | private | True when the NPC's CR romantic profile has them courting the player or kept as a consort: they would leave the marriage FOR the player, which satisfies the trust gate on its own. |
+| `DivorceEligibilityResolver.LeadsOwnParty(Hero hero)` | private | (no summary) |
+| `DuelEligibilityResolver.BothAbleToFight(Hero player, Hero npc)` | private | Both alive, of fighting age, and not wounded past fighting. |
+| `DuelEligibilityResolver.CanDuelNow(Hero npc, NpcProfile profile, DuelVenue venue)` | public | True when a duel challenge between the player and npc is admissible this instant (DuelChallengePolicy.Evaluate) AND a venue actually exists to stage it right now (DuelStagingSupport.CanStage). |
+| `DuelEligibilityResolver.EitherHoldsOtherPrisoner(Hero player, Hero npc)` | private | Either party currently holds the other prisoner, mirroring BannerlordGameStateBridge.BuildStandingFacts exactly. |
+| `DuelEligibilityResolver.IsSelfOrFamily(Hero player, Hero npc)` | private | The NPC is the player's spouse, parent, or child. |
+| `DuelEligibilityResolver.MayCallOut(Hero npc, NpcProfile profile)` | public | Whether npc may call the player out themselves (the player may always call them out). |
+| `DuelEligibilityResolver.WouldRefusePlayer(Hero npc, NpcProfile profile, int witnessCount)` | public | Whether this character would refuse the PLAYER's challenge now (DuelAcceptancePolicy): their honour and valour, their fear of the player, a live grudge, witnesses, and how far beneath them the player stands. |
+| `EdictBehavior.HoldsTown(Hero hero, Settlement town)` | internal | (no summary) |
+| `EdictBehavior.StillHolds(Hero enactor, Edict e)` | private | (no summary) |
+| `EnactEdictVerb.SpeaksForThePlayer(Hero npc)` | internal | Someone through whom the player decrees: of his house, the governor of one of his towns, or, when he rules, a lord of his realm. |
+| `EncounterContextBuilder.IsBanditClanHero(Hero hero)` | private | True when the player carries real political weight (a clan of noble standing or notable influence), so a bandit might suspect a valuable, ransomable figure — even without knowing the name. |
+| `EncounterContextBuilder.IsPlayerHousehold(Hero hero, NpcProfile profile)` | internal | True when this hero belongs to the player's own house: their spouse, a committed consort, or close kin (a parent, child, or sibling). |
+| `EncounterContextBuilder.IsPlayerPrisoner(Hero hero)` | private | True when this hero is held captive by the player's own faction right now. |
+| `EncounterContextBuilder.IsPrisonerOfAnother(Hero hero)` | private | True when the NPC is a captive of someone other than the player (case B: a rescue bargain). |
+| `EncounterContextBuilder.RegardMeetsMarriageBar(Hero hero, NpcProfile profile)` | internal | (no summary) |
+| `EncounterContextBuilder.ResolveAcceptOtherPartnersEligible(Hero hero, NpcProfile profile)` | private | True when the NPC and the player share a deep enough romantic bond (status ≥ Intimate, not yet Committed, reputation ≥ 60, orientation-compatible) that a consort bond is conceivable. |
+| `EncounterContextBuilder.ResolveCanRecruitNotable(Hero hero, NpcProfile profile)` | private | (no summary) |
+| `EncounterContextBuilder.ResolveCanRecruitPrisoner(Hero hero, NpcProfile profile, bool playerHoldsPrisoner)` | private | v1.34.3 recruit_prisoner: true when this NPC is a hero the player currently holds prisoner, is not their own clan's leader, and the player's personal regard has reached the strong floor needed to persuade a captured enem... |
+| `EncounterContextBuilder.ResolveCaptiveFearCoerced(Hero hero, NpcProfile profile, PlayerStatusVsNpc playerStatus)` | private | (no summary) |
+| `EncounterContextBuilder.ResolveCaptiveSceneAtSea(Hero hero, PlayerStatusVsNpc playerStatus)` | private | True when a captive scene is physically happening at sea. |
+| `EncounterContextBuilder.ResolveCaptorMayExecutePlayer(Hero hero, PlayerStatusVsNpc playerStatus)` | private | Captivity EXECUTION (2026-08-04, player request via the "AI Executes" mod, COUNCIL_ACTIONS.md 10.6): whether the captor is even TAUGHT the execute_player action this turn. |
+| `EncounterContextBuilder.ResolveCaptorOffers(Hero hero, PlayerStatusVsNpc playerStatus, CaptiveSceneIntent intent)` | private | What hero is to the player by blood (DepaHN, 27/10/2026), read off the game's family links. |
+| `EncounterContextBuilder.ResolveCompanionOnErrand(Hero hero)` | private | True when this hero is one of the player's own companions currently AWAY on an errand — the player has ridden out and met them. |
+| `EncounterContextBuilder.ResolveConsortEligible(Hero hero, NpcProfile profile)` | private | (no summary) |
+| `EncounterContextBuilder.ResolveCourtshipTrialPassed(Hero hero)` | private | True when this NPC has SERVED a courtship trial (rode with the player long enough to accept the match). |
+| `EncounterContextBuilder.ResolveHeldSecretHushRecentlyPaid(Hero hero)` | private | Mystery-lover pillar (phase 3b-3): true when the player has recently paid THIS NPC to hush a secret this NPC holds (via HushMoneyPolicy.IsRecentlyPaid), so the leverage prompt eases off. |
+| `EncounterContextBuilder.ResolveLeaveHouseRoadOpen(Hero hero, NpcProfile profile)` | internal | The two-sided regard read every marriage gate shares: the mod's personal ledger OR the live vanilla relation reaching the EFFECTIVE bar (MCM "Marriage Regard Needed", capped at the shipped 50). |
+| `EncounterContextBuilder.ResolveLordRecruitEligible(Hero hero, NpcProfile profile)` | private | True when this lord could be persuaded to defect into the player's clan — gates the join_clan teaching. |
+| `EncounterContextBuilder.ResolveLoveMatchBlessed(Hero hero)` | private | True when A.2 already granted the family's blessing for this NPC. |
+| `EncounterContextBuilder.ResolveLoveMatchEligible(Hero hero, NpcProfile profile)` | private | True when the NPC themselves is a viable marriage candidate AND regard is deep enough to make the prospect real — EITHER the mod's own personal-regard ledger OR the live vanilla clan relation reaching MarriageEligibility... |
+| `EncounterContextBuilder.ResolveLoveMatchReluctant(Hero hero, NpcProfile profile)` | private | True when marriage is on offer ONLY through the family's blessing: the match is otherwise clear but the NPC's own regard is still below the bar. |
+| `EncounterContextBuilder.ResolveNpcCanEscortPlayer(Hero hero, bool alreadyEscorting)` | private | follow_me's own conditional-teaching gate: restricted to lords (a wanderer or bandit leading a scratch party is not who "escort me for a while" is meant for), re-running the exact EscortEligibilityPolicy.CanEscort guard... |
+| `EncounterContextBuilder.ResolveNpcCanRideWithPlayer(Hero hero, NpcProfile profile, bool alreadyRiding)` | private | ride_with_me's conditional-teaching gate: the exact complement of ResolveNpcCanEscortPlayer, re-running the shared RideWithMeEligibilityPolicy.CanRideWithPlayer guard the bridge re-checks at commit time. |
+| `EncounterContextBuilder.ResolveNpcIsEscortingPlayer(Hero hero)` | private | True while THIS lord's own party is genuinely escorting the player right now (drives dismiss_escort). |
+| `EncounterContextBuilder.ResolveNpcIsRidingWithPlayer(Hero hero)` | private | True while THIS lord is genuinely riding in the player's party as a retainer right now (drives part_ways). |
+| `EncounterContextBuilder.ResolveOpenRelationshipEligible(Hero hero, NpcProfile profile)` | private | (no summary) |
+| `EncounterContextBuilder.ResolveSchemeTargetsThisNpc(Hero hero)` | private | True when a secret scheme is aimed at this NPC, so the player could warn them — gates the scheme_heed teaching. |
+| `EncounterContextBuilder.ResolveSecretLoverEligible(Hero hero, NpcProfile profile)` | private | (no summary) |
+| `EncounterContextBuilder.ResolveSpouseMarriedUnwillingly(Hero hero)` | private | True when this NPC is the player's spouse AND still carries a live ForcedMarriage grudge over how the union was sealed. |
+| `EncounterContextBuilder.ResolveStolenLoveDivorcee(Hero hero)` | private | True when this NPC left their own spouse for the player through the Stolen Love pillar and is now free to wed: their estrangement concluded (NpcMarriageEstrangementBehavior.HasConcludedFor) AND they are actually single n... |
+| `EncyclopediaHeroPageHappinessMixin.IsOwnCompanion(Hero hero)` | private | (no summary) |
+| `ExchangePrisonersVerb.Belongs(Hero captive, Clan clan, IFaction realm)` | private | A captive belongs to a side when he is of its clan, or of its realm. |
+| `ExecutionerlessDeathGuard.Prefix(Hero victim, Hero killer, KillCharacterActionDetail detail)` | public | Turns an Executed detail with no killer into a plain death, for this method only. |
+| `ExtortReadiness.WillRun(Hero npc)` | internal | True when the player holds something over this character today. |
+| `FiefAudienceBehavior.CarriesTaskFrom(Hero h)` | private | The player still carries an open task this person gave. |
+| `FirstImpressionResolver.HasStandingBond(Hero npc, NpcProfile profile, IGameStateBridge bridge)` | internal | The NPC is no stranger: a real relationship (friend or enemy) exists, or they have a history of recorded dealings with the player. |
+| `FirstImpressionResolver.IsAlreadyKnown(Hero npc, NpcProfile profile, IGameStateBridge bridge)` | internal | (no summary) |
+| `FirstImpressionResolver.IsSameFactionRival(Hero npc)` | private | The player's clan is a DIFFERENT clan sworn to the same kingdom as this NPC, so a status-minded or ungenerous lord may resent one more house at the table when the spoils are shared. |
+| `FollowMeBehavior.IsAtWarWithPlayer(Hero lord)` | private | (no summary) |
+| `ForcesInSightReader.SeesWhatThePlayerSees(Hero speaker, MobileParty main)` | internal | The speaker stands where the player does: in his party or army, or his own party beside the player's. |
+| `HeartPageReader.IsHiddenBastard(Hero child)` | private | (no summary) |
+| `HelpPleaBehavior.AtWarWithThePlayer(Hero hero)` | private | (no summary) |
+| `HeroPresence.IsInTheWorld(Hero hero)` | public | Alive and not disabled. |
+| `HeroProfileMapper.OrientationConflictsWithSpouse(RomanticProfile romantic, Hero hero)` | private | (no summary) |
+| `HeroProximity.IsNearPlayer(Hero hero)` | public | True when the NPC is travelling with the player (same party, a party the player leads, or a party marching in the player's army) or is in the same town or castle as the player. |
+| `HiddenAffairBehavior.OtherModsAllow(Hero subject, Hero lover)` | internal | Whether every mod that registered a veto lets these two begin an affair. |
+| `HostageCandidateResolver.AnyEligibleRelative(Hero pledger)` | public | True once pledger has at least one eligible relative to give: the offering fact (AnySeatedHostageEligibleRelativeAvailable). |
+| `HostageCandidateResolver.IsEligible(Hero pledger, Hero candidate)` | private | (no summary) |
+| `HostageCandidateResolver.IsSoleHeir(Hero pledger, Hero candidate)` | private | COUNCIL_ACTIONS.md's own "pas heritier unique": true when candidate is the pledger's clan's ONLY OTHER alive adult member besides the pledger themselves (see HostageEligibilityPolicy's own header for why this is the chos... |
+| `InterceptionBehavior.AskTheConductor(Hero lord, InterceptionTrigger trigger)` | private | Whether the world's initiative gives this lord the turn to ride out to the player now (true when it is Off or absent). |
+| `InterceptionBehavior.AtWarWithPlayer(Hero lord)` | private | Whether the lord's realm is at war with the player's (the popup's test; personal dislike is not war). |
+| `InterceptionBehavior.DebugAsksBeforeMeeting(Hero lord, InterceptionTrigger trigger)` | internal | cr.test all seam: whether this lord, reaching the player for this reason, would ask first. |
+| `InterceptionBehavior.DebugAtWarWithPlayer(Hero lord)` | internal | cr.test all seam: whether this lord's realm is at war with the player's. |
+| `InterceptionBehavior.DebugLordOutnumbered(Hero lord)` | internal | cr.test all seam: whether this lord's party is outnumbered by the player's force. |
+| `InterceptionBehavior.HasNemesisBountyToOffer(Hero lord, string detail)` | internal | Internal (not private) so FiefAudienceBehavior can reuse the SAME "does this lord have an eligible nemesis bounty to raise" fact-building the road interception uses. |
+| `InterceptionBehavior.HeardRecentPlayerDeed(Hero lord, int today)` | internal | Internal (not private) so FiefAudienceBehavior can reuse the SAME "has this NPC a fresh, unraised matter to raise with the player" fact the road interception uses. |
+| `InterceptionBehavior.HoldsLiveGrudgeAgainstPlayer(Hero lord, int today, string cause)` | internal | Internal (not private) so FiefAudienceBehavior can reuse the SAME "does this NPC hold a live, unresolved, significant-magnitude grudge against the PLAYER" fact-building the road interception uses, rather than a diverging... |
+| `InterceptionBehavior.HoldsSignificantAppreciation(Hero lord, int today, string cause)` | internal | Internal (not private), the mirror of HoldsLiveGrudgeAgainstPlayer for the warm ledger: "does this NPC hold a significant, recent appreciation of the PLAYER". |
+| `InterceptionBehavior.IsHostileToPlayer(Hero lord)` | private | (no summary) |
+| `InterceptionBehavior.LordTookPartIn(WorldEvent we, Hero lord)` | private | (no summary) |
+| `InterceptionBehavior.TouchesTheSpeaker(WorldEvent we, Hero lord)` | private | Whether a world event happened in this lord's own place or to his own people: the settlement he is standing in, one his clan holds, or a faction he belongs to. |
+| `InterceptionBehavior.WarDutyStillStands(Hero ruler)` | internal | Whether the reckoning that sent this ruler after the player still stands (something is still owed him). |
+| `IntimacyBargainEligibility.IsEligible(Hero npc)` | public | (no summary) |
+| `JealousPartyResolver.IsCloseKin(Hero a, Hero b)` | private | True when a and b are close blood kin (parent/child or siblings), who can never court or marry each other (romance audit M-J3). |
+| `JealousyBehavior.IsWithPlayer(Hero hero)` | private | Whether a partner is beside the player right now (party, army, or settlement), via the single presence authority. |
+| `LeaderlessFeudGuard.Prefix(Hero victim)` | public | False (skip the feud) when the executed hero's clan has no leader; the engine runs as written otherwise. |
+| `LeaveHouseForRulerBehavior.AreKin(MarriageModel model, Hero a, Hero b)` | private | The marriage model's own kinship test (three generations), private in DefaultMarriageModel, read by reflection so a refused wedding is caught BEFORE the hand-over. |
+| `LeaveHouseForRulerBehavior.TheGameWouldWedThemAfter(Hero player, Hero ruler)` | private | Every clause of DefaultMarriageModel.IsCoupleSuitableForMarriage the hand-over does not itself lift (it lifts only the two-heads-of-houses bar). |
+| `LegendBehavior.IsALord(Hero hero)` | private | (no summary) |
+| `LetterIntentionResolver.ShouldDrop(PendingLetter letter, Hero sender)` | public | True when letter should be DROPPED (never delivered) because its sender's intention is gone. |
+| `LetterTriggerEvaluator.IsSenderPresentWithPlayer(Hero sender)` | private | True when the sender is effectively at the player's side: in the player's own party, in the same settlement, or near enough on the map that they are together (the player has merely stepped outside the walls). |
+| `LetterTriggerEvaluator.IsSpouseOrConsort(Hero hero, NpcProfile profile)` | private | True for the player's own spouse or a committed consort: the ones the spouse road speaks for. |
+| `LetterTriggerEvaluator.IsWithPlayer(Hero hero)` | private | True when the NPC is effectively beside the player right now: same party, a party the player leads, the same ARMY, or the same town/castle (player report: a lady in the player's own army kept "writing from afar"). |
+| `LetterTriggerEvaluator.PassesAbsenceDistanceRoll(Hero sender)` | private | A graduated distance roll for a spouse or consort absence letter: none while the player is near, a rising chance the farther the courier's journey would be, capped so it is never systematic (pure LetterDistancePolicy, re... |
+| `LoveConfessionReader.StillHeartfelt(Hero hero, NpcProfile profile)` | internal | Whether the feeling that wrote their letter still stands (read again at delivery). |
+| `ManualActionMenuController.IsDiscontented(Hero npc)` | private | True when a companion's happiness reads Restless or Disgruntled, a live grievance worth hearing out. |
+| `MarriageDissolutionService.TryDissolve(Hero npc, Hero spouse, string reason)` | public | Attempts to dissolve the marriage between npc and spouse. |
+| `MarriageDissolutionService.TryDissolvePlayerMarriage(Hero spouse, string reason)` | public | Divorce, Phase 2b: dissolves the PLAYER's own marriage to spouse once the spouse's demand is accepted. |
+| `MarriageProspectResolver.HasAuthority(Hero npc, Hero candidate)` | public | Whether the NPC may bless a marriage to candidate: they head the candidate's clan, or they are the candidate's parent. |
+| `MarriageProspectResolver.HeadsOfTwoHouses(Hero player, Hero candidate)` | public | Whether the game would refuse the match because both head their house, read with the engine's own test (Clan.Leader == hero, as DefaultMarriageModel asks it). |
+| `MarriageProspectResolver.IsMarriageable(Hero player, Hero candidate)` | public | Whether candidate could marry the player: unwed, adult, of the opposite sex (Bannerlord marries opposite-sex only), and within a believable age gap. |
+| `MarriageProspectResolver.IsOfferableProspect(Hero player, Hero candidate)` | public | Whether a house would name this kin as a prospect UNPROMPTED: lawful to wed, and young enough for the long alliance the match is meant to buy. |
+| `MarryCompanionResolver.IsBloodKinOfPlayer(Hero hero)` | public | Best-effort blood-kin check between hero and the player: the one same-clan case the SameClan bar must ALWAYS keep barring (you cannot wed blood family). |
+| `MarryCompanionResolver.IsEligibleCompanionMatch(Hero hero)` | public | True when hero is one of the player's OWN clan companions the mod would let the player wed despite the ordinary SameClan bar: a hired wanderer of the player's clan (the one same-clan case that is not kin), alive, adult,... |
+| `MarryCompanionResolver.IsPlayerCompanion(Hero hero)` | public | True when hero is one of the player's own clan companions (a hired wanderer of the player's clan). |
+| `MatchmakerResolver.IsGiveableKin(Hero candidate, Hero player)` | private | Alive, unwed, adult, and not the player themselves. |
+| `ModCheats.IsAtWarWithPlayerForCheck(Hero npc)` | private | Mirrors BannerlordGameStateBridge.IsAtWarWithPlayer exactly (that one is private to the bridge): true when the NPC's faction is on the opposite side of an active war from the player's. |
+| `ModCheats.IsBloodKinOfPlayer(Hero hero)` | private | Best-effort blood-kin check between hero and the player: the one same-clan case the SameClan bar must always keep barring. |
+| `ModCheats.IsPlayerCompanionHero(Hero hero)` | private | True when hero is one of the player's own clan companions (a hired wanderer). |
+| `ModCheats.IsTestSpouseCandidate(Hero h, Hero npc)` | private | (no summary) |
+| `NatureReader.LovesKindOf(ItemObject item, Hero hero, NpcProfile profile)` | internal | Whether this item is of a kind the character loves, so they would pay more for it (Thoragoros1, 03/11/2026). |
+| `OpenPartnerLoverBehavior.ConceiveByLover(Hero partner, NpcProfile profile, Hero lover, int today, bool forced)` | private | Inc 3c: rolls (or forces, via the debug seam) a conception BY THE LOVER when the partner is fertile, and, on a conception, attributes the child to the lover (its genetic father) and the mother, NEVER the player-husband. |
+| `OpenPartnerLoverBehavior.DebugSurfaceOpenLover(Hero partner)` | public | Test / console seam (cr.tryst, cr.test all): runs the OPEN-lover awareness step for partner now (word of an openly held lover reaching the player), the same one the weekly pass runs. |
+| `OpenPartnerLoverBehavior.IsHaremCulture(Hero partner)` | private | True when partner's culture is a harem / patriarchal (submissive-wife) culture: she keeps a lover SECRET and may stray even without an open arrangement. |
+| `PairBondReader.AreKin(Hero a, Hero b)` | private | (no summary) |
+| `PairBondReader.CouldReach(Hero a, Hero b, Func<int, bool> tier)` | internal | Whether the pair could stand where tier asks, read cheaply before the whole bond: with no change ever seen the believed points are the pair's own value or nothing, so its value alone decides. |
+| `PairRegardReader.HoldsPardonableAgainst(Hero speaker, Hero other)` | public | True when speaker still holds against other something a peace made in conversation could lay to rest: what reconcile_with is taught for, and refused without. |
+| `PlayerDungeons.LeftThereByThePlayer(Hero prisoner)` | public | True when the player left this prisoner in the dungeon where he sits now. |
+| `PlayerFameResolver.NameIsNewsTo(Hero npc, NpcProfile profile, IGameStateBridge bridge, int memoriesAtOpening)` | public | Whether the player's name is news to this speaker (PlayerFamePolicy.NameIsNews): a stranger who never heard it, or heard it only in passing. |
+| `PlayerPresenceResolver.IsBeside(Hero hero)` | public | True when the NPC is effectively beside the player (any tier but PresenceTier.Away). |
+| `PlayerPrisonBreakPatch.IsUnderway(Hero hero, string prison)` | public | True while hero is being broken out by the player, with the prison's name when held in one. |
+| `PregnancyService.CreatePregnancy(Hero mother, Hero father)` | private | (no summary) |
+| `PregnancyService.GaveBirthRecently(Hero mother)` | private | A woman needs time to recover after a delivery before she can conceive again. |
+| `PregnancyService.IsAlreadyPregnant(Hero mother)` | private | (no summary) |
+| `PregnancyService.IsEligible(Hero mother)` | public | Every gate a mother must clear before CR will conceive a child on her: female, alive, within the fertile age window, not already carrying (CR's own reflective check, which can differ from the vanilla Hero.IsPregnant flag... |
+| `PregnancyService.TryEndStuckPregnancy(Hero mother)` | internal | Ends a STUCK pregnancy (one CalradiaRemembers.Logic.PregnancyPolicy.ShouldEndStuckPregnancy has already judged overdue with births disabled) reflectively: removes her entry from the engine's own pregnancy list and clears... |
+| `PregnancyService.TryGetDaysOverdue(Hero mother, int daysOverdue)` | internal | Reflectively reports how many days PAST mother's due date it now is (negative when she is not yet due). |
+| `PregnancyService.TryGetPregnancyInfo(Hero mother, Hero father, int daysRemaining)` | public | Reflectively finds mother's live pregnancy entry (if any) and reports the father and how many days remain until she is due. |
+| `PrisonerRansomExecutor.Execute(Hero buyer, Hero captive, int offeredPrice, NpcProfile buyerProfile, string message)` | internal | Hands captive to buyer for gold, mirroring BuyPrisonerVerb's atomic transaction. |
+| `QuestFactory.BindFirstEnemyFaction(InformalQuest quest, Hero giver)` | private | Binds the quest to the first active kingdom at war with giver's faction. |
+| `QuestFactory.BindGarrison(InformalQuest quest, QuestProposal proposal, Hero giver)` | private | Binds a reinforce_garrison task (fkasad, 01/10/2026): a place the giver governs or holds whose garrison is thin (the named one, else the closest), and a number of men within the band and the room on its walls. |
+| `QuestFactory.BindHero(InformalQuest quest, string name, Hero giver)` | private | (no summary) |
+| `QuestFactory.BindHideout(InformalQuest quest, string townName, Hero giver)` | private | Binds a hideout deed to a specific, still-infested lair near a named town. |
+| `QuestFactory.BindRegardToWin(InformalQuest quest, QuestProposal proposal, Hero giver)` | private | Binds an earn_regard task (Lordfadooboo, 01/10/2026): a living adult third person, the regard they hold for the player now as the baseline, ten more as the goal, and at least a month to win it. |
+| `QuestFactory.ResolveReward(InformalQuest quest, QuestProposal proposal, Hero giver, QuestRefusal why)` | private | Validates and grounds the bargain's reward grant, and — for item-barter deeds — computes the game-side required value (the proportionality floor). |
+| `QuestFactory.ResolveTargets(InformalQuest quest, QuestProposal proposal, Hero giver)` | private | Fills the quest's target fields from the proposal according to what the quest type requires. |
+| `QuestService.CancelQuestsOfDeadGiver(NpcProfile giver, Hero giverHero, int gameDay, BannerlordNpcMemoryStore store)` | public | Closes every still-open quest of a giver who has died (or been removed from the world): both an outstanding task and one whose deed is already done but whose reward can no longer be collected because the giver is gone. |
+| `QuestService.PremiseGone(InformalQuest quest, Hero giverHero)` | private | True when a war-bound quest's premise has ended — the giver's faction is no longer at war with the target faction, so striking it serves no purpose. |
+| `QuestService.WarPremiseGoneForTargetHero(InformalQuest quest, Hero giverHero)` | private | True when a war-hostile hero quest (capture/attack/execute a specific enemy lord) has lost its premise because the giver's realm made PEACE with the target hero's realm, so carrying it out would break the fresh treaty (p... |
+| `RaidRestraintBehavior.AtWarWithThePlayer(Hero lord)` | private | (no summary) |
+| `RaidRestraintBehavior.IsKinOrInLaw(Hero lord)` | internal | (no summary) |
+| `RaidRestraintBehavior.Spares(Hero lord, Settlement village)` | internal | True when this lord will not raid this village: it is the player's, and he drew to spare them. |
+| `RaidRestraintBehavior.SparesThePlayer(Hero lord)` | internal | True when the character knows they will not touch the player's villages, for the prompt. |
+| `RealmTidingsBehavior.CanRelay(Hero hero)` | private | An eligible writer: alive, free (not a prisoner), a landed/affiliated lord of a real kingdom, and not of the player's own clan (a clanmate speaks in person). |
+| `RecruitmentPricing.IsRecruitable(Hero hero)` | public | True when hero is a living, free wanderer in nobody's service and the player's clan still has a companion slot — the same gate the cash hire re-checks before executing. |
+| `RelationLedgerBehavior.GameWritesThePair(Hero a, Hero b)` | internal | Whether the game's own action writes this very pair (heads of their houses, one house, or no house). |
+| `RelationshipsBuilder.IsGrown(Hero hero)` | private | Of an age to have children, by the game's own coming of age. |
+| `RetainerBehavior.IsAtWarWithPlayer(Hero lord)` | private | (no summary) |
+| `ScenarioConsequenceExecutor.Pressing(KeywordToken c, ScenarioContext ctx, Hero presser, Kingdom pressed, IFaction target)` | private | (no summary) |
+| `ScenarioContext.Contains(IEnumerable<Hero> heroes, Hero target)` | private | (no summary) |
+| `ScenarioGuardResolver.CaptorIs(Hero hero)` | private | (no summary) |
+| `ScenarioGuardResolver.Present(Hero hero)` | private | (no summary) |
+| `SecretExposure.Names(Hero hero, string query)` | private | (no summary) |
+| `SelfEsteemBehavior.IsLossFor(Hero oldOwner, Hero newOwner, ChangeOwnerOfSettlementDetail detail)` | internal | Whether the one who held the fief lost it (Logic.FiefLossPolicy): not a ruler whose realm's vote, decision or gift placed it with her own vassal (superdeeplearningaibot, 15/11/2026: the queen mourned the town she had tak... |
+| `SharedPastBehavior.Eligible(Hero hero, Hero other)` | private | (no summary) |
+| `SpouseDivorceDemandBehavior.DemandLetterDelivered(Hero spouse, int sinceDay)` | private | True once the spouse's divorce-demand letter FROM THE CURRENT CYCLE (sent on or after sinceDay, the day this demand cycle's letter was queued) has actually been delivered to the player. |
+| `SpouseDivorceDemandBehavior.HasRecentBastardScandal(Hero spouse, int today)` | private | True when a Scandal-type world event naming a natural-born child and touching the player has reached the spouse within RecentWoundWindowDays — the Bastards pillar's discovery scandal (see BastardBehavior.RecordScandal's... |
+| `SpouseDivorceDemandBehavior.QueueDemandLetter(Hero spouse, int today)` | private | Queues the spouse's divorce-demand announcing letter, in their own voice. |
+| `StanceConsequenceBehavior.CanWrite(Hero hero)` | private | (no summary) |
+| `StanceConsequenceBehavior.DebugArm(Hero hero)` | public | Debug seam for the console: arm a town ambush against the player by this lord, now. |
+| `StanceConsequenceBehavior.DebugEvaluate(Hero hero)` | public | Debug seam for the self-test: evaluate one hero now and queue any warranted letter. |
+| `StanceConsequenceBehavior.IsMurderousNow(Hero hero, NpcProfile profile)` | public | C4 (regard audit): does this hero's CURRENT stance STILL resolve to murder, by the exact policy that armed the ambush? |
+| `StanceConsequenceBehavior.TryWrite(BannerlordNpcMemoryStore store, NpcProfile profile, Hero hero, int today, bool ignoreCooldown)` | private | (no summary) |
+| `StrategistAims.Stands(Hero giver, Deed deed)` | private | (no summary) |
+| `StrategistAims.TaskGiven(Hero giver, Deed deed)` | private | The lord has given the player this very task, still on his books. |
+| `SwayExposureBehavior.Reveal(PendingSwayExposure pending, Hero target, int today)` | private | Runs the real Tier2GrudgeRules.SwayExposedGrudge rule against a now-reached rumour and, if it forms, plants it through the real GrudgeBehavior.TryPlant gate. |
+| `TournamentMemoryFeeder.IsKinOfThePlayer(Hero h, Hero player)` | private | (no summary) |
+| `TownAmbushBehavior.DebugSpring(Hero assassin)` | public | Console seam: spring the ambush now (player must be inside a town). |
+| `TownAmbushBehavior.DebugSpringAt(Hero assassin, Settlement town)` | public | Console/test seam: kept for the cr.ambush_gate command — routes to the same centre ambush. |
+| `TownAmbushBehavior.DebugSpringScene(Hero assassin, string locationId)` | public | Console/test seam (cr.ambush_scene): the fight always plays in the town centre now, so the location id is ignored — kept so the existing command keeps compiling and still springs the ambush. |
+| `ViolenceConsequenceService.Eligible(Hero kin, Hero victim)` | private | (no summary) |
+| `ViolenceSceneReader.LeadsArmedFollowers(Hero target)` | private | (no summary) |
+| `WarWearinessBehavior.IsInvested(Hero h)` | private | A companion is INVESTED (never leaves) when they govern a settlement or lead a party of their own. |
+| `WarWearinessService.HasSteppedBack(Hero hero)` | public | Reads the "stepped back from the field" flag (a landed veteran who withdrew to their fief). |
+| `WardCandidateResolver.AnyEligibleWard(Hero mentor)` | public | True once mentor's own clan has at least one eligible companion to sponsor: the offering fact (AnySeatedMemberCanSponsorWard). |
+| `WardCandidateResolver.IsEligible(Hero candidate)` | private | (no summary) |
+| `WitnessResolver.IsParentOf(Hero parent, Hero child)` | private | (no summary) |
+| `WitnessResolver.IsValidWitness(Hero h, Hero npcHero, HashSet<string> knownIds)` | private | Validity for campaign-map party witnesses: sharing a roster is real co-presence, so no location gate applies. |
+| `WitnessResolver.IsValidWitness(Hero h, Hero npcHero, HashSet<string> knownIds, Location npcLocation)` | private | Validity for settlement witnesses: on top of the base checks, the hero must not be a notable (notables keep to their own business — they do not attend keep audiences) and must be assigned to the SAME location as the conv... |
+| `WorldEventFeeders.AlreadyRecordedCaptureToday(Hero prisoner)` | private | (no summary) |
+| `WorldEventFeeders.FellToPlayersHost(Hero victim)` | private | (no summary) |
+| `WorldEventFeeders.IsBandit(Hero h)` | private | (no summary) |
+| `WorldEventFeeders.KillerFightsForPlayer(Hero killer)` | private | (no summary) |
+| `WorldEventFeeders.PlayerInTakersArmy(Hero taker, Hero newOwner)` | private | Cheap fallback participation signal for a starvation/surrender capture, which has no assault MapEvent to stamp StashPlayerSiegeMarker's marker: true when the player's own party is riding inside the taker's army under a D... |
+| `WorldEventStore.WouldKnow(Hero observer, WorldEvent e)` | public | True when observer would know this long-term event (LongTermHistoryPolicy.WouldKnow). |
+
+### Clan (5)
+
+| Predicate | Access | What it answers |
+|---|---|---|
+| `CrSelfTest.ForceClanTierAtLeast(Clan clan, int minTier, float renownBefore, int tierBefore)` | private | Shared tier-forcing seed (GABRIEL'S RULE, 13/10/2026): on a brand-new game the player's clan sits at Tier 0, which several real gates read directly (PlayerRankTooLow in LordRecruitment, JealousyCulture.ToleratesSharedPar... |
+| `EncounterContextBuilder.IsClanmate(string heroId, Clan clan, Hero observer)` | private | True when the harmed hero (by StringId) is a clansman of the observer — a kinsman struck. |
+| `EncounterContextBuilder.RidesWithAnArmy(Clan clan)` | private | Men on the map and men on campaign are different answers to "can you come with me?". |
+| `PairBondReader.HousesAreNeighbours(Clan a, Clan b)` | internal | Whether two houses' lands lie side by side. |
+| `SharedPastBehavior.Neighbours(Clan a, Clan b)` | private | (no summary) |
+
+### Kingdom (2)
+
+| Predicate | Access | What it answers |
+|---|---|---|
+| `MercenaryReputationBehavior.SameCulture(Kingdom kingdom)` | private | (no summary) |
+| `WorldConditionsFeeder.TryRecordWarLooming(DiplomacyModel diplomacy, Kingdom a, Kingdom b, int today)` | private | (no summary) |
+
+### IFaction (8)
+
+| Predicate | Access | What it answers |
+|---|---|---|
+| `BannerlordGameStateBridge.FactionIsAtWarWithAnyone(IFaction faction)` | internal | True when faction holds a live war against ANY other faction, not only the player's own (the author's C-guard concern: a lord whose realm is at war must stay home for his liege's muster call, not ride off in the player's... |
+| `EncounterContextBuilder.FactionIsAtWarWithAnyone(IFaction faction)` | private | True when faction holds a live war against ANY other faction, not only the player's own (the author's C-guard concern: a lord whose realm is at war must stay home for his liege's muster call, not ride off with the player... |
+| `FollowMeBehavior.FactionIsAtWarWithAnyone(IFaction faction)` | private | True when faction holds a live war against ANY other faction, not only the player's own (the author's C-guard concern: a lord whose realm is at war must stay home for his liege's muster call, not ride off escorting the p... |
+| `ManualActionMenuController.FactionIsAtWarWithAnyone(IFaction faction)` | private | True when faction holds a live war against ANY other faction, not only the player's own (the author's C-guard concern: a lord whose realm is at war must stay home for his liege's muster call, not ride off with the player... |
+| `PairBondReader.RealmsAreNeighbours(IFaction a, IFaction b)` | private | (no summary) |
+| `PlayerFameResolver.InRealm(string placeId, IFaction realm)` | private | (no summary) |
+| `ScenarioConsequenceExecutor.TryFactions(KeywordToken c, ScenarioContext ctx, IFaction a, IFaction b)` | private | (no summary) |
+| `ScenarioGuardResolver.Pair(KeywordToken guard, ScenarioContext context, IFaction a, IFaction b)` | private | (no summary) |
+
+### Settlement (12)
+
+| Predicate | Access | What it answers |
+|---|---|---|
+| `AssemblyBehavior.HostTurnedHostile(Settlement host, Hero initiator)` | private | (no summary) |
+| `AuthoredQuestBehavior.NearForest(Settlement s)` | private | (no summary) |
+| `CompanionAudienceTopicBehavior.EntryIsPeaceful(Settlement settlement)` | private | (no summary) |
+| `CompanionAudienceTopicBehavior.NotOpenlyAdmitted(Settlement settlement)` | private | Gathers the engine facts for SettlementAudienceSafetyPolicy.IsSafeForPrivateWord: a siege in progress, the village being raided, or the owner's faction at war with the player's all make this entry a hostile moment where... |
+| `DuelEligibilityResolver.PlayerCanFightADuelHere(Settlement here)` | public | The short phrase for the NPC's own line. |
+| `HelpPleaBehavior.IsAt(Settlement place)` | private | (no summary) |
+| `JointAttackBehavior.TargetDone(Settlement s, MobileParty p, Kingdom realm)` | private | (no summary) |
+| `ReinforceGarrisonVerb.Pending(VerbContext ctx, InformalQuest quest, Settlement place)` | private | This character's outstanding garrison task for the place the player stands in, with that place. |
+| `StrategistAims.Belongs(Deed deed, Settlement s)` | private | (no summary) |
+| `TownAmbushBehavior.IsEntryBlocked(Settlement settlement)` | public | True when an ambush is armed against the player, so the access model can hold a town's gates. |
+| `TownAmbushBehavior.SpringAtGate(Settlement town)` | public | The gate menu chose to face the ambush (post-loss re-entry path): find the armed assassin, spend the arming, and spring. |
+| `WorldConditionsFeeder.TryRecordHardship(Settlement settlement, int today)` | private | (no summary) |
+
+### MobileParty (14)
+
+| Predicate | Access | What it answers |
+|---|---|---|
+| `CompanionAudienceTopicResolver.HasSurgeon(MobileParty party)` | private | (no summary) |
+| `CompanionMissionBehavior.ArrivedAt(MobileParty party, Settlement dest)` | private | (no summary) |
+| `CompanionMissionBehavior.NearPlayer(MobileParty party)` | private | (no summary) |
+| `CouncilTroopDeliveryBehavior.NearPlayer(MobileParty party)` | private | (no summary) |
+| `CourierService.BetweenCourierArrived(MobileParty courier, Hero recipient)` | internal | The between-letter courier has reached its recipient (as a player-letter courier does). |
+| `CourierService.CheckPlayerLetterCourierArrival(MobileParty courier, BannerlordNpcMemoryStore store)` | private | (no summary) |
+| `CourierService.CourierIsStuck(MobileParty courier, int today)` | private | Robustness batch: true when this LIVE courier has sat within StuckEpsilon of the same spot for StuckDaysBeforeFallback daily ticks. |
+| `CourierService.HasArrived(MobileParty courier, Hero recipient)` | private | (no summary) |
+| `CourierService.ResumeCourier(int today, MobileParty courier, Hero recipient, PlayerLetter letter, bool changed, BannerlordNpcMemoryStore store, NpcProfile profile)` | private | (no summary) |
+| `DeliverRecruitsVerb.Pending(VerbContext ctx, InformalQuest quest, MobileParty party)` | private | This lord's outstanding recruit task, with the party he leads to take the men into. |
+| `InterceptionBehavior.CanRideOutToIntercept(MobileParty party)` | private | True only when party is actually FREE to break off and ride a personal road chase of the player. |
+| `InterceptionBehavior.LordOutnumbered(MobileParty lordParty)` | private | Whether this lord's party is outnumbered by the player's force (the army the player leads, else the player's party), by the engine's own strength estimates (LapitaPolata, 18/10/2026). |
+| `InterceptionBehavior.PlayerSharesArmyOrAttached(MobileParty party)` | private | True when party is already TOGETHER with the player and so cannot validly be an interception target: it shares the player's army (e.g. the player leads an army this party is in), or one is physically attached to the othe... |
+| `JointAttackBehavior.WithinJoiningDistance(MobileParty party, MobileParty leader)` | private | Close enough for the engine to attach one party to the other's army (Army.Tick's own test, squared). |
+
+### PartyBase (3)
+
+| Predicate | Access | What it answers |
+|---|---|---|
+| `CourierService.NpcToPlayerReplyCourierLost(BannerlordNpcMemoryStore store, NpcProfile profile, string partyId, PartyBase destroyer)` | private | (no summary) |
+| `CourierService.PlayerToNpcCourierLost(BannerlordNpcMemoryStore store, NpcProfile profile, string partyId, PartyBase destroyer)` | private | (no summary) |
+| `QuestFactory.PlayerHolds(PartyBase party)` | internal | Whether a man held in this prison is held by the player: PrisonerCustodyPolicy's one rule (his party, or his clan's holdings). |
+
+### MapEvent (3)
+
+| Predicate | Access | What it answers |
+|---|---|---|
+| `WarCouncilOfferBehavior.PlayerWonNotableBattle(MapEvent mapEvent)` | private | (no summary) |
+| `WarCouncilOfferBehavior.SideHasArmy(MapEvent mapEvent, BattleSideEnum side)` | private | (no summary) |
+| `WorldEventFeeders.SideHasArmy(MapEvent mapEvent, BattleSideEnum side)` | private | True when any party on this side of the battle belongs to an army. |
+
 ## Mod (engine-bound, `CalradiaRemembers`)
 
 ### CalradiaRemembers (85)
