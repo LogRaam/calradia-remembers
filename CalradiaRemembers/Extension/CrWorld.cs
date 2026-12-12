@@ -175,10 +175,11 @@ namespace CalradiaRemembers
       ///   (CrConversation.ShowPicture and OpenSessionId). 4 = 2.8.15 (CrLlmRequest.Model, CrLlmResult.Model,
       ///   ExternalWorldEvent.Details, CrWorld.RealmEvents). 5 = 2.8.17 (CrBalanceOfPower). 6 = 2.8.18 (memory pictures:
       ///   CrMemoryRecord.Id/SessionId/ImagePath, CrNpcMemory.SetImage, ImageFailed, ImageRequested, MemoryWritten; CrContent). 7 = 2.9.1
-      ///   (CrPairRegard.PeaceDay and PeaceMade).
+      ///   (CrPairRegard.PeaceDay and PeaceMade). 8 = 3.0.1 (CrLetters.SendBetween, SendBetweenInDays, GetCourierParty,
+      ///   Intercept, Delivered, Intercepted; CrNpcMemory.AdjustRegard).
       ///   Older doors keep their own version constants (CrNpcMemory.ApiVersion, Feed.ApiVersion). A mod without a compile-time
       ///   reference reads this field by reflection: absent means older than 2.8.10.
       /// </summary>
-      public const int Version = 7;
+      public const int Version = 8;
    }
 }

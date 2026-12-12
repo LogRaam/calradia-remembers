@@ -69,7 +69,7 @@ _The door through which other mods give lords aims of their own._
 
 _The version of CR's whole extension surface, for a mod that detects what it can use._
 
-- `const int Version = 7`
+- `const int Version = 8`
 
 ### CrAppearance
 
@@ -433,6 +433,7 @@ _The public NPC-memory API. A caller identifies the NPC by its hero StringId (ne
 - `const int ApiVersion = 1`
 - `static IReadOnlyList<CrMemoryRecord> GetMemories(string npcId)`
 - `static MemoryResult AddMemory(CrMemoryEntry entry)`
+- `static bool AdjustRegard(string npcId, int delta, string cause, string modId)`
 - `static event Action<CrRegardChange> RegardChanged`
 - `static int RemoveMemory(CrMemoryRemoval removal)`
 - `static int? GetRegard(string npcId)`

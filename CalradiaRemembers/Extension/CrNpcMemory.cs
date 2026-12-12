@@ -67,13 +67,47 @@ namespace CalradiaRemembers
       /// <summary>
       ///   The character's own personal regard for the player, on Calradia Remembers' ledger (the one built in
       ///   conversation, -100..100; never the game's relation), or null when CR holds no profile for them yet
-      ///   (tashmetu, 07/10/2026). Read-only: regard moves only through CR's own deeds; RegardChanged reports each move.
+      ///   (tashmetu, 07/10/2026). Another mod moves it through <see cref="AdjustRegard" /> (since 3.0.1); RegardChanged
+      ///   reports each move.
       /// </summary>
       public static int? GetRegard(string npcId)
       {
          if (string.IsNullOrWhiteSpace(npcId)) return null;
 
          return NpcMemoryCampaignBehavior.Instance?.Store?.Get(npcId)?.ReputationWithPlayer;
+      }
+
+      /// <summary>
+      ///   Moves the character's personal regard for the player by <paramref name="delta" />, for a moment another mod
+      ///   made happen (tashmetu, 12/12/2026: "a night together, a duel, running away with someone, a rescue. Today the
+      ///   regard stays where it was"). Gabriel ruled no cap ("laisser la possibilite a un moddeur d'injecter librement le
+      ///   montant qu'il veut sans le borner. Mais d'inscrire une trace au log. Si on borne, des moddeurs contourneront avec
+      ///   Harmony"): the amount is applied whole, only held within the -100..100 scale, through CR's one regard path, so
+      ///   <see cref="RegardChanged" /> fires with the cause "mod:&lt;modId&gt;:&lt;cause&gt;"; every call is written to
+      ///   CR's log. A character CR holds no profile for yet gets one made from the hero, as a rescue does. Returns false
+      ///   for a blank id, a delta of 0, an id that is no hero, or no campaign loaded. Call it on the game thread.
+      ///   CR paces its own regard (about one point a message in conversation) so a player cannot talk their way to the
+      ///   top; a mod that moves it takes that balance on itself. Pair it with <see cref="AddMemory" /> so the character
+      ///   knows why.
+      /// </summary>
+      public static bool AdjustRegard(string npcId, int delta, string cause, string modId)
+      {
+         if (string.IsNullOrWhiteSpace(npcId) || delta == 0 || Campaign.Current == null) return false;
+
+         var store = NpcMemoryCampaignBehavior.Instance?.Store;
+         if (store == null) return false;
+
+         Hero hero = Hero.FindFirst(h => h.StringId == npcId);
+         if (hero == null || hero == Hero.MainHero) return false;
+
+         string reported = NpcMemoryService.Core.Standing.RegardCause.FromMod(modId, cause);
+         NpcProfile profile = store.Get(npcId) ?? HeroProfileMapper.FromHero(hero);
+         int before = profile.ReputationWithPlayer;
+         NpcMemoryService.Core.Services.ProfileMutator.ApplyReputationDelta(profile, delta, reported);
+         store.Set(profile);
+         ModLog.Info($"[MEMORY API] {(string.IsNullOrWhiteSpace(modId) ? "a mod" : modId.Trim())} moved {hero.Name}'s regard by {delta:+#;-#;0} (regard {before} -> {profile.ReputationWithPlayer}), cause {reported}.");
+
+         return true;
       }
 
       /// <summary>
@@ -193,7 +227,8 @@ namespace CalradiaRemembers
 
       /// <summary>
       ///   Why it changed: "conversation", "letter", "quest", "commitment", "compensation", "grudge", "jealousy",
-      ///   "divorce", "rescue", "stance", "violence", "departure" or "unspecified". New causes may be added.
+      ///   "divorce", "rescue", "stance", "violence", "departure" or "unspecified", or "mod:&lt;modId&gt;:&lt;what&gt;" for a
+      ///   change another mod made through <see cref="CrNpcMemory.AdjustRegard" />. New causes may be added.
       /// </summary>
       public string Cause { get; set; }
    }

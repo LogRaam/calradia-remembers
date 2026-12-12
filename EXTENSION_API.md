@@ -474,8 +474,31 @@ is logged and the map stays as it is. Detailed View is CR's own and cannot be cl
 int? regard = CrNpcMemory.GetRegard(npcId);   // -100..100 on CR's own ledger, or null when CR holds no profile yet
 ```
 
-The character's own personal regard for the player, built in conversation: never the game's relation. Read-only;
+The character's own personal regard for the player, built in conversation: never the game's relation.
 `RegardChanged` below reports every move of it.
+
+### Moving regard from your mod (`CrNpcMemory.AdjustRegard`, since 3.0.1)
+
+```csharp
+bool moved = CrNpcMemory.AdjustRegard(npcId, +8, "night", "MyMod");   // cause reported as "mod:MyMod:night"
+```
+
+For a moment your mod made happen between the player and a character (a night together, a duel, a rescue).
+The amount is applied whole: CR puts no cap on it, only keeps regard within -100..100. It goes through CR's one
+regard path, so `RegardChanged` fires with the cause `mod:<modId>:<cause>` (a cause that already opens on your mod
+id is not prefixed twice), and every call is written to CR's log as a `[MEMORY API]` line naming your mod, the
+character, the amount and the regard before and after. A character CR holds no profile for yet gets one made from
+the hero. Returns false for a blank id, a delta of 0, an id that is no hero (or the player), or no campaign loaded.
+Call it on the game thread.
+
+**Why CR paces its own regard, so you can weigh your numbers.** In conversation the player can say anything, so CR
+moves regard by about one point a message, with a cooldown, and keeps bigger steps for deeds the game proves (a
+rescue, a promise kept or broken, a quest). That pacing is what makes a +60 feel earned. Your mod's moments are
+deeds: give them weight, but a few points per moment keeps them in scale with CR's own (a rescue is worth 12 to
+the one freed, 6 to their family). The log line lets a player see where a sudden jump came from.
+
+**Pair it with a memory.** `AddMemory` tells the character WHY they feel what they feel; a regard that moves with
+no memory behind it leaves the character to wonder aloud why they warmed to the player, or to invent a reason.
 
 ### What lies between two characters (`CrPairRegard`, since 2.7.17)
 
@@ -941,7 +964,8 @@ CrNpcMemory.ImageRequested += r =>
 `CrLlm`), 3 = 2.8.13 (`CrConversation.ShowPicture`, `OpenSessionId`), 4 = 2.8.15 (`CrLlmRequest.Model`,
 `ExternalWorldEvent.Details`, `CrWorld.RealmEvents`), 5 = 2.8.17 (`CrBalanceOfPower`), 6 = 2.8.18 (memory pictures: `CrNpcMemory.SetImage`,
 `ImageRequested`, `ImageFailed`, `MemoryWritten`, `CrMemoryRecord.Id`/`SessionId`/`ImagePath`, `CrContent`), 7 = 2.9.1
-(`CrPairRegard.PeaceDay`, `PeaceMade`). Absent (read by reflection) means older than 2.8.10. Read it by reflection or at run time: a constant compiled
+(`CrPairRegard.PeaceDay`, `PeaceMade`), 8 = 3.0.1 (`CrLetters.SendBetween`, `SendBetweenInDays`, `GetCourierParty`,
+`Intercept`, `Delivered`, `Intercepted`; `CrNpcMemory.AdjustRegard`). Absent (read by reflection) means older than 2.8.10. Read it by reflection or at run time: a constant compiled
 into your mod keeps the value it was built with. The older `CrNpcMemory.ApiVersion` and `Feed.ApiVersion` keep their own meaning.
 
 ### Regard changes (`CrNpcMemory.RegardChanged`, since 2.6.7)
@@ -956,8 +980,8 @@ CrNpcMemory.RegardChanged += change =>
 Fired each time a character's **personal regard** for the player actually changes, whatever changed it: a
 conversation, a letter, a quest, a promise kept or broken, a grievance put to rest, jealousy, a rescue, a
 departure from their realm. `Cause` is one of `conversation`, `letter`, `quest`, `commitment`, `compensation`,
-`grudge`, `jealousy`, `divorce`, `rescue`, `stance`, `violence`, `departure`, `clan_standing`, `self_test`, `unspecified`;
-more may be added, so treat an unknown one as a change like any other. `clan_standing` (since 2.6.8) is the
+`grudge`, `jealousy`, `divorce`, `rescue`, `stance`, `violence`, `departure`, `clan_standing`, `self_test`, `unspecified`,
+and `mod:<modId>:<what>` for a change another mod made through `AdjustRegard` (since 3.0.1); more may be added, so treat an unknown one as a change like any other. `clan_standing` (since 2.6.8) is the
 one-time warm start a character's clan standing gives at a first meeting: it comes FROM the game's relation, so
 a mod mirroring regard into that relation should skip it. `self_test` (since 2.6.9) is every change made while
 `cr.test all` runs: the tests move regard on real characters and put it back without a notice, so skip it too.

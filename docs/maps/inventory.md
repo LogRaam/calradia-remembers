@@ -17,7 +17,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 | Lines | Layer | File |
 |---|---|---|
-| 32500+ | Mod | `Diagnostics/CrSelfTest.cs` |
+| 33000+ | Mod | `Diagnostics/CrSelfTest.cs` |
 | 10500+ | Sdk | `Prompts/PromptBuilder.cs` |
 | 6500+ | Mod | `GameState/BannerlordGameStateBridge.cs` |
 | 5000+ | Mod | `Mapping/EncounterContextBuilder.cs` |

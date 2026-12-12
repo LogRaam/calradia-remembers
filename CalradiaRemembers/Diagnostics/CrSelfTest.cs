@@ -599,6 +599,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("letter_place_and_audience_age", Severity.Light, "Two reports (30/09/2026): Lordfadooboo's lone player placed \"on the march with your own retinue\" (the writer's) in a wanderer's letter, and Nexusrrr's baby son asking for an audience about warfare. Checks the phrase that places the player in a letter never borrows the writer's \"your\" and says alone when alone, and that no child is among those who may ask for an audience in any town. Also (Modslave, 09/12/2026): a writer on the march names the nearest place (\"in the field near X\"), so a letter grounds an honest \"seek me near here\" instead of inventing a town. Read-only.", TestLetterAndAudienceSeekers),
          new SelfTest("bounty_settled", Severity.Light, "froggyluv (22/10/2026): hunters kept coming after the option was turned off, a load sent a fresh band at once, and no way to settle a bounty; Gabriel (23/10/2026): pay it to a lord of the realm, the option off lifts it. Arranges a brigandage bounty from a realm other than the player's own and checks: a lord of that realm is taught pay_bounty with its exact price and the confirmation names lord, realm and price; the verb takes the gold to that lord and lifts the bounty; arranged again, the option off lifts it; the day hunters were last sent survives the save's JSON. The law's state, the player's gold and the realm's crime rating are put back.", TestBountySettled),
          new SelfTest("romance_status_door", Severity.Light, "LapitaPolata (22/10/2026): a secret lover made in CR's chat existed only in CR, so Affairs of Calradia never knew; Gabriel (23/10/2026) approved a door for bridges. Arranges a companion of the other sex, moves her bond through the real romantic state (courting, then the player's secret lover today), and checks CrRomance.GetStatus reads each bond and a CrRomance.StatusChanged listener hears courting -> secret_lover with the day, marked as a test's change. Her romantic state is put back, the restoration is announced like any change, and the listener removed.", TestRomanceStatusDoor),
+         new SelfTest("regard_from_mod", Severity.Light, "Another mod moves regard through CrNpcMemory.AdjustRegard (tashmetu, 12/12/2026: a night together, a duel, a rescue left regard where it was; Gabriel: no cap, a trace in the log). On a real character from 0: a +25 is applied whole (no cap), the change goes through the one regard path with the cause mod:<modId>:<what>; a delta of 0 and an id that is no hero are refused. On a hero CR holds no profile for, a profile is made and moved. Regard is restored and the made profile removed.", TestRegardFromMod),
          new SelfTest("regard_changed", Severity.Light, "The public regard-change door (29/09/2026, for tashmetu's bridge): raises a real character's regard by 1 and lowers it back through the one place regard changes, and checks a CrNpcMemory.RegardChanged listener hears both with before and after, reported as self_test (a test's change, which a mirroring mod must not keep). Regard is restored and the listener removed.", TestRegardChanged),
          new SelfTest("correspondence_rank", Severity.Light, "Gabriel (28/09/2026): the Empress wrote in her own hand to a landless newcomer, and rode out herself to find him. Reads a real ruler against the player as they stand: far above an unbonded player, her letters come from her chancellery (a title, no invented clerk) and she does not ride out in person; a love letter is always her own. Writes nothing.", TestCorrespondenceRank),
          new SelfTest("balance_survey", Severity.Light, "The balance-of-power survey (Gabriel, 28/09/2026: measure before building a balancing lever). Reads every living realm as the weekly survey does: one row each, fief shares adding up to the whole map, and rows that survive the survey file's round trip. Writes nothing.", TestBalanceSurvey),
@@ -25386,6 +25387,62 @@ namespace CalradiaRemembers.Diagnostics
          t.Expect("theRiseIsHeardWithItsValues", heard.Count > 0 && heard[0].NpcId == profile.Id && heard[0].Before == before && heard[0].After == before + 1, true);
          // Inside a self-test every change is reported as self_test, so a mirroring mod never keeps what a test left.
          t.Expect("aTestsChangeIsReportedAsSelfTest", heard.Count > 0 ? heard[0].Cause : null, NpcMemoryService.Core.Standing.RegardCause.SelfTest);
+
+         return t.Line();
+      }
+
+      /// <summary>
+      ///   tashmetu (12/12/2026): his mods' moments (a night together, a duel, a rescue) could not move regard without
+      ///   reflection into CR's internals. Drives the public door CrNpcMemory.AdjustRegard on a real character and on a hero
+      ///   CR never met, reads the SDK's own notice (the public one reports self_test while a test runs) for the cause, and
+      ///   restores both.
+      /// </summary>
+      private static string TestRegardFromMod(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("regard_from_mod");
+
+         var store = behavior?.Store;
+         NpcProfile profile = store?.ListIds().Select(store.Get)
+                                   .FirstOrDefault(p => p != null && p.Id != Hero.MainHero?.StringId && Hero.FindFirst(h => h.StringId == p.Id) != null);
+         if (t.Skip(profile == null, "no character profile of a real hero yet")) return t.Line();
+
+         var heard = new List<NpcMemoryService.Core.Standing.RegardChange>();
+         void Listen(NpcMemoryService.Core.Standing.RegardChange c) => heard.Add(c);
+         int original = profile.ReputationWithPlayer;
+         profile.ReputationWithPlayer = 0; // a start with room for a big step; restored below
+         store.Set(profile);
+         Hero stranger = Hero.AllAliveHeroes.FirstOrDefault(h => h != Hero.MainHero && !h.IsChild && store.Get(h.StringId) == null);
+         bool moved, zero, unknown, strangerMoved = false;
+         int after, strangerAfter = 0;
+         NpcMemoryService.Core.Services.ProfileMutator.RegardChanged += Listen;
+         try
+         {
+            moved = CrNpcMemory.AdjustRegard(profile.Id, 25, "night", "cr_selftest");
+            after = store.Get(profile.Id)?.ReputationWithPlayer ?? int.MinValue;
+            zero = CrNpcMemory.AdjustRegard(profile.Id, 0, "night", "cr_selftest");
+            unknown = CrNpcMemory.AdjustRegard("cr_selftest_no_such_hero", 5, "night", "cr_selftest");
+            if (stranger != null)
+            {
+               strangerMoved = CrNpcMemory.AdjustRegard(stranger.StringId, 5, "rescue", "cr_selftest");
+               strangerAfter = store.Get(stranger.StringId)?.ReputationWithPlayer ?? int.MinValue;
+            }
+         }
+         finally
+         {
+            NpcMemoryService.Core.Services.ProfileMutator.RegardChanged -= Listen;
+            NpcProfile back = store.Get(profile.Id) ?? profile;
+            back.ReputationWithPlayer = original;
+            store.Set(back);
+            if (stranger != null) store.Remove(stranger.StringId);
+         }
+
+         t.Note($"{profile.Name}: 0 -> {after}; heard {string.Join(", ", heard.Select(c => $"{c.NpcName} {c.Before}->{c.After} ({c.Cause})"))}");
+         t.Expect("aBigAmountIsAppliedWhole", moved && after == 25, true);
+         t.Expect("theCauseNamesTheModAndTheDeed", heard.Count > 0 ? heard[0].Cause : null, "mod:cr_selftest:night");
+         t.Expect("aZeroDeltaIsRefused", zero, false);
+         t.Expect("anIdThatIsNoHeroIsRefused", unknown, false);
+         if (stranger == null) t.Note("every adult hero already has a profile: the never-met half was not run");
+         else t.Expect("aNeverMetHeroGetsAProfileAndIsMoved", strangerMoved && strangerAfter == 5, true);
 
          return t.Line();
       }
