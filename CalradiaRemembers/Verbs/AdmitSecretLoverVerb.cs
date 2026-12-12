@@ -87,6 +87,9 @@ namespace CalradiaRemembers.Verbs
 
       // A first-hand memory on the NPC so the confession is durable and visible (cr.memory), and so later systems can
       // see this lord holds the player's secret. Names the subject when it is a single, resolvable hero.
+      // PRIVATE (12/12/2026, found answering Wendy's question on what stays secret): a plain memory is carried into the
+      // prompt of whoever this lord later witnesses a chat with, so "I alone know" was read out at another table, beside
+      // the very spouse it was kept from. The holder still reads it, tagged as said in confidence.
       private static void RecordConfessionMemory(VerbContext ctx, Hero npcHero, System.Collections.Generic.List<string> subjects)
       {
          if (ctx?.Profile == null) return;
@@ -94,7 +97,7 @@ namespace CalradiaRemembers.Verbs
          var today = (int) CampaignTime.Now.ToDays;
          string who = DescribeSubjects(subjects);
          ctx.Profile.Events.Add(new NotableEvent(today, NotableEventType.Other,
-            $"The player confided to me, in secret, that they are {who} secret lover. I alone know."));
+            $"The player confided to me, in secret, that they are {who} secret lover. I alone know.") {IsPrivate = true});
       }
 
       private static string DescribeSubjects(System.Collections.Generic.List<string> subjects)

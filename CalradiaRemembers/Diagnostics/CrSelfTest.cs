@@ -12570,6 +12570,8 @@ namespace CalradiaRemembers.Diagnostics
             // STAKE: and before he knew, the confession was taught in his REAL prompt: the verb sat in no list until 22/10/2026.
             t.Expect("the confession was taught in his prompt", taughtBefore, true);
             t.Expect("the confession is remembered", (npcProfile.Events?.Count ?? 0) > memoryCountBefore, true);
+            // STAKE (12/12/2026): a lord who witnesses another chat carries his memories into that prompt; the secret must stay his.
+            t.Expect("the confession is kept private", npcProfile.Events?.LastOrDefault()?.IsPrivate, true);
             // The identity is never deduced, only confessed: a lord who was NOT told stays ignorant.
             t.Expect("an untold lord stays ignorant", gossip.Knows("cr_never_told_lord", subject.StringId), false);
          }
