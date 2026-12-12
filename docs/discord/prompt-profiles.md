@@ -24,6 +24,7 @@ Prompts/
     layouts/default.json
     layouts/companion.json
     sections/dialogue_style.txt
+    letter.txt
 ```
 The folder name is the profile's id, and the profile appears in the **Prompt Profile** list. Everything you do not provide stays as in stock: a profile can be **one reworded line**, or a complete overhaul.
 
@@ -63,11 +64,22 @@ A section you do not list **keeps its stock place**, so a layout made for an old
 - `!remove <text>`: drops every stock line containing that text.
 - `!# ...`: a note the model never sees.
 
+## Your wishes for letters: letter.txt
+
+A letter's own instruction (how long, in what register, signed how) is not a section of the prompt. Put a `letter.txt` beside `profile.json` and its words go at the top of every letter to or from you, for example:
+```
+!# my letters
+Write short notes of a few lines, never a long letter.
+A lord never speaks of love in a letter.
+```
+It only **adds**: the date, the place the writer is at, what a letter can carry (no coin, no goods) and the form the game reads still stand, whatever it says. `!#` lines are notes; at most 1,500 characters are kept. A profile with no `letter.txt` uses its parent's (from 3.0.1).
+
+===== MESSAGE 5 =====
 ## Check it
 - `cr.prompt_check` lists the profiles found, the one in use, what each section reworded does, the layout each kind of character gets, and every **problem**: an unknown key, a locked section kept in place, a per-reply section put above the cache. Run it after every change.
 - `cr.prompt_dump Name`: the prompt as it now comes out, to compare before and after.
 - Picking another profile in MCM applies it at once; after editing files, pick it again or reload your save.
-- A profile changes the **character** prompt: conversations, letters and the round table. Envoys, the council, memory summaries and strategic reports have prompts of their own: `Docs/PROMPT_PIPELINES.md` in the mod folder lists every one, and which of your text files (`world.txt`, `post_history_instructions.txt`...) reaches each.
+- A profile changes the **character** prompt: conversations, letters and the round table; its `letter.txt` adds to your letters only. Envoys, the council, memory summaries and strategic reports have prompts of their own: `Docs/PROMPT_PIPELINES.md` in the mod folder lists every one, and which of your text files (`world.txt`, `post_history_instructions.txt`...) reaches each.
 
 ## For modders
 Ship profiles in your module's `ModuleData/cr_prompts/<profile id>/`. They appear in every player's list. A player who wants to change one line copies yours into Custom, or makes a small profile with yours as its `parent`.

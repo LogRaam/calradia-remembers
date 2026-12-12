@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 742 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2002 types in 64 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2003 types in 64 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 315 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -1470,7 +1470,7 @@ same question may already have its answer here under another name. Private ones 
 
 ## Logic (pure, `CalradiaRemembers.Logic`)
 
-### CalradiaRemembers.Logic (550)
+### CalradiaRemembers.Logic (551)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1820,6 +1820,7 @@ same question may already have its answer here under another name. Private ones 
 | `PlayerForcePolicy` | public static class | Resolves the troop count an interlocutor can plainly see standing with the player. |
 | `PlayerKinFacts` | public class | How a character is related to the player by blood, the closest bond first wins. |
 | `PlayerKinshipPolicy` | public static class | The word for what a character is to the player by blood, or null when they are not kin. |
+| `PlayerLetterWishes` | public static class | The player's letter.txt: read from a profile, chosen along the profile chain, put into a letter's instruction. |
 | `PlayerNameRevealPolicy` | public static class | Detects the prisoner naming themselves to their captor. |
 | `PlayerNameText` | public static class | Pure: names the player's character where a text shown in game says "the player". |
 | `PlayerPartnersText` | public static class | Lines about the player's partners. |

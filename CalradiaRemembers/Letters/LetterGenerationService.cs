@@ -341,6 +341,7 @@ namespace CalradiaRemembers.Letters
             // one fact a letter cannot do without, and it is read on THIS thread with the rest of the
             // snapshot, because the bridge reads live campaign state.
             EncounterContext standing = EncounterContextBuilder.StandingContextFor(profile, historyKnownThrough);
+            generationMessage = WithLetterWishes(generationMessage);
 
             var emptySession = new ChatSession();
             int letterDay = asOfDay ?? (int) CampaignTime.Now.ToDays;
@@ -504,6 +505,14 @@ namespace CalradiaRemembers.Letters
       ///   (10/12/2026): letters came "mixed up", written from memories alone. Read on the game thread: it walks the profile's
       ///   letter lists, which the game thread changes.
       /// </summary>
+      /// <summary>
+      ///   The player's letter.txt (their prompt profile) put under the instruction's heading, every rule of the letter after
+      ///   it (Dutch [CHIM], 10/12/2026: "prompt control for letters in txt"). The one place every letter to or from the
+      ///   player passes (an envelope, a reply decision, a reply, the diagnostic), read when the letter is written, never
+      ///   sealed into an envelope. Letters between lords and a judged secret are not the player's and stay as they are.
+      /// </summary>
+      internal static string WithLetterWishes(string message) => PlayerLetterWishes.Into(message, PromptProfileService.LetterWishes);
+
       internal static string CorrespondenceFor(NpcProfile profile, int knownThroughDay, string answering)
       {
          if (profile == null) return null;

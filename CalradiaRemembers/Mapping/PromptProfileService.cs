@@ -32,6 +32,7 @@ namespace CalradiaRemembers.Mapping
       private static readonly List<string> FindProblems = new();
       private static IReadOnlyList<PromptProfile> _chain = new List<PromptProfile>();
       private static IReadOnlyDictionary<string, PromptSectionText> _texts;
+      private static PromptProfile _letterWishesFrom;
       private static readonly List<string> ChainProblems = new();
       private static string _appliedId = PromptProfileFolders.StockId;
       private static int _appliedIndex;
@@ -88,8 +89,7 @@ namespace CalradiaRemembers.Mapping
       {
          try
          {
-            int now = ModSettings.PromptProfile?.SelectedIndex ?? 0;
-            if (now != _appliedIndex && now >= 0 && now < _sources.Count) Apply(_sources[now].Id, now, ReadProfiles());
+            CatchUpWithMcm();
 
             return PromptLayoutChoice.For(kind, _chain);
          }
@@ -97,6 +97,27 @@ namespace CalradiaRemembers.Mapping
          {
             ModLog.Fault("choosing a prompt layout (the stock order is used)", ex);
             return null;
+         }
+      }
+
+      /// <summary>
+      ///   The player's wishes for letters (letter.txt of the profile in use or its nearest parent that has one), or null.
+      ///   Notices a pick changed in MCM since the last read, as <see cref="LayoutFor" /> does.
+      /// </summary>
+      internal static string LetterWishes
+      {
+         get
+         {
+            try
+            {
+               CatchUpWithMcm();
+               return _letterWishesFrom?.LetterWishes;
+            }
+            catch (Exception ex)
+            {
+               ModLog.Fault("reading the letter wishes (letters keep their own instruction)", ex);
+               return null;
+            }
          }
       }
 
@@ -135,6 +156,10 @@ namespace CalradiaRemembers.Mapping
             }
          }
 
+         sb.AppendLine(_letterWishesFrom == null
+            ? $"{Logic.PlayerLetterWishes.FileName}: none, letters keep their own instruction"
+            : $"{Logic.PlayerLetterWishes.FileName}: added to every letter ({_letterWishesFrom.LetterWishes.Length} chars, profile '{_letterWishesFrom.Id}' ({_letterWishesFrom.Source}))");
+
          sb.AppendLine("Layouts in use, by kind of character:");
          foreach (string kind in PromptKinds.All)
          {
@@ -159,7 +184,8 @@ namespace CalradiaRemembers.Mapping
          string kinds = string.Join(", ", _chain.SelectMany(c => c.Layouts.Keys).Distinct());
          int reworded = _texts?.Count ?? 0;
          return $"[PROMPT] custom prompt active: profile '{p.Id}' ({p.Source}){(_chain.Count > 1 ? ", parents " + string.Join(" > ", _chain.Skip(1).Select(c => c.Id)) : "")}; " +
-                $"layouts: {(kinds.Length == 0 ? "none (stock order)" : kinds)}; {reworded} section(s) reworded{(reworded == 0 ? "" : " (" + string.Join(", ", _texts.Keys) + ")")}; {_chain.Sum(c => c.Problems.Count) + ChainProblems.Count} problem(s), see cr.prompt_check";
+                $"layouts: {(kinds.Length == 0 ? "none (stock order)" : kinds)}; {reworded} section(s) reworded{(reworded == 0 ? "" : " (" + string.Join(", ", _texts.Keys) + ")")}; " +
+                $"letter wishes: {(_letterWishesFrom == null ? "none" : "from '" + _letterWishesFrom.Id + "'")}; {_chain.Sum(c => c.Problems.Count) + ChainProblems.Count} problem(s), see cr.prompt_check";
       }
 
       /// <summary>Self-test seam: uses <paramref name="profile" /> as the chosen one (no MCM, no files); <see cref="Refresh" /> puts the real pick back.</summary>
@@ -167,17 +193,26 @@ namespace CalradiaRemembers.Mapping
       {
          _chain = profile == null ? new List<PromptProfile>() : new List<PromptProfile> {profile};
          _texts = PromptSectionTexts.Of(_chain);
+         _letterWishesFrom = Logic.PlayerLetterWishes.From(_chain);
          _appliedId = profile?.Id ?? PromptProfileFolders.StockId;
          _appliedIndex = ModSettings.PromptProfile?.SelectedIndex ?? 0;
       }
 
       #region private
 
+      /// <summary>A pick changed in MCM since the last read is applied first.</summary>
+      private static void CatchUpWithMcm()
+      {
+         int now = ModSettings.PromptProfile?.SelectedIndex ?? 0;
+         if (now != _appliedIndex && now >= 0 && now < _sources.Count) Apply(_sources[now].Id, now, ReadProfiles());
+      }
+
       private static void Apply(string id, int index, Dictionary<string, PromptProfile> read)
       {
          ChainProblems.Clear();
          _chain = PromptProfileChain.Of(id, read, ChainProblems);
          _texts = PromptSectionTexts.Of(_chain);
+         _letterWishesFrom = Logic.PlayerLetterWishes.From(_chain);
          _appliedId = _chain.Count == 0 ? PromptProfileFolders.StockId : id;
          _appliedIndex = index;
          // Stock is always first, so its place never shifts: only another pick needs remembering by id (and a stale record
@@ -192,6 +227,7 @@ namespace CalradiaRemembers.Mapping
       {
          _chain = new List<PromptProfile>();
          _texts = null;
+         _letterWishesFrom = null;
          _appliedId = PromptProfileFolders.StockId;
          _appliedIndex = 0;
       }

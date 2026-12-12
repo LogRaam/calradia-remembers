@@ -97,6 +97,19 @@ namespace CalradiaRemembers.Tests
                 path => files.TryGetValue(path, out string text) ? text : null,
                 dir => files.Keys.Where(k => Path.GetDirectoryName(k) == dir));
 
+        // STAKE: a profile's letter.txt reaches the profile, so its wishes can reach the letters (Dutch [CHIM], 10/12/2026).
+        [Test]
+        public void GIVEN_a_profile_with_a_letter_file_WHEN_read_THEN_its_wishes_are_taken()
+        {
+            PromptProfile p = Read(new Dictionary<string, string> {
+                [@"P\terse\profile.json"] = "{\"name\": \"Terse\"}",
+                [@"P\terse\letter.txt"] = "!# mine\nShort notes, no flourish."
+            });
+
+            p.LetterWishes.Should().Be("Short notes, no flourish.");
+            p.Problems.Should().BeEmpty();
+        }
+
         // STAKE: a profile's layout file is read as the player wrote it: the order of the prefix and tail, and the off list.
         [Test]
         public void GIVEN_a_profile_with_a_lord_layout_WHEN_read_THEN_its_order_and_off_list_are_taken()

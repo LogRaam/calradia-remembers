@@ -164,6 +164,9 @@ namespace CalradiaRemembers.Logic
         /// <summary>Its rewordings, by section key (sections/&lt;key&gt;.txt; increment 3).</summary>
         public Dictionary<string, PromptSectionText> Sections { get; init; } = new(StringComparer.Ordinal);
 
+        /// <summary>Its letter.txt: the player's wishes added to every letter's instruction (PlayerLetterWishes), or null.</summary>
+        public string LetterWishes { get; set; }
+
         /// <summary>The "!# based_on: key@hash" a rewording carries, by key, for the drift check.</summary>
         public Dictionary<string, string> SectionBasedOn { get; init; } = new(StringComparer.Ordinal);
 
@@ -231,6 +234,8 @@ namespace CalradiaRemembers.Logic
             }
 
             ReadSections(source, readFile, filesIn, p);
+            p.LetterWishes = PlayerLetterWishes.Parse(
+                SafeRead(readFile, Path.Combine(source.Folder, PlayerLetterWishes.FileName)), PlayerLetterWishes.FileName, p.Problems);
 
             return p;
         }
