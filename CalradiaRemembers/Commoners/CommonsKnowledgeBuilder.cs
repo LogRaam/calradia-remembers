@@ -34,9 +34,7 @@ namespace CalradiaRemembers.Commoners
             var holderName = settlement.OwnerClan?.Leader?.Name?.ToString();
             string culture = settlement.Culture?.Name?.ToString() ?? "Calradian";
 
-            string type = settlement.IsTown ? "town"
-               : settlement.IsCastle ? "castle"
-               : "village";
+            string type = Mapping.SettlementContextResolver.KindOf(settlement); // a port included (CamelThumb, 11/12/2026)
 
             var today = (int) CampaignTime.Now.ToDays;
             string rumorBlock = RumorStore.GetOrGenerate(settlement, today);

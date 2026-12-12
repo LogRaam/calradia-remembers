@@ -57,9 +57,12 @@ namespace CalradiaRemembers.Mapping
          Settlement here = npc.CurrentSettlement;
          if (here != null)
          {
+            // The kind of place comes first, port included (CamelThumb, 11/12/2026: lords denied the port of Lageta, which
+            // War Sails gave it and its encyclopedia text never mentions).
             string blurb = Blurb(here);
-            if (!string.IsNullOrEmpty(blurb))
-               sb.AppendLine($"You stand in {here.Name}: {blurb}");
+            sb.AppendLine(string.IsNullOrEmpty(blurb)
+               ? $"You stand in {here.Name}, a {KindOf(here)}."
+               : $"You stand in {here.Name}, a {KindOf(here)}: {blurb}");
          }
 
          foreach (Settlement s in MatchMentioned(playerMessage, here))
@@ -69,6 +72,10 @@ namespace CalradiaRemembers.Mapping
 
          return string.IsNullOrWhiteSpace(note) ? null : note;
       }
+
+      /// <summary>"port town", "town", "castle with a harbour", "castle", "village" or "holding", from the engine.</summary>
+      internal static string KindOf(Settlement s)
+         => SettlementKindWording.Of(s == null ? null : new SettlementKindFacts {IsTown = s.IsTown, IsCastle = s.IsCastle, IsVillage = s.IsVillage, HasPort = s.HasPort});
 
       #region private
 
@@ -83,7 +90,7 @@ namespace CalradiaRemembers.Mapping
       /// <summary>Culture, kind and holder, a bearing from the NPC, then the settlement's own blurb.</summary>
       private static string FactLine(Hero npc, Settlement s)
       {
-         string kind = s.IsTown ? "town" : s.IsCastle ? "castle" : s.IsVillage ? "village" : "holding";
+         string kind = KindOf(s);
          string culture = s.Culture?.Name?.ToString();
          string cultureClause = string.IsNullOrEmpty(culture) ? $"a {kind}" : $"a {culture} {kind}";
 

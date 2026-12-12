@@ -537,6 +537,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("local_context", Severity.Light, "A local model's declared context window (fkasad, 13/10/2026: LM Studio cut CR's oversized request in its middle and the rules for a give were lost). On a real character with a CR memory, sends a long conversation through the real prompt builder to a capturing client (no model is called) with an 8,192-token window, and expects what would go out to fit, to still teach GAME ACTIONS, to keep the recap and the new line, to open the raw lines on a player's turn and to carry the compact reply budget; with no window, expects the whole conversation to go as built. Tells the player nothing and keeps nothing.", TestLocalContext),
          new SelfTest("audience_who", Severity.Light, "Who is asking for a word (Lordfadooboo, 13/10/2026: \"who is that?\" and a way to open their encyclopedia page from the invitation). Expects the popup button and its patch in place; writes the Who line for a real lord and expects their name in it; raises a real test invitation and expects it to carry that lord and show the button on the map; then starts the encyclopedia detour without opening the page, expects the invitation hidden, lets the wait run out and expects the same invitation back. Closes it at the end. Checks InformationManager.IsAnyInquiryActive FIRST (GABRIEL'S RULE, 13/10/2026) so a real pre-existing popup is never queued behind or dismissed; MANUAL only then, never for an unexplained race.", TestAudienceWho),
          new SelfTest("letters_know_the_bond", Severity.Light, "Player report (bdionysis80, Discord 07/12/2026): Dame Silvina, his secret lover and mother of his son, sent the fixed 'I think well of you' friendship note, and wrote 'near a month, no answer' two days after they exchanged letters in another thread. Builds an in-memory profile for a real lord (never stored): the REAL StanceConsequenceBehavior.BondOf reads a courting romance as a bond the fixed note does not fit; the REAL LetterTriggerEvaluator.ContactDaysOf counts a reply to another of her letters, after the love letter, as breaking the silence, and nothing before it. Touches no saved state.", TestLettersKnowTheBond),
+         new SelfTest("port_known", Severity.Light, "Player report (CamelThumb, Discord 11/12/2026): lords answered 'like im crazy and there is no real water or ports anywhere near' when he spoke of the port of Lageta, which War Sails gave it; the prompt called every town 'town' and its encyclopedia text never mentions the sea. Drives the REAL SettlementContextResolver.Resolve (the lay of the land, 'treat as fact') for a living lord with a message naming a port town, then an inland town: the port town reads 'port town', the inland one never does. Skips without War Sails (no place has a port). Touches nothing", TestPortKnown),
          new SelfTest("letter_knows_pregnancy", Severity.Light, "Player report (bdionysis80, Discord 07/12/2026): Dame Silvina, his secret lover with one son by him already born, wrote of 'the boy who kicks' and then of a second child near her time, though the game had no pregnancy: a letter never carried her pregnancy state, and nothing anywhere said she was NOT with child. Builds an in-memory profile for a living woman who is not pregnant and has no tie to the player (never stored) and reads the REAL context a letter is written with (EncounterContextBuilder.StandingContextFor): no tie, no pregnancy line; a courting romance, the line 'As far as you know, you are not with child' and never to claim one. Touches no saved state.", TestLetterKnowsPregnancy),
          new SelfTest("observation", Severity.Light, "Gabriel 06/12/2026 (3.0.0): +...+ looks or acts without the character answering; it is not a beat and never mixes with the conversation; a line mixing it with words asks first (only the observation is sent, the rest is lost; Cancel keeps the text to edit). Drives a REAL ChatViewModel with the narrator client and the inquiry swapped for stand-ins: an ordinary line goes on to the characters; a pure observation is answered in its own colour with the player's words reaching the narrator and NO line added to the conversation's record; a mixed line sends nothing until accepted, Cancel keeps the box, Accept sends only the observation; the narrator is told a deed inside +...+ is only pictured from where the player stands, never told as done (Gabriel 07/12/2026: \"une observation ne devrait pas permettre d'actions\"). 3.0.1: a tale's scene takes the observation too, its narrator reading the scene's own lines and told never to hand over a find. Opens no window; restores every seam.", TestObservation),
          new SelfTest("scene_sheet", Severity.Light, "Gabriel 06/12/2026 (the observations, 3.0.0): the scene is drawn once when the conversation opens, from the game's context, the same for every character, in the cached prefix, for the chat AND the captive scenes. Drives the REAL EncounterContextBuilder.Build: with no chat window the prompt carries no sheet; once a window opens the first prompt draws one from where the player really stands (captive or free) and every later prompt carries the very same block; a dungeon sheet holds nothing of the open air. Skips while a chat is open (it would replace that conversation's sheet); closes the store in a finally.", TestSceneSheet),
@@ -24013,6 +24014,31 @@ namespace CalradiaRemembers.Diagnostics
       }
 
       /// <summary>bdionysis80 (07/12/2026): a letter carries her pregnancy state, and a woman bound to the player who is not with child is told so.</summary>
+      private static string TestPortKnown(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("port_known");
+         Settlement port = Settlement.All.FirstOrDefault(s => s != null && s.IsTown && s.HasPort);
+         Settlement inland = Settlement.All.FirstOrDefault(s => s != null && s.IsTown && !s.HasPort);
+         if (t.Skip(port == null, "no town has a port (War Sails is not loaded)")) return t.Line();
+         if (t.Skip(inland == null, "every town has a port")) return t.Line();
+         Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => h != null && h.IsLord && h != Hero.MainHero
+                                                             && h.CurrentSettlement != port && h.CurrentSettlement != inland);
+         if (t.Skip(lord == null, "no living lord away from both towns")) return t.Line();
+
+         string LineAbout(Settlement s)
+            => (Mapping.SettlementContextResolver.Resolve(lord, $"I come from {s.Name}.") ?? "")
+               .Split('\n').FirstOrDefault(l => l.StartsWith($"- {s.Name}:")) ?? "";
+
+         string portLine = LineAbout(port), inlandLine = LineAbout(inland);
+         t.Note($"{lord.Name}: \"{portLine}\" / \"{inlandLine}\"");
+         // STAKE: CamelThumb's report: the lord must be told the town he hears of has a port.
+         t.Expect("aPortTownIsToldAsOne", portLine.Contains("port town"), true);
+         // STAKE: and an inland town must never be given a harbour.
+         t.Expect("anInlandTownHasNoPort", inlandLine.Length > 0 && !inlandLine.Contains("port town"), true);
+
+         return t.Line();
+      }
+
       private static string TestLetterKnowsPregnancy(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("letter_knows_pregnancy");

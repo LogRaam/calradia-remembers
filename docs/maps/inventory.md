@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 742 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1998 types in 64 namespaces, 14 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2000 types in 64 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 313 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -1469,7 +1469,7 @@ same question may already have its answer here under another name. Private ones 
 
 ## Logic (pure, `CalradiaRemembers.Logic`)
 
-### CalradiaRemembers.Logic (548)
+### CalradiaRemembers.Logic (550)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1951,6 +1951,8 @@ same question may already have its answer here under another name. Private ones 
 | `SettingProfile` | public class | The editable per-setting overrides, as parsed from ModuleData/setting.json (any field may be absent). |
 | `SettingProfileDefaults` | public static class | The Calradia defaults and the rule that resolves an override against them: each field is taken from the override when present and non-blank, else the default. |
 | `SettlementAudienceSafetyPolicy` | public static class | Pure gate: is this settlement entry a moment where a companion (or a fief notable, gated through the same entry point) may ask the player for a private word? |
+| `SettlementKindFacts` | public class | What kind of place a settlement is, as the engine knows it. |
+| `SettlementKindWording` | public static class | The words a character uses for the kind of place a settlement is, port included. |
 | `SharedIntimacyFacts` | public class | What the decision is made on. |
 | `SharedIntimacyPolicy` | public static class | Decides a reported night. |
 | `SharedIntimacyResult` | public enum | What becomes of a night another mod reports. |
