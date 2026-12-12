@@ -7,8 +7,8 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 742 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2000 types in 64 namespaces, 14 without a summary
-- **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 313 types in 17 namespaces, 9 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2002 types in 64 namespaces, 14 without a summary
+- **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 315 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
 
@@ -3080,7 +3080,7 @@ same question may already have its answer here under another name. Private ones 
 | `LegendPolicy` | public static class | Which battles pass into legend, who has heard of them, and how each tells it. |
 | `LegendTellerFacts` | public class | What ties one character to a legend. |
 
-### CalradiaRemembers.Logic.Letters (61)
+### CalradiaRemembers.Logic.Letters (63)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -3108,6 +3108,8 @@ same question may already have its answer here under another name. Private ones 
 | `LetterCadence` | public static class | The timing rules for NPC-initiated correspondence: whether an NPC may send another letter right now, and how long since they last had reason to (a proxy for the last meeting). |
 | `LetterCandidateFreshness` | public static class | How long a queued LetterCandidateIntent stays worth delivering before it is quietly retired instead. |
 | `LetterComposerState` | public class | The view-agnostic state of the courier window for one open session: its mode and the courier fee, and from those the widget visibility and the send eligibility. |
+| `LetterCorrespondenceFacts` | public class | What decides which letters of an exchange a writer is shown. |
+| `LetterCorrespondencePolicy` | public static class | The latest letters of an exchange, as a writer is shown them before writing the next. |
 | `LetterDeliveryPolicy` | public static class | Pure gate deciding whether a letter should be delivered now, or held back because its sender is currently near the player. |
 | `LetterDirection` | public enum | Which side of the correspondence a thread entry sits on. |
 | `LetterDistancePolicy` | public static class | The distance (in courier travel days) at which a spouse or consort may write to lament the player's absence, as a graduated CHANCE: none while near, rising between NearDays and FarDays, and capped at MaxChancePercent so... |
@@ -3953,7 +3955,7 @@ same question may already have its answer here under another name. Private ones 
 | `MemoryRecall` | public static class | Which memories carry a short code, and which of them a character has already discussed with the player. |
 | `SharedRecall` | public class | What a character may be shown to REMEMBER in front of others: their own memories, minus anything held in confidence, folded to a bounded recall. |
 
-### NpcMemoryService.Core.Models (96)
+### NpcMemoryService.Core.Models (97)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -4023,6 +4025,7 @@ same question may already have its answer here under another name. Private ones 
 | `PendingLetter` | public class | A letter sent (or queued to be sent) from an NPC to the player. |
 | `PlayerDressState` | public enum | The band an onlooker would perceive at a glance in how the player is currently dressed, from wholly bare to genuine battle harness. |
 | `PlayerLetter` | public class | A letter composed by the player and addressed to a specific NPC. Stored on the recipient's NpcProfile.ReceivedPlayerLetters. |
+| `PlayerStationFacts` | public class | The player's station today, as the host reads it from the game. |
 | `PlayerStatusVsNpc` | public enum | (no summary) |
 | `QuestAbandonClaim` | public class | The giver's recognition, in a [QUEST_ABANDON] block, that the player has told them they will not finish an active quest. |
 | `QuestCompletionClaim` | public class | The giver's acknowledgement, in a [QUEST_COMPLETE] block, that one of their active quests is done and its reward should be paid. |
@@ -4084,7 +4087,7 @@ same question may already have its answer here under another name. Private ones 
 | `SpeakerScriptVerdict` | public class | What a reply had to have removed from it, if anything. |
 | `StageDirectionDedupe` | public static class | Drops the second and later copies of the same *stage direction* in a reply. |
 
-### NpcMemoryService.Core.Prompts (55)
+### NpcMemoryService.Core.Prompts (56)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -4118,6 +4121,7 @@ same question may already have its answer here under another name. Private ones 
 | `LetterPromptBuilder` | public static class | Builds the player-facing message that is injected into the LLM pipeline to trigger letter generation. |
 | `LifeStageDescriber` | public static class | Maps a hero's age in years to a short life-stage phrase for the identity directive. |
 | `PlayerStandingNote` | public static class | The one sentence that says where the player stands with this character: sworn, hired, kin, captive, or bound by nothing at all. |
+| `PlayerStationNote` | public static class | The one sentence that says who the player is in the world today, and the reading that goes with it. |
 | `PrefixComparison` | public record | One request's cache verdict, in the terms a bill is paid in. |
 | `PrefixVerdict` | public enum | What happened to the cacheable prefix between two requests. |
 | `PromptBuildState` | internal class | What one build of the character prompt is about, handed to every section. |

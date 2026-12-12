@@ -499,6 +499,32 @@ namespace CalradiaRemembers.Letters
       }
 
       /// <summary>
+      ///   The latest letters of this character's exchange with the player that they knew of on <paramref name="knownThroughDay" />,
+      ///   one line each, the letter being answered left out (LetterCorrespondencePolicy); null for none. Dutch [CHIM]
+      ///   (10/12/2026): letters came "mixed up", written from memories alone. Read on the game thread: it walks the profile's
+      ///   letter lists, which the game thread changes.
+      /// </summary>
+      internal static string CorrespondenceFor(NpcProfile profile, int knownThroughDay, string answering)
+      {
+         if (profile == null) return null;
+
+         try
+         {
+            IReadOnlyList<LetterThreadEntry> thread = LetterThreadAssembler.Build(profile.Name, profile.SentLetters, profile.ReceivedPlayerLetters, 0);
+
+            return LetterCorrespondencePolicy.Lines(new LetterCorrespondenceFacts {
+               Thread = thread, KnownThroughDay = knownThroughDay, Answering = answering, Compact = ModSettings.LeanPrompt
+            }, Hero.MainHero?.Name?.ToString());
+         }
+         catch (Exception ex)
+         {
+            ModLog.Info($"[LETTER] could not read the letters before this one for {profile.Name} ({ex.GetType().Name}); writing without them.");
+
+            return null;
+         }
+      }
+
+      /// <summary>
       ///   Writes an envelope's text, as of the day it was sent and from what its sender knew then. Starts on the game thread
       ///   (the prompt is read there); the text comes back off it, or null when the model did not answer.
       /// </summary>
@@ -509,8 +535,12 @@ namespace CalradiaRemembers.Letters
             return Task.FromResult<string>(null);
 
          // The language is named when the text is written, not when the envelope was sealed: an envelope saved before 2.9.0
-         // gets it too, and a change of Reply Language in between is followed.
-         return CallLlmForLetterAsync(llm, profile, ReplyLanguagePolicy.ForLetter(letter.EnvelopeMessage, ModSettings.ReplyLanguage), letter.SentOnDay,
+         // gets it too, and a change of Reply Language in between is followed. So are the letters before it (Dutch [CHIM],
+         // 10/12/2026), read now rather than kept in the envelope, cut at the day it was sent: what its sender had read.
+         string playerName = Hero.MainHero?.Name?.ToString() ?? "the player";
+         string message = LetterPromptBuilder.WithCorrespondence(letter.EnvelopeMessage, CorrespondenceFor(profile, letter.SentOnDay, null), playerName);
+
+         return CallLlmForLetterAsync(llm, profile, ReplyLanguagePolicy.ForLetter(message, ModSettings.ReplyLanguage), letter.SentOnDay,
                                       letter.EnvelopeKnownThrough);
       }
 
@@ -580,6 +610,7 @@ namespace CalradiaRemembers.Letters
          string message = LetterPromptBuilder.BuildPlayerLetterReplyDecisionMessage(
             profile, playerLetter.Content ?? "", playerName, WhereaboutsFor(profile), PlayerSituationFor(profile), writtenBy,
             Mapping.DayMoodReader.Draw(senderHero).Mood, onPatrol);
+         message = LetterPromptBuilder.WithCorrespondence(message, CorrespondenceFor(profile, today, playerLetter.Content), playerName);
 
          string rawDecision = await CallLlmForLetterAsync(llmServices, profile, message);
 
@@ -728,6 +759,7 @@ namespace CalradiaRemembers.Letters
             profile, originalLetter.PlayerReply ?? "", replyReason, playerName, WhereaboutsFor(profile), PlayerSituationFor(profile), writtenBy,
             Mapping.DayMoodReader.Draw(giverHero).Mood, onPatrol,
             originalLetter.Reason == LetterReason.FromAnotherMod ? originalLetter.Content : null, replyContext);
+         message = LetterPromptBuilder.WithCorrespondence(message, CorrespondenceFor(profile, today, originalLetter.PlayerReply), playerName);
 
          string raw = await CallLlmForLetterAsync(llmServices, profile, message);
 

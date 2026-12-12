@@ -812,13 +812,11 @@ namespace CalradiaRemembers.Mapping
             StationGuidelinesOverride = ResolveStationGuidelines(hero),
             // The Prompt Composer (increment 2): the order of this character's sections under the player's prompt profile,
             // by kind (null: the stock order). The same station the guidelines above follow decides the kind.
-            PromptLayout = PromptProfileService.LayoutFor(PromptKindPolicy.Of(new PromptKindFacts {
-               IsPlayerSpouse = npcIsSpouse, IsPlayerCompanion = npcIsPlayerCompanion, IsLord = hero?.IsLord == true,
-               InCaptiveScene = isCaptorScene || isCollectiveCaptiveScene || playerStatus == PlayerStatusVsNpc.Captive || playerStatus == PlayerStatusVsNpc.NpcIsCaptive,
-               StationKey = StationKeyOf(hero)
-            })),
+            PromptLayout = PromptLayoutFor(hero,
+               isCaptorScene || isCollectiveCaptiveScene || playerStatus == PlayerStatusVsNpc.Captive || playerStatus == PlayerStatusVsNpc.NpcIsCaptive),
             // Increment 3: the sections the profile rewords (read with the profile; each meets its own gate in the SDK).
             PromptTexts = PromptProfileService.Texts,
+            PlayerStation = ResolvePlayerStation(),
             LoveMatchEligible = ResolveLoveMatchEligible(hero, profile),
             MarriageBlockedBecause = ResolveMarriageBlockReason(hero, profile),
             LeaveHouseClosedBecause = ResolveLeaveHouseObstacle(hero, profile),
@@ -3973,7 +3971,12 @@ namespace CalradiaRemembers.Mapping
                HistoryMemoryCap = ModSettings.PromptMemoryLimit > 0 ? ModSettings.PromptMemoryLimit : null,
                // bdionysis80 (Discord, 07/12/2026): a letter never carried her pregnancy, nor that she had none, and a lover
                // wrote of a second child the game never made. A letter now knows what a talk knows.
-               PregnancyNote = ResolvePregnancyNote(hero, profile)
+               PregnancyNote = ResolvePregnancyNote(hero, profile),
+               // Dutch [CHIM] (Discord, 10/12/2026): "I became an Archon but NPC still thinks me a mercenary", and "Prompt
+               // control for letters": who the player is today, and the player's prompt profile, as a talk has them.
+               PlayerStation = ResolvePlayerStation(),
+               PromptLayout = PromptLayoutFor(hero, false),
+               PromptTexts = PromptProfileService.Texts
             };
          }
          catch (Exception ex)
@@ -3982,6 +3985,41 @@ namespace CalradiaRemembers.Mapping
 
             return EncounterContext.Empty;
          }
+      }
+
+      /// <summary>
+      ///   The order of a character's sections under the player's prompt profile, by kind (null: the stock order). One reader
+      ///   for a talk and a letter, so a profile lays out a character's letters as it lays out their talk (Dutch [CHIM],
+      ///   10/12/2026, asked for prompt control over letters).
+      /// </summary>
+      private static PromptLayout PromptLayoutFor(Hero hero, bool inCaptiveScene)
+         => PromptProfileService.LayoutFor(PromptKindPolicy.Of(new PromptKindFacts {
+            IsPlayerSpouse = hero != null && hero == Hero.MainHero?.Spouse, IsPlayerCompanion = hero?.IsPlayerCompanion == true, IsLord = hero?.IsLord == true,
+            InCaptiveScene = inCaptiveScene, StationKey = StationKeyOf(hero)
+         }));
+
+      /// <summary>
+      ///   Who the player is in the world today (Dutch [CHIM], 10/12/2026: "I became an Archon but NPC still thinks me a
+      ///   mercenary"): the realm they rule and its own word for its ruler, or the realm their house serves, by oath or by
+      ///   contract; their house's tier and holdings. Null when there is no player clan.
+      /// </summary>
+      internal static PlayerStationFacts ResolvePlayerStation()
+      {
+         Clan clan = Clan.PlayerClan;
+         if (clan == null || Hero.MainHero == null) return null;
+
+         Kingdom realm = clan.Kingdom;
+         bool rules = realm != null && realm.Leader == Hero.MainHero;
+
+         return new PlayerStationFacts {
+            RuledRealmName = rules ? realm.Name?.ToString() : null,
+            RulerTitle = rules ? realm.EncyclopediaRulerTitle?.ToString() : null,
+            ServedRealmName = rules ? null : realm?.Name?.ToString(),
+            IsMercenary = !rules && clan.IsUnderMercenaryService,
+            ClanTier = StatureReader.Player.ClanTier,
+            Towns = clan.Fiefs?.Count(f => f != null && !f.IsCastle) ?? 0,
+            Castles = clan.Fiefs?.Count(f => f != null && f.IsCastle) ?? 0
+         };
       }
 
       public static EncounterContext StationContextFor(Hero hero)

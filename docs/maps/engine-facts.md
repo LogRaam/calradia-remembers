@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-895 rules read 643 facts.
+896 rules read 643 facts.
 
 ## Facts read by more than one rule
 
@@ -120,6 +120,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `Kingdom.IsEliminated` (6) | `PressForWarFacts`, `PressForWarPolicy.WhyNot`, `StrategistActFacts`, `StrategistAimPolicy.ChooseDeed`, `StrategistAimPolicy.DeedStands`, `StrategistTargetFacts` |
 | `Kingdom.RulingClan` (6) | `CaptiveOfferFacts`, `OutlawPolicy.IsBrigandage`, `UnionFacts`, `WarDutyLive`, `WarDutyPolicy.Decide`, `WarLoomingPolicy.ShouldRecord` |
 | `ModSettings.DramaturgeMode` (6) | `ChatLogModels`, `ComposedOpeningComposer.ComposeAsync`, `ComposedOpeningSheet`, `DramaturgeModePolicy.Runs`, `GroupFloorGateFacts`, `ModelModePolicy.DisplayName` |
+| `ModSettings.LeanPrompt` (6) | `CharacterTextComposer.Append`, `CharacterTextComposer.ForPrompt`, `ConversationCompressionPolicy.ThresholdFor`, `LetterCorrespondenceFacts`, `ReplyLanguagePolicy.ForLetter`, `TranscriptFold` |
 | `ModSettings.ReplyLanguage` (6) | `ComposedOpeningComposer.ComposeAsync`, `ComposedOpeningSheet`, `FixedLetterTranslationPolicy.NeedsTranslation`, `PendingSummaryJob`, `ReplyLanguagePolicy.ForLetter`, `ReplyLanguagePolicy.WithLanguage` |
 | `ModSettings.SceneNarration` (6) | `ComposedOpeningPolicy.ShouldCompose`, `DramaturgeDecisionFacts`, `DramaturgeDirector.EventNote`, `KeeperVerdict`, `SceneNarrationFacts`, `SceneNarrationPolicy.Shows` |
 | `PartyBase.MapFaction` (6) | `CourierLossFacts`, `CourierSecretPolicy.BecomesSecret`, `CourierSecretPolicy.IsResent`, `CourierSecretPolicy.SenderLossMemory`, `HeroNaming`, `MeetingLeaveFacts` |
@@ -176,7 +177,6 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `MapEvent.IsSiegeAssault` (4) | `BattleFacts`, `Legend`, `LegendBattleFacts`, `LegendPolicy.Name` |
 | `MobileParty.Position` (4) | `AuthoredQuestPrompt.Narrator`, `AuthoredQuestPrompt.Seen`, `CouncilSceneImagePolicy.Resolve`, `SceneSurroundingsFacts` |
 | `MobileParty.PrisonRoster` (4) | `CaptiveNameMatch.Best`, `HeldCaptive`, `PrisonerCustodyPolicy.HeldByPlayer`, `PrisonerTradePolicy.ClampPrice` |
-| `ModSettings.LeanPrompt` (4) | `CharacterTextComposer.Append`, `CharacterTextComposer.ForPrompt`, `ConversationCompressionPolicy.ThresholdFor`, `TranscriptFold` |
 | `ModSettings.LlmResponseTimeoutSeconds` (4) | `ComposedOpeningComposer.ComposeAsync`, `ComposedOpeningPolicy.ComposerTimeoutSeconds`, `DramaturgeTurnComposer.ReadSceneAsync`, `GeneratedDepthGenerator.GenerateAsync` |
 | `NatureReader.LovesKindOf` (4) | `ItemConfirmationFacts`, `ItemSaleFacts`, `ItemSalePolicy.DifferenceNote`, `ItemSalePolicy.MostFor` |
 | `PairRegardReader.Assess` (4) | `ClanRegardCandidate`, `PairReasonNames`, `PairRegardPolicy.Describe`, `PairRegardPolicy.PageReason` |
@@ -859,6 +859,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `LetterBoxPolicy.IsUrgent`: `Letter.Reason`
 - `LetterBoxPolicy.SubjectOf`: `Letter.Reason`
 - `LetterCandidateFreshness.PremiseStillHolds`: `Hero.MapFaction`
+- `LetterCorrespondenceFacts`: `ModSettings.LeanPrompt`
 - `LetterDeliveryPolicy.ShouldHoldDeliveryAtSea`: `MobileParty.IsCurrentlyAtSea`
 - `LetterEnvelopePolicy.IsUnwritten`: `Boxed.Letter`, `PrewriteQueue.Dequeue`
 - `LetterFontPolicy.PreferPlainFont`: `LanguageIdProvider.Invoke`
@@ -1088,7 +1089,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `ReleaseFacts`: `Clan.IsBanditFaction`, `Hero.Clan`, `Hero.IsLord`
 - `ReleaseLineFacts`: `Hero.IsFemale`
 - `ReliefSeat`: `Settlement.IsStarving`, `Town.FoodChange`, `Town.FoodStocks`
-- `ReplyLanguagePolicy.ForLetter`: `ModSettings.ReplyLanguage`
+- `ReplyLanguagePolicy.ForLetter`: `ModSettings.LeanPrompt`, `ModSettings.ReplyLanguage`
 - `ReplyLanguagePolicy.WithLanguage`: `ModSettings.ReplyLanguage`
 - `RescueEligibilityPolicy.CanBeARescue`: `EndCaptivityDetail.ReleasedAfterBattle`, `EndCaptivityDetail.ReleasedByChoice`
 - `RescueGratitudePolicy.CanFeelTheDebt`: `Hero.IsChild`
