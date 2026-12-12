@@ -141,7 +141,7 @@ namespace CalradiaRemembers.Letters
                 NpcProfile fresh = behavior.Store.Get(profileId);
 
                 if (fresh == null) return;
-                int idx = fresh.IndexOfAnchor(baseEvent.Id, baseEvent);
+                int idx = fresh.IndexOfEnrichableAnchor(baseEvent.Id, baseEvent);
 
                 if (idx < 0) return;
 

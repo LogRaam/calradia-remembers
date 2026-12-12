@@ -60,7 +60,7 @@ namespace CalradiaRemembers.Chat
             NpcProfile fresh = behavior.Store.Get(captorId);
 
             if (fresh == null) return;
-            int idx = fresh.IndexOfAnchor(baseEvent.Id, baseEvent);
+            int idx = fresh.IndexOfEnrichableAnchor(baseEvent.Id, baseEvent);
 
             if (idx < 0) return;
 
@@ -106,7 +106,7 @@ namespace CalradiaRemembers.Chat
             NpcProfile fresh = behavior.Store.Get(npcId);
 
             if (fresh == null) return;
-            int idx = fresh.IndexOfAnchor(baseEvent.Id, baseEvent);
+            int idx = fresh.IndexOfEnrichableAnchor(baseEvent.Id, baseEvent);
 
             if (idx < 0) return;
 
@@ -228,7 +228,7 @@ namespace CalradiaRemembers.Chat
             // By IDENTITY when the job carries one, which is every job enqueued since 16/09/2026. The value
             // fallback below it only serves jobs replayed from an older save.
             var anchor = new NotableEvent(job.AnchorDay, anchorType, job.AnchorSummary);
-            int idx = fresh.IndexOfAnchor(job.AnchorId, anchor);
+            int idx = fresh.IndexOfEnrichableAnchor(job.AnchorId, anchor);
 
             if (idx < 0) return true;                                           // already enriched (or gone): idempotent no-op.
 

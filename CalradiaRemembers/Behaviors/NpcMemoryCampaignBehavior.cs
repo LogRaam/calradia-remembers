@@ -381,6 +381,7 @@ namespace CalradiaRemembers.Behaviors
             // A wanderer's story kept before 2.8.0 gains its closing: its people belong to the past (fearente, 29/10/2026).
             for (var i = 0; i < profile.Events.Count; i++)
             {
+               if (profile.Events[i].IsPlayerWritten) continue; // the player's words are kept as written (12/12/2026)
                string framed = Logic.Companions.WandererBackstoryPolicy.Framed(profile.Events[i].summary);
                if (framed != profile.Events[i].summary) profile.Events[i] = profile.Events[i] with {summary = framed};
             }

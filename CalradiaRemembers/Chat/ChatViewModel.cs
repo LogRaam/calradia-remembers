@@ -3385,7 +3385,8 @@ namespace CalradiaRemembers.Chat
          // and comes back to it instead of adding another: one afternoon is one memory, and two would also mean
          // two summary calls writing over each other. IndexOfAnchor answers -1 when that event is gone (folded
          // away by memory compression while the player was away), and then a fresh one is right after all.
-         int inherited = resumed ? profile.IndexOfAnchor(_conversationAnchorId, null) : -1;
+         // A sitting's memory the player has since rewritten is theirs (12/12/2026): the resumed sitting starts a new one.
+         int inherited = resumed ? profile.IndexOfEnrichableAnchor(_conversationAnchorId, null) : -1;
          NotableEvent baseEvent = inherited >= 0
             ? profile.Events[inherited]
             : new NotableEvent(gameDay, NotableEventType.Other, $"Spoke with {player}.").Identified();
