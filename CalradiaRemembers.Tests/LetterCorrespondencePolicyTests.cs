@@ -12,6 +12,7 @@ using System.Linq;
 using CalradiaRemembers.Logic;
 using CalradiaRemembers.Logic.Letters;
 using FluentAssertions;
+using NpcMemoryService.Core.Models;
 using NUnit.Framework;
 
 #endregion
@@ -29,6 +30,17 @@ namespace CalradiaRemembers.Tests
             var f = new LetterCorrespondenceFacts {Thread = Thread(Mine(10, "First."), Theirs(20, "Later.")), KnownThroughDay = 15};
 
             LetterCorrespondencePolicy.Pick(f).Should().ContainSingle().Which.Body.Should().Be("First.");
+        }
+
+        // STAKE: the "mixed up" letters. A player letter sent on day 8 that arrives on day 12 had not reached a writer who
+        // sealed an envelope on day 10; answered in it, the real answer would come after.
+        [Test]
+        public void GIVEN_a_player_letter_still_on_the_road_WHEN_the_writer_sealed_THEN_it_had_not_reached_them()
+        {
+            var onTheRoad = new PlayerLetter {Content = "On the road.", SentOnDay = 8, DeliveryDay = 12, IsDelivered = true};
+            var arrived = new PlayerLetter {Content = "Arrived.", SentOnDay = 3, DeliveryDay = 6, IsDelivered = true};
+
+            LetterCorrespondencePolicy.ArrivedBy(new[] {onTheRoad, arrived}, 10).Should().Equal(arrived);
         }
 
         // STAKE: the letter being answered is already quoted in the instruction; shown again it would be read twice.

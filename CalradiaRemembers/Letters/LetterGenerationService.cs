@@ -510,7 +510,10 @@ namespace CalradiaRemembers.Letters
 
          try
          {
-            IReadOnlyList<LetterThreadEntry> thread = LetterThreadAssembler.Build(profile.Name, profile.SentLetters, profile.ReceivedPlayerLetters, 0);
+            // A player's letter counts from the day it arrived. An inline reply rides back with no arrival day recorded; it is
+            // dated to the day the player read the letter, and that stands.
+            IReadOnlyList<LetterThreadEntry> thread = LetterThreadAssembler.Build(profile.Name, profile.SentLetters,
+               LetterCorrespondencePolicy.ArrivedBy(profile.ReceivedPlayerLetters, knownThroughDay), 0);
 
             return LetterCorrespondencePolicy.Lines(new LetterCorrespondenceFacts {
                Thread = thread, KnownThroughDay = knownThroughDay, Answering = answering, Compact = ModSettings.LeanPrompt

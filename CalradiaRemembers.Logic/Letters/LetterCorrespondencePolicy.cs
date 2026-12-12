@@ -11,6 +11,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using NpcMemoryService.Core.Models;
 
 #endregion
 
@@ -49,6 +50,16 @@ namespace CalradiaRemembers.Logic.Letters
 
         /// <summary>TUNE: characters kept of each letter on a compact prompt.</summary>
         public const int CompactMaxCharsPerLetter = 220;
+
+        /// <summary>
+        ///   The player's letters that had reached the writer by <paramref name="knownThroughDay" />: a letter counts from the
+        ///   day it arrived, not the day it was sent, or a letter still on the road when an envelope was sealed is answered in
+        ///   it, and the real answer comes after (the "mixed up" letters). A letter with no arrival day counts from its sending.
+        ///   The thread's entries carry the sending day only, so this is applied to the letters before the thread is built.
+        /// </summary>
+        public static IEnumerable<PlayerLetter> ArrivedBy(IEnumerable<PlayerLetter> letters, int knownThroughDay)
+            => letters?.Where(l => l != null && (l.DeliveryDay > 0 ? l.DeliveryDay : l.SentOnDay) <= knownThroughDay)
+               ?? Enumerable.Empty<PlayerLetter>();
 
         /// <summary>The letters shown, oldest first: known to the writer, not the one being answered, the newest kept.</summary>
         public static IReadOnlyList<LetterThreadEntry> Pick(LetterCorrespondenceFacts f)

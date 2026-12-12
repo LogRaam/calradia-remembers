@@ -816,7 +816,9 @@ namespace CalradiaRemembers.Mapping
                isCaptorScene || isCollectiveCaptiveScene || playerStatus == PlayerStatusVsNpc.Captive || playerStatus == PlayerStatusVsNpc.NpcIsCaptive),
             // Increment 3: the sections the profile rewords (read with the profile; each meets its own gate in the SDK).
             PromptTexts = PromptProfileService.Texts,
-            PlayerStation = ResolvePlayerStation(),
+            // Only for one who knows the player in person: a stranger hears of them through the fame line, by station and
+            // culture (PlayerFamePolicy), never the whole of their station.
+            PlayerStation = KnowsThePlayerInPerson(hero, profile, bridge, historyKnownThrough) ? ResolvePlayerStation() : null,
             LoveMatchEligible = ResolveLoveMatchEligible(hero, profile),
             MarriageBlockedBecause = ResolveMarriageBlockReason(hero, profile),
             LeaveHouseClosedBecause = ResolveLeaveHouseObstacle(hero, profile),
@@ -3997,6 +3999,24 @@ namespace CalradiaRemembers.Mapping
             IsPlayerSpouse = hero != null && hero == Hero.MainHero?.Spouse, IsPlayerCompanion = hero?.IsPlayerCompanion == true, IsLord = hero?.IsLord == true,
             InCaptiveScene = inCaptiveScene, StationKey = StationKeyOf(hero)
          }));
+
+      /// <summary>
+      ///   The fame line's own test, inverted: one who knows the player in person (they met, a bond stands, the player's own
+      ///   clan or household). False on a failed read: a stranger's prompt is the safe side.
+      /// </summary>
+      private static bool KnowsThePlayerInPerson(Hero hero, NpcProfile profile, IGameStateBridge bridge, int? historyKnownThrough)
+      {
+         try
+         {
+            return hero != null && PlayerFameResolver.Facts(hero, profile, bridge, historyKnownThrough) == null;
+         }
+         catch (Exception ex)
+         {
+            ModLog.Info($"[FAME] could not tell whether {hero?.Name} knows the player ({ex.GetType().Name}); no station line.");
+
+            return false;
+         }
+      }
 
       /// <summary>
       ///   Who the player is in the world today (Dutch [CHIM], 10/12/2026: "I became an Archon but NPC still thinks me a

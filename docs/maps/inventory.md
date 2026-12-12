@@ -50,11 +50,11 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 ## Engine predicates (Mod layer)
 
-294 static `bool` methods that judge an engine object, grouped by the first engine type they take. Read it
+295 static `bool` methods that judge an engine object, grouped by the first engine type they take. Read it
 BEFORE writing a test on heroes, clans or settlements in engine glue (kin, presence, rank, beside the player): the
 same question may already have its answer here under another name. Private ones are listed too.
 
-### Hero (247)
+### Hero (248)
 
 | Predicate | Access | What it answers |
 |---|---|---|
@@ -146,6 +146,7 @@ same question may already have its answer here under another name. Private ones 
 | `EncounterContextBuilder.IsPlayerHousehold(Hero hero, NpcProfile profile)` | internal | True when this hero belongs to the player's own house: their spouse, a committed consort, or close kin (a parent, child, or sibling). |
 | `EncounterContextBuilder.IsPlayerPrisoner(Hero hero)` | private | True when this hero is held captive by the player's own faction right now. |
 | `EncounterContextBuilder.IsPrisonerOfAnother(Hero hero)` | private | True when the NPC is a captive of someone other than the player (case B: a rescue bargain). |
+| `EncounterContextBuilder.KnowsThePlayerInPerson(Hero hero, NpcProfile profile, IGameStateBridge bridge, int historyKnownThrough)` | private | The fame line's own test, inverted: one who knows the player in person (they met, a bond stands, the player's own clan or household). |
 | `EncounterContextBuilder.RegardMeetsMarriageBar(Hero hero, NpcProfile profile)` | internal | (no summary) |
 | `EncounterContextBuilder.ResolveAcceptOtherPartnersEligible(Hero hero, NpcProfile profile)` | private | True when the NPC and the player share a deep enough romantic bond (status ≥ Intimate, not yet Committed, reputation ≥ 60, orientation-compatible) that a consort bond is conceivable. |
 | `EncounterContextBuilder.ResolveCanRecruitNotable(Hero hero, NpcProfile profile)` | private | (no summary) |
