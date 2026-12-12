@@ -67,6 +67,40 @@ temptation (an NPC who wants the married player).
 
 ---
 
+## DESIGNED 12/12/2026 (Gabriel ratified), IN PROGRESS: where we stand, a relationship read in the character's own voice
+
+From play: Coffee (Discord, 12/12/2026): "a small dynamic relationships section, also visible in encyclopedia [...] a
+paragraph of text formed after a specific time. This text indicates the status or at least the npc evaluation of the
+relationships. It can shape and be shaped by the time being. Like how frequent you talk to them, do romantic or other
+stuff. Your betrayals or their jealousness [...] I believe this will also make long later convo better with them too
+[...] limited to ppl you are in relationship [...] and it can be editable." Gabriel answered the player himself.
+
+### Gabriel's rulings, 12/12/2026
+- **In the character's own voice.**
+- **An MCM toggle decides whether hidden intentions show** on the page. One generation writes both what the character
+  shows and what they keep to themselves; the character's prompt always reads both, the toggle only governs the page
+  (Claude's default: hidden, so a jealousy or an affair is found in play, not on a page).
+- **The generated read is never edited directly.** The player changes it indirectly, by editing the character's
+  memories: the read is always a consequence of something. Gabriel first proposed a free player note at the end, then
+  dropped it ("conserver uniquement l'edition des souvenirs"): one road, one source of truth.
+- Limited to relationships the player is engaged in (Coffee: "not just sex or flirting").
+
+### What already exists (12/12)
+Heart section (dated facts: status, since when, nights, children), personal regard with its dominant reason,
+jealousy, grudges and misdeeds ledgers, Long Memory compression. Memory editing exists only as console commands
+(cr.memory_set, cr.forget, cr.memory_add); the Memories panel is read-only.
+
+### Increments
+1. **Memory editing in the Memories panel** (edit text, forget, add a dated memory), and a memory the player wrote is
+   kept whole by compression (or a player's edit seems lost months later). The condition of the feature: without a
+   note, memories are the player's only road.
+2. **The generated read**: shown and hidden parts in one call, from game-proven facts (Heart, jealousy, misdeeds,
+   regard over time, how often they talk and write) and the character's memories; never invents a game fact.
+   Rewritten on a weighty event (status change, jealousy, adultery found out, long absence, a child), at most once a
+   season otherwise, and when a memory was edited (stale until the next chat or page open). Enters the character's
+   prompt.
+3. **The Heart section shows it**, with the MCM toggle for the hidden part.
+
 ## DESIGNED 03/12/2026 (Gabriel ratified), NOT BUILT: Temptation, an NPC who wants the married player (the mirror of Stolen Love)
 
 Born from the group-prose showcase "Brenna, who will not let him leave" (a young Battanian woman seducing a betrothed
