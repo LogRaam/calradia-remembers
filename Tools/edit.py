@@ -11,6 +11,12 @@
 #                (a JSON spec keeps backslashes and quotes out of shell and Python string escaping)
 # Each "old" must occur exactly once in its file, unless "all": true (then at least once, every occurrence replaced).
 # Text is matched with LF line endings whatever the file uses, so write old/new with plain "\n".
+#
+# A doc comment never slides (12/12/2026): an edit whose "old" opens on a member that a /// comment sits above, and whose
+# "new" puts text BEFORE that member, would leave the comment above the inserted text, on the wrong member. It happened
+# twice in one day (EncounterContextBuilder, CrSelfTest), and 145 slid comments were already in the code
+# (RatchetTests counts them). Such an edit is refused: anchor on the comment's first /// line instead, so the insertion
+# goes above it. {"old", "new", "allow_doc_slide": true} lets one through when the slide is meant.
 import json, os, sys
 
 BOM = b"\xef\xbb\xbf"
@@ -24,12 +30,38 @@ def _load(path):
     return text.replace("\r\n", "\n"), bom, crlf
 
 
+def _doc_slide(text, at, old, new):
+    """The /// line an insertion before the member at `at` would strand, or None."""
+    line_start = text.rfind("\n", 0, at) + 1
+    if text[line_start:at].strip():
+        return None  # old opens mid-line: no member starts there
+    anchor = old.split("\n", 1)[0].strip()
+    if not anchor or anchor.startswith("///") or anchor.startswith("//"):
+        return None
+    head = new.lstrip()
+    if anchor not in new or head.startswith(anchor):
+        return None  # the member is not kept, or nothing is put before it
+    above = text[:line_start].rstrip("\n").split("\n")
+    while above and above[-1].strip().startswith("["):
+        above.pop()  # attributes sit between a doc comment and its member
+    return above[-1].strip() if above and above[-1].strip().startswith("///") else None
+
+
 def _apply(path, text, pairs):
     for pair in pairs:
         old, new, every = (pair[0], pair[1], False) if isinstance(pair, (tuple, list)) else (pair["old"], pair["new"], pair.get("all", False))
+        allow_slide = isinstance(pair, dict) and pair.get("allow_doc_slide", False)
         n = text.count(old)
         if n == 0 or (n > 1 and not every):
             raise ValueError("%s: expected %s of %r, found %d" % (path, "at least one" if every else "exactly one", old[:80], n))
+        if not allow_slide:
+            at = text.find(old)
+            while at >= 0:
+                stranded = _doc_slide(text, at, old, new)
+                if stranded:
+                    raise ValueError("%s: inserting before %r would leave the doc comment above it (%r) on the inserted text; "
+                                     "anchor on that comment's first /// line instead, or pass allow_doc_slide" % (path, old.split("\n", 1)[0].strip()[:80], stranded[:80]))
+                at = text.find(old, at + 1) if every else -1
         text = text.replace(old, new) if every else text.replace(old, new, 1)
     return text
 

@@ -20,6 +20,9 @@
 
 using System.Text.RegularExpressions;
 using FluentAssertions;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using NUnit.Framework;
 
 #endregion
@@ -455,6 +458,73 @@ namespace CalradiaRemembers.Tests.Maps
 
          direct.Should().BeEmpty("regard is changed here without going through ProfileMutator.ApplyReputationDelta, so "
                                + "CrNpcMemory.RegardChanged never hears it: " + string.Join("; ", direct));
+      }
+
+      /// <summary>
+      ///   Members carrying two doc summaries on 12/12/2026, the day the suite started counting them. Each is a doc comment
+      ///   that slid off its own member: something was inserted between a summary and the member it described (an edit
+      ///   anchored on the member's first line), so the summary now sits above the newcomer's, and its own member reads as
+      ///   undocumented. Found when the inventory showed a new predicate with the summary of the method below it
+      ///   (EncounterContextBuilder, 12/12/2026) and a self-test carrying another report's summary (CrSelfTest, the same
+      ///   day); the first count found the chat help's summary on ShowReportButton and the focus arbiter's on HandleEscape.
+      ///   A slid summary whose newcomer had no doc of its own leaves one summary and is not seen here: Tools/edit.py
+      ///   refuses that insertion at the source.
+      /// </summary>
+      private const int StackedDocSummariesOn12December = 145;
+
+      // A DOC COMMENT ON THE WRONG MEMBER is worse than none: the maps print it as what the member is for (the inventory,
+      // the predicate index), and a reader trusts it. Each one put back lowers the baseline.
+      [Test]
+      public void GIVEN_the_sources_WHEN_each_members_doc_comment_is_read_THEN_no_more_carry_two_summaries_than_before()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+
+         List<string> stacked = StackedDocSummaries(SourceTree.Production);
+
+         stacked.Count.Should().BeLessThanOrEqualTo(StackedDocSummariesOn12December,
+            $"a doc comment slid off its member ({stacked.Count} against a baseline of {StackedDocSummariesOn12December}): two "
+          + "summaries sit above one member, the first belonging to a member something was inserted under. Move it back above "
+          + "its own member. Every one: " + string.Join("; ", stacked));
+
+         if (stacked.Count < StackedDocSummariesOn12December)
+            Assert.Warn($"{StackedDocSummariesOn12December - stacked.Count} slid doc comment(s) put back since the baseline: lower it to {stacked.Count}.");
+      }
+
+      /// <summary>Every member whose leading doc comments hold more than one top-level summary, as "file: Type.Member", sorted.</summary>
+      private static List<string> StackedDocSummaries(IReadOnlyList<SourceFile> files)
+         => files.SelectMany(f => f.Root.DescendantNodes().OfType<MemberDeclarationSyntax>()
+                                    .Where(m => m is not BaseNamespaceDeclarationSyntax && SummaryCount(m) > 1)
+                                    .Select(m => $"{f.Layer} {f.RelativePath}: {MemberName(m)}"))
+                 .OrderBy(s => s, StringComparer.Ordinal)
+                 .ToList();
+
+      private static int SummaryCount(MemberDeclarationSyntax member)
+         => member.GetLeadingTrivia()
+                  .Where(t => t.IsKind(SyntaxKind.SingleLineDocumentationCommentTrivia) || t.IsKind(SyntaxKind.MultiLineDocumentationCommentTrivia))
+                  .Select(t => t.GetStructure())
+                  .OfType<DocumentationCommentTriviaSyntax>()
+                  .SelectMany(d => d.Content.OfType<XmlElementSyntax>())
+                  .Count(e => e.StartTag.Name.LocalName.Text == "summary");
+
+      /// <summary>Located by enclosing name, never by line: a line added above would move every entry.</summary>
+      private static string MemberName(MemberDeclarationSyntax member)
+      {
+         string own = member switch {
+            BaseTypeDeclarationSyntax t => t.Identifier.Text,
+            DelegateDeclarationSyntax d => d.Identifier.Text,
+            MethodDeclarationSyntax m => m.Identifier.Text,
+            ConstructorDeclarationSyntax c => c.Identifier.Text + "()",
+            PropertyDeclarationSyntax p => p.Identifier.Text,
+            EventDeclarationSyntax e => e.Identifier.Text,
+            BaseFieldDeclarationSyntax fd => string.Join(",", fd.Declaration.Variables.Select(v => v.Identifier.Text)),
+            EnumMemberDeclarationSyntax em => em.Identifier.Text,
+            IndexerDeclarationSyntax => "this[]",
+            OperatorDeclarationSyntax o => "operator " + o.OperatorToken.Text,
+            _ => member.Kind().ToString()
+         };
+         string owner = member.Parent is BaseTypeDeclarationSyntax parent ? parent.Identifier.Text + "." : "";
+
+         return owner + own;
       }
 
       /// <summary>Every namespace the dependency map puts in a cycle, read off the map the suite keeps current.</summary>
