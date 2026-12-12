@@ -50,7 +50,7 @@ namespace CalradiaRemembers.Chat
 
       /// <summary>The picture beside the panel, its empty frame or its paint button: something stands left of the panel.</summary>
       [DataSourceProperty]
-      public bool IsMemoryPictureGroupVisible => !_memoryPictureLarge && (IsMemoryPictureVisible || IsMemoryPicturePlaceholderVisible || IsMemoryPaintVisible);
+      public bool IsMemoryPictureGroupVisible => !_memoryPictureLarge && (IsMemoryPictureVisible || IsMemoryPicturePlaceholderVisible || IsMemoryPaintVisible || IsMemoryAddVisible);
 
       /// <summary>The picture enlarged over the screen (a click shrinks it back).</summary>
       [DataSourceProperty]
@@ -185,6 +185,7 @@ namespace CalradiaRemembers.Chat
          OnPropertyChanged(nameof(IsMemoryPaintVisible));
          OnPropertyChanged(nameof(MemoryPaintLabel));
          OnPropertyChanged(nameof(IsMemoryPaintEnabled));
+         NotifyMemoryEdits();
       }
 
       #endregion

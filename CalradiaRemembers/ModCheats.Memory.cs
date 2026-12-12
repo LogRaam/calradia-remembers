@@ -63,14 +63,13 @@ namespace CalradiaRemembers
          if (string.IsNullOrWhiteSpace(summary))
             return "The memory text cannot be empty.";
 
-         int gameDay = Math.Max(1, (int) CampaignTime.Now.ToDays - daysAgo);
          NpcProfile profile = GetOrCreateProfile(behavior, hero);
-         // Marked as the player's own and given an identity: compression never drops it, and a pass in flight carries it
-         // over even though the sort below files it among the older memories (Icezera, 15/11/2026).
-         profile.Events.Add(new NotableEvent(gameDay, NotableEventType.Other, summary) {IsPlayerWritten = true}.Identified());
-         // Keep chronology readable for both cr.memory and the prompt.
-         profile.Events.Sort((a, b) => a.gameDay.CompareTo(b.gameDay));
-         behavior.Store.Set(profile);
+         // The same road as the Memories panel (12/12/2026): marked as the player's own and given an identity, so compression
+         // never drops it and a pass in flight carries it over (Icezera, 15/11/2026).
+         NotableEvent added = Memory.PlayerMemoryEdits.Add(behavior.Store, profile, (int) CampaignTime.Now.ToDays, daysAgo, summary);
+         if (added == null) return "The memory text cannot be empty.";
+         int gameDay = added.gameDay;
+         summary = added.summary;
 
          return $"{hero.Name}: memory added ({DescribeDay(gameDay)}) — \"{summary}\".\n" + $"{profile.Events.Count} event(s) total. Remember: profiles persist when you SAVE the game.";
       }
@@ -125,8 +124,7 @@ namespace CalradiaRemembers
             return $"Index {index} out of range — {hero.Name} has {profile.Events.Count} event(s). Use cr.memory to see them.";
 
          NotableEvent removed = profile.Events[index];
-         profile.Events.RemoveAt(index);
-         behavior.Store.Set(profile);
+         Memory.PlayerMemoryEdits.Forget(behavior.Store, profile, removed);
 
          return $"{hero.Name}: removed event [{index}] (Day {removed.gameDay} | {removed.type}) — \"{removed.summary}\".\n" + $"{profile.Events.Count} event(s) remain.";
       }
@@ -236,11 +234,11 @@ namespace CalradiaRemembers
             return $"Index {index} out of range — {hero.Name} has {profile.Events.Count} event(s). Use cr.memory to see them.";
 
          NotableEvent old = profile.Events[index];
-         // The rewritten memory is the player's own now (Icezera, 15/11/2026), and an identity lets a compression pass in
-         // flight keep the new wording rather than write the old one back.
-         NotableEvent rewritten = old with {summary = newSummary, IsPlayerWritten = true};
-         profile.Events[index] = string.IsNullOrEmpty(rewritten.Id) ? rewritten.Identified() : rewritten;
-         behavior.Store.Set(profile);
+         // The same road as the Memories panel (12/12/2026): the player's own now (Icezera, 15/11/2026), with an identity so a
+         // compression pass in flight keeps the new wording.
+         NotableEvent rewritten = Memory.PlayerMemoryEdits.Rewrite(behavior.Store, profile, old, newSummary);
+         if (rewritten == null) return "The new text cannot be empty.";
+         newSummary = rewritten.summary;
 
          return $"{hero.Name}: event [{index}] updated.\n" + $"  Before: \"{old.summary}\"\n" + $"  After:  \"{newSummary}\"";
       }

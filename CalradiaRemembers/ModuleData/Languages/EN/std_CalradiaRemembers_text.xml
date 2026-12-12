@@ -259,6 +259,22 @@
     <string id="CR_CHAT_LongSceneSummary" text="Time slips away. Whatever your captors mean to do, they tire of it eventually (the threats, the handling, the long dragging hours) and at last they leave you bound and spent, the ordeal blurring into exhaustion behind you, over for now." />
     <string id="CR_CHAT_MarriageUnsealed" text="({NAME} spoke of a marriage that was never actually sealed, no wedding took place. Run cr.marry_check {NAME} to see why.)" />
     <string id="CR_CHAT_Memories" text="Memories" />
+    <string id="CR_CHAT_MemoryAdd" text="Add a memory" />
+    <string id="CR_CHAT_MemoryAddConfirm" text="Add it" />
+    <string id="CR_CHAT_MemoryAddPrompt" text="What does {NAME} remember of you? Write it as it happened between the two of you. A memory you write is yours: it is never folded away when old memories are condensed." />
+    <string id="CR_CHAT_MemoryAddTitle" text="Add a memory" />
+    <string id="CR_CHAT_MemoryAddWhenPrompt" text="How many days ago did it happen? 0 is today; a year is 84 days." />
+    <string id="CR_CHAT_MemoryAddWhenTitle" text="When was it?" />
+    <string id="CR_CHAT_MemoryDaysAgoBad" text="A whole number of days, from 0 to {MAX}." />
+    <string id="CR_CHAT_MemoryForget" text="Have them forget it" />
+    <string id="CR_CHAT_MemoryForgetConfirm" text="Forget it" />
+    <string id="CR_CHAT_MemoryForgetPrompt" text="{NAME} will no longer remember it. This cannot be undone." />
+    <string id="CR_CHAT_MemoryForgetTitle" text="Forget this memory?" />
+    <string id="CR_CHAT_MemoryNoWords" text="Write what they remember." />
+    <string id="CR_CHAT_MemoryRewrite" text="Rewrite this memory" />
+    <string id="CR_CHAT_MemoryRewritePrompt" text="From now on {NAME} remembers it in these words. A memory you write is yours: it is never folded away when old memories are condensed." />
+    <string id="CR_CHAT_MemoryRewriteTitle" text="Rewrite the memory" />
+    <string id="CR_CHAT_MemoryYours" text="written by you" />
     <string id="CR_CHAT_MessageRestored" text="Your message did not reach the AI. It has been restored below. Press Send to try again." />
     <string id="CR_CHAT_MixedObserveEdit" text="Edit my line" />
     <string id="CR_CHAT_MixedObserveSend" text="Send the observation" />
@@ -342,6 +358,7 @@
     <string id="CR_COMMON_Him" text="him" />
     <string id="CR_COMMON_His" text="his" />
     <string id="CR_COMMON_Leave" text="Leave" />
+    <string id="CR_COMMON_Next" text="Next" />
     <string id="CR_COMMON_NotNow" text="Not now" />
     <string id="CR_COMMON_Ok" text="OK" />
     <string id="CR_COMMON_Stay" text="Stay" />

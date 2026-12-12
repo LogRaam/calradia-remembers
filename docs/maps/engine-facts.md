@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-892 rules read 642 facts.
+893 rules read 642 facts.
 
 ## Facts read by more than one rule
 
@@ -287,6 +287,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `EquipmentElement.ItemModifier` (2) | `GiftQuantityPolicy.Resolve`, `WarLevyPayment.Counts` |
 | `Event.PlaceId` (2) | `NewsInterestPolicy.Order`, `NewsItemFacts` |
 | `Event.Type` (2) | `SpouseDivorceDemandFacts`, `SpouseDivorceDemandPolicy.ShouldDemand` |
+| `Events.FindIndex` (2) | `MemoryEditPolicy.Rewritten`, `WandererBackstoryPolicy.Keep` |
 | `Events.FindLastIndex` (2) | `SkirmishLine`, `SkirmishMemoryText.CountIn` |
 | `FaceColorReader.Read` (2) | `AppearanceFacts`, `RaceLookPolicy.Apply` |
 | `FaceGen.GetRaceNames` (2) | `RaceLookPolicy.Find`, `RaceLookPolicy.KindNoun` |
@@ -911,6 +912,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `MeetingLeaveFacts`: `ConversationManager.ConversationParty`, `FactionManager.IsAtWarAgainstFaction`, `MobileParty.IsActive`, `MobileParty.MapFaction`, `PartyBase.IsMobile`, `PartyBase.MapFaction`, `PartyBase.MobileParty`, `PlayerEncounter.EncounterSettlement`, `PlayerEncounter.EncounteredParty`, `Settlement.CurrentSettlement`
 - `MeetingMemoryFacts`: `ModSettings.MeetingMemory`
 - `MemberPresenceFacts`: `Hero.PartyBelongedTo`, `MobileParty.Army`, `PartyBelongedTo.Army`
+- `MemoryEditPolicy.Rewritten`: `Events.FindIndex`
 - `MemoryFacts`: `ModSettings.MemoryCompressionThreshold`, `StringComparer.Ordinal`
 - `MemoryPanelFacts`: `ModSettings.ShowSecretMemories`
 - `MemoryPictureFacts`: `Current.UniqueGameId`

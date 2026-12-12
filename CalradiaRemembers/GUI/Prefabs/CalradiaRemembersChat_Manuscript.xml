@@ -1430,6 +1430,59 @@
                             Text="@MemoryPaintLabel" IsDisabled="true" />
               </Children>
             </ButtonWidget>
+            <!-- The player rewrites, forgets or adds a memory (Coffee, Gabriel 12/12/2026: the memories are the player's road into
+                 a character's read of the relationship). Bound to ChatViewModel.MemoryEdits; the same block sits in both chat skins. -->
+            <ButtonWidget Id="MemoryRewriteButton"
+                          WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
+                          SuggestedWidth="260" SuggestedHeight="40"
+                          HorizontalAlignment="Center" MarginTop="10"
+                          IsVisible="@IsMemoryRewriteVisible"
+                          DoNotPassEventsToChildren="true"
+                          UpdateChildrenStates="true"
+                          Command.Click="ExecuteRewriteMemory">
+              <Children>
+                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#2e2418E6" IsDisabled="true" />
+                <CrHoverGlowWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="-14" MarginRight="-14" MarginTop="-14" MarginBottom="-14" />
+                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
+                            Brush="CR.Letter.Body.Plain" Brush.FontSize="18" Brush.FontColor="#E6D8B4FF"
+                            Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center"
+                            Text="@MemoryRewriteLabel" IsDisabled="true" />
+              </Children>
+            </ButtonWidget>
+            <ButtonWidget Id="MemoryForgetButton"
+                          WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
+                          SuggestedWidth="260" SuggestedHeight="40"
+                          HorizontalAlignment="Center" MarginTop="10"
+                          IsVisible="@IsMemoryForgetVisible"
+                          DoNotPassEventsToChildren="true"
+                          UpdateChildrenStates="true"
+                          Command.Click="ExecuteForgetMemory">
+              <Children>
+                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#2e2418E6" IsDisabled="true" />
+                <CrHoverGlowWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="-14" MarginRight="-14" MarginTop="-14" MarginBottom="-14" />
+                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
+                            Brush="CR.Letter.Body.Plain" Brush.FontSize="18" Brush.FontColor="#E6D8B4FF"
+                            Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center"
+                            Text="@MemoryForgetLabel" IsDisabled="true" />
+              </Children>
+            </ButtonWidget>
+            <ButtonWidget Id="MemoryAddButton"
+                          WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
+                          SuggestedWidth="260" SuggestedHeight="40"
+                          HorizontalAlignment="Center" MarginTop="10"
+                          IsVisible="@IsMemoryAddVisible"
+                          DoNotPassEventsToChildren="true"
+                          UpdateChildrenStates="true"
+                          Command.Click="ExecuteAddMemory">
+              <Children>
+                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#2e2418E6" IsDisabled="true" />
+                <CrHoverGlowWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="-14" MarginRight="-14" MarginTop="-14" MarginBottom="-14" />
+                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
+                            Brush="CR.Letter.Body.Plain" Brush.FontSize="18" Brush.FontColor="#E6D8B4FF"
+                            Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center"
+                            Text="@MemoryAddLabel" IsDisabled="true" />
+              </Children>
+            </ButtonWidget>
           </Children>
         </ListPanel>
         <!-- The picture enlarged, over the screen; a click shrinks it back. -->

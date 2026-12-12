@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 741 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 1996 types in 64 namespaces, 14 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 742 types in 67 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 1998 types in 64 namespaces, 14 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 313 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -595,7 +595,7 @@ same question may already have its answer here under another name. Private ones 
 | `ChatScrollablePanel` | public class | Custom ScrollablePanel that supports a deferred "scroll to bottom" request. |
 | `ChatSpeaker` | internal class | One participant of a chat exchange: the main NPC or a present witness, with the hero, stored profile and display colour used to route the turn and render the line. |
 | `ChatTextBlockViewModel` | public class | One coloured block of the player's text, shown as its own text widget. |
-| `ChatViewModel` | public class, partial over 22 files | (no summary) |
+| `ChatViewModel` | public class, partial over 23 files | (no summary) |
 | `CompanionAudiencePayload` | public class | The companion-audience specifics. |
 | `ComposeScrollablePanel` | public class | A plain ScrollablePanel for the composer's multi-line input. |
 | `ConversationMood` | public static class | How far the player has moved each character's mood in the current conversation. |
@@ -1101,12 +1101,13 @@ same question may already have its answer here under another name. Private ones 
 | `NpcMarriageEstrangementBehavior` | public class | Watches the player's married affair partners and advances a per-NPC estrangement (see EstrangementProgressPolicy). |
 | `SpouseDivorceDemandBehavior` | public class | Owns the persisted state for the player's spouse's divorce demand: which spouse is demanding and since which day (absent key = no demand pending — save-safe by construction, an older save simply has no entries here). |
 
-### CalradiaRemembers.Memory (2)
+### CalradiaRemembers.Memory (3)
 
 | Type | Kind | What it is |
 |---|---|---|
 | `MemoryCompressionBehavior` | public class | Runs one memory-compression pass a day, for the character whose history has grown longest. |
 | `MemoryCompressionService` | public static class | Runs the LLM memory compressor for one character and applies the result safely. |
+| `PlayerMemoryEdits` | internal static class | Rewrites, forgets or adds one memory of a character's stored profile, on the game thread. |
 
 ### CalradiaRemembers.Missions (19)
 
@@ -2516,7 +2517,7 @@ same question may already have its answer here under another name. Private ones 
 | `ScoreToSettle` | public class | Whether a character has a score to settle, and whether the player may be told so. |
 | `SpeechHabitFrequency` | public enum | How often a character's habit of speech may show (MCM "Speech Habits"). |
 
-### CalradiaRemembers.Logic.Chat (74)
+### CalradiaRemembers.Logic.Chat (76)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2574,6 +2575,8 @@ same question may already have its answer here under another name. Private ones 
 | `KeeperProblem` | public enum | What the keeper found in a reply. |
 | `KeeperRewriteFacts` | public class | The facts the keeper's rewrite is judged on, once it came back. |
 | `KeeperVerdict` | public class | The keeper's reading of one reply. |
+| `MemoryEditFacts` | public class | What the panel knows of the memory the player selected. |
+| `MemoryEditPolicy` | public static class | Decides what the player may do to a memory from the Memories panel, and shapes what they write. |
 | `MemoryPanelFacts` | public class | What decides whether one memory is listed. |
 | `MemoryPanelPolicy` | public static class | Decides how a memory appears in the Memories panel. |
 | `MemoryPanelShow` | public enum | How one memory appears in the chat's Memories panel. |

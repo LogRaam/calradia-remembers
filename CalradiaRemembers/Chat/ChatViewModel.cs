@@ -880,6 +880,7 @@ namespace CalradiaRemembers.Chat
             OnPropertyChangedWithValue(value);
             OnPropertyChanged(nameof(IsMemoryToggleVisible));
             if (!value) SelectMemory(null);
+            else NotifyMemoryPicture(); // "Add a memory" stands beside the panel as soon as it opens
          }
       }
 
@@ -4414,7 +4415,6 @@ namespace CalradiaRemembers.Chat
             var today = (int) CampaignTime.Now.ToDays;
             foreach (NotableEvent e in profile.Events)
             {
-               string meta = MemoryDayFormatter.Describe(e.gameDay, today);
                // The blue tag names the REAL mechanical deed the bridge executed with this memory ("Gave gold",
                // "Regard rose", "Joined your party"...), set at turn time on NotableEvent.ActionTag. A memory with
                // no emitted action carries no tag, so the blue marks a verifiable turning point, not the LLM's
@@ -4422,8 +4422,7 @@ namespace CalradiaRemembers.Chat
                string actionLabel = e.ActionTag ?? "";
                MemoryPanelShow show = PanelShow(e);
                if (show == MemoryPanelShow.Hidden) continue;
-               if (show == MemoryPanelShow.MarkedSecret) meta = string.IsNullOrEmpty(meta) ? "secret" : meta + " · secret";
-               _memories.Add(new MemoryEntryViewModel(meta, e.summary, actionLabel, e, SelectMemory));
+               _memories.Add(new MemoryEntryViewModel(MemoryMeta(e, today, show), e.summary, actionLabel, e, SelectMemory));
             }
          }
          catch (Exception ex)

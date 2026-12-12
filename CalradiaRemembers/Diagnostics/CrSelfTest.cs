@@ -599,6 +599,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("letter_place_and_audience_age", Severity.Light, "Two reports (30/09/2026): Lordfadooboo's lone player placed \"on the march with your own retinue\" (the writer's) in a wanderer's letter, and Nexusrrr's baby son asking for an audience about warfare. Checks the phrase that places the player in a letter never borrows the writer's \"your\" and says alone when alone, and that no child is among those who may ask for an audience in any town. Also (Modslave, 09/12/2026): a writer on the march names the nearest place (\"in the field near X\"), so a letter grounds an honest \"seek me near here\" instead of inventing a town. Read-only.", TestLetterAndAudienceSeekers),
          new SelfTest("bounty_settled", Severity.Light, "froggyluv (22/10/2026): hunters kept coming after the option was turned off, a load sent a fresh band at once, and no way to settle a bounty; Gabriel (23/10/2026): pay it to a lord of the realm, the option off lifts it. Arranges a brigandage bounty from a realm other than the player's own and checks: a lord of that realm is taught pay_bounty with its exact price and the confirmation names lord, realm and price; the verb takes the gold to that lord and lifts the bounty; arranged again, the option off lifts it; the day hunters were last sent survives the save's JSON. The law's state, the player's gold and the realm's crime rating are put back.", TestBountySettled),
          new SelfTest("romance_status_door", Severity.Light, "LapitaPolata (22/10/2026): a secret lover made in CR's chat existed only in CR, so Affairs of Calradia never knew; Gabriel (23/10/2026) approved a door for bridges. Arranges a companion of the other sex, moves her bond through the real romantic state (courting, then the player's secret lover today), and checks CrRomance.GetStatus reads each bond and a CrRomance.StatusChanged listener hears courting -> secret_lover with the day, marked as a test's change. Her romantic state is put back, the restoration is announced like any change, and the listener removed.", TestRomanceStatusDoor),
+         new SelfTest("memory_edit", Severity.Light, "The player rewrites, forgets and adds a character's memories from the Memories panel (Coffee, Gabriel 12/12/2026: the memories are the player's only road into a character's read of the relationship). On a real character, through the road the panel and the console share: a memory added 30 days back is a plain one, the player's own, on that day; rewritten, it keeps its id and stays the player's; one of CR's own memories rewritten keeps its id, kind, day and picture and becomes the player's; a first meeting is never offered to forget, another mod's memory never offered to rewrite; forgotten, a memory is gone. Compression keeping the player's memories is pinned by the SDK's PlayerWrittenMemoryCompressionTests. The memories are put back as they were.", TestMemoryEdit),
          new SelfTest("regard_from_mod", Severity.Light, "Another mod moves regard through CrNpcMemory.AdjustRegard (tashmetu, 12/12/2026: a night together, a duel, a rescue left regard where it was; Gabriel: no cap, a trace in the log). On a real character from 0: a +25 is applied whole (no cap), the change goes through the one regard path with the cause mod:<modId>:<what>; a delta of 0 and an id that is no hero are refused. On a hero CR holds no profile for, a profile is made and moved. Regard is restored and the made profile removed.", TestRegardFromMod),
          new SelfTest("regard_changed", Severity.Light, "The public regard-change door (29/09/2026, for tashmetu's bridge): raises a real character's regard by 1 and lowers it back through the one place regard changes, and checks a CrNpcMemory.RegardChanged listener hears both with before and after, reported as self_test (a test's change, which a mirroring mod must not keep). Regard is restored and the listener removed.", TestRegardChanged),
          new SelfTest("correspondence_rank", Severity.Light, "Gabriel (28/09/2026): the Empress wrote in her own hand to a landless newcomer, and rode out herself to find him. Reads a real ruler against the player as they stand: far above an unbonded player, her letters come from her chancellery (a title, no invented clerk) and she does not ride out in person; a love letter is always her own. Writes nothing.", TestCorrespondenceRank),
@@ -25387,6 +25388,58 @@ namespace CalradiaRemembers.Diagnostics
          t.Expect("theRiseIsHeardWithItsValues", heard.Count > 0 && heard[0].NpcId == profile.Id && heard[0].Before == before && heard[0].After == before + 1, true);
          // Inside a self-test every change is reported as self_test, so a mirroring mod never keeps what a test left.
          t.Expect("aTestsChangeIsReportedAsSelfTest", heard.Count > 0 ? heard[0].Cause : null, NpcMemoryService.Core.Standing.RegardCause.SelfTest);
+
+         return t.Line();
+      }
+
+      /// <summary>
+      ///   Coffee and Gabriel (12/12/2026): the player shapes a character's memories from the Memories panel. Drives
+      ///   Memory.PlayerMemoryEdits, the road both the panel (ChatViewModel.MemoryEdits, behind its windows) and the console
+      ///   commands take, and MemoryEditPolicy's offer on real memories; puts every memory back.
+      /// </summary>
+      private static string TestMemoryEdit(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("memory_edit");
+
+         var store = behavior?.Store;
+         NpcProfile profile = store?.ListIds().Select(store.Get)
+                                   .FirstOrDefault(p => p?.Events != null && p.Id != Hero.MainHero?.StringId
+                                                        && p.Events.Any(e => e != null && !e.IsPlayerWritten && e.type == NotableEventType.Other));
+         if (t.Skip(profile == null, "no character with a memory of CR's own yet")) return t.Line();
+
+         var kept = new List<NotableEvent>(profile.Events);
+         var today = (int) CampaignTime.Now.ToDays;
+         try
+         {
+            NotableEvent added = Memory.PlayerMemoryEdits.Add(store, profile, today, 30, "[SELFTEST] We met as children in Pravend.");
+            t.Expect("anAddedMemoryIsThePlayers", added != null && added.IsPlayerWritten && added.type == NotableEventType.Other, true);
+            t.Expect("onTheDayChosen", added?.gameDay, Math.Max(1, today - 30));
+            t.Expect("andItIsKept", profile.Events.Contains(added), true);
+
+            NotableEvent rewritten = Memory.PlayerMemoryEdits.Rewrite(store, profile, added, "[SELFTEST] We met as children in Pravend, at the fair.");
+            t.Expect("aRewriteKeepsTheSameMemory", rewritten != null && rewritten.Id == added.Id && rewritten.IsPlayerWritten, true);
+            t.Expect("theOldWordsAreGone", profile.Events.Contains(added), false);
+
+            NotableEvent own = profile.Events.First(e => e != null && !e.IsPlayerWritten && e.type == NotableEventType.Other && !ReferenceEquals(e, rewritten));
+            NotableEvent ownRewritten = Memory.PlayerMemoryEdits.Rewrite(store, profile, own, own.summary + " [SELFTEST]");
+            t.Expect("oneOfCrsMemoriesRewrittenKeepsItsDayKindAndPicture",
+               ownRewritten != null && ownRewritten.gameDay == own.gameDay && ownRewritten.type == own.type && ownRewritten.ImageFile == own.ImageFile, true);
+            t.Expect("andBecomesThePlayers", ownRewritten?.IsPlayerWritten, true);
+
+            t.Expect("aFirstMeetingIsNeverOfferedToForget",
+               MemoryEditPolicy.MayForget(new MemoryEditFacts {IsAMemory = true, Kind = NotableEventType.FirstMeeting}), false);
+            t.Expect("anotherModsMemoryIsNeverOfferedToRewrite",
+               MemoryEditPolicy.MayRewrite(new MemoryEditFacts {IsAMemory = true, FromAnotherMod = MemoryPanelPolicy.IsAnotherMod("SomeOtherMod")}), false);
+
+            t.Expect("aForgottenMemoryIsGone", Memory.PlayerMemoryEdits.Forget(store, profile, rewritten) && !profile.Events.Any(e => e?.Id == rewritten.Id), true);
+            t.Note($"{profile.Name}: {kept.Count} memories before, {profile.Events.Count} during");
+         }
+         finally
+         {
+            profile.Events.Clear();
+            profile.Events.AddRange(kept);
+            store.Set(profile);
+         }
 
          return t.Line();
       }

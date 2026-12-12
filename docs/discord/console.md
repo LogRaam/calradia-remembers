@@ -18,7 +18,7 @@ Commands marked **(save)** change your campaign: save the game afterwards to kee
 ===== MESSAGE 2 =====
 ## ✍️ Fix or shape a character's memory
 
-When the AI remembers something wrong, or you want someone not to start as a stranger:
+When the AI remembers something wrong, or you want someone not to start as a stranger. Since 3.0.1 the chat's **Memories** panel does it without the console: select a memory, then **Rewrite this memory** or **Have them forget it**, or **Add a memory** at any time. A memory you write is yours and is never condensed away. The console still works:
 
 - `cr.memory Liena`: every memory she holds, each with a number. Read-only.
 - `cr.memory_set 2 She remembered me warmly. Liena`: rewrite memory number 2. **(save)**
