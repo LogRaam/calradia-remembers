@@ -14,6 +14,13 @@
 # reader had to open the raw diff to learn which file it was. A row is now named by its first cell in backticks (an
 # identifier: a file, a type, a member), and only by its first non-number cell when no cell has one.
 
+# git's own file headers in a diff ("--- a/path", "+++ b/path", "/dev/null" for a new or deleted file), and nothing
+# else: a Markdown bullet added or removed also opens on "+-" or "--" and is a real line (12/12/2026).
+function Test-GitFileHeader([string] $line)
+{
+   return $line -match "^(\+\+\+|---) (a/|b/|/dev/null)"
+}
+
 function Split-MapRow([string] $line)
 {
    $inner = $line.Trim()
@@ -61,7 +68,7 @@ function Show-MapTableChanges([string[]] $diffLines, [string[]] $newLines)
    }
    foreach ($d in $diffLines)
    {
-      if ($d.StartsWith("+++") -or $d.StartsWith("---")) { continue }
+      if (Test-GitFileHeader $d) { continue }
       if ($d -match "^([+-])\s*\|") {
          $sign = $d.Substring(0, 1)
          $text = $d.Substring(1)

@@ -157,7 +157,10 @@ foreach ($file in $changed) {
    $other = Show-MapTableChanges $diff $now
    if ($other -eq 0) { continue }
    if ($file.Added + $file.Removed -le $printedInFull) {
-      $diff | Where-Object { $_ -match "^[+-][^+-]" -and $_ -notmatch "^[+-]\s*\|" } | ForEach-Object { Write-Host "   $_" }
+      # Only git's own file headers ("--- a/..." / "+++ b/...") are skipped: a Markdown bullet added ("+- ...") or
+      # removed ("-- ...") is a real line (12/12/2026: modder-api.md's "+- `static bool AdjustRegard(...)`" was dropped
+      # by an older "^[+-][^+-]" filter, so the contract map printed an empty block while MapTableDiff counted 2 lines).
+      $diff | Where-Object { $_ -match "^[+-]" -and -not (Test-GitFileHeader $_) -and $_ -notmatch "^[+-]\s*\|" } | ForEach-Object { Write-Host "   $_" }
    }
    else {
       Write-Host ("   {0} other lines moved: git diff -- {1}" -f $other, $file.Path) -ForegroundColor DarkGray
