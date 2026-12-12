@@ -151,5 +151,16 @@ namespace CalradiaRemembers.Tournaments
       {
          if (!string.IsNullOrEmpty(heroId)) _tallies.Remove(heroId);
       }
+
+      /// <summary>
+      ///   Puts a lord's tally back as it was before a self-test cleared it (cr.test all): a test that starts from no
+      ///   rivalry must not lose the save's own one.
+      /// </summary>
+      internal void PutBackTally(string heroId, RivalryTally tally)
+      {
+         if (string.IsNullOrEmpty(heroId)) return;
+         if (tally == null) _tallies.Remove(heroId);
+         else _tallies[heroId] = tally;
+      }
    }
 }

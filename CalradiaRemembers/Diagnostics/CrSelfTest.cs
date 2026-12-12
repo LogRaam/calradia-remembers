@@ -14855,6 +14855,16 @@ namespace CalradiaRemembers.Diagnostics
          // Apply records real head-to-heads in the rivalry ledger; the test puts the tallies back as they were.
          var rivalryBefore = new[] {beaten, champion}.ToDictionary(h => h.StringId, h => CalradiaRemembers.Tournaments.TournamentRivalryBehavior.Instance?.Tally(h.StringId) is { } r ? new CalradiaRemembers.Tournaments.RivalryTally {PlayerWins = r.PlayerWins, HeroWins = r.HeroWins, Formed = r.Formed} : null);
 
+         // Start from no rivalry and count only the letters this test queues (12/12/2026, Gabriel's run: in his save Lucon
+         // already had a formed arena rivalry and a tournament letter waiting, so the rule "a standing rivalry writes
+         // first" rightly picked him over the champion and the absolute counts read 2 and 3 for one letter written).
+         CalradiaRemembers.Tournaments.TournamentRivalryBehavior.Instance?.ForgetTally(beaten.StringId);
+         CalradiaRemembers.Tournaments.TournamentRivalryBehavior.Instance?.ForgetTally(champion.StringId);
+         int beatenFighter0 = FighterLetters(beatenP);
+         int champFighter0 = FighterLetters(champP);
+         int NewBeaten() => FighterLetters(beatenP) - beatenFighter0;
+         int NewChamp() => FighterLetters(champP) - champFighter0;
+
          var today = (int) CampaignTime.Now.ToDays;
          const string town = "SelfTestArena";
          string gossipId = $"cr_tourney_{town}_{today}";
@@ -14880,8 +14890,7 @@ namespace CalradiaRemembers.Diagnostics
             string beatenLast = beatenP.Events != null && beatenP.Events.Count > beatenBefore ? beatenP.Events[beatenP.Events.Count - 1].summary : "";
             string champLast = champP.Events != null && champP.Events.Count > champBefore ? champP.Events[champP.Events.Count - 1].summary : "";
             WorldEvents.WorldEvent gossip = WorldEvents.WorldEventStore.Instance.GetById(gossipId);
-            bool letterQueued = champP.LetterCandidates != null
-                                && champP.LetterCandidates.Any(c => c.Reason == NpcMemoryService.Core.Models.LetterReason.TournamentResult);
+            bool letterQueued = NewChamp() > 0;
 
             t.Note($"beaten={beaten.Name} champion={champion.Name}");
             t.Expect("the player-beaten lord remembers losing", beatenLast.Contains("bested me"), true);
@@ -14890,14 +14899,14 @@ namespace CalradiaRemembers.Diagnostics
             t.Expect("a champion gossip event is recorded", gossip != null, true);
             t.Expect("the gossip does not involve the player", gossip?.InvolvesPlayer, false);
             t.Expect("a grounded tournament letter is queued", letterQueued, true);
-            t.Expect("the loss draws one rival letter only", FighterLetters(champP) + FighterLetters(beatenP), 1);
+            t.Expect("the loss draws one rival letter only", NewChamp() + NewBeaten(), 1);
             t.Expect("the braggart crows", LastTourneyContext(champP).Contains("crow"), true);
 
             // A gracious champion of the same loss still writes the one rival letter, in their own spirit.
             StripTourneyLetters(champP, champLettersBefore);
             champion.SetTraitLevel(TaleWorlds.CampaignSystem.CharacterDevelopment.DefaultTraits.Honor, 2);
             CalradiaRemembers.Tournaments.TournamentMemoryFeeder.Apply(result);
-            t.Expect("a gracious champion writes the one rival letter", FighterLetters(champP) + FighterLetters(beatenP), 1);
+            t.Expect("a gracious champion writes the one rival letter", NewChamp() + NewBeaten(), 1);
             t.Expect("the gracious champion is magnanimous", LastTourneyContext(champP).Contains("magnanimous"), true);
             StripTourneyLetters(champP, champLettersBefore);
 
@@ -14910,7 +14919,7 @@ namespace CalradiaRemembers.Diagnostics
                town, today, playerWonTournament: true, playerEliminatedRound: 0, championHeroId: null,
                bouts: new List<CalradiaRemembers.Logic.Tournaments.TournamentBout> {new(2, new List<string> {beaten.StringId}, playerAdvanced: true)});
             CalradiaRemembers.Tournaments.TournamentMemoryFeeder.Apply(won);
-            t.Expect("on a win the bested lord writes the rival letter", FighterLetters(beatenP), 1);
+            t.Expect("on a win the bested lord writes the rival letter", NewBeaten(), 1);
             t.Expect("on a win with a rival, no friend congratulates", FriendCongratulations(behavior, town), 0);
             StripTourneyLetters(beatenP, beatenLettersBefore);
 
@@ -14920,7 +14929,7 @@ namespace CalradiaRemembers.Diagnostics
                bouts: new List<CalradiaRemembers.Logic.Tournaments.TournamentBout> {new(1, new List<string>(), playerAdvanced: true)})
                {FieldHeroIds = new List<string> {champion.StringId}};
             CalradiaRemembers.Tournaments.TournamentMemoryFeeder.Apply(unmet);
-            t.Expect("a hero of the field writes as the rival", FighterLetters(champP), 1);
+            t.Expect("a hero of the field writes as the rival", NewChamp(), 1);
             t.Expect("they say they never met", LastTourneyContext(champP).Contains("never met in a bout"), true);
             StripTourneyLetters(champP, champLettersBefore);
 
@@ -14942,16 +14951,7 @@ namespace CalradiaRemembers.Diagnostics
             }
 
             foreach (KeyValuePair<string, CalradiaRemembers.Tournaments.RivalryTally> kept in rivalryBefore)
-            {
-               CalradiaRemembers.Tournaments.RivalryTally now = CalradiaRemembers.Tournaments.TournamentRivalryBehavior.Instance?.Tally(kept.Key);
-               if (kept.Value == null) CalradiaRemembers.Tournaments.TournamentRivalryBehavior.Instance?.ForgetTally(kept.Key);
-               else if (now != null)
-               {
-                  now.PlayerWins = kept.Value.PlayerWins;
-                  now.HeroWins = kept.Value.HeroWins;
-                  now.Formed = kept.Value.Formed;
-               }
-            }
+               CalradiaRemembers.Tournaments.TournamentRivalryBehavior.Instance?.PutBackTally(kept.Key, kept.Value);
 
             beatenP.ReputationWithPlayer = beatenRegard0;
             champP.ReputationWithPlayer = champRegard0;
