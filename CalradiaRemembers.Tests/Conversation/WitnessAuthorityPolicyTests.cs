@@ -108,6 +108,15 @@ namespace CalradiaRemembers.Tests.Conversation
             .Should().BeFalse();
       }
 
+      // STAKE: a prisoner the player brought is told to everyone as "unable to leave"; sending them off would contradict the
+      // scene the prompt describes, and before 13/12/2026 no road let them go.
+      [Test]
+      public void GIVEN_a_prisoner_the_player_brought_WHEN_the_reply_has_them_leave_THEN_they_stay_even_when_named()
+      {
+         WitnessAuthorityPolicy.MayLeave(new WitnessDepartureFacts {AnswersTo = WitnessAnswersTo.ThePlayer, IsBroughtCaptive = true, PlayerNamedThem = true})
+            .Should().BeFalse();
+      }
+
       // STAKE: the player rarely types a full name with its epithet; the given name must be enough, and a title alone never.
       [TestCase("Halla, leave us for a moment.", "Halla the Swift", true)]
       [TestCase("*turns to Oros* Give us the room.", "Sir Oros", true)]

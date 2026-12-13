@@ -961,13 +961,13 @@ namespace CalradiaRemembers.Chat
             string playerLine = _transcript.Lines.LastOrDefault(l => l.IsPlayer)?.Text;
             WitnessAnswersTo answersTo = Mapping.WitnessAuthorityReader.AnswersTo(match, _npcHero);
             if (!WitnessAuthorityPolicy.MayLeave(new WitnessDepartureFacts {
-                   AnswersTo = answersTo, IsCaptiveVictim = match.IsCaptiveVictim,
+                   AnswersTo = answersTo, IsCaptiveVictim = match.IsCaptiveVictim, IsBroughtCaptive = match.IsBroughtCaptive,
                    PlayerNamedThem = WitnessAuthorityPolicy.NamesThem(playerLine, match.Name)
                 }))
             {
-               if (answersTo == WitnessAnswersTo.ThePlayer && !match.IsCaptiveVictim)
+               if (answersTo == WitnessAnswersTo.ThePlayer && !match.IsCaptiveVictim && !match.IsBroughtCaptive)
                   AppendSystemMessage(CrText.T("{=CR_CHAT_WitnessStaysForPlayer}{NAME} stays: your people leave only at your word.", ("NAME", match.Name)), false);
-               ModLog.Info($"[WITNESSES] witness_leaves '{match.Name}' kept in the room ({answersTo}{(match.IsCaptiveVictim ? ", held captive" : "")}): the player did not send them.");
+               ModLog.Info($"[WITNESSES] witness_leaves '{match.Name}' kept in the room ({answersTo}{(match.IsCaptiveVictim || match.IsBroughtCaptive ? ", held captive" : "")}): the player did not send them.");
 
                continue;
             }

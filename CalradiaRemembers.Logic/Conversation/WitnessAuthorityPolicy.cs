@@ -66,6 +66,9 @@ namespace CalradiaRemembers.Logic.Conversation
       /// <summary>The player's companion held captive in this scene: they cannot walk out.</summary>
       public bool IsCaptiveVictim { get; init; }
 
+      /// <summary>A prisoner the player brought into the scene as leverage: the prompt tells everyone they are unable to leave.</summary>
+      public bool IsBroughtCaptive { get; init; }
+
       /// <summary>The player's latest line names this witness.</summary>
       public bool PlayerNamedThem { get; init; }
    }
@@ -89,12 +92,13 @@ namespace CalradiaRemembers.Logic.Conversation
 
       /// <summary>
       ///   Whether a departure the reply wrote is carried out. The player's own leave only when the player's own line named
-      ///   them (Gabriel: "c'est le joueur qui decidera"), never on a character's say; a captive victim never walks out. Anyone
+      ///   them (Gabriel: "c'est le joueur qui decidera"), never on a character's say; a captive victim and a prisoner the
+      ///   player brought never walk out (neither could before 13/12/2026, and the prompt calls the prisoner unable to leave). Anyone
       ///   else goes when the reply shows them going: the prompt told the speaker whose word it is, and the speaker wrote it.
       /// </summary>
       public static bool MayLeave(WitnessDepartureFacts f)
       {
-         if (f == null || f.IsCaptiveVictim) return false;
+         if (f == null || f.IsCaptiveVictim || f.IsBroughtCaptive) return false;
 
          return f.AnswersTo != WitnessAnswersTo.ThePlayer || f.PlayerNamedThem;
       }
