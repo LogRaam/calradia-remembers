@@ -2,7 +2,7 @@
 
 All notable changes to the mod, newest first. Dates are calendar dates.
 
-## Next version: 3.0.2 (3.0.1 cut 12/12/2026, awaiting Gabriel's upload)
+## Next version: 3.0.2 (3.0.1 is live, Gabriel 12/12/2026, frozen)
 
 - **A character who remembers nothing of you yet: click the line to write the first memory** (Gabriel 12/12/2026: "Lorsqu'il n'y a pas encore de memoire, il faudrait pouvoir cliquer sur le message pour avoir au moins l'option d'ajouter de la memoire. Un joueur voudra probablement creer un historique avec un NPC."). The Memories panel of a character with no memory of you held one plain line, "No shared memories yet", and nothing to click on it. That line now ends "or click here to write the first one yourself", and a click on it opens Add a memory, the same window as the button beside the panel (`MemoryEntryViewModel.OffersAdd`). The line is now translatable (`CR_CHAT_NoMemoriesYet`, `CR_CHAT_NoMemoriesYetAdd`); without a hero across the conversation it keeps its old wording and offers nothing. New `cr.test memory_add_when_empty`. Not play-verified.
 
