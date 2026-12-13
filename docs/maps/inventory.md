@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 743 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2007 types in 64 namespaces, 13 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2009 types in 64 namespaces, 13 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -1471,7 +1471,7 @@ same question may already have its answer here under another name. Private ones 
 
 ## Logic (pure, `CalradiaRemembers.Logic`)
 
-### CalradiaRemembers.Logic (551)
+### CalradiaRemembers.Logic (553)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2008,6 +2008,8 @@ same question may already have its answer here under another name. Private ones 
 | `TranscriptLine` | public class | One attributed line of conversation history, as it was recorded. |
 | `TransientPartyEntry` | public class | One tracked transient party. |
 | `TransientPartyLedger` | public class | Which transient party is whose. |
+| `TransientSaveFacts` | public class | What the world is doing with one transient party at the moment it would be taken off the map. |
+| `TransientSavePolicy` | public static class | Whether a transient party may be taken off the map now, or must stay because the world still uses it. |
 | `TravellerFacts` | public class | What is known of one hero travelling with the player, for the private-word roster. |
 | `TravellingAudiencePolicy` | public static class | The private-word roster and its turn-taking. |
 | `TroopFacts` | public class | One kind of soldier in the player's party, as a recruit task reads it. |

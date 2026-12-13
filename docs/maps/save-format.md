@@ -7,7 +7,7 @@ no longer matches the code; see `docs/maps/README.md`.
 player's data silently gone on their next load, and nothing fails when it happens. A key that disappears from
 this file is refused by the suite, regeneration included, until it is declared on purpose.
 
-## Keys (132)
+## Keys (133)
 
 | Key | Written by | Declared as |
 |---|---|---|
@@ -29,6 +29,7 @@ this file is refused by the suite, regeneration included, until it is declared o
 | `CR_PrisonerEnvoys_v1bytes` | `PrisonerEnvoyBehavior` | constant `SaveKey` passed to SyncData (fact) |
 | `CR_RealmFaces_v1bytes` | `RealmFaceBehavior` | constant `SaveKey` passed to SyncData (fact) |
 | `CR_StoryArchive_v1` | `StoryArchiveStore` | constant `SaveKey` passed to SyncData (fact) |
+| `CR_TransientKept_v1bytes` | `TransientPartyRegistry` | constant `KeptSaveKey` passed to SyncData (fact) |
 | `CalradiaRemembers_AppearanceProse_v1bytes` | `AppearanceProseBehavior` | constant `SaveKey` passed to SyncData (fact) |
 | `CalradiaRemembers_Appreciations_v1bytes` | `AppreciationBehavior` | constant `SaveKey` passed to SyncData (fact) |
 | `CalradiaRemembers_Assembly_v1bytes` | `AssemblyBehavior` | constant `SaveKey` passed to SyncData (fact) |

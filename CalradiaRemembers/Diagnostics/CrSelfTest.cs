@@ -620,6 +620,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("mercenary_company_judged", Severity.Light, "Zivkyn (Nexus): the game's own mercenary companies change sides mid-war and nobody resents them. Finds a real company in a realm's pay and judges its departure by fkasad's grid WITHOUT applying anything: the verdict follows the realm's footing, and the news line names the company and the realm.", TestMercenaryCompanyJudged),
          new SelfTest("faction_block_realm", Severity.Light, "tashmetu (27/09/2026): a companion's or a notable's realm is not their people's, and pulled another people's FACTION BEHAVIOR block into their prompt (or retitled theirs). Reads real heroes: a lord of a kingdom of his own culture keeps that realm for the choice; a hero living in a realm of another culture gets none. Read-only.", TestFactionBlockRealm),
          new SelfTest("council_seat_note", Severity.Light, "The council's per-seat door for other mods (tashmetu, Bellum Civile bridge, 26/09/2026): registers a throwaway {{variable}}, then resolves a council_seat template for two real lords. Each seat must carry ITS OWN value (the provider is told which seat, and that it writes for a council seat), a seat whose variable comes back empty carries no note, and with no template no note exists at all. The variable is unregistered at the end.", TestCouncilSeatNote),
+         new SelfTest("transient_kept_through_save", Severity.Light, "Thoragoros1 (Nexus, 12/12/2026): clicking to fight the bounty hunters crashed, and a save made just before would not load; the game lets the player save in the encounter menu, and the save took the band off the map. Spawns a throwaway party tracked with a restore, and stands in for the engine's reading (in a battle, in the player's encounter, holding the player: TransientSavePolicy, unit-tested): a party in use stays through the save, the same party, still tracked, never replaced by a restore, and its entry is written with the save; read back as after a load, it is tracked again under its role and tag and waits while in use; once free, it leaves. The real encounter path is not driven here. The party is gone at the end.", TestTransientKeptThroughSave),
          new SelfTest("transient_party_registry", Severity.Light, "The one service for the mod's transient parties (26/09/2026, the event-listeners map's proposal): spawns two real throwaway parties and tracks them under a test role. A party the registry RELEASES leaves the map and is never reported as a loss; a party destroyed by anything else is reported to its owner exactly once. Both parties are gone at the end.", TestTransientPartyRegistry),
          new SelfTest("greeting_rank", Severity.Light, "tashmetu (Nexus, 16/10/2026): a princess greeted a landless player with \"I am at your disposal\". Takes a real ruler of another realm with no bond to the player and asks the REAL greeting pool (relation pool, trait lines, rank filter) for every mood: a player who does not rule hears none of the lines that offer service; a ruling player may. The pool holds a deferential line exactly when the rank rule allows it. A Russian player (dds.txt, 28/11/2026) was greeted in English: every line, read through the game's language files, shows as words, never as its id. Changes nothing", TestGreetingRank),
          new SelfTest("mercenary_join_term", Severity.Light, "tashmetu (Nexus, 16/10/2026): a contract signed in the chat with Mercenary Management ran out on its first day, the clan left, and every lord judged it an abandonment. CR passed today as the contract's minimum term where the game passes none. Frees the player's clan if it serves a realm, signs a REAL contract through the bridge's join_as_mercenary with a ruler at peace with the player, and asserts the clan serves as a mercenary with no fixed term and the game's own pay rate. Then leaves the contract and puts the clan back where it was (a disposable test game: the departure judgement may fire)", TestMercenaryJoinTerm),
@@ -26128,6 +26129,59 @@ namespace CalradiaRemembers.Diagnostics
          finally
          {
             CrPrompt.Unregister(variable);
+         }
+
+         return t.Line();
+      }
+
+      private static string TestTransientKeptThroughSave(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("transient_kept_through_save");
+
+         Travel.TransientPartyRegistry registry = Travel.TransientPartyRegistry.Instance;
+         MobileParty main = MobileParty.MainParty;
+         if (t.Abort(registry == null || main == null, "TransientPartyRegistry not active, or no player party")) return t.Line();
+
+         const string role = "selftest.kept";
+         TaleWorlds.Library.Vec2 at = main.GetPosition2D;
+         MobileParty band = Travel.TravelingParty.Spawn(at, null, new TextObject("[SELFTEST] band in an encounter"), 5f, Hero.MainHero.Culture, true, 2);
+         if (t.Abort(band == null, "could not spawn the throwaway party")) return t.Line();
+
+         var restores = new List<MobileParty>();
+         try
+         {
+            registry.Track(band, role, "realm", null, pos =>
+            {
+               MobileParty again = Travel.TravelingParty.Spawn(pos, null, new TextObject("[SELFTEST] restored"), 5f, Hero.MainHero.Culture, true, 2);
+               if (again != null) restores.Add(again);
+
+               return again;
+            });
+
+            byte[] written = registry.DebugSaveCycle(p => ReferenceEquals(p, band));
+            // THE REPORT: the band the player met must still be the one they fight, and the one their save holds.
+            t.Expect("theBandInUseStaysOnTheMap", band.IsActive, true);
+            t.Expect("stillTrackedAsItself", ReferenceEquals(registry.WithTag(role, "realm"), band), true);
+            t.Expect("neverReplacedByARestore", restores.Count, 0);
+            t.Expect("itsEntryIsWrittenWithTheSave", written is {Length: > 0}, true);
+
+            registry.DebugLoadCycle(written, p => ReferenceEquals(p, band));
+            // STAKE: after a load the hunters' capture is still read as the hunters' (the bounty is collected), and the
+            // band does not vanish in the middle of the fight.
+            t.Expect("afterALoadItIsTrackedAgainUnderItsRoleAndTag", ReferenceEquals(registry.WithTag(role, "realm"), band), true);
+            t.Expect("andWaitsWhileInUse", band.IsActive && registry.DebugWaitsToRetire(band), true);
+
+            registry.DebugRetire(_ => false);
+            // STAKE: a party kept by a save must not stay on the map for good, steered by no one.
+            t.Expect("onceFreeItLeaves", band.IsActive, false);
+            t.Expect("andIsForgotten", registry.WithTag(role, "realm") == null, true);
+         }
+         finally
+         {
+            registry.ReleaseRole(role);
+            if (band.IsActive) Travel.TravelingParty.Destroy(band);
+            foreach (MobileParty p in restores)
+               if (p.IsActive) Travel.TravelingParty.Destroy(p);
          }
 
          return t.Line();
