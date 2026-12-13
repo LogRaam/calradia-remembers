@@ -83,6 +83,12 @@ namespace CalradiaRemembers.Tests.Maps
       public void GIVEN_the_source_as_it_stands_WHEN_the_prompt_pipelines_are_regenerated_THEN_they_match_the_committed_map()
          => ApprovedMap.Verify(PromptPipelinesMap.Path, Generated(PromptPipelinesMap.Generate));
 
+      // Thoragoros1 (Nexus, 10/12/2026) and Gabriel (12/12/2026): a rule added to the turn where a character answers a
+      // witness moved no golden prompt, because none rendered that turn. Every headed rule of the prompts and its goldens.
+      [Test]
+      public void GIVEN_the_source_as_it_stands_WHEN_the_prompt_rules_are_regenerated_THEN_they_match_the_committed_map()
+         => ApprovedMap.Verify(PromptRulesMap.Path, Generated(PromptRulesMap.Generate));
+
       [Test]
       public void GIVEN_the_source_as_it_stands_WHEN_the_verbs_are_regenerated_THEN_they_match_the_committed_map()
          => ApprovedMap.Verify(VerbsMap.Path, Generated(VerbsMap.Generate));

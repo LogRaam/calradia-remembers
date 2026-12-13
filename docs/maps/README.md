@@ -30,6 +30,7 @@ project internals.
 | [`settings.md`](settings.md) | Who obeys this MCM switch? Every setting with every member that reads it, rules and glue alike, then the settings read in ONE place (a broad promise kept by one road) and those read by no road of play. Read it before adding a road that does what a setting governs, and when a player says "I turned it off and it still happens": the road doing it is the one missing from the list. engine-facts.md cannot show this: it sees only the values that reach a pure rule. |
 | [`event-listeners.md`](event-listeners.md) | What does the mod hear from the engine, and which of an event's reasons does each listener name? |
 | [`prompt-sections.md`](prompt-sections.md) | In what order is the prompt written, what is cached, what is per-turn, what does Compact drop? |
+| [`prompt-rules.md`](prompt-rules.md) | Is there already a rule like this in a prompt, where, which report put it there, and which golden prompt renders it (or none, so its wording can change with no diff)? |
 | [`prompt-pipelines.md`](prompt-pipelines.md) | Where is the model called (letters, envoys, the council, summaries, strategic reports), what writes each prompt, and which editable `ModuleData` file reaches which? Shipped to players as `Docs/PROMPT_PIPELINES.md`. |
 | [`verbs.md`](verbs.md) | Is this action declared everywhere it has to be? |
 | [`gates.md`](gates.md) | What OPENS this verb, what the bridge DEMANDS of it, and which other verbs can change the answer between the two? The pairing lens: a teaching gate is resolved when the context is built, a bridge guard runs when the action is dispatched, and the turn's other actions run in between. |
@@ -66,7 +67,7 @@ the player report it answers.
 They are not all the same kind of test, and treating them as one kind is how this stops working.
 
 **Informing.** `inventory`, `dependencies`, the two rules files, `constants`, `event-listeners`, `prompt-sections`,
-`prompt-pipelines`, `verbs`, `gates`, `shared-state`, `glue-decisions`. These fail, you regenerate, you read the diff, you commit. Whatever the code now says
+`prompt-pipelines`, `prompt-rules`, `verbs`, `gates`, `shared-state`, `glue-decisions`. These fail, you regenerate, you read the diff, you commit. Whatever the code now says
 becomes the new truth. Their whole value is the two seconds of attention the diff buys, and that value decays: the
 real risk here is not a wrong map, it is a reflex. Regenerate-and-commit becomes muscle memory within weeks, and then
 these are green paperwork.
@@ -75,7 +76,8 @@ these are green paperwork.
 [`RatchetTests`](../../CalradiaRemembers.Tests/Maps/RatchetTests.cs) (cycles, mutual pairs, regard thresholds, bare
 `IsAlive`, coin and goods moves, relation touches and, since 14/11/2026, the glue's decisions against a bare number and
 the swap risk: public members of `Logic` taking three same-typed parameters in a row, the suite's copy of
-`Tools/Find-SwapRisk.ps1`). These do NOT accept what the code now says.
+`Tools/Find-SwapRisk.ps1`; since 12/12/2026, the rules of the character's prompt that no golden prompt renders, read
+off `prompt-rules.md`). These do NOT accept what the code now says.
 Regenerating does not make them green; only changing the code, or writing down on purpose why the rule no longer
 holds, does.
 

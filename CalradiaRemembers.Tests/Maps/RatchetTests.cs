@@ -11,6 +11,7 @@
 //
 //   - the set of namespaces caught in a dependency cycle may not GROW;
 //   - the count of regard thresholds written as a bare number may only go DOWN.
+//   - (12/12/2026) the count of the character prompt's rules that no golden prompt renders may only go DOWN.
 //
 // Both are baselines of a mess being worked off, not standards being met. Each is what the code measured on the day
 // the ratchet was fitted, and the only edit either is allowed is a smaller one, with the commit saying what was
@@ -493,6 +494,37 @@ namespace CalradiaRemembers.Tests.Maps
 
          if (stacked.Count < StackedDocSummariesOn12December)
             Assert.Warn($"{StackedDocSummariesOn12December - stacked.Count} slid doc comment(s) put back since the baseline: lower it to {stacked.Count}.");
+      }
+
+      /// <summary>
+      ///   Rules of the character's prompt (PromptBuilder) that no golden prompt renders, counted per section and heading, on
+      ///   12/12/2026: 102. Thoragoros1 (Nexus, 10/12/2026): the own-stake rule written into the turn where a character answers
+      ///   a witness moved no golden, because no configuration rendered that turn; the two goldens added that day
+      ///   (witness_exchange_full, witness_exchange_last_lean) are already counted. A new rule in a branch no golden reaches
+      ///   changes what the model reads with no diff to read. docs/maps/prompt-rules.md lists them.
+      /// </summary>
+      private const int CharacterPromptRulesInNoGoldenOn12December = 102;
+
+      // A PROMPT RULE NO GOLDEN RENDERS: its wording can change, or vanish, and no test of the text moves.
+      [Test]
+      public void GIVEN_the_character_prompt_WHEN_each_headed_rule_is_looked_for_in_the_goldens_THEN_no_more_are_missing_than_before()
+      {
+         if (!SourceTree.IsReachable) Assert.Ignore($"Cannot see {SourceTree.MissingAnchor}; run `dotnet test`.");
+         IReadOnlyDictionary<string, string> goldens = PromptRulesMap.Goldens();
+         if (goldens.Count == 0) Assert.Ignore($"No golden prompts under {PromptRulesMap.GoldenFolder} in the SDK.");
+
+         List<string> missing = PromptRulesMap.RulesOf(SourceTree.Production, goldens)
+                                              .Where(r => r.InTheCharacterPrompt && r.Goldens.Count == 0)
+                                              .Select(r => $"{r.Method}: {r.Heading}")
+                                              .ToList();
+
+         missing.Count.Should().BeLessThanOrEqualTo(CharacterPromptRulesInNoGoldenOn12December,
+            $"a rule of the character's prompt is rendered by no golden ({missing.Count} against a baseline of "
+          + $"{CharacterPromptRulesInNoGoldenOn12December}): add a configuration to NpcMemoryServiceTests/GoldenPromptTests.cs that "
+          + "reaches its branch, regenerate the goldens with CR_UPDATE_GOLDEN_PROMPTS=1 and read them. Every one: " + string.Join("; ", missing));
+
+         if (missing.Count < CharacterPromptRulesInNoGoldenOn12December)
+            Assert.Warn($"{CharacterPromptRulesInNoGoldenOn12December - missing.Count} rule(s) newly rendered by a golden since the baseline: lower it to {missing.Count}.");
       }
 
       /// <summary>Every member whose leading doc comments hold more than one top-level summary, as "file: Type.Member", sorted.</summary>
