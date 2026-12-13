@@ -693,10 +693,6 @@ namespace CalradiaRemembers.Quests
       }
 
       /// <summary>
-      ///   A declare_war deed completes only when the PLAYER's own faction is the aggressor against the
-      ///   demanded faction (WarDeclared fires with faction1 = declarer). Being attacked never counts.
-      /// </summary>
-      /// <summary>
       ///   The SDK's one regard-change notice (subscribed once, at module load): an earn_regard task whose target
       ///   has just reached the goal is done. (No self-test guard: cr.test all's contract is a reload afterwards, and
       ///   asking Diagnostics from here would tie Quests into it, which the dependency map flagged.)
@@ -768,6 +764,10 @@ namespace CalradiaRemembers.Quests
          });
       }
 
+      /// <summary>
+      ///   A declare_war deed completes only when the PLAYER's own faction is the aggressor against the
+      ///   demanded faction (WarDeclared fires with faction1 = declarer). Being attacked never counts.
+      /// </summary>
       private void OnWarDeclared(IFaction faction1, IFaction faction2, DeclareWarAction.DeclareWarDetail detail)
       {
          // Raised from inside DeclareWarAction, a kingdom vote's outcome among them (CarolusIV 20/10/2026): a fault here

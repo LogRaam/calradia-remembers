@@ -91,16 +91,6 @@ namespace CalradiaRemembers.Foundation
       /// </summary>
       internal static bool AnyChannelEnabled => FileLoggingEnabled || ScreenLoggingEnabled;
 
-      /// <summary>
-      ///   A compatibility notice that is ALWAYS recorded, even when the MCM logging switch is off (its
-      ///   default on Nexus). Use ONLY for the "the installed game build does not expose an API this mod
-      ///   calls" case: without an always-on trace the mod could quietly degrade after a TaleWorlds change
-      ///   and no one would know. It states the FACT only (which method the build does not support) and
-      ///   never guesses whether the game or the mod is the one out of date, since it cannot know: an
-      ///   OLDER game predates the API, a NEWER game may have changed it. Deduplicated per distinct
-      ///   message per session so a per-conversation fault cannot spam the log or the screen. Writes to
-      ///   the log file (like the session header) and shows one in-game message so it cannot pass unnoticed.
-      /// </summary>
       /// <summary>The log file's full path (the player report reads this session from it).</summary>
       internal static string FilePath => LogPath;
 
@@ -114,6 +104,16 @@ namespace CalradiaRemembers.Foundation
          WriteToFile(report ?? "");
       }
 
+      /// <summary>
+      ///   A compatibility notice that is ALWAYS recorded, even when the MCM logging switch is off (its
+      ///   default on Nexus). Use ONLY for the "the installed game build does not expose an API this mod
+      ///   calls" case: without an always-on trace the mod could quietly degrade after a TaleWorlds change
+      ///   and no one would know. It states the FACT only (which method the build does not support) and
+      ///   never guesses whether the game or the mod is the one out of date, since it cannot know: an
+      ///   OLDER game predates the API, a NEWER game may have changed it. Deduplicated per distinct
+      ///   message per session so a per-conversation fault cannot spam the log or the screen. Writes to
+      ///   the log file (like the session header) and shows one in-game message so it cannot pass unnoticed.
+      /// </summary>
       internal static void Compat(string message)
       {
          lock (SeenCompat)

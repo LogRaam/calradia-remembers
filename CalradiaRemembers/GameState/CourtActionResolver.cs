@@ -1210,7 +1210,6 @@ namespace CalradiaRemembers.GameState
          return total;
       }
 
-      /// <summary>True when the captor party/settlement holding this prisoner belongs to the given clan.</summary>
       /// <summary>
       ///   Every hero captive this NPC's clan holds that an EXCHANGE may put on the table: lords and companions,
       ///   INCLUDING the player's own people. Unlike <see cref="HeldPrisonersOf" />, which keeps the player's household
@@ -1245,6 +1244,7 @@ namespace CalradiaRemembers.GameState
             h.Name != null && h.Name.ToString().IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0);
       }
 
+      /// <summary>True when the captor party/settlement holding this prisoner belongs to the given clan.</summary>
       private static bool IsHeldByClan(Hero prisoner, Clan clan)
       {
          PartyBase captor = prisoner.PartyBelongedToAsPrisoner;

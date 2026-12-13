@@ -72,7 +72,6 @@ namespace CalradiaRemembers.Logic
       /// </summary>
       public const int StartingRelationBonus = 20;
 
-      /// <summary>The blocking reason, or <see cref="NotableRecruitmentBlock.None" /> when the notable can be recruited.</summary>
       /// <summary>
       ///   What is known about a notable the player would bring into their clan, read off the campaign by the
       ///   caller. Named rather than positional (2026-09-10): four booleans in a row around a regard, where

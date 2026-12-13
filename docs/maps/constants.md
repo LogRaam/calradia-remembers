@@ -146,7 +146,7 @@ to share a word; sometimes it is one concept that should have one home. Either w
 
 | Constant | Value | What it is |
 |---|---|---|
-| `MinEscortTroops` | 20 | A declined invitee sits out. |
+| `MinEscortTroops` | 20 | The escort a traveller needs so bandits will not dare waylay them (Gabriel 2026-07-25). |
 
 ### AssemblyMenuBehavior
 
@@ -288,7 +288,7 @@ to share a word; sometimes it is one concept that should have one home. Either w
 | `KillRollLandedSeconds` | 1.8f | How long the landed number and its verdict stay before the overlay gives way to the scene. |
 | `MemoryPanelHalfWidth` | 268f | TUNE: the gap between the Memories panel and the picture, and the panel's half width (536 / 2). |
 | `MemoryPictureGap` | 24f | TUNE: the gap between the Memories panel and the picture, and the panel's half width (536 / 2). |
-| `WitnessMemoryEventCap` | 8 | Builds the witness list to inject into speaker's prompt: every other participant. |
+| `WitnessMemoryEventCap` | 8 | How many of a witness's own memory events to give the main speaker's turn: the compression-folded summary (kept) plus the most recent few, so a group scene voices each witness true to what THEY recall. |
 
 ### CompanionAudienceTopicBehavior
 
@@ -658,7 +658,7 @@ to share a word; sometimes it is one concept that should have one home. Either w
 
 | Constant | Value | What it is |
 |---|---|---|
-| `DistancePerTravelDay` | 20f | Delivery delay in days, based on travel distance between the NPC and the player. |
+| `DistancePerTravelDay` | 20f | Map distance a courier covers in one day — the single distance-to-days conversion (Tuning). |
 
 ### LetterTriggerEvaluator
 
@@ -2087,7 +2087,7 @@ to share a word; sometimes it is one concept that should have one home. Either w
 |---|---|---|
 | `DirectFamilyGrudgeMagnitude` | 35 | Tuning: the grudge magnitude for each qualifying immediate-family member (father, mother, siblings, children) of the repudiated spouse. |
 | `FriendGrudgeMagnitude` | 30 | Tuning: the grudge magnitude for each of the repudiated spouse's three best (living) friends. |
-| `LowRegardThreshold` | VanillaRelation.EnemyTier | Tuning: at/below this prior regard for the player, the repudiated spouse already disliked them, so the grudge is nursed HARDER (a modest magnitude bump; actual rigidity is still computed downstream by GrudgePolicy.Rigidi... |
+| `LowRegardThreshold` | VanillaRelation.EnemyTier | At or below this the wronged party ALREADY counted the player an enemy, and the wound is nursed harder. |
 | `SpouseGrudgeBaseMagnitude` | 55 | Tuning: the repudiated spouse's grudge magnitude before the low-regard bonus. |
 | `SpouseGrudgeLowRegardBonus` | 15 | Tuning: the magnitude bump applied when DivorceFacts.SpouseRegardForPlayer is at/below LowRegardThreshold. |
 | `SpouseMutualReliefRelationNudge` | 5 | Tuning: the small relief nudge for a spouse who acquiesced to the divorce (mutual consent softens even the one party closest to it — they wanted this too). |
@@ -2119,7 +2119,7 @@ to share a word; sometimes it is one concept that should have one home. Either w
 | `MaxCumulativeDelayDays` | 15 | Tuning: the cumulative cap on days added by resistance, so a process cannot stall forever. |
 | `MaxDelayChancePercent` | 45 | Tuning: the hard ceiling on the daily delay chance. |
 | `MiseryNeedingNoBond` | -50 | Tuning: at/below this marital misery, no bond with the player is needed at all — a hero this wretched seizes the door once someone opens it, whoever they are. |
-| `MutualConsentMinRegard` | 0 | A divorce is by MUTUAL consent when the spouse never RESISTED the estrangement (no delay days accumulated): their acquiescence is the one honest signal we have, since engine relations are SYMMETRIC per pair (both sides s... |
+| `MutualConsentMinRegard` | 0 | Regard at or above which a non-resisting spouse is read as genuinely acquiescing rather than merely not having rolled a resistance delay (romance audit minor: ~21% of hateful spouses falsely "consented"). |
 | `MutualExSpouseNpcRelationHit` | -10 | Tuning: the softened hits when the divorce was by MUTUAL consent (the spouse was unhappy too): relief, not repudiation, a mild sting toward the NPC, near-neutral toward the player. |
 | `MutualExSpousePlayerRelationHit` | -5 | Tuning: mutual-consent hit toward the player (they merely midwifed what both wanted). |
 | `NordicScandalMultiplier` | 0.5f | Tuning: the severity multiplier for Nordic/Sturgian-like cultures, which treat dissolution more freely. |
@@ -3597,7 +3597,7 @@ to share a word; sometimes it is one concept that should have one home. Either w
 | `CaptiveFloor` | -100 | Deepest a negative may go when the NPC is the player's captive (cruelty). |
 | `ConversationalFloor` | -15 | Deepest a single negative may go in ordinary conversation. |
 | `CooldownHours` | 8.0 | Minimum in-game hours between two routine positive gains at the default (Normal) warmth. |
-| `DefaultDecayDays` | 7.0 | Resolves the LLM's proposed delta into the delta the game will actually apply. |
+| `DefaultDecayDays` | 7.0 | Default per-tier decay period (in-game DAYS) for the progressive-regard model; the MCM setting overrides it. |
 | `DefaultPositiveCap` | 1 | Cap for a routine "the NPC warms to you" gain. |
 | `IntimacyCap` | 3 | Cap for a self-evident significant moment (intimacy). |
 | `IntimacyCooldownHours` | 24.0 | The intimacy bonus's OWN cooldown (regard audit C1). |
@@ -4547,8 +4547,8 @@ to share a word; sometimes it is one concept that should have one home. Either w
 
 | Constant | Value | What it is |
 |---|---|---|
-| `MaxInjectedPlayerLetters` | 3 | Injects unread player letters into the NPC's prompt. |
-| `MaxNarrativeStyleChars` | 1500 | Renders the player's chosen NARRATIVE STYLE (EncounterContext.NarrativeStyle): the house voice, loaded by the host from an editable style file and rendered verbatim so a player or modder can rewrite it without touching c... |
+| `MaxInjectedPlayerLetters` | 3 | Most recent unread player letters to inject; older ones are dropped so the prompt cannot grow unbounded. |
+| `MaxNarrativeStyleChars` | 1500 | Hard ceiling on the injected style text. |
 
 ### RealmNewsPack
 

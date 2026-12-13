@@ -2654,13 +2654,13 @@ namespace CalradiaRemembers.Quests
       /// <summary>Self-test seam: the conversation with this hero ended, through the real handling.</summary>
       internal void DebugConversationEnded(Hero hero) => OnConversationEnded(new CrConversationLog(hero?.StringId, null, (int) CampaignTime.Now.ToDays, new List<CrTranscriptLine>(), null));
 
-      /// <summary>Self-test seam: forgets which pictures of this tale's pools were shown, so a test leaves no trace.</summary>
       /// <summary>Self-test seam: forgets every ending this tale reached, with every giver.</summary>
       internal void DebugForgetHistory(string questId)
       {
          foreach (string key in _history.Keys.Where(k => k.StartsWith(questId + "|", StringComparison.Ordinal)).ToList()) _history.Remove(key);
       }
 
+      /// <summary>Self-test seam: forgets which pictures of this tale's pools were shown, so a test leaves no trace.</summary>
       internal void DebugForgetPools(string questId)
       {
          foreach (string key in _poolShown.Keys.Where(k => k.StartsWith(questId + "/", StringComparison.Ordinal)).ToList()) _poolShown.Remove(key);

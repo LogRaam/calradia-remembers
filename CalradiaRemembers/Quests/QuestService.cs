@@ -376,13 +376,6 @@ namespace CalradiaRemembers.Quests
       }
 
       /// <summary>
-      ///   Nemesis pillar increment 3 (bounty missions): true when SOME giver, anywhere, already holds an
-      ///   active (outstanding or awaiting-reward) bounty quest on the nemesis embodied by
-      ///   <paramref name="nemesisHeroId" />. A living nemesis may only ever have one bounty on his head at
-      ///   a time, checked store-wide (mirrors <see cref="FindOutstandingLetterFor" />'s scan shape) so a
-      ///   second lord cannot stack a duplicate bounty on the same foe.
-      /// </summary>
-      /// <summary>
       ///   Nemesis pillar (audit M2, 2026-07-24): closes every OUTSTANDING bounty on a nemesis who is now dead
       ///   by a hand that was not the player's, or turned, so a bounty the player can no longer complete never
       ///   lingers forever and blocks that lord's one-task slot. Deliberately touches only OUTSTANDING quests:
@@ -424,6 +417,13 @@ namespace CalradiaRemembers.Quests
          return cancelled;
       }
 
+      /// <summary>
+      ///   Nemesis pillar increment 3 (bounty missions): true when SOME giver, anywhere, already holds an
+      ///   active (outstanding or awaiting-reward) bounty quest on the nemesis embodied by
+      ///   <paramref name="nemesisHeroId" />. A living nemesis may only ever have one bounty on his head at
+      ///   a time, checked store-wide (mirrors <see cref="FindOutstandingLetterFor" />'s scan shape) so a
+      ///   second lord cannot stack a duplicate bounty on the same foe.
+      /// </summary>
       public static bool HasActiveBountyFor(string nemesisHeroId, BannerlordNpcMemoryStore store)
       {
          if (string.IsNullOrEmpty(nemesisHeroId) || store == null) return false;

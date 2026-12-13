@@ -251,17 +251,6 @@ namespace CalradiaRemembers.Companions
       private static int _ticksWaited;
       private static ReturnMove _lastLoggedMove = ReturnMove.Idle;
 
-      /// <summary>
-      ///   Nothing came of the briefing, so end the meeting it was nested inside.
-      ///   <para>
-      ///     THE DEBT THE HOLD TOKEN TOOK ON. While the dialogue line exited on close_window, every way of
-      ///     abandoning a briefing was already handled: the conversation was over before the picker even
-      ///     appeared. Leaving it IDLING is what makes the way back possible without building a scene - and it
-      ///     means an abandoned briefing now leaves a live conversation with no reply and no chat over it,
-      ///     which is a player stuck in a window. One exit, called from every abandonment, so a new one cannot
-      ///     be added without meeting this.
-      ///   </para>
-      /// </summary>
       /// <summary>The same exit, for the one abandonment that happens outside this class (the window failing to open).</summary>
       public static void AbandonBriefingFromHost() => AbandonBriefing("the briefing window did not open");
 
@@ -296,6 +285,17 @@ namespace CalradiaRemembers.Companions
          DeferToNextFrame(() => open(target));
       }
 
+      /// <summary>
+      ///   Nothing came of the briefing, so end the meeting it was nested inside.
+      ///   <para>
+      ///     THE DEBT THE HOLD TOKEN TOOK ON. While the dialogue line exited on close_window, every way of
+      ///     abandoning a briefing was already handled: the conversation was over before the picker even
+      ///     appeared. Leaving it IDLING is what makes the way back possible without building a scene - and it
+      ///     means an abandoned briefing now leaves a live conversation with no reply and no chat over it,
+      ///     which is a player stuck in a window. One exit, called from every abandonment, so a new one cannot
+      ///     be added without meeting this.
+      ///   </para>
+      /// </summary>
       private static void AbandonBriefing(string why)
       {
          Forget();

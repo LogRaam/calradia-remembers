@@ -46,14 +46,14 @@ namespace CalradiaRemembers.Assemblies
             AssemblyBehavior.Instance.KickTravel();
         }
 
+        /// <summary>The escort a traveller needs so bandits will not dare waylay them (Gabriel 2026-07-25). TUNE.</summary>
+        public const int MinEscortTroops = 20;
+
         /// <summary>
         ///   A declined invitee sits out. A companion is already at your side, so Present at once. A member of
         ///   your own clan (family, or a clan lord with a party) travels in person, so EnRoute. Every other
         ///   accepted invitee, an ally or an enemy at parley, sends an Ambassador rather than crossing the map.
         /// </summary>
-        /// <summary>The escort a traveller needs so bandits will not dare waylay them (Gabriel 2026-07-25). TUNE.</summary>
-        public const int MinEscortTroops = 20;
-
         public static AssemblyInviteeStatus InitialStatus(Hero invitee, Hero initiator, AssemblyInvitationFacts facts, RsvpOutcome rsvp)
         {
             if (rsvp.Decision == RsvpDecision.Decline) return AssemblyInviteeStatus.Declined;

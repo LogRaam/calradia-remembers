@@ -169,7 +169,6 @@ namespace CalradiaRemembers.Missions
 
       // ── Console test path ─────────────────────────────────────────────────
 
-      /// <summary>Force-completes the first active errand NOW (gather + reunite + report), skipping travel.</summary>
       /// <summary>How many errands are under way (cr.test all, which resolves the first).</summary>
       internal int DebugActiveCount => _active.Count;
 
@@ -179,6 +178,7 @@ namespace CalradiaRemembers.Missions
          if (_active.Count > 0) _active[0].Quality = quality;
       }
 
+      /// <summary>Force-completes the first active errand NOW (gather + reunite + report), skipping travel.</summary>
       public string ForceResolveFirst()
       {
          CompanionMission m = _active.FirstOrDefault();

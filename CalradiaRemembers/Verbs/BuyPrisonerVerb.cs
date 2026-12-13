@@ -315,7 +315,6 @@ namespace CalradiaRemembers.Verbs
 
         // ── Shared with the teaching: the player's hero captives, and the game's own valuation ──
 
-        /// <summary>Hero captives riding in the player's party (the sellable pool).</summary>
         /// <summary>
         ///   Every alive hero captive the player currently holds: those travelling in the main party AND those
         ///   left behind bars in a settlement the player's clan owns (a town or castle dungeon). Player report: a
@@ -406,10 +405,10 @@ namespace CalradiaRemembers.Verbs
         internal static string EchoRefusal(Hero counterpart, Hero captive)
             => $"(You and {counterpart.Name} have just settled {captive.Name}; that bargain is done, and nothing changes hands again.)";
 
-        /// <summary>Tolerant name match among the player's held hero captives.</summary>
         /// <summary>Whether the player themselves holds the captive this name points at; the mirror redirect in SellPrisonerVerb asks this.</summary>
         internal static bool PlayerHoldsCaptiveNamed(string name) => ResolvePlayerHeldPrisonerByName(name) != null;
 
+        /// <summary>Tolerant name match among the player's held hero captives.</summary>
         internal static Hero ResolvePlayerHeldPrisonerByName(string name)
         {
             if (string.IsNullOrWhiteSpace(name)) return null;

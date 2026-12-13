@@ -1526,12 +1526,6 @@ namespace CalradiaRemembers.Chat
       }
 
       /// <summary>
-      ///   Opens a companion AUDIENCE — a normal conversation the companion themselves requested from a map popup
-      ///   ("Let us speak of it"): a grievance, or a war-weary bid to retire. The companion speaks FIRST, voicing
-      ///   why they came; full memory and actions like any conversation. For a retirement the player can grant
-      ///   their leave (the companion emits the <c>retire</c> action, executed at close) or persuade them to stay.
-      /// </summary>
-      /// <summary>
       ///   Opens a COUNCIL over an already-seated roster: the player leads and every turn from here on fires
       ///   ONE group-scene call through the council's own pipeline (see <see cref="ExecuteSendCouncilMessage" />
       ///   / <see cref="RunCouncilTurnAsync" />): the LLM describes the scene and every seated member speaks a
@@ -1645,6 +1639,12 @@ namespace CalradiaRemembers.Chat
          _ = RunCouncilTurnAsync(opener, placeholder, isOpener: true);
       }
 
+      /// <summary>
+      ///   Opens a companion AUDIENCE, a normal conversation the companion themselves requested from a map popup
+      ///   ("Let us speak of it"): a grievance, or a war-weary bid to retire. The companion speaks FIRST, voicing
+      ///   why they came; full memory and actions like any conversation. For a retirement the player can grant
+      ///   their leave (the companion emits the <c>retire</c> action, executed at close) or persuade them to stay.
+      /// </summary>
       public void ActivateCompanionAudience(NpcProfile profile, CompanionAudienceReason reason, bool landed, string topicDetail = null)
       {
          _mode = ChatMode.Conversation;
@@ -1975,7 +1975,6 @@ namespace CalradiaRemembers.Chat
       private static string InterceptionDetailSuffix(string detail)
          => string.IsNullOrWhiteSpace(detail) ? "" : $": {detail}";
 
-      /// <summary>Adds a single witness to the session. Used by the console command for testing.</summary>
       /// <summary>
       ///   Clears every witness from the open conversation, as an accepted private audience does (cr.private, the
       ///   console fallback Lufaine asked for on 30/09/2026). Returns how many left.
@@ -1991,6 +1990,7 @@ namespace CalradiaRemembers.Chat
          return count;
       }
 
+      /// <summary>Adds a single witness to the session. Used by the console command for testing.</summary>
       public void AddWitness(WitnessEntry entry)
       {
          // Never list the same witness twice: a companion who is already present (an auto-resolved witness, or
@@ -2166,10 +2166,6 @@ namespace CalradiaRemembers.Chat
       }
 
       /// <summary>
-      ///   Adds a system notification line to the chat (relation change, gold
-      ///   transfer). Color-coded by whether the outcome favors the player.
-      /// </summary>
-      /// <summary>
       ///   A neutral out-of-character notice, for a state change the player must SEE rather than infer.
       ///   Distinct from <see cref="AppendSystemMessage" />, whose green/red both carry a verdict: a
       ///   cordial parting is neither a gain nor a loss, and red would read as a rebuff.
@@ -2188,6 +2184,10 @@ namespace CalradiaRemembers.Chat
          }
       }
 
+      /// <summary>
+      ///   Adds a system notification line to the chat (relation change, gold
+      ///   transfer). Color-coded by whether the outcome favors the player.
+      /// </summary>
       public void AppendSystemMessage(string text, bool isPositive)
       {
          if (string.IsNullOrWhiteSpace(text)) return;
@@ -2457,6 +2457,13 @@ namespace CalradiaRemembers.Chat
          IsComposeOpen = true;
       }
 
+      /// <summary>
+      ///   Opens the in-game encyclopedia on the conversation partner's page, over the chat, so a player can
+      ///   place who they are speaking of (and browse on from there) without the chat's modal focus locking
+      ///   the rest of the interface away (a player-requested need). The chat stays open behind it and
+      ///   <see cref="ChatManager.SuspendForExternalScreen" /> hands focus to the encyclopedia, reclaiming it
+      ///   automatically once the player closes it.
+      /// </summary>
       public void ExecuteOpenEncyclopedia()
       {
          try
@@ -2475,13 +2482,6 @@ namespace CalradiaRemembers.Chat
          }
       }
 
-      /// <summary>
-      ///   Opens the in-game encyclopedia on the conversation partner's page, over the chat, so a player can
-      ///   place who they are speaking of (and browse on from there) without the chat's modal focus locking
-      ///   the rest of the interface away (a player-requested need). The chat stays open behind it and
-      ///   <see cref="ChatManager.SuspendForExternalScreen" /> hands focus to the encyclopedia, reclaiming it
-      ///   automatically once the player closes it.
-      /// </summary>
       /// <summary>
       ///   The "Options" button: opens the vanilla escape/options menu over the chat, the same call ESC makes
       ///   on the map (see <see cref="GameMenuOpener" />). The focus arbiter yields the chat to it and reclaims
@@ -2690,14 +2690,14 @@ namespace CalradiaRemembers.Chat
             company);
       }
 
+      /// <summary>In a tale's scene, prisoners come only when the tale allows it; everywhere else they may.</summary>
+      private bool PrisonersMayBeInvited => _exploration == null || _exploration.PrisonersWelcome?.Invoke() == true;
+
       /// <summary>
       ///   The "Invite" button (Gabriel's design, 03/10/2026, after nerethi asked to invite someone into a
       ///   conversation): pick a companion, a lord riding with the player, or one of the player's prisoners, and
       ///   they join as witnesses. Never the person being spoken to, never someone already present.
       /// </summary>
-      /// <summary>In a tale's scene, prisoners come only when the tale allows it; everywhere else they may.</summary>
-      private bool PrisonersMayBeInvited => _exploration == null || _exploration.PrisonersWelcome?.Invoke() == true;
-
       public void ExecuteInvite()
       {
          if (!IsInviteVisible) return;
@@ -2811,7 +2811,6 @@ namespace CalradiaRemembers.Chat
        + "What you say has real weight: relations shift, coin changes hands, and promises can become quests. "
        + "The character remembers all of it next time you meet.");
 
-      /// <summary>Opens the "?" help popup that explains the chat window, so the buttons need no per-button tooltips.</summary>
       /// <summary>Whether the "report a problem" button shows (MCM, Diagnostics).</summary>
       [DataSourceProperty]
       public bool ShowReportButton => ModSettings.ShowReportButton;
@@ -2830,6 +2829,7 @@ namespace CalradiaRemembers.Chat
                     .Select(t => t.Contains('\n') ? t.Substring(0, t.IndexOf('\n')) + ": " + t.Substring(t.IndexOf('\n') + 1).Replace("\n", " ") : t)
                     .ToList();
 
+      /// <summary>Opens the "?" help popup that explains the chat window, so the buttons need no per-button tooltips.</summary>
       public void ExecuteShowHelp()
       {
          try
@@ -3258,16 +3258,6 @@ namespace CalradiaRemembers.Chat
       private bool? ResolveCaptorSceneAbuseVerdict() => null;
 
       /// <summary>
-      ///   Records a light "I was present" memory into each HERO witness's own profile when a group
-      ///   conversation closes, so a later one-to-one with them reflects the shared scene — the player
-      ///   reported companions not recognising they had taken part in a group conversation. Called once from
-      ///   <see cref="ChatManager.Close" />. Synthetic/bandit witnesses (no HeroStringId) and the main NPC are
-      ///   skipped (the latter is recorded by <see cref="FinalizeConversationMemory" />). First slice: only
-      ///   witnesses the player has already met (an existing profile) — a stranger witness is left for a later
-      ///   get-or-create pass. No-op outside plain Conversation mode or when the exchange had no substance
-      ///   (fewer than two completed player turns).
-      /// </summary>
-      /// <summary>
       ///   Executes a granted companion retirement at chat close — deferred from the in-chat <c>retire</c> action
       ///   so a hero is never removed mid-conversation. Idempotent; a no-op unless this audience was a retirement
       ///   the player granted. The landless companion leaves; the landed one steps back from the field.
@@ -3291,24 +3281,6 @@ namespace CalradiaRemembers.Chat
       //    when the NPC formally ended the conversation) ──────────────────────
 
       /// <summary>
-      ///   Ensures an ordinary conversation always leaves a recap memory, whether or
-      ///   not the LLM also emitted an [EVENT] block. Called once from
-      ///   <see cref="ChatManager.Close" />. Same two-stage pattern as
-      ///   <see cref="FinalizeCaptiveSceneMemory" />: a plain base event recorded
-      ///   synchronously, replaced by a richer first-person transcript summary when
-      ///   the async call succeeds. An [EVENT] captures one dramatic beat; this recap
-      ///   captures what was discussed, decided, or promised, and the two coexist, so
-      ///   this no longer skips when an [EVENT] fired that session (a stated plan the
-      ///   model did not flag as an [EVENT] was otherwise lost, a player-reported
-      ///   fault: NPCs forgot a same-day stated plan one conversation later). Still a
-      ///   no-op when the exchange had no substance (pure
-      ///   <see cref="ConversationMemoryRules" />: two completed player turns, or ONE
-      ///   turn whose text carried real substance, a player-reported fault: a
-      ///   single-exchange conversation left no memory), or the chat is not in plain
-      ///   Conversation mode (letters keep their own records; captive scenes have
-      ///   their own finalizer).
-      /// </summary>
-      /// <summary>
       ///   Compresses the main NPC's memory as the conversation closes, so their history stays compact and fresh
       ///   for their next chat AND for when they appear as a witness in a group scene, rather than waiting for the
       ///   once-a-day background pass to reach them (player report 2026-08-23: witnesses carrying stale, uncompressed
@@ -3327,6 +3299,24 @@ namespace CalradiaRemembers.Chat
          catch (Exception ex) { ModLog.Error($"CompressMemoryOnClose failed: {ex.GetType().Name}: {ex.Message}"); }
       }
 
+      /// <summary>
+      ///   Ensures an ordinary conversation always leaves a recap memory, whether or
+      ///   not the LLM also emitted an [EVENT] block. Called once from
+      ///   <see cref="ChatManager.Close" />. Same two-stage pattern as
+      ///   <see cref="FinalizeCaptiveSceneMemory" />: a plain base event recorded
+      ///   synchronously, replaced by a richer first-person transcript summary when
+      ///   the async call succeeds. An [EVENT] captures one dramatic beat; this recap
+      ///   captures what was discussed, decided, or promised, and the two coexist, so
+      ///   this no longer skips when an [EVENT] fired that session (a stated plan the
+      ///   model did not flag as an [EVENT] was otherwise lost, a player-reported
+      ///   fault: NPCs forgot a same-day stated plan one conversation later). Still a
+      ///   no-op when the exchange had no substance (pure
+      ///   <see cref="ConversationMemoryRules" />: two completed player turns, or ONE
+      ///   turn whose text carried real substance, a player-reported fault: a
+      ///   single-exchange conversation left no memory), or the chat is not in plain
+      ///   Conversation mode (letters keep their own records; captive scenes have
+      ///   their own finalizer).
+      /// </summary>
       public void FinalizeConversationMemory()
       {
          // An envoy audience has no hero of its own: its memory is the lord's, written by the deal or by this.
@@ -3539,6 +3529,16 @@ namespace CalradiaRemembers.Chat
          ArchiveRecord(Logic.StoryArchive.StoryArchiveKind.Notice, true, null, null, $"You take your leave of {_npcName}.");
       }
 
+      /// <summary>
+      ///   Records a light "I was present" memory into each HERO witness's own profile when a group
+      ///   conversation closes, so a later one-to-one with them reflects the shared scene, the player
+      ///   reported companions not recognising they had taken part in a group conversation. Called once from
+      ///   <see cref="ChatManager.Close" />. Synthetic/bandit witnesses (no HeroStringId) and the main NPC are
+      ///   skipped (the latter is recorded by <see cref="FinalizeConversationMemory" />). First slice: only
+      ///   witnesses the player has already met (an existing profile), a stranger witness is left for a later
+      ///   get-or-create pass. No-op outside plain Conversation mode or when the exchange had no substance
+      ///   (fewer than two completed player turns).
+      /// </summary>
       public void FinalizeWitnessMemories()
       {
          // Companion-briefing pillar: same leak guard as FinalizeConversationMemory above, for the OTHER
@@ -4151,20 +4151,6 @@ namespace CalradiaRemembers.Chat
       // ── Grudges pillar, Tier 2: CaptiveAbuse (the two live plant sites) ────
 
       /// <summary>
-      ///   Grudges pillar (Tier 2, CaptiveAbuse): the companion-victim revenge driver. Fires once per
-      ///   scene, only when this encounter targeted a held companion (<see cref="_captiveVictimName" />,
-      ///   set by <see cref="ActivateCaptiveEncounterMode" />). The victim's real Hero is resolved from
-      ///   the witness entry <see cref="ChatManager.OpenForCaptiveEncounter" /> adds for them
-      ///   (<see cref="WitnessEntry.IsCaptiveVictim" />, carrying their <see cref="WitnessEntry.HeroStringId" />)
-      ///   — the only place their Hero identity survives the scene, since the view model itself only
-      ///   threads their NAME through. <see cref="CaptiveAbuseFacts.PlayerWasThePerpetrator" /> mirrors
-      ///   <see cref="_captivePlayerCoerced" />: true only when the captor forced the PLAYER to act
-      ///   (<see cref="CompanionSceneKind.PlayerCoerced" />); otherwise the captor did it themselves, but
-      ///   the companion still nurses a grudge at the scene's severity for the player having let it
-      ///   happen unpunished. Called from <see cref="FinalizeCaptiveSceneMemory" /> — independent of that
-      ///   method's own captor-memory writes below it, so an ephemeral bandit captor never suppresses it.
-      /// </summary>
-      /// <summary>
       ///   Companion-victim captive scene (Phase 3): the full mechanical aftermath, once when the scene closes.
       ///   The tormented COMPANION (1) resents the PLAYER for coercing them or failing to protect them (the
       ///   existing CaptiveAbuse grudge), (2) has the bond with the player SCARRED by grief (a stance crater),
@@ -4378,12 +4364,6 @@ namespace CalradiaRemembers.Chat
       }
 
       /// <summary>
-      ///   Rebuilds the shared-memories list from the current NPC's persisted profile: a read-only mirror of
-      ///   cr.memory, oldest first, so the panel reads like a journal. Called each time the panel opens so it is
-      ///   always current. An NPC with no memory (or a heroless speaker with no persistent profile) shows a
-      ///   single gentle placeholder. Never throws; a reference panel must not risk the conversation.
-      /// </summary>
-      /// <summary>
       ///   How the Memories panel shows one memory: another mod's secret stays out of it unless the player asked to see them
       ///   (tashmetu, 20/10/2026). Internal for cr.test memory_panel_secrets.
       /// </summary>
@@ -4393,6 +4373,12 @@ namespace CalradiaRemembers.Chat
             IsPrivate = e.IsPrivate, FromAnotherMod = MemoryPanelPolicy.IsAnotherMod(e.SourceMod), ShowSecrets = ModSettings.ShowSecretMemories
          });
 
+      /// <summary>
+      ///   Rebuilds the shared-memories list from the current NPC's persisted profile: a read-only mirror of
+      ///   cr.memory, oldest first, so the panel reads like a journal. Called each time the panel opens so it is
+      ///   always current. An NPC with no memory (or a heroless speaker with no persistent profile) shows a
+      ///   single gentle placeholder. Never throws; a reference panel must not risk the conversation.
+      /// </summary>
       private void RefreshMemories()
       {
          try

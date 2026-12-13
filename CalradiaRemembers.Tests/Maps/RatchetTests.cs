@@ -469,8 +469,13 @@ namespace CalradiaRemembers.Tests.Maps
       ///   day); the first count found the chat help's summary on ShowReportButton and the focus arbiter's on HandleEscape.
       ///   A slid summary whose newcomer had no doc of its own leaves one summary and is not seen here: Tools/edit.py
       ///   refuses that insertion at the source.
+      ///   <para>
+      ///     145 on the first count; all of them put back the same day (each summary above its own member, the stale
+      ///     copies of a rewritten doc removed, the history a newer summary dropped kept as remarks). Zero since, so the
+      ///     ratchet is now a wall.
+      ///   </para>
       /// </summary>
-      private const int StackedDocSummariesOn12December = 145;
+      private const int StackedDocSummariesOn12December = 0;
 
       // A DOC COMMENT ON THE WRONG MEMBER is worse than none: the maps print it as what the member is for (the inventory,
       // the predicate index), and a reader trusts it. Each one put back lowers the baseline.

@@ -423,10 +423,6 @@ namespace CalradiaRemembers.Letters
          catch { return profile; }
       }
 
-      /// <summary>
-      ///   Delivery delay in days, based on travel distance between the NPC and the
-      ///   player. Minimum 1 day, maximum 12 days.
-      /// </summary>
       /// <summary>Map distance a courier covers in one day — the single distance-to-days conversion (Tuning).</summary>
       private const float DistancePerTravelDay = 20f;
 
@@ -459,6 +455,10 @@ namespace CalradiaRemembers.Letters
          }
       }
 
+      /// <summary>
+      ///   Delivery delay in days, based on travel distance between the NPC and the
+      ///   player. Minimum 1 day, maximum 12 days.
+      /// </summary>
       internal static int ComputeDeliveryDays(Hero giver)
       {
          float days = TravelDaysTo(giver);
@@ -500,12 +500,6 @@ namespace CalradiaRemembers.Letters
       }
 
       /// <summary>
-      ///   The latest letters of this character's exchange with the player that they knew of on <paramref name="knownThroughDay" />,
-      ///   one line each, the letter being answered left out (LetterCorrespondencePolicy); null for none. Dutch [CHIM]
-      ///   (10/12/2026): letters came "mixed up", written from memories alone. Read on the game thread: it walks the profile's
-      ///   letter lists, which the game thread changes.
-      /// </summary>
-      /// <summary>
       ///   The player's letter.txt (their prompt profile) put under the instruction's heading, every rule of the letter after
       ///   it (Dutch [CHIM], 10/12/2026: "prompt control for letters in txt"). The one place every letter to or from the
       ///   player passes (an envelope, a reply decision, a reply, the diagnostic), read when the letter is written, never
@@ -513,6 +507,12 @@ namespace CalradiaRemembers.Letters
       /// </summary>
       internal static string WithLetterWishes(string message) => PlayerLetterWishes.Into(message, PromptProfileService.LetterWishes);
 
+      /// <summary>
+      ///   The latest letters of this character's exchange with the player that they knew of on <paramref name="knownThroughDay" />,
+      ///   one line each, the letter being answered left out (LetterCorrespondencePolicy); null for none. Dutch [CHIM]
+      ///   (10/12/2026): letters came "mixed up", written from memories alone. Read on the game thread: it walks the profile's
+      ///   letter lists, which the game thread changes.
+      /// </summary>
       internal static string CorrespondenceFor(NpcProfile profile, int knownThroughDay, string answering)
       {
          if (profile == null) return null;

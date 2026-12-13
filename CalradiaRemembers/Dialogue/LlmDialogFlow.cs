@@ -398,16 +398,6 @@ namespace CalradiaRemembers.Dialogue
       }
 
       /// <summary>
-      ///   Opens the ordinary CR conversation chat for <paramref name="hero" /> PROGRAMMATICALLY (no player menu
-      ///   click), so a forced meeting (a lord who rode out to intercept the player) cannot be dodged by backing
-      ///   out of the vanilla menu. Called from the staged-conversation opener while the map conversation with the
-      ///   lord is live, so <see cref="Hero.OneToOneConversationHero" /> is that lord, but also called directly
-      ///   for a fief audience (FiefAudienceBehavior), which has no vanilla conversation at all: <paramref name="hero" />
-      ///   is threaded through to <see cref="OnPlayerSelectedChat" /> explicitly rather than trusting the live
-      ///   <see cref="Hero.OneToOneConversationHero" />, which is null in that path. Picks a relation-appropriate
-      ///   greeting and drops any line the staging captured (there is no real vanilla exchange to carry over).
-      /// </summary>
-      /// <summary>
       ///   Reopens the meeting a companion briefing was for, with the briefed companions already seated as
       ///   FULL participants rather than onlookers.
       ///   <para>
@@ -551,6 +541,16 @@ namespace CalradiaRemembers.Dialogue
          }
       }
 
+      /// <summary>
+      ///   Opens the ordinary CR conversation chat for <paramref name="hero" /> PROGRAMMATICALLY (no player menu
+      ///   click), so a forced meeting (a lord who rode out to intercept the player) cannot be dodged by backing
+      ///   out of the vanilla menu. Called from the staged-conversation opener while the map conversation with the
+      ///   lord is live, so <see cref="Hero.OneToOneConversationHero" /> is that lord, but also called directly
+      ///   for a fief audience (FiefAudienceBehavior), which has no vanilla conversation at all: <paramref name="hero" />
+      ///   is threaded through to <see cref="OnPlayerSelectedChat" /> explicitly rather than trusting the live
+      ///   <see cref="Hero.OneToOneConversationHero" />, which is null in that path. Picks a relation-appropriate
+      ///   greeting and drops any line the staging captured (there is no real vanilla exchange to carry over).
+      /// </summary>
       public void OpenChatForInterceptingHero(Hero hero)
       {
          try
@@ -739,15 +739,6 @@ namespace CalradiaRemembers.Dialogue
          };
 
       /// <summary>
-      ///   Picks the greeting shown in the chat window (and recorded to the story log) for
-      ///   the given mood. The native dialogue overlay keeps its fixed line for the facial
-      ///   animation tag, but it sits hidden behind the chat overlay — so varying only this
-      ///   chat-window line removes the "always the same opener" repetition without an LLM
-      ///   call or touching the engine's synchronous greeting. The candidate set is the
-      ///   mood's base pool plus a few lines flavored by the NPC's dominant traits; one is
-      ///   chosen at random. Fully fail-soft: any error falls back to the fixed line.
-      /// </summary>
-      /// <summary>
       ///   The greetings <paramref name="hero" /> may open with in this mood: the relation pool and the trait lines,
       ///   less the lines that offer service when the speaker outranks the player (tashmetu, 16/10/2026).
       /// </summary>
@@ -773,6 +764,15 @@ namespace CalradiaRemembers.Dialogue
          return (lines, mayDefer);
       }
 
+      /// <summary>
+      ///   Picks the greeting shown in the chat window (and recorded to the story log) for
+      ///   the given mood. The native dialogue overlay keeps its fixed line for the facial
+      ///   animation tag, but it sits hidden behind the chat overlay, so varying only this
+      ///   chat-window line removes the "always the same opener" repetition without an LLM
+      ///   call or touching the engine's synchronous greeting. The candidate set is the
+      ///   mood's base pool plus a few lines flavored by the NPC's dominant traits; one is
+      ///   chosen at random. Fully fail-soft: any error falls back to the fixed line.
+      /// </summary>
       private string PickGreeting(GreetingMood mood)
       {
          try

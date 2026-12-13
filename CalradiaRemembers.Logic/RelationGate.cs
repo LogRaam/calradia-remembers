@@ -75,13 +75,6 @@ namespace CalradiaRemembers.Logic
         /// <summary>Deepest a negative may go when the NPC is the player's captive (cruelty).</summary>
         private const int CaptiveFloor = -100;
 
-        /// <summary>
-        ///   Resolves the LLM's proposed delta into the delta the game will actually
-        ///   apply. On a granted positive gain, stamps
-        ///   <see cref="NpcProfile.LastRelationGainHour"/> so the cooldown can be
-        ///   enforced on subsequent turns. Returns 0 when the change is fully gated out.
-        /// </summary>
-        /// <param name="proposal">The proposal and the facts it is weighed against; see <see cref="RegardProposal" />.</param>
         /// <summary>Default per-tier decay period (in-game DAYS) for the progressive-regard model; the MCM setting overrides it.</summary>
         public const double DefaultDecayDays = 7.0;
 
@@ -150,6 +143,13 @@ namespace CalradiaRemembers.Logic
             public int TakenThisConversation { get; set; }
         }
 
+        /// <summary>
+        ///   Resolves the LLM's proposed delta into the delta the game will actually
+        ///   apply. On a granted positive gain, stamps
+        ///   <see cref="NpcProfile.LastRelationGainHour"/> so the cooldown can be
+        ///   enforced on subsequent turns. Returns 0 when the change is fully gated out.
+        /// </summary>
+        /// <param name="proposal">The proposal and the facts it is weighed against; see <see cref="RegardProposal" />.</param>
         public static int Resolve(RegardProposal proposal)
         {
             if (proposal == null) return 0;

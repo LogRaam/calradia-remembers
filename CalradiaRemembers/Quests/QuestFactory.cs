@@ -338,7 +338,6 @@ namespace CalradiaRemembers.Quests
                    .Select(seat => seat.Place)
                    .Where(p => ReinforceGarrisonPolicy.MayAsk(GarrisonStrength.BandOf(p.Town.GarrisonParty.Party.NumberOfHealthyMembers, p.Town.GarrisonParty.Party.PartySizeLimit)));
 
-      /// <summary>The facts ScoutTownPolicy judges a town on.</summary>
       /// <summary>How a place stands for a scout_place task asked by <paramref name="giver" />.</summary>
       internal static ScoutPlaceFacts ScoutPlaceFactsOf(Settlement place, Hero giver) => new ScoutPlaceFacts {
          IsTownCastleOrVillage = place != null && (place.IsTown || place.IsCastle || place.IsVillage),
@@ -346,6 +345,7 @@ namespace CalradiaRemembers.Quests
          HeldByPlayersRealm = place?.MapFaction != null && place.MapFaction == Hero.MainHero?.MapFaction
       };
 
+      /// <summary>The facts ScoutTownPolicy judges a town on.</summary>
       internal static ScoutTownFacts ScoutFacts(Settlement town, Hero giver)
          => new ScoutTownFacts {
             IsTown = town != null && town.IsTown,

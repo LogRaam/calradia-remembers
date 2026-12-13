@@ -80,11 +80,6 @@ namespace CalradiaRemembers.Mapping
       }
 
       /// <summary>
-      ///   Changes how <paramref name="a" /> and <paramref name="b" /> stand by <paramref name="delta" />, on their own slot.
-      ///   The heads of two houses, or two of one house, go through the game's action (the slot is theirs either way, and
-      ///   the game hears of it); anyone else is written directly, so their clan leader is left out of it.
-      /// </summary>
-      /// <summary>
       ///   Prunes <paramref name="ledger" /> against the world as it stands: pairs back where they began, and pairs with
       ///   someone dead or no longer known. Returns how many were dropped; logs the count. Never throws. cr.test
       ///   relation_ledger_prune calls this same method.
@@ -132,6 +127,11 @@ namespace CalradiaRemembers.Mapping
          if (now < VanillaRelation.NeutralTier) Change(a, b, VanillaRelation.NeutralTier - now);
       }
 
+      /// <summary>
+      ///   Changes how <paramref name="a" /> and <paramref name="b" /> stand by <paramref name="delta" />, on their own slot.
+      ///   The heads of two houses, or two of one house, go through the game's action (the slot is theirs either way, and
+      ///   the game hears of it); anyone else is written directly, so their clan leader is left out of it.
+      /// </summary>
       internal static void Change(Hero a, Hero b, int delta)
       {
          if (a == null || b == null || a == b || delta == 0) return;

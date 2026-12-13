@@ -47,11 +47,6 @@ namespace CalradiaRemembers.Logic
         public const int RefusalCooldownDays = 60;
 
         /// <summary>
-        ///   Whether a companion could EVER confide (all must hold): they are a companion, orientation-compatible
-        ///   with the player, adult content is enabled, they are content (not unhappy), they are not already
-        ///   attached to the player (spouse/consort/secret-lover/committed), and the bond is deep enough.
-        /// </summary>
-        /// <summary>
         ///   What a companion's confession rests on, read off the campaign by the caller. Named rather than
         ///   positional (2026-09-10): this took FIVE booleans in a row, and cr.test all called it as
         ///   IsEligible(true, true, true, true, false, bar, warmth), six bare values with nothing to say which
@@ -85,6 +80,11 @@ namespace CalradiaRemembers.Logic
         }
 
         /// <summary>Whether this companion may confide their feelings. Unknown facts refuse.</summary>
+        /// <remarks>
+        ///   Whether a companion could EVER confide (all must hold): they are a companion, orientation-compatible
+        ///   with the player, adult content is enabled, they are content (not unhappy), they are not already
+        ///   attached to the player (spouse/consort/secret-lover/committed), and the bond is deep enough.
+        /// </remarks>
         public static bool IsEligible(SecretAffectionFacts facts)
         {
             if (facts == null) return false;

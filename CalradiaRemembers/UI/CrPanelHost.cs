@@ -252,12 +252,6 @@ namespace CalradiaRemembers.UI
       }
 
       /// <summary>
-      ///   Session-launch reset: drops our reference to any screen from a PRIOR session WITHOUT touching the engine
-      ///   object (it belongs to a screen torn down by that session or by the load), so a dead reference can never
-      ///   leave <see cref="IsOpen" /> stuck true and block every open this session. Never restores the clock (there
-      ///   is no live freeze to undo at launch), it only clears our own flags.
-      /// </summary>
-      /// <summary>
       ///   Reports how much the live map ticked WHILE this panel was open, measured on the real panel rather than on
       ///   the throwaway spike (cr.tick_probe cannot do it: its own window closes on a timer, and the player cannot
       ///   reach the console while a panel owns the input). Under the state strategy both numbers must be zero. This
@@ -273,6 +267,12 @@ namespace CalradiaRemembers.UI
          ModLog.Info($"[PANEL] {_prefabName}: while open, settlement-visual ticks={visual}, map-input ticks={nav}. {verdict}.");
       }
 
+      /// <summary>
+      ///   Session-launch reset: drops our reference to any screen from a PRIOR session WITHOUT touching the engine
+      ///   object (it belongs to a screen torn down by that session or by the load), so a dead reference can never
+      ///   leave <see cref="IsOpen" /> stuck true and block every open this session. Never restores the clock (there
+      ///   is no live freeze to undo at launch), it only clears our own flags.
+      /// </summary>
       public void ResetForSession()
       {
          _screen = null;

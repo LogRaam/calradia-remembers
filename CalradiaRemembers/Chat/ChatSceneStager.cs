@@ -309,12 +309,6 @@ namespace CalradiaRemembers.Chat
       }
 
       /// <summary>
-      ///   Builds a PLAIN (non-captive) forced meeting with <paramref name="lord" /> (a lord who rode out to
-      ///   intercept the player, a fief audience) and stages it. Opens the ordinary CR conversation chat
-      ///   AUTOMATICALLY over a VRAM-safe scene, so the player cannot dodge the meeting by backing out of a
-      ///   vanilla menu. The interception opener is consumed when the chat's context is built.
-      /// </summary>
-      /// <summary>
       ///   Stages an envoy's audience (prisoner exchange, increment 3): no hero, <paramref name="portrait" /> (a troop of
       ///   the lord's people) is the one in the shot, and the scene attaches to the player's own party, since the envoy
       ///   came to him. Falls back to the direct open like every staged kind when no scene can load.
@@ -342,6 +336,12 @@ namespace CalradiaRemembers.Chat
          });
       }
 
+      /// <summary>
+      ///   Builds a PLAIN (non-captive) forced meeting with <paramref name="lord" /> (a lord who rode out to
+      ///   intercept the player, a fief audience) and stages it. Opens the ordinary CR conversation chat
+      ///   AUTOMATICALLY over a VRAM-safe scene, so the player cannot dodge the meeting by backing out of a
+      ///   vanilla menu. The interception opener is consumed when the chat's context is built.
+      /// </summary>
       public static void StagePlainConversation(Hero lord)
       {
          Open(new ChatSceneRequest {

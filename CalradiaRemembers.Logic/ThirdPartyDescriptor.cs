@@ -28,12 +28,6 @@ namespace CalradiaRemembers.Logic
     }
 
     /// <summary>
-    ///   Pure categorisation of a third party from an NPC's point of view: the relationship label the
-    ///   prompt injects, the natural-language tone of a relation score, and how plausibly the NPC
-    ///   could relay that person's whereabouts. The host gathers the kin/clan/faction facts and the
-    ///   relation score from the engine; these turn them into the exact words the prompt carries.
-    /// </summary>
-    /// <summary>
     ///   How one character stands to another, read off the engine by the caller: their kinship if any, their
     ///   house, their standing, and whether they are rivals for the same turf.
     ///   <para>
@@ -71,6 +65,12 @@ namespace CalradiaRemembers.Logic
         public bool AreRivalGangLeaders { get; set; }
     }
 
+    /// <summary>
+    ///   Pure categorisation of a third party from an NPC's point of view: the relationship label the
+    ///   prompt injects, the natural-language tone of a relation score, and how plausibly the NPC
+    ///   could relay that person's whereabouts. The host gathers the kin/clan/faction facts and the
+    ///   relation score from the engine; these turn them into the exact words the prompt carries.
+    /// </summary>
     public static class ThirdPartyDescriptor
     {
         // THE WORDS THE MODEL READS, on the rungs the game already decides by. Gabriel's own example of a

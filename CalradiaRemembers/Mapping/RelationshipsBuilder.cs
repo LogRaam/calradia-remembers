@@ -315,11 +315,6 @@ namespace CalradiaRemembers.Mapping
             sb.AppendLine($"Clan chief: {clanLeader.Name} leads your clan.");
       }
 
-      /// <summary>
-      ///   Names a child with their sex. When the child's other parent is not the NPC's current
-      ///   spouse (e.g. a child from a deceased first wife), that parent is named inline so the
-      ///   LLM understands the child is NOT shared with the current spouse.
-      /// </summary>
       /// <summary>How long the marriage has lasted: the day CR saw it, or else the couple's eldest living child (fkasad, 10/10/2026).</summary>
       private static string SpouseTenure(Hero hero)
       {
@@ -332,6 +327,11 @@ namespace CalradiaRemembers.Mapping
          return eldest == null ? "" : SpouseTenurePolicy.LongStanding(eldest.Name?.ToString(), (int) eldest.Age);
       }
 
+      /// <summary>
+      ///   Names a child with their sex. When the child's other parent is not the NPC's current
+      ///   spouse (e.g. a child from a deceased first wife), that parent is named inline so the
+      ///   LLM understands the child is NOT shared with the current spouse.
+      /// </summary>
       private static string DescribeChild(Hero child, Hero npcHero)
       {
          string sex = child.IsFemale

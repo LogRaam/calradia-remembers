@@ -198,7 +198,6 @@ namespace CalradiaRemembers.Duels
          ModLog.Info($"[DUEL] {hero.Name}'s attraction toward you: {before} -> {after} (delta {delta}).");
       }
 
-      /// <summary>Records the duel so it travels as hearsay and chronicle, letting the courted hero learn of an outcome they did not witness.</summary>
       /// <summary>The lords and notables present where the opponent stands (his settlement), the player and he excepted.</summary>
       internal static int PresentInPlaceOf(Hero opponent)
       {
@@ -222,6 +221,7 @@ namespace CalradiaRemembers.Duels
          }
       }
 
+      /// <summary>Records the duel so it travels as hearsay and chronicle, letting the courted hero learn of an outcome they did not witness.</summary>
       private static void RecordDuelEvent(DuelReason reason, DuelResolution resolution, Hero opponent, Hero courtedHero, int audience)
       {
          WorldEventStore store = WorldEventStore.Instance;

@@ -160,13 +160,17 @@ namespace CalradiaRemembers.Duels
       }
 
       /// <summary>
-      ///   The short phrase for the NPC's own line. An empty string (never null) for
-      ///   <see cref="DuelVenue.NotNow" />, so a caller can render it unconditionally. The
-      ///   <see cref="DuelVenue.TownGates" /> wording says "in the streets" rather than naming a gate, because
-      ///   the fight is actually staged in the town-centre scene: the NPC must not promise the player a place
-      ///   the game will not take them to.
+      ///   Whether the player can fight a TOWN duel right where they stand: they are INSIDE a settlement, and
+      ///   that settlement owns a "center" location to fight in. The second half alone was the old question,
+      ///   and it is the one that crashed yozakura12 twice (see DuelStagingSupport.CanHoldATownDuel): a
+      ///   settlement the party is merely standing on, on the map, owns a centre just the same.
+      ///   <para>
+      ///     Deliberately renamed from SettlementCanHostADuel. The old name described the SETTLEMENT, and the
+      ///     defect was that nobody was asking about the PLAYER. A predicate whose name answers a different
+      ///     question than its body is how both halves of this went wrong.
+      ///   </para>
       /// </summary>
-      /// <summary>
+      /// <remarks>
       ///   Whether this settlement has somewhere two people can actually cross blades: a walkable "center"
       ///   location, which the engine itself answers for.
       ///   <para>
@@ -183,8 +187,6 @@ namespace CalradiaRemembers.Duels
       ///     works if this build gives one a walkable centre, and a future settlement kind works without anyone
       ///     remembering this line. Fails CLOSED: an unreadable settlement is not a duelling ground.
       ///   </para>
-      /// </summary>
-      /// <summary>
       ///   Whether a duel can actually be STAGED in this settlement: it needs a "center" location to open, and
       ///   not every settlement has one. A modded or total-conversion town may carry none at all.
       ///
@@ -194,18 +196,7 @@ namespace CalradiaRemembers.Duels
       ///   venue, whose location came back null and went into the engine unchecked. It crashed loading the
       ///   scene (player report, 17/09/2026, in a settlement named Vaen-Griefendok, which is nobody's
       ///   Calradia). Two predicates for one question, and only one of them was ever right.
-      /// </summary>
-      /// <summary>
-      ///   Whether the player can fight a TOWN duel right where they stand: they are INSIDE a settlement, and
-      ///   that settlement owns a "center" location to fight in. The second half alone was the old question,
-      ///   and it is the one that crashed yozakura12 twice (see DuelStagingSupport.CanHoldATownDuel): a
-      ///   settlement the party is merely standing on, on the map, owns a centre just the same.
-      ///   <para>
-      ///     Deliberately renamed from SettlementCanHostADuel. The old name described the SETTLEMENT, and the
-      ///     defect was that nobody was asking about the PLAYER. A predicate whose name answers a different
-      ///     question than its body is how both halves of this went wrong.
-      ///   </para>
-      /// </summary>
+      /// </remarks>
       public static bool PlayerCanFightADuelHere(Settlement here)
       {
          try
@@ -235,6 +226,13 @@ namespace CalradiaRemembers.Duels
          catch { return DuelVenue.Wilderness; }
       }
 
+      /// <summary>
+      ///   The short phrase for the NPC's own line. An empty string (never null) for
+      ///   <see cref="DuelVenue.NotNow" />, so a caller can render it unconditionally. The
+      ///   <see cref="DuelVenue.TownGates" /> wording says "in the streets" rather than naming a gate, because
+      ///   the fight is actually staged in the town-centre scene: the NPC must not promise the player a place
+      ///   the game will not take them to.
+      /// </summary>
       public static string VenueLabel(DuelVenue venue)
       {
          switch (venue)

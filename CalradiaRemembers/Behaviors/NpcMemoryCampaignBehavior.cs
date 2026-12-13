@@ -427,12 +427,6 @@ namespace CalradiaRemembers.Behaviors
       }
 
       /// <summary>
-      ///   One pass over every stored profile through <see cref="ReasoningTraceBackfill" />: memories that
-      ///   are really a reasoning model's leaked chain-of-thought (saves made before the parse-time strip)
-      ///   are healed in place. Only profiles that actually changed are re-persisted. Public so the
-      ///   reasoning_scrub self-test can drive the exact launch step against a seeded store.
-      /// </summary>
-      /// <summary>
       ///   Moves the court verbs' old cooldown markers out of memory prose into CourtActionCooldowns, so the
       ///   Memories panel and the prompt stop showing "[cr_sway:lord_1_1_2]". Idempotent, every launch.
       /// </summary>
@@ -451,6 +445,12 @@ namespace CalradiaRemembers.Behaviors
          if (scrubbed > 0) ModLog.Info($"Moved court cooldown markers out of the memories of {scrubbed} profile(s).");
       }
 
+      /// <summary>
+      ///   One pass over every stored profile through <see cref="ReasoningTraceBackfill" />: memories that
+      ///   are really a reasoning model's leaked chain-of-thought (saves made before the parse-time strip)
+      ///   are healed in place. Only profiles that actually changed are re-persisted. Public so the
+      ///   reasoning_scrub self-test can drive the exact launch step against a seeded store.
+      /// </summary>
       public void ScrubLeakedReasoningTraces()
       {
          var scrubbed = 0;

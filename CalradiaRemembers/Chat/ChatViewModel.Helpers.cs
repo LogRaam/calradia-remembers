@@ -144,11 +144,6 @@ namespace CalradiaRemembers.Chat
          return $"Held {player} as my captive and {intentVerb} them{audience}.";
       }
 
-      /// <summary>
-      ///   Builds the witness list to inject into <paramref name="speaker" />'s prompt:
-      ///   every other participant. When a witness holds the floor, the main NPC is
-      ///   added as a witness so the speaker knows whose audience they share.
-      /// </summary>
       /// <summary>How many of a witness's own memory events to give the main speaker's turn: the compression-folded
       /// summary (kept) plus the most recent few, so a group scene voices each witness true to what THEY recall.</summary>
       private const int WitnessMemoryEventCap = 8;
@@ -162,6 +157,11 @@ namespace CalradiaRemembers.Chat
       /// </summary>
       private const int CouncilSeatMemoryEventCap = 2;
 
+      /// <summary>
+      ///   Builds the witness list to inject into <paramref name="speaker" />'s prompt:
+      ///   every other participant. When a witness holds the floor, the main NPC is
+      ///   added as a witness so the speaker knows whose audience they share.
+      /// </summary>
       private IReadOnlyList<WitnessEntry> BuildContextWitnesses(ChatSpeaker speaker)
       {
          if (speaker.IsMain)
@@ -479,11 +479,6 @@ namespace CalradiaRemembers.Chat
          };
       }
 
-      /// <summary>
-      ///   A witness's compact recall from their already-compressed profile events: the folded summary / first
-      ///   meeting (events[0]) plus the most recent, capped at <paramref name="cap" />, so nothing salient is
-      ///   dropped yet the group prompt stays bounded. Null when the witness has no profile or no events.
-      /// </summary>
       /// <summary>
       ///   A recall this character may be shown to hold IN FRONT OF OTHERS, bounded to <paramref name="cap" />
       ///   summaries. Null when there is nothing they could say in company.
@@ -1475,23 +1470,6 @@ namespace CalradiaRemembers.Chat
       }
 
       /// <summary>
-      ///   Everything that happens once a duel has been CALLED FOR, whoever called for it and however it
-      ///   reached us: the admissibility re-check, the NPC's own answer, and either the refusal or the arming.
-      ///   <para>
-      ///     Factored out of the LLM path on 2026-09-10 so the manual action menu can walk the SAME road. A
-      ///     player told us (FloatingMammal, Nexus): "none of the lords I 'challenged' to a duel went anywhere
-      ///     other than a dialogue driven event... I just want to beat up some lords in single combat." Until
-      ///     then the only way to reach a duel was for the MODEL to emit challenge_duel, so a player saying it
-      ///     plainly, over and over, could be heard as banter and nothing would happen. A player's stated
-      ///     intent should not depend on a model noticing it.
-      ///   </para>
-      ///   <para>
-      ///     Deliberately the same method for both routes rather than a second copy: the acceptance policy, the
-      ///     station gap, the witnesses and the refusal's cost are the parts that make a duel mean something,
-      ///     and a manual path that skipped them would be a different feature wearing the same name.
-      ///   </para>
-      /// </summary>
-      /// <summary>
       ///   The player calls this character out, from the action menu rather than through the model. Their own
       ///   words go into the transcript first, so the NPC's next line is spoken by someone who was challenged,
       ///   and then the SAME road every LLM-emitted challenge takes: admissibility, the NPC's answer, and either
@@ -1530,6 +1508,23 @@ namespace CalradiaRemembers.Chat
             : $"The duel with {opponent.Name} is not admissible here; the log's [DUEL] line says why.";
       }
 
+      /// <summary>
+      ///   Everything that happens once a duel has been CALLED FOR, whoever called for it and however it
+      ///   reached us: the admissibility re-check, the NPC's own answer, and either the refusal or the arming.
+      ///   <para>
+      ///     Factored out of the LLM path on 2026-09-10 so the manual action menu can walk the SAME road. A
+      ///     player told us (FloatingMammal, Nexus): "none of the lords I 'challenged' to a duel went anywhere
+      ///     other than a dialogue driven event... I just want to beat up some lords in single combat." Until
+      ///     then the only way to reach a duel was for the MODEL to emit challenge_duel, so a player saying it
+      ///     plainly, over and over, could be heard as banter and nothing would happen. A player's stated
+      ///     intent should not depend on a model noticing it.
+      ///   </para>
+      ///   <para>
+      ///     Deliberately the same method for both routes rather than a second copy: the acceptance policy, the
+      ///     station gap, the witnesses and the refusal's cost are the parts that make a duel mean something,
+      ///     and a manual path that skipped them would be a different feature wearing the same name.
+      ///   </para>
+      /// </summary>
       private void ArmOrRefuseDuel(Hero opponent, NpcProfile profile, string speakerName, bool playerIssued,
          DuelReason reason = DuelReason.HonourAffront, bool forceAccept = false, int wagerAsked = 0)
       {
@@ -1612,14 +1607,6 @@ namespace CalradiaRemembers.Chat
                    + $"challenger={(playerIssued ? "player" : "npc")}, {_witnesses.Count} witness(es).");
       }
 
-      /// <summary>How many coarse steps of station the PLAYER stands beneath <paramref name="npc" /> (0 when a peer or above), for DuelAcceptancePolicy's station-gap refusal.</summary>
-      /// <summary>
-      ///   Who called for the duel, read from the action's "challenger" field. A missing or unrecognised value
-      ///   must fail SAFE, and the safe side is the NPC: treating an unknown challenger as the NPC's own demand
-      ///   only costs the player an answer they were going to give anyway, whereas guessing "player" would run
-      ///   the acceptance policy against an NPC who has ALREADY demanded satisfaction, and could have them balk
-      ///   at their own challenge.
-      /// </summary>
       /// <summary>
       ///   WHY the challenge was made, as the model said it. Defaults to <see cref="DuelReason.HonourAffront" />,
       ///   which is what every duel used to be whatever the fiction had just described.
@@ -1685,6 +1672,13 @@ namespace CalradiaRemembers.Chat
          }
       }
 
+      /// <summary>
+      ///   Who called for the duel, read from the action's "challenger" field. A missing or unrecognised value
+      ///   must fail SAFE, and the safe side is the NPC: treating an unknown challenger as the NPC's own demand
+      ///   only costs the player an answer they were going to give anyway, whereas guessing "player" would run
+      ///   the acceptance policy against an NPC who has ALREADY demanded satisfaction, and could have them balk
+      ///   at their own challenge.
+      /// </summary>
       private static bool ChallengerIsPlayer(ParsedResponse response)
       {
          if (response?.Actions == null) return false;
@@ -1732,17 +1726,6 @@ namespace CalradiaRemembers.Chat
       }
 
       /// <summary>
-      ///   Resolves which seated council member an [ACTION]'s optional "actor" parameter names, so a deed a
-      ///   NON-anchor member commits to (a gift, a task, a vow) executes against THEM rather than always the
-      ///   anchor/routed speaker who happens to carry the turn's spoken reply. No "actor" parameter keeps
-      ///   today's behaviour exactly: <paramref name="fallbackHero" />/<paramref name="fallbackProfile" /> pass
-      ///   through unchanged, so an ordinary (non-council) conversation is never affected: the prompt only
-      ///   ever teaches "actor:" on a council/round-table turn. An actor that resolves to nobody seated, or
-      ///   ambiguously to more than one seat, returns false: the caller must DROP the action rather than
-      ///   misattribute it (silently taking the wrong hero's gold, or marrying the wrong person, is worse than
-      ///   the deed never landing).
-      /// </summary>
-      /// <summary>
       ///   The seated members of the CURRENT council/round-table turn: the anchor (this window's main NPC)
       ///   first, then every present witness carrying a real hero (stable regardless of who is currently
       ///   carrying THIS turn's spoken reply). Shared by <see cref="TryResolveActionActor" /> (an [ACTION]'s
@@ -1764,6 +1747,17 @@ namespace CalradiaRemembers.Chat
          return (names, heroIds);
       }
 
+      /// <summary>
+      ///   Resolves which seated council member an [ACTION]'s optional "actor" parameter names, so a deed a
+      ///   NON-anchor member commits to (a gift, a task, a vow) executes against THEM rather than always the
+      ///   anchor/routed speaker who happens to carry the turn's spoken reply. No "actor" parameter keeps
+      ///   today's behaviour exactly: <paramref name="fallbackHero" />/<paramref name="fallbackProfile" /> pass
+      ///   through unchanged, so an ordinary (non-council) conversation is never affected: the prompt only
+      ///   ever teaches "actor:" on a council/round-table turn. An actor that resolves to nobody seated, or
+      ///   ambiguously to more than one seat, returns false: the caller must DROP the action rather than
+      ///   misattribute it (silently taking the wrong hero's gold, or marrying the wrong person, is worse than
+      ///   the deed never landing).
+      /// </summary>
       private bool TryResolveActionActor(
          GameAction action,
          Hero fallbackHero,

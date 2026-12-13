@@ -63,11 +63,6 @@ namespace CalradiaRemembers.Letters
       }
 
       /// <summary>
-      ///   Creates a new player letter, computes the delivery delay based on distance,
-      ///   appends it to the recipient's profile, persists, and returns the delivery
-      ///   day count for use in the player notification.
-      /// </summary>
-      /// <summary>
       ///   Queues a player letter. Returns whether it is DELIVERABLE (false when the recipient is dead, captured,
       ///   or absent, in which case it is recorded lost and no courier is spawned) and the estimated delivery days
       ///   (1.7 courier audit: the caller charges the fee only when Deliverable is true).

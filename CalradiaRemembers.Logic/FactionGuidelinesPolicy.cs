@@ -76,12 +76,6 @@ namespace CalradiaRemembers.Logic
             new HashSet<string>(StringComparer.OrdinalIgnoreCase) {"the", "or", "of", "a", "an"};
 
         /// <summary>
-        ///   The same guidelines with the FACTION BEHAVIOR section narrowed to this character's own
-        ///   heading(s). Returned unchanged when the text has no such section (a modder may have removed
-        ///   or renamed it), when it has no headings to choose between, or when the character is unknown -
-        ///   every one of which keeps a hand-edited file working exactly as it did.
-        /// </summary>
-        /// <summary>
         ///   The realm's name when it is the character's OWN people's (its culture is theirs), otherwise null. Only such
         ///   a realm may help choose their block or retitle it: a companion serving the player, or a notable in a town
         ///   another people holds, lives in a realm that is not theirs.
@@ -100,6 +94,12 @@ namespace CalradiaRemembers.Logic
                 : null;
         }
 
+        /// <summary>
+        ///   The same guidelines with the FACTION BEHAVIOR section narrowed to this character's own
+        ///   heading(s). Returned unchanged when the text has no such section (a modder may have removed
+        ///   or renamed it), when it has no headings to choose between, or when the character is unknown -
+        ///   every one of which keeps a hand-edited file working exactly as it did.
+        /// </summary>
         public static string NarrowToOwnCulture(GuidelinesNarrowing facts) => NarrowToOwnCulture(facts.Guidelines, facts.CultureName, facts.FactionName);
 
         // The positional form behind the facts, private so no caller can pass two of its same-typed arguments the wrong

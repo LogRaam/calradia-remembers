@@ -152,11 +152,6 @@ namespace CalradiaRemembers.Interception
       /// <summary>
       ///   If <paramref name="npc" /> is the lord currently intercepting the player, returns a
       ///   one-shot opening directive for the conversation (consuming it so it only colours the
-      ///   first turn) and ends the pursuit. Null otherwise. Called as the CR chat context is built.
-      /// </summary>
-      /// <summary>
-      ///   If <paramref name="npc" /> is the lord currently intercepting the player, returns a
-      ///   one-shot opening directive for the conversation (consuming it so it only colours the
       ///   first turn) and ends the pursuit. Failing that, if <paramref name="npc" /> is a lord whose
       ///   abandoned chase is still inside the remembered-intent window, returns that directive instead
       ///   (same one-shot consumption). Null otherwise. Called as the CR chat context is built.
@@ -185,6 +180,11 @@ namespace CalradiaRemembers.Interception
       /// <summary>Cleared as a conversation opens, so the previous one's seeker cannot colour this one.</summary>
       public void ForgetConversationSeeker() => _conversationSeekerId = null;
 
+      /// <summary>
+      ///   If <paramref name="npc" /> is the lord currently intercepting the player, returns a
+      ///   one-shot opening directive for the conversation (consuming it so it only colours the
+      ///   first turn) and ends the pursuit. Null otherwise. Called as the CR chat context is built.
+      /// </summary>
       private string ConsumeInterceptionReasonCore(Hero npc)
       {
          if (npc == null || _activePursuerId == null || npc.StringId != _activePursuerId)

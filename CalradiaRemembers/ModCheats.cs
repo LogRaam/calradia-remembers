@@ -39,7 +39,6 @@ namespace CalradiaRemembers
    /// </summary>
    public static partial class ModCheats
    {
-      /// <summary>cr.help — list all cr.* commands with a short description.</summary>
       /// <summary>
       ///   cr.help, cr.help all, cr.help &lt;text&gt;.
       ///   <para>

@@ -528,11 +528,6 @@ namespace CalradiaRemembers.Services
       #region private
 
       /// <summary>
-      ///   Builds the chat service with a PromptBuilder configured against
-      ///   current mod settings and main hero. Called lazily so the campaign
-      ///   is guaranteed to be loaded by this point.
-      /// </summary>
-      /// <summary>
       ///   Test seam (cr.test all): the exact action vocabulary taught to the model, so a self-test can assert an
       ///   action's teaching still carries a required guard without going through the live chat pipeline. Used to
       ///   pin that end_conversation must not fire while the NPC is still awaiting the player's reply.
@@ -548,14 +543,14 @@ namespace CalradiaRemembers.Services
       private static ProviderKind DefaultKind()
          => ProviderRolePolicy.ParseKind(CrSettings.Instance?.Provider?.SelectedValue, ProviderKind.OpenRouter);
 
+      /// <summary>The provider a role resolves to now (cr.cost_bench prices OpenRouter's bill only).</summary>
+      internal static ProviderKind KindForRole(ServiceRole role) => ResolveKindForRole(role);
+
       /// <summary>
       ///   The provider kind a given <see cref="ServiceRole" /> resolves to: its own per-role dropdown selection
       ///   layered over <see cref="DefaultKind" /> via <see cref="ProviderRolePolicy.ResolveRoleKind" />. A role
       ///   left on "(default)" returns the default kind. Read live so an MCM change applies immediately.
       /// </summary>
-      /// <summary>The provider a role resolves to now (cr.cost_bench prices OpenRouter's bill only).</summary>
-      internal static ProviderKind KindForRole(ServiceRole role) => ResolveKindForRole(role);
-
       private static ProviderKind ResolveKindForRole(ServiceRole role)
       {
          string selection;
@@ -653,6 +648,9 @@ namespace CalradiaRemembers.Services
          return new ChatParameterOptions(p.UseMaxCompletionTokens, p.IncludeTemperature);
       }
 
+      /// <summary>The provider pin the active role's requests carry right now ("" when none, or not on OpenRouter).</summary>
+      internal static string ActiveProviderPin() => ResolveProviderPin();
+
       /// <summary>
       ///   The OpenRouter providers the player pinned, and ONLY when the ACTIVE role's kind is OpenRouter: the
       ///   field is meaningless to NanoGPT or a local OpenAI-compatible server, so they must never receive it.
@@ -660,9 +658,6 @@ namespace CalradiaRemembers.Services
       ///   uncensored) provider than roleplay via <see cref="ModelModePolicy.ResolveProviderPin" />. This round
       ///   the pin stays exactly as before, keyed off the active role's kind rather than a per-role dropdown.
       /// </summary>
-      /// <summary>The provider pin the active role's requests carry right now ("" when none, or not on OpenRouter).</summary>
-      internal static string ActiveProviderPin() => ResolveProviderPin();
-
       private static string ResolveProviderPin() => ResolveProviderPinFor(ActiveMainRole());
 
       private static string ResolveProviderPinFor(ServiceRole role)
@@ -883,13 +878,6 @@ namespace CalradiaRemembers.Services
       private const string InterpreterReasoningEffort = "Off";
 
       /// <summary>
-      ///   Builds the dedicated action-interpreter client for a provider <paramref name="kind" /> and a fixed
-      ///   <paramref name="model" />. Every lambda is bound to that ONE kind so the interpreter never rides the
-      ///   scene's provider. Reasoning is pinned OFF (extraction is mechanical, and a thinking model would spend
-      ///   the small reply budget on reasoning and emit no tags); the provider-pin still mirrors the main client's
-      ///   OpenRouter-only routing.
-      /// </summary>
-      /// <summary>
       ///   The model for the mod's BACKGROUND work, or the prose model when the field is blank, which is what
       ///   every install did before the setting existed. Read live, so changing it in the menu applies at once.
       /// </summary>
@@ -1052,6 +1040,13 @@ namespace CalradiaRemembers.Services
          return new OpenRouterClient(_httpClient, config) {WireObserver = _wireObserver, UsageObserver = _usageObserver, ExchangeObserver = ReportRecorder.Instance};
       }
 
+      /// <summary>
+      ///   Builds the dedicated action-interpreter client for a provider <paramref name="kind" /> and a fixed
+      ///   <paramref name="model" />. Every lambda is bound to that ONE kind so the interpreter never rides the
+      ///   scene's provider. Reasoning is pinned OFF (extraction is mechanical, and a thinking model would spend
+      ///   the small reply budget on reasoning and emit no tags); the provider-pin still mirrors the main client's
+      ///   OpenRouter-only routing.
+      /// </summary>
       private ILlmClient BuildInterpreterClient(ProviderKind kind, string model)
       {
          var config = new OpenRouterConfig {
@@ -1138,6 +1133,11 @@ namespace CalradiaRemembers.Services
       /// </summary>
       internal PromptBuilder DebugBuildPromptBuilder() => BuildPromptBuilder();
 
+      /// <summary>
+      ///   Builds the chat service with a PromptBuilder configured against
+      ///   current mod settings and main hero. Called lazily so the campaign
+      ///   is guaranteed to be loaded by this point.
+      /// </summary>
       private NpcChatService BuildChatService()
       {
          PromptBuilder promptBuilder = BuildPromptBuilder();

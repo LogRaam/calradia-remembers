@@ -112,7 +112,6 @@ namespace CalradiaRemembers.Foundation
       /// <summary>Each letter is written as it reaches the box (SgtAlexGreen, 04/11/2026); off: written when opened.</summary>
       public static bool WriteLettersOnArrival => CrSettings.Instance?.WriteLettersOnArrival ?? false;
 
-      /// <summary>Intercepted-letter-leak Inc 1: when ON, a bandit-waylaid substantive letter may leak to a hostile hand. OFF by default (today's behaviour).</summary>
 
       /// <summary>
       ///   The chat window style chosen in the MCM menu ("Chat Window Style"), as its label ("Origin", "Dark Leather"),
@@ -276,15 +275,6 @@ namespace CalradiaRemembers.Foundation
       }
 
       /// <summary>
-      ///   The regard a candidate must hold for a LOVE-MATCH marriage to be allowed (personal ledger OR vanilla
-      ///   relation, whichever is higher), read live from the MCM menu. Lets a player soften the courtship (player
-      ///   report 2026-08-25: reaching the shipped bar of 50 by conversation felt impossible). Defaults to and is
-      ///   capped at the shipped bar (<see cref="CalradiaRemembers.Logic.Marriage.MarriageEligibility.MarriageEligibilityThreshold" />, 50) so
-      ///   the setting can only make marriage EASIER, never harder (which also keeps the self-test's regard seed
-      ///   valid); floored at 10 so a wedding is never entirely free. 50 when MCM has not loaded. The family's
-      ///   blessing still opens a match below this bar (a political union), exactly as before.
-      /// </summary>
-      /// <summary>
       ///   The self-esteem falloff exponent (fkasad, 01/10/2026; Gabriel: an MCM slider): 0 keeps every gain whole, the
       ///   shipped 2 makes a gain worth a quarter half way up. Clamped to the menu's own 0..4; the shipped value when MCM
       ///   has not loaded.
@@ -302,6 +292,15 @@ namespace CalradiaRemembers.Foundation
       /// <summary>The probability (0 to 1) that an act able to conceive does (MCM Conception Chance, 15% shipped).</summary>
       public static float ConceptionChance => ConceptionChancePolicy.Chance(CrSettings.Instance?.ConceptionChancePercent);
 
+      /// <summary>
+      ///   The regard a candidate must hold for a LOVE-MATCH marriage to be allowed (personal ledger OR vanilla
+      ///   relation, whichever is higher), read live from the MCM menu. Lets a player soften the courtship (player
+      ///   report 2026-08-25: reaching the shipped bar of 50 by conversation felt impossible). Defaults to and is
+      ///   capped at the shipped bar (<see cref="CalradiaRemembers.Logic.Marriage.MarriageEligibility.MarriageEligibilityThreshold" />, 50) so
+      ///   the setting can only make marriage EASIER, never harder (which also keeps the self-test's regard seed
+      ///   valid); floored at 10 so a wedding is never entirely free. 50 when MCM has not loaded. The family's
+      ///   blessing still opens a match below this bar (a political union), exactly as before.
+      /// </summary>
       public static int MarriageRegardThreshold
       {
          get
@@ -365,11 +364,6 @@ namespace CalradiaRemembers.Foundation
          return (int)Math.Round(pct / 10.0, MidpointRounding.AwayFromZero) * 10;
       }
 
-      /// <summary>
-      ///   How readily lords ride out to have a word with the player on the road (player request, Fakade). Read
-      ///   live from the MCM menu; Occasionally (the shipped feel) when MCM has not loaded, so nothing changes for
-      ///   a player who never touches it.
-      /// </summary>
       /// <summary>
       ///   Whether an NPC may stop the player over news that does not concern them
       ///   (<c>RecentMatterRegister.WorldGossip</c>). Off by default: see CrSettings for the three reports.
@@ -542,7 +536,6 @@ namespace CalradiaRemembers.Foundation
       /// <summary>The world's initiative: the household's weight in the draw, as the player set it (100 without MCM).</summary>
       public static int InitiativeWeightHousehold => CrSettings.Instance?.InitiativeWeightHousehold ?? 100;
 
-      /// <summary>The world's initiative: the letters' weight in the draw, as the player set it (100 without MCM).</summary>
 
       /// <summary>The world's initiative: the tales' weight in the draw, as the player set it (100 without MCM).</summary>
       public static int InitiativeWeightTales => CrSettings.Instance?.InitiativeWeightTales ?? 100;
@@ -553,6 +546,11 @@ namespace CalradiaRemembers.Foundation
       /// <summary>The world's initiative: the lords' aims' weight in the draw, as the player set it (100 without MCM).</summary>
       public static int InitiativeWeightAims => CrSettings.Instance?.InitiativeWeightAims ?? 100;
 
+      /// <summary>
+      ///   How readily lords ride out to have a word with the player on the road (player request, Fakade). Read
+      ///   live from the MCM menu; Occasionally (the shipped feel) when MCM has not loaded, so nothing changes for
+      ///   a player who never touches it.
+      /// </summary>
       public static InterceptionPacing LordsApproaching
       {
          get
@@ -918,12 +916,6 @@ namespace CalradiaRemembers.Foundation
          }
       }
 
-      /// <summary>
-      ///   Explicit reply language name (e.g. "Spanish"), or blank for the auto-detect mirror. Read live from
-      ///   the MCM menu. A player report (2026-07-21, Spanish + DeepSeek V3) showed the mirror's abstract rule
-      ///   goes unfollowed by a weaker model, or a language absent from its worked examples, when the rest of
-      ///   an English prompt outweighs it, so naming the language explicitly removes the guesswork.
-      /// </summary>
       // Blank means the game's own language since 2.7.14 (RaveN017Mod, 17/10/2026: "Is there a way for your mod to
       // detect the base language that the user has selected for Bannerlord?"); an English game keeps the mirror.
       /// <summary>How long characters' replies run (MCM Reply Length); Full when unset.</summary>
@@ -940,6 +932,12 @@ namespace CalradiaRemembers.Foundation
          }
       }
 
+      /// <summary>
+      ///   Explicit reply language name (e.g. "Spanish"), or blank for the auto-detect mirror. Read live from
+      ///   the MCM menu. A player report (2026-07-21, Spanish + DeepSeek V3) showed the mirror's abstract rule
+      ///   goes unfollowed by a weaker model, or a language absent from its worked examples, when the rest of
+      ///   an English prompt outweighs it, so naming the language explicitly removes the guesswork.
+      /// </summary>
       public static string ReplyLanguage => Logic.ReplyLanguagePolicy.Resolve(CrSettings.Instance?.ReplyLanguage, GameLanguage());
 
       private static string GameLanguage()

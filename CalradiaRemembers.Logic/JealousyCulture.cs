@@ -102,10 +102,6 @@ namespace CalradiaRemembers.Logic
       public bool IsHaremCulture => Outrage != JealousyOutrage.High && PatriarchalHousehold && OutsidePartnersAllowed;
 
       /// <summary>
-      ///   Builds a culture from the raw JSON values. Unrecognised or missing strings degrade to
-      ///   the strictly-monogamous defaults, so an unlisted or mistyped culture stays safe.
-      /// </summary>
-      /// <summary>
       ///   One culture's jealousy rules exactly as they are WRITTEN in jealousy_cultures.json, before anything is
       ///   parsed. The host's own DTO fills it, so the shape of the file and the shape of this record stay one
       ///   thing rather than two that can disagree.
@@ -141,6 +137,10 @@ namespace CalradiaRemembers.Logic
       }
 
       /// <summary>Reads one culture's written rules into the rule the mod actually applies.</summary>
+      /// <remarks>
+      ///   Builds a culture from the raw JSON values. Unrecognised or missing strings degrade to
+      ///   the strictly-monogamous defaults, so an unlisted or mistyped culture stays safe.
+      /// </remarks>
       public static JealousyCulture FromRaw(JealousyCultureRaw raw)
       {
          raw ??= new JealousyCultureRaw();

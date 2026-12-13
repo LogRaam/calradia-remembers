@@ -673,11 +673,6 @@ namespace CalradiaRemembers.WorldEvents
             : (int?) null;
 
       /// <summary>
-      ///   The grounded target this instigator would autonomously plot against, or null. Reuses the same kin-safe,
-      ///   already-disliked, no-faction-leader selection pledge_against relies on
-      ///   (<see cref="AutonomousSchemePolicy.SelectAutonomousTarget" />), and never the player or the player's clan.
-      /// </summary>
-      /// <summary>
       ///   The head of a house grown too strong that this house head would plot against (30/10/2026), or null:
       ///   <see cref="AutonomousSchemePolicy.SelectOvershadowingTarget" /> over the heads of the realms' houses and the
       ///   player's own (Gabriel, 30/10/2026: the player's house too, once it dominates). Only a house head weighs it.
@@ -711,6 +706,11 @@ namespace CalradiaRemembers.WorldEvents
          return AutonomousSchemePolicy.SelectOvershadowingTarget(candidates);
       }
 
+      /// <summary>
+      ///   The grounded target this instigator would autonomously plot against, or null. Reuses the same kin-safe,
+      ///   already-disliked, no-faction-leader selection pledge_against relies on
+      ///   (<see cref="AutonomousSchemePolicy.SelectAutonomousTarget" />), and never the player or the player's clan.
+      /// </summary>
       private string SelectAutonomousTargetFor(Hero instigator)
       {
          var candidates = new List<AutonomousSchemePolicy.SchemeTargetCandidate>();

@@ -46,14 +46,6 @@ namespace CalradiaRemembers.Logic.Assemblies
     public static class ClaimantSupportPolicy
     {
         /// <summary>
-        ///   Decides the backing, in the SAME gate order SettleSupportClaimant enforced inline (bridge is law):
-        ///   the backer must be a live free lord; they must lead a clan of their own that is not the player's;
-        ///   that clan must sit in the player's own kingdom; and the relation-scaled grant
-        ///   (<see cref="Logic.CourtActionPolicy.InfluenceGrant" />) must be positive and affordable
-        ///   (<see cref="Logic.CourtActionPolicy.CanAffordInfluenceGrant" />). A zero or negative relation yields a
-        ///   zero grant, so a hostile vassal can never appear to back the player.
-        /// </summary>
-        /// <summary>
         ///   What is known about the lord being asked to back a claimant, read off the campaign by the caller.
         ///   Named rather than positional (2026-09-10): SIX booleans in a row, where "is of the player's own
         ///   house" and "is in the player's kingdom" are both just true and mean opposite things to the answer.
@@ -86,6 +78,14 @@ namespace CalradiaRemembers.Logic.Assemblies
         }
 
         /// <summary>Whether this lord will back the claim, and with how much. Unknown facts find no backer.</summary>
+        /// <remarks>
+        ///   Decides the backing, in the SAME gate order SettleSupportClaimant enforced inline (bridge is law):
+        ///   the backer must be a live free lord; they must lead a clan of their own that is not the player's;
+        ///   that clan must sit in the player's own kingdom; and the relation-scaled grant
+        ///   (<see cref="Logic.CourtActionPolicy.InfluenceGrant" />) must be positive and affordable
+        ///   (<see cref="Logic.CourtActionPolicy.CanAffordInfluenceGrant" />). A zero or negative relation yields a
+        ///   zero grant, so a hostile vassal can never appear to back the player.
+        /// </remarks>
         public static ClaimantSupportResult Evaluate(ClaimantBackerFacts facts)
         {
             if (facts == null) return new ClaimantSupportResult(ClaimantSupportOutcome.NotFound, 0);

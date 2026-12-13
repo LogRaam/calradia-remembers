@@ -135,13 +135,6 @@ namespace CalradiaRemembers.Mapping
       }
 
       /// <summary>
-      ///   The heroes named in <paramref name="playerMessage" />, each paired with the display name and
-      ///   relation category <see cref="Resolve" /> itself uses. Exposed so <c>ExternalVerbAdapter</c>'s
-      ///   pre-response entity resolution (Extension Surface actions guidance) reuses the SAME
-      ///   tokenisation/matching this class already does, rather than reimplementing it. Never null; empty
-      ///   when <paramref name="npc" /> is null, the message is blank, or nothing matches.
-      /// </summary>
-      /// <summary>
       ///   The heroes <paramref name="text" /> names, as the prompt's hint would show them (the likeliest meant, the
       ///   speaker's namesakes skipped): the story archive's thread keys for people (StoryThreadKeys, 17/11/2026).
       /// </summary>
@@ -152,6 +145,13 @@ namespace CalradiaRemembers.Mapping
          return mentioned.Count == 0 ? new List<string>() : SelectForPrompt(npc, mentioned, text).Shown;
       }
 
+      /// <summary>
+      ///   The heroes named in <paramref name="playerMessage" />, each paired with the display name and
+      ///   relation category <see cref="Resolve" /> itself uses. Exposed so <c>ExternalVerbAdapter</c>'s
+      ///   pre-response entity resolution (Extension Surface actions guidance) reuses the SAME
+      ///   tokenisation/matching this class already does, rather than reimplementing it. Never null; empty
+      ///   when <paramref name="npc" /> is null, the message is blank, or nothing matches.
+      /// </summary>
       internal static List<(Hero Hero, string FullName, string Relationship)> ResolveMentionedHeroes(Hero npc, string playerMessage)
       {
          var result = new List<(Hero Hero, string FullName, string Relationship)>();

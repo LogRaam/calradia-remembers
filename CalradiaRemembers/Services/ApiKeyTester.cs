@@ -201,14 +201,6 @@ namespace CalradiaRemembers.Services
       }
 
       /// <summary>
-      ///   One-token-tests every configured model: the roleplay model, then the NSFW model when
-      ///   it is set and different (sekiz5's translation, 07/11/2026, found the hint naming a 'consensual model' the
-      ///   menu no longer shows: that hidden legacy field now only feeds the NSFW model's fallback, so the NSFW
-      ///   model as scenes resolve it is what gets tested). Two model fields are two chances at a typo, and an explicit id
-      ///   that only fails when a scene flips the mode is the worst place to find out — so the
-      ///   Test button exercises both up front. Returns the popup title and body.
-      /// </summary>
-      /// <summary>
       ///   After the one-word test passed, sends one request of CR's real size (YubYub02, 24/11/2026: the button said
       ///   "ready to play" and every message in the game failed at once, refused by a model loaded with a short
       ///   context). Returns the popup title and body: the OK body with the size it held, or the context advice.
@@ -269,6 +261,14 @@ namespace CalradiaRemembers.Services
          }
       }
 
+      /// <summary>
+      ///   One-token-tests every configured model: the roleplay model, then the NSFW model when
+      ///   it is set and different (sekiz5's translation, 07/11/2026, found the hint naming a 'consensual model' the
+      ///   menu no longer shows: that hidden legacy field now only feeds the NSFW model's fallback, so the NSFW
+      ///   model as scenes resolve it is what gets tested). Two model fields are two chances at a typo, and an explicit id
+      ///   that only fails when a scene flips the mode is the worst place to find out, so the
+      ///   Test button exercises both up front. Returns the popup title and body.
+      /// </summary>
       private static async Task<(string title, string body)> TestConfiguredModelsAsync(
          Func<string, Task<(bool ok, string err)>> testModel,
          string roleplayModel,

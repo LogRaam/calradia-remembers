@@ -1091,11 +1091,6 @@ namespace CalradiaRemembers.Mapping
       }
 
       /// <summary>
-      ///   Composes a hero's appearance block from derived body facts plus any authored prose, in the given
-      ///   voice, then what other mods add of their looks (CrAppearance, since 2.8.4), never changing CR's own. Returns
-      ///   null (renders nothing) for a null hero or when nothing stands out, no prose exists and no mod adds a line.
-      /// </summary>
-      /// <summary>
       ///   What other mods write in one section of a character's text (CrCharacterText), for this prompt's level; null when
       ///   nothing. The player's is read as seen by another, an NPC's as their own.
       /// </summary>
@@ -1104,6 +1099,11 @@ namespace CalradiaRemembers.Mapping
             ? null
             : CharacterTextComposer.ForPrompt(CrCharacterText.PiecesFor(hero.StringId, hero == Hero.MainHero, hero == Hero.MainHero), section, ModSettings.LeanPrompt);
 
+      /// <summary>
+      ///   Composes a hero's appearance block from derived body facts plus any authored prose, in the given
+      ///   voice, then what other mods add of their looks (CrAppearance, since 2.8.4), never changing CR's own. Returns
+      ///   null (renders nothing) for a null hero or when nothing stands out, no prose exists and no mod adds a line.
+      /// </summary>
       internal static string ComposeAppearance(Hero hero, AppearanceVoice voice)
       {
          if (hero == null) return null;
@@ -1244,11 +1244,6 @@ namespace CalradiaRemembers.Mapping
       }
 
       /// <summary>
-      ///   True when the player carries real political weight (a clan of noble standing or
-      ///   notable influence), so a bandit might suspect a valuable, ransomable figure — even
-      ///   without knowing the name. Never exposes the actual identity.
-      /// </summary>
-      /// <summary>
       ///   True when <paramref name="hero" /> is a member of a bandit clan (a nemesis boss), so his captor voice should
       ///   coarsen to a brigand's.
       /// </summary>
@@ -1310,6 +1305,11 @@ namespace CalradiaRemembers.Mapping
          return false;
       }
 
+      /// <summary>
+      ///   True when the player carries real political weight (a clan of noble standing or
+      ///   notable influence), so a bandit might suspect a valuable, ransomable figure, even
+      ///   without knowing the name. Never exposes the actual identity.
+      /// </summary>
       private static bool PlayerLooksImportant()
       {
          try
@@ -1605,18 +1605,6 @@ namespace CalradiaRemembers.Mapping
       }
 
       /// <summary>
-      ///   Stance mechanical behaviour-gating (increment 1, Fear): true when the held captive's live
-      ///   Fear/Respect and traits, run through the SAME <see cref="StanceGatePolicy.ResolveCoercion" />
-      ///   the bridge consults before actually releasing them, resolve to
-      ///   <see cref="CoercionOutcome.YieldsSofterTerms" /> — so the freedom-bargain prompt can ask for
-      ///   notably harsher terms. Advice only: <see cref="EncounterContext.CaptiveFearCoerced" /> never
-      ///   itself changes anything, it only colours what the LLM proposes; the bridge remains the law
-      ///   that plants the hidden grudge on an actual yield. Mirrors the freedom bargain's own
-      ///   NpcIsCaptive eligibility gate (<c>PromptBuilder.AppendPrisonerFreedomBargain</c>) so the note
-      ///   never appears when the bargain itself is not taught. A null profile (no stance ever tracked)
-      ///   leaves it false, same as the bridge's own untracked-captive default.
-      /// </summary>
-      /// <summary>
       ///   What a captive of the player may offer for her freedom (CaptiveOfferPolicy; Maifailun and Gabriel, 14/10/2026).
       ///   Null for anyone who is not the player's captive. Ransom is paid by her house's head (herself when she leads it).
       ///   Internal (not private) so the bridge's counter_offer executor can re-decide the SAME offer at execution,
@@ -1657,6 +1645,18 @@ namespace CalradiaRemembers.Mapping
          }
       }
 
+      /// <summary>
+      ///   Stance mechanical behaviour-gating (increment 1, Fear): true when the held captive's live
+      ///   Fear/Respect and traits, run through the SAME <see cref="StanceGatePolicy.ResolveCoercion" />
+      ///   the bridge consults before actually releasing them, resolve to
+      ///   <see cref="CoercionOutcome.YieldsSofterTerms" />, so the freedom-bargain prompt can ask for
+      ///   notably harsher terms. Advice only: <see cref="EncounterContext.CaptiveFearCoerced" /> never
+      ///   itself changes anything, it only colours what the LLM proposes; the bridge remains the law
+      ///   that plants the hidden grudge on an actual yield. Mirrors the freedom bargain's own
+      ///   NpcIsCaptive eligibility gate (<c>PromptBuilder.AppendPrisonerFreedomBargain</c>) so the note
+      ///   never appears when the bargain itself is not taught. A null profile (no stance ever tracked)
+      ///   leaves it false, same as the bridge's own untracked-captive default.
+      /// </summary>
       private static bool ResolveCaptiveFearCoerced(Hero hero, NpcProfile profile, PlayerStatusVsNpc playerStatus)
       {
          try
@@ -1837,19 +1837,6 @@ namespace CalradiaRemembers.Mapping
       }
 
       /// <summary>
-      ///   True when the NPC and the player share a deep enough romantic bond
-      ///   (status ≥ Intimate, not yet Committed, reputation ≥ 60, orientation-compatible)
-      ///   that a consort bond is conceivable. Available even if the player is already wed —
-      ///   the consort path bypasses the native marriage engine entirely.
-      /// </summary>
-      /// <summary>
-      ///   Open relationship (Inc 2): true only for a COMMITTED partner of the player (the player's own spouse,
-      ///   or a consort/committed bond) who is not ALREADY on open terms. Gates the prompt's open_relationship
-      ///   teaching so it is offered only where a real bond exists to open, never to a stranger or a mere
-      ///   flirtation. The bridge re-validates the same guard at execution (the prompt is advice, the bridge is
-      ///   law).
-      /// </summary>
-      /// <summary>
       ///   Plural acceptance (22/09/2026, yozakura12): true when this committed partner may be asked to accept
       ///   that the PLAYER keeps others while she remains his alone. Asks the SAME pure rule the bridge asks at
       ///   execution, through the SAME facts, so the prompt cannot promise what the bridge refuses: the two
@@ -1864,6 +1851,13 @@ namespace CalradiaRemembers.Mapping
          catch { return false; }
       }
 
+      /// <summary>
+      ///   Open relationship (Inc 2): true only for a COMMITTED partner of the player (the player's own spouse,
+      ///   or a consort/committed bond) who is not ALREADY on open terms. Gates the prompt's open_relationship
+      ///   teaching so it is offered only where a real bond exists to open, never to a stranger or a mere
+      ///   flirtation. The bridge re-validates the same guard at execution (the prompt is advice, the bridge is
+      ///   law).
+      /// </summary>
       private static bool ResolveOpenRelationshipEligible(Hero hero, NpcProfile profile)
       {
          if (hero == null || Hero.MainHero == null) return false;
@@ -1903,6 +1897,12 @@ namespace CalradiaRemembers.Mapping
          return HeroLabel.Describe(new HeroLabel.HeroNaming {Name = lover.Name?.ToString(), ClanName = lover.Clan?.Name?.ToString(), CultureName = lover.Culture?.Name?.ToString()});
       }
 
+      /// <summary>
+      ///   True when the NPC and the player share a deep enough romantic bond
+      ///   (status ≥ Intimate, not yet Committed, reputation ≥ 60, orientation-compatible)
+      ///   that a consort bond is conceivable. Available even if the player is already wed:
+      ///   the consort path bypasses the native marriage engine entirely.
+      /// </summary>
       private static bool ResolveConsortEligible(Hero hero, NpcProfile profile)
       {
          if (hero == null || Hero.MainHero == null) return false;
@@ -2217,10 +2217,6 @@ namespace CalradiaRemembers.Mapping
             : string.Join("\n", lines);
       }
 
-      /// <summary>
-      ///   When this NPC sought the player out by intercepting them on the map, a one-shot opening
-      ///   directive (consumed so it only colours the first turn). Null in an ordinary conversation.
-      /// </summary>
       /// <summary>The terms a liege holds the player to for sitting out his war (the vassal war duty); null when nothing is owed.</summary>
       private static string WarDutyTerms(Hero hero)
       {
@@ -2255,6 +2251,10 @@ namespace CalradiaRemembers.Mapping
          }
       }
 
+      /// <summary>
+      ///   When this NPC sought the player out by intercepting them on the map, a one-shot opening
+      ///   directive (consumed so it only colours the first turn). Null in an ordinary conversation.
+      /// </summary>
       private static string ResolveInterceptionReason(Hero hero)
       {
          try { return InterceptionBehavior.Instance?.ConsumeInterceptionReason(hero); }
@@ -2372,16 +2372,6 @@ namespace CalradiaRemembers.Mapping
       }
 
       /// <summary>
-      ///   recruit_notable: true when this NPC is a settlement notable the player can persuade to leave their
-      ///   post and take service. The teaching-gate half of the shared <see cref="NotableRecruitmentPolicy" />
-      ///   decision the bridge re-runs before executing
-      ///   (<see cref="GameState.BannerlordGameStateBridge.ExecuteRecruitNotable" />). The successor fact is read
-      ///   from the SAME authority the executor uses
-      ///   (<see cref="GameState.BannerlordGameStateBridge.FindNotableSuccessor" />), so the offer never appears
-      ///   unless a real replacement exists for the town. Regard is the mod's own personal ledger, never the
-      ///   possibly-unsynced clan relation. Never taught to a lord, wanderer, prisoner or stranger.
-      /// </summary>
-      /// <summary>
       ///   take_into_service: the player's own companions THIS lord could take into their household, by name,
       ///   or null when there is nobody to give over (which is also how the verb stays untaught).
       ///   <para>
@@ -2471,6 +2461,16 @@ namespace CalradiaRemembers.Mapping
          }
       }
 
+      /// <summary>
+      ///   recruit_notable: true when this NPC is a settlement notable the player can persuade to leave their
+      ///   post and take service. The teaching-gate half of the shared <see cref="NotableRecruitmentPolicy" />
+      ///   decision the bridge re-runs before executing
+      ///   (<see cref="GameState.BannerlordGameStateBridge.ExecuteRecruitNotable" />). The successor fact is read
+      ///   from the SAME authority the executor uses
+      ///   (<see cref="GameState.BannerlordGameStateBridge.FindNotableSuccessor" />), so the offer never appears
+      ///   unless a real replacement exists for the town. Regard is the mod's own personal ledger, never the
+      ///   possibly-unsynced clan relation. Never taught to a lord, wanderer, prisoner or stranger.
+      /// </summary>
       private static bool ResolveCanRecruitNotable(Hero hero, NpcProfile profile)
       {
          try
@@ -2777,22 +2777,6 @@ namespace CalradiaRemembers.Mapping
       }
 
       /// <summary>
-      ///   Returns the NPC's kingdom name when the NPC truly RULES that kingdom (unlike
-      ///   <see cref="ResolveMercenaryOfferKingdom" />, any lord may offer a mercenary contract, but only the
-      ///   ruler may grant vassalage) AND the player's clan is not already a full vassal of a kingdom (see
-      ///   <see cref="VassalageOfferPolicy.CanJoin" />, the same pure gate <c>ExecuteJoinAsVassal</c> re-checks
-      ///   at commit time). Null otherwise, the vassalage-offer section is then not taught at all.
-      /// </summary>
-      /// <summary>The realm this hero actually rules, or null. No further condition: it states who they are.</summary>
-      /// <summary>
-      ///   Who this character is, for the knowledge factory. Plain engine reads; the RULE about what any of it
-      ///   entitles them to know lives in the SDK, pure and unit-tested, never here.
-      /// </summary>
-      /// <summary>
-      ///   Who is listening, so a pack can decide what would actually be SAID rather than only what is known.
-      ///   A confidence is not given to a room, and not to someone barely known.
-      /// </summary>
-      /// <summary>
       ///   The season, the hour, the weather, and where on the map they are standing. Every value is one engine
       ///   read; nothing is inferred and nothing is stored.
       ///   <para>
@@ -2902,6 +2886,10 @@ namespace CalradiaRemembers.Mapping
             from.StepTo(to), (float) Math.Sqrt(SquaredDistance(party.GetPosition2D, place.GetPosition2D)));
       }
 
+      /// <summary>
+      ///   Who is listening, so a pack can decide what would actually be SAID rather than only what is known.
+      ///   A confidence is not given to a room, and not to someone barely known.
+      /// </summary>
       private static ListeningAudience BuildListeningAudience(NpcProfile profile, IReadOnlyList<WitnessEntry> witnesses)
          => new() {
             Regard = profile?.ReputationWithPlayer ?? 0,
@@ -3018,17 +3006,6 @@ namespace CalradiaRemembers.Mapping
       }
 
       /// <summary>
-      ///   The standing of this character's OWN house, read live and thrown away with the encounter. Derived,
-      ///   never stored: a persisted copy would be a second world model beside Bannerlord's, which this project
-      ///   already pays for twice (two diverging regard ledgers, and romantic profiles generated once so later
-      ///   rule changes never reach existing heroes).
-      ///   <para>
-      ///     Returns null when there is no house, and the pack reads that as UNSUPPLIED rather than as a house
-      ///     with nothing: the completeness sweep needs those two to stay distinguishable, because their
-      ///     confusion is the fkasad class of bug.
-      ///   </para>
-      /// </summary>
-      /// <summary>
       ///   The realms <paramref name="mine" /> was at war with on the day <paramref name="hero" /> was taken
       ///   (CellDoorPolicy.AtWarWhenTaken), from today's wars and the dated war and peace events since; today's when the
       ///   capture day is unknown (the pack then names no war at all for a man cut off).
@@ -3056,6 +3033,17 @@ namespace CalradiaRemembers.Mapping
          catch { return atWarNow; }
       }
 
+      /// <summary>
+      ///   The standing of this character's OWN house, read live and thrown away with the encounter. Derived,
+      ///   never stored: a persisted copy would be a second world model beside Bannerlord's, which this project
+      ///   already pays for twice (two diverging regard ledgers, and romantic profiles generated once so later
+      ///   rule changes never reach existing heroes).
+      ///   <para>
+      ///     Returns null when there is no house, and the pack reads that as UNSUPPLIED rather than as a house
+      ///     with nothing: the completeness sweep needs those two to stay distinguishable, because their
+      ///     confusion is the fkasad class of bug.
+      ///   </para>
+      /// </summary>
       private static HouseStandingFacts BuildHouseStanding(Hero hero)
       {
          Clan clan = hero?.Clan;
@@ -3131,7 +3119,6 @@ namespace CalradiaRemembers.Mapping
          }
       }
 
-      /// <summary>One place, as the engine currently has it. Bands, because a lord has never counted any of it.</summary>
       /// <summary>
       ///   A town as its own gang leader knows it, in the seat pack's bands: the scout_town report reads the same facts
       ///   the gang leader's prompt was given (01/10/2026), so what he says and what is recorded cannot disagree.
@@ -3139,6 +3126,7 @@ namespace CalradiaRemembers.Mapping
       internal static SeatFacts ReadTownAsItsNotablesKnowIt(Settlement place)
          => place == null ? null : ReadSeat(place, SeatRole.Notable);
 
+      /// <summary>One place, as the engine currently has it. Bands, because a lord has never counted any of it.</summary>
       private static SeatFacts ReadSeat(Settlement place, SeatRole role)
       {
          Town town = place.Town;
@@ -3464,14 +3452,14 @@ namespace CalradiaRemembers.Mapping
          }
       }
 
+      /// <summary>The own_body hurt band, for the mood of the day (DayMoodReader) to read the same body.</summary>
+      internal static HurtBand ReadHurtFor(Hero hero) => ReadHurt(hero);
+
       /// <summary>
       ///   The band, decided by a pure policy so all four of its answers can be shown to be reachable. The
       ///   first version of this lived here inline and TWO of its four were impossible - see BodyHurtPolicy for
       ///   the seeded lord at 60% health who answered "I fare well enough".
       /// </summary>
-      /// <summary>The own_body hurt band, for the mood of the day (DayMoodReader) to read the same body.</summary>
-      internal static HurtBand ReadHurtFor(Hero hero) => ReadHurt(hero);
-
       private static HurtBand ReadHurt(Hero hero)
       {
          switch (BodyHurtPolicy.Read(hero.HitPoints, hero.MaxHitPoints, hero.IsWounded, hero.WoundedHealthLimit))
@@ -3861,16 +3849,6 @@ namespace CalradiaRemembers.Mapping
       }
 
       /// <summary>
-      ///   A hero's STATION facts, and nothing else: what they rule, head, govern, or hold. Returned as an
-      ///   EncounterContext because that is what <see cref="NpcMemoryService.Core.Knowledge.StationPack" />
-      ///   reads, so the one-clause form the COUNCIL needs and the paragraphs a private word needs are two
-      ///   renderings of one set of facts rather than two opinions about what a station is.
-      ///
-      ///   Exists because the council had none of this at all: a seated governor did not know he governed and
-      ///   a seated king did not know he ruled, which is the Derthert/Garios failure StationPack was written
-      ///   to end, still live in a whole conversation mode (audit, 15/09/2026).
-      /// </summary>
-      /// <summary>
       ///   The tales of the hero's OWN people (their culture, not their realm's: a Battanian sworn to Vlandia grew up on
       ///   Battanian tales), with the one they love best first, and those another mod gives this very character
       ///   (CrFolklore, since 2.8.4). Null when neither has any.
@@ -4042,6 +4020,16 @@ namespace CalradiaRemembers.Mapping
          };
       }
 
+      /// <summary>
+      ///   A hero's STATION facts, and nothing else: what they rule, head, govern, or hold. Returned as an
+      ///   EncounterContext because that is what <see cref="NpcMemoryService.Core.Knowledge.StationPack" />
+      ///   reads, so the one-clause form the COUNCIL needs and the paragraphs a private word needs are two
+      ///   renderings of one set of facts rather than two opinions about what a station is.
+      ///
+      ///   Exists because the council had none of this at all: a seated governor did not know he governed and
+      ///   a seated king did not know he ruled, which is the Derthert/Garios failure StationPack was written
+      ///   to end, still live in a whole conversation mode (audit, 15/09/2026).
+      /// </summary>
       public static EncounterContext StationContextFor(Hero hero)
          => new() {
             RuledRealmName = ResolveRuledRealmName(hero),
@@ -4062,6 +4050,7 @@ namespace CalradiaRemembers.Mapping
          return post == PartyPost.None ? null : post.ToString().ToLowerInvariant();
       }
 
+      /// <summary>The realm this hero actually rules, or null. No further condition: it states who they are.</summary>
       private static string ResolveRuledRealmName(Hero hero)
          => hero?.MapFaction is Kingdom k && k.Leader == hero ? k.Name?.ToString() : null;
 
@@ -4072,6 +4061,13 @@ namespace CalradiaRemembers.Mapping
       private static string ResolveRuledRealmRulerTitle(Hero hero)
          => hero?.MapFaction is Kingdom k && k.Leader == hero ? k.EncyclopediaRulerTitle?.ToString() : null;
 
+      /// <summary>
+      ///   Returns the NPC's kingdom name when the NPC truly RULES that kingdom (unlike
+      ///   <see cref="ResolveMercenaryOfferKingdom" />, any lord may offer a mercenary contract, but only the
+      ///   ruler may grant vassalage) AND the player's clan is not already a full vassal of a kingdom (see
+      ///   <see cref="VassalageOfferPolicy.CanJoin" />, the same pure gate <c>ExecuteJoinAsVassal</c> re-checks
+      ///   at commit time). Null otherwise, the vassalage-offer section is then not taught at all.
+      /// </summary>
       private static string ResolveVassalOfferKingdom(Hero hero)
       {
          if (hero is not {IsLord: true}) return null;
@@ -4416,11 +4412,6 @@ namespace CalradiaRemembers.Mapping
       }
 
       /// <summary>
-      ///   The single greatest realm-level happening (a war declared, a peace struck) this NPC has heard
-      ///   of — "the talk of all the realm". Drawn from the same awareness store as the rumours, best-known
-      ///   first; null when none has reached them. Surfaced apart from the personal rumour list.
-      /// </summary>
-      /// <summary>
       ///   The places that are home to <paramref name="hero" /> for the news: where they live or stand, the lands bound to it,
       ///   and their house's fiefs.
       /// </summary>
@@ -4463,6 +4454,11 @@ namespace CalradiaRemembers.Mapping
          }
       }
 
+      /// <summary>
+      ///   The single greatest realm-level happening (a war declared, a peace struck) this NPC has heard
+      ///   of: "the talk of all the realm". Drawn from the same awareness store as the rumours, best-known
+      ///   first; null when none has reached them. Surfaced apart from the personal rumour list.
+      /// </summary>
       private static string ResolveRealmNews(Hero hero)
       {
          try
@@ -4534,13 +4530,6 @@ namespace CalradiaRemembers.Mapping
       }
 
       /// <summary>
-      ///   True when this NPC is one of the player's OWN companions, bonded deeply enough through shared war
-      ///   (regard ≥ 50, orientation-compatible, not already attached), that they could become the player's
-      ///   discreet secret lover. Unlike the consort bond, it does NOT require a prior Intimate arc: the depth of
-      ///   the comrade bond is what makes the confession plausible. The adult-content gate is applied in the
-      ///   prompt (AppendSecretLoverProposal) and at the audience trigger, not here.
-      /// </summary>
-      /// <summary>
       ///   Mystery-lover pillar (phase 3b): the subject label to name in the prompt when THIS NPC is recorded in
       ///   the knowledge ledger as knowing the player is that subject's secret lover (learned only because the
       ///   player confessed it, or because it propagated from one who was told). Adult-gated here, alongside the
@@ -4590,6 +4579,13 @@ namespace CalradiaRemembers.Mapping
          return false;
       }
 
+      /// <summary>
+      ///   True when this NPC is one of the player's OWN companions, bonded deeply enough through shared war
+      ///   (regard ≥ 50, orientation-compatible, not already attached), that they could become the player's
+      ///   discreet secret lover. Unlike the consort bond, it does NOT require a prior Intimate arc: the depth of
+      ///   the comrade bond is what makes the confession plausible. The adult-content gate is applied in the
+      ///   prompt (AppendSecretLoverProposal) and at the audience trigger, not here.
+      /// </summary>
       private static bool ResolveSecretLoverEligible(Hero hero, NpcProfile profile)
          => SecretBondEligibility.IsEligible(SecretBondFactsFor(hero, profile));
 
@@ -4788,18 +4784,6 @@ namespace CalradiaRemembers.Mapping
          };
       }
 
-      /// <summary>
-      ///   Grudges pillar: at most the per-NPC cap of dominant LIVE grudges this NPC nurses against the
-      ///   player, each rendered as one chronicler-voice sentence via <see cref="GrudgeNarrator.PromptLine" />
-      ///   (numberless, mirroring the knownness gate — named openly when known, concealed when hidden),
-      ///   joined by newlines. Null when the NPC nurses no live grudge worth voicing this turn.
-      /// </summary>
-      /// <summary>
-      ///   The station-matched behavior guidelines for this speaker (gang leader, notable, wanderer),
-      ///   or null so the base lordly register applies. Fixes the player-reported "gang leader rising
-      ///   from her throne" greeting: the voice register follows the SPEAKER's station, including for
-      ///   witness-routed turns, since the context is rebuilt per speaker.
-      /// </summary>
       /// <summary>The station the behaviour guidelines follow (StationGuidelinesPolicy), or null for the lordly register.</summary>
       private static string StationKeyOf(Hero hero)
       {
@@ -4811,6 +4795,12 @@ namespace CalradiaRemembers.Mapping
          return StationGuidelinesPolicy.ResolveStationKey(hero.Occupation.ToString(), isPlayerCompanion, holdsFief);
       }
 
+      /// <summary>
+      ///   The station-matched behavior guidelines for this speaker (gang leader, notable, wanderer),
+      ///   or null so the base lordly register applies. Fixes the player-reported "gang leader rising
+      ///   from her throne" greeting: the voice register follows the SPEAKER's station, including for
+      ///   witness-routed turns, since the context is rebuilt per speaker.
+      /// </summary>
       internal static string ResolveStationGuidelines(Hero hero)
       {
          if (hero == null) return null;
@@ -4840,22 +4830,6 @@ namespace CalradiaRemembers.Mapping
          return FactionGuidelinesPolicy.NarrowToOwnCulture(new GuidelinesNarrowing {Guidelines = text, CultureName = hero.Culture?.Name?.ToString(), FactionName = FactionGuidelinesPolicy.RealmOfOwnPeople(new RealmPeopleFacts {RealmName = hero.MapFaction?.Name?.ToString(), RealmCultureId = hero.MapFaction?.Culture?.StringId, CharacterCultureId = hero.Culture?.StringId})});
       }
 
-      /// <summary>
-      ///   A SECOND, message-relevant world-fact block: known facts this NPC would plausibly know that bear
-      ///   specifically on what the player just said, deterministic (no LLM call anywhere in this path).
-      ///   Fixes a modder report: awareness alone (the ambient news pack's small top-N by
-      ///   magnitude/faction/distance/recency) starves a fact the NPC DOES know but that never ranked high
-      ///   enough to make the ambient cut, so a pointed question about it got a hallucinated answer instead
-      ///   of the real one. Order is mandatory and never reversed: the KNOWLEDGE gate
-      ///   (<see cref="WorldEventStore.GetKnownEventsRated" />) runs FIRST over a generous candidate pool, THEN
-      ///   <see cref="WorldFactRelevancePolicy" /> ranks only the survivors against the message, so a fact the
-      ///   NPC would not plausibly know can never surface merely because the player asked about it. Best-effort
-      ///   de-dup against the ambient realm-news selection and
-      ///   <see cref="ResolveRealmNews" />'s own pick (both drawn from the identical rated query, so the same
-      ///   ids line up) so a fact is never shown twice under two headers; player-deed events are excluded here
-      ///   too, they are already covered, attributed, by <see cref="ResolvePlayerDeedsHeard" />. Null when
-      ///   nothing relevant surfaces.
-      /// </summary>
       /// <summary>
       ///   The passages of fed events' full texts (ExternalWorldEvent.Details) that answer the player's words, for events this
       ///   character already knows (the same awareness gate, run first). Bellum Civile / AI Rebel Relay request (17/11/2026):
@@ -4900,6 +4874,22 @@ namespace CalradiaRemembers.Mapping
       private static string JoinBlocks(string a, string b)
          => string.IsNullOrWhiteSpace(a) ? b : string.IsNullOrWhiteSpace(b) ? a : a + "\n" + b;
 
+      /// <summary>
+      ///   A SECOND, message-relevant world-fact block: known facts this NPC would plausibly know that bear
+      ///   specifically on what the player just said, deterministic (no LLM call anywhere in this path).
+      ///   Fixes a modder report: awareness alone (the ambient news pack's small top-N by
+      ///   magnitude/faction/distance/recency) starves a fact the NPC DOES know but that never ranked high
+      ///   enough to make the ambient cut, so a pointed question about it got a hallucinated answer instead
+      ///   of the real one. Order is mandatory and never reversed: the KNOWLEDGE gate
+      ///   (<see cref="WorldEventStore.GetKnownEventsRated" />) runs FIRST over a generous candidate pool, THEN
+      ///   <see cref="WorldFactRelevancePolicy" /> ranks only the survivors against the message, so a fact the
+      ///   NPC would not plausibly know can never surface merely because the player asked about it. Best-effort
+      ///   de-dup against the ambient realm-news selection and
+      ///   <see cref="ResolveRealmNews" />'s own pick (both drawn from the identical rated query, so the same
+      ///   ids line up) so a fact is never shown twice under two headers; player-deed events are excluded here
+      ///   too, they are already covered, attributed, by <see cref="ResolvePlayerDeedsHeard" />. Null when
+      ///   nothing relevant surfaces.
+      /// </summary>
       internal static string ResolveQueryRelevantFacts(Hero hero, string playerMessage, int today)
       {
          if (hero == null || string.IsNullOrWhiteSpace(playerMessage)) return null;

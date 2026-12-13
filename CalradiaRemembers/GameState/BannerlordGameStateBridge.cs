@@ -3231,18 +3231,6 @@ namespace CalradiaRemembers.GameState
       }
 
       /// <summary>
-      ///   grant_fief (2026-08-05, suzerain-command batch, council + 1:1): the player, AS SOVEREIGN, grants one of
-      ///   their crown fiefs to the conversation NPC's house. The conversation NPC IS the recipient vassal; the fief
-      ///   is named in the action's target_fief field. This 1:1 executor grounds the action from the conversation
-      ///   (the recipient must be of a SEPARATE house, since a crown fief is granted across houses, never to the
-      ///   player's own clan), then calls the SAME shared core the council resolution runs
-      ///   (<see cref="CourtActionResolver.TryGrantFief" />), which re-validates every remaining invariant (recipient
-      ///   free, player still rules a kingdom, the fief is still one of ours) and charges the influence cost before
-      ///   the fief passes. Only TAUGHT when <see cref="EncounterContext.NpcCanBeGrantedFief" /> holds, but every
-      ///   guard is re-checked here and in the core: the prompt is advice, the bridge is law. A blank or ungroundable
-      ///   grant is surfaced as a refusal (never a silent null) so the transcript OOC note fires.
-      /// </summary>
-      /// <summary>
       ///   mediate_peace (third-party war mediation, 2026-08-06): the player, acting as a MEDIATOR in a 1:1
       ///   conversation with a FACTION LEADER (a king/ruler), brokers peace between that leader's faction and a
       ///   NAMED enemy faction (the action's target_faction field). The player's own faction need not be involved.
@@ -3337,6 +3325,18 @@ namespace CalradiaRemembers.GameState
          }
       }
 
+      /// <summary>
+      ///   grant_fief (2026-08-05, suzerain-command batch, council + 1:1): the player, AS SOVEREIGN, grants one of
+      ///   their crown fiefs to the conversation NPC's house. The conversation NPC IS the recipient vassal; the fief
+      ///   is named in the action's target_fief field. This 1:1 executor grounds the action from the conversation
+      ///   (the recipient must be of a SEPARATE house, since a crown fief is granted across houses, never to the
+      ///   player's own clan), then calls the SAME shared core the council resolution runs
+      ///   (<see cref="CourtActionResolver.TryGrantFief" />), which re-validates every remaining invariant (recipient
+      ///   free, player still rules a kingdom, the fief is still one of ours) and charges the influence cost before
+      ///   the fief passes. Only TAUGHT when <see cref="EncounterContext.NpcCanBeGrantedFief" /> holds, but every
+      ///   guard is re-checked here and in the core: the prompt is advice, the bridge is law. A blank or ungroundable
+      ///   grant is surfaced as a refusal (never a silent null) so the transcript OOC note fires.
+      /// </summary>
       private static ActionOutcome ExecuteGrantFief(GameAction action, Hero npcHero, ActionContext context)
       {
          try
@@ -4384,21 +4384,6 @@ namespace CalradiaRemembers.GameState
       }
 
       /// <summary>
-      ///   pledge_against (RP with teeth, increment 2): a lord, moved by genuine and standing enmity, vows
-      ///   to move against a named rival. This is a POLITICAL commitment ONLY — it launches a real scheme
-      ///   (slander or sabotage) via <see cref="WorldEvents.SchemeStore" /> and records a
-      ///   <see cref="TrackedCommitment" /> the world will hold the lord to; it never declares, nor implies,
-      ///   war. Only taught when <see cref="CourtActionResolver.ResolvePledgeRivalName" /> names a genuine
-      ///   rival, but every guard is re-checked here — the prompt is advice, the bridge is law: the target
-      ///   is re-resolved by name, kin are excluded again, and a lord may hold only one pledge at a time.
-      ///   Reuses an already-active scheme between the pair rather than erroring (<c>ForcePlot</c>'s own
-      ///   guard), so a lord already secretly plotting can still be held to account for it. The actual launch
-      ///   (scheme kind pick, <c>ForcePlot</c>, <see cref="TrackedCommitment" /> creation, and the promisor's own
-      ///   memory of it) is factored into <see cref="CourtActionResolver.LaunchPledge" /> (2026-08-04, Partie 1's
-      ///   council schemes kind), the SAME code path <c>CalradiaRemembers.Chat.CouncilLift.SettlePledgeAgainst</c>
-      ///   now calls too, so a pledge behaves identically whichever table struck it.
-      /// </summary>
-      /// <summary>
       ///   sway_opinion through its verb, as before; a sway that lands may answer a plead_case task (the person the
       ///   player spoke to, won over toward the lord who sent him; Lordfadooboo, fkasad, 01/10/2026).
       /// </summary>
@@ -4421,6 +4406,21 @@ namespace CalradiaRemembers.GameState
          return outcome;
       }
 
+      /// <summary>
+      ///   pledge_against (RP with teeth, increment 2): a lord, moved by genuine and standing enmity, vows
+      ///   to move against a named rival. This is a POLITICAL commitment ONLY, it launches a real scheme
+      ///   (slander or sabotage) via <see cref="WorldEvents.SchemeStore" /> and records a
+      ///   <see cref="TrackedCommitment" /> the world will hold the lord to; it never declares, nor implies,
+      ///   war. Only taught when <see cref="CourtActionResolver.ResolvePledgeRivalName" /> names a genuine
+      ///   rival, but every guard is re-checked here (the prompt is advice, the bridge is law): the target
+      ///   is re-resolved by name, kin are excluded again, and a lord may hold only one pledge at a time.
+      ///   Reuses an already-active scheme between the pair rather than erroring (<c>ForcePlot</c>'s own
+      ///   guard), so a lord already secretly plotting can still be held to account for it. The actual launch
+      ///   (scheme kind pick, <c>ForcePlot</c>, <see cref="TrackedCommitment" /> creation, and the promisor's own
+      ///   memory of it) is factored into <see cref="CourtActionResolver.LaunchPledge" /> (2026-08-04, Partie 1's
+      ///   council schemes kind), the SAME code path <c>CalradiaRemembers.Chat.CouncilLift.SettlePledgeAgainst</c>
+      ///   now calls too, so a pledge behaves identically whichever table struck it.
+      /// </summary>
       private static ActionOutcome ExecutePledgeAgainst(GameAction action, Hero npcHero, ActionContext context)
       {
          try
@@ -4672,14 +4672,6 @@ namespace CalradiaRemembers.GameState
          }
       }
 
-      /// <summary>
-      ///   True when <paramref name="faction" /> holds a live war against ANY other faction, not only the
-      ///   player's own (the author's C-guard concern: a lord whose realm is at war must stay home for his
-      ///   liege's muster call, not ride off in the player's own party and quietly weaken his faction). Walks the
-      ///   same Kingdoms + independent-Clans pool EncounterContextBuilder's own peace-mediation teaching draws
-      ///   from, so the teaching gate and this bridge re-check can never disagree. Guarded so a missing engine
-      ///   snapshot never throws mid-turn.
-      /// </summary>
       /// <summary>
       ///   True when this realm is at war with another REAL faction, the sense ride_with_me needs: a lord whose
       ///   realm is fighting a war stays home for his liege's muster instead of riding off with the player.
@@ -4934,15 +4926,6 @@ namespace CalradiaRemembers.GameState
       }
 
       /// <summary>
-      ///   open_relationship (Inc 2): the player and this COMMITTED partner have openly and mutually agreed to
-      ///   reciprocal OPEN terms, each free to love another. Sets <c>IsOpenArrangement = true</c> on the
-      ///   partner's romantic profile and persists it, so the jealousy system no longer counts her among the
-      ///   aggrieved (see <see cref="CalradiaRemembers.Logic.Romance.OpenRelationshipPolicy" />). GUARD (the bridge is law): the target
-      ///   must be the player's spouse, or a committed consort (<c>IsConsort</c> / <c>Status == Committed</c>);
-      ///   anything less is refused, never a silent no-op. Mirrors <see cref="ExecuteTakeAsConsort" />'s
-      ///   commitment path (mod-tracked only, no engine marriage call), with a hard partner-only guard.
-      /// </summary>
-      /// <summary>
       ///   accept_other_partners (22/09/2026, yozakura12): this committed partner accepts that the PLAYER keeps
       ///   other partners, while she herself remains his alone. A CLOSED, one-sided household, and deliberately
       ///   not <see cref="ExecuteOpenRelationship" />, which is reciprocal and suppresses her jealousy outright.
@@ -5003,6 +4986,15 @@ namespace CalradiaRemembers.GameState
          };
       }
 
+      /// <summary>
+      ///   open_relationship (Inc 2): the player and this COMMITTED partner have openly and mutually agreed to
+      ///   reciprocal OPEN terms, each free to love another. Sets <c>IsOpenArrangement = true</c> on the
+      ///   partner's romantic profile and persists it, so the jealousy system no longer counts her among the
+      ///   aggrieved (see <see cref="CalradiaRemembers.Logic.Romance.OpenRelationshipPolicy" />). GUARD (the bridge is law): the target
+      ///   must be the player's spouse, or a committed consort (<c>IsConsort</c> / <c>Status == Committed</c>);
+      ///   anything less is refused, never a silent no-op. Mirrors <see cref="ExecuteTakeAsConsort" />'s
+      ///   commitment path (mod-tracked only, no engine marriage call), with a hard partner-only guard.
+      /// </summary>
       private static ActionOutcome ExecuteOpenRelationship(Hero npcHero, ActionContext context)
       {
          try
@@ -5432,28 +5424,6 @@ namespace CalradiaRemembers.GameState
       }
 
       /// <summary>
-      ///   recruit_notable: a settlement NOTABLE (a town gang leader, headman, merchant, artisan, rural notable
-      ///   or preacher) has been persuaded, in conversation, to leave their post and swear into the player's
-      ///   clan as a COMPANION. Two author calls are honoured here: (1) the notable BEQUEATHS their gang/role to
-      ///   one of their own people in the SAME settlement, who is promoted so the town keeps a notable of that
-      ///   kind (never left vacant); (2) a starting RELATION BONUS is applied to represent the standing the
-      ///   notable brings from their gang. The prompt is advice, the bridge is law: the shared gate
-      ///   (<see cref="NotableRecruitmentPolicy" />) is re-run on LIVE facts (is a notable, alive, free, not
-      ///   already the player's, deep regard, and a real successor exists), and a refusal changes nothing.
-      ///   ORDERING (all-or-nothing as far as practical): the succession is attempted FIRST and must succeed
-      ///   before the notable joins, so a failed succession never leaves the recruit half-joined; only once the
-      ///   town has its replacement notable is the departing hero converted to a companion (occupation set to
-      ///   Wanderer so they read as a companion, not a notable, then <see cref="AddCompanionAction" /> +
-      ///   <see cref="AddHeroToPartyAction" />, which also removes them from the settlement's notable list).
-      ///
-      ///   LIMITS (documented): the successor is an EXISTING hero of the same settlement (a non-notable commoner
-      ///   when one is present, so no other post is disturbed; otherwise a fellow notable, whose own former
-      ///   specialty the engine's periodic notable spawn refills over time). A gang leader's alleys and any open
-      ///   issue are transferred to the successor; individual gang-member rosters are not modelled by the engine
-      ///   as heroes, so "the gang" is represented by the alleys, the role, and the standing (Power) that pass
-      ///   to the successor.
-      /// </summary>
-      /// <summary>
       ///   take_into_service (13/09/2026, Gabriel's ruling "un seigneur doit pouvoir recruter"): an NPC LORD
       ///   takes one of the player's own companions into their household. The companion leaves the player's
       ///   clan and party and joins the lord's clan and party.
@@ -5694,6 +5664,28 @@ namespace CalradiaRemembers.GameState
          }
       }
 
+      /// <summary>
+      ///   recruit_notable: a settlement NOTABLE (a town gang leader, headman, merchant, artisan, rural notable
+      ///   or preacher) has been persuaded, in conversation, to leave their post and swear into the player's
+      ///   clan as a COMPANION. Two author calls are honoured here: (1) the notable BEQUEATHS their gang/role to
+      ///   one of their own people in the SAME settlement, who is promoted so the town keeps a notable of that
+      ///   kind (never left vacant); (2) a starting RELATION BONUS is applied to represent the standing the
+      ///   notable brings from their gang. The prompt is advice, the bridge is law: the shared gate
+      ///   (<see cref="NotableRecruitmentPolicy" />) is re-run on LIVE facts (is a notable, alive, free, not
+      ///   already the player's, deep regard, and a real successor exists), and a refusal changes nothing.
+      ///   ORDERING (all-or-nothing as far as practical): the succession is attempted FIRST and must succeed
+      ///   before the notable joins, so a failed succession never leaves the recruit half-joined; only once the
+      ///   town has its replacement notable is the departing hero converted to a companion (occupation set to
+      ///   Wanderer so they read as a companion, not a notable, then <see cref="AddCompanionAction" /> +
+      ///   <see cref="AddHeroToPartyAction" />, which also removes them from the settlement's notable list).
+      ///
+      ///   LIMITS (documented): the successor is an EXISTING hero of the same settlement (a non-notable commoner
+      ///   when one is present, so no other post is disturbed; otherwise a fellow notable, whose own former
+      ///   specialty the engine's periodic notable spawn refills over time). A gang leader's alleys and any open
+      ///   issue are transferred to the successor; individual gang-member rosters are not modelled by the engine
+      ///   as heroes, so "the gang" is represented by the alleys, the role, and the standing (Power) that pass
+      ///   to the successor.
+      /// </summary>
       private static ActionOutcome ExecuteRecruitNotable(Hero npcHero, NpcProfile profile)
       {
          try

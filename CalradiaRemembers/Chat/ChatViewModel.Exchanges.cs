@@ -75,13 +75,13 @@ namespace CalradiaRemembers.Chat
          }
       }
 
+      /// <summary>The verbs that settle a task of men and pay its reward themselves (SettleTroopHandOver), give_troops when read as one.</summary>
+      private static readonly HashSet<string> HandOverTypes = new(StringComparer.OrdinalIgnoreCase) {"reinforce_garrison", "deliver_recruits", "give_troops"};
+
       /// <summary>
       ///   The dedicated log for unknown-verb [ACTION] attempts, written next to the main mod log so the whole
       ///   record can be sent to the author as one file (see <see cref="LogUnknownAction" />).
       /// </summary>
-      /// <summary>The verbs that settle a task of men and pay its reward themselves (SettleTroopHandOver), give_troops when read as one.</summary>
-      private static readonly HashSet<string> HandOverTypes = new(StringComparer.OrdinalIgnoreCase) {"reinforce_garrison", "deliver_recruits", "give_troops"};
-
       private static readonly string UnknownActionLogPath = Path.Combine(
          Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
          "Mount and Blade II Bannerlord",
@@ -90,13 +90,6 @@ namespace CalradiaRemembers.Chat
 
       #region private
 
-      /// <summary>
-      ///   Appends one timestamped block describing an invented [ACTION] type and its context (the verb, its
-      ///   parameters, who attempted it, and the surrounding lines) to <see cref="UnknownActionLogPath" />, so
-      ///   the author can see WHAT the model tried and decide whether to support the verb in a future update.
-      ///   Runs on every unknown-verb refusal regardless of the report MCM toggle. Best-effort: a file fault is
-      ///   logged and swallowed, never surfacing to the player. Mirrors <see cref="Diagnostics.RoleplayBench" />.
-      /// </summary>
       /// <summary>
       ///   A shared night's warmth on this turn's profile, once a day through the intimacy bonus's door
       ///   (<see cref="Logic.RelationGate.SharedNightWarmth" />; Lordfadooboo, Nexus 09/11/2026). Returns what it added.
@@ -114,6 +107,13 @@ namespace CalradiaRemembers.Chat
          return warmth;
       }
 
+      /// <summary>
+      ///   Appends one timestamped block describing an invented [ACTION] type and its context (the verb, its
+      ///   parameters, who attempted it, and the surrounding lines) to <see cref="UnknownActionLogPath" />, so
+      ///   the author can see WHAT the model tried and decide whether to support the verb in a future update.
+      ///   Runs on every unknown-verb refusal regardless of the report MCM toggle. Best-effort: a file fault is
+      ///   logged and swallowed, never surfacing to the player. Mirrors <see cref="Diagnostics.RoleplayBench" />.
+      /// </summary>
       private static void LogUnknownAction(GameAction action, string npcLabel, string npcLine, string playerLine)
       {
          try
@@ -734,12 +734,6 @@ namespace CalradiaRemembers.Chat
       }
 
       /// <summary>
-      ///   Log-only (v1.34.2, Pattern 1): leaves a single trace line when <paramref name="action" /> is about to
-      ///   execute yet was not in <paramref name="taughtThisTurn" /> and is not a base/flow type the audit never
-      ///   reports on. Never throws, never refuses, never alters control flow. A null set (a council turn or a
-      ///   build fault) simply skips the check, and every path is wrapped so the audit can never disturb the turn.
-      /// </summary>
-      /// <summary>
       ///   The turn's actions with a sale written in parts read as the sale (3chmidt, 06/11/2026): when the character
       ///   hands coin over and the player hands an item over in the same turn, the give_gold goes and the give_item becomes
       ///   a sell_item at that coin, which the player confirms and <c>ItemSalePolicy</c> prices. The list as it came
@@ -768,6 +762,12 @@ namespace CalradiaRemembers.Chat
          static string Param(GameAction a, string key) => a?.Parameters != null && a.Parameters.TryGetValue(key, out string v) ? v : null;
       }
 
+      /// <summary>
+      ///   Log-only (v1.34.2, Pattern 1): leaves a single trace line when <paramref name="action" /> is about to
+      ///   execute yet was not in <paramref name="taughtThisTurn" /> and is not a base/flow type the audit never
+      ///   reports on. Never throws, never refuses, never alters control flow. A null set (a council turn or a
+      ///   build fault) simply skips the check, and every path is wrapped so the audit can never disturb the turn.
+      /// </summary>
       private void AuditActionTaught(GameAction action, ISet<string> taughtThisTurn, NpcProfile profile)
       {
          try

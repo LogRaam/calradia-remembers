@@ -201,17 +201,17 @@ namespace CalradiaRemembers.Chat
       }
 
       /// <summary>
-      ///   Session-launch reset, mirroring LetterWindowManager.ResetForSession: never inherit a window from a
-      ///   prior session. Drops our own references WITHOUT touching the engine objects, which belong to a screen
-      ///   that session or the load already tore down.
-      /// </summary>
-      /// <summary>
       ///   What a granted companion audience will change (the grievance count reset, a one-shot topic spent), kept
       ///   only when the audience is really on screen (EnjoyingHydra, 03/10/2026: accepted audiences that never opened
       ///   were spent anyway, and a companion left over a word he never got to say).
       /// </summary>
       internal static readonly AudiencePromiseLedger AudiencePromises = new AudiencePromiseLedger();
 
+      /// <summary>
+      ///   Session-launch reset, mirroring LetterWindowManager.ResetForSession: never inherit a window from a
+      ///   prior session. Drops our own references WITHOUT touching the engine objects, which belong to a screen
+      ///   that session or the load already tore down.
+      /// </summary>
       public static void ResetForSession()
       {
          AudiencePromises.Clear();
@@ -310,16 +310,6 @@ namespace CalradiaRemembers.Chat
       }
 
       /// <summary>
-      ///   Keeps the chat from starving any game screen that opens over it of input. The chat is a high-order
-      ///   modal focus layer; without this, the alt-tab pause menu, the encyclopedia, or a native popup would
-      ///   appear but not respond, because the chat holds an exclusive focus + input grab. Pumped every frame
-      ///   from <see cref="ChatScrollablePanel" />'s late update (the reliable per-frame main-thread hook).
-      ///   The decision itself lives in <see cref="ChatFocusArbitrationPolicy" /> and is made fresh from what is
-      ///   on the screen NOW: it holds no memory of what the screen looked like when the chat opened, because
-      ///   the layer COUNT it used to compare against a baseline cost a player every conversation in his session
-      ///   (see that file's header). Acts only on the transition, so it never fights a screen frame after frame.
-      /// </summary>
-      /// <summary>
       ///   Escape, the key every player tries first, did nothing in a CR conversation: the close button was the only
       ///   way out (EmperorHaterius, 03/10/2026: "I can't get out of them"). Pumped every frame with the arbiter;
       ///   ChatEscapePolicy decides, outermost layer first, and only while the chat itself holds the keyboard.
@@ -415,6 +405,16 @@ namespace CalradiaRemembers.Chat
          }
       }
 
+      /// <summary>
+      ///   Keeps the chat from starving any game screen that opens over it of input. The chat is a high-order
+      ///   modal focus layer; without this, the alt-tab pause menu, the encyclopedia, or a native popup would
+      ///   appear but not respond, because the chat holds an exclusive focus + input grab. Pumped every frame
+      ///   from <see cref="ChatScrollablePanel" />'s late update (the reliable per-frame main-thread hook).
+      ///   The decision itself lives in <see cref="ChatFocusArbitrationPolicy" /> and is made fresh from what is
+      ///   on the screen NOW: it holds no memory of what the screen looked like when the chat opened, because
+      ///   the layer COUNT it used to compare against a baseline cost a player every conversation in his session
+      ///   (see that file's header). Acts only on the transition, so it never fights a screen frame after frame.
+      /// </summary>
       public static void ArbitrateFocus()
       {
          if (!IsOpen || _hostScreen == null) return;
@@ -961,12 +961,6 @@ namespace CalradiaRemembers.Chat
       }
 
       /// <summary>
-      ///   The raw companion-audience open: adds the overlay over whatever the current top screen is, with no
-      ///   scene staging. <see cref="OpenForCompanionAudience" /> is the normal entry point (it stages a scene
-      ///   first when none is live); this is what <see cref="ChatSceneStager" /> calls once its scene is up,
-      ///   and the choke's fallback when a scene is already live.
-      /// </summary>
-      /// <summary>
       ///   Prisoner exchange, increment 3 (fkasad, 25/09/2026; Gabriel: an anonymous envoy announced by a popup): opens
       ///   the envoy's audience. The chat has NO hero (the envoy is nobody's profile); it shows the envoy's name and
       ///   <paramref name="portrait" />, a troop of the lord's own people, and the lord stays behind the scenes in
@@ -1054,6 +1048,12 @@ namespace CalradiaRemembers.Chat
       /// <summary>True while the open chat is a meeting sitting on the scene's backdrop.</summary>
       internal static bool MeetingOnBackdrop => _meetingOnBackdrop;
 
+      /// <summary>
+      ///   The raw companion-audience open: adds the overlay over whatever the current top screen is, with no
+      ///   scene staging. <see cref="OpenForCompanionAudience" /> is the normal entry point (it stages a scene
+      ///   first when none is live); this is what <see cref="ChatSceneStager" /> calls once its scene is up,
+      ///   and the choke's fallback when a scene is already live.
+      /// </summary>
       public static void OpenForCompanionAudienceDirect(
          Hero companion, NpcProfile profile, CompanionAudienceReason reason, bool landed, string topicDetail = null)
       {
@@ -1431,14 +1431,6 @@ namespace CalradiaRemembers.Chat
       #region private
 
       /// <summary>
-      ///   Finishes the lingering map encounter after a map conversation. Talking to a lord on the
-      ///   campaign map opens a PlayerEncounter that EndConversation alone does not close — so the
-      ///   vanilla encounter menu stays up. For a lord LEADING AN ARMY that menu is the hostile army
-      ///   menu (Attack / Send troops / Try to get away / Surrender) with NO "Leave", trapping the
-      ///   player. Finishing the encounter returns them cleanly to the map. Strictly map-only: never
-      ///   tear down a settlement encounter (the player's presence in a town) or a mission scene.
-      /// </summary>
-      /// <summary>
       ///   Gives the world back, for a hand-off that nobody caught.
       ///   <para>
       ///     A briefing's close skips these steps deliberately: the next window opens immediately and would
@@ -1514,6 +1506,14 @@ namespace CalradiaRemembers.Chat
          }
       }
 
+      /// <summary>
+      ///   Finishes the lingering map encounter after a map conversation. Talking to a lord on the
+      ///   campaign map opens a PlayerEncounter that EndConversation alone does not close, so the
+      ///   vanilla encounter menu stays up. For a lord LEADING AN ARMY that menu is the hostile army
+      ///   menu (Attack / Send troops / Try to get away / Surrender) with NO "Leave", trapping the
+      ///   player. Finishing the encounter returns them cleanly to the map. Strictly map-only: never
+      ///   tear down a settlement encounter (the player's presence in a town) or a mission scene.
+      /// </summary>
       private static void EndMapEncounterIfNeeded()
       {
          try

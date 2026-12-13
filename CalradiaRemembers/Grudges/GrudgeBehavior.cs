@@ -58,7 +58,6 @@ namespace CalradiaRemembers.Grudges
          return RunBackfillIfNeeded(store);
       }
 
-      /// <summary>Every grudge (live and resolved) this holder has ever nursed — cr.grudges dev truth.</summary>
       /// <summary>Removes every grudge held by <paramref name="holderId" />. Test/console support so a self-test can seed a holder in a known, isolated state.</summary>
       public void ClearGrudgesFor(string holderId)
       {
@@ -77,6 +76,7 @@ namespace CalradiaRemembers.Grudges
          if (grudge != null) _ledger.Grudges.Remove(grudge);
       }
 
+      /// <summary>Every grudge (live and resolved) this holder has ever nursed, cr.grudges dev truth.</summary>
       public IReadOnlyList<Grudge> GrudgesFor(string holderId)
          => string.IsNullOrEmpty(holderId)
             ? Array.Empty<Grudge>()
@@ -471,11 +471,6 @@ namespace CalradiaRemembers.Grudges
       }
 
       /// <summary>
-      ///   Scans every profile's Events + ActiveQuests and the WorldEventStore's player chronicle through
-      ///   <see cref="GrudgeBackfillRules" />, resolving each holder's LIVE regard/traits at migration
-      ///   time via <see cref="GrudgeBridge" />.
-      /// </summary>
-      /// <summary>
       ///   M-G4 (regard audit): the regard that decides a grudge's RIGIDITY, read from the SAME source the tone
       ///   arbiter later modulates with. For a grudge against the player that is the mod's personal
       ///   <see cref="NpcProfile.ReputationWithPlayer" /> (fallback to vanilla relation when no profile exists);
@@ -494,6 +489,11 @@ namespace CalradiaRemembers.Grudges
          return Mapping.PairBondReader.Points(holder, target);
       }
 
+      /// <summary>
+      ///   Scans every profile's Events + ActiveQuests and the WorldEventStore's player chronicle through
+      ///   <see cref="GrudgeBackfillRules" />, resolving each holder's LIVE regard/traits at migration
+      ///   time via <see cref="GrudgeBridge" />.
+      /// </summary>
       private static List<MigrationCandidate> ScanCandidates(BannerlordNpcMemoryStore store)
       {
          var candidates = new List<MigrationCandidate>();

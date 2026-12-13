@@ -159,11 +159,6 @@ namespace CalradiaRemembers.Logic.Marriage
       public const int SpouseGrudgeLowRegardBonus = 15;
 
       /// <summary>
-      ///   Tuning: at/below this prior regard for the player, the repudiated spouse already disliked them, so the grudge
-      ///   is nursed HARDER (a modest magnitude bump; actual rigidity is still computed downstream by
-      ///   <c>GrudgePolicy.RigidityAt</c> from this same regard).
-      /// </summary>
-      /// <summary>
       ///   At or below this the wronged party ALREADY counted the player an enemy, and the wound is nursed harder.
       ///   The rung is <see cref="VanillaRelation.EnemyTier" />, shared since 21/09/2026 with
       ///   <c>ExecutedKinRules</c> and <c>Tier2GrudgeRules</c>, which had each written the same -10 under their own

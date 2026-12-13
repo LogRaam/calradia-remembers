@@ -462,7 +462,6 @@ namespace CalradiaRemembers.Logic.Setup
 
       #endregion
 
-      /// <summary>Every line, in a stable order (declaration order), for the generated template.</summary>
       /// <summary>A number the menu holds that no suggested value matches.</summary>
       public static readonly SetupLine OptionKeep = L("OptionKeep", "Keep {VALUE}");
 

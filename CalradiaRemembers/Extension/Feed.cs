@@ -136,7 +136,6 @@ namespace CalradiaRemembers
 
       #region private
 
-      /// <summary>Maps a validated external event to a stored world event (shared by Record and Update).</summary>
       /// <summary>
       ///   What your mod has recorded that CR still holds, as copies (changing them changes nothing; use Update or Retract),
       ///   oldest first. HeroIds carries every hero the event names (CR keeps no separate list of actors), Category is not
@@ -192,6 +191,7 @@ namespace CalradiaRemembers
             ModLog.Info($"[FEED] {e.SourceMod}: the summary of '{e.Id ?? "(no id)"}' was cut to {ExternalEventRules.MaxSummaryChars} characters (what characters hear); put the full text in Details.");
       }
 
+      /// <summary>Maps a validated external event to a stored world event (shared by Record and Update).</summary>
       private static WorldEvent Build(ExternalWorldEvent e, string summary, int today)
          => new() {
             Id = string.IsNullOrEmpty(e.Id)

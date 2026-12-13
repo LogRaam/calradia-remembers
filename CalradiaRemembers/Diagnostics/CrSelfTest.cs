@@ -1997,13 +1997,6 @@ namespace CalradiaRemembers.Diagnostics
       // ── Helpers ───────────────────────────────────────────────────────────
 
       /// <summary>
-      ///   Runs one test under a wall-clock budget. Non-LLM tests run unguarded (fast, in-memory, nothing
-      ///   to cancel). LLM tests get a <see cref="CancellationTokenSource" /> armed for <paramref name="budgetSeconds" />
-      ///   and exposed via <see cref="_budgetToken" />; AskLlm/AskLlmParsed thread it into the real chat
-      ///   pipeline so a timed-out call is cancelled at the HTTP layer, not just given up on locally, which
-      ///   is what keeps a slow call from landing and mutating state after the sweep has moved on.
-      /// </summary>
-      /// <summary>
       ///   True while a self-test runs. Regard moved by a test is reported to other mods as self_test (tashmetu,
       ///   30/09/2026): tests restore regard without a notice, and a mirroring mod would keep what they left behind.
       /// </summary>
@@ -2011,6 +2004,13 @@ namespace CalradiaRemembers.Diagnostics
 
       private static int _running;
 
+      /// <summary>
+      ///   Runs one test under a wall-clock budget. Non-LLM tests run unguarded (fast, in-memory, nothing
+      ///   to cancel). LLM tests get a <see cref="CancellationTokenSource" /> armed for <paramref name="budgetSeconds" />
+      ///   and exposed via <see cref="_budgetToken" />; AskLlm/AskLlmParsed thread it into the real chat
+      ///   pipeline so a timed-out call is cancelled at the HTTP layer, not just given up on locally, which
+      ///   is what keeps a slow call from landing and mutating state after the sweep has moved on.
+      /// </summary>
       private static string SafeRun(SelfTest test, NpcMemoryCampaignBehavior behavior, int budgetSeconds)
       {
          _running++;
@@ -4700,12 +4700,6 @@ namespace CalradiaRemembers.Diagnostics
       }
 
       /// <summary>
-      ///   The SALE path on a captive the receiver asked for. Before 19/09/2026 buy_prisoner paid a price, moved
-      ///   the captive and left the bargain open forever, which is exactly what Lordfadooboo reported. It now hands
-      ///   such a captive over as the delivery, so this asserts the bargain ends settled and the captive gone.
-      ///   Realm-keyed on purpose, because that is the bargain the game's own menu offers ("any of their lords").
-      /// </summary>
-      /// <summary>
       ///   The cr_patch scan reads ENABLED modules only. Its first version read every module found on disk, so a
       ///   bridge turned off in the launcher went on feeding prose, and unregistered {{variables}}, into every prompt.
       /// </summary>
@@ -5080,6 +5074,12 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
+      /// <summary>
+      ///   The SALE path on a captive the receiver asked for. Before 19/09/2026 buy_prisoner paid a price, moved
+      ///   the captive and left the bargain open forever, which is exactly what Lordfadooboo reported. It now hands
+      ///   such a captive over as the delivery, so this asserts the bargain ends settled and the captive gone.
+      ///   Realm-keyed on purpose, because that is the bargain the game's own menu offers ("any of their lords").
+      /// </summary>
       private static string TestDeliverPrisonerBySale(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("deliver_prisoner_by_sale");
@@ -7142,13 +7142,6 @@ namespace CalradiaRemembers.Diagnostics
       }
 
       /// <summary>
-      ///   A player report (09/08/2026): the player held enemy lords prisoner, then met their parent, who
-      ///   called the player a liar ("my child is safe within our walls") because the RELATIONSHIPS block named
-      ///   the captured child with no captivity marker. Captures a real in-party lord who has a living parent,
-      ///   rebuilds that parent's block, and asserts the captured child now reads as held by the player.
-      ///   Releases the captive in cleanup so the sweep leaves no one caged.
-      /// </summary>
-      /// <summary>
       ///   Maifailun via tashmetu (15/10/2026): a parent must know a daughter who died in childbirth, and a widower the wife
       ///   who died. Arranges its own family (Gabriel, 13/10: testall arranges its context): three clanless wanderers minted
       ///   off the map, a father, his daughter and his wife; the two women die in labor through the game's own action, the
@@ -7203,6 +7196,13 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
+      /// <summary>
+      ///   A player report (09/08/2026): the player held enemy lords prisoner, then met their parent, who
+      ///   called the player a liar ("my child is safe within our walls") because the RELATIONSHIPS block named
+      ///   the captured child with no captivity marker. Captures a real in-party lord who has a living parent,
+      ///   rebuilds that parent's block, and asserts the captured child now reads as held by the player.
+      ///   Releases the captive in cleanup so the sweep leaves no one caged.
+      /// </summary>
       private static string TestCaptiveKinAwareness(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("captive_kin");
@@ -16007,14 +16007,6 @@ namespace CalradiaRemembers.Diagnostics
       }
 
       /// <summary>
-      ///   recruit_notable: persuade a settlement NOTABLE to leave their post and swear into the player's clan
-      ///   as a companion, with succession (a successor inherits the gang/role so the town keeps a notable) and
-      ///   a starting relation bonus. Drives the REAL bridge verb on live facts. recruit_notable cannot be
-      ///   cleanly reversed (a notable is converted to a companion and their alleys pass to the successor), so
-      ///   this restores what it can (regard, occupations, power, seating) BEST-EFFORT and SKIPS when no
-      ///   disposable notable+successor pair is available rather than force the change on a real campaign.
-      /// </summary>
-      /// <summary>
       ///   take_into_service, and specifically THE PART NO PURE TEST CAN REACH. CompanionServiceTransferPolicy
       ///   is unit-tested and proves the gates; it cannot prove that RemoveCompanionAction leaves the hero in a
       ///   coherent state. That is the load-bearing unknown here: ApplyByFire runs MakeHeroFugitiveAction, so
@@ -16097,6 +16089,14 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
+      /// <summary>
+      ///   recruit_notable: persuade a settlement NOTABLE to leave their post and swear into the player's clan
+      ///   as a companion, with succession (a successor inherits the gang/role so the town keeps a notable) and
+      ///   a starting relation bonus. Drives the REAL bridge verb on live facts. recruit_notable cannot be
+      ///   cleanly reversed (a notable is converted to a companion and their alleys pass to the successor), so
+      ///   this restores what it can (regard, occupations, power, seating) BEST-EFFORT and SKIPS when no
+      ///   disposable notable+successor pair is available rather than force the change on a real campaign.
+      /// </summary>
       private static string TestRecruitNotable(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("recruit_notable");
@@ -16161,15 +16161,6 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
-      /// <summary>
-      ///   Player report + owner decision (14/08/2026): recruit_prisoner's regard gate stays deliberately
-      ///   strict, with NO player-facing feedback, but the NPC must never CLAIM to accept a defection it
-      ///   cannot make. EncounterContextBuilder.Build derives CanRecruitPrisoner and the new
-      ///   CaptiveLordWithheldFromDefection flag from the SAME PrisonerRecruitmentPolicy verdict, computed
-      ///   once, so a wiring drift between the two is structurally impossible. Drives this on a REAL captured
-      ///   lord (not a raw policy call) so the assertion covers the whole engine-bound path: below the
-      ///   regard floor, only the negative flag is set; once regard clears the floor, they flip.
-      /// </summary>
       /// <summary>
       ///   The regression guard the pure tests cannot be: one regard bar governs this whole arc, and it is read
       ///   in three places (the confession policy, the teaching gate inside EncounterContextBuilder, and the
@@ -16399,6 +16390,15 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
+      /// <summary>
+      ///   Player report + owner decision (14/08/2026): recruit_prisoner's regard gate stays deliberately
+      ///   strict, with NO player-facing feedback, but the NPC must never CLAIM to accept a defection it
+      ///   cannot make. EncounterContextBuilder.Build derives CanRecruitPrisoner and the new
+      ///   CaptiveLordWithheldFromDefection flag from the SAME PrisonerRecruitmentPolicy verdict, computed
+      ///   once, so a wiring drift between the two is structurally impossible. Drives this on a REAL captured
+      ///   lord (not a raw policy call) so the assertion covers the whole engine-bound path: below the
+      ///   regard floor, only the negative flag is set; once regard clears the floor, they flip.
+      /// </summary>
       private static string TestCaptiveLordWithheldFromDefection(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("captive_lord_withheld_from_defection");
@@ -23814,10 +23814,6 @@ namespace CalradiaRemembers.Diagnostics
       }
 
 
-      /// <summary>
-      ///   Spotlight wiring, swept against the REAL view-model. What this pins is not the cast rules (pure and
-      ///   long since tested) but that the host actually FILLS the cast - the two things that were missing.
-      /// </summary>
 
       /// <summary>
       ///   The one rule that makes a remembered briefing safe: a private memory reaches its holder and nobody
@@ -24434,6 +24430,10 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
+      /// <summary>
+      ///   Spotlight wiring, swept against the REAL view-model. What this pins is not the cast rules (pure and
+      ///   long since tested) but that the host actually FILLS the cast - the two things that were missing.
+      /// </summary>
       private static string TestSpotlightCast(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("spotlight_cast");
@@ -29392,19 +29392,6 @@ namespace CalradiaRemembers.Diagnostics
       }
 
       /// <summary>
-      ///   external_action_guidance (Extension Surface actions guidance, 30/08/2026): ExternalActionSpec.Guidance
-      ///   answers the modder report ExternalActionSpec.IsEligible/TeachingText alone could not: an
-      ///   ineligible action's NPC roleplayed AGREEING in its prose, only for the deed to then fail its own
-      ///   eligibility check when the player's turn actually dispatched it. Registers a dummy action that is
-      ///   ALWAYS ineligible with a Guidance callback returning a distinctive sentinel, and drives the REAL
-      ///   VerbRegistry.Instance.ComposeGuidance/ComposeTeachings against the same VerbContext to prove
-      ///   guidance rides ahead of eligibility while ComposeTeachings still hides the ineligible action
-      ///   entirely; also asserts the guidance context it received carried the real NPC's facts and correctly
-      ///   resolved a hero named in the player's message, proving CR's own ContextualNameResolver reached the
-      ///   callback rather than a reimplementation. Unregisters in a finally so nothing leaks into a later
-      ///   test or a real prompt.
-      /// </summary>
-      /// <summary>
       ///   external_action_teaching (tashmetu, 05/10/2026): an external action's TeachingText, through the REAL
       ///   encounter context build, present while its IsEligible holds and absent when it does not. The registry-only
       ///   tests below never caught that the live builder taught no external verb at all.
@@ -29450,6 +29437,19 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
+      /// <summary>
+      ///   external_action_guidance (Extension Surface actions guidance, 30/08/2026): ExternalActionSpec.Guidance
+      ///   answers the modder report ExternalActionSpec.IsEligible/TeachingText alone could not: an
+      ///   ineligible action's NPC roleplayed AGREEING in its prose, only for the deed to then fail its own
+      ///   eligibility check when the player's turn actually dispatched it. Registers a dummy action that is
+      ///   ALWAYS ineligible with a Guidance callback returning a distinctive sentinel, and drives the REAL
+      ///   VerbRegistry.Instance.ComposeGuidance/ComposeTeachings against the same VerbContext to prove
+      ///   guidance rides ahead of eligibility while ComposeTeachings still hides the ineligible action
+      ///   entirely; also asserts the guidance context it received carried the real NPC's facts and correctly
+      ///   resolved a hero named in the player's message, proving CR's own ContextualNameResolver reached the
+      ///   callback rather than a reimplementation. Unregisters in a finally so nothing leaks into a later
+      ///   test or a real prompt.
+      /// </summary>
       private static string TestExternalActionGuidance(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("external_action_guidance");
@@ -29690,14 +29690,6 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
-      /// <summary>
-      ///   PRESENCE, against the live engine. A companion riding in the player's party must be told they travel
-      ///   at the player's side, and must NOT be told how long it has been since they last saw them, even when
-      ///   their newest memory is two months stale. That elapsed-gap note is exactly what made a crew member
-      ///   sailing between two ports open a conversation as though abandoned for a season (player report). The
-      ///   contrast half of the test matters just as much: a lord who is genuinely away must STILL hear the time
-      ///   apart, or the fix would have silenced the feature instead of correcting it.
-      /// </summary>
       /// <summary>
       ///   The retainer feasibility spike, exercised end to end against the LIVE campaign: an other-clan lord/lady
       ///   ridden IN the player's party (member roster) while their Hero.Clan stays their own, surviving the mod's
@@ -30076,6 +30068,14 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
+      /// <summary>
+      ///   PRESENCE, against the live engine. A companion riding in the player's party must be told they travel
+      ///   at the player's side, and must NOT be told how long it has been since they last saw them, even when
+      ///   their newest memory is two months stale. That elapsed-gap note is exactly what made a crew member
+      ///   sailing between two ports open a conversation as though abandoned for a season (player report). The
+      ///   contrast half of the test matters just as much: a lord who is genuinely away must STILL hear the time
+      ///   apart, or the fix would have silenced the feature instead of correcting it.
+      /// </summary>
       private static string TestPresence(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("presence");
@@ -30144,14 +30144,6 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
-      /// <summary>
-      ///   The ONE behaviour v1.30.14 actually changed, so the one worth guarding. Jealousy used to ask a
-      ///   party-only question ("is this hero in my party?") while the letter system asked a wider one (party,
-      ///   army, OR the same settlement). Both now go through the single PlayerPresenceResolver, which means an
-      ///   NPC standing in the same town as the player counts as beside them: they will not post a courier to say
-      ///   what they could say to your face, and they are not counted as neglected. This pins that on the live map,
-      ///   and pins that the letter system's own façade genuinely delegates to the same authority.
-      /// </summary>
       /// <summary>
       ///   Temptation increment 3: the engine side of the pursuit, on the live world. The pure rules are pinned by
       ///   TemptationIntentPolicyTests and TemptationArcPolicyTests; this pins that the game feeds them (the register the
@@ -30379,6 +30371,14 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
+      /// <summary>
+      ///   The ONE behaviour v1.30.14 actually changed, so the one worth guarding. Jealousy used to ask a
+      ///   party-only question ("is this hero in my party?") while the letter system asked a wider one (party,
+      ///   army, OR the same settlement). Both now go through the single PlayerPresenceResolver, which means an
+      ///   NPC standing in the same town as the player counts as beside them: they will not post a courier to say
+      ///   what they could say to your face, and they are not counted as neglected. This pins that on the live map,
+      ///   and pins that the letter system's own façade genuinely delegates to the same authority.
+      /// </summary>
       private static string TestPresenceGate(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("presence_gate");
@@ -31704,18 +31704,6 @@ namespace CalradiaRemembers.Diagnostics
       }
 
       /// <summary>
-      ///   Player report (Desporion): an NPC proposed marriage by letter, "agreed on the terms" over three
-      ///   letters, then denied it all in person because LetterPopupManager.MarkReceived recorded only a
-      ///   generic "Received a letter from X (Reason)" memory, never the substance. Pure-policy half:
-      ///   ShouldRemember correctly excludes the two re-ping reasons (AwaitingReply, QuestUpdate) and includes
-      ///   a substantive one (MarriageProposal); BaseMemory is first-person, names the player, and reflects
-      ///   the write/reply direction. Real-path half: drives the REAL LetterMemoryFinalizer.RecordLetterMemory
-      ///   (the seam LetterPopupManager.MarkReceived itself calls) with a ShouldRemember=false reason
-      ///   (QuestUpdate), so the run can never fall through to the async LLM summarizer (Lane C, kept out of
-      ///   cr.test all) even against a live LLM client, while still proving the base event actually lands on
-      ///   profile.Events. Removes the event it added.
-      /// </summary>
-      /// <summary>
       ///   THE WIRE BETWEEN TWO HALVES THAT ARE EACH ALREADY TESTED. HistoryKnownThrough and
       ///   QuestsKnownThrough are counts captured by ChatViewModel when a speaker first takes a turn; the SDK
       ///   unit tests prove AppendHistory and AppendActiveQuests honour a cut they are handed, and the mod's
@@ -31812,6 +31800,18 @@ namespace CalradiaRemembers.Diagnostics
             Type = QuestType.BanditClear, Description = description, IssuedOnDay = today, Status = QuestStatus.Active
          };
 
+      /// <summary>
+      ///   Player report (Desporion): an NPC proposed marriage by letter, "agreed on the terms" over three
+      ///   letters, then denied it all in person because LetterPopupManager.MarkReceived recorded only a
+      ///   generic "Received a letter from X (Reason)" memory, never the substance. Pure-policy half:
+      ///   ShouldRemember correctly excludes the two re-ping reasons (AwaitingReply, QuestUpdate) and includes
+      ///   a substantive one (MarriageProposal); BaseMemory is first-person, names the player, and reflects
+      ///   the write/reply direction. Real-path half: drives the REAL LetterMemoryFinalizer.RecordLetterMemory
+      ///   (the seam LetterPopupManager.MarkReceived itself calls) with a ShouldRemember=false reason
+      ///   (QuestUpdate), so the run can never fall through to the async LLM summarizer (Lane C, kept out of
+      ///   cr.test all) even against a live LLM client, while still proving the base event actually lands on
+      ///   profile.Events. Removes the event it added.
+      /// </summary>
       private static string TestLetterMemory(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("letter_memory");
@@ -32028,31 +32028,6 @@ namespace CalradiaRemembers.Diagnostics
       }
 
       /// <summary>
-      ///   Player report: "the monarch notified me per letter of a successful siege after a few days when I was
-      ///   part of the force that took it." WorldEventFeeders.OnSettlementOwnerChanged only ever recognised the
-      ///   player as involved when they were the officially credited capturer, so a mere participant in the
-      ///   besieging force never set InvolvesPlayer and RealmTidingsBehavior's own InvolvesPlayer filter let the
-      ///   player's own conquest boomerang back as unbidden news. This drives the REAL engine-bound seam end to
-      ///   end (a live MapEvent cannot be staged in a self-test): DebugSetPlayerSiegeMarker stamps the marker
-      ///   exactly as OnMapEventEnded would after an assault, then DebugRecordSiegeCapture runs the exact
-      ///   RecordSiegeCapture construction OnSettlementOwnerChanged uses, with a NON-player taker (proving the
-      ///   marker path, not the trivial playerIsTaker path). Asserts InvolvesPlayer flips true (the fix) while
-      ///   Type/Aggrieved* stay keyed on the real taker (the conquest's attribution is not stolen, the nuance
-      ///   the fix must not break). Removes the seeded WorldEvent afterwards.
-      /// </summary>
-      /// <summary>
-      ///   Invented facts (Gabriel, 2026-09-12). A character makes up a blight; the gate judges it; if it
-      ///   passes it becomes a real rumour that a DIFFERENT character can later have heard. A unit test can
-      ///   prove the gate's rule and can never prove the row reached the world, which is the same gap the
-      ///   knowledge sweep exists for - so this drives the real injector against the real store.
-      ///   <para>
-      ///     Also asserts the two refusals that matter most: a claim the PLAYER made never enters (Gabriel:
-      ///     "le joueur subit le Monde alors que les NPC le definissent"), and a claim about something the
-      ///     ENGINE records never enters, because that is the checkable lie the whole design avoids.
-      ///   </para>
-      ///   Removes every row it wrote.
-      /// </summary>
-      /// <summary>
       ///   The seasonal historian (Gabriel, 2026-09-11 design; built 2026-09-12). Drives the REAL behaviour
       ///   against the REAL world-event store and asserts the whole road: a season's change becomes an entry,
       ///   the entry is ordinary news rather than a fourth memory store, and a third party can reach it
@@ -32123,6 +32098,18 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
+      /// <summary>
+      ///   Invented facts (Gabriel, 2026-09-12). A character makes up a blight; the gate judges it; if it
+      ///   passes it becomes a real rumour that a DIFFERENT character can later have heard. A unit test can
+      ///   prove the gate's rule and can never prove the row reached the world, which is the same gap the
+      ///   knowledge sweep exists for - so this drives the real injector against the real store.
+      ///   <para>
+      ///     Also asserts the two refusals that matter most: a claim the PLAYER made never enters (Gabriel:
+      ///     "le joueur subit le Monde alors que les NPC le definissent"), and a claim about something the
+      ///     ENGINE records never enters, because that is the checkable lie the whole design avoids.
+      ///   </para>
+      ///   Removes every row it wrote.
+      /// </summary>
       private static string TestWorldClaims(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("world_claims");
@@ -32248,6 +32235,19 @@ namespace CalradiaRemembers.Diagnostics
          return t.Line();
       }
 
+      /// <summary>
+      ///   Player report: "the monarch notified me per letter of a successful siege after a few days when I was
+      ///   part of the force that took it." WorldEventFeeders.OnSettlementOwnerChanged only ever recognised the
+      ///   player as involved when they were the officially credited capturer, so a mere participant in the
+      ///   besieging force never set InvolvesPlayer and RealmTidingsBehavior's own InvolvesPlayer filter let the
+      ///   player's own conquest boomerang back as unbidden news. This drives the REAL engine-bound seam end to
+      ///   end (a live MapEvent cannot be staged in a self-test): DebugSetPlayerSiegeMarker stamps the marker
+      ///   exactly as OnMapEventEnded would after an assault, then DebugRecordSiegeCapture runs the exact
+      ///   RecordSiegeCapture construction OnSettlementOwnerChanged uses, with a NON-player taker (proving the
+      ///   marker path, not the trivial playerIsTaker path). Asserts InvolvesPlayer flips true (the fix) while
+      ///   Type/Aggrieved* stay keyed on the real taker (the conquest's attribution is not stolen, the nuance
+      ///   the fix must not break). Removes the seeded WorldEvent afterwards.
+      /// </summary>
       private static string TestSiegeTidingsParticipation(NpcMemoryCampaignBehavior behavior)
       {
          var t = new TestRun("siege_tidings_participation");

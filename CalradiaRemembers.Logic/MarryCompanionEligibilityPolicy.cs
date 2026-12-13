@@ -21,17 +21,6 @@ namespace CalradiaRemembers.Logic
    public static class MarryCompanionEligibilityPolicy
    {
       /// <summary>
-      ///   True only when EVERY condition for wedding the player to one of their own companions holds. The
-      ///   carve-out admits a hero who is a <paramref name="isCompanion" /> (a hired wanderer of the player's
-      ///   clan, the one same-clan case that is not kin), <paramref name="isAlive" />,
-      ///   <paramref name="isAdult" /> (of marriageable age), of a sex/orientation compatible with the player
-      ///   (<paramref name="orientationCompatibleWithPlayer" />), NOT <paramref name="alreadyWed" />, NOT
-      ///   <paramref name="isBloodKinOfPlayer" /> (the one line the SameClan bar truly exists to hold, and the
-      ///   only same-clan hero it must keep barring), and only while the player can still take a spouse
-      ///   (<paramref name="playerCanTakeAnotherSpouse" />). Any single failure closes the match: this is a
-      ///   conjunction so a new admission can never slip in without being stated here.
-      /// </summary>
-      /// <summary>
       ///   What a match between the player and one of their own companions rests on, read off the campaign by
       ///   the caller.
       ///   <para>
@@ -66,6 +55,17 @@ namespace CalradiaRemembers.Logic
       }
 
       /// <summary>Whether the player may wed this companion. Every condition must hold; unknown facts refuse.</summary>
+      /// <remarks>
+      ///   True only when EVERY condition for wedding the player to one of their own companions holds. The
+      ///   carve-out admits a hero who is a <see cref="MarryCompanionFacts.IsCompanion" /> (a hired wanderer of the player's
+      ///   clan, the one same-clan case that is not kin), <see cref="MarryCompanionFacts.IsAlive" />,
+      ///   <see cref="MarryCompanionFacts.IsAdult" /> (of marriageable age), of a sex/orientation compatible with the player
+      ///   (<see cref="MarryCompanionFacts.OrientationCompatibleWithPlayer" />), NOT <see cref="MarryCompanionFacts.AlreadyWed" />, NOT
+      ///   <see cref="MarryCompanionFacts.IsBloodKinOfPlayer" /> (the one line the SameClan bar truly exists to hold, and the
+      ///   only same-clan hero it must keep barring), and only while the player can still take a spouse
+      ///   (<see cref="MarryCompanionFacts.PlayerCanTakeAnotherSpouse" />). Any single failure closes the match: this is a
+      ///   conjunction so a new admission can never slip in without being stated here.
+      /// </remarks>
       public static bool CanMarry(MarryCompanionFacts facts)
          => facts != null
             && facts.IsCompanion

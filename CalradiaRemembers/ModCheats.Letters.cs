@@ -80,12 +80,6 @@ namespace CalradiaRemembers
       }
 
       /// <summary>
-      ///   cr.courier [name]
-      ///   Dispatches a test letter to the given NPC immediately, spawning the visible
-      ///   courier party. Use to watch the courier travel the map, be intercepted, or
-      ///   deliver — without going through the compose window.
-      /// </summary>
-      /// <summary>
       ///   cr.courier_test <settlement fragment>
       ///   Spawns a TEST courier from the named settlement's GATE, riding to the player with a stamped test
       ///   letter. Built for a player validating the gate-spawn fix across towns / ports / castles: if the
@@ -135,6 +129,12 @@ namespace CalradiaRemembers
             : $"Spawn FAILED at {settlement.Name} — report this settlement.";
       }
 
+      /// <summary>
+      ///   cr.courier [name]
+      ///   Dispatches a test letter to the given NPC immediately, spawning the visible
+      ///   courier party. Use to watch the courier travel the map, be intercepted, or
+      ///   deliver, without going through the compose window.
+      /// </summary>
       [CommandLineFunctionality.CommandLineArgumentFunction("courier", "cr")]
       public static string DispatchCourier(List<string> args)
       {
@@ -797,7 +797,6 @@ namespace CalradiaRemembers
          return $"Opened a PrisonerOffer from {buyer.Name} to buy {captive.Name} for {amount} denars (Accept settles the ransom).";
       }
 
-      /// <summary>A synthetic delivered letter for the cr.letter_* test commands.</summary>
       /// <summary>
       ///   A test letter arrives as a real one does: held in its sender's letters, which is where the letter box looks
       ///   (Gabriel's test, 31/10/2026: the arrival notice and no letter in the box, the letter being held nowhere).
@@ -808,6 +807,7 @@ namespace CalradiaRemembers
          LetterPopupManager.Show(letter, sender);
       }
 
+      /// <summary>A synthetic delivered letter for the cr.letter_* test commands.</summary>
       private static PendingLetter BuildTestLetter(Hero hero, int today) => new() {
          SenderId = hero.StringId,
          SenderName = hero.Name?.ToString(),

@@ -211,25 +211,20 @@ namespace CalradiaRemembers.Logic.Prisoners
          return proposedPrice;
       }
 
+      /// <summary>The most any buyer pays for this captive (the ceiling of <see cref="ClampPrice" />).</summary>
+      public static int MaxPrice(int ransomAnchor, CaptiveBond bond = CaptiveBond.None) => ClampPrice(int.MaxValue, ransomAnchor, bond);
+
       /// <summary>
       ///   The most a buyer can actually pay for this captive: the price ceiling, or their purse when it holds less.
       ///   Taught BEFORE the buyer names a figure (tashmetu, 27/09/2026: a lord offered fifteen thousand denars she
       ///   did not have, and the game paid 5098), per Gabriel's ruling that the model declares already knowing the
       ///   gating rather than being refuted after.
       /// </summary>
-      /// <summary>The most any buyer pays for this captive (the ceiling of <see cref="ClampPrice" />).</summary>
-      public static int MaxPrice(int ransomAnchor, CaptiveBond bond = CaptiveBond.None) => ClampPrice(int.MaxValue, ransomAnchor, bond);
-
       public static int MostABuyerCanPay(int ransomAnchor, int buyerGold, CaptiveBond bond = CaptiveBond.None)
       {
          return Math.Max(0, Math.Min(MaxPrice(ransomAnchor, bond), buyerGold));
       }
 
-      /// <summary>
-      ///   What to add to a payment's notice when the figure paid differs from the one named, and why: all the buyer
-      ///   could raise, the most such a captive fetches, or the least. Empty when the figure named was paid, or none was
-      ///   named. Read by the player and by the model, so neither invents a reason for the difference.
-      /// </summary>
       /// <summary>
       ///   The refusal when the lord who agreed to sell a captive does not hold them. Lordfadooboo (Nexus, 04/10/2026):
       ///   "You hold no such captive to sell" answered a purchase, and read as though the player were the seller. Says
@@ -263,6 +258,11 @@ namespace CalradiaRemembers.Logic.Prisoners
          return noHolder ? NotHisToSellKind.SellerHoldsNoSuchCaptive : NotHisToSellKind.SellerDoesNotHold;
       }
 
+      /// <summary>
+      ///   What to add to a payment's notice when the figure paid differs from the one named, and why: all the buyer
+      ///   could raise, the most such a captive fetches, or the least. Empty when the figure named was paid, or none was
+      ///   named. Read by the player and by the model, so neither invents a reason for the difference.
+      /// </summary>
       public static string PriceDifferenceNote(int named, int paid, bool limitedByPurse, string buyerName)
       {
          switch (PriceDifference(named, paid, limitedByPurse))

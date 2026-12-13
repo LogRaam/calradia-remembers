@@ -539,12 +539,6 @@ namespace CalradiaRemembers.Missions
       }
 
       /// <summary>
-      ///   Gathers the engine facts for <see cref="SettlementAudienceSafetyPolicy.IsSafeForPrivateWord" />:
-      ///   a siege in progress, the village being raided, or the owner's faction at war with the player's all
-      ///   make this entry a hostile moment where no audience may pop. Fails OPEN on a read error: the gate
-      ///   guards a rare hostile corner, and a broken read must not silently kill the feature everywhere.
-      /// </summary>
-      /// <summary>
       ///   Whether the game would turn the player away from the gate or let them in only by disguise (a crime
       ///   rating, a barred owner), or they are already disguised. The entry popup comes up at the gate, before
       ///   the player chooses to sneak in, so the gate's own rule is read rather than the disguise flag alone.
@@ -558,6 +552,12 @@ namespace CalradiaRemembers.Missions
          return access.AccessLevel != SettlementAccessModel.AccessLevel.FullAccess;
       }
 
+      /// <summary>
+      ///   Gathers the engine facts for <see cref="SettlementAudienceSafetyPolicy.IsSafeForPrivateWord" />:
+      ///   a siege in progress, the village being raided, or the owner's faction at war with the player's all
+      ///   make this entry a hostile moment where no audience may pop. Fails OPEN on a read error: the gate
+      ///   guards a rare hostile corner, and a broken read must not silently kill the feature everywhere.
+      /// </summary>
       private static bool EntryIsPeaceful(Settlement settlement)
       {
          try
@@ -722,14 +722,6 @@ namespace CalradiaRemembers.Missions
             () => Decline(h, scan.Topic, scan.Key), sayWho: false);
       }
 
-      /// <summary>
-      ///   A private word declined at the popup. Free of any penalty, but remembered where asking again would nag:
-      ///   news already offered is not offered again (Lufaine, 04/11/2026), and an ambition waits the same
-      ///   <see cref="CompanionAmbitionPolicy.CooldownDays" /> as one heard (Aporo, Discord 10/11/2026: "My other companion
-      ///   asked me every two days almost to lead troops and when i told her that no ... she still came after some time";
-      ///   a decline stamped nothing, so the ask came back as soon as the pacing allowed). cr.test companion_ambition
-      ///   calls this same method.
-      /// </summary>
       /// <summary>The day each companion last voiced (or had declined) an ambition, read by cr.test.</summary>
       internal int? AmbitionAskedDay(string companionId)
          => companionId != null && _ambitionAskedDays.TryGetValue(companionId, out int day) ? day : (int?) null;
@@ -742,6 +734,14 @@ namespace CalradiaRemembers.Missions
          else _ambitionAskedDays.Remove(companionId);
       }
 
+      /// <summary>
+      ///   A private word declined at the popup. Free of any penalty, but remembered where asking again would nag:
+      ///   news already offered is not offered again (Lufaine, 04/11/2026), and an ambition waits the same
+      ///   <see cref="CompanionAmbitionPolicy.CooldownDays" /> as one heard (Aporo, Discord 10/11/2026: "My other companion
+      ///   asked me every two days almost to lead troops and when i told her that no ... she still came after some time";
+      ///   a decline stamped nothing, so the ask came back as soon as the pacing allowed). cr.test companion_ambition
+      ///   calls this same method.
+      /// </summary>
       internal void Decline(Hero companion, CompanionAudienceReason topic, string key)
       {
          if (companion == null) return;
