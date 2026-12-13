@@ -2,7 +2,7 @@
 
 All notable changes to the mod, newest first. Dates are calendar dates.
 
-## Next version: 3.0.1 (3.0.0 is live, Gabriel 07/12/2026, frozen)
+## v3.0.1.. 2026-12-12
 
 - **A letter goes on from the last letters, and knows who you are today** (Dutch [CHIM], Discord 10/12/2026: letters "get mixed up [...] one letter that references the most recent letter you wrote, then another letter that comes later and references a thing that you did/wrote way before"; nine answers to his taunts that all said the same thing; "NPCs should, when writing a letter, reference the last letter + most notable ingame data about PC so they don't seem stuck in the past (eg I became an Archon but NPC still thinks me a mercenary)"; "Prompt control for letters"). Three changes:
   - **The latest letters of the exchange.** A letter was written from the writer's memories alone, where an earlier letter is one summarised memory among a year of others. It now gets the last four letters between you (two on Compact prompt for small models), oldest first, each dated and saying who wrote it, cut at what the writer could have read (a letter written when you open it knows only the letters that had reached its writer by the day it was sent: one of yours still on the road then is not answered in it), the letter being answered left out (it is quoted already), each kept to about 500 characters. With them, the rule to go on from the most recent and never say again what was said, nor reuse its words or its jests (`LetterCorrespondencePolicy`, SDK `LetterPromptBuilder.WithCorrespondence`). Read when the letter is written, never kept in the save.

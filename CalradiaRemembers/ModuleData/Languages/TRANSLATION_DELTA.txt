@@ -1,38 +1,61 @@
-CALRADIA REMEMBERS - TRANSLATABLE TEXT CHANGED IN 3.0.0 (since 2.9.2)
+CALRADIA REMEMBERS - TRANSLATABLE TEXT CHANGED IN 3.0.1 (since 3.0.0)
 
-This file lists only what changed in the English files of EN/ between 2.9.2 and 3.0.0, so a translation
-made for 2.9.2 can be brought up to date without translating everything again. A line your translation
+This file lists only what changed in the English files of EN/ between 3.0.0 and 3.0.1, so a translation
+made for 3.0.0 can be brought up to date without translating everything again. A line your translation
 lacks simply shows in English: nothing breaks while you catch up. Keep every id exactly as it is and every
 {NAME} in a line (the mod fills it in). How to make a translation: README.txt in this folder.
 This file is rewritten at each release and always describes the step from the previous version.
 
-Added: 11. Changed: 0. Removed: 0.
+Added: 34. Changed: 0. Removed: 0.
 
 ==============================================================================
 std_CalradiaRemembers_mcm.xml
 ==============================================================================
 
--- Added (2): paste inside <strings> in your copy of this file, then translate the text.
-<string id="CR_MCM_SeedVanillaIntro" text="Include the vanilla opening in chat" />
-<string id="CR_MCM_SeedVanillaIntro_Hint" text="On (default): the standard vanilla greeting you just had is shown and given to the character as context, so you need not re-introduce yourself or answer it again. Off: the chat starts fresh, without those lines." />
+-- Added (8): paste inside <strings> in your copy of this file, then translate the text.
+<string id="CR_MCM_DirectorChannelEnabled" text="Ask the director with [OOC: ...]" />
+<string id="CR_MCM_DirectorChannelEnabled_Hint" text="Off (default): [OOC: ...] reaches the character like any line. On: a whole [OOC: your question] line steps out and the omniscient director answers in the out-of-character colour, about the off-screen world, never a scene beat." />
+<string id="CR_MCM_UnaskedLetterPace" text="Unasked Letters Pace" />
+<string id="CR_MCM_UnaskedLetterPace_Hint" text="How often characters may write to you of their own accord, all writers together. A letter held back waits for a later day. Replies to your letters, summons, divorce, blackmail and news of your children are never held." />
+<string id="CR_MCM_UnaskedLetterPace_Rarely" text="One in Ten Days" />
+<string id="CR_MCM_UnaskedLetterPace_Balanced" text="One in Five Days" />
+<string id="CR_MCM_UnaskedLetterPace_Often" text="One in Two Days" />
+<string id="CR_MCM_UnaskedLetterPace_NoLimit" text="No Limit" />
 
 ==============================================================================
 std_CalradiaRemembers_setup.xml
 ==============================================================================
 
--- Added (1): paste inside <strings> in your copy of this file, then translate the text.
-<string id="CR_WIZ_ConvSeedVanillaIntro" text="When you open a conversation, Bannerlord first shows its own standard lines (you introduce yourself, the character answers, the 'if you get a chance for glory' sort of thing). On by default, those lines are shown in the chat and handed to the character as what was just said, so you do not re-introduce yourself and they do not greet you again.&#xA;&#xA;Turn it off if you would rather each chat start fresh, with only the character's own opening and none of the vanilla lines. It changes nothing the character remembers afterwards; it only decides what opens the chat." />
+-- Added (5): paste inside <strings> in your copy of this file, then translate the text.
+<string id="CR_WIZ_LettersUnaskedLetterPace" text="How often characters may write to you of their own accord, all writers together. A letter enriches the world but takes you out of it for a moment, so they are spaced. A letter held back is not lost: it waits for a later day, the weightiest first.&#xA;&#xA;Replies to your letters, war summons, divorce, blackmail and news of your children are never held. One in five days is the shipped balance." />
+<string id="CR_WIZ_LettersUnaskedLetterPaceRarely" text="At most one unasked letter every ten days." />
+<string id="CR_WIZ_LettersUnaskedLetterPaceBalanced" text="At most one unasked letter every five days. The default." />
+<string id="CR_WIZ_LettersUnaskedLetterPaceOften" text="At most one unasked letter every two days." />
+<string id="CR_WIZ_LettersUnaskedLetterPaceNoLimit" text="Every letter ready on a day is sent, one per writer, as before 3.0.1." />
 
 ==============================================================================
 std_CalradiaRemembers_text.xml
 ==============================================================================
 
--- Added (8): paste inside <strings> in your copy of this file, then translate the text.
-<string id="CR_CHAT_LesserLordsWithdraw" text="The others withdraw at {NAME}'s word. You are alone." />
-<string id="CR_CHAT_MixedObserveEdit" text="Edit my line" />
-<string id="CR_CHAT_MixedObserveSend" text="Send the observation" />
-<string id="CR_CHAT_MixedObserveText" text="Your line mixes an observation (+...+) with words or a gesture. Only the observation will be sent, and the rest is lost. Send it anyway, or go back to edit your line?" />
-<string id="CR_CHAT_MixedObserveTitle" text="Only the observation is sent" />
-<string id="CR_CHAT_ObserveFailed" text="Nothing comes clear; you may look again." />
-<string id="CR_CHAT_ObserveLine" text="You observe:" />
-<string id="CR_CHAT_ObserveWaiting" text="(observing...)" />
+-- Added (21): paste inside <strings> in your copy of this file, then translate the text.
+<string id="CR_CHAT_DirectorFailed" text="The director is silent; you may ask again." />
+<string id="CR_CHAT_DirectorLine" text="You step out and ask the director:" />
+<string id="CR_CHAT_DirectorWaiting" text="(the director considers...)" />
+<string id="CR_CHAT_MemoryAdd" text="Add a memory" />
+<string id="CR_CHAT_MemoryAddConfirm" text="Add it" />
+<string id="CR_CHAT_MemoryAddPrompt" text="What does {NAME} remember of you? Write it as it happened between the two of you. A memory you write is yours: it is never folded away when old memories are condensed." />
+<string id="CR_CHAT_MemoryAddTitle" text="Add a memory" />
+<string id="CR_CHAT_MemoryAddWhenPrompt" text="How many days ago did it happen? 0 is today; a year is 84 days." />
+<string id="CR_CHAT_MemoryAddWhenTitle" text="When was it?" />
+<string id="CR_CHAT_MemoryDaysAgoBad" text="A whole number of days, from 0 to {MAX}." />
+<string id="CR_CHAT_MemoryForget" text="Have them forget it" />
+<string id="CR_CHAT_MemoryForgetConfirm" text="Forget it" />
+<string id="CR_CHAT_MemoryForgetPrompt" text="{NAME} will no longer remember it. This cannot be undone." />
+<string id="CR_CHAT_MemoryForgetTitle" text="Forget this memory?" />
+<string id="CR_CHAT_MemoryNoWords" text="Write what they remember." />
+<string id="CR_CHAT_MemoryRewrite" text="Rewrite this memory" />
+<string id="CR_CHAT_MemoryRewritePrompt" text="From now on {NAME} remembers it in these words. A memory you write is yours: it is never folded away when old memories are condensed." />
+<string id="CR_CHAT_MemoryRewriteTitle" text="Rewrite the memory" />
+<string id="CR_CHAT_MemoryYours" text="written by you" />
+<string id="CR_COMMON_Next" text="Next" />
+<string id="CR_COURIER_CourierOf" text="Courier of {NAME}" />

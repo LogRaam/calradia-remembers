@@ -1,4 +1,4 @@
-Released in v3.0.0
+Released in v3.0.1
 
 The modder API as it SHIPPED, the baseline for the vanished-member guard (see docs/maps/README.md). Recorded on
 purpose at each release cut with Tools/Update-Maps.ps1 -RecordReleasedApi; never by a plain regeneration.
@@ -74,7 +74,7 @@ _The door through which other mods give lords aims of their own._
 
 _The version of CR's whole extension surface, for a mod that detects what it can use._
 
-- `const int Version = 7`
+- `const int Version = 8`
 
 ### CrAppearance
 
@@ -267,13 +267,19 @@ _One world event a character knows of._
 
 _Another mod's letters, delivered through CR's courier and letter window._
 
-- `const int MaxBodyLength = 4000`
+- `const int MaxBodyLength = Logic.Letters.BetweenLetterPolicy.MaxBodyLength`
+- `static MobileParty GetCourierParty(string letterId)`
 - `static bool Deliver(Hero sender, string body, string sourceMod)`
+- `static bool Intercept(string letterId, Hero byHero)`
+- `static event Action<string, Hero, Hero> Delivered`
 - `static event Action<string, Hero, string> Replied`
+- `static event Action<string, Hero> Intercepted`
 - `static event Action<string, Hero> SetAside`
 - `static string DeliverWithId(Hero sender, string body, string sourceMod)`
 - `static string GetReply(string letterId)`
 - `static string GetStatus(string letterId)`
+- `static string SendBetween(Hero sender, Hero recipient, string body, string sourceMod)`
+- `static string SendBetweenInDays(Hero sender, Hero recipient, string body, string sourceMod, int days)`
 
 ### CrLlm
 
@@ -432,6 +438,7 @@ _The public NPC-memory API. A caller identifies the NPC by its hero StringId (ne
 - `const int ApiVersion = 1`
 - `static IReadOnlyList<CrMemoryRecord> GetMemories(string npcId)`
 - `static MemoryResult AddMemory(CrMemoryEntry entry)`
+- `static bool AdjustRegard(string npcId, int delta, string cause, string modId)`
 - `static event Action<CrRegardChange> RegardChanged`
 - `static int RemoveMemory(CrMemoryRemoval removal)`
 - `static int? GetRegard(string npcId)`

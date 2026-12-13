@@ -1,0 +1,43 @@
+Version 3.0.1
+
+Letters that follow on from one another and arrive at a calmer pace, characters who know who you have become, and memories you can rewrite yourself.
+
+New
+
+- You can rewrite, forget or add a character's memories from the Memories panel. Beside the open panel: Rewrite this memory, Have them forget it (asked once, it cannot be undone), and Add a memory (its words, then how many days ago). What you write is marked "written by you", is never folded away when old memories are compressed, and is never written over by the game afterwards. A first meeting, a captivity and a farewell can be rewritten but not forgotten, because the game relies on them. Only in a one-on-one chat. (Thank you, Coffee.)
+- A letter now goes on from the last letters between you: the writer has the latest few in front of them, answers the most recent, and does not repeat what was already said or reuse the same jests. A letter only knows the letters that had reached its writer when it was sent. (Thank you, Dutch [CHIM].)
+- Characters who know you in person now know who you are today: the realm you rule or serve, your house's standing, the towns and castles it holds. An older memory of you as a mercenary is read as older news. Strangers still know you only by your fame. (Thank you, Dutch [CHIM].)
+- Your prompt profile now shapes letters too, as it already shaped conversations. And a letter.txt file beside your profile's profile.json holds your own wishes for every letter to or from you: shorter letters, an older register, a subject never raised. It only adds to the letter's rules, it never replaces them. (Thank you, Dutch [CHIM].)
+- New setting, Unasked Letters Pace (Content, below Unasked Letters): how often characters may write to you of their own accord, all of them together. One in Ten Days, One in Five Days (the default), One in Two Days, or No Limit (as before). The weightiest letter goes first and the others wait their turn. Answers to your letters, summons, threats, news of your children and other mods' letters are never held back. (Thank you, Dutch [CHIM] and Kamen.)
+- A tournament now brings one rival's letter, won or lost, in the spirit of their character: crowing, gracious, measured, or sore and promising a rematch. An old rival writes first, then someone you met in the lists. The letter remembers your earlier bouts against them. Win without meeting a single lord, and one who shared the lists may remark on it. (Thank you, whiskeypatt.)
+- A tournament win may also bring a letter from an admirer, a lord or lady in town drawn to your success. Chaste when adult content is off. A married player draws one only with Temptation on. Answer three times and it becomes a courtship. (Thank you, whiskeypatt.)
+
+Fixed
+
+- A spouse no longer writes three letters in a row that she misses you. She writes once, after nearly half a year apart without a talk or a letter, then again only if you stay away another half-year, and her letter says how long it has truly been. The same for a consort. (Thank you, Kamen.)
+- A letter inviting you somewhere now says where the writer really is, near which town or castle when they are on the march, and that they may well have moved on by the time you arrive. (Thank you, Modslave.)
+- Characters know which towns and castles have a port (with War Sails), so they no longer treat a harbour you mention as madness. A place must still be named as the game spells it. (Thank you, CamelThumb.)
+- A lover no longer invents a pregnancy in her letters. A woman bound to you who is not with child is now told so, in letters and in talks. A false memory already in your save stays, but she is reminded of the truth each time. (Thank you, bdionysis80.)
+- Reply Length now holds deep into a conversation and in intimate scenes: Short and Balanced replies stayed short only at first, then grew. Full is unchanged. (Thank you, Coffee.)
+- A supply task now shows the number the giver actually asked for, and grain or other goods can run to a thousand. Horses and livestock stay capped at a herd of 200. (Thank you, whiskeypatt.)
+- A character no longer makes up a tournament's prize. If they were not told what a tournament offers, they say so. (Thank you, whiskeypatt.)
+- A lord you confess your secret lover to keeps it to himself: it is no longer passed on when he stands by in someone else's conversation, even your spouse's. (Thank you, Wendy.)
+
+Changed
+
+- An observation between plus signs no longer takes your guess for a fact: +I glance at his angry expression+ tells you whether he really looks angry. (Thank you, whiskeypatt.)
+
+For modders
+
+- CrNpcMemory.AdjustRegard(npcId, delta, cause, modId): move a character's personal regard for the player from your mod. The amount is applied as given, RegardChanged fires with the cause mod:<modId>:<cause>, and every call is written to CR's log. CrApi.Version is now 8. (Thank you, tashmetu.)
+- CrLetters.SendBetween and SendBetweenInDays: letters between two characters, carried by CR's couriers in the sender's colours, which bandits or the player can catch on the road. GetCourierParty, Intercept, and the events Delivered and Intercepted. A letter the player catches opens in CR's letter window, read but not addressed to them. (Thank you, tashmetu.)
+
+Developer tools
+
+- New cr.test all checks: letter_knows_thread, letter_wishes, memory_edit, regard_from_mod, letters_between, unasked_letter_pace, spouse_longing, tournament_admirer, port_known, letter_knows_pregnancy, vanilla_intro_toggle, kinship. Extended: tournament_memory, admit_secret_lover, observation, letter_place_and_audience_age.
+
+Notes
+
+- The Memories panel's new buttons need a full game restart after installing.
+- Everything in this version has been checked by tests and by cr.test all in game, but the new behaviours have not yet been tried in a long campaign: the letters above all, and memory editing. If something feels off, please tell us on Discord.
+- Saves from 3.0.0 and older load as they are, and your MCM choices are kept.
