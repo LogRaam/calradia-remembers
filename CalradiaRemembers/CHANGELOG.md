@@ -2,6 +2,10 @@
 
 All notable changes to the mod, newest first. Dates are calendar dates.
 
+## Next version: 3.0.2 (3.0.1 cut 12/12/2026, awaiting Gabriel's upload)
+
+- **A character who remembers nothing of you yet: click the line to write the first memory** (Gabriel 12/12/2026: "Lorsqu'il n'y a pas encore de memoire, il faudrait pouvoir cliquer sur le message pour avoir au moins l'option d'ajouter de la memoire. Un joueur voudra probablement creer un historique avec un NPC."). The Memories panel of a character with no memory of you held one plain line, "No shared memories yet", and nothing to click on it. That line now ends "or click here to write the first one yourself", and a click on it opens Add a memory, the same window as the button beside the panel (`MemoryEntryViewModel.OffersAdd`). The line is now translatable (`CR_CHAT_NoMemoriesYet`, `CR_CHAT_NoMemoriesYetAdd`); without a hero across the conversation it keeps its old wording and offers nothing. New `cr.test memory_add_when_empty`. Not play-verified.
+
 ## v3.0.1.. 2026-12-12
 
 - **A letter goes on from the last letters, and knows who you are today** (Dutch [CHIM], Discord 10/12/2026: letters "get mixed up [...] one letter that references the most recent letter you wrote, then another letter that comes later and references a thing that you did/wrote way before"; nine answers to his taunts that all said the same thing; "NPCs should, when writing a letter, reference the last letter + most notable ingame data about PC so they don't seem stuck in the past (eg I became an Archon but NPC still thinks me a mercenary)"; "Prompt control for letters"). Three changes:

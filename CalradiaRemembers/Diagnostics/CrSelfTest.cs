@@ -603,6 +603,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("bounty_settled", Severity.Light, "froggyluv (22/10/2026): hunters kept coming after the option was turned off, a load sent a fresh band at once, and no way to settle a bounty; Gabriel (23/10/2026): pay it to a lord of the realm, the option off lifts it. Arranges a brigandage bounty from a realm other than the player's own and checks: a lord of that realm is taught pay_bounty with its exact price and the confirmation names lord, realm and price; the verb takes the gold to that lord and lifts the bounty; arranged again, the option off lifts it; the day hunters were last sent survives the save's JSON. The law's state, the player's gold and the realm's crime rating are put back.", TestBountySettled),
          new SelfTest("romance_status_door", Severity.Light, "LapitaPolata (22/10/2026): a secret lover made in CR's chat existed only in CR, so Affairs of Calradia never knew; Gabriel (23/10/2026) approved a door for bridges. Arranges a companion of the other sex, moves her bond through the real romantic state (courting, then the player's secret lover today), and checks CrRomance.GetStatus reads each bond and a CrRomance.StatusChanged listener hears courting -> secret_lover with the day, marked as a test's change. Her romantic state is put back, the restoration is announced like any change, and the listener removed.", TestRomanceStatusDoor),
          new SelfTest("memory_edit", Severity.Light, "The player rewrites, forgets and adds a character's memories from the Memories panel (Coffee, Gabriel 12/12/2026: the memories are the player's only road into a character's read of the relationship). On a real character, through the road the panel and the console share: a memory added 30 days back is a plain one, the player's own, on that day; rewritten, it keeps its id and stays the player's; one of CR's own memories rewritten keeps its id, kind, day and picture and becomes the player's; a first meeting is never offered to forget, another mod's memory never offered to rewrite; forgotten, a memory is gone. Compression keeping the player's memories is pinned by the SDK's PlayerWrittenMemoryCompressionTests. The memories are put back as they were.", TestMemoryEdit),
+         new SelfTest("memory_add_when_empty", Severity.Light, "A character who remembers nothing of the player yet (Gabriel, 12/12/2026: a click on the message should at least offer to add a memory, since a player will want to build a history with a character). Through a real chat window on a real lord whose memories are emptied for the test: the Memories panel shows one line, it says it can be clicked to write the first memory, a click on it opens Add a memory, and the Add a memory button stands beside the panel too. The lord's memories are put back.", TestMemoryAddWhenEmpty),
          new SelfTest("regard_from_mod", Severity.Light, "Another mod moves regard through CrNpcMemory.AdjustRegard (tashmetu, 12/12/2026: a night together, a duel, a rescue left regard where it was; Gabriel: no cap, a trace in the log). On a real character from 0: a +25 is applied whole (no cap), the change goes through the one regard path with the cause mod:<modId>:<what>; a delta of 0 and an id that is no hero are refused. On a hero CR holds no profile for, a profile is made and moved. Regard is restored and the made profile removed.", TestRegardFromMod),
          new SelfTest("regard_changed", Severity.Light, "The public regard-change door (29/09/2026, for tashmetu's bridge): raises a real character's regard by 1 and lowers it back through the one place regard changes, and checks a CrNpcMemory.RegardChanged listener hears both with before and after, reported as self_test (a test's change, which a mirroring mod must not keep). Regard is restored and the listener removed.", TestRegardChanged),
          new SelfTest("correspondence_rank", Severity.Light, "Gabriel (28/09/2026): the Empress wrote in her own hand to a landless newcomer, and rode out herself to find him. Reads a real ruler against the player as they stand: far above an unbonded player, her letters come from her chancellery (a title, no invented clerk) and she does not ride out in person; a love letter is always her own. Writes nothing.", TestCorrespondenceRank),
@@ -25502,6 +25503,41 @@ namespace CalradiaRemembers.Diagnostics
          t.Expect("theRiseIsHeardWithItsValues", heard.Count > 0 && heard[0].NpcId == profile.Id && heard[0].Before == before && heard[0].After == before + 1, true);
          // Inside a self-test every change is reported as self_test, so a mirroring mod never keeps what a test left.
          t.Expect("aTestsChangeIsReportedAsSelfTest", heard.Count > 0 ? heard[0].Cause : null, NpcMemoryService.Core.Standing.RegardCause.SelfTest);
+
+         return t.Line();
+      }
+
+      /// <summary>
+      ///   Gabriel (12/12/2026): with nothing remembered yet, the Memories panel's one line opens "Add a memory". Drives a
+      ///   real chat window on a real lord whose memories are emptied for the test, and puts them back.
+      /// </summary>
+      private static string TestMemoryAddWhenEmpty(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("memory_add_when_empty");
+         Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => h != Hero.MainHero && h.IsLord && Mapping.HeroPresence.IsInTheWorld(h) && !h.IsPrisoner);
+         if (t.Skip(lord == null, "no lord to open a chat with")) return t.Line();
+
+         NpcProfile profile = GetOrCreate(behavior, lord);
+         if (t.Skip(profile == null, "no profile for the lord")) return t.Line();
+         var kept = new List<NotableEvent>(profile.Events ?? new List<NotableEvent>());
+         try
+         {
+            profile.ReplaceEvents(new List<NotableEvent>());
+            var chat = new ChatViewModel();
+            chat.SetNpcName(lord.Name.ToString());
+            chat.SetNpcHero(lord);
+            chat.ExecuteToggleMemoryPanel();
+
+            // THE REPORT: with nothing remembered yet, the panel held one plain line and nothing to click.
+            t.Expect("oneLine", chat.Memories.Count, 1);
+            MemoryEntryViewModel line = chat.Memories.FirstOrDefault();
+            // STAKE: a player who wants to start a shared past with this character finds the way in the very line that
+            // says there is none.
+            t.Expect("theLineOpensAddAMemory", line?.OffersAdd, true);
+            t.Expect("theLineSaysSo", line?.Summary?.Contains("click here") == true, true);
+            t.Expect("theAddButtonStandsBesideThePanel", chat.IsMemoryAddVisible, true);
+         }
+         finally { profile.ReplaceEvents(kept); }
 
          return t.Line();
       }

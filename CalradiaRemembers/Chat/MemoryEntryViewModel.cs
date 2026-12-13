@@ -44,6 +44,9 @@ namespace CalradiaRemembers.Chat
         /// </summary>
         public void ExecuteSelect() => _onSelect?.Invoke(this);
 
+        /// <summary>The "no memories yet" line, when a click on it opens "Add a memory" (Gabriel, 12/12/2026).</summary>
+        internal bool OffersAdd => Memory == null && _onSelect != null;
+
         /// <summary>The row the player clicked last, drawn with a faint mark.</summary>
         [DataSourceProperty]
         public bool IsSelected

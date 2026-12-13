@@ -281,6 +281,8 @@
     <string id="CR_CHAT_MixedObserveText" text="Your line mixes an observation (+...+) with words or a gesture. Only the observation will be sent, and the rest is lost. Send it anyway, or go back to edit your line?" />
     <string id="CR_CHAT_MixedObserveTitle" text="Only the observation is sent" />
     <string id="CR_CHAT_ModelMode" text="Model: {MODE}" />
+    <string id="CR_CHAT_NoMemoriesYet" text="No shared memories yet. They begin to form as the two of you speak and act together." />
+    <string id="CR_CHAT_NoMemoriesYetAdd" text="No shared memories yet. They begin to form as the two of you speak and act together, or click here to write the first one yourself." />
     <string id="CR_CHAT_NoOneToInvite" text="No one travelling with you or standing here can be brought in." />
     <string id="CR_CHAT_NoPictureYet" text="No picture yet." />
     <string id="CR_CHAT_NoStyles" text="No narrative styles found. Add a .txt file to {FOLDER}." />

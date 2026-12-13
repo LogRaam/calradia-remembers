@@ -4393,8 +4393,14 @@ namespace CalradiaRemembers.Chat
 
             if (profile?.Events == null || profile.Events.Count == 0)
             {
-               _memories.Add(new MemoryEntryViewModel(
-                  "", "No shared memories yet. They begin to form as the two of you speak and act together."));
+               // Gabriel (12/12/2026): "Lorsqu'il n'y a pas encore de memoire, il faudrait pouvoir cliquer sur le message
+               // pour avoir au moins l'option d'ajouter de la memoire. Un joueur voudra probablement creer un historique avec
+               // un NPC." The empty list is where a shared past starts, so the line itself opens "Add a memory".
+               bool canAdd = _npcHero != null;
+               string empty = canAdd
+                  ? CrText.T("{=CR_CHAT_NoMemoriesYetAdd}No shared memories yet. They begin to form as the two of you speak and act together, or click here to write the first one yourself.")
+                  : CrText.T("{=CR_CHAT_NoMemoriesYet}No shared memories yet. They begin to form as the two of you speak and act together.");
+               _memories.Add(new MemoryEntryViewModel("", empty, null, null, canAdd ? _ => ExecuteAddMemory() : null));
 
                return;
             }
