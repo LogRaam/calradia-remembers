@@ -45,12 +45,12 @@ namespace CalradiaRemembers.Chat
          _text = null;
       }
 
-      /// <summary>The sheet drawn for this conversation, or null (no window, a tale's scene, nothing drawn yet).</summary>
+      /// <summary>The sheet drawn for this conversation, or null (no window, a tale's scene, the switch off, nothing drawn yet).</summary>
       internal static SceneSheet SheetNow()
       {
          EnsureDrawn();
 
-         return InATale() ? null : _sheet;
+         return InATale() || !ModSettings.DrawSceneSheet ? null : _sheet;
       }
 
       /// <summary>The block for every character's prompt, or null.</summary>
@@ -58,7 +58,7 @@ namespace CalradiaRemembers.Chat
       {
          EnsureDrawn();
 
-         return InATale() ? null : _text;
+         return InATale() || !ModSettings.DrawSceneSheet ? null : _text;
       }
 
       /// <summary>Test seam: draws now from these facts, as the first prompt would.</summary>
@@ -74,7 +74,7 @@ namespace CalradiaRemembers.Chat
       internal static IReadOnlyList<SceneSheetEntry> EntriesNow()
       {
          EnsureDrawn();
-         return InATale() ? null : _sheet?.Entries;
+         return InATale() || !ModSettings.DrawSceneSheet ? null : _sheet?.Entries;
       }
 
       /// <summary>
@@ -84,7 +84,7 @@ namespace CalradiaRemembers.Chat
       internal static bool AddDetail(string words, SceneObjectKind kind, SceneDistance distance)
       {
          EnsureDrawn();
-         if (_sheet == null || InATale() || string.IsNullOrWhiteSpace(words)) return false;
+         if (_sheet == null || InATale() || !ModSettings.DrawSceneSheet || string.IsNullOrWhiteSpace(words)) return false;
 
          var entry = new SceneSheetEntry {
             Spec = new SceneObjectSpec {Key = KeyFrom(words), Words = words.Trim(), Kind = kind},
@@ -102,7 +102,7 @@ namespace CalradiaRemembers.Chat
       internal static int RemoveDetail(string match)
       {
          EnsureDrawn();
-         if (_sheet == null || InATale() || string.IsNullOrWhiteSpace(match)) return 0;
+         if (_sheet == null || InATale() || !ModSettings.DrawSceneSheet || string.IsNullOrWhiteSpace(match)) return 0;
 
          string m = match.Trim();
          var kept = _sheet.Entries.Where(e => !MatchesEntry(e, m)).ToList();
@@ -151,7 +151,9 @@ namespace CalradiaRemembers.Chat
 
       private static void EnsureDrawn()
       {
-         if (!_open || _drawn || InATale()) return;
+         // Thoragoros1 (Nexus, 10/12/2026): the player who sets the scene himself turns this off. Not marked drawn, so a
+         // switch turned back on mid-conversation draws at the next prompt.
+         if (!_open || _drawn || InATale() || !ModSettings.DrawSceneSheet) return;
 
          _drawn = true;
          try

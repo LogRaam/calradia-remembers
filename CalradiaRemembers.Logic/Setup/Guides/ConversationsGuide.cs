@@ -45,6 +45,8 @@ namespace CalradiaRemembers.Logic.Setup
             Switch("RequestPrivateSpoken", "Request Private speaks aloud", SetupText.ConvRequestPrivateSpoken),
             // source: hint + CrSettings.cs comment (whiskeypatt, Discord 04/12/2026)
             Switch("SeedVanillaIntro", "Include the vanilla opening in chat", SetupText.ConvSeedVanillaIntro),
+            // source: hint + CrSettings.cs comment (Thoragoros1, Nexus 10/12/2026; Gabriel 12/12/2026)
+            Switch("DrawSceneSheet", "Draw the scene when a chat opens", SetupText.ConvDrawSceneSheet),
             // source: hint + CrSettings.cs:717 comment (Goeth, Gabriel 17/11/2026)
             Switch("LongMemory", "Long Memory", SetupText.ConvLongMemory),
             // source: hint (4000 is about 1,000 tokens; the other token figures are that ratio)
@@ -167,6 +169,14 @@ namespace CalradiaRemembers.Logic.Setup
          + "handed to the character as what was just said, so you do not re-introduce yourself and they do not greet you again.\n\n"
          + "Turn it off if you would rather each chat start fresh, with only the character's own opening and none of the vanilla "
          + "lines. It changes nothing the character remembers afterwards; it only decides what opens the chat.");
+
+      /// <summary>Draw the scene when a chat opens.</summary>
+      public static readonly SetupLine ConvDrawSceneSheet = L("ConvDrawSceneSheet",
+         "When a conversation opens, the game draws the place from where you really stand (a tavern, a lord's hall, a "
+         + "dungeon, the open road...) with a few things in it: a way out, some cover, now and then something you could use. "
+         + "Every character reads the same place, so the room stays the same room, and your +...+ observations look at it.\n\n"
+         + "Turn it off if you would rather set the scene yourself (\"we talk on the terrace\"): no place is drawn and nothing "
+         + "is listed, as before 3.0.0. An observation then finds nothing of use. It changes nothing a character remembers.");
 
       /// <summary>Long Memory.</summary>
       public static readonly SetupLine ConvLongMemory = L("ConvLongMemory",

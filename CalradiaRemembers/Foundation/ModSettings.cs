@@ -442,6 +442,13 @@ namespace CalradiaRemembers.Foundation
       public static bool SeedVanillaIntro => CrSettings.Instance?.SeedVanillaIntro ?? true;
 
       /// <summary>
+      ///   A conversation's scene sheet (the place and what it holds) is drawn when the chat opens (on, the default and the
+      ///   behaviour before MCM loads); off draws none and the player sets the scene (Thoragoros1, Nexus 10/12/2026). Read by
+      ///   <see cref="CalradiaRemembers.Chat.SceneSheetStore" />.
+      /// </summary>
+      public static bool DrawSceneSheet => CrSettings.Instance?.DrawSceneSheet ?? true;
+
+      /// <summary>
       ///   A line that is only <c>[OOC: ...]</c> steps out of the scene and the omniscient director answers it, instead of
       ///   reaching the character (Wendy, Discord 08/12/2026). Off by default, and off when MCM has not loaded, until it is
       ///   verified to beat the plain line it replaces. Read by <see cref="CalradiaRemembers.Chat.ChatViewModel" />.

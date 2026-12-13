@@ -846,6 +846,14 @@ namespace CalradiaRemembers.Foundation
       [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
       public bool SeedVanillaIntro { get; set; } = true;
 
+      // Thoragoros1 (Nexus, 10/12/2026): "Please make this optional, I am sure I am not the only one who like setting his
+      // own scene at the start of a conversation." Gabriel (12/12/2026): the scene sheet is a new feature of 3.0.0, it
+      // should simply be switchable in MCM. On keeps 3.0.0's behaviour; off draws no sheet, as before 3.0.0.
+      [SettingPropertyBool("{=CR_MCM_DrawSceneSheet}Draw the scene when a chat opens", RequireRestart = false, Order = 8,
+         HintText = "{=CR_MCM_DrawSceneSheet_Hint}On (default): when a conversation opens, the game draws the place from where you stand and a few things in it, the same for every character. Off: no scene is drawn and you set the scene yourself, as before 3.0.0.")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
+      public bool DrawSceneSheet { get; set; } = true;
+
       // Wendy (Discord, 08/12/2026): [OOC: ...] answered off-screen questions ("what is the NPC doing while I sleep")
       // reliably where an in-character look wavered. This turns [OOC: ...] into a director channel: an omniscient voice,
       // out of character, that reports game facts truthfully and colours the private. OFF by default until it is verified

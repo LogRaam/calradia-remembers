@@ -11,7 +11,7 @@ player says "I turned it off and it still happens", the readers listed here are 
 it is missing from the list. Read from syntax; blind spots in the header of `SettingsReadersMap.cs` (a value handed
 on to the SDK or a helper shows only where it is read).
 
-136 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
+137 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
 and so are the setup guides that set a setting (they write it, they do not obey it). **A new setting is also
 explained by a guide (a theme in `Logic/Setup/Guides`) or listed, with its reason, in `OptionGuidesTests.NotYetGuided`**;
 a guides cell of (none) is a setting no guide explains yet.
@@ -131,6 +131,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Council Text Size (%) (`CouncilTextSizePercent`) | `ChatMessageViewModel.CouncilMessageFontBrush`, `ChatTextBlockViewModel.CouncilMessageFontBrush` | ChatWindow guide | 0 |
 | Council Voices (`CouncilVoices`) | `ChatViewModel.ActivateCouncil` | World guide | 0 |
 | Dark Leather Size (%) (`DarkLeatherZoomPercent`) | `ChatManager.ArbitrateFocus` | ChatWindow guide | 0 |
+| Draw the scene when a chat opens (`DrawSceneSheet`) | `SceneSheetStore.AddDetail`, `SceneSheetStore.EnsureDrawn`, `SceneSheetStore.EntriesNow`, `SceneSheetStore.RemoveDetail`, `SceneSheetStore.SheetNow`, `SceneSheetStore.TextNow` | Conversations guide | 1 |
 | Enable Council (`EnableCouncil`) | `CouncilEntry.CanConveneNow` | World guide | 0 |
 | Friends May Spare Your Villages (`RaidRestraint`) | `RaidRestraintBehavior.DrawForTheNewcomers`, `RaidRestraintBehavior.Spares`, `RaidRestraintBehavior.SparesThePlayer`, `VillagesSparedLetterBehavior.TellThePlayer` | World guide | 2 |
 | Hidden Affairs Among Lords (`HiddenAffairs`) | `HiddenAffairBehavior.Enabled` | World guide | 2 |
