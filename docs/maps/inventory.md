@@ -6,9 +6,9 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 742 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2003 types in 64 namespaces, 13 without a summary
-- **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 315 types in 17 namespaces, 9 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 743 types in 67 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2007 types in 64 namespaces, 13 without a summary
+- **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
 
@@ -1004,7 +1004,7 @@ same question may already have its answer here under another name. Private ones 
 | `LetterBoxNavigationItemVM` | internal class | A genuine nav-bar item that opens the letter box, its badge counting the letters waiting. |
 | `MapNavigationCouncilItemPatch` | internal static class | Adds the council nav item to MapNavigationVM.NavigationItems at construction, before the bar binds. |
 
-### CalradiaRemembers.Mapping (71)
+### CalradiaRemembers.Mapping (72)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1077,6 +1077,7 @@ same question may already have its answer here under another name. Private ones 
 | `TraumaPageReader` | internal static class | Reads the aggressions a hero lived through for the Trauma section. |
 | `TraumaText` | internal static class | The Trauma section as the player reads it: the key of the Logic policy, worded in the player's language. |
 | `WeddingDayBehavior` | public class | The day each married hero was wed, as CR saw it happen. |
+| `WitnessAuthorityReader` | internal static class | Whose word sends each witness out, as the game stands now. |
 | `WomenInRanksLoader` | public static class | Loads and keeps the women-in-the-ranks table. |
 | `WomenInRanksPatch` | public static class | Makes a share of the soldiers entering a battle women, per culture and realm. |
 
@@ -2669,7 +2670,7 @@ same question may already have its answer here under another name. Private ones 
 | `ConditionBands` | public static class | How a seat and a company are faring, on the engine's own scales. |
 | `PlayerImportancePolicy` | public static class | Whether the player looks important to a captor. |
 
-### CalradiaRemembers.Logic.Conversation (51)
+### CalradiaRemembers.Logic.Conversation (55)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2721,6 +2722,10 @@ same question may already have its answer here under another name. Private ones 
 | `SilenceResponse` | public enum | Whether an ordered participant yields the floor or holds it. |
 | `SummaryEnqueueOutcome` | public enum | What ConversationSummaryQueue.Enqueue actually did with the new job. |
 | `TurnArbiter` | public static class | Decides who holds the floor next in a group conversation. |
+| `WitnessAnswersTo` | public enum | Whose word sends a witness out of the conversation. |
+| `WitnessAuthorityFacts` | public class | The ties between one witness, the character speaking and the player. |
+| `WitnessAuthorityPolicy` | public static class | Decides whose word sends a witness out, and whether a departure the reply wrote is carried out. |
+| `WitnessDepartureFacts` | public class | What decides whether a witness's departure, written in a reply, is carried out. |
 | `WitnessDismissalFacts` | public class | Per-witness facts weighed to decide whether the main character's authority forces that witness out of a private audience. |
 | `WitnessDismissalPolicy` | public static class | Decides, per witness, whether the main character's authority sends them out of a requested private audience. |
 | `WitnessExchangePolicy` | public static class | Decides whether the bystander exchange must stop and leave the floor to the player. |
@@ -3957,7 +3962,7 @@ same question may already have its answer here under another name. Private ones 
 | `MemoryRecall` | public static class | Which memories carry a short code, and which of them a character has already discussed with the player. |
 | `SharedRecall` | public class | What a character may be shown to REMEMBER in front of others: their own memories, minus anything held in confidence, folded to a bounded recall. |
 
-### NpcMemoryService.Core.Models (97)
+### NpcMemoryService.Core.Models (98)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -4055,6 +4060,7 @@ same question may already have its answer here under another name. Private ones 
 | `TemptationGoal` | public enum | What an NPC who wants the married player is after. |
 | `TemptationTactic` | public enum | How she goes about it, from her temperament. |
 | `TroopLoan` | public class | One outstanding loan of soldiers, held on the LENDER's profile. |
+| `WitnessAuthority` | public enum | Whose word sends a witness out of the conversation, as the host reads the room for the one speaking. |
 | `WitnessEntry` | public class | Describes a single witness present during an encounter. |
 | `WitnessReaction` | public class | A brief visible reaction (gesture, expression, one short line) from a witness present during a conversation. |
 | `WorldState` | public class | Ambient world context injected into every NPC system prompt. |

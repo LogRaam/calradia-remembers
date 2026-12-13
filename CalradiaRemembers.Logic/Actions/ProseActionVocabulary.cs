@@ -63,12 +63,15 @@ namespace CalradiaRemembers.Logic.Actions
             },
             new() {
                Type = "witness_leaves",
-               Description = "One of the PLAYER'S OWN companions leaves the conversation. Emit ONLY when the player " +
-                             "explicitly asks one of their companions to step away or leave the two of you alone \u2014 " +
-                             "never on your own initiative. This applies only to witnesses marked as the player's " +
-                             "companion; your own people do not answer to the player (a private audience is the way " +
-                             "to clear the room). Set 'name' to the companion's name exactly as listed under " +
-                             "WITNESSES PRESENT, and acknowledge the departure naturally in [DIALOGUE].",
+               // Coffee (Discord, 13/12/2026) asked to send one person out; Gabriel (13/12/2026): the power between those
+               // present decides it, and the player's own companion leaves only if the player decides.
+               Description = "One witness present leaves the conversation in this reply. Whose word sends them out is " +
+                             "stated beside each name under WITNESSES PRESENT: one who answers to you goes at your word " +
+                             "(when the player asks you to send them away, you decide); one who answers to the player goes " +
+                             "only when the player tells them to, never at your word; one who answers to no one here goes " +
+                             "only if they choose to. Emit ONLY when the person actually leaves in this reply, never for a " +
+                             "request still unanswered. One person, not the whole room (that is request_privacy). Set " +
+                             "'name' to their name exactly as listed under WITNESSES PRESENT, and show the departure in [DIALOGUE].",
                Parameters = new List<string> {"name"}
             },
             new() {

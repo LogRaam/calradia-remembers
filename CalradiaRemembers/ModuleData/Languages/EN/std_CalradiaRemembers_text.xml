@@ -340,6 +340,7 @@
     <string id="CR_CHAT_WhatRemembers" text="What {NAME} remembers" />
     <string id="CR_CHAT_WhoIsHere" text="Who Is Here" />
     <string id="CR_CHAT_WitnessLeaves" text="{NAME} leaves the conversation." />
+    <string id="CR_CHAT_WitnessStaysForPlayer" text="{NAME} stays: your people leave only at your word." />
     <!-- CHRONICLE -->
     <string id="CR_CHRONICLE_Illuminate" text="Illuminate" />
     <string id="CR_CHRONICLE_IlluminateNew" text="Illuminate new deeds" />

@@ -98,4 +98,4 @@ A hole is not always a bug (a bridge-native action has no verb class), but every
 | `take_into_service` | yes | yes | yes |  |  |  | 3 |
 | `teach_skill` | yes | yes | yes |  |  | yes | 3 |
 | `turn_nemesis` | yes | yes | yes |  |  | yes | 3 |
-| `witness_leaves` | yes | yes |  |  |  | yes | 3 |
+| `witness_leaves` | yes | yes |  |  |  | yes | 4 |

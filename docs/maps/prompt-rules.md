@@ -17,7 +17,7 @@ renders a rule when the heading occurs in it, so two rules with the same heading
 
 ## Coverage by prompt builder
 
-40 golden prompts. A builder that no golden renders shows all its rules under `none`.
+41 golden prompts. A builder that no golden renders shows all its rules under `none`.
 
 | File | Rules | Rendered by no golden |
 |---|---|---|
@@ -32,7 +32,7 @@ renders a rule when the heading occurs in it, so two rules with the same heading
 | `Prompts/FloorJudge.cs` | 3 | 3 |
 | `Prompts/KnowledgeBoundaryPolicy.cs` | 5 | 0 |
 | `Prompts/LetterPromptBuilder.cs` | 2 | 2 |
-| `Prompts/PromptBuilder.cs` | 317 | 102 |
+| `Prompts/PromptBuilder.cs` | 318 | 102 |
 | `Prompts/SingleCallExtractionPromptBuilder.cs` | 8 | 7 |
 | `Services/ChronicleIlluminator.cs` | 1 | 1 |
 | `Services/MeetingMemoryUpdater.cs` | 4 | 4 |
@@ -80,9 +80,9 @@ the other is the bug this list is for.
 | Section | Heading | Cited | Rendered by |
 |---|---|---|---|
 | `RealmNewsPack.AppendHeadline` | THE TALK OF THE REALM WHEN YOU WERE TAKEN |  | none |
-| `RealmNewsPack.AppendHeadline` | THE TALK OF ALL THE REALM |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+35) |
+| `RealmNewsPack.AppendHeadline` | THE TALK OF ALL THE REALM |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
 | `RealmNewsPack.AppendTidings` | WHAT YOU HAD HEARD BEFORE YOU WERE TAKEN |  | none |
-| `RealmNewsPack.AppendTidings` | WHAT YOU'VE HEARD |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+35) |
+| `RealmNewsPack.AppendTidings` | WHAT YOU'VE HEARD |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
 
 ### `Knowledge/StationPack.cs`
 
@@ -123,7 +123,7 @@ the other is the bug this list is for.
 | `CouncilPromptBuilder.BuildStableHead` | REGISTERING A LIVE REGARD SHIFT |  | none |
 | `CouncilPromptBuilder.AppendRoster` | THE COUNCIL PRESENT |  | none |
 | `CouncilPromptBuilder.AppendPlayerIdentity` | THE PLAYER AT THIS TABLE IS NAMED |  | none |
-| `CouncilPromptBuilder.AppendWorldState` | WORLD STATE |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
+| `CouncilPromptBuilder.AppendWorldState` | WORLD STATE |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
 | `CouncilPromptBuilder.AppendCompany` | THE PLAYER'S COMPANY |  | none |
 | `CouncilPromptBuilder.AppendTasksAtHand` | TASKS ALREADY SET THE PLAYER |  | none |
 | `CouncilPromptBuilder.AppendTranscript` | EARLIER IN THIS SITTING |  | none |
@@ -155,10 +155,10 @@ the other is the bug this list is for.
 | Section | Heading | Cited | Rendered by |
 |---|---|---|---|
 | `KnowledgeBoundaryPolicy.InACell` | YOU HAVE BEEN HELD |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
-| `KnowledgeBoundaryPolicy.Compact` | WHAT YOU DO NOT KNOW |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
-| `KnowledgeBoundaryPolicy.Full` | WHAT YOU DO NOT KNOW, AND WHAT YOU CANNOT DO |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+28) |
-| `KnowledgeBoundaryPolicy.Full` | WHEN YOU DO NOT KNOW SOMETHING, SAY SO, IN YOUR OWN VOICE |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+28) |
-| `KnowledgeBoundaryPolicy.Full` | THE SAME RULE RUNS THE OTHER WAY |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+28) |
+| `KnowledgeBoundaryPolicy.Compact` | WHAT YOU DO NOT KNOW |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
+| `KnowledgeBoundaryPolicy.Full` | WHAT YOU DO NOT KNOW, AND WHAT YOU CANNOT DO |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+29) |
+| `KnowledgeBoundaryPolicy.Full` | WHEN YOU DO NOT KNOW SOMETHING, SAY SO, IN YOUR OWN VOICE |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+29) |
+| `KnowledgeBoundaryPolicy.Full` | THE SAME RULE RUNS THE OTHER WAY |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+29) |
 
 ### `Prompts/LetterPromptBuilder.cs`
 
@@ -190,7 +190,7 @@ the other is the bug this list is for.
 | `PromptBuilder.AppendBrevityRule` | VARY YOUR STAGE DIRECTIONS — DO NOT OPEN EVERY TURN THE SAME WAY |  | `enum_PlayerStatus` |
 | `PromptBuilder.AppendCommonerIdentity` | WHAT YOU KNOW ABOUT YOUR HOME |  | `commoner` |
 | `PromptBuilder.AppendCommonerRules` | WHO YOU ARE AND HOW YOU SPEAK |  | `commoner` |
-| `PromptBuilder.AppendCommonerRules` | RESPONSE FORMAT |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
+| `PromptBuilder.AppendCommonerRules` | RESPONSE FORMAT |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+38) |
 | `PromptBuilder.AppendCommonerRumors` | WHAT PEOPLE ARE TALKING ABOUT |  | `commoner` |
 | `PromptBuilder.AppendCommonerTakeGold` | PAYMENT FOR INFORMATION |  | `commoner` |
 | `PromptBuilder.AppendCompanionCampNote` | AMONG YOUR FELLOW COMPANIONS |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
@@ -199,14 +199,14 @@ the other is the bug this list is for.
 | `PromptBuilder.AppendCompanionAudience` | YOU ASKED THE PLAYER FOR THIS PRIVATE AUDIENCE |  | `enum_CompanionAudience` |
 | `PromptBuilder.AppendCompanionNewsReport` | YOU HAVE JUST RETURNED FROM AN ERRAND FOR THE PLAYER |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendCompanionRecallOffer` | YOU ARE AWAY ON THE PLAYER'S ERRAND, AND THEY HAVE COME TO YOU |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
-| `PromptBuilder.AppendConditionalBargains` | CONDITIONAL BARGAINS |  | `adult_levels`, `bare_off`, `coin_full` (+24) |
+| `PromptBuilder.AppendConditionalBargains` | CONDITIONAL BARGAINS |  | `adult_levels`, `bare_off`, `coin_full` (+25) |
 | `PromptBuilder.AppendConsortProposal` | CONSORT BOND — THE COMMITMENT BETWEEN YOU |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendSecretLoverProposal` | A SECRET LOVER, IF YOUR HEART HAS TURNED THAT WAY |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendPluralAcceptance` | A HOUSEHOLD OF MORE THAN ONE, IF YOU WILL BEAR IT |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendOpenRelationshipProposal` | AN OPEN BOND, IF BOTH OF YOU TRULY WISH IT |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendPartnerLoverKnown` | YOUR LOVER, AND WHAT THE PLAYER MAY ASK OF IT |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendHeldSecret` | A SECRET YOU HOLD ABOUT THE PLAYER |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
-| `PromptBuilder.AppendCurrentStance` | CURRENT STANCE |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
+| `PromptBuilder.AppendCurrentStance` | CURRENT STANCE |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
 | `PromptBuilder.AppendDeliverPrisoner` | PRISONERS — IF YOU WANT AN ENEMY CAPTIVE |  | `enum_WarStatus` |
 | `PromptBuilder.AppendDuelChallenge` | A MATTER OF HONOUR MAY BE SETTLED WITH STEEL |  | `all_offers_full`, `all_offers_lean`, `captor_scene` |
 | `PromptBuilder.AppendDuelChallenge` | A FRIENDLY BOUT |  | `all_offers_full`, `all_offers_lean`, `captor_scene` |
@@ -215,8 +215,8 @@ the other is the bug this list is for.
 | `PromptBuilder.AppendAnswerToPlayersChallenge` | IF THE PLAYER CALLS YOU OUT, YOU DECLINE |  | `all_offers_full`, `all_offers_lean`, `captor_scene` |
 | `PromptBuilder.AppendAnswerToPlayersChallenge` | IF THE PLAYER CALLS YOU OUT, YOU TAKE IT UP |  | none |
 | `PromptBuilder.AppendRecalledExchanges` | WORDS FROM EARLIER TALKS |  | `all_offers_full`, `captor_scene` |
-| `PromptBuilder.AppendEncounterContext` | THE TALK OF ALL THE REALM |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+35) |
-| `PromptBuilder.AppendEncounterContext` | WHAT YOU'VE HEARD |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+35) |
+| `PromptBuilder.AppendEncounterContext` | THE TALK OF ALL THE REALM |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
+| `PromptBuilder.AppendEncounterContext` | WHAT YOU'VE HEARD |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
 | `PromptBuilder.AppendEncounterContext` | WHAT YOU KNOW THAT TOUCHES ON THIS |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendEncounterContext` | WHAT YOU REMEMBER OF THE PAST THAT TOUCHES ON THIS |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendEncounterContext` | WHO YOU SHARE A PAST WITH | Lufaine | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
@@ -244,33 +244,33 @@ the other is the bug this list is for.
 | `PromptBuilder.AppendEncounterContext` | A WANDERER FOR HIRE YOU KNOW OF |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendCouncilNarratorFraming` | YOU ARE THE NARRATOR OF THIS COUNCIL, NOT ITS PRESIDING VOICE |  | `all_flags_full`, `all_flags_lean` |
 | `PromptBuilder.AppendCouncilNarratorFraming` | THE PLAYER ADDRESSED |  | `all_flags_full`, `all_flags_lean` |
-| `PromptBuilder.AppendStayWithinWhatYouKnow` | STAY WITHIN WHAT YOU KNOW |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
-| `PromptBuilder.AppendStayWithinWhatYouKnow` | WAR AND PEACE |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+28) |
+| `PromptBuilder.AppendStayWithinWhatYouKnow` | STAY WITHIN WHAT YOU KNOW |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
+| `PromptBuilder.AppendStayWithinWhatYouKnow` | WAR AND PEACE |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+29) |
 | `PromptBuilder.AppendEscapeRules` | THE PRISONER MAY TRY TO ESCAPE, AND YOU DO NOT DECIDE THE OUTCOME |  | `enum_PlayerStatus` |
 | `PromptBuilder.AppendCaptorReleaseRule` | SETTING THE PRISONER FREE — ONLY IF YOU GENUINELY CHOOSE TO |  | none |
 | `PromptBuilder.AppendCaptorExecutionRule` | THE PRISONER'S LIFE IS IN YOUR HANDS - ONLY IF YOU GENUINELY MEAN TO END IT |  | none |
 | `PromptBuilder.AppendItemOnOffer` | THE ITEM HELD OUT TO YOU |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
-| `PromptBuilder.AppendGiveItem` | ITEM OFFER — IF THE PLAYER OFFERS YOU AN ITEM |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
-| `PromptBuilder.AppendNoAppointments` | MEETINGS YOU CANNOT ARRANGE |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
-| `PromptBuilder.AppendHistory` | YOUR HISTORY WITH THIS PLAYER |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
+| `PromptBuilder.AppendGiveItem` | ITEM OFFER — IF THE PLAYER OFFERS YOU AN ITEM |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
+| `PromptBuilder.AppendNoAppointments` | MEETINGS YOU CANNOT ARRANGE |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
+| `PromptBuilder.AppendHistory` | YOUR HISTORY WITH THIS PLAYER |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
 | `PromptBuilder.AppendMeetingMemory` | WHAT YOUR MEETINGS WITH |  | none |
 | `PromptBuilder.AppendComposedOpening` | WHAT YOU CARRY INTO THIS TALK |  | none |
-| `PromptBuilder.AppendPersonality` | STAY TRUE TO THIS NATURE |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+35) |
+| `PromptBuilder.AppendPersonality` | STAY TRUE TO THIS NATURE |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
 | `PromptBuilder.AppendInheritedNote` | A NEW GENERATION — IMPORTANT |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendWhoSoughtWhom` | WHO SOUGHT WHOM |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
-| `PromptBuilder.AppendHeldPrisonersBrief` | THE PLAYER |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
+| `PromptBuilder.AppendHeldPrisonersBrief` | THE PLAYER |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+38) |
 | `PromptBuilder.AppendInterception` | THIS MEETING — YOU SOUGHT THE PLAYER OUT |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendInnerLife` | WHERE YOU STAND NOW |  | none |
 | `PromptBuilder.AppendSceneDirection` | THE SCENE NOW |  | none |
 | `PromptBuilder.AppendDraftRefused` | YOUR FIRST DRAFT OF THIS REPLY WAS REFUSED |  | none |
 | `PromptBuilder.AppendFormatFeedback` | NOTE ON YOUR LAST REPLY |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
-| `PromptBuilder.AppendPlayerActionNarration` | WHAT THE PLAYER DOES | whiskeypatt | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
-| `PromptBuilder.AppendPlayerActionNarration` | READING WHAT THE PLAYER DOES, NOT ONLY WHAT THEY SAY |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+28) |
-| `PromptBuilder.AppendPlayerActionNarration` | WHAT YOU PERCEIVE | whiskeypatt, Gabriel | `adult_levels`, `all_flags_full`, `all_offers_full` (+28) |
-| `PromptBuilder.AppendClaimsAreNotProof` | WHAT THEY SAY THEY HAVE DONE IS A CLAIM, NOT A FACT |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
-| `PromptBuilder.AppendLanguageMirror` | CRITICAL — LANGUAGE OF YOUR REPLY |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
+| `PromptBuilder.AppendPlayerActionNarration` | WHAT THE PLAYER DOES | whiskeypatt | `adult_levels`, `all_flags_full`, `all_flags_lean` (+38) |
+| `PromptBuilder.AppendPlayerActionNarration` | READING WHAT THE PLAYER DOES, NOT ONLY WHAT THEY SAY |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+29) |
+| `PromptBuilder.AppendPlayerActionNarration` | WHAT YOU PERCEIVE | whiskeypatt, Gabriel | `adult_levels`, `all_flags_full`, `all_offers_full` (+29) |
+| `PromptBuilder.AppendClaimsAreNotProof` | WHAT THEY SAY THEY HAVE DONE IS A CLAIM, NOT A FACT |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
+| `PromptBuilder.AppendLanguageMirror` | CRITICAL — LANGUAGE OF YOUR REPLY |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+38) |
 | `PromptBuilder.AppendLordRecruitment` | JOINING THE PLAYER'S CLAN — A DEFECTION YOU MIGHT BE PERSUADED TO |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
-| `PromptBuilder.AppendLoveMatchProposal` | MARRIAGE IS NOT YET ON OFFER |  | `adult_levels`, `bare_off`, `builder_flags_inverted` (+25) |
+| `PromptBuilder.AppendLoveMatchProposal` | MARRIAGE IS NOT YET ON OFFER |  | `adult_levels`, `bare_off`, `builder_flags_inverted` (+26) |
 | `PromptBuilder.AppendAlreadyMarried` | YOU ARE ALREADY MARRIED |  | none |
 | `PromptBuilder.AppendMarriageObstacle` | WHAT STANDS IN THE WAY |  | `enum_MarriageBlockedBecause` |
 | `PromptBuilder.AppendLoveMatchProposalEligible` | MARRIAGE — THE BOND BETWEEN YOU AND THE PLAYER |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
@@ -353,15 +353,16 @@ the other is the bug this list is for.
 | `PromptBuilder.AppendGrudgeNote` | A GRIEVANCE YOU NURSE |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendAppreciationNote` | A KINDNESS YOU REMEMBER |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendStandingAccords` | STANDING ACCORDS WITH THE PLAYER |  | `all_offers_full`, `captor_scene` |
+| `PromptBuilder.AppendWitnesses` | WHO SENDS WHOM OUT | Coffee, Gabriel | `witnesses_authority` |
 | `PromptBuilder.AppendWitnesses` | SPEAK ONLY YOUR TRUE PRESENCE |  | none |
-| `PromptBuilder.AppendWitnesses` | WHEN A WITNESS IS PART OF WHAT IS BEING SAID, THEY ANSWER IN WORDS |  | `all_offers_full`, `captor_scene`, `witness_exchange_full` (+1) |
-| `PromptBuilder.AppendWitnesses` | NEVER REPEAT A WITNESS'S LINE |  | `all_offers_full`, `captor_scene`, `witness_exchange_full` (+1) |
-| `PromptBuilder.AppendWitnesses` | A WITNESS DOES NOT SPEAK FOR YOU, AND IS NOT RIGHT FOR STANDING BESIDE THE PLAYER | froggyluv | `all_offers_full`, `captor_scene`, `witness_exchange_full` (+1) |
-| `PromptBuilder.AppendWitnesses` | A WITNESS VOUCHES ONLY FOR WHAT THEY KNOW | froggyluv | `all_offers_full`, `captor_scene`, `witness_exchange_full` (+1) |
-| `PromptBuilder.AppendWitnesses` | EACH PERSON WEIGHS IT BY WHAT IT MEANS FOR THEM, YOU INCLUDED | Thoragoros1 | `all_offers_full`, `captor_scene`, `witness_exchange_full` (+1) |
-| `PromptBuilder.AppendWitnesses` | DO NOT OVER-READ A BYSTANDER'S SILENCE |  | `all_offers_full`, `captor_scene`, `witness_exchange_full` (+1) |
+| `PromptBuilder.AppendWitnesses` | WHEN A WITNESS IS PART OF WHAT IS BEING SAID, THEY ANSWER IN WORDS |  | `all_offers_full`, `captor_scene`, `witness_exchange_full` (+2) |
+| `PromptBuilder.AppendWitnesses` | NEVER REPEAT A WITNESS'S LINE |  | `all_offers_full`, `captor_scene`, `witness_exchange_full` (+2) |
+| `PromptBuilder.AppendWitnesses` | A WITNESS DOES NOT SPEAK FOR YOU, AND IS NOT RIGHT FOR STANDING BESIDE THE PLAYER | froggyluv | `all_offers_full`, `captor_scene`, `witness_exchange_full` (+2) |
+| `PromptBuilder.AppendWitnesses` | A WITNESS VOUCHES ONLY FOR WHAT THEY KNOW | froggyluv | `all_offers_full`, `captor_scene`, `witness_exchange_full` (+2) |
+| `PromptBuilder.AppendWitnesses` | EACH PERSON WEIGHS IT BY WHAT IT MEANS FOR THEM, YOU INCLUDED | Thoragoros1 | `all_offers_full`, `captor_scene`, `witness_exchange_full` (+2) |
+| `PromptBuilder.AppendWitnesses` | DO NOT OVER-READ A BYSTANDER'S SILENCE |  | `all_offers_full`, `captor_scene`, `witness_exchange_full` (+2) |
 | `PromptBuilder.AppendWitnesses` | A SHIFT IN REGARD AT THE TABLE |  | none |
-| `PromptBuilder.AppendWitnesses` | PRIVATE AUDIENCE |  | `all_offers_full`, `all_offers_lean`, `captor_scene` (+4) |
+| `PromptBuilder.AppendWitnesses` | PRIVATE AUDIENCE |  | `all_offers_full`, `all_offers_lean`, `captor_scene` (+5) |
 | `PromptBuilder.AppendBroughtCaptives` | PRESENT IN CHAINS |  | `captor_scene` |
 | `PromptBuilder.AppendWitnessTurnDirectives` | THIS TURN — A WITNESS HAS JUST SPOKEN |  | `witness_exchange_full`, `witness_exchange_last_lean` |
 | `PromptBuilder.AppendWitnessTurnDirectives` | CLOSING THIS EXCHANGE |  | `witness_exchange_last_lean` |
@@ -369,9 +370,9 @@ the other is the bug this list is for.
 | `PromptBuilder.AppendCompanionActingOnCaptive` | THIS BEAT IS YOURS |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendBroughtCaptiveTurn` | THIS TURN THE PLAYER HAS ADDRESSED YOU |  | none |
 | `PromptBuilder.AppendCourtshipChallenge` | COURTSHIP CHALLENGE |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
-| `PromptBuilder.AppendActionInstructions` | GAME ACTIONS |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
-| `PromptBuilder.AppendActionInstructions` | THE RULE FOR EVERY ACTION, EVERYWHERE IN THIS PROMPT |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
-| `PromptBuilder.AppendActiveQuests` | YOUR QUESTS |  | `adult_levels`, `all_offers_full`, `all_offers_lean` (+27) |
+| `PromptBuilder.AppendActionInstructions` | GAME ACTIONS |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
+| `PromptBuilder.AppendActionInstructions` | THE RULE FOR EVERY ACTION, EVERYWHERE IN THIS PROMPT |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
+| `PromptBuilder.AppendActiveQuests` | YOUR QUESTS |  | `adult_levels`, `all_offers_full`, `all_offers_lean` (+28) |
 | `PromptBuilder.AppendAdultFramingPreamble` | ROLE & CONTENT PERMISSION |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+22) |
 | `PromptBuilder.AppendBanditPlayerPerception` | YOUR PRISONER |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+3) |
 | `PromptBuilder.AppendCaptorPlayerPerception` | YOUR PRISONER |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+3) |
@@ -441,24 +442,24 @@ the other is the bug this list is for.
 | `PromptBuilder.AppendCaptivePlayerRules` | BUT AN ACT ONLY THEY CAN CHOOSE TO DO IS NOT YOURS TO PERFORM OR TO ASSUME |  | `enum_PlayerStatus` |
 | `PromptBuilder.AppendCaptivePlayerRules` | CLOSING THE SCENE |  | `enum_PlayerStatus` |
 | `PromptBuilder.AppendCaptivePlayerRules` | CRITICAL — DO NOT |  | `enum_PlayerStatus` |
-| `PromptBuilder.AppendDialogueStyle` | DIALOGUE STYLE |  | `adult_levels`, `all_offers_full`, `all_offers_lean` (+33) |
-| `PromptBuilder.AppendDialogueStyle` | VARY YOUR OPENINGS |  | `adult_levels`, `all_offers_full`, `all_offers_lean` (+33) |
-| `PromptBuilder.AppendNarrativeVoice` | NARRATIVE VOICE |  | `adult_levels`, `all_offers_full`, `bare_off` (+26) |
-| `PromptBuilder.AppendNarrativeVoice` | READING THE PLAYER'S TURN |  | `adult_levels`, `all_offers_full`, `bare_off` (+26) |
-| `PromptBuilder.AppendNarrativeVoice` | VARY THE SHAPE OF YOUR REPLIES, AS A NOVEL DOES |  | `adult_levels`, `all_offers_full`, `bare_off` (+26) |
-| `PromptBuilder.AppendProseCraft` | PROSE CRAFT — WRITE LIKE A NOVELIST, NOT AN AI |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+29) |
-| `PromptBuilder.AppendLeanProseCraft` | PROSE CRAFT |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
+| `PromptBuilder.AppendDialogueStyle` | DIALOGUE STYLE |  | `adult_levels`, `all_offers_full`, `all_offers_lean` (+34) |
+| `PromptBuilder.AppendDialogueStyle` | VARY YOUR OPENINGS |  | `adult_levels`, `all_offers_full`, `all_offers_lean` (+34) |
+| `PromptBuilder.AppendNarrativeVoice` | NARRATIVE VOICE |  | `adult_levels`, `all_offers_full`, `bare_off` (+27) |
+| `PromptBuilder.AppendNarrativeVoice` | READING THE PLAYER'S TURN |  | `adult_levels`, `all_offers_full`, `bare_off` (+27) |
+| `PromptBuilder.AppendNarrativeVoice` | VARY THE SHAPE OF YOUR REPLIES, AS A NOVEL DOES |  | `adult_levels`, `all_offers_full`, `bare_off` (+27) |
+| `PromptBuilder.AppendProseCraft` | PROSE CRAFT — WRITE LIKE A NOVELIST, NOT AN AI |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+30) |
+| `PromptBuilder.AppendLeanProseCraft` | PROSE CRAFT |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+38) |
 | `PromptBuilder.AppendMattersMost` | WHAT MATTERS MOST TO YOU |  | none |
 | `PromptBuilder.AppendFearAndSuperstition` | A FEAR OF YOURS |  | none |
 | `PromptBuilder.AppendFearAndSuperstition` | A SUPERSTITION OF YOURS |  | none |
 | `PromptBuilder.AppendGiftTastes` | GIFTS THAT DELIGHT YOU |  | none |
 | `PromptBuilder.AppendGiftTastes` | GIFTS THAT LEAVE YOU COLD |  | none |
-| `PromptBuilder.AppendDiscoveredTraits` | WHAT THIS PLAYER ALREADY KNOWS ABOUT YOU |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+35) |
-| `PromptBuilder.AppendFormatExample` | EXAMPLE OF A COMPLETE REPLY |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
-| `PromptBuilder.AppendFormatInstructions` | RESPONSE FORMAT |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
-| `PromptBuilder.AppendFormatInstructions` | WHEN THE PLAYER RETURNS AFTER A FAREWELL |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+28) |
-| `PromptBuilder.AppendFormatInstructions` | SCENE DISCIPLINE |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+28) |
-| `PromptBuilder.AppendFormatInstructions` | AND THE ROOM IS ALIVE |  | `all_offers_full`, `captor_scene`, `witness_exchange_full` (+1) |
+| `PromptBuilder.AppendDiscoveredTraits` | WHAT THIS PLAYER ALREADY KNOWS ABOUT YOU |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
+| `PromptBuilder.AppendFormatExample` | EXAMPLE OF A COMPLETE REPLY |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
+| `PromptBuilder.AppendFormatInstructions` | RESPONSE FORMAT |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+38) |
+| `PromptBuilder.AppendFormatInstructions` | WHEN THE PLAYER RETURNS AFTER A FAREWELL |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+29) |
+| `PromptBuilder.AppendFormatInstructions` | SCENE DISCIPLINE |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+29) |
+| `PromptBuilder.AppendFormatInstructions` | AND THE ROOM IS ALIVE |  | `all_offers_full`, `captor_scene`, `witness_exchange_full` (+2) |
 | `PromptBuilder.AppendIntimacyBargain` | A TRANSACTION YOU MIGHT PROPOSE |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
 | `PromptBuilder.AppendIntimacyConsentVerdict` | WHERE THIS PLAYER ACTUALLY STANDS WITH YOU |  | none |
 | `PromptBuilder.AppendIntimacyConsentRules` | CAPTIVE — AUDIENCE PRESENT |  | none |
@@ -469,31 +470,31 @@ the other is the bug this list is for.
 | `PromptBuilder.AppendNovelisticAnatomyGuidance` | DESCRIBE THE BODY AS A NOVEL WOULD |  | `enum_PlayerStatus` |
 | `PromptBuilder.AppendIntimateExchangeRules` | AN INTIMATE SCENE IS AN EXCHANGE, NOT A PERFORMANCE |  | none |
 | `PromptBuilder.AppendNpcSelfAppearance` | YOUR OWN APPEARANCE |  | `all_flags_full`, `all_flags_lean`, `all_offers_full` (+2) |
-| `PromptBuilder.AppendPlayerDescription` | THE PLAYER |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
-| `PromptBuilder.AppendPlayerGenderContext` | THE PLAYER IS A WOMAN |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+35) |
-| `PromptBuilder.AppendQuestInstructions` | OFFERING TASKS |  | `adult_levels`, `bare_off`, `coin_full` (+24) |
-| `PromptBuilder.AppendQuestInstructions` | A QUEST IS A CONCRETE, VERIFIABLE FIELD TASK, NEVER A VOW OR A FEELING |  | `adult_levels`, `bare_off`, `coin_full` (+24) |
+| `PromptBuilder.AppendPlayerDescription` | THE PLAYER |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+38) |
+| `PromptBuilder.AppendPlayerGenderContext` | THE PLAYER IS A WOMAN |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
+| `PromptBuilder.AppendQuestInstructions` | OFFERING TASKS |  | `adult_levels`, `bare_off`, `coin_full` (+25) |
+| `PromptBuilder.AppendQuestInstructions` | A QUEST IS A CONCRETE, VERIFIABLE FIELD TASK, NEVER A VOW OR A FEELING |  | `adult_levels`, `bare_off`, `coin_full` (+25) |
 | `PromptBuilder.AppendQuestInstructions` | THE ONLY TASKS THAT EXIST FOR YOU TO GIVE RIGHT NOW |  | none |
-| `PromptBuilder.AppendQuestInstructions` | THE MOMENT YOU OFFER, EMIT IT |  | `adult_levels`, `bare_off`, `coin_full` (+24) |
-| `PromptBuilder.AppendQuestInstructions` | THE BLOCK PUTS YOUR OFFER TO THE PLAYER |  | `adult_levels`, `bare_off`, `coin_full` (+24) |
-| `PromptBuilder.AppendQuestInstructions` | REWARDS YOU MAY PROMISE AS PAYMENT |  | `adult_levels`, `bare_off`, `coin_full` (+24) |
-| `PromptBuilder.AppendQuestInstructions` | THE PROOF IS THE DEED, NEVER A KEEPSAKE |  | `adult_levels`, `bare_off`, `coin_full` (+24) |
-| `PromptBuilder.AppendQuestInstructions` | THE BLOCK IS MANDATORY, NOT THE WORDS |  | `adult_levels`, `bare_off`, `coin_full` (+24) |
+| `PromptBuilder.AppendQuestInstructions` | THE MOMENT YOU OFFER, EMIT IT |  | `adult_levels`, `bare_off`, `coin_full` (+25) |
+| `PromptBuilder.AppendQuestInstructions` | THE BLOCK PUTS YOUR OFFER TO THE PLAYER |  | `adult_levels`, `bare_off`, `coin_full` (+25) |
+| `PromptBuilder.AppendQuestInstructions` | REWARDS YOU MAY PROMISE AS PAYMENT |  | `adult_levels`, `bare_off`, `coin_full` (+25) |
+| `PromptBuilder.AppendQuestInstructions` | THE PROOF IS THE DEED, NEVER A KEEPSAKE |  | `adult_levels`, `bare_off`, `coin_full` (+25) |
+| `PromptBuilder.AppendQuestInstructions` | THE BLOCK IS MANDATORY, NOT THE WORDS |  | `adult_levels`, `bare_off`, `coin_full` (+25) |
 | `PromptBuilder.AppendHeavyQuestRewardRules` | TENABLE HEAVY REWARDS |  | none |
 | `PromptBuilder.AppendRomanticBoundary` | ROMANTIC NATURE |  | `all_offers_full`, `all_offers_lean`, `captor_scene` |
 | `PromptBuilder.AppendRomanticContext` | ROMANTIC NATURE |  | `all_offers_full`, `all_offers_lean`, `captor_scene` |
 | `PromptBuilder.AppendRomanticRegisterVerdict` | HOW FAR YOU MAY GO IN WHAT YOU SAY |  | none |
 | `PromptBuilder.AppendSocialAttractionInstructions` | SOCIAL STANDING & ATTRACTION |  | `all_offers_full`, `all_offers_lean`, `captor_scene` |
-| `PromptBuilder.AppendWorldDescription` | WHICH NAMES ARE CURRENT |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+28) |
-| `PromptBuilder.AppendRoleAnchor` | WHO IS WHO |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
-| `PromptBuilder.AppendFormatReminder` | FORMAT REMINDER |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
-| `PromptBuilder.AppendFormatReminder` | ACTION CHECKLIST, BEFORE YOU FINISH THIS REPLY |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+28) |
+| `PromptBuilder.AppendWorldDescription` | WHICH NAMES ARE CURRENT |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+29) |
+| `PromptBuilder.AppendRoleAnchor` | WHO IS WHO |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
+| `PromptBuilder.AppendFormatReminder` | FORMAT REMINDER |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
+| `PromptBuilder.AppendFormatReminder` | ACTION CHECKLIST, BEFORE YOU FINISH THIS REPLY |  | `adult_levels`, `all_flags_full`, `all_offers_full` (+29) |
 
 ### `Prompts/SingleCallExtractionPromptBuilder.cs`
 
 | Section | Heading | Cited | Rendered by |
 |---|---|---|---|
-| `SingleCallExtractionPromptBuilder.Build` | WHO IS WHO |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+36) |
+| `SingleCallExtractionPromptBuilder.Build` | WHO IS WHO |  | `adult_levels`, `all_flags_full`, `all_flags_lean` (+37) |
 | `SingleCallExtractionPromptBuilder.Build` | WORK IN THREE STEPS, IN THIS ORDER |  | none |
 | `SingleCallExtractionPromptBuilder.Build` | STEP 1 - THE REPLY |  | none |
 | `SingleCallExtractionPromptBuilder.Build` | STEP 2 - THE CHECK |  | none |

@@ -482,6 +482,8 @@ namespace CalradiaRemembers.Mapping
             PlayerArenaWins = ResolveArenaWins(),
             Witnesses = witnesses,
             WitnessKindNouns = ResolveWitnessKindNouns(witnesses),
+            // Whose word sends each witness out, for this speaker (Coffee and Gabriel, 13/12/2026).
+            WitnessAuthorities = WitnessAuthorityReader.ForPrompt(witnesses, hero),
             PrivacyRequested = privacyRequested,
             IsWitnessExchangeTurn = isWitnessExchangeTurn,
             IsConversationOpening = isConversationOpening,

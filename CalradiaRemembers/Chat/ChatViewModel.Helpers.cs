@@ -929,14 +929,14 @@ namespace CalradiaRemembers.Chat
       }
 
       /// <summary>
-      ///   Honors witness_leaves actions: the player asked one of THEIR OWN companions
-      ///   to leave (e.g. "*turning to Olaf* Leave us, I'll catch up with you later"),
-      ///   and the LLM acknowledged with the action. Only witnesses marked
-      ///   IsPlayerCompanion can leave this way — the NPC's side of the room is
-      ///   cleared through request_privacy, where the NPC decides. Name matching is
-      ///   tolerant (the LLM may echo a partial or full name).
+      ///   Honors witness_leaves actions: one named witness leaves the conversation. Until 13/12/2026 only the player's own
+      ///   companion could; Coffee (Discord, 13/12/2026) wanted to talk "without a certain person" without emptying the room,
+      ///   and Gabriel ruled that the power between those present decides it: the prompt states, beside each witness, whose
+      ///   word sends them out, and the speaker writes the departure. The one check kept here is Gabriel's "c'est le joueur
+      ///   qui decidera": the player's own people leave only when the player's own line named them (WitnessAuthorityPolicy).
+      ///   Name matching is tolerant (the model may echo a partial or full name), exact names first.
       /// </summary>
-      private void HandleWitnessLeaves(ParsedResponse response)
+      internal void HandleWitnessLeaves(ParsedResponse response)
       {
          if (response?.Actions == null || response.Actions.Count == 0) return;
 
@@ -949,29 +949,60 @@ namespace CalradiaRemembers.Chat
 
             if (string.IsNullOrWhiteSpace(name)) continue;
 
-            WitnessEntry match = _witnesses.FirstOrDefault(w =>
-               w.IsPlayerCompanion && (string.Equals(w.Name, name, StringComparison.OrdinalIgnoreCase) || w.Name.IndexOf(name, StringComparison.OrdinalIgnoreCase) >= 0 || name.IndexOf(w.Name, StringComparison.OrdinalIgnoreCase) >= 0));
+            WitnessEntry match = DepartingWitness(name);
 
             if (match == null)
             {
-               ModLog.Info($"[WITNESSES] witness_leaves '{name}' ignored — no matching player companion.");
+               ModLog.Info($"[WITNESSES] witness_leaves '{name}' ignored: no single witness present by that name.");
+
+               continue;
+            }
+
+            string playerLine = _transcript.Lines.LastOrDefault(l => l.IsPlayer)?.Text;
+            WitnessAnswersTo answersTo = Mapping.WitnessAuthorityReader.AnswersTo(match, _npcHero);
+            if (!WitnessAuthorityPolicy.MayLeave(new WitnessDepartureFacts {
+                   AnswersTo = answersTo, IsCaptiveVictim = match.IsCaptiveVictim,
+                   PlayerNamedThem = WitnessAuthorityPolicy.NamesThem(playerLine, match.Name)
+                }))
+            {
+               if (answersTo == WitnessAnswersTo.ThePlayer && !match.IsCaptiveVictim)
+                  AppendSystemMessage(CrText.T("{=CR_CHAT_WitnessStaysForPlayer}{NAME} stays: your people leave only at your word.", ("NAME", match.Name)), false);
+               ModLog.Info($"[WITNESSES] witness_leaves '{match.Name}' kept in the room ({answersTo}{(match.IsCaptiveVictim ? ", held captive" : "")}): the player did not send them.");
 
                continue;
             }
 
             _witnesses.Remove(match);
             _witnessColors.Remove(match.Name);
+            ForgetDepartedFromCast(); // a lord drawn into the talk must not keep speaking once gone
             if (!string.IsNullOrEmpty(match.HeroStringId) && _currentSpeakerHeroId == match.HeroStringId)
-               _currentSpeakerHeroId = null; // they left — turns route back to the main NPC
+               _currentSpeakerHeroId = null; // they left: turns route back to the main NPC
             RefreshWitnessUi();
 
             AppendSystemMessage(CrText.T("{=CR_CHAT_WitnessLeaves}{NAME} leaves the conversation.", ("NAME", match.Name)), true);
             // Keep the departure in the transcript so every later prompt rebuild
             // knows they are gone and the NPC doesn't keep addressing them.
-            RecordTranscript(false, match.Name, match.HeroStringId,
-               "*leaves the conversation at the player's request*");
-            ModLog.Info($"[WITNESSES] companion '{match.Name}' left (witness_leaves).");
+            RecordTranscript(false, match.Name, match.HeroStringId, "*leaves the conversation*");
+            ModLog.Info($"[WITNESSES] '{match.Name}' left the conversation (witness_leaves, answers to {answersTo}).");
          }
+      }
+
+      /// <summary>How many people stand in the room besides the one the conversation is with. For cr.test.</summary>
+      internal int WitnessCount => _witnesses.Count;
+
+      /// <summary>The one witness present the model named: an exact name first, else the only one a partial name fits.</summary>
+      private WitnessEntry DepartingWitness(string name)
+      {
+         WitnessEntry exact = _witnesses.FirstOrDefault(w => string.Equals(w.Name, name.Trim(), StringComparison.OrdinalIgnoreCase));
+         if (exact != null) return exact;
+
+         List<WitnessEntry> partial = _witnesses.Where(w => !string.IsNullOrEmpty(w.Name)
+                                                            && (w.Name.IndexOf(name, StringComparison.OrdinalIgnoreCase) >= 0
+                                                                || name.IndexOf(w.Name, StringComparison.OrdinalIgnoreCase) >= 0
+                                                                || WitnessAuthorityPolicy.NamesThem(name, w.Name)))
+                                                .ToList();
+
+         return partial.Count == 1 ? partial[0] : null;
       }
 
       private ChatSpeaker MainSpeaker()

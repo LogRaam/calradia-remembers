@@ -582,6 +582,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("regard_given_back", Severity.Light, "Lordfadooboo (Nexus, 26/11/2026): a character who lost regard over a false accusation kept every point after admitting the mistake. Runs the REAL change_relation through the bridge on a living lord: a cold turn takes 3, noted in the same RegardTakenLedger the chat keeps; a warm turn of +5 then gives back exactly 3 even at a high resistance tier, and the tier does not move; with nothing owed a warm turn stays on the slow path. Restores the lord's regard and tiers", TestRegardGivenBack),
          new SelfTest("execution_reprieve", Severity.Light, "froggyluv (Nexus, 26/11/2026): a lord sentenced to death after a battle and spared when the order was rescinded later denied it had ever happened. Drives the REAL ExecutionReprieveBehavior with the game's own sentence ids (\"Off with your head!\", then \"Fine then. You are my prisoner now.\") and the execution scene's cancel, on a living lord, and checks each reprieve lands in his memory once and a plain prisoner line does not; then removes the test memories", TestExecutionReprieve),
          new SelfTest("description_replaces", Severity.Light, "CatWithFourEyes (Discord, 26/11/2026): \"can this thing be overriden with text description fully?\" Gabriel: MCM 'Your Description Replaces The Game's'. Writes a test note as the player's appearance, turns the switch on and builds the REAL appearance a character reads (EncounterContextBuilder.ComposeAppearance): the note alone, nothing from the face; switch off: the face first, the note after. Restores the player's own note and the switch", TestDescriptionReplaces),
+         new SelfTest("witness_leaves_by_power", Severity.Light, "Coffee (Discord, 13/12/2026): 'I want to talk but without a certain person', instead of emptying the room with Request Private and inviting people back. Gabriel (13/12/2026): asked in the chat, the power between those present decides it, and when a character asks the player's companion to leave, the player decides. Seats a reigning ruler with one of their own vassals and a companion of the player's, reads whose word sends each out (WitnessAuthorityReader: the vassal answers to the ruler, the companion to the player), then drives the REAL ChatViewModel.HandleWitnessLeaves: the companion is kept when the player's line did not name them, the vassal goes at the ruler's word, the companion goes once the player's line names them. Changes nothing persistent", TestWitnessLeavesByPower),
          new SelfTest("request_private_to_main", Severity.Light, "whiskeypatt (Discord, 25/11/2026): in a chat with Rhagaea another lord joined; Request Private went to him, his yes emptied the room and Rhagaea answered the next line. Seats a lord as host and another as a witness the player addressed, drives the REAL routing Request Private runs (AddressPrivacyRequestToMain) and checks the request goes back to the host, and that a witness's acceptance clears nothing (PrivateAudiencePolicy.ClearsTheRoom). Also drives the real verdict through the VM with the 'Request Private speaks aloud' setting flipped (on asks the lord, off clears the room at once), to catch an inverted silent-clear wiring. Restores the setting", TestRequestPrivateGoesToMain),
          new SelfTest("privacy_survives_interpreter", Severity.Light, "Lufaine and Maifailun (Nexus, 30/09/2026): a character agreed to speak privately and the room stayed full. In the two-call chat the interpreter's actions replaced the scene model's, which is the one taught request_privacy. Drives the real splice (ActionInterpreterComposer.WithInterpretedTags): the character's acceptance survives an interpreter that recorded none, and a gift the scene model tagged does not. No LLM.", TestPrivacySurvivesInterpreter),
          new SelfTest("no_tasks_from_enemies", Severity.Light, "fkasad (Nexus, 29/09/2026): an enemy lord buying back a prisoner slid into demanding a deed, then into invalid-quest messages. Builds the REAL context for a lord at war with the player: it says so, and the prompt built from it teaches no task to offer and no prisoner bargain. Declares a real war via DeclareWarAction when the player is at war with no one (GABRIEL'S RULE, 13/10/2026), made peace again after; MANUAL only when no living lord's faction exists at all. No LLM, nothing stored.", TestNoTasksFromEnemies),
@@ -21503,6 +21504,54 @@ namespace CalradiaRemembers.Diagnostics
          // STAKE: the ruler cannot command a foreign lord out of a neutral room (Gabriel's 03/10/2026 ruling), so he stays
          // for the ordinary ask -- UNLESS the talk is in the ruler's own hall, where even a guest has no standing to insist.
          t.Expect("aForeignLordStaysUnlessItIsTheRulersOwnHall", vmForeign.DismissWitnessesTheMainOutranks(), rulersHall ? 1 : 0);
+
+         return t.Line();
+      }
+
+      private static string TestWitnessLeavesByPower(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("witness_leaves_by_power");
+
+         Hero ruler = Hero.AllAliveHeroes?.FirstOrDefault(h => h != null && h != Hero.MainHero && h.IsAlive && h.Clan != Clan.PlayerClan
+                                                               && h.MapFaction != null && h.MapFaction.IsKingdomFaction && h.MapFaction.Leader == h);
+         if (t.Skip(ruler == null, "no reigning ruler to seat")) return t.Line();
+
+         Hero vassal = Hero.AllAliveHeroes?.FirstOrDefault(h => h != null && h != ruler && h != Hero.MainHero && h.IsAlive && h.IsLord
+                                                               && h.MapFaction == ruler.MapFaction && h.Clan != Clan.PlayerClan);
+         if (t.Skip(vassal == null, "no vassal of the ruler to seat")) return t.Line();
+
+         const string companionName = "Halla the Swift";
+         var vassalEntry = new WitnessEntry {Name = vassal.Name?.ToString(), HeroStringId = vassal.StringId, IsFemale = vassal.IsFemale, RelationToNpc = "a sworn lord of the host"};
+         var companionEntry = new WitnessEntry {Name = companionName, RelationToNpc = "the player's companion", IsPlayerCompanion = true, IsFemale = true};
+         t.Note($"{ruler.Name} (ruler) hosts; vassal {vassal.Name}; companion {companionName}");
+
+         // STAKE: the prompt tells the ruler whose word sends each out; read wrong, the ruler would refuse to send his own man
+         // away, or be told the player's companion is his to command.
+         t.Expect("theVassalAnswersToTheRuler", Mapping.WitnessAuthorityReader.AnswersTo(vassalEntry, ruler), WitnessAnswersTo.TheSpeaker);
+         t.Expect("theCompanionAnswersToThePlayer", Mapping.WitnessAuthorityReader.AnswersTo(companionEntry, ruler), WitnessAnswersTo.ThePlayer);
+
+         var vm = new ChatViewModel();
+         vm.SetNpcHero(ruler);
+         vm.AddWitness(vassalEntry);
+         vm.AddWitness(companionEntry);
+         ParsedResponse Leaves(string name) => new() {
+            Dialogue = "", Actions = new List<GameAction> {new() {Type = "witness_leaves", Parameters = new Dictionary<string, string> {{"name", name}}}}
+         };
+
+         vm.Transcript.Record(new TranscriptLine {IsPlayer = true, SpeakerName = "Player", Text = "What would you have of me, my lord?"});
+         vm.HandleWitnessLeaves(Leaves("Halla"));
+         // STAKE: Gabriel: "si un NPC demande a un compagnon du joueur de quitter, c'est le joueur qui decidera". The ruler sent
+         // Halla out and the player said nothing of it: she stays.
+         t.Expect("theCompanionStaysOnTheRulersWord", vm.WitnessCount, 2);
+
+         vm.HandleWitnessLeaves(Leaves(vassal.Name?.ToString()));
+         // STAKE: Coffee's ask: the ruler sends his own man out and he goes, without emptying the room.
+         t.Expect("theVassalGoesAtTheRulersWord", vm.WitnessCount, 1);
+
+         vm.Transcript.Record(new TranscriptLine {IsPlayer = true, SpeakerName = "Player", Text = "Halla, wait for me outside."});
+         vm.HandleWitnessLeaves(Leaves("Halla"));
+         // STAKE: the player's own word still sends their companion out, as it always did.
+         t.Expect("theCompanionGoesAtThePlayersWord", vm.WitnessCount, 0);
 
          return t.Line();
       }
