@@ -12,10 +12,19 @@
 //   known character a stranger again. Their words may still be rewritten.
 // - a memory another mod wrote is never rewritten: that mod takes it back by its exact words (CrNpcMemory.RemoveMemory),
 //   so a rewrite would leave it there for good. It may still be forgotten.
+//
+// The older days (Gabriel, 13/12/2026: "Pour la memoire long terme, elle devrait probablement s'afficher aussi dans le
+// panneau", then "oui fait-le"). When old memories are condensed, what they held becomes one paragraph the character keeps
+// (NpcProfile.BackgroundContext), rewritten by each later condensing. It is shown first in the panel, and may be rewritten or
+// forgotten. A rewrite cannot stay that paragraph: the next condensing would reword it, and the player's words would be
+// lost against the promise that what they write is theirs. So the player's words become a memory of their own, dated to the
+// oldest day the character remembers, and the paragraph is emptied; the next condensing starts a new one.
 
 #region
 
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using NpcMemoryService.Core.Models;
 
 #endregion
@@ -84,6 +93,17 @@ namespace CalradiaRemembers.Logic.Chat
          NotableEvent rewritten = memory with {summary = words, IsPlayerWritten = true};
 
          return string.IsNullOrEmpty(rewritten.Id) ? rewritten.Identified() : rewritten;
+      }
+
+      /// <summary>
+      ///   The day the older days are kept on once the player rewrites them: the oldest day the character remembers anything,
+      ///   since they come before every memory still listed; today when nothing else is remembered.
+      /// </summary>
+      public static int OlderDaysDay(IEnumerable<int> memoryDays, int today)
+      {
+         List<int> days = memoryDays?.Where(d => d > 0).ToList() ?? new List<int>();
+
+         return days.Count == 0 ? Math.Max(1, today) : days.Min();
       }
 
       /// <summary>A memory the player adds: a plain one, on its day, the player's own, with an id.</summary>

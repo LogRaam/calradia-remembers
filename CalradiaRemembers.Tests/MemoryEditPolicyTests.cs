@@ -127,5 +127,33 @@ namespace CalradiaRemembers.Tests
          MemoryEditPolicy.DayOf(today: 20, daysAgo: 30).Should().Be(1);
          MemoryEditPolicy.DayOf(today: 100, daysAgo: 30).Should().Be(70);
       }
+
+      // STAKE: Gabriel (13/12/2026): the older days, rewritten, become a memory of the player's own "date du jour le plus
+      // ancien": they come before every memory still listed, so they must not land after any of them.
+      [Test]
+      public void GIVEN_memories_on_several_days_WHEN_the_older_days_are_kept_THEN_they_take_the_oldest_day_remembered()
+      {
+         MemoryEditPolicy.OlderDaysDay(new[] {40, 12, 95}, today: 120).Should().Be(12);
+      }
+
+      // STAKE: a character may remember nothing but the older days (every memory condensed away); the player's words still
+      // land on a real day.
+      [Test]
+      public void GIVEN_no_memory_left_but_the_older_days_WHEN_kept_THEN_they_take_today()
+      {
+         MemoryEditPolicy.OlderDaysDay(new int[0], today: 120).Should().Be(120);
+         MemoryEditPolicy.OlderDaysDay(null, today: 0).Should().Be(1);
+      }
+
+      // STAKE: the older days have no memory behind them, yet the panel must offer both buttons for them: they are the one
+      // thing the character recalls that the player could not reach before (Gabriel, 13/12/2026).
+      [Test]
+      public void GIVEN_the_older_days_selected_WHEN_asked_THEN_they_may_be_rewritten_and_forgotten()
+      {
+         var olderDays = new MemoryEditFacts {IsAMemory = true, Kind = NotableEventType.Other};
+
+         MemoryEditPolicy.MayRewrite(olderDays).Should().BeTrue();
+         MemoryEditPolicy.MayForget(olderDays).Should().BeTrue();
+      }
    }
 }

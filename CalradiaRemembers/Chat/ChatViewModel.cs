@@ -4391,7 +4391,8 @@ namespace CalradiaRemembers.Chat
                ? CrText.T("{=CR_CHAT_WhatRemembers}What {NAME} remembers", ("NAME", _npcName))
                : CrText.T("{=CR_CHAT_SharedMemories}Shared memories");
 
-            if (profile?.Events == null || profile.Events.Count == 0)
+            bool hasOlderDays = !string.IsNullOrWhiteSpace(profile?.BackgroundContext);
+            if ((profile?.Events == null || profile.Events.Count == 0) && !hasOlderDays)
             {
                // Gabriel (12/12/2026): "Lorsqu'il n'y a pas encore de memoire, il faudrait pouvoir cliquer sur le message
                // pour avoir au moins l'option d'ajouter de la memoire. Un joueur voudra probablement creer un historique avec
@@ -4405,8 +4406,14 @@ namespace CalradiaRemembers.Chat
                return;
             }
 
+            // The older days first (Gabriel, 13/12/2026: "la memoire long terme [...] devrait probablement s'afficher aussi
+            // dans le panneau"): what condensing kept of memories folded away, before every memory still listed.
+            if (hasOlderDays)
+               _memories.Add(new MemoryEntryViewModel(CrText.T("{=CR_CHAT_OlderDaysMeta}condensed from older memories"), profile.BackgroundContext,
+                  CrText.T("{=CR_CHAT_OlderDaysTag}Older days"), null, SelectMemory) {IsOlderDays = true});
+
             var today = (int) CampaignTime.Now.ToDays;
-            foreach (NotableEvent e in profile.Events)
+            foreach (NotableEvent e in profile.Events ?? new List<NotableEvent>())
             {
                // The blue tag names the REAL mechanical deed the bridge executed with this memory ("Gave gold",
                // "Regard rose", "Joined your party"...), set at turn time on NotableEvent.ActionTag. A memory with

@@ -76,12 +76,12 @@ namespace CalradiaRemembers.Chat
       internal void SelectMemory(MemoryEntryViewModel row)
       {
          if (_selectedMemory != null) _selectedMemory.IsSelected = false;
-         _selectedMemory = row?.Memory != null ? row : null;
+         _selectedMemory = row?.Memory != null || row?.IsOlderDays == true ? row : null;
          if (_selectedMemory != null)
          {
             _selectedMemory.IsSelected = true;
-            // The memory gets its id now: a picture asked for or set later hangs on it.
-            MemoryPictures.EnsureId(_selectedMemory.Memory);
+            // The memory gets its id now: a picture asked for or set later hangs on it. The older days have none to paint.
+            if (_selectedMemory.Memory != null) MemoryPictures.EnsureId(_selectedMemory.Memory);
          }
 
          _memoryPictureLarge = false;

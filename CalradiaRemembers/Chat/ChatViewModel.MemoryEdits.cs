@@ -54,6 +54,13 @@ namespace CalradiaRemembers.Chat
       {
          try
          {
+            if (_selectedMemory?.IsOlderDays == true)
+            {
+               AskToRewriteOlderDays();
+
+               return;
+            }
+
             NotableEvent memory = _selectedMemory?.Memory;
             if (memory == null || !MemoryEditPolicy.MayRewrite(EditFacts())) return;
 
@@ -73,6 +80,18 @@ namespace CalradiaRemembers.Chat
       {
          try
          {
+            if (_selectedMemory?.IsOlderDays == true)
+            {
+               InformationManager.ShowInquiry(new InquiryData(
+                  CrText.T("{=CR_CHAT_OlderDaysForgetTitle}Forget the older days?"),
+                  CrText.T("{=CR_CHAT_OlderDaysForgetPrompt}{NAME} will no longer remember what these older days held. This cannot be undone.", ("NAME", _npcName)),
+                  true, true,
+                  CrText.T("{=CR_CHAT_MemoryForgetConfirm}Forget it"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
+                  () => ForgetOlderDays(), null), false);
+
+               return;
+            }
+
             NotableEvent memory = _selectedMemory?.Memory;
             if (memory == null || !MemoryEditPolicy.MayForget(EditFacts())) return;
 
@@ -124,6 +143,39 @@ namespace CalradiaRemembers.Chat
          NotifyMemoryPicture();
 
          return rewritten;
+      }
+
+      /// <summary>The older days in a window, to be changed and kept as a memory of the player's own.</summary>
+      private void AskToRewriteOlderDays()
+      {
+         string olderDays = MainSpeaker().Profile?.BackgroundContext;
+         if (string.IsNullOrWhiteSpace(olderDays)) return;
+
+         InformationManager.ShowTextInquiry(new TextInquiryData(
+            CrText.T("{=CR_CHAT_OlderDaysRewriteTitle}Rewrite the older days"),
+            CrText.T("{=CR_CHAT_OlderDaysRewritePrompt}From now on {NAME} remembers these older days in your words. They become a memory of your own, dated to the oldest day they remember, and are never condensed again.", ("NAME", _npcName)),
+            true, true,
+            CrText.T("{=CR_COMMON_Confirm}Confirm"), CrText.T("{=CR_COMMON_Cancel}Cancel"),
+            words => RewriteOlderDays(words), null,
+            false, AcceptsWords, "", olderDays));
+      }
+
+      /// <summary>The older days become a memory of the player's own in their words; the panel is read again.</summary>
+      internal NotableEvent RewriteOlderDays(string words)
+      {
+         NotableEvent kept = PlayerMemoryEdits.RewriteOlderDays(NpcMemoryCampaignBehavior.Instance?.Store, MainSpeaker().Profile, (int) CampaignTime.Now.ToDays, words);
+         if (kept != null) RefreshMemories();
+
+         return kept;
+      }
+
+      /// <summary>The character forgets the older days; the panel is read again.</summary>
+      internal bool ForgetOlderDays()
+      {
+         bool gone = PlayerMemoryEdits.ForgetOlderDays(NpcMemoryCampaignBehavior.Instance?.Store, MainSpeaker().Profile);
+         if (gone) RefreshMemories();
+
+         return gone;
       }
 
       /// <summary>The character forgets <paramref name="memory" />; the panel is read again.</summary>
@@ -184,7 +236,7 @@ namespace CalradiaRemembers.Chat
          NotableEvent memory = _selectedMemory?.Memory;
 
          return new MemoryEditFacts {
-            IsAMemory = memory != null, Kind = memory?.type ?? NotableEventType.Other,
+            IsAMemory = memory != null || _selectedMemory?.IsOlderDays == true, Kind = memory?.type ?? NotableEventType.Other,
             FromAnotherMod = MemoryPanelPolicy.IsAnotherMod(memory?.SourceMod)
          };
       }

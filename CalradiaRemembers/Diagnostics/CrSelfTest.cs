@@ -603,6 +603,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("letter_place_and_audience_age", Severity.Light, "Two reports (30/09/2026): Lordfadooboo's lone player placed \"on the march with your own retinue\" (the writer's) in a wanderer's letter, and Nexusrrr's baby son asking for an audience about warfare. Checks the phrase that places the player in a letter never borrows the writer's \"your\" and says alone when alone, and that no child is among those who may ask for an audience in any town. Also (Modslave, 09/12/2026): a writer on the march names the nearest place (\"in the field near X\"), so a letter grounds an honest \"seek me near here\" instead of inventing a town. Read-only.", TestLetterAndAudienceSeekers),
          new SelfTest("bounty_settled", Severity.Light, "froggyluv (22/10/2026): hunters kept coming after the option was turned off, a load sent a fresh band at once, and no way to settle a bounty; Gabriel (23/10/2026): pay it to a lord of the realm, the option off lifts it. Arranges a brigandage bounty from a realm other than the player's own and checks: a lord of that realm is taught pay_bounty with its exact price and the confirmation names lord, realm and price; the verb takes the gold to that lord and lifts the bounty; arranged again, the option off lifts it; the day hunters were last sent survives the save's JSON. The law's state, the player's gold and the realm's crime rating are put back.", TestBountySettled),
          new SelfTest("romance_status_door", Severity.Light, "LapitaPolata (22/10/2026): a secret lover made in CR's chat existed only in CR, so Affairs of Calradia never knew; Gabriel (23/10/2026) approved a door for bridges. Arranges a companion of the other sex, moves her bond through the real romantic state (courting, then the player's secret lover today), and checks CrRomance.GetStatus reads each bond and a CrRomance.StatusChanged listener hears courting -> secret_lover with the day, marked as a test's change. Her romantic state is put back, the restoration is announced like any change, and the listener removed.", TestRomanceStatusDoor),
+         new SelfTest("memory_older_days", Severity.Light, "Gabriel (13/12/2026): 'Pour la memoire long terme, elle devrait probablement s'afficher aussi dans le panneau.' The paragraph condensing keeps of memories folded away (NpcProfile.BackgroundContext) was outside the player's reach. On a real character, with a test paragraph set: the Memories panel lists it first, marked as the older days; rewritten, the player's words become a memory of their own on the oldest day remembered and the paragraph is emptied (so no later condensing rewords them); forgotten, the paragraph is gone. The character's memories and paragraph are put back as they were.", TestMemoryOlderDays),
          new SelfTest("memory_edit", Severity.Light, "The player rewrites, forgets and adds a character's memories from the Memories panel (Coffee, Gabriel 12/12/2026: the memories are the player's only road into a character's read of the relationship). On a real character, through the road the panel and the console share: a memory added 30 days back is a plain one, the player's own, on that day; rewritten, it keeps its id and stays the player's; one of CR's own memories rewritten keeps its id, kind, day and picture and becomes the player's; a first meeting is never offered to forget, another mod's memory never offered to rewrite; forgotten, a memory is gone. Compression keeping the player's memories is pinned by the SDK's PlayerWrittenMemoryCompressionTests. The memories are put back as they were.", TestMemoryEdit),
          new SelfTest("memory_add_when_empty", Severity.Light, "A character who remembers nothing of the player yet (Gabriel, 12/12/2026: a click on the message should at least offer to add a memory, since a player will want to build a history with a character). Through a real chat window on a real lord whose memories are emptied for the test: the Memories panel shows one line, it says it can be clicked to write the first memory, a click on it opens Add a memory, and the Add a memory button stands beside the panel too. The lord's memories are put back.", TestMemoryAddWhenEmpty),
          new SelfTest("regard_from_mod", Severity.Light, "Another mod moves regard through CrNpcMemory.AdjustRegard (tashmetu, 12/12/2026: a night together, a duel, a rescue left regard where it was; Gabriel: no cap, a trace in the log). On a real character from 0: a +25 is applied whole (no cap), the change goes through the one regard path with the cause mod:<modId>:<what>; a delta of 0 and an id that is no hero are refused. On a hero CR holds no profile for, a profile is made and moved. Regard is restored and the made profile removed.", TestRegardFromMod),
@@ -25607,6 +25608,69 @@ namespace CalradiaRemembers.Diagnostics
             t.Expect("theAddButtonStandsBesideThePanel", chat.IsMemoryAddVisible, true);
          }
          finally { profile.ReplaceEvents(kept); }
+
+         return t.Line();
+      }
+
+      private static string TestMemoryOlderDays(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("memory_older_days");
+
+         var store = behavior?.Store;
+         NpcProfile profile = store?.ListIds().Select(store.Get)
+                                   .FirstOrDefault(p => p?.Events != null && p.Id != Hero.MainHero?.StringId && p.Events.Count > 0
+                                                        && Hero.FindFirst(h => h.StringId == p.Id) != null);
+         if (t.Skip(profile == null, "no character with a memory yet")) return t.Line();
+
+         Hero hero = Hero.FindFirst(h => h.StringId == profile.Id);
+         var kept = new List<NotableEvent>(profile.Events);
+         string keptOlderDays = profile.BackgroundContext;
+         const string olderDays = "[SELFTEST] Long ago we rode together through the winter, and I owed you my life.";
+         try
+         {
+            profile.BackgroundContext = olderDays;
+            store.Set(profile);
+            int oldest = profile.Events.Where(e => e != null && e.gameDay > 0).Select(e => e.gameDay).DefaultIfEmpty((int) CampaignTime.Now.ToDays).Min();
+
+            var vm = new ChatViewModel();
+            vm.SetNpcName(hero.Name.ToString());
+            vm.SetNpcHero(hero);
+            vm.ExecuteToggleMemoryPanel();
+            MemoryEntryViewModel first = vm.Memories.FirstOrDefault();
+            // STAKE: the report itself: what the character recalls of older days must be on the panel, first, before every
+            // memory still listed.
+            t.Expect("theOlderDaysAreListedFirst", first?.IsOlderDays == true && first.Summary.Contains("rode together"), true);
+
+            NotableEvent mine = vm.RewriteOlderDays("[SELFTEST] Long ago you saved my life in the snow.");
+            // STAKE: the player's words must outlast the next condensing, so they become a memory of their own and the
+            // paragraph is emptied.
+            NpcProfile stored = store.Get(profile.Id);
+            t.Expect("theRewriteIsTheirOwnMemory", mine != null && mine.IsPlayerWritten && stored?.Events.Any(e => e?.Id == mine.Id) == true, true);
+            t.Expect("onTheOldestDayRemembered", mine?.gameDay, oldest);
+            t.Expect("andTheParagraphIsEmptied", string.IsNullOrEmpty(stored?.BackgroundContext), true);
+            t.Expect("andThePanelNoLongerListsIt", vm.Memories.Any(r => r.IsOlderDays), false);
+
+            stored.BackgroundContext = olderDays;
+            store.Set(stored);
+            var vm2 = new ChatViewModel();
+            vm2.SetNpcName(hero.Name.ToString());
+            vm2.SetNpcHero(hero);
+            vm2.ExecuteToggleMemoryPanel();
+            // STAKE: forgetting the older days takes the paragraph away and nothing else.
+            int before = store.Get(profile.Id)?.Events.Count ?? -1;
+            bool forgot = vm2.ForgetOlderDays();
+            NpcProfile after = store.Get(profile.Id);
+            t.Expect("forgottenTheOlderDaysAreGone", forgot && string.IsNullOrEmpty(after?.BackgroundContext) && after?.Events.Count == before, true);
+            t.Note($"{profile.Name}: {kept.Count} memories, oldest day {oldest}");
+         }
+         finally
+         {
+            NpcProfile restore = store.Get(profile.Id) ?? profile;
+            restore.Events.Clear();
+            restore.Events.AddRange(kept);
+            restore.BackgroundContext = keptOlderDays;
+            store.Set(restore);
+         }
 
          return t.Line();
       }

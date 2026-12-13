@@ -290,6 +290,12 @@
     <string id="CR_CHAT_ObserveFailed" text="Nothing comes clear; you may look again." />
     <string id="CR_CHAT_ObserveLine" text="You observe:" />
     <string id="CR_CHAT_ObserveWaiting" text="(observing...)" />
+    <string id="CR_CHAT_OlderDaysForgetPrompt" text="{NAME} will no longer remember what these older days held. This cannot be undone." />
+    <string id="CR_CHAT_OlderDaysForgetTitle" text="Forget the older days?" />
+    <string id="CR_CHAT_OlderDaysMeta" text="condensed from older memories" />
+    <string id="CR_CHAT_OlderDaysRewritePrompt" text="From now on {NAME} remembers these older days in your words. They become a memory of your own, dated to the oldest day they remember, and are never condensed again." />
+    <string id="CR_CHAT_OlderDaysRewriteTitle" text="Rewrite the older days" />
+    <string id="CR_CHAT_OlderDaysTag" text="Older days" />
     <string id="CR_CHAT_Options" text="Options" />
     <string id="CR_CHAT_OrdealToll" text="The ordeal leaves its mark: you lose {LOST} health." />
     <string id="CR_CHAT_OrderOthersOut" text="You order the others out. You are alone with your prisoner." />

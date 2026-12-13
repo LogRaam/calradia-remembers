@@ -44,8 +44,14 @@ namespace CalradiaRemembers.Chat
         /// </summary>
         public void ExecuteSelect() => _onSelect?.Invoke(this);
 
+        /// <summary>
+        ///   The older days: the paragraph the character keeps of memories condensed away (NpcProfile.BackgroundContext), shown
+        ///   first (Gabriel, 13/12/2026). It has no memory of its own; selected, it may be rewritten or forgotten.
+        /// </summary>
+        internal bool IsOlderDays { get; set; }
+
         /// <summary>The "no memories yet" line, when a click on it opens "Add a memory" (Gabriel, 12/12/2026).</summary>
-        internal bool OffersAdd => Memory == null && _onSelect != null;
+        internal bool OffersAdd => Memory == null && !IsOlderDays && _onSelect != null;
 
         /// <summary>The row the player clicked last, drawn with a faint mark.</summary>
         [DataSourceProperty]
