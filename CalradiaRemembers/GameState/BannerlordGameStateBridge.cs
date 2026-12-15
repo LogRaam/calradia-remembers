@@ -610,14 +610,20 @@ namespace CalradiaRemembers.GameState
       }
 
       /// <summary>
-      ///   The LocationComplex room the player is assigned to ("tavern", "lordshall", "center"), or null when
-      ///   the complex is unavailable (on the map, mid-transition). Fail-soft: an unknown room simply falls
-      ///   back to the settlement's own type.
+      ///   The room the player stands in ("tavern", "lordshall", "center"), or null on the map or mid-transition.
+      ///   Fail-soft: an unknown room simply falls back to the settlement's own type. Read from the mission the
+      ///   player walks in (CampaignMission.Current.Location), the way the game itself reads it (BoardGameCampaignBehavior,
+      ///   CommonVillagersCampaignBehavior): the player is not a LocationCharacter of the complex, so looking the main
+      ///   hero up in it found no room, and every town chat drew the street (whiskeypatt, Discord, 14/12/2026: tavern,
+      ///   lord's hall and streets all gave the same alley, cart and well). The complex lookup stays as the fallback.
       /// </summary>
       internal static string CurrentLocationId()
       {
          try
          {
+            string missionRoom = CampaignMission.Current?.Location?.StringId;
+            if (!string.IsNullOrEmpty(missionRoom)) return missionRoom;
+
             LocationComplex complex = LocationComplex.Current;
             if (complex == null || Hero.MainHero == null) return null;
 

@@ -380,6 +380,21 @@ namespace CalradiaRemembers.Chat
       private bool _companionHeardNoted; // the closing "you heard them out" lift, applied at most once per window
       private int _playerTurnsThisSession; // completed player→NPC exchanges
 
+      /// <summary>Completed player turns this window, read by the council_memory self-test.</summary>
+      internal int PlayerTurnsThisSession => _playerTurnsThisSession;
+
+      /// <summary>
+      ///   A completed player turn counts toward the memories written at close (two turns, or one substantial one). The
+      ///   ONE place both the 1:1 exchange and the council turn count it: the council path never counted, so a sitting
+      ///   closed with zero turns and no seat kept anything of it (IAmThePanic, Discord, 14/12/2026: Enthos sat in the
+      ///   council that agreed to break from Vlandia and remembered none of it).
+      /// </summary>
+      private void CountCompletedPlayerTurn(string playerMessage)
+      {
+         _playerTurnsThisSession++;
+         _playerCharsThisSession += playerMessage?.Trim().Length ?? 0;
+      }
+
       /// <summary>
       ///   False once the opening scene-setting narration has been asked for. A dedicated latch rather than
       ///   a read of <see cref="_playerTurnsThisSession" />, because a captor's opening turn is sent with
@@ -3379,7 +3394,10 @@ namespace CalradiaRemembers.Chat
          int inherited = resumed ? profile.IndexOfEnrichableAnchor(_conversationAnchorId, null) : -1;
          NotableEvent baseEvent = inherited >= 0
             ? profile.Events[inherited]
-            : new NotableEvent(gameDay, NotableEventType.Other, $"Spoke with {player}.").Identified();
+            : _councilScope.HasValue
+               // The one presiding a council keeps a sitting, not a private talk (IAmThePanic, 14/12/2026: councils now count their turns).
+               ? new NotableEvent(gameDay, NotableEventType.Collaboration, $"Sat in council with {player}, at the head of the table.").Identified()
+               : new NotableEvent(gameDay, NotableEventType.Other, $"Spoke with {player}.").Identified();
 
          if (inherited < 0) profile.Events.Add(baseEvent);
 

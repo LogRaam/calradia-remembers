@@ -1037,6 +1037,16 @@ namespace CalradiaRemembers.Chat
       // ── enforces it); the reply is parsed into per-speaker bubbles, live regard shifts, and resolutions. ──
 
       /// <summary>
+      ///   The player's line of a council turn the table answered: into the sitting's record, and counted as a completed
+      ///   turn so the seats keep the sitting at close (IAmThePanic, Discord, 14/12/2026: a council left no memory at all).
+      /// </summary>
+      internal void RecordCouncilPlayerLine(string playerMessage)
+      {
+         RecordTranscript(true, "You", Hero.MainHero?.StringId, playerMessage);
+         CountCompletedPlayerTurn(playerMessage);
+      }
+
+      /// <summary>
       ///   Runs ONE council turn as a group scene: builds the dedicated council prompt from the seated roster,
       ///   makes a single LLM call on the prose client, parses the multi-speaker reply, and renders each member's
       ///   contribution as its own bubble (no privileged anchor). Live regard shifts apply on the spot; commitments
@@ -1119,7 +1129,7 @@ namespace CalradiaRemembers.Chat
 
             // The player's line enters the sitting's record before the table's answer to it. It was shown and never recorded,
             // so the next turn's prompt never held what the player had said (Gabriel, 10/11/2026: "la memoire du conseil").
-            if (!isOpener) RecordTranscript(true, "You", Hero.MainHero?.StringId, playerMessage);
+            if (!isOpener) RecordCouncilPlayerLine(playerMessage);
 
             // Walk the contributions in the model's own order: a scene beat is a narrator hand-off/reaction
             // (no speaker), everything else is a member's turn under their own bubble. This is what gives the

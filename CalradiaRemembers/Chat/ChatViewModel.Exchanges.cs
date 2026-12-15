@@ -1351,8 +1351,7 @@ namespace CalradiaRemembers.Chat
             // plan the model did not flag as a dramatic beat must still survive as a conversation memory).
             if (!suppressPlayerLine)
             {
-               _playerTurnsThisSession++;
-               _playerCharsThisSession += playerMessage?.Trim().Length ?? 0;
+               CountCompletedPlayerTurn(playerMessage);
                MaybeLearnPlayerNameFromCaptive(playerMessage);
             }
 

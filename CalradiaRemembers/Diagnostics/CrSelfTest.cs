@@ -292,6 +292,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("company_gift", Severity.Light, "Aporo (Discord, 10/11/2026): an item handed to a companion was never equipped and was gone from the stores. Through the REAL hand-over a companion riding in the player's party gets: grain (nothing to wear) handed over comes back to the company's stores, whole, and buys no regard", TestCompanyGift),
          new SelfTest("relation_ledger_prune", Severity.Light, "tashmetu (Nexus, 09/11/2026): the relation ledger reached 18.2 million bytes and broke his save. The REAL prune the save runs, on a stand-in ledger of real lords: a pair back at its start is dropped and reads the same, a pair whose value moved is kept, a pair with an unknown hero is dropped; the size of this campaign's own ledger is noted", TestRelationLedgerPrune),
          new SelfTest("quest_repeat", Severity.Light, "bdionysis80 (Nexus, 10/11/2026): a second war council set 'Scout an army of Sturgia' (Vamina) a few days after the same scouting (Athina) was done, and the table was never told what the player carried. With a [SELFTEST] scouting marked done today on one lord: the REAL IssueQuest refuses the same scouting from another lord and says whose it is; the tasks a council reads list it as done; the company's men and food days are read", TestQuestRepeat),
+         new SelfTest("council_memory", Severity.Light, "IAmThePanic (Discord, 14/12/2026): after a council of companions agreed to break away from the Vlandian kingdom, Enthos, who sat in it, remembered none of it. The council's turns were never counted, so at close both memory writers saw zero turns and wrote nothing for anyone. Seats the REAL ChatViewModel as a companions' council (no opener call) with a lord at the head and a second lord seated, passes two player lines through the REAL council bookkeeping (RecordCouncilPlayerLine, into a throwaway story archive), and asserts both are counted and recorded and the close's memory rule now holds. Stops before the close (it would write memories and queue a summary call). Opens no council session. Skips while a chat is open", TestCouncilMemory),
          new SelfTest("council_sitting_memory", Severity.Light, "Gabriel (10/11/2026): \"la memoire du conseil\". The council showed the last 24 lines of a sitting and dropped the rest, and never recorded the player's own lines. With a 40-line sitting holding the player's words, folded at the council's own pacing: the REAL CouncilPromptBuilder carries the recap first, the player's recent words under 'You', and no line older than the fold; unfolded, the window stays at most the old 24 lines. Builds no world state", TestCouncilSittingMemory),
          new SelfTest("quest_peace_warning", Severity.Light, "EvilPoptart1987 (Nexus, 11/11/2026): 'capturing a noble you are not at war with. You cannot complete that quest without starting a war ... It forces you to abandon and incur a massive grudge for no reason.' A capture of a lord of a realm the player is at peace with (not held, not of the player's realm) is built in memory only: the offer window must say the player is at peace with that realm, and giving it up must plant no grudge, record no broken word and spend no trust. Nothing is recorded or offered", TestQuestPeaceWarning),
          new SelfTest("letter_date_real", Severity.Light, "bdionysis80 (Nexus, 12/11/2026): 'current date Summer 9 1084 while receiving letters with timestamp summer 1085'. Prompts were given the absolute day count and no date. Asserts the date the prompts now carry (ChronicleCalendar.GameDateOf, through the bridge) is today's date as the game itself reads it: season, day of the season and year from CampaignTime.Now. Changes nothing", TestLetterDateReal),
@@ -8990,6 +8991,41 @@ namespace CalradiaRemembers.Diagnostics
          t.Expect("regardRoseOnce", profile.ReputationWithPlayer - before, Logic.DeedRegardPolicy.SharedNightVictim);
          // STAKE: a night shared the next day still counts.
          t.Expect("aDayLaterItWarmsAgain", ChatViewModel.ApplySharedNightWarmth(profile, now + Logic.RelationGate.IntimacyCooldownHours), Logic.DeedRegardPolicy.SharedNightVictim);
+
+         return t.Line();
+      }
+
+      private static string TestCouncilMemory(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("council_memory");
+         if (t.Skip(ChatManager.IsOpen, "a chat is open; opening a council here would replace its session")) return t.Line();
+
+         Hero head = Hero.AllAliveHeroes?.FirstOrDefault(h => h != null && h != Hero.MainHero && h.IsLord);
+         Hero seat = Hero.AllAliveHeroes?.FirstOrDefault(h => h != null && h != Hero.MainHero && h != head && h.IsLord);
+         if (t.Skip(head == null || seat == null, "fewer than two lords to seat")) return t.Line();
+
+         var vm = new ChatViewModel();
+         try
+         {
+            vm.SetNpcHero(head);
+            vm.ArchiveToForDiagnostics(new StoryArchiveStore()); // the test's lines never reach the player's Story Log
+            vm.AddWitness(new WitnessEntry {Name = seat.Name?.ToString(), HeroStringId = seat.StringId, IsFemale = seat.IsFemale, RelationToNpc = "a member of the council"});
+            vm.SeatAsCouncilForDiagnostics(CouncilScope.Companions);
+
+            vm.RecordCouncilPlayerLine("We break from Vlandia. Each of you recruits and speaks to the lords.");
+            vm.RecordCouncilPlayerLine("Then it is settled.");
+
+            // STAKE: an uncounted turn is the whole bug: at close the writers saw 0 turns and every seat forgot the sitting.
+            t.Expect("bothCouncilTurnsAreCounted", vm.PlayerTurnsThisSession, 2);
+            // STAKE: the seats' summary is written from the sitting's record; a line left out of it is a decision forgotten.
+            t.Expect("bothPlayerLinesAreInTheRecord", vm.Transcript.Lines.Count(l => l.IsPlayer), 2);
+            // STAKE: the rule the close applies before writing any memory of the sitting.
+            t.Expect("theCloseNowKeepsTheSitting", Logic.Conversation.ConversationMemoryRules.DeservesFallbackMemory(vm.PlayerTurnsThisSession, 60), true);
+         }
+         finally
+         {
+            vm.ArchiveToForDiagnostics(null);
+         }
 
          return t.Line();
       }
@@ -23989,6 +24025,12 @@ namespace CalradiaRemembers.Diagnostics
 
             SceneSheetStore.Open();
             Logic.Perception.ScenePlace place = Logic.Perception.ScenePlaceRules.From(SceneSheetStore.PlaceFactsNow());
+            // whiskeypatt (Discord, 14/12/2026): every room of a town drew the street. STAKE: standing in a tavern or a
+            // lord's hall, the sheet must be drawn for that room. Only checked when the player walks in one.
+            string room = TaleWorlds.CampaignSystem.CampaignMission.Current?.Location?.StringId;
+            if (room == "tavern") t.Expect("aTavernDrawsTheTavern", place, Logic.Perception.ScenePlace.Tavern);
+            else if (room == "lordshall") t.Expect("aLordsHallDrawsTheHall", place, Logic.Perception.ScenePlace.LordsHall);
+            else t.Note($"room '{room ?? "none"}': walk into a tavern or a lord's hall to check the room is read");
             EncounterContext first = EncounterContextBuilder.Build(npc, profile, behavior.GameStateBridge);
             EncounterContext second = EncounterContextBuilder.Build(npc, profile, behavior.GameStateBridge);
             t.Expect("theFirstPromptDrawsASheetFor" + place, first.SceneSheet?.Contains("WHAT THIS PLACE HOLDS") == true, true);

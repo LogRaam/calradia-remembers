@@ -764,6 +764,16 @@ namespace CalradiaRemembers.Chat
       /// <summary>cr.test seam: this chat writes into <paramref name="store" /> instead of the campaign's archive.</summary>
       internal void ArchiveToForDiagnostics(StoryArchiveStore store) => _archiveOverride = store;
 
+      /// <summary>
+      ///   cr.test: makes this window a council sitting of <paramref name="scope" /> without opening it (no opener call to the
+      ///   model, no saved council session), so a self-test can drive a council turn's bookkeeping.
+      /// </summary>
+      internal void SeatAsCouncilForDiagnostics(CouncilScope scope)
+      {
+         _mode = ChatMode.Conversation;
+         _councilScope = scope;
+      }
+
       /// <summary>The story archive episode this conversation writes into: the long memory never recalls it.</summary>
       internal string ArchiveEpisodeForRecall => _archiveEpisodeOpenedFor ?? CrConversation.OpenSessionId;
 
