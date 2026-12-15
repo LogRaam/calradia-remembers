@@ -48,6 +48,7 @@ work is one line each under SHIPPED near the end, and the full text of every col
 - Removing CR from a save (Magadon93): test in game, then cr.prepare_removal closing CR journal quests.
 - Hide or NSFW-redo refusals in Standard composition (Aporo, decision pending).
 - Vexilary (19/11): a letter window that freezes on small local models, cause unknown, log asked.
+- My warband (Nulapwn, Nexus 14/12): talk with the nameless soldiers, give speeches to the troops. Section "WISHED 14/12/2026" below; after Temptation and Caught.
 
 **Open tails of shipped work:** Show Mercy as a kindness; the model's review of war and peace (DepaHN); first impressions
 for notables and wanderers; a companion's moral concern about the player's deed; jealousy from letter-borne romance, a
@@ -614,6 +615,23 @@ what exists:
 - **A reader per faction:** a model that checks each realm's state and, when the plot calls for it, raises or
   empowers a character with a goal (a Sturgia near collapse finds a claimant sworn to retake it). The `CrAims` door
   (aims for a lord) and authored history are the nearest pieces.
+
+## WISHED 14/12/2026 (Nulapwn, Nexus), ROADMAPPED, AFTER Temptation 4-5 and Caught: "My warband", the nameless soldiers speak
+
+Nulapwn (Nexus, 14/12/2026): an entity for the player's own warband, to talk with the soldiers who have no name and to
+give speeches to the troops. Gabriel (14/12/2026): "le reste au roadmap" (not now).
+
+- **The gap it fills:** most of the player's army is mute. Only heroes (companions, lords) have a profile and a voice.
+- **Ties to what exists:** the Camp (Gabriel's rulings 03/11/2026, PARKED until he has looked at existing camp mods:
+  a map-bar Camp button, a menu, time paused, fireside talks on the round-table chat) is the natural home of a talk
+  with the troops; the group chat engine and the voiced captive aggressors already give a voice to people with no hero.
+- **Smallest useful version (Claude, 14/12, to discuss):** a "speak to the troops" scene on the group engine: a narrator
+  and a few archetype voices drawn from the roster (the veteran, the recruit, the man from the player's culture or
+  another), no profile kept per soldier, perhaps one collective memory per party.
+- **The rule that bounds it:** a speech moving morale is a GAME effect, decided by the game (Leadership, the party's
+  state, wages, food), never by the prose. The model may only describe how it lands. Same ruling as every verb.
+- **Open:** a memory for nameless men (collective, or none); whether troops in a garrison or another party count; how
+  often a speech may move morale (once a day, before a battle only).
 
 ## WISHED 2026-11-10 (Lordfadooboo, Nexus), ROADMAPPED, NOT A PRIORITY: invited characters seen in the scene
 
