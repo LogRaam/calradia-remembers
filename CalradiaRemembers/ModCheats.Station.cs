@@ -26,7 +26,7 @@ namespace CalradiaRemembers
 
          PlayerRung rung = PlayerRungReader.Rung();
 
-         return $"{hero.Name}: station = {SocialStationReader.StationOf(hero) ?? "(none, voiced by the guidelines alone)"}; "
+         return $"{hero.Name}: station = {SocialStationReader.StationOf(hero) ?? "(none, voiced by the guidelines alone)"}, definition = {SocialStationReader.DefinitionKeyOf(hero) ?? "(none)"}; "
                 + $"player rung = {rung} (tier {StatureReader.Player.ClanTier}, level {Hero.MainHero?.Level}).\n"
                 + $"Who: {SocialStationReader.Who(hero) ?? "(nothing)"}\n"
                 + $"Beside the player: {PlayerRungReader.LineFor(hero) ?? "(nothing)"}";

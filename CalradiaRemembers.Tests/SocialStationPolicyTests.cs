@@ -86,5 +86,53 @@ namespace CalradiaRemembers.Tests
                SocialStationPolicy.Toward(definition, rung).Should().NotBeNull($"{key} {rung}");
          }
       }
+
+      // STAKE (tashmetu, 15/12/2026): Crown Princess Ira, heir to the Southern Empire, does not lead her house and read as
+      // a "noble", "far above your own place" before a great lord: the wrong way round for the blood of the crown.
+      [Test]
+      public void GIVEN_a_noble_of_the_ruling_house_WHEN_the_definition_is_chosen_THEN_it_is_royal()
+      {
+         SocialStationPolicy.DefinitionKey(new SocialStationFacts {IsNoble = true, OfRulingHouse = true}).Should().Be(SocialStationPolicy.Royal);
+      }
+
+      // STAKE: only the text changes; duels, news and quests still read the station, which stays "noble".
+      [Test]
+      public void GIVEN_a_noble_of_the_ruling_house_WHEN_the_station_is_resolved_THEN_it_stays_noble()
+      {
+         SocialStationPolicy.Resolve(new SocialStationFacts {IsNoble = true, OfRulingHouse = true}).Should().Be(SocialStationPolicy.Noble);
+      }
+
+      // STAKE: the sovereign keeps the ruler's voice, and a noble of another house keeps the noble's.
+      [Test]
+      public void GIVEN_the_sovereign_or_a_noble_of_another_house_WHEN_the_definition_is_chosen_THEN_it_is_unchanged()
+      {
+         SocialStationPolicy.DefinitionKey(new SocialStationFacts {IsRuler = true, IsNoble = true, HeadsHouse = true, OfRulingHouse = true}).Should().Be(SocialStationPolicy.Ruler);
+         SocialStationPolicy.DefinitionKey(new SocialStationFacts {IsNoble = true}).Should().Be(SocialStationPolicy.Noble);
+         SocialStationPolicy.DefinitionKey(new SocialStationFacts {IsNoble = true, HeadsHouse = true}).Should().Be(SocialStationPolicy.Lord);
+      }
+
+      // STAKE: the royal definition must answer tashmetu's line: the blood of the crown comes first, a great lord is
+      // still honoured, and no bow.
+      [Test]
+      public void GIVEN_the_royal_file_WHEN_a_great_lord_is_met_THEN_the_crown_comes_first_without_scorn()
+      {
+         string file = Path.Combine(SourceTree.ModRepo!, "CalradiaRemembers", "ModuleData", "stations", "royal.txt");
+         string toward = SocialStationPolicy.Toward(SocialStationPolicy.Parse(File.ReadAllText(file)), PlayerRung.LordOfTheRealm);
+
+         toward.Should().Contain("blood of the crown comes first").And.Contain("you honour their lands").And.Contain("you do not bow");
+      }
+
+      // STAKE (CrStations): a key another mod names only ever reaches a file in the stations folder.
+      [TestCase("royal", true)]
+      [TestCase("my_station2", true)]
+      [TestCase("../world", false)]
+      [TestCase("Royal", false)]
+      [TestCase("", false)]
+      [TestCase(null, false)]
+      [TestCase("a_very_long_station_key_that_runs_past_forty", false)]
+      public void GIVEN_a_station_key_from_another_mod_WHEN_checked_THEN_only_a_plain_name_passes(string key, bool expected)
+      {
+         SocialStationPolicy.IsValidKey(key).Should().Be(expected);
+      }
    }
 }

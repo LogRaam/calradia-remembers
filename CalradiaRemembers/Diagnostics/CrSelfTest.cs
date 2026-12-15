@@ -649,7 +649,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("pregnancy", Severity.Heavy, "fertile female -> TryConceive(force) -> assert pregnant; Kámen 18/11: MCM Conception Chance at 0 -> an unforced act conceives nothing", TestPregnancy),
          new SelfTest("parley_entry", Severity.Light, "timicu 28/10: the parley with an enemy ruler (peace, tribute, prisoners, hostage, non-aggression) was reachable only from the console. Reads the council picker's parley lines from the live game: every realm offered is at war with the player's faction and has a ruler, and none is offered unless the player leads their faction. Opens no council", TestParleyEntry),
          new SelfTest("brawl_initiative", Severity.Light, "avalanche24 28/10: a companion hired hours before called him out for being told to follow orders; Gabriel 28/10: nobles duel, a companion only brawls. Asks the real resolver (the gate the prompt and the bridge both ask): a lord fights with steel, a companion with fists; a companion with no grudge and a plain regard may not call the player out; soured to -30 she may, unless the player is far the better fighter and she is not reckless. Restores her regard; arms nothing", TestBrawlInitiative),
-         new SelfTest("station_definitions", Severity.Light, "Gabriel 28/10: one definition per social status, adjusting to the player's rung; avalanche24 28/10: companions and a landowner spoke above their station. Reads every station definition as the game loaded it (ModuleData/stations, Custom and patches applied): each says who the character is and meets each of the five rungs. Then finds a living companion, notable or lord and expects the prompt's station lines for them to be the definition's. Changes no game state", TestStationDefinitions),
+         new SelfTest("station_definitions", Severity.Light, "Gabriel 28/10: one definition per social status, adjusting to the player's rung; avalanche24 28/10: companions and a landowner spoke above their station. Reads every station definition as the game loaded it (ModuleData/stations, Custom and patches applied): each says who the character is and meets each of the five rungs. Then finds a living companion, notable or lord and expects the prompt's station lines for them to be the definition's. Changes no game state Then a noble of the ruling house speaks from 'royal' with a noble's station still (tashmetu, 15/12/2026: Crown Princess Ira read 'far above your own place' before a great lord), and a CrStations source picks a definition, a key with no file and a throwing source are passed over, and the station never moves.", TestStationDefinitions),
          new SelfTest("player_rung", Severity.Light, "Gabriel 28/10: a villager is ruder to a nobody than to the head of a tier 3 house; avalanche24 28/10: a weak companion boasted before a master of arms. Reads the player's rung from the live game and the line a real lord would be given about the player: it names the player's place in the world, and the gap at arms follows the two fighters' prowess. Changes no game state", TestPlayerRung),
          new SelfTest("quest_journal_plain", Severity.Light, "avalanche24 31/10: a task's journal showed only the giver's words, as title and only line, and the player asked what to do. A scout_town task built against a real enemy town (or any town) and a real lord is read through the real mapping (CalradiaRemembersQuest.FactsOf: supply label, deadline as the game shows dates): the title names the deed and the giver, the What to do line names the town, the gang leader and the chat, and the deadline. A forge task keyed forged:two_handed_sword reads 'two-handed sword'. Every open CR journal entry whose task is still to do gets its What to do line, silently (what session launch does: it writes to the real journal). Creates no task", TestQuestJournalPlain),
          new SelfTest("letter_box", Severity.Light, "Gabriel 30/10: every letter waits in the letter box; a thrown letter silences that subject from that sender. With the MCM on In the letter box: a [SELFTEST] RealmTidings letter from a real correspondent goes through the real arrival (LetterPopupManager.Show) -> it waits InBox, the box count, the map bar badge and the box window all rise by one, it is not in the letter book; thrown -> it leaves the box and 'news' is silenced for that sender; a second such letter arrives unseen (ThrownAway, never InBox), is never written by QueueInitialLetter and leaves the mailbox pool; a WarSummons thrown silences nothing; a TournamentVictory sent through QueueInitialLetter travels as an unwritten envelope (no model call), its sender remembers writing it, it waits in the box, and thrown away it is never written. Removes its letters and restores the sender's silenced subjects", TestLetterBox),
@@ -11798,12 +11798,50 @@ namespace CalradiaRemembers.Diagnostics
          if (t.Skip(someone == null, "no living character with a station")) return t.Line();
 
          string station = SocialStationReader.StationOf(someone);
+         string definitionKey = SocialStationReader.DefinitionKeyOf(someone);
          string who = SocialStationReader.Who(someone);
          string toward = SocialStationReader.Toward(someone, PlayerRungReader.Rung());
          string beside = PlayerRungReader.LineFor(someone);
-         t.Note($"{someone.Name}: station={station}, rung={PlayerRungReader.Rung()}");
-         t.Expect("whoIsTheDefinitions", who == SocialStationPolicy.Who(NarrativeLoader.StationDefinition(station)), true);
+         t.Note($"{someone.Name}: station={station}, definition={definitionKey}, rung={PlayerRungReader.Rung()}");
+         t.Expect("whoIsTheDefinitions", who == SocialStationPolicy.Who(NarrativeLoader.StationDefinition(definitionKey)), true);
          t.Expect("besideCarriesTheRungReaction", toward == null || beside != null && beside.EndsWith(toward), true);
+
+         // tashmetu (15/12/2026): a noble of the ruling house speaks from "royal", and still has a noble's station.
+         Hero royal = Hero.AllAliveHeroes.FirstOrDefault(h => h != Hero.MainHero && !h.IsChild && h.IsLord && h.Clan?.Kingdom?.RulingClan == h.Clan
+                                                              && SocialStationReader.StationOf(h) == SocialStationPolicy.Noble);
+         if (royal != null)
+         {
+            t.Note($"{royal.Name} of {royal.Clan.Name}: station={SocialStationReader.StationOf(royal)}, definition={SocialStationReader.DefinitionKeyOf(royal)}");
+            t.Expect("aNobleOfTheRulingHouseSpeaksAsRoyal", SocialStationReader.DefinitionKeyOf(royal), SocialStationPolicy.Royal);
+            t.Expect("andSaysTheBloodOfTheCrown", (SocialStationReader.Who(royal) ?? "").Contains("blood of the crown"), true);
+         }
+         else
+            t.Note("no noble of a ruling house who is not the sovereign: royal not checked");
+
+         // CrStations (tashmetu): a source picks the definition; a key with no file, or a source that throws, is passed over.
+         Hero noble = Hero.AllAliveHeroes.FirstOrDefault(h => h != Hero.MainHero && !h.IsChild && SocialStationReader.DefinitionKeyOf(h) == SocialStationPolicy.Noble);
+         if (noble != null)
+         {
+            try
+            {
+               CrStations.RegisterSource("zz_selftest_throws", id => throw new InvalidOperationException("selftest"));
+               CrStations.RegisterSource("zz_selftest_nofile", id => id == noble.StringId ? "selftest_no_such_station" : null);
+               t.Expect("aKeyWithNoFileIsPassedOver", CrStations.Resolve(noble.StringId), SocialStationPolicy.Noble);
+               CrStations.RegisterSource("zz_selftest_royal", id => id == noble.StringId ? "royal" : null);
+               t.Expect("aSourcePicksTheDefinition", CrStations.Resolve(noble.StringId), SocialStationPolicy.Royal);
+               t.Expect("butNotTheStation", SocialStationReader.StationOf(noble), SocialStationPolicy.Noble);
+            }
+            finally
+            {
+               CrStations.UnregisterSource("zz_selftest_throws");
+               CrStations.UnregisterSource("zz_selftest_nofile");
+               CrStations.UnregisterSource("zz_selftest_royal");
+            }
+
+            t.Expect("unregisteredTheNobleIsANobleAgain", CrStations.Resolve(noble.StringId), SocialStationPolicy.Noble);
+         }
+         else
+            t.Note("no plain noble: CrStations not checked");
 
          return t.Line();
       }

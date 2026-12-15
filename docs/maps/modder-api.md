@@ -612,6 +612,14 @@ _One line as it is DISPLAYED in a conversation, delivered in real time by CrConv
 - `string SpeakerName { get; }`
 - `string Text { get; }`
 
+### CrStations
+
+_The door through which another mod chooses the station definition a hero speaks from._
+
+- `static bool UnregisterSource(string sourceMod)`
+- `static string Resolve(string heroId)`
+- `static void RegisterSource(string sourceMod, Func<string, string> source)`
+
 ### CrTaleConsequence
 
 _One consequence of a stage or an ending, and what became of it._

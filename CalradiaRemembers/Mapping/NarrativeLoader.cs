@@ -62,7 +62,7 @@ namespace CalradiaRemembers.Mapping
          // One definition per social station (Gabriel, 28/10/2026), each meeting the player by their rung.
          _stationDefinitions.Clear();
          foreach (string key in CalradiaRemembers.Logic.Social.SocialStationPolicy.Keys)
-            _stationDefinitions[key] = CalradiaRemembers.Logic.Social.SocialStationPolicy.Parse(ReadFile($"stations/{key}.txt", $"{key} station"));
+            LoadStation(key);
 
          // The tales each people tells around the fire (Gabriel, 03/11/2026), one file per culture id. A file named
          // after another mod's culture is read too, so a total conversion can bring its own.
@@ -134,7 +134,17 @@ namespace CalradiaRemembers.Mapping
 
       /// <summary>The parsed definition of a social station (ModuleData/stations/&lt;key&gt;.txt), or null when none was read.</summary>
       public static IReadOnlyDictionary<string, string> StationDefinition(string key)
-         => key != null && _stationDefinitions.TryGetValue(key, out IReadOnlyDictionary<string, string> definition) ? definition : null;
+      {
+         if (key == null) return null;
+         if (_stationDefinitions.TryGetValue(key, out IReadOnlyDictionary<string, string> definition)) return definition;
+         // A key another mod names (CrStations, tashmetu 15/12/2026) is read once, from Custom/stations first; a valid key
+         // with no file is remembered as empty, so it is never looked for again this session.
+         return CalradiaRemembers.Logic.Social.SocialStationPolicy.IsValidKey(key) ? LoadStation(key) : null;
+      }
+
+      /// <summary>Reads one station definition (Custom first, then patches) into the table, and returns it.</summary>
+      private static IReadOnlyDictionary<string, string> LoadStation(string key)
+         => _stationDefinitions[key] = CalradiaRemembers.Logic.Social.SocialStationPolicy.Parse(ReadFile($"stations/{key}.txt", $"{key} station"));
 
       /// <summary>
       ///   Test seam for cr.test all: sets one station or trade text in memory and returns what was there, so the

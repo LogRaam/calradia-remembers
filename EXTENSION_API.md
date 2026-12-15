@@ -453,6 +453,22 @@ without side effects: it runs while a window is drawn. A source that throws is p
 loaded image by its path for the session, so write a changed picture under a new file name. `CrPortraits.Resolve(heroId)`
 tells which image CR would show; `UnregisterSource(name)` removes yours. Game thread.
 
+### Which station a character speaks from (`CrStations.RegisterSource`, since 3.0.3)
+
+A character's station definition (`ModuleData/stations/<key>.txt`) says who they are and how they meet the player at
+each of five rungs of the player's standing. CR picks it from the game: `ruler`, `lord` (heads a house), `royal` (a noble
+of the ruling house who is not the sovereign), `noble`, `companion`, and the commoner trades. A source chooses another:
+
+```csharp
+CrStations.RegisterSource("MyMod", heroId => MyCourt.IsPrincess(heroId) ? "royal" : null); // a key, or null
+```
+
+The key names a shipped definition or one of your own in `ModuleData/Custom/stations/<key>.txt` (lower-case letters,
+digits and underscores, up to 40). A key with no file, or a source that throws (logged once), is passed over; sources are
+asked in the order of their names. Only the TEXT changes: duels, brawls, the news a character cares for and the quests
+they offer still follow the game's station. `CrStations.Resolve(heroId)` tells which definition CR uses now;
+`UnregisterSource(name)` removes yours. Game thread. (tashmetu, 15/12/2026.)
+
 ### Your screen behind a Balance of Power button (`CrBalanceOfPower`, since 2.8.17)
 
 The Balance of Power screen has painted Diplomacy, History and Rumors & Events buttons that say "Available Soon". Your mod

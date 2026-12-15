@@ -6,7 +6,7 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 744 types in 67 namespaces, 4 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 746 types in 67 namespaces, 4 without a summary
 - **Logic (pure, `CalradiaRemembers.Logic`)**: 2018 types in 64 namespaces, 13 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
@@ -392,7 +392,7 @@ same question may already have its answer here under another name. Private ones 
 
 ## Mod (engine-bound, `CalradiaRemembers`)
 
-### CalradiaRemembers (85)
+### CalradiaRemembers (86)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -455,6 +455,7 @@ same question may already have its answer here under another name. Private ones 
 | `CrRomanceStatus` | public class | A character's bond with the player (see CrRomance.GetStatus). |
 | `CrRomanceStatusChange` | public class | One change of a character's bond with the player (see CrRomance.StatusChanged). |
 | `CrSpeechLine` | public class | One line as it is DISPLAYED in a conversation, delivered in real time by CrConversation.LineSpoken. |
+| `CrStations` | public static class | The door through which another mod chooses the station definition a hero speaks from. |
 | `CrTaleConsequence` | public class | One consequence of a stage or an ending, and what became of it. |
 | `CrTaleConsequenceStatus` | public enum | Whether a tale's consequence really happened. |
 | `CrTaleProgress` | public class | A tale's progress, delivered by CrTales. |
@@ -1005,7 +1006,7 @@ same question may already have its answer here under another name. Private ones 
 | `LetterBoxNavigationItemVM` | internal class | A genuine nav-bar item that opens the letter box, its badge counting the letters waiting. |
 | `MapNavigationCouncilItemPatch` | internal static class | Adds the council nav item to MapNavigationVM.NavigationItems at construction, before the bar binds. |
 
-### CalradiaRemembers.Mapping (73)
+### CalradiaRemembers.Mapping (74)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1069,6 +1070,7 @@ same question may already have its answer here under another name. Private ones 
 | `SettlementContextResolver` | public static class | Builds a ready-to-inject geography note for the LLM prompt from live map data. |
 | `ShownText` | public static class | Text on its way to the screen, with "the player" naming the player's character. |
 | `SocialStationReader` | public static class | A character's station, and what its definition says. |
+| `StationSources` | internal static class | The registered station sources. |
 | `StatureReader` | public static class | Reads a Stature from the live game. |
 | `StoryModeTutorial` | internal static class | Whether the game's Story Mode tutorial restricts the player's interactions right now. |
 | `StoryThreadKeys` | public static class | The thread keys of a line: the heroes and settlements it names. |

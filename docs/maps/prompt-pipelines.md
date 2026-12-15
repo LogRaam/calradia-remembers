@@ -90,7 +90,7 @@ method outside the loader that reads that member. `{...}` in a name is one file 
 | `heard_now.txt` | `HeardNowInstructions` | `LlmServices.BuildPromptBuilder` |
 | `player_description.txt` | `PlayerDescription` | `LlmServices.BuildPromptBuilder` |
 | `post_history_instructions.txt` | `PostHistoryInstructions` | `LlmServices.BuildPromptBuilder`, `ModCheats.VoicedAssessment` (tool), `StrategicAssessmentService.FireAsync` |
-| `stations/{key}.txt` | `StationDefinition` | `CrSelfTest.TestStationDefinitions` (tool), `SocialStationReader.Definition` |
+| `stations/{key}.txt` | `StationDefinition` | `CrSelfTest.TestStationDefinitions` (tool), `SocialStationReader.Definition`, `StationSources.Resolve` |
 | `world.txt` | `WorldDescription` | `LlmServices.BuildPromptBuilder`, `ModCheats.VoicedAssessment` (tool), `StrategicAssessmentService.FireAsync` |
 
 ## Prompt profiles

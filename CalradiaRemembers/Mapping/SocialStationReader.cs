@@ -21,13 +21,19 @@ namespace CalradiaRemembers.Mapping
       {
          if (hero == null || hero == Hero.MainHero) return null;
 
-         return SocialStationPolicy.Resolve(new SocialStationFacts {
-            IsRuler = StatureReader.Of(hero).IsRuler,
-            IsNoble = hero.IsLord,
-            HeadsHouse = hero.Clan?.Leader == hero,
-            IsPlayerCompanion = hero.CompanionOf == Clan.PlayerClan && Clan.PlayerClan != null && hero.Spouse != Hero.MainHero,
-            Occupation = hero.Occupation.ToString()
-         });
+         return SocialStationPolicy.Resolve(FactsOf(hero));
+      }
+
+      /// <summary>
+      ///   Which definition speaks for <paramref name="hero" />: another mod's choice (CrStations) when it names a file CR can
+      ///   read, else "royal" for a noble of the ruling house (tashmetu, 15/12/2026), else the station. Text only: duels,
+      ///   news and quests read <see cref="StationOf" />.
+      /// </summary>
+      public static string DefinitionKeyOf(Hero hero)
+      {
+         if (hero == null || hero == Hero.MainHero) return null;
+
+         return StationSources.Resolve(hero.StringId) ?? SocialStationPolicy.DefinitionKey(FactsOf(hero));
       }
 
       /// <summary>Who <paramref name="hero" /> is, from their station's definition; null when none says.</summary>
@@ -36,6 +42,16 @@ namespace CalradiaRemembers.Mapping
       /// <summary>How <paramref name="hero" /> treats the player on <paramref name="rung" />; null when none says.</summary>
       public static string Toward(Hero hero, PlayerRung rung) => SocialStationPolicy.Toward(Definition(hero), rung);
 
-      private static IReadOnlyDictionary<string, string> Definition(Hero hero) => NarrativeLoader.StationDefinition(StationOf(hero));
+      private static IReadOnlyDictionary<string, string> Definition(Hero hero) => NarrativeLoader.StationDefinition(DefinitionKeyOf(hero));
+
+      private static SocialStationFacts FactsOf(Hero hero)
+         => new() {
+            IsRuler = StatureReader.Of(hero).IsRuler,
+            IsNoble = hero.IsLord,
+            HeadsHouse = hero.Clan?.Leader == hero,
+            IsPlayerCompanion = hero.CompanionOf == Clan.PlayerClan && Clan.PlayerClan != null && hero.Spouse != Hero.MainHero,
+            OfRulingHouse = hero.Clan != null && hero.Clan.Kingdom?.RulingClan == hero.Clan,
+            Occupation = hero.Occupation.ToString()
+         };
    }
 }
