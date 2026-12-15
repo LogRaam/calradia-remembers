@@ -3395,8 +3395,9 @@ namespace CalradiaRemembers.Chat
          NotableEvent baseEvent = inherited >= 0
             ? profile.Events[inherited]
             : _councilScope.HasValue
-               // The one presiding a council keeps a sitting, not a private talk (IAmThePanic, 14/12/2026: councils now count their turns).
-               ? new NotableEvent(gameDay, NotableEventType.Collaboration, $"Sat in council with {player}, at the head of the table.").Identified()
+               // The council's anchor keeps a sitting, not a private talk (IAmThePanic, 14/12/2026: councils now count their turns).
+               // Nobody presides a council (ActivateCouncil), so the line says no more than that they sat in it.
+               ? new NotableEvent(gameDay, NotableEventType.Collaboration, $"Sat in council with {player}.").Identified()
                : new NotableEvent(gameDay, NotableEventType.Other, $"Spoke with {player}.").Identified();
 
          if (inherited < 0) profile.Events.Add(baseEvent);
