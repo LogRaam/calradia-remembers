@@ -54,7 +54,7 @@ namespace CalradiaRemembers.Letters
       public const int ChildSupportAmount = 750;
 
       // Days after birth before the child-support request letter is sent.
-      private const int ChildSupportDelayDays = 7;
+      internal const int ChildSupportDelayDays = 7;
 
       // Minimum days between two letters from the same NPC (anti-spam).
       private const int DefaultCooldownDays = 15;
@@ -1084,7 +1084,24 @@ namespace CalradiaRemembers.Letters
                   else if (!l.IsLost) inFlight = true;
                }
 
-               switch (ScheduledLetterPolicy.Decide(new ScheduledLetterPolicy.ScheduledLetterFacts {SendDay = scheduled.SendDay, Today = today, Attempts = scheduled.Attempts, Fulfilled = fulfilled, GenerationInFlight = inFlight}))
+               // A bill to a mother who has come to hold the player dear since the birth is not sent (whiskeypatt, 12/12/2026):
+               // judged on the due day, which also heals a bill queued in an older save.
+               if (scheduled.Reason == LetterReason.ChildSupportRequest
+                   && BirthLetterPolicy.HoldsThePlayerDear(BirthLetterFactsFor(hero, profile, false)))
+               {
+                  toRemove.Add(scheduled);
+                  changed = true;
+                  ModLog.Info($"[LETTER] scheduled child-support demand from {profile.Name} dropped: she holds the player dear.");
+
+                  continue;
+               }
+
+               bool waitsForAnnouncement = BirthLetterPolicy.WaitsForTheAnnouncement(scheduled.Reason,
+                  profile.ScheduledLetters.Where(s => !toRemove.Contains(s)).Select(s => s.Reason));
+               switch (ScheduledLetterPolicy.Decide(new ScheduledLetterPolicy.ScheduledLetterFacts {
+                          SendDay = scheduled.SendDay, Today = today, Attempts = scheduled.Attempts, Fulfilled = fulfilled, GenerationInFlight = inFlight,
+                          WaitsForAnEarlierLetter = waitsForAnnouncement
+                       }))
                {
                   case ScheduledLetterAction.Fulfilled:
                      toRemove.Add(scheduled);
@@ -1312,46 +1329,54 @@ namespace CalradiaRemembers.Letters
          if (profile == null) return;
 
          var today = (int) CampaignTime.Now.ToDays;
-         bool isLegitimate = mother == Hero.MainHero?.Spouse;
-         bool motherWithPlayer = IsWithPlayer(mother);
+         BirthLetterFacts facts = BirthLetterFactsFor(mother, profile, IsWithPlayer(mother));
 
          string childDesc = playerChildren.Count == 1
             ? $"a {(playerChildren[0].IsFemale ? "daughter" : "son")} named {playerChildren[0].Name}"
             : $"{playerChildren.Count} children";
-         var context = $"{(isLegitimate ? "Legitimate" : "Illegitimate")} birth. She has given birth to {childDesc} on day {today}.";
+         var context = $"{(facts.IsLegitimate ? "Legitimate" : "Illegitimate")} birth. She has given birth to {childDesc} on day {today}.";
 
-         // Birth announcement: a fond note from afar, never sent to a mother riding beside the player (the game
-         // already announces the birth). B2: ENQUEUED for the mailbox scheduler rather than sent immediately.
-         if (BirthLetterPolicy.ShouldSendAnnouncement(motherWithPlayer))
-         {
-            profile.LetterCandidates.Add(new LetterCandidateIntent {
-               Reason = LetterReason.BirthAnnouncement,
-               Context = context,
-               EligibleSinceDay = today,
-               BaseWeightOverride = 0 // derive from LetterWeights.BaseWeight(BirthAnnouncement)
-            });
-            behavior.Store.Set(profile);
-         }
+         ScheduleBirthLetters(profile, facts, context, today);
+         behavior.Store.Set(profile);
 
-         // Child support request: due a week later, quest opens on delivery. The player's own spouse never duns
-         // him for their shared child, and a mother travelling with him writes nothing (player report 2026-07-10).
-         // 2.5 (courier audit): SCHEDULE the intent rather than generate it now with a future-dated stamp. The
-         // content is written on the due day with bounded retry (ProcessScheduledLetters), so an LLM outage at the
-         // birth no longer loses the pension and its quest forever, and SentOnDay is never a future day. This is a
-         // GUARANTEED obligation (LetterMailboxPolicy.BypassesBudget), never a mailbox candidate.
-         if (BirthLetterPolicy.ShouldRequestChildSupport(motherWithPlayer, isLegitimate))
-         {
-            string supportContext = context + $" She is now asking the player for {ChildSupportAmount} denars to help raise the child.";
+         ModLog.Info($"[LETTER] birth letters evaluated: {mother.Name} → player ({childDesc}, {(facts.IsLegitimate ? "legitimate" : "illegitimate")}, "
+                   + $"withPlayer={facts.MotherIsWithPlayer}, holdsHimDear={BirthLetterPolicy.HoldsThePlayerDear(facts)}).");
+      }
+
+      /// <summary>
+      ///   What a birth's letters are decided from: where the mother is, whether she is the player's wife, and whether she holds
+      ///   him dear (a romance under way, or her regard on the mod's own ledger).
+      /// </summary>
+      internal static BirthLetterFacts BirthLetterFactsFor(Hero mother, NpcProfile profile, bool motherWithPlayer)
+         => new() {
+            MotherIsWithPlayer = motherWithPlayer,
+            IsLegitimate = mother != null && mother == Hero.MainHero?.Spouse,
+            InRomanceWithPlayer = mother != null && global::CalradiaRemembers.Stance.StanceConsequenceBehavior.BondOf(mother, profile).InRomance,
+            MotherRegardForPlayer = profile?.ReputationWithPlayer ?? 0
+         };
+
+      /// <summary>
+      ///   Schedules a birth's letters on the mother's profile (the caller saves it). The announcement, a fond note from afar
+      ///   never sent to a mother riding beside the player, is GUARANTEED and goes on the birth day: it was a mailbox candidate
+      ///   that could go stale while the bill always came (whiskeypatt, Discord 12/12/2026: "Out of the blue she sends a letter
+      ///   'our son thrives, pay 750 for upkeep'"). The child-support request follows a week later, waits for the announcement
+      ///   (ProcessScheduledLetters), and is not sent at all by the player's wife, a mother beside him, or one who holds him dear.
+      ///   Both are written on their day with bounded retry (2.5 courier audit), so an LLM outage never loses them.
+      /// </summary>
+      internal static void ScheduleBirthLetters(NpcProfile profile, BirthLetterFacts facts, string context, int today)
+      {
+         if (profile == null || facts == null) return;
+
+         if (BirthLetterPolicy.ShouldSendAnnouncement(facts.MotherIsWithPlayer))
+            profile.ScheduledLetters.Add(new ScheduledLetter {Reason = LetterReason.BirthAnnouncement, SendDay = today, Context = context, Attempts = 0});
+
+         if (BirthLetterPolicy.ShouldRequestChildSupport(facts))
             profile.ScheduledLetters.Add(new ScheduledLetter {
                Reason  = LetterReason.ChildSupportRequest,
                SendDay = today + ChildSupportDelayDays,
-               Context = supportContext,
+               Context = context + $" She is now asking the player for {ChildSupportAmount} denars to help raise the child.",
                Attempts = 0
             });
-            behavior.Store.Set(profile);
-         }
-
-         ModLog.Info($"[LETTER] birth letters evaluated: {mother.Name} → player ({childDesc}, {(isLegitimate ? "legitimate" : "illegitimate")}, withPlayer={motherWithPlayer}).");
       }
 
       private void OnMapEventEnded(MapEvent mapEvent)

@@ -67,6 +67,12 @@ namespace CalradiaRemembers.Logic
 
            /// <summary>A blank placeholder of that reason is mid-generation right now, so this tick waits.</summary>
            public bool GenerationInFlight { get; set; }
+
+           /// <summary>
+           ///   A letter that must reach the player first is still to be written (the birth announcement before the
+           ///   child's upkeep, whiskeypatt 12/12/2026), so this tick waits without spending an attempt.
+           /// </summary>
+           public bool WaitsForAnEarlierLetter { get; set; }
         }
 
         /// <summary>
@@ -88,6 +94,7 @@ namespace CalradiaRemembers.Logic
             if (fulfilled) return ScheduledLetterAction.Fulfilled;
             if (today < sendDay) return ScheduledLetterAction.Wait;
             if (generationInFlight) return ScheduledLetterAction.Wait;
+            if (facts.WaitsForAnEarlierLetter) return ScheduledLetterAction.Wait;
             if (attempts >= MaxAttempts) return ScheduledLetterAction.GiveUp;
 
             return ScheduledLetterAction.Generate;

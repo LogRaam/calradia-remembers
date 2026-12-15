@@ -8,8 +8,10 @@
 
 #region
 
+using System.Collections.Generic;
 using CalradiaRemembers.Logic;
 using FluentAssertions;
+using NpcMemoryService.Core.Models;
 using NUnit.Framework;
 
 #endregion
@@ -41,7 +43,7 @@ namespace CalradiaRemembers.Tests
         [Test]
         public void GIVEN_the_players_own_spouse_gives_birth_apart_WHEN_deciding_support_THEN_she_never_dun_him()
         {
-            BirthLetterPolicy.ShouldRequestChildSupport(false, true).Should().BeFalse();
+            BirthLetterPolicy.ShouldRequestChildSupport(new BirthLetterFacts {IsLegitimate = true}).Should().BeFalse();
         }
 
         // Pins the opposite side of the legitimacy boundary: an actual out-of-wedlock mother apart from the
@@ -49,7 +51,7 @@ namespace CalradiaRemembers.Tests
         [Test]
         public void GIVEN_a_child_born_outside_marriage_and_the_mother_apart_WHEN_deciding_support_THEN_she_may_ask()
         {
-            BirthLetterPolicy.ShouldRequestChildSupport(false, false).Should().BeTrue();
+            BirthLetterPolicy.ShouldRequestChildSupport(new BirthLetterFacts()).Should().BeTrue();
         }
 
         // No mother sends a courier to someone travelling beside her (production doc): presence must suppress
@@ -59,8 +61,64 @@ namespace CalradiaRemembers.Tests
         public void GIVEN_the_mother_rides_with_the_player_WHEN_deciding_support_THEN_she_never_writes_for_it()
         {
             // Beside him, whether the child is legitimate or not, no support demand goes out by courier.
-            BirthLetterPolicy.ShouldRequestChildSupport(true, false).Should().BeFalse();
-            BirthLetterPolicy.ShouldRequestChildSupport(true, true).Should().BeFalse();
+            BirthLetterPolicy.ShouldRequestChildSupport(new BirthLetterFacts {MotherIsWithPlayer = true}).Should().BeFalse();
+            BirthLetterPolicy.ShouldRequestChildSupport(new BirthLetterFacts {MotherIsWithPlayer = true, IsLegitimate = true}).Should().BeFalse();
+        }
+
+        // whiskeypatt (Discord, 12/12/2026): "Theres a high regard and max attraction between us. Out of the blue she sends a
+        // letter 'our son thrives, pay 750 for upkeep'". STAKE: a lover bills the man she loves like a debt collector.
+        [Test]
+        public void GIVEN_a_mother_in_a_romance_with_the_player_WHEN_deciding_support_THEN_she_sends_no_bill()
+        {
+            BirthLetterPolicy.ShouldRequestChildSupport(new BirthLetterFacts {InRomanceWithPlayer = true}).Should().BeFalse();
+        }
+
+        // Gabriel (14/12/2026): the bond decides the tone, and a warm regard is a bond even without a courtship.
+        // STAKE: a close friend who bore his child sends the same cold demand as a stranger.
+        [Test]
+        public void GIVEN_a_mother_whose_regard_is_warm_WHEN_deciding_support_THEN_she_sends_no_bill()
+        {
+            BirthLetterPolicy.ShouldRequestChildSupport(new BirthLetterFacts {MotherRegardForPlayer = BirthLetterPolicy.DearRegard}).Should().BeFalse();
+        }
+
+        // The other side of the warm boundary: below it, the mother of a child he did not stay for may still ask.
+        // STAKE: the bond rule swallowing every bill, so a cool or wronged mother never asks for the child's keep.
+        [Test]
+        public void GIVEN_a_mother_whose_regard_is_just_below_warm_WHEN_deciding_support_THEN_she_may_ask()
+        {
+            BirthLetterPolicy.ShouldRequestChildSupport(new BirthLetterFacts {MotherRegardForPlayer = BirthLetterPolicy.DearRegard - 1}).Should().BeTrue();
+        }
+
+        // Every mother here shares a child with the player, so sharing it cannot count as holding him dear.
+        // STAKE: reading the child itself as the bond would cancel every bill.
+        [Test]
+        public void GIVEN_no_romance_and_a_neutral_regard_WHEN_asked_whether_she_holds_him_dear_THEN_she_does_not()
+        {
+            BirthLetterPolicy.HoldsThePlayerDear(new BirthLetterFacts()).Should().BeFalse();
+        }
+
+        // Gabriel (14/12/2026): "annonce d'abord". STAKE: the bill reaches the player before he knows the child exists.
+        [Test]
+        public void GIVEN_her_announcement_is_still_scheduled_WHEN_the_bill_is_due_THEN_the_bill_waits()
+        {
+            BirthLetterPolicy.WaitsForTheAnnouncement(LetterReason.ChildSupportRequest,
+                new List<LetterReason> {LetterReason.BirthAnnouncement, LetterReason.ChildSupportRequest}).Should().BeTrue();
+        }
+
+        // A bill queued before this rule has no announcement scheduled beside it. STAKE: it would wait forever.
+        [Test]
+        public void GIVEN_no_announcement_is_scheduled_WHEN_the_bill_is_due_THEN_it_goes()
+        {
+            BirthLetterPolicy.WaitsForTheAnnouncement(LetterReason.ChildSupportRequest,
+                new List<LetterReason> {LetterReason.ChildSupportRequest}).Should().BeFalse();
+        }
+
+        // Only the bill waits on the announcement. STAKE: the announcement waiting on itself and never going out.
+        [Test]
+        public void GIVEN_the_announcement_itself_WHEN_due_THEN_it_never_waits_for_an_announcement()
+        {
+            BirthLetterPolicy.WaitsForTheAnnouncement(LetterReason.BirthAnnouncement,
+                new List<LetterReason> {LetterReason.BirthAnnouncement}).Should().BeFalse();
         }
     }
 }

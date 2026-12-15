@@ -464,6 +464,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("clan_standing_is_the_leaders", Severity.Light, "tashmetu (Nexus, 04/10/2026), Personal Relations: the prompt's clan standing was the character's own game relation, so under a per-hero relation mod a lord read +100 'clan' and 0 personal. Takes a real lord who is not his clan's leader: the clan standing must be the leader's relation, and his own is said apart only when it differs. Changes nothing.", TestClanStandingIsTheLeaders),
          new SelfTest("calendar_follows_the_game", Severity.Light, "tashmetu (Nexus, 04/10/2026): fast mode shortens the game's year and CR kept 21 x 4, so 'half a year ago' meant two of the game's years. Reads the game's own calendar and setting.json as loaded: the mod's calendar must be the game's wherever setting.json names nothing. Changes nothing.", TestCalendarFollowsTheGame),
          new SelfTest("capture_memory", Severity.Light, "Windmolen (Nexus, 08/10/2026): taken after a battle of a hundred men a side, his captor called him a lone spy; nothing told the captor how he took him. Writes a captor's memory of the capture through the real door (a lord with no profile gets one), checks it tells the battle, the place and the men, and removes it.", TestCaptureMemory),
+         new SelfTest("birth_letters", Severity.Light, "whiskeypatt (Discord, 12/12/2026): high regard and max attraction, no word of a pregnancy, then 'our son thrives, pay 750 for upkeep'. Gabriel (14/12/2026): the announcement comes first, and a mother who holds the player dear sends no bill. Seeds a throwaway profile on a lady, reads her bond through the REAL BirthLetterFactsFor, and drives the REAL ScheduleBirthLetters: at a neutral regard the announcement is scheduled on the birth day and the bill a week later, and on its due day the bill waits while the announcement is still scheduled (BirthLetterPolicy + ScheduledLetterPolicy); at a warm regard only the announcement is scheduled. Writes no letter; the profile is taken back (or its letters and regard put back)", TestBirthLetters),
          new SelfTest("birth_memory", Severity.Light, "bdionysis80 (Nexus, 17/11/2026): pregnant a second time, his wife kept going back to the first pregnancy; no birth was ever remembered. Drives the REAL birth handler's memory step: a mother CR knows remembers her child by name and that the pregnancy is over; a mother CR never met gets no profile. Removes what it wrote and any profile it seeded.", TestBirthMemory),
          new SelfTest("partners_know_each_other", Severity.Light, "Windmolen (Nexus, 08/10/2026): his first wife never knew her mother was his second wife. When the player has two partners or more, each one's family knowledge, as the prompt gets it, names the others.", TestPartnersKnowEachOther),
          new SelfTest("native_quest_memory", Severity.Light, "tashmetu and Maifailun (Nexus, 08/10/2026): a native quest left no memory with the lord who set it. Writes the giver's memory of a quest begun through the real door (CrNpcMemory), checks it landed as an agreement in their words, and removes it.", TestNativeQuestMemory),
@@ -17784,6 +17785,53 @@ namespace CalradiaRemembers.Diagnostics
                behavior.Store.Set(profile);
             }
             if (!hadProfile && behavior.Store.Get(lord.StringId) is {Events.Count: 0}) t.Note("the lord keeps the empty profile the capture made for him.");
+         }
+
+         return t.Line();
+      }
+
+      private static string TestBirthLetters(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("birth_letters");
+         Hero mother = Hero.AllAliveHeroes.FirstOrDefault(h => h.IsFemale && h.IsLord && h != Hero.MainHero && h != Hero.MainHero?.Spouse
+                                                               && !Stance.StanceConsequenceBehavior.BondOf(h, behavior.Store.Get(h.StringId)).InRomance);
+         if (t.Skip(mother == null, "no lady outside a romance with the player")) return t.Line();
+
+         bool seeded = behavior.Store.Get(mother.StringId) == null;
+         NpcProfile profile = seeded ? HeroProfileMapper.FromHero(mother) : behavior.Store.Get(mother.StringId);
+         int regardBefore = profile.ReputationWithPlayer;
+         int lettersBefore = profile.ScheduledLetters.Count;
+         try
+         {
+            const int day = 1000;
+            profile.ReputationWithPlayer = 0;
+            BirthLetterFacts cool = Letters.LetterTriggerEvaluator.BirthLetterFactsFor(mother, profile, false);
+            Letters.LetterTriggerEvaluator.ScheduleBirthLetters(profile, cool, "Illegitimate birth. (cr.test)", day);
+            List<ScheduledLetter> added = profile.ScheduledLetters.Skip(lettersBefore).ToList();
+            // STAKE: the player is billed for a child nobody told him of.
+            t.Expect("theAnnouncementGoesOnTheBirthDay", added.Any(s => s.Reason == LetterReason.BirthAnnouncement && s.SendDay == day), true);
+            // STAKE: a cool mother apart from him still asks for the child's keep, as before.
+            t.Expect("theBillFollowsAWeekLater", added.Any(s => s.Reason == LetterReason.ChildSupportRequest && s.SendDay == day + Letters.LetterTriggerEvaluator.ChildSupportDelayDays), true);
+            bool waits = BirthLetterPolicy.WaitsForTheAnnouncement(LetterReason.ChildSupportRequest, profile.ScheduledLetters.Select(s => s.Reason));
+            // STAKE: on its due day the bill would be written before the announcement still waiting to go.
+            t.Expect("theBillWaitsForTheAnnouncement", ScheduledLetterPolicy.Decide(new ScheduledLetterPolicy.ScheduledLetterFacts {
+               SendDay = day + Letters.LetterTriggerEvaluator.ChildSupportDelayDays, Today = day + 30, WaitsForAnEarlierLetter = waits
+            }), ScheduledLetterAction.Wait);
+
+            profile.ScheduledLetters.RemoveRange(lettersBefore, profile.ScheduledLetters.Count - lettersBefore);
+            profile.ReputationWithPlayer = BirthLetterPolicy.DearRegard;
+            BirthLetterFacts dear = Letters.LetterTriggerEvaluator.BirthLetterFactsFor(mother, profile, false);
+            Letters.LetterTriggerEvaluator.ScheduleBirthLetters(profile, dear, "Illegitimate birth. (cr.test)", day);
+            added = profile.ScheduledLetters.Skip(lettersBefore).ToList();
+            // STAKE: whiskeypatt's lover, warm toward him, bills him 750 for their son.
+            t.Expect("aMotherWhoHoldsHimDearSendsNoBill", added.Any(s => s.Reason == LetterReason.ChildSupportRequest), false);
+            t.Expect("butStillAnnouncesTheChild", added.Any(s => s.Reason == LetterReason.BirthAnnouncement), true);
+         }
+         finally
+         {
+            if (profile.ScheduledLetters.Count > lettersBefore)
+               profile.ScheduledLetters.RemoveRange(lettersBefore, profile.ScheduledLetters.Count - lettersBefore);
+            profile.ReputationWithPlayer = regardBefore;
          }
 
          return t.Line();

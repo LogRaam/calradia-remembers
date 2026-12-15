@@ -46,6 +46,15 @@ namespace CalradiaRemembers.Tests
                 .Should().Be(ScheduledLetterAction.Generate);
         }
 
+        // whiskeypatt (Discord, 12/12/2026): the bill came with no word of the child. STAKE: on its due day the bill is
+        // written before the announcement that must precede it.
+        [Test]
+        public void GIVEN_it_is_due_but_an_earlier_letter_is_still_to_be_written_WHEN_deciding_THEN_it_waits()
+        {
+            ScheduledLetterPolicy.Decide(new ScheduledLetterPolicy.ScheduledLetterFacts {SendDay = 100, Today = 105, Attempts = 0, WaitsForAnEarlierLetter = true})
+                .Should().Be(ScheduledLetterAction.Wait);
+        }
+
         // No-duplicate guard: while a blank placeholder of this reason is mid-generation, a second attempt must be
         // suppressed even though the day is due and attempts remain, or the mother sends two pension letters.
         [Test]

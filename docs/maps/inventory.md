@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 743 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2009 types in 64 namespaces, 13 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2010 types in 64 namespaces, 13 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -17,7 +17,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 | Lines | Layer | File |
 |---|---|---|
-| 33000+ | Mod | `Diagnostics/CrSelfTest.cs` |
+| 33500+ | Mod | `Diagnostics/CrSelfTest.cs` |
 | 10500+ | Sdk | `Prompts/PromptBuilder.cs` |
 | 6500+ | Mod | `GameState/BannerlordGameStateBridge.cs` |
 | 5000+ | Mod | `Mapping/EncounterContextBuilder.cs` |
@@ -1471,7 +1471,7 @@ same question may already have its answer here under another name. Private ones 
 
 ## Logic (pure, `CalradiaRemembers.Logic`)
 
-### CalradiaRemembers.Logic (553)
+### CalradiaRemembers.Logic (554)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1521,6 +1521,7 @@ same question may already have its answer here under another name. Private ones 
 | `BirthFacts` | public class | What is known of one birth. |
 | `BirthHouseFacts` | public class | What is known of the house a character was born into. |
 | `BirthHouseText` | public static class | The family line's note on the birth house. |
+| `BirthLetterFacts` | public class | What a birth of the player's child is read from, to decide its letters. |
 | `BirthLetterPolicy` | public static class | Pure rules for which letters a birth to the player's child should trigger. |
 | `BirthMemoryText` | public static class | The mother's memory of a birth. |
 | `BodyHurtPolicy` | public static class | How badly hurt somebody is, on the SDK's four bands, from the engine's own numbers. |

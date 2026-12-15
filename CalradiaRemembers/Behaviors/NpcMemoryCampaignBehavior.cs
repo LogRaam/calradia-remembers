@@ -522,6 +522,18 @@ namespace CalradiaRemembers.Behaviors
                   continue;
                }
 
+               // A written bill from a mother who holds the player dear is not sent either (whiskeypatt, Discord 12/12/2026: high
+               // regard and max attraction, then 'our son thrives, pay 750 for upkeep'). Heals letters written in older saves.
+               if (letter.Reason == LetterReason.ChildSupportRequest
+                   && BirthLetterPolicy.HoldsThePlayerDear(global::CalradiaRemembers.Letters.LetterTriggerEvaluator.BirthLetterFactsFor(sender, profile, false)))
+               {
+                  letter.IsLost = true;
+                  changed = true;
+                  ModLog.Info($"[LETTER] dropped child-support demand from {profile.Name}: she holds the player dear.");
+
+                  continue;
+               }
+
                // Only ADULTS initiate correspondence: a child's queued letter is dropped (heals existing saves,
                // the queue-time gate refuses new ones). A child may still reply to a letter the player sent them.
                if (sender.IsChild && letter.Reason != LetterReason.PlayerLetterReply)
