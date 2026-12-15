@@ -23,6 +23,27 @@ namespace CalradiaRemembers.Letters
     /// </summary>
     public static class LetterDeliveryService
     {
+        /// <summary>
+        ///   Drops every letter due by date that only talks, when its sender is near enough to the player to talk instead
+        ///   (Gabriel, 15/12/2026: a letter covers distance). Returns how many were dropped; the caller saves.
+        /// </summary>
+        internal static int DropNearTalkers(NpcProfile profile, Hero sender, int today)
+        {
+            if (profile?.SentLetters == null || sender == null) return 0;
+
+            var dropped = 0;
+            foreach (PendingLetter l in profile.SentLetters)
+            {
+                if (l.IsDelivered || l.IsLost || !string.IsNullOrEmpty(l.CourierPartyId) || l.DeliveryDay > today) continue;
+                if (!HeroProximity.DropsAsNear(l, sender, "at delivery")) continue;
+
+                l.IsLost = true;
+                dropped++;
+            }
+
+            return dropped;
+        }
+
         public static void CheckDeliveries(BannerlordNpcMemoryStore store, int today)
         {
             if (store == null) return;
@@ -60,6 +81,8 @@ namespace CalradiaRemembers.Letters
 
                     continue;
                 }
+
+                if (DropNearTalkers(profile, sender, today) > 0) store.Set(profile);
 
                 bool near = HeroProximity.IsNearPlayer(sender);
 

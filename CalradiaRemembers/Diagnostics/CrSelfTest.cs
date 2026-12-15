@@ -252,6 +252,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("forces_in_sight", Severity.Light, "3chmidt (Nexus, 05/11/2026): 'when you speak with an NPC on the open map, they don't notice friendly and enemy armies on the map that are nearby... even if it is a enemy army with 1800 soldiers'. On the open map, with a lord's party or a band in the player's sight: the reader names the nearest of them (by its leader, or as a band), never the speaker's own party; a companion riding with the player is told them, a lord far off is told nothing. Inside a settlement nothing is said. Reads only; changes nothing", TestForcesInSight),
          new SelfTest("fallen_news", Severity.Light, "3chmidt (Nexus, 05/11/2026): killing Monchug 'barely makes waves in the world, and only few know of it... At least the people of the realm should know if an important person of theirs is dead.' Reads a living ruler and a clan head who is not a ruler the way OnBeforeHeroKilled reads a victim before the engine hands his clan on: the ruler is read as ruling his realm, the head as heading his clan, and the news of their fall weighs more than a lord's (a ruler's clears the rumour bar with no tie of realm) and names their rank. Kills no one; changes nothing", TestFallenNews),
          new SelfTest("captive_gift", Severity.Light, "3chmidt (Nexus, 05/11/2026): 'It would be useful if you could give your prisoners with *action* too'. A free partyless lord is taken into the player's party, then give_prisoner runs through the real bridge with no bargain open, to a lord who leads a party: the captive leaves the player's custody into that lord's, and the lord remembers being given him. Then sell_prisoner for nothing is refused below the deep-bond bar. The pair is at peace (no misdeed) and the captive held no grudge; after, he is released, the grudge the gift planted is cleared and his and his kin's regard are put back. Left: the receiver's gratitude, as rescue_from_foe leaves its own", TestCaptiveGift),
+         new SelfTest("letter_nearness", Severity.Light, "whiskeypatt (Discord, 15/12/2026): a lord in the player's own army sent by courier word of the battle they fought together. Gabriel (15/12/2026): a letter covers distance; a letter that only talks, from someone within a day's ride, is dropped; any other is delivered anyway. With a companion riding in the player's party: he reads as near, a victory letter from him due today is dropped at the date-based delivery, a marriage proposal from him is kept. Injects both letters and removes them", TestLetterNearness),
          new SelfTest("tournaments_heard", Severity.Light, "3chmidt (Nexus, 05/11/2026): 'lords know in what town currently tournaments happen, at least in the same kingdom or a neighbouring one'. With a tournament under way in some town: the reader finds it, a lord of that town's realm is told of it (as in his own realm), and the prompt built for him carries the TOURNAMENTS BEING HELD heading. Standing in a town holding one (whiskeypatt, Discord 14/12/2026: another town's prize named), its own tournament is told first, as here. Reads only", TestTournamentsHeard),
          new SelfTest("pair_bond", Severity.Light, "tashmetu 04/11: the game's starting draw gave strangers of far realms -100, and a change with a younger son landed on his father. Takes two lords of realms neither neighbours nor at war, no kin, writes a -80 start on their own slot, and asserts CR does not believe it (vague unease, 0 points); then changes it through CR and asserts only the change counts, on their own slot, and the clan leaders' relation is untouched. Restores both values and forgets the ledger rows", TestPairBond),
          new SelfTest("hidden_affairs", Severity.Light, "Gabriel's go 01/11/2026: a married lord may take a hidden lover, found by a companion sent to spy on them. Begins an affair between two lords and asserts both carry it in their prompt, told to evade and never lie; the player holds nothing yet; end_affair refuses it and the partner path leaves it alone; a poor inquiry says nothing certain; a companion dispatched with the lord's name through the real errand reports it and the player then holds it, on the lover too. Then ends it as a telling would, and asserts the fields are clear. Expose itself is driven by cr.test secret_exposure. Restores all borrowed state", TestHiddenAffairs),
@@ -13858,6 +13859,41 @@ namespace CalradiaRemembers.Diagnostics
 
          // STAKE: a token written with the house used to read "a fair sum", and the sale paid the floor instead of the agreed figure.
          t.Expect("aTokenWithTheHouseFillsTheSameSum", NpcMemoryService.Core.Parsing.MoneyTokens.Fill("{most:" + name + " of " + captive.Clan.Name + "}", table), bare);
+
+         return t.Line();
+      }
+
+      private static string TestLetterNearness(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("letter_nearness");
+         if (t.Skip(behavior?.Store == null || MobileParty.MainParty == null, "no campaign")) return t.Line();
+         Hero mate = MobileParty.MainParty.MemberRoster?.GetTroopRoster()?.Select(e => e.Character?.HeroObject)
+                                .FirstOrDefault(h => h != null && h != Hero.MainHero && Mapping.HeroPresence.IsInTheWorld(h));
+         if (t.Skip(mate == null, "no companion rides in the player's party")) return t.Line();
+
+         NpcProfile profile = behavior.Store.Get(mate.StringId) ?? Mapping.HeroProfileMapper.FromHero(mate);
+         int today = (int) CampaignTime.Now.ToDays;
+         var talk = new PendingLetter {SenderId = mate.StringId, SenderName = mate.Name?.ToString(), Reason = LetterReason.BattleVictory, Content = "[cr.test] well fought", SentOnDay = today, DeliveryDay = today};
+         var proposal = new PendingLetter {SenderId = mate.StringId, SenderName = mate.Name?.ToString(), Reason = LetterReason.MarriageProposal, Content = "[cr.test] a proposal", SentOnDay = today, DeliveryDay = today};
+         profile.SentLetters.Add(talk);
+         profile.SentLetters.Add(proposal);
+         try
+         {
+            Logic.Letters.LetterNearnessFacts facts = Letters.HeroProximity.LetterFacts(mate);
+            t.Note($"{mate.Name}: beside={facts.Beside}, {facts.TravelDays:0.00} days");
+            // STAKE: someone riding with the player is near enough to talk.
+            t.Expect("aCompanionInThePartyIsNear", Logic.Letters.LetterNearnessPolicy.IsNear(facts), true);
+            Letters.LetterDeliveryService.DropNearTalkers(profile, mate, today);
+            // STAKE: congratulations by courier from the man at his side.
+            t.Expect("aLetterThatOnlyTalksIsDropped", talk.IsLost, true);
+            // STAKE: a proposal lost because its sender rode close.
+            t.Expect("aLetterThatSetsSomethingInMotionIsKept", proposal.IsLost, false);
+         }
+         finally
+         {
+            profile.SentLetters.Remove(talk);
+            profile.SentLetters.Remove(proposal);
+         }
 
          return t.Line();
       }

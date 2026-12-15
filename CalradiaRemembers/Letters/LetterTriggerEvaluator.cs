@@ -1188,6 +1188,8 @@ namespace CalradiaRemembers.Letters
          MobileParty main = MobileParty.MainParty;
          if (main == null) return false;
          if (sender.PartyBelongedTo == main) return true;
+         // whiskeypatt (Discord, 15/12/2026): a lord marching in the player's own army wrote to him. The army counts too.
+         if (HeroProximity.IsNearPlayer(sender)) return true;
 
          Settlement senderAt = sender.CurrentSettlement ?? sender.StayingInSettlement;
          Settlement playerAt = Hero.MainHero?.CurrentSettlement ?? Hero.MainHero?.StayingInSettlement;

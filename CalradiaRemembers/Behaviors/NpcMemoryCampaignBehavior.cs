@@ -545,6 +545,16 @@ namespace CalradiaRemembers.Behaviors
                   continue;
                }
 
+               // Gabriel (15/12/2026): a letter covers distance. One that only talks, from someone within a day's ride, is
+               // not sent at all (it would only wait to arrive stale); any other waits below, as before.
+               if (HeroProximity.DropsAsNear(letter, sender, "before dispatch"))
+               {
+                  letter.IsLost = true;
+                  changed = true;
+
+                  continue;
+               }
+
                // A sender who is effectively BESIDE the player right now (same party, same army, same town or
                // castle) does not post a letter to them (player report: a lady in the player's army sent "I miss
                // you" letters). The letter is not lost, only DEFERRED: the courier departs on a later tick, once

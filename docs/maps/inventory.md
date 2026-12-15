@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 746 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2020 types in 64 namespaces, 13 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2022 types in 64 namespaces, 13 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -50,11 +50,11 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 ## Engine predicates (Mod layer)
 
-296 static `bool` methods that judge an engine object, grouped by the first engine type they take. Read it
+297 static `bool` methods that judge an engine object, grouped by the first engine type they take. Read it
 BEFORE writing a test on heroes, clans or settlements in engine glue (kin, presence, rank, beside the player): the
 same question may already have its answer here under another name. Private ones are listed too.
 
-### Hero (249)
+### Hero (250)
 
 | Predicate | Access | What it answers |
 |---|---|---|
@@ -187,6 +187,7 @@ same question may already have its answer here under another name. Private ones 
 | `HelpPleaBehavior.AtWarWithThePlayer(Hero hero)` | private | (no summary) |
 | `HeroPresence.IsInTheWorld(Hero hero)` | public | Alive and not disabled. |
 | `HeroProfileMapper.OrientationConflictsWithSpouse(RomanticProfile romantic, Hero hero)` | private | (no summary) |
+| `HeroProximity.DropsAsNear(PendingLetter letter, Hero sender, string when)` | internal | True (and logged) when this letter only talks and its sender is near enough to the player to talk instead: the caller drops it. |
 | `HeroProximity.IsNearPlayer(Hero hero)` | public | True when the NPC is travelling with the player (same party, a party the player leads, or a party marching in the player's army) or is in the same town or castle as the player. |
 | `HiddenAffairBehavior.OtherModsAllow(Hero subject, Hero lover)` | internal | Whether every mod that registered a veto lets these two begin an affair. |
 | `HostageCandidateResolver.AnyEligibleRelative(Hero pledger)` | public | True once pledger has at least one eligible relative to give: the offering fact (AnySeatedHostageEligibleRelativeAvailable). |
@@ -3102,7 +3103,7 @@ same question may already have its answer here under another name. Private ones 
 | `LegendPolicy` | public static class | Which battles pass into legend, who has heard of them, and how each tells it. |
 | `LegendTellerFacts` | public class | What ties one character to a legend. |
 
-### CalradiaRemembers.Logic.Letters (63)
+### CalradiaRemembers.Logic.Letters (65)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -3139,6 +3140,8 @@ same question may already have its answer here under another name. Private ones 
 | `LetterFontPolicy` | public static class | Decides whether the parchment letter view should swap its decorative Latin font (Galahad) for a plain, glyph-complete one. |
 | `LetterIntentionPolicy` | public static class | Pure per-reason decision: does the intention that motivated this letter still hold at delivery time? |
 | `LetterLeakPolicy` | public static class | The substance bar an intercepted letter must clear to be anyone's secret. |
+| `LetterNearnessFacts` | public class | Where a letter's sender stands from the player. |
+| `LetterNearnessPolicy` | public static class | A letter covers distance: between people near enough to talk, a letter that only talks is not sent. |
 | `LetterRegardFacts` | public class | What a letter's worth is weighed against. |
 | `LetterRegardPolicy` | public static class | The worth of a letter to the reader's regard. |
 | `LetterReplyDecision` | public struct | The parsed outcome of an NPC's letter-reply decision. |

@@ -1110,6 +1110,19 @@ namespace CalradiaRemembers.Letters
                   return; // matched
                }
 
+               // whiskeypatt (Discord, 15/12/2026): sent while the two were apart, the courier found its sender marching in
+               // the player's own army. Gabriel (15/12/2026): deliver it anyway, unless it only talks.
+               if (HeroProximity.DropsAsNear(letter, sender, "on arrival"))
+               {
+                  letter.IsLost = true;
+                  letter.CourierPartyId = null;
+                  store.Set(profile);
+                  ActiveCourierIds.Remove(courier.StringId);
+                  Disband(courier);
+
+                  return; // matched
+               }
+
                // C1: only CONSUME the courier once the letter has actually been shown. If a window is already
                // open, Show defers (marks nothing) and the courier stays at the player to retry next hourly tick,
                // so a letter is never flagged delivered-but-unseen and lost.
