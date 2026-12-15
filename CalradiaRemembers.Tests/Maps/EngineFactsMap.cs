@@ -22,6 +22,13 @@
 // (randomness, time, text, the names of traits), the mod's own services and singletons, and the model's reply are not
 // facts and are left out; ModSettings stays, since a rule reads a setting the way it reads the world. A fact read under
 // two spellings shows as two keys: the map's known blind spot.
+//
+// 14/12/2026, two shapes it missed. A facts object built target-typed ("=> new() { ... }", "BirthLetterFacts f = new() {...}")
+// was invisible: its type is read from what receives it (the member's return type, the declared local or property). And a
+// reader that BUILDS a whole facts object of the rules (a "...Facts": BirthLetterFactsReader.For returns a BirthLetterFacts) is not one
+// fact the way StatureReader.Of is one: keyed by its own name, it hid what it reads (the spouse, the romance, the regard) behind
+// "BirthLetterFactsReader.For", credited to every rule handed its answer. Such a reader is now followed into its body, so the
+// rule is credited with the facts the object is built from; a reader returning a plain value is still one key.
 
 #region
 
@@ -135,9 +142,13 @@ namespace CalradiaRemembers.Tests.Maps
       // Every part of every mod type, by name, so a helper in another file of a partial class is still found.
       private static Dictionary<string, List<TypeDeclarationSyntax>> _typeParts = new();
 
+      // The rules' own types: a reader returning one of them builds a facts object rather than reading one fact.
+      private static HashSet<string> _logicTypes = new();
+
       private static List<Read> ReadsOf(List<SourceFile> modFiles, HashSet<string> logicTypes, HashSet<string> logicStatics, HashSet<string> notEngine)
       {
          var reads = new List<Read>();
+         _logicTypes = logicTypes;
          _typeParts = modFiles.SelectMany(f => f.Root.DescendantNodes().OfType<TypeDeclarationSyntax>())
                               .GroupBy(t => t.Identifier.Text)
                               .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.Ordinal);
@@ -147,7 +158,11 @@ namespace CalradiaRemembers.Tests.Maps
             // A rule fed through an object initializer: new SomeFacts { A = ..., B = ... }.
             foreach (BaseObjectCreationExpressionSyntax creation in file.Root.DescendantNodes().OfType<BaseObjectCreationExpressionSyntax>())
             {
-               string type = creation is ObjectCreationExpressionSyntax o ? LastName(o.Type) : null;
+               string type = creation switch {
+                  ObjectCreationExpressionSyntax o => LastName(o.Type),
+                  ImplicitObjectCreationExpressionSyntax i => TargetTypeOf(i),
+                  _ => null
+               };
                if (type == null || !logicTypes.Contains(type) || creation.Initializer == null) continue;
 
                foreach (AssignmentExpressionSyntax assign in creation.Initializer.Expressions.OfType<AssignmentExpressionSyntax>())
@@ -185,7 +200,8 @@ namespace CalradiaRemembers.Tests.Maps
          foreach (MemberAccessExpressionSyntax access in expression.DescendantNodesAndSelf().OfType<MemberAccessExpressionSyntax>())
          {
             string reader = LastIdentifier(access.Expression);
-            if (reader != null && IsReader(reader)) yield return $"{reader}.{access.Name.Identifier.Text}";
+            if (reader != null && IsReader(reader) && FactsBuilder(reader, access.Name.Identifier.Text) == null)
+               yield return $"{reader}.{access.Name.Identifier.Text}";
          }
 
          // The LAST link of each chain only: a.B.C and a?.B?.C both give B.C, never also a.B.
@@ -253,6 +269,63 @@ namespace CalradiaRemembers.Tests.Maps
                   : helper.DescendantNodes().OfType<ReturnStatementSyntax>().Select(r => r.Expression).Where(e => e != null)!;
             foreach (ExpressionSyntax part in body)
                foreach (string f in FactsIn(part, logicTypes, hop + 1)) yield return f;
+         }
+
+         // A reader that builds a facts object of the rules is followed into what it builds (see the file header, 14/12/2026).
+         foreach (InvocationExpressionSyntax call in expression.DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>())
+         {
+            if (call.Expression is not MemberAccessExpressionSyntax member) continue;
+            string reader = LastIdentifier(member.Expression);
+            if (reader == null || !IsReader(reader)) continue;
+
+            MethodDeclarationSyntax builder = FactsBuilder(reader, member.Name.Identifier.Text);
+            if (builder == null) continue;
+
+            IEnumerable<ExpressionSyntax> built = builder.ExpressionBody != null
+               ? new[] {builder.ExpressionBody.Expression}
+               : builder.DescendantNodes().OfType<ReturnStatementSyntax>().Select(r => r.Expression).Where(e => e != null)!;
+            foreach (ExpressionSyntax part in built)
+               foreach (string f in FactsIn(part, logicTypes, hop + 1)) yield return f;
+         }
+      }
+
+      /// <summary>
+      ///   A facts object of the rules ("BirthLetterFacts"), by the house's name for one. A reader returning any other type of the
+      ///   rules (StatureReader.Of gives a Stature) gives one concept, which stays one key so every rule reading rank meets under it.
+      /// </summary>
+      private static bool IsFactsObject(string type) => type != null && type.EndsWith("Facts", StringComparison.Ordinal) && _logicTypes.Contains(type);
+
+      /// <summary>The method <paramref name="reader" />.<paramref name="method" /> when it builds a facts object of the rules, else null.</summary>
+      private static MethodDeclarationSyntax FactsBuilder(string reader, string method)
+         => _typeParts.TryGetValue(reader, out List<TypeDeclarationSyntax> parts)
+            ? parts.SelectMany(t => t.Members.OfType<MethodDeclarationSyntax>())
+                   .FirstOrDefault(m => m.Identifier.Text == method && IsFactsObject(LastName(m.ReturnType)))
+            : null;
+
+      /// <summary>
+      ///   The type a target-typed "new() { ... }" builds, read from what receives it: the member it is the body or the return of,
+      ///   or the declared local, field or property it initializes. Null when the syntax does not say (an argument, a var).
+      /// </summary>
+      private static string TargetTypeOf(ImplicitObjectCreationExpressionSyntax creation)
+      {
+         SyntaxNode parent = creation.Parent;
+         while (parent is ParenthesizedExpressionSyntax) parent = parent.Parent;
+
+         switch (parent)
+         {
+            case ArrowExpressionClauseSyntax or ReturnStatementSyntax:
+               return parent.Ancestors().FirstOrDefault(a => a is MethodDeclarationSyntax or PropertyDeclarationSyntax or LocalFunctionStatementSyntax) switch {
+                  MethodDeclarationSyntax m => LastName(m.ReturnType),
+                  PropertyDeclarationSyntax p => LastName(p.Type),
+                  LocalFunctionStatementSyntax l => LastName(l.ReturnType),
+                  _ => null
+               };
+            case EqualsValueClauseSyntax {Parent: VariableDeclaratorSyntax {Parent: VariableDeclarationSyntax d}} when !d.Type.IsVar:
+               return LastName(d.Type);
+            case EqualsValueClauseSyntax {Parent: PropertyDeclarationSyntax p}:
+               return LastName(p.Type);
+            default:
+               return null;
          }
       }
 
