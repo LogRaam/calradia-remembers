@@ -102,7 +102,7 @@ count is what to read: a namespace of many unrelated parts is a folder of things
 | `CalradiaRemembers.Logic.Initiative` | 18 | 1 | 4 | loose |
 | `NpcMemoryService.Core.Parsing` | 11 | 1 | 4 | medium |
 | `CalradiaRemembers.GameState` | 47 | 1 | 3 | loose |
-| `CalradiaRemembers.Letters` | 42 | 1 | 3 | loose |
+| `CalradiaRemembers.Letters` | 42 | 1 | 3 | medium |
 | `CalradiaRemembers.Logic.Aims` | 14 | 1 | 3 | medium |
 | `CalradiaRemembers.Logic.Appreciations` | 13 | 1 | 3 | medium |
 | `CalradiaRemembers.Logic.Relations` | 8 | 1 | 3 | medium |

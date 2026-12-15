@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-902 rules read 647 facts.
+902 rules read 648 facts.
 
 ## Facts read by more than one rule
 
@@ -193,6 +193,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `Vec2.Zero` (4) | `AuthoredMapTriggerPolicy.WhyNot`, `CourierGateFacts`, `EscortCostPolicy.EscortPremium`, `HeldTournament` |
 | `AgeModel.HeroComesOfAge` (3) | `CaptiveOfferFacts`, `ChildrenListText.Part`, `SharedPastPairFacts` |
 | `BirthDay.GetYear` (3) | `HeartChild`, `HeartFacts`, `RomanceBondPolicy.Read` |
+| `BirthLetterFactsReader.ToldOfThisPregnancy` (3) | `BirthLetterPolicy.ShouldAnnouncePregnancy`, `PregnancyFacts`, `PregnancyLetterFacts` |
 | `CampaignOptions.IsLifeDeathCycleDisabled` (3) | `ExecutionFacts`, `PregnancyPolicy.MayConceive`, `PregnancyPolicy.ShouldEndStuckPregnancy` |
 | `CharacterObject.IsFemale` (3) | `CaptiveEncounterPolicy.ShouldBanditSceneBeCollective`, `RankSoldierFacts`, `WomenInRanksPolicy.IsWoman` |
 | `Clan.Heroes` (3) | `CouncilTroopDelivery`, `HostageCandidateFacts`, `HostageEligibilityPolicy.IsEligible` |
@@ -488,7 +489,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `BirthClanFacts`: `Clan.Leader`, `Father.Clan`, `Hero.Clan`, `Hero.Spouse`, `Mother.Clan`
 - `BirthHouseFacts`: `Clan.Leader`, `Father.Clan`, `Hero.Clan`, `Hero.Spouse`, `Mother.Clan`
 - `BirthLetterPolicy.HoldsThePlayerDear`: `BirthLetterFactsReader.For`
-- `BirthLetterPolicy.ShouldAnnouncePregnancy`: `BirthLetterFactsReader.For`
+- `BirthLetterPolicy.ShouldAnnouncePregnancy`: `BirthLetterFactsReader.For`, `BirthLetterFactsReader.ToldOfThisPregnancy`
 - `BlesserFacts`: `FactionManager.IsAtWarAgainstFaction`, `Hero.GetRelation`, `Hero.IsAlive`, `Hero.IsPrisoner`, `Hero.MapFaction`
 - `BodyHurtPolicy.Read`: `Hero.HitPoints`, `Hero.IsWounded`, `Hero.MaxHitPoints`, `Hero.WoundedHealthLimit`
 - `BountyConfirmationFacts`: `Hero.Clan`, `Hero.IsLord`, `Hero.IsPrisoner`, `Hero.MapFaction`, `Hero.Name`
@@ -1023,8 +1024,8 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `PluralAcceptancePolicy.WhyNot`: `Hero.Spouse`, `Romantic.AcceptsPlayersOtherPartners`, `Romantic.IsConsort`, `Romantic.IsOpenArrangement`, `Romantic.Status`, `StatureReader.Player`
 - `PowerBalanceFacts`: `Clan.Kingdom`, `Clan.Settlements`, `FactionManager.IsAtWarAgainstFaction`, `Hero.IsPrisoner`, `Hero.MapFaction`, `Kingdom.Settlements`, `PartyBelongedToAsPrisoner.MapFaction`, `summary.IndexOf`
 - `PredecessorFacts`: `Hero.Father`, `Hero.IsFemale`, `Hero.Mother`, `Hero.Siblings`, `Hero.Spouse`
-- `PregnancyFacts`: `BirthLetterFactsReader.For`, `Hero.Spouse`, `PregnancyModel.PregnancyDurationInDays`
-- `PregnancyLetterFacts`: `BirthLetterFactsReader.For`
+- `PregnancyFacts`: `BirthLetterFactsReader.For`, `BirthLetterFactsReader.ToldOfThisPregnancy`, `Hero.Spouse`, `PregnancyModel.PregnancyDurationInDays`
+- `PregnancyLetterFacts`: `BirthLetterFactsReader.For`, `BirthLetterFactsReader.ToldOfThisPregnancy`
 - `PregnancyPolicy.MayConceive`: `CampaignOptions.IsLifeDeathCycleDisabled`
 - `PregnancyPolicy.ShouldEndStuckPregnancy`: `CampaignOptions.IsLifeDeathCycleDisabled`
 - `PresenceDescriber.Describe`: `MobileParty.IsCurrentlyAtSea`

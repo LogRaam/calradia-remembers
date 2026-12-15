@@ -7,6 +7,7 @@
 
 #region
 
+using System.Linq;
 using CalradiaRemembers.Logic;
 using NpcMemoryService.Core.Models;
 using TaleWorlds.CampaignSystem;
@@ -29,5 +30,15 @@ namespace CalradiaRemembers.Mapping
             InRomanceWithPlayer = mother != null && global::CalradiaRemembers.Stance.StanceConsequenceBehavior.BondOf(mother, profile).InRomance,
             MotherRegardForPlayer = profile?.ReputationWithPlayer ?? 0
          };
+
+      /// <summary>
+      ///   She has told the player of THIS pregnancy: a pregnancy letter still waiting to be written, or one sent on or after its
+      ///   conception day (today minus the days already run). Read by her letter (once per pregnancy) and by her prompt line (in
+      ///   talk she knows the child is his once she wrote it, even if her regard falls after). No save key of its own.
+      /// </summary>
+      internal static bool ToldOfThisPregnancy(NpcProfile profile, int conceivedOn)
+         => profile != null
+            && (profile.ScheduledLetters.Any(s => s.Reason == LetterReason.PregnancyAnnouncement)
+                || profile.SentLetters.Any(l => l.Reason == LetterReason.PregnancyAnnouncement && l.SentOnDay >= conceivedOn));
    }
 }

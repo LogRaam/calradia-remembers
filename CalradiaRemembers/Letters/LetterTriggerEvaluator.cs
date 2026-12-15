@@ -1356,16 +1356,20 @@ namespace CalradiaRemembers.Letters
          if (store == null || Hero.MainHero == null) return;
 
          var total = (int) (Campaign.Current?.Models?.PregnancyModel?.PregnancyDurationInDays ?? 0f);
-         foreach (string id in store.ListIds())
+         // The few pregnant women, not every stored profile: one hero lookup per profile a day is too much on a large save.
+         foreach (Hero mother in Hero.AllAliveHeroes.Where(h => h is {IsFemale: true, IsPregnant: true}).ToList())
          {
+            string id = mother.StringId;
             try
             {
-               Hero mother = Hero.FindFirst(h => h.StringId == id);
-               if (mother is not {IsFemale: true, IsPregnant: true} || mother.IsDead) continue;
                if (!GameState.PregnancyService.TryGetPregnancyInfo(mother, out Hero father, out int daysRemaining) || father != Hero.MainHero) continue;
 
                NpcProfile profile = store.Get(id);
                if (profile == null) continue;
+               // Asked before scheduling, not only when written: a letter the box silences or the gate refuses would give up after
+               // its retries and be scheduled again the next day, round and round until the birth.
+               if (LetterBox.IsSilenced(profile, LetterReason.PregnancyAnnouncement)) continue;
+               if (!Mapping.ActionGate.Allows(mother, Logic.ActionKind.Letter)) continue;
 
                if (!TryPregnancyLetter(mother, profile, total, daysRemaining, today, out string context)) continue;
 
@@ -1386,9 +1390,7 @@ namespace CalradiaRemembers.Letters
       {
          context = null;
          int elapsed = totalDays - daysRemaining;
-         int conceivedOn = today - elapsed;
-         bool told = profile.ScheduledLetters.Any(s => s.Reason == LetterReason.PregnancyAnnouncement)
-                     || profile.SentLetters.Any(l => l.Reason == LetterReason.PregnancyAnnouncement && l.SentOnDay >= conceivedOn);
+         bool told = BirthLetterFactsReader.ToldOfThisPregnancy(profile, today - elapsed);
          var facts = new PregnancyLetterFacts {
             Mother = BirthLetterFactsReader.For(mother, profile, IsWithPlayer(mother)),
             FatherIsPlayer = true, ElapsedDays = elapsed, TotalDurationDays = totalDays, AlreadyToldOfThisPregnancy = told
@@ -1396,8 +1398,13 @@ namespace CalradiaRemembers.Letters
          if (!BirthLetterPolicy.ShouldAnnouncePregnancy(facts)) return false;
 
          bool marriedElsewhere = mother.Spouse != null && mother.Spouse != Hero.MainHero;
+         string husband = marriedElsewhere
+            ? HeroLabel.Describe(new HeroLabel.HeroNaming {
+               Name = mother.Spouse.Name?.ToString(), ClanName = mother.Spouse.Clan?.Name?.ToString(), CultureName = mother.Spouse.Culture?.Name?.ToString()
+            })
+            : null;
          context = $"She carries the player's child, {elapsed} days along of {totalDays}."
-                   + (marriedElsewhere ? $" She is married to {mother.Spouse.Name}, who must never learn whose child it is." : "");
+                   + (marriedElsewhere ? $" She is married to {husband}, who must never learn whose child it is." : "");
 
          return true;
       }

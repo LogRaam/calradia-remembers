@@ -1482,13 +1482,15 @@ namespace CalradiaRemembers.Mapping
 
             bool fatherIsPlayer = father == Hero.MainHero;
             bool fatherNamable = father != null && father == npcHero.Spouse;
-            // Gabriel (14/12/2026): a mother who holds the player dear writes him the child is his, so she knows it in talk too.
-            bool sharesTheSecret = fatherIsPlayer && !fatherNamable
-                                   && BirthLetterPolicy.HoldsThePlayerDear(BirthLetterFactsReader.For(npcHero, profile, false));
             string fatherName = fatherNamable
                ? father.Name?.ToString()
                : "";
             var totalDuration = (int) (Campaign.Current?.Models?.PregnancyModel?.PregnancyDurationInDays ?? 0f);
+            // Gabriel (14/12/2026): a mother who holds the player dear writes him the child is his, so she knows it in talk too;
+            // and once she has written it, she still does if her regard falls after.
+            bool sharesTheSecret = fatherIsPlayer && !fatherNamable
+                                   && (BirthLetterPolicy.HoldsThePlayerDear(BirthLetterFactsReader.For(npcHero, profile, false))
+                                       || BirthLetterFactsReader.ToldOfThisPregnancy(profile, (int) CampaignTime.Now.ToDays - (totalDuration - daysRemaining)));
 
             // The children she already bore (bore, above): this pregnancy is then a new one (bdionysis80, 17/11/2026).
             return PregnancyNotePolicy.Describe(new PregnancyNotePolicy.PregnancyFacts {IsPregnant = true, FatherIsPlayer = fatherIsPlayer, FatherName = fatherName, FatherNamable = fatherNamable, DaysRemaining = daysRemaining, TotalDurationDays = totalDuration, EarlierChildren = bore, BoundToPlayer = bound, SharesTheSecretWithPlayer = sharesTheSecret});
