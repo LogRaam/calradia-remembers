@@ -1,0 +1,34 @@
+Version 3.0.2
+
+Councils remembered again, scenes that know the room you are in, news of a child before any bill, and the power in the room deciding who leaves a talk.
+
+New
+
+- Ask one person to leave a conversation, in your own words, and the power in the room decides who obeys. Your companions, the prisoners you brought and your clan answer to you; others answer to the head of their house, their ruler or the lord of the hall. Ask a lord to send his own vassal away and he decides; a peer or a stranger goes only if they choose to. When a character asks your companion to leave, your companion waits for your word. (Thank you, Coffee.)
+- A mother who holds you dear now tells you by letter that she carries your child, once she knows it herself. Met in person, she knows the child is yours and keeps it between the two of you. If she is married to another, her letter says her husband must never learn. (Thank you, whiskeypatt.)
+- A week after the birth, that same mother may ask for your help in raising your child: no sum, no deadline, no quest. Give what you wish when you next meet her. (Thank you, whiskeypatt.)
+- The Memories panel now shows what a character keeps of older days, the paragraph condensed from their oldest memories, as its first line. You can rewrite it in your own words or have them forget it. (Thank you, Coffee.)
+- A character who remembers nothing of you yet: click the line in the Memories panel to write the first memory yourself.
+- New setting, Draw the scene when a chat opens (Content, on by default). Turn it off to set the scene yourself, as before 3.0.0. (Thank you, Thoragoros1.)
+
+Fixed
+
+- A council is remembered again. Since the round table counted no turns, nobody at the table kept anything of what was said there. Everyone who sat now remembers sitting in council with you and what passed. (Thank you, IAmThePanic.)
+- The scene now knows the room you are in: a tavern, a lord's hall or the street, instead of drawing the street every time. (Thank you, whiskeypatt.)
+- A reply no longer shows twice with "[DIALOGUE]" in the narrator's block. (Thank you, whiskeypatt.)
+- Asked about the tournament, a character now speaks of the one in the town you are both in, and names it as here, instead of another town's prize. (Thank you, whiskeypatt and Coffee.)
+- The mother of your child now tells you of the birth before anything else, and a mother who holds you dear no longer sends a bill of 750 denars. A cool or wronged one still may, but only after her announcement. (Thank you, whiskeypatt.)
+- Saving while bounty hunters or another of the mod's bands is upon you no longer breaks the fight that follows or the save. A save already broken stays broken. (Thank you, Thoragoros1.)
+
+Changed
+
+- Everyone in a scene now weighs a proposal by their own stake, their bond with you and their own character, instead of lining up behind the first objection. A friend may take your side. (Thank you, Thoragoros1.)
+
+Developer tools
+
+- New cr.test all checks: council_memory, birth_letters, pregnancy_letter, memory_older_days, memory_add_when_empty, transient_kept_through_save, witness_leaves_by_power. Extended: scene_sheet (the room, when run in a tavern or a hall; the new switch), tournaments_heard (the town you stand in).
+
+Notes
+
+- Everything in this version has been checked by tests and by cr.test all in game, but the new behaviours have not yet been tried in a long campaign: councils, the child letters and asking someone to leave above all. If something feels off, please tell us on Discord.
+- Saves from 3.0.1 and older load as they are, and your MCM choices are kept.

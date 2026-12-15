@@ -2,7 +2,7 @@
 
 All notable changes to the mod, newest first. Dates are calendar dates.
 
-## Next version: 3.0.2 (3.0.1 is live, Gabriel 12/12/2026, frozen)
+## v3.0.2.. 2026-12-14
 
 - **The tournament of the town you stand in is the one they speak of** (whiskeypatt, Discord 09/12 and 14/12/2026: "Bug still there btw - 'blace they call the Scalpel' ... full helm is the prize"; Coffee: "I have a feeling that it is talking about a random other tournament happening instead of the one being mentioned though"; Gabriel 14/12/2026: yes). A character was told of up to four tournaments with their prizes, his own realm's and the near ones, and none was marked as the one in the town of the talk, so asked about "the" tournament he could name another town's prize. When the player and the speaker are in a town holding one (or the speaker rides in the player's party), that tournament now comes first, always told even past the cap of four, as "here at Galend, the town you are in now, the prize a ...". The others keep their town's name. cr.test `tournaments_heard` checks it when run standing in a town holding a tournament. Not play-verified.
 
