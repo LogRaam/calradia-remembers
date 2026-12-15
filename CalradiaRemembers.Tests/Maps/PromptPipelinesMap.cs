@@ -11,6 +11,13 @@
 // Read from FACTS, not names: a pipeline is a method that calls ILlmClient.CompleteAsync, the one door to the model; a
 // file is a NarrativeLoader.ReadFile call; a reader is a member access through NarrativeLoader. Two parts are matched
 // by NAME and say so: the callers of the conversation path (ChatAsync and its kin) and the Build* calls a pipeline makes.
+//
+// 15/12/2026: a member of the loader that calls ReadFile was taken for the loader itself and never for a door out. When the
+// station definitions began to load on first ask (StationDefinition reading a file it had not yet seen, 8b18beb), every
+// stations/{key}.txt showed "(no reader found)" though three readers asked for it. The loader is now the member that FILLS:
+// it calls ReadFile, directly or through a private member of the loader, and returns nothing. A member that returns what it
+// read is a door, lazy or not. And a file with no reader is now a red test (PromptPipelinesMapTests): either the mod ships a
+// file nothing reads, or this generator has gone blind again.
 
 #region
 
@@ -217,9 +224,9 @@ namespace CalradiaRemembers.Tests.Maps
          }
 
          // What the rest of the code can name: a public member that is the target itself, or that reads it. The member that
-         // reads the files (Load) and a self-test seam are doors in, not out.
+         // fills them (Load: reads files, returns nothing) and a self-test seam are doors in, not out (see the header, 15/12/2026).
          List<MemberDeclarationSyntax> exposed = loader.Members.Where(m => m.Modifiers.Any(t => t.Text == "public" || t.Text == "internal"))
-                                                       .Where(m => !m.DescendantNodes().OfType<InvocationExpressionSyntax>().Any(c => CalledName(c) == LoaderRead))
+                                                       .Where(m => !IsFiller(m, loader))
                                                        .Where(m => NameOf(m)?.EndsWith("ForTest", StringComparison.Ordinal) != true)
                                                        .ToList();
 
@@ -240,10 +247,32 @@ namespace CalradiaRemembers.Tests.Maps
                                         .OrderBy(s => s, StringComparer.Ordinal)
                                         .ToList();
 
-            sb.AppendLine($"| `{file.Name}` | {string.Join(", ", doors.OrderBy(d => d, StringComparer.Ordinal).Select(d => $"`{d}`"))} | {(readers.Count == 0 ? "(no reader found)" : string.Join(", ", readers))} |");
+            sb.AppendLine($"| `{file.Name}` | {string.Join(", ", doors.OrderBy(d => d, StringComparer.Ordinal).Select(d => $"`{d}`"))} | {(readers.Count == 0 ? NoReader : string.Join(", ", readers))} |");
          }
 
          sb.AppendLine();
+      }
+
+      /// <summary>
+      ///   The text a file with no reader shows in the files table; <see cref="PromptPipelinesMapTests" /> refuses any.
+      /// </summary>
+      public const string NoReader = "(no reader found)";
+
+      /// <summary>
+      ///   Whether a member of the loader FILLS what it holds: a method returning nothing that reads files, directly or through a
+      ///   private member of the loader. A member that returns what it read (a definition loaded on first ask) is a door out.
+      /// </summary>
+      private static bool IsFiller(MemberDeclarationSyntax m, ClassDeclarationSyntax loader)
+      {
+         if (m is not MethodDeclarationSyntax {ReturnType: PredefinedTypeSyntax {Keyword.Text: "void"}}) return false;
+
+         HashSet<string> privateReaders = loader.Members.OfType<MethodDeclarationSyntax>()
+                                                .Where(p => !p.Modifiers.Any(t => t.Text == "public" || t.Text == "internal"))
+                                                .Where(p => p.DescendantNodes().OfType<InvocationExpressionSyntax>().Any(c => CalledName(c) == LoaderRead))
+                                                .Select(p => p.Identifier.Text)
+                                                .ToHashSet(StringComparer.Ordinal);
+
+         return m.DescendantNodes().OfType<InvocationExpressionSyntax>().Any(c => CalledName(c) == LoaderRead || privateReaders.Contains(CalledName(c) ?? ""));
       }
 
       private static string? NameOf(MemberDeclarationSyntax m)

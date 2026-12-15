@@ -201,12 +201,14 @@ namespace CalradiaRemembers.Tests.Maps
 
       /// <summary>Every inline comparison of a regard value with a bare number, as `Owner.Member`: `expression`.</summary>
       internal static IEnumerable<string> InlineRegardComparisons()
-      {
-         if (!SourceTree.IsReachable) yield break;
+         => SourceTree.IsReachable ? InlineRegardComparisons(SourceTree.Production) : Enumerable.Empty<string>();
 
+      /// <summary>The same, over the given files (planted examples in RegardDecisionsMapTests).</summary>
+      internal static IEnumerable<string> InlineRegardComparisons(IReadOnlyList<SourceFile> files)
+      {
          var seen = new SortedSet<string>(StringComparer.Ordinal);
 
-         foreach (SourceFile file in SourceTree.Production)
+         foreach (SourceFile file in files)
             foreach (var binary in file.Root.DescendantNodes().OfType<Microsoft.CodeAnalysis.CSharp.Syntax.BinaryExpressionSyntax>())
             {
                if (!IsComparison(binary)) continue;
@@ -277,6 +279,14 @@ namespace CalradiaRemembers.Tests.Maps
       private static readonly string[] NotAPointOnTheScale = {"Reward", "Hit", "Nudge", "Shift", "Delta", "Change", "Tier", "Resistance"};
 
       /// <summary>
+      ///   Calls that give a position, a count or an order, never a point on the regard scale, whatever their receiver is named:
+      ///   <c>RelationshipsBuilder.Build(x).IndexOf(y) >= 0</c> was counted as a regard threshold on 15/12/2026 because the
+      ///   builder's name holds "Relation", and the code was rewritten with Contains to please the detector. A FACT (what the
+      ///   call returns) now overrules the name.
+      /// </summary>
+      private static readonly string[] PositionOrCountCalls = {"IndexOf", "LastIndexOf", "IndexOfAny", "LastIndexOfAny", "CompareTo", "Compare", "Count", "LongCount"};
+
+      /// <summary>
       ///   How the expression reads regard, or null when it does not: "ledger" when it names one of the two ledgers'
       ///   own members (a fact), "named" when only an identifier NAMED for regard, relation or reputation says so (the
       ///   fallback for a value carried in a local, such as a list of regards; name-based, so it can be wrong in both
@@ -286,6 +296,9 @@ namespace CalradiaRemembers.Tests.Maps
       {
          if (node is Microsoft.CodeAnalysis.CSharp.Syntax.MemberAccessExpressionSyntax access
              && access.Name.Identifier.Text is "Count" or "Length")
+            return null;
+         if (node is Microsoft.CodeAnalysis.CSharp.Syntax.InvocationExpressionSyntax {Expression: Microsoft.CodeAnalysis.CSharp.Syntax.MemberAccessExpressionSyntax called}
+             && PositionOrCountCalls.Contains(called.Name.Identifier.Text, StringComparer.Ordinal))
             return null;
 
          var ids = node.DescendantNodesAndSelf().OfType<Microsoft.CodeAnalysis.CSharp.Syntax.IdentifierNameSyntax>()
