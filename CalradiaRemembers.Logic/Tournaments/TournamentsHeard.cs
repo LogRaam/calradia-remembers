@@ -8,6 +8,11 @@
 // Coffee: "I have a feeling that it is talking about a random other tournament happening instead of the one being mentioned".
 // Up to four tournaments were listed and none was marked as the one in the town of the talk. Gabriel (14/12/2026): yes,
 // the town's own comes first, marked as here.
+// whiskeypatt (Discord, 15/12/2026, on 3.0.2): "New version - tourney still showing wrong prizes". The town was right this
+// time ("There is a tourney ... in this very town"); the prize was not. The game draws the prize again when the player opens
+// the tournament menu (TournamentGame.UpdateTournamentPrize(includePlayer: true)) as soon as the count of heroes entering
+// changes, and the player is one of them: what any town held before the player came is almost never what he finds. So only
+// the town of the talk names a prize (the host settles it first as the menu would); every other town's is not told.
 
 #region
 
@@ -33,7 +38,7 @@ namespace CalradiaRemembers.Logic.Tournaments
       /// <summary>How far the town is from where the character speaks, in map units.</summary>
       public float Distance { get; init; }
 
-      /// <summary>The prize offered, as the game names it; blank when unknown.</summary>
+      /// <summary>The prize offered, as the game names it; blank when unknown. Told only for the town of the talk.</summary>
       public string Prize { get; init; } = "";
 
       /// <summary>The town is the one the conversation takes place in: always told, first, and marked as here.</summary>
@@ -66,8 +71,8 @@ namespace CalradiaRemembers.Logic.Tournaments
       }
 
       /// <summary>
-      ///   "here at Pravend, the town you are in now, the prize a Noble Bow" / "at Pravend, in your own realm, the prize a Noble Bow" /
-      ///   "at Sargot, in Vlandia".
+      ///   "here at Pravend, the town you are in now, the prize a Noble Bow" / "at Pravend, in your own realm" / "at Sargot, in
+      ///   Vlandia". Another town's prize is never named: the game draws it again when the player arrives.
       /// </summary>
       public static string Describe(HeldTournament t)
       {
@@ -76,9 +81,8 @@ namespace CalradiaRemembers.Logic.Tournaments
                    + (string.IsNullOrWhiteSpace(t.Prize) ? "" : $", the prize {Article(t.Prize.Trim())}");
 
          string where = t.InOwnRealm ? ", in your own realm" : string.IsNullOrWhiteSpace(t.Realm) ? "" : $", in {t.Realm.Trim()}";
-         string prize = string.IsNullOrWhiteSpace(t.Prize) ? "" : $", the prize {Article(t.Prize.Trim())}";
 
-         return $"at {t.Town.Trim()}{where}{prize}";
+         return $"at {t.Town.Trim()}{where}";
       }
 
       private static string Article(string noun)

@@ -17,15 +17,28 @@ namespace CalradiaRemembers.Tests
    [TestFixture]
    public sealed class TournamentsHeardTests
    {
-      // STAKE: a tournament in his own realm is known, however far, and named with its prize.
+      // STAKE: a tournament in his own realm is known, however far.
       [Test]
       public void GIVEN_a_tournament_far_off_in_his_own_realm_WHEN_told_THEN_he_knows_of_it()
       {
          List<string> lines = TournamentsHeard.Lines(new[] {
-            new HeldTournament {Town = "Pravend", Realm = "Vlandia", InOwnRealm = true, Distance = 600f, Prize = "Noble Bow"}
+            new HeldTournament {Town = "Pravend", Realm = "Vlandia", InOwnRealm = true, Distance = 600f}
          });
 
-         lines.Should().Equal("at Pravend, in your own realm, the prize a Noble Bow");
+         lines.Should().Equal("at Pravend, in your own realm");
+      }
+
+      // whiskeypatt (Discord, 15/12/2026, on 3.0.2): "tourney still showing wrong prizes". The game draws a tournament's prize
+      // again when the player opens its menu, the player counting among the heroes entering. STAKE: a prize named for a town
+      // the player is not in is one he will not find there.
+      [Test]
+      public void GIVEN_another_towns_tournament_with_a_prize_WHEN_told_THEN_its_prize_is_not_named()
+      {
+         List<string> lines = TournamentsHeard.Lines(new[] {
+            new HeldTournament {Town = "Pravend", Realm = "Vlandia", InOwnRealm = true, Distance = 50f, Prize = "Scalpel"}
+         });
+
+         lines.Should().Equal("at Pravend, in your own realm");
       }
 
       // whiskeypatt (Discord, 14/12/2026): asked about the tournament in the town, the NPC named another town's prize ("a blade
@@ -39,7 +52,7 @@ namespace CalradiaRemembers.Tests
          });
 
          lines.Should().Equal("here at Galend, the town you are in now, the prize a Full Helm over Laced Coif",
-            "at Pravend, in your own realm, the prize a Scalpel");
+            "at Pravend, in your own realm");
       }
 
       // The town of the talk is told even when it is a foreign realm's and the cap is full of his own realm's games.
@@ -93,8 +106,8 @@ namespace CalradiaRemembers.Tests
       [Test]
       public void GIVEN_a_prize_starting_with_a_vowel_WHEN_described_THEN_it_takes_an()
       {
-         TournamentsHeard.Describe(new HeldTournament {Town = "Ortysia", Realm = "the Empire", Prize = "Imperial Sword"})
-                         .Should().Be("at Ortysia, in the Empire, the prize an Imperial Sword");
+         TournamentsHeard.Describe(new HeldTournament {Town = "Ortysia", Realm = "the Empire", Prize = "Imperial Sword", IsHere = true})
+                         .Should().Be("here at Ortysia, the town you are in now, the prize an Imperial Sword");
       }
    }
 }

@@ -57,6 +57,11 @@ namespace CalradiaRemembers.Mapping
          Settlement talkTown = Hero.MainHero?.CurrentSettlement;
          bool speakerThere = talkTown != null && (speaker == null || speaker.CurrentSettlement == talkTown
                                                   || (speaker.PartyBelongedTo != null && speaker.PartyBelongedTo == MobileParty.MainParty));
+         // whiskeypatt (15/12/2026): the prize named was not the one in the tournament menu. Opening that menu draws the prize
+         // again (the player joins the count of heroes entering); settle it now the same way, so the prize told is the one
+         // the menu will show.
+         TournamentGame hereGame = talkTown?.Town == null ? null : manager.GetTournamentGame(talkTown.Town);
+         hereGame?.UpdateTournamentPrize(includePlayer: true);
          foreach (Town town in Town.AllTowns)
          {
             TournamentGame game = town == null ? null : manager.GetTournamentGame(town);

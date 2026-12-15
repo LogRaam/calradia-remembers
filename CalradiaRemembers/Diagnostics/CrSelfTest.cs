@@ -13890,6 +13890,14 @@ namespace CalradiaRemembers.Diagnostics
          {
             IReadOnlyList<string> heard = Mapping.TournamentsHeardReader.Read(null);
             t.Expect("theTournamentOfTheTownIsToldFirstAsHere", heard != null && heard.Count > 0 && heard[0].StartsWith("here at " + standing.Name), true);
+            // whiskeypatt (Discord, 15/12/2026): the prize told was not the menu's. STAKE: the prize named is the one the
+            // tournament menu shows (opening it draws again only if the heroes entering changed), and no other town names one.
+            TaleWorlds.CampaignSystem.TournamentGames.TournamentGame here = manager.GetTournamentGame(standing.Town);
+            string told = here.Prize?.Name?.ToString() ?? "";
+            here.UpdateTournamentPrize(includePlayer: true);
+            t.Note($"prize told: {told}; the menu shows: {here.Prize?.Name}");
+            t.Expect("thePrizeToldIsTheMenus", told.Length > 0 && heard != null && heard.Count > 0 && heard[0].Contains(told) && here.Prize?.Name?.ToString() == told, true);
+            t.Expect("noOtherTownNamesAPrize", heard != null && heard.Skip(1).All(l => !l.Contains(", the prize ")), true);
          }
          else t.Note("stand in a town holding a tournament to check its own is told first, as here");
 
