@@ -38,6 +38,25 @@ namespace CalradiaRemembers.Logic
         public int MotherRegardForPlayer { get; init; }
     }
 
+    /// <summary>What a pregnancy is read from, to decide whether the mother writes the player of it.</summary>
+    public sealed class PregnancyLetterFacts
+    {
+        /// <summary>The mother's place, marriage and bond, as for a birth (IsLegitimate: she is the player's own wife).</summary>
+        public BirthLetterFacts Mother { get; init; } = new();
+
+        /// <summary>The player is the father of the child she carries.</summary>
+        public bool FatherIsPlayer { get; init; }
+
+        /// <summary>Days of the term already run.</summary>
+        public int ElapsedDays { get; init; }
+
+        /// <summary>The full term in days; at or below zero, unknown.</summary>
+        public int TotalDurationDays { get; init; }
+
+        /// <summary>She already wrote (or has a letter waiting) about this pregnancy, sent on or after its conception day.</summary>
+        public bool AlreadyToldOfThisPregnancy { get; init; }
+    }
+
     /// <summary>Pure rules for which letters a birth to the player's child should trigger.</summary>
     public static class BirthLetterPolicy
     {
@@ -69,12 +88,30 @@ namespace CalradiaRemembers.Logic
             => facts != null && !facts.MotherIsWithPlayer && !facts.IsLegitimate && !HoldsThePlayerDear(facts);
 
         /// <summary>
-        ///   A child-support letter waits while the same mother's birth announcement is still to be written: the
-        ///   player learns of the child before he is asked to pay for it. Only an announcement still scheduled holds
-        ///   it, so a bill queued before this rule (an old save, no announcement scheduled) never waits forever.
+        ///   A mother who holds the player dear, apart from him and not his wife, asks for help with their child with no fixed
+        ///   sum and no quest (Gabriel, 14/12/2026: "je vais m'occuper d'elever notre fils.. un montant d'argent m'aiderait
+        ///   beaucoup a assurer sa protection"), where any other such mother sends the 750-denar demand.
+        /// </summary>
+        public static bool ShouldAskForHelp(BirthLetterFacts facts)
+            => facts != null && !facts.MotherIsWithPlayer && !facts.IsLegitimate && HoldsThePlayerDear(facts);
+
+        /// <summary>
+        ///   A letter about the child's keep (the demand, or a loving mother's ask) waits while the same mother's birth
+        ///   announcement is still to be written: the player learns of the child before he is asked to help with it. Only an
+        ///   announcement still scheduled holds it, so one queued before this rule (an old save) never waits forever.
         /// </summary>
         public static bool WaitsForTheAnnouncement(LetterReason reason, IEnumerable<LetterReason> stillScheduled)
-            => reason == LetterReason.ChildSupportRequest
+            => (reason == LetterReason.ChildSupportRequest || reason == LetterReason.ChildHelpRequest)
                && stillScheduled != null && stillScheduled.Contains(LetterReason.BirthAnnouncement);
+
+        /// <summary>
+        ///   She writes to tell the player she carries his child (Gabriel, 14/12/2026: a letter about money breaks the secret,
+        ///   so she tells him first; only a mother who holds him dear): the player is the father, she is not his own wife, she is
+        ///   apart from him, she knows it by now, and she has not yet told him of THIS pregnancy.
+        /// </summary>
+        public static bool ShouldAnnouncePregnancy(PregnancyLetterFacts facts)
+            => facts != null && facts.FatherIsPlayer && !facts.Mother.IsLegitimate && !facts.Mother.MotherIsWithPlayer
+               && HoldsThePlayerDear(facts.Mother) && PregnancyNotePolicy.IsAware(facts.ElapsedDays, facts.TotalDurationDays)
+               && !facts.AlreadyToldOfThisPregnancy;
     }
 }

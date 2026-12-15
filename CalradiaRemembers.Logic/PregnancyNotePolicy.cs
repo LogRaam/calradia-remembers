@@ -32,6 +32,13 @@ namespace CalradiaRemembers.Logic
       /// </summary>
       private const double AwarenessThreshold = 1d / 6d;
 
+      /// <summary>
+      ///   True once she knows she is with child: at least <see cref="AwarenessThreshold" /> of the term has run. False when the
+      ///   term is unknown. The one gate both her prompt line and her letter to the player read.
+      /// </summary>
+      public static bool IsAware(int elapsedDays, int totalDurationDays)
+         => totalDurationDays > 0 && (double) elapsedDays / totalDurationDays >= AwarenessThreshold;
+
       /// <summary>Below this elapsed fraction, the pregnancy reads as early / barely showing.</summary>
       private const double EarlyStageThreshold = 1d / 3d;
 
@@ -84,6 +91,13 @@ namespace CalradiaRemembers.Logic
          ///   Not with child (or not knowing it yet), she is then told so, since that is where a pregnancy gets invented.
          /// </summary>
          public bool BoundToPlayer { get; set; }
+
+         /// <summary>
+         ///   The player, not her husband, is the father and she has told him so (she holds him dear: the same mothers who write
+         ///   him the pregnancy letter, Gabriel 14/12/2026). She then knows the child is his and keeps it between the two of
+         ///   them, instead of being as evasive about the father as with anyone else.
+         /// </summary>
+         public bool SharesTheSecretWithPlayer { get; set; }
       }
 
       /// <summary>
@@ -127,6 +141,9 @@ namespace CalradiaRemembers.Logic
             else if (!string.IsNullOrWhiteSpace(fatherName))
                fatherClause = $", carrying {fatherName}'s child";
          }
+         // Her letter told the player the child is his: in talk she knows it too, and keeps it from everyone else.
+         else if (fatherIsPlayer && facts.SharesTheSecretWithPlayer)
+            fatherClause = ", carrying the player's child, a secret you share with him alone: never name him the father before anyone else";
 
          string newOne = facts.EarlierChildren <= 0
             ? ""

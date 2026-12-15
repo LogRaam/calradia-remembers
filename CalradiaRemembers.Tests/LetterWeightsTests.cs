@@ -52,6 +52,8 @@ namespace CalradiaRemembers.Tests
             { LetterReason.RealmTidings, LetterWeights.WeightRealmTidings },
 
             { LetterReason.BirthAnnouncement, LetterWeights.WeightBirthAnnouncement },
+            { LetterReason.PregnancyAnnouncement, LetterWeights.WeightPregnancyAnnouncement },
+            { LetterReason.ChildHelpRequest, LetterWeights.WeightChildHelpRequest },
             { LetterReason.TournamentVictory, LetterWeights.WeightTournamentVictory },
             { LetterReason.TournamentResult, LetterWeights.WeightTournamentResult },
             { LetterReason.TournamentAdmirer, LetterWeights.WeightTournamentAdmirer },

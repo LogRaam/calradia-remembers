@@ -525,7 +525,7 @@ namespace CalradiaRemembers.Behaviors
                // A written bill from a mother who holds the player dear is not sent either (whiskeypatt, Discord 12/12/2026: high
                // regard and max attraction, then 'our son thrives, pay 750 for upkeep'). Heals letters written in older saves.
                if (letter.Reason == LetterReason.ChildSupportRequest
-                   && BirthLetterPolicy.HoldsThePlayerDear(global::CalradiaRemembers.Letters.LetterTriggerEvaluator.BirthLetterFactsFor(sender, profile, false)))
+                   && BirthLetterPolicy.HoldsThePlayerDear(Mapping.BirthLetterFactsReader.For(sender, profile, false)))
                {
                   letter.IsLost = true;
                   changed = true;

@@ -64,7 +64,8 @@ namespace CalradiaRemembers.Logic.Letters
             LetterReason.JealousThreat => "jealousy",
             LetterReason.WarSummons or LetterReason.WarLevyDemand => "war_duty",
             LetterReason.PrisonerOffer or LetterReason.ServiceOffer => "offers",
-            LetterReason.BirthAnnouncement or LetterReason.ChildSupportRequest or LetterReason.BastardMotherNote => "children",
+            LetterReason.BirthAnnouncement or LetterReason.ChildSupportRequest or LetterReason.BastardMotherNote
+                or LetterReason.PregnancyAnnouncement or LetterReason.ChildHelpRequest => "children",
             LetterReason.CorruptionAttempt or LetterReason.Blackmail or LetterReason.GangFavor => "dark_dealings",
             LetterReason.PoliticalAlliance or LetterReason.StandingAim or LetterReason.QuestUpdate => "requests",
             // A call for help has its own subject: throwing one must not silence the tasks the same person writes about.
@@ -113,7 +114,8 @@ namespace CalradiaRemembers.Logic.Letters
         /// </summary>
         public static bool IsUnasked(LetterReason reason) => !LetterMailboxPolicy.BypassesBudget(reason)
             && reason is not (LetterReason.Blackmail or LetterReason.JealousThreat or LetterReason.MarriageProposal
-                or LetterReason.BirthAnnouncement or LetterReason.BastardMotherNote);
+                or LetterReason.BirthAnnouncement or LetterReason.BastardMotherNote
+                or LetterReason.PregnancyAnnouncement or LetterReason.ChildHelpRequest);
 
         /// <summary>True when throwing this letter silences its subject from its sender.</summary>
         public static bool ThrowSilences(LetterReason reason) => SubjectOf(reason) != null && !IsNeverSilenced(reason);

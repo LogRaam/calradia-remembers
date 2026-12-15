@@ -39,6 +39,32 @@ namespace CalradiaRemembers.Tests
                 .Should().BeEmpty();
         }
 
+        // Gabriel (14/12/2026): a mother who holds the player dear writes him that she carries his child. STAKE: her letter says
+        // the child is his and, met in person, she is as evasive about the father as with a stranger: she contradicts herself.
+        [Test]
+        public void GIVEN_she_told_the_player_the_child_is_his_WHEN_describing_THEN_she_knows_it_and_keeps_it_between_them()
+        {
+            PregnancyNotePolicy.Describe(new PregnancyNotePolicy.PregnancyFacts {IsPregnant = true, FatherIsPlayer = true, FatherNamable = false, SharesTheSecretWithPlayer = true, DaysRemaining = 20, TotalDurationDays = 36})
+                .Should().Contain("carrying the player's child, a secret you share with him alone");
+        }
+
+        // The bastard secret holds for every other mother. STAKE: a lover who never told him names him the father in the prompt.
+        [Test]
+        public void GIVEN_the_player_is_the_father_but_she_shares_no_secret_with_him_WHEN_describing_THEN_the_father_stays_unnamed()
+        {
+            PregnancyNotePolicy.Describe(new PregnancyNotePolicy.PregnancyFacts {IsPregnant = true, FatherIsPlayer = true, FatherNamable = false, DaysRemaining = 20, TotalDurationDays = 36})
+                .Should().NotContain("player's child");
+        }
+
+        // STAKE: the letter and the prompt disagree about when she knows (the letter before she knows, or never).
+        [Test]
+        public void GIVEN_the_awareness_gate_WHEN_read_at_the_sixth_and_just_before_THEN_she_knows_exactly_from_the_sixth()
+        {
+            PregnancyNotePolicy.IsAware(6, 36).Should().BeTrue();
+            PregnancyNotePolicy.IsAware(5, 36).Should().BeFalse();
+            PregnancyNotePolicy.IsAware(10, 0).Should().BeFalse();
+        }
+
         // Same ruling, the far side: once some weeks have run (a sixth of the term, six days of the game's default 36),
         // she knows, and the never-deny directive the original report asked for applies again.
         [Test]

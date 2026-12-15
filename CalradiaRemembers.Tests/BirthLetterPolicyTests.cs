@@ -120,5 +120,67 @@ namespace CalradiaRemembers.Tests
             BirthLetterPolicy.WaitsForTheAnnouncement(LetterReason.BirthAnnouncement,
                 new List<LetterReason> {LetterReason.BirthAnnouncement}).Should().BeFalse();
         }
+
+        // Gabriel (14/12/2026): "un montant d'argent m'aiderait beaucoup a assurer sa protection". STAKE: the mother who holds him
+        // dear goes silent instead of asking, or sends the 750 demand after all.
+        [Test]
+        public void GIVEN_a_mother_who_holds_him_dear_apart_from_him_WHEN_the_child_is_born_THEN_she_asks_for_help_and_sends_no_demand()
+        {
+            var dear = new BirthLetterFacts {InRomanceWithPlayer = true};
+            BirthLetterPolicy.ShouldAskForHelp(dear).Should().BeTrue();
+            BirthLetterPolicy.ShouldRequestChildSupport(dear).Should().BeFalse();
+        }
+
+        // STAKE: a cool mother's demand turned soft, or his own wife writing to ask for help with their shared child.
+        [Test]
+        public void GIVEN_a_cool_mother_or_his_wife_WHEN_the_child_is_born_THEN_neither_asks_for_help()
+        {
+            BirthLetterPolicy.ShouldAskForHelp(new BirthLetterFacts()).Should().BeFalse();
+            BirthLetterPolicy.ShouldAskForHelp(new BirthLetterFacts {IsLegitimate = true, InRomanceWithPlayer = true}).Should().BeFalse();
+        }
+
+        // Gabriel (14/12/2026): no letter about money before the child is told. STAKE: the loving ask arrives before the birth news.
+        [Test]
+        public void GIVEN_her_announcement_is_still_scheduled_WHEN_the_help_request_is_due_THEN_it_waits()
+        {
+            BirthLetterPolicy.WaitsForTheAnnouncement(LetterReason.ChildHelpRequest,
+                new List<LetterReason> {LetterReason.BirthAnnouncement}).Should().BeTrue();
+        }
+
+        private static PregnancyLetterFacts Pregnant(bool dear = true, bool told = false, bool withHim = false, bool wife = false, int elapsed = 10)
+            => new() {
+                Mother = new BirthLetterFacts {InRomanceWithPlayer = dear, MotherIsWithPlayer = withHim, IsLegitimate = wife},
+                FatherIsPlayer = true, ElapsedDays = elapsed, TotalDurationDays = 36, AlreadyToldOfThisPregnancy = told
+            };
+
+        // whiskeypatt (12/12/2026): "she didnt mention anything about being pregnant". STAKE: a lover carries his child in silence.
+        [Test]
+        public void GIVEN_a_mother_who_holds_him_dear_and_knows_she_carries_his_child_WHEN_deciding_THEN_she_writes_to_tell_him()
+        {
+            BirthLetterPolicy.ShouldAnnouncePregnancy(Pregnant()).Should().BeTrue();
+        }
+
+        // STAKE: the same pregnancy told every day until the birth.
+        [Test]
+        public void GIVEN_she_already_told_him_of_this_pregnancy_WHEN_deciding_THEN_she_writes_no_second_letter()
+        {
+            BirthLetterPolicy.ShouldAnnouncePregnancy(Pregnant(told: true)).Should().BeFalse();
+        }
+
+        // Gabriel (14/12/2026): only the mothers who hold him dear. STAKE: a cool or wronged mother breaks her own silence.
+        [Test]
+        public void GIVEN_a_mother_who_does_not_hold_him_dear_WHEN_deciding_THEN_she_keeps_it_to_herself()
+        {
+            BirthLetterPolicy.ShouldAnnouncePregnancy(Pregnant(dear: false)).Should().BeFalse();
+        }
+
+        // STAKE: a letter to a man riding beside her, his own wife writing what he can see, or a letter before she knows.
+        [Test]
+        public void GIVEN_she_is_with_him_or_his_wife_or_does_not_know_yet_WHEN_deciding_THEN_no_letter_goes()
+        {
+            BirthLetterPolicy.ShouldAnnouncePregnancy(Pregnant(withHim: true)).Should().BeFalse();
+            BirthLetterPolicy.ShouldAnnouncePregnancy(Pregnant(wife: true)).Should().BeFalse();
+            BirthLetterPolicy.ShouldAnnouncePregnancy(Pregnant(elapsed: 2)).Should().BeFalse();
+        }
     }
 }

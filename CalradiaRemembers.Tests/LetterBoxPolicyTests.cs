@@ -52,6 +52,9 @@ namespace CalradiaRemembers.Tests
         [TestCase(LetterReason.MarriageProposal)]
         [TestCase(LetterReason.BirthAnnouncement)]
         [TestCase(LetterReason.BastardMotherNote)]
+        // Gabriel (14/12/2026): a mother tells the player of their child before anything about money; the news of a child stays.
+        [TestCase(LetterReason.PregnancyAnnouncement)]
+        [TestCase(LetterReason.ChildHelpRequest)]
         public void GIVEN_unasked_letters_turned_off_WHEN_a_letter_that_matters_comes_THEN_it_still_arrives(LetterReason reason)
         {
             LetterBoxPolicy.IsUnasked(reason).Should().BeFalse();

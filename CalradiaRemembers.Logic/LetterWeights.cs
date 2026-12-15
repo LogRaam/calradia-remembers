@@ -109,6 +109,12 @@ namespace CalradiaRemembers.Logic
         /// <summary>A birth announcement: a lovely thing to read, never something the player must act on today.</summary>
         public const int WeightBirthAnnouncement = 35;
 
+        /// <summary>A child on the way, told by its mother: news of the same kind as the birth (sent on its day, never pooled).</summary>
+        public const int WeightPregnancyAnnouncement = WeightBirthAnnouncement;
+
+        /// <summary>A loving mother's ask for help with their child, no sum named (sent on its day, never pooled).</summary>
+        public const int WeightChildHelpRequest = WeightBirthAnnouncement;
+
         /// <summary>Tournament congratulations: pure flavor.</summary>
         public const int WeightTournamentVictory = 30;
 
@@ -204,6 +210,8 @@ namespace CalradiaRemembers.Logic
                 case LetterReason.RealmTidings: return WeightRealmTidings;
 
                 case LetterReason.BirthAnnouncement: return WeightBirthAnnouncement;
+                case LetterReason.PregnancyAnnouncement: return WeightPregnancyAnnouncement;
+                case LetterReason.ChildHelpRequest: return WeightChildHelpRequest;
                 case LetterReason.TournamentVictory: return WeightTournamentVictory;
                 case LetterReason.TournamentResult: return WeightTournamentResult;
                 case LetterReason.TournamentAdmirer: return WeightTournamentAdmirer;

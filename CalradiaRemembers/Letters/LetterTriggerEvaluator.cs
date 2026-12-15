@@ -85,6 +85,8 @@ namespace CalradiaRemembers.Letters
          // 2.5: committed obligations (child support) are written on their due day with bounded retry, BEFORE
          // the mailbox competes for anything: a pension the NPC already committed to must never be throttled
          // (or lost) by the spontaneous-correspondence budget.
+         // A mother who holds the player dear tells him she carries his child, before any letter about money (Gabriel, 14/12/2026).
+         SchedulePregnancyLetters(store, today);
          ProcessScheduledLetters(store, llmServices, today);
 
          var pool = new List<LetterCandidate>();
@@ -1087,7 +1089,7 @@ namespace CalradiaRemembers.Letters
                // A bill to a mother who has come to hold the player dear since the birth is not sent (whiskeypatt, 12/12/2026):
                // judged on the due day, which also heals a bill queued in an older save.
                if (scheduled.Reason == LetterReason.ChildSupportRequest
-                   && BirthLetterPolicy.HoldsThePlayerDear(BirthLetterFactsFor(hero, profile, false)))
+                   && BirthLetterPolicy.HoldsThePlayerDear(BirthLetterFactsReader.For(hero, profile, false)))
                {
                   toRemove.Add(scheduled);
                   changed = true;
@@ -1329,7 +1331,7 @@ namespace CalradiaRemembers.Letters
          if (profile == null) return;
 
          var today = (int) CampaignTime.Now.ToDays;
-         BirthLetterFacts facts = BirthLetterFactsFor(mother, profile, IsWithPlayer(mother));
+         BirthLetterFacts facts = BirthLetterFactsReader.For(mother, profile, IsWithPlayer(mother));
 
          string childDesc = playerChildren.Count == 1
             ? $"a {(playerChildren[0].IsFemale ? "daughter" : "son")} named {playerChildren[0].Name}"
@@ -1344,16 +1346,61 @@ namespace CalradiaRemembers.Letters
       }
 
       /// <summary>
-      ///   What a birth's letters are decided from: where the mother is, whether she is the player's wife, and whether she holds
-      ///   him dear (a romance under way, or her regard on the mod's own ledger).
+      ///   Schedules, once per pregnancy, the letter in which a woman carrying the player's child tells him so (Gabriel, 14/12/2026:
+      ///   a letter about money breaks the secret, so she tells him first; whiskeypatt, 12/12/2026: "she didnt mention anything
+      ///   about being pregnant"). Only CR's profiles are read; the decision is BirthLetterPolicy.ShouldAnnouncePregnancy. Written on
+      ///   its day like every scheduled letter, so the letter box's silencing still applies.
       /// </summary>
-      internal static BirthLetterFacts BirthLetterFactsFor(Hero mother, NpcProfile profile, bool motherWithPlayer)
-         => new() {
-            MotherIsWithPlayer = motherWithPlayer,
-            IsLegitimate = mother != null && mother == Hero.MainHero?.Spouse,
-            InRomanceWithPlayer = mother != null && global::CalradiaRemembers.Stance.StanceConsequenceBehavior.BondOf(mother, profile).InRomance,
-            MotherRegardForPlayer = profile?.ReputationWithPlayer ?? 0
+      internal static void SchedulePregnancyLetters(BannerlordNpcMemoryStore store, int today)
+      {
+         if (store == null || Hero.MainHero == null) return;
+
+         var total = (int) (Campaign.Current?.Models?.PregnancyModel?.PregnancyDurationInDays ?? 0f);
+         foreach (string id in store.ListIds())
+         {
+            try
+            {
+               Hero mother = Hero.FindFirst(h => h.StringId == id);
+               if (mother is not {IsFemale: true, IsPregnant: true} || mother.IsDead) continue;
+               if (!GameState.PregnancyService.TryGetPregnancyInfo(mother, out Hero father, out int daysRemaining) || father != Hero.MainHero) continue;
+
+               NpcProfile profile = store.Get(id);
+               if (profile == null) continue;
+
+               if (!TryPregnancyLetter(mother, profile, total, daysRemaining, today, out string context)) continue;
+
+               profile.ScheduledLetters.Add(new ScheduledLetter {Reason = LetterReason.PregnancyAnnouncement, SendDay = today, Context = context, Attempts = 0});
+               store.Set(profile);
+               ModLog.Info($"[LETTER] pregnancy letter scheduled: {profile.Name} → player (day {total - daysRemaining} of {total}).");
+            }
+            catch (Exception ex) { ModLog.Error($"[LETTER] pregnancy letter check failed for {id}: {ex.Message}"); }
+         }
+      }
+
+      /// <summary>
+      ///   Whether this mother, carrying the player's child, writes him of it today, and the letter's context. "This pregnancy" runs
+      ///   from its conception day (today minus the days already run): a letter of that reason sent on or after it, or one still
+      ///   waiting to be written, means she has told him. No save key of its own.
+      /// </summary>
+      internal static bool TryPregnancyLetter(Hero mother, NpcProfile profile, int totalDays, int daysRemaining, int today, out string context)
+      {
+         context = null;
+         int elapsed = totalDays - daysRemaining;
+         int conceivedOn = today - elapsed;
+         bool told = profile.ScheduledLetters.Any(s => s.Reason == LetterReason.PregnancyAnnouncement)
+                     || profile.SentLetters.Any(l => l.Reason == LetterReason.PregnancyAnnouncement && l.SentOnDay >= conceivedOn);
+         var facts = new PregnancyLetterFacts {
+            Mother = BirthLetterFactsReader.For(mother, profile, IsWithPlayer(mother)),
+            FatherIsPlayer = true, ElapsedDays = elapsed, TotalDurationDays = totalDays, AlreadyToldOfThisPregnancy = told
          };
+         if (!BirthLetterPolicy.ShouldAnnouncePregnancy(facts)) return false;
+
+         bool marriedElsewhere = mother.Spouse != null && mother.Spouse != Hero.MainHero;
+         context = $"She carries the player's child, {elapsed} days along of {totalDays}."
+                   + (marriedElsewhere ? $" She is married to {mother.Spouse.Name}, who must never learn whose child it is." : "");
+
+         return true;
+      }
 
       /// <summary>
       ///   Schedules a birth's letters on the mother's profile (the caller saves it). The announcement, a fond note from afar
@@ -1369,6 +1416,15 @@ namespace CalradiaRemembers.Letters
 
          if (BirthLetterPolicy.ShouldSendAnnouncement(facts.MotherIsWithPlayer))
             profile.ScheduledLetters.Add(new ScheduledLetter {Reason = LetterReason.BirthAnnouncement, SendDay = today, Context = context, Attempts = 0});
+
+         // A mother who holds him dear asks for help with no sum and no quest instead of the demand (Gabriel, 14/12/2026, "(a) sans quete").
+         if (BirthLetterPolicy.ShouldAskForHelp(facts))
+            profile.ScheduledLetters.Add(new ScheduledLetter {
+               Reason  = LetterReason.ChildHelpRequest,
+               SendDay = today + ChildSupportDelayDays,
+               Context = context + " She is raising the child and asks the player, naming no sum, for whatever help he can give toward the child's keep and safety.",
+               Attempts = 0
+            });
 
          if (BirthLetterPolicy.ShouldRequestChildSupport(facts))
             profile.ScheduledLetters.Add(new ScheduledLetter {

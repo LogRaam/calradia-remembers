@@ -44,6 +44,8 @@ namespace CalradiaRemembers.Logic.Initiative
             case NpcMemoryService.Core.Models.LetterReason.RomanticCorrespondence:
             case NpcMemoryService.Core.Models.LetterReason.BirthAnnouncement:
             case NpcMemoryService.Core.Models.LetterReason.ChildSupportRequest:
+            case NpcMemoryService.Core.Models.LetterReason.PregnancyAnnouncement:
+            case NpcMemoryService.Core.Models.LetterReason.ChildHelpRequest:
             case NpcMemoryService.Core.Models.LetterReason.SpouseDivorceDemand:
             case NpcMemoryService.Core.Models.LetterReason.SpouseDivorceEscalation:
             case NpcMemoryService.Core.Models.LetterReason.BastardMotherNote:

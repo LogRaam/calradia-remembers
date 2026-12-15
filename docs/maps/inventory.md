@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 743 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2010 types in 64 namespaces, 13 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 744 types in 67 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2011 types in 64 namespaces, 13 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -32,6 +32,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | 1500+ | Mod | `GameState/CourtActionResolver.cs` |
 | 1500+ | Mod | `Interception/InterceptionBehavior.cs` |
 | 1500+ | Mod | `Letters/CourierService.cs` |
+| 1500+ | Mod | `Letters/LetterTriggerEvaluator.cs` |
 | 1500+ | Mod | `WorldEvents/WorldEventFeeders.cs` |
 | 1000+ | Sdk | `Actions/GameActionCatalog.cs` |
 | 1000+ | Logic | `Assemblies/ResolutionCatalog.cs` |
@@ -40,7 +41,6 @@ this long is where the overall picture is hardest to hold, whatever else is true
 | 1000+ | Mod | `Diagnostics/RoleplayBench.cs` |
 | 1000+ | Mod | `Foundation/CrSettings.cs` |
 | 1000+ | Mod | `Foundation/ModSettings.cs` |
-| 1000+ | Mod | `Letters/LetterTriggerEvaluator.cs` |
 | 1000+ | Mod | `Missions/CompanionMissionBehavior.cs` |
 | 1000+ | Sdk | `Parsing/SectionResponseParser.cs` |
 | 1000+ | Mod | `Quests/QuestService.cs` |
@@ -50,11 +50,11 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 ## Engine predicates (Mod layer)
 
-295 static `bool` methods that judge an engine object, grouped by the first engine type they take. Read it
+296 static `bool` methods that judge an engine object, grouped by the first engine type they take. Read it
 BEFORE writing a test on heroes, clans or settlements in engine glue (kin, presence, rank, beside the player): the
 same question may already have its answer here under another name. Private ones are listed too.
 
-### Hero (248)
+### Hero (249)
 
 | Predicate | Access | What it answers |
 |---|---|---|
@@ -218,6 +218,7 @@ same question may already have its answer here under another name. Private ones 
 | `LetterTriggerEvaluator.IsSpouseOrConsort(Hero hero, NpcProfile profile)` | private | True for the player's own spouse or a committed consort: the ones the spouse road speaks for. |
 | `LetterTriggerEvaluator.IsWithPlayer(Hero hero)` | private | True when the NPC is effectively beside the player right now: same party, a party the player leads, the same ARMY, or the same town/castle (player report: a lady in the player's own army kept "writing from afar"). |
 | `LetterTriggerEvaluator.PassesAbsenceDistanceRoll(Hero sender)` | private | A graduated distance roll for a spouse or consort absence letter: none while the player is near, a rising chance the farther the courier's journey would be, capped so it is never systematic (pure LetterDistancePolicy, re... |
+| `LetterTriggerEvaluator.TryPregnancyLetter(Hero mother, NpcProfile profile, int totalDays, int daysRemaining, int today, string context)` | internal | Whether this mother, carrying the player's child, writes him of it today, and the letter's context. "This pregnancy" runs from its conception day (today minus the days already run): a letter of that reason sent on or aft... |
 | `LoveConfessionReader.StillHeartfelt(Hero hero, NpcProfile profile)` | internal | Whether the feeling that wrote their letter still stands (read again at delivery). |
 | `ManualActionMenuController.IsDiscontented(Hero npc)` | private | True when a companion's happiness reads Restless or Disgruntled, a live grievance worth hearing out. |
 | `MarriageDissolutionService.TryDissolve(Hero npc, Hero spouse, string reason)` | public | Attempts to dissolve the marriage between npc and spouse. |
@@ -1004,7 +1005,7 @@ same question may already have its answer here under another name. Private ones 
 | `LetterBoxNavigationItemVM` | internal class | A genuine nav-bar item that opens the letter box, its badge counting the letters waiting. |
 | `MapNavigationCouncilItemPatch` | internal static class | Adds the council nav item to MapNavigationVM.NavigationItems at construction, before the bar binds. |
 
-### CalradiaRemembers.Mapping (72)
+### CalradiaRemembers.Mapping (73)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1014,6 +1015,7 @@ same question may already have its answer here under another name. Private ones 
 | `ArmyRosterReader` | public static class | The army a character marches in, for the prompt. |
 | `BattleFeatFacts` | public static class | Reads a live hero's fighting facts for CombatProwessPolicy. |
 | `BearingText` | internal static class | The Bearing row as the player reads it: the phrases StanceBearingText voices, by key, translated. |
+| `BirthLetterFactsReader` | internal static class | Reads what a birth's (or a pregnancy's) letters are decided from. |
 | `ContextualNameResolver` | public static class | Scans the player's message for hero names and produces a ready-to-inject hint block for the LLM system prompt. |
 | `CouncilSeatNoteResolver` | internal static class | Resolves one council seat's modder note from council_seat.txt and that seat's own variables. |
 | `CulturalTraditionsLoader` | public static class | Loads and caches the cultural_traditions.json file from the mod's own ModuleData folder (and, if present, ModuleData/Custom first). |
@@ -1471,7 +1473,7 @@ same question may already have its answer here under another name. Private ones 
 
 ## Logic (pure, `CalradiaRemembers.Logic`)
 
-### CalradiaRemembers.Logic (554)
+### CalradiaRemembers.Logic (555)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1837,6 +1839,7 @@ same question may already have its answer here under another name. Private ones 
 | `PreferenceDirection` | public enum | Which way a stated correspondence preference pushes interest. |
 | `PreferenceScope` | public enum | How broadly a stated correspondence preference applies. |
 | `PreferenceStrength` | public enum | How firmly a stated correspondence preference should move the interest dial. |
+| `PregnancyLetterFacts` | public class | What a pregnancy is read from, to decide whether the mother writes the player of it. |
 | `PregnancyNotePolicy` | public static class | Turns a mother's pregnancy facts into the second-person line the NPC identity prompt renders, so she is AWARE of her own pregnancy and never denies it (see file header for the bug this fixes). |
 | `PregnancyPolicy` | public static class | Pure gates around a pregnancy's whole lifecycle when the campaign's Life/Death Cycle option is disabled (Bannerlord's own "no aging / no death" creation option, which also silently disables vanilla's offspring delivery -... |
 | `PresentWitness` | public class | A witness in the room, as the privacy rule sees them. |

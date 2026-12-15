@@ -69,6 +69,8 @@ namespace CalradiaRemembers.Logic
             case LetterReason.MarriageProposal:
             case LetterReason.BirthAnnouncement:
             case LetterReason.ChildSupportRequest:
+            case LetterReason.PregnancyAnnouncement:
+            case LetterReason.ChildHelpRequest:
             case LetterReason.BastardMotherNote:
             case LetterReason.JealousThreat:
             case LetterReason.SpouseDivorceDemand:
