@@ -22,6 +22,7 @@ namespace CalradiaRemembers.Tests.Maps
 namespace CalradiaRemembers.Logic
 {
    public sealed class PlantedFacts { public bool Wed { get; init; } }
+   public sealed class PatternFacts { public bool A { get; init; } public bool B { get; init; } public bool C { get; init; } public bool D { get; init; } }
    public sealed class Stature { }
    public static class PlantedPolicy
    {
@@ -48,6 +49,12 @@ namespace CalradiaRemembers.Mapping
          PlantedPolicy.Decide(PlantedFactsReader.For(hero));
          PlantedPolicy.Rank(StatureReader.Of(hero));
          PlantedFacts direct = new() { Wed = hero.IsFemale };
+         PatternFacts patterns = new() {
+            A = hero is not {IsPrisoner: true},
+            B = Hero.MainHero is {Clan: {Tier: 3}},
+            C = hero is {Clan.Kingdom: null},
+            D = hero switch { {IsLord: true, Age: > 18} => true, _ => false }
+         };
       }
    }
 }";
@@ -75,6 +82,15 @@ namespace CalradiaRemembers.Mapping
 
          map.Should().Contain("- `PlantedPolicy.Decide`: `Hero.Spouse`");
          map.Should().NotContain("PlantedFactsReader.For");
+      }
+
+      // STAKE: "h is not {IsPrisoner: true}" reads the captivity as surely as "!h.IsPrisoner"; unseen, rewriting one into the
+      // other dropped Hero.IsPrisoner from 93 rules to 91 with no read removed (b9cd653, 15/12/2026), and a rule written in the
+      // pattern form never shows beside the others reading the same fact.
+      [Test]
+      public void GIVEN_property_patterns_of_every_shape_WHEN_the_map_is_generated_THEN_each_property_they_test_is_listed()
+      {
+         Map().Should().Contain("- `PatternFacts`: `Clan.Kingdom`, `Clan.Tier`, `Hero.Age`, `Hero.IsLord`, `Hero.IsPrisoner`");
       }
 
       // STAKE: rank was compared as a prestige score, a stature, a station and a tier (28/09/2026); a reader giving one concept

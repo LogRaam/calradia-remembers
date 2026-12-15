@@ -29,6 +29,12 @@
 // fact the way StatureReader.Of is one: keyed by its own name, it hid what it reads (the spouse, the romance, the regard) behind
 // "BirthLetterFactsReader.For", credited to every rule handed its answer. Such a reader is now followed into its body, so the
 // rule is credited with the facts the object is built from; a reader returning a plain value is still one key.
+//
+// 15/12/2026, a third shape: a property pattern. "h is not {IsPrisoner: true}" reads Hero.IsPrisoner as surely as
+// "!h.IsPrisoner", but holds no member access, so rewriting one into the other dropped the count of Hero.IsPrisoner from 93 to
+// 91 with no read removed (b9cd653). A subpattern is now keyed like the last link of a chain: its owner is the expression the
+// pattern tests (an "is", a switch expression or statement), or, nested ("{Clan: {Tier: 3}}"), the property it sits under,
+// keyed by its own name as "h.Clan.Tier" is; an extended one ("{Clan.Kingdom: null}") by its last two links.
 
 #region
 
@@ -224,6 +230,13 @@ namespace CalradiaRemembers.Tests.Maps
             if (fact != null) yield return fact;
          }
 
+         // "h is {IsPrisoner: true}": a subpattern reads its property like the last link of a chain (see the header, 15/12/2026).
+         foreach (SubpatternSyntax sub in expression.DescendantNodesAndSelf().OfType<SubpatternSyntax>())
+         {
+            string fact = PatternKey(sub, logicTypes);
+            if (fact != null) yield return fact;
+         }
+
          if (hop >= MaxHops) yield break;
 
          // Follow a local to its initializer, and a helper method of the same type to what it returns.
@@ -388,10 +401,54 @@ namespace CalradiaRemembers.Tests.Maps
 
       /// <summary>"Owner.Member" for one link of a chain, or null when it is plumbing or one of the rules' own types.</summary>
       private static string Key(ExpressionSyntax receiver, string member, SyntaxNode at, HashSet<string> logicTypes)
-      {
-         if (Plumbing.Contains(member)) return null;
+         => Plumbing.Contains(member) ? null : KeyOf(OwnerOf(receiver, at), member, logicTypes);
 
-         string owner = OwnerOf(receiver, at);
+      /// <summary>
+      ///   "Owner.Member" for one subpattern ("{IsPrisoner: true}"), or null. A subpattern holding a nested property pattern is an
+      ///   inner link ("Clan" in "{Clan: {Tier: 3}}"), skipped as "a.B" is skipped in "a.B.C".
+      /// </summary>
+      private static string PatternKey(SubpatternSyntax sub, HashSet<string> logicTypes)
+      {
+         if (sub.Pattern is RecursivePatternSyntax {PropertyPatternClause: not null}) return null;
+
+         switch (sub.ExpressionColon?.Expression)
+         {
+            case IdentifierNameSyntax name:
+               return Plumbing.Contains(name.Identifier.Text) ? null : KeyOf(PatternOwner(sub), name.Identifier.Text, logicTypes);
+            case MemberAccessExpressionSyntax extended:
+               return Key(extended.Expression, extended.Name.Identifier.Text, sub, logicTypes);
+            default:
+               return null;
+         }
+      }
+
+      /// <summary>
+      ///   What a subpattern's property is read off: the property of an enclosing subpattern when nested, else the expression the
+      ///   pattern tests, through "not", "and", "or" and parentheses.
+      /// </summary>
+      private static string PatternOwner(SubpatternSyntax sub)
+      {
+         SyntaxNode node = sub.Parent?.Parent; // PropertyPatternClause, then its RecursivePattern
+         while (node is PatternSyntax && node.Parent is PatternSyntax) node = node.Parent;
+
+         switch (node?.Parent)
+         {
+            case SubpatternSyntax outer:
+               return (outer.ExpressionColon?.Expression as IdentifierNameSyntax)?.Identifier.Text
+                      ?? (outer.ExpressionColon?.Expression as MemberAccessExpressionSyntax)?.Name.Identifier.Text;
+            case IsPatternExpressionSyntax test:
+               return OwnerOf(test.Expression, sub);
+            case SwitchExpressionArmSyntax {Parent: SwitchExpressionSyntax s}:
+               return OwnerOf(s.GoverningExpression, sub);
+            case CasePatternSwitchLabelSyntax {Parent: SwitchSectionSyntax {Parent: SwitchStatementSyntax st}}:
+               return OwnerOf(st.Expression, sub);
+            default:
+               return null;
+         }
+      }
+
+      private static string KeyOf(string owner, string member, HashSet<string> logicTypes)
+      {
          if (owner == null || logicTypes.Contains(owner) || owner is "Math" or "MathF" or "string" or "String" or "Enumerable") return null;
          if (PlayerAliases.TryGetValue(owner, out string alias)) owner = alias;
 
