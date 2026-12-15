@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 744 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2011 types in 64 namespaces, 13 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2016 types in 64 namespaces, 13 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -1473,7 +1473,7 @@ same question may already have its answer here under another name. Private ones 
 
 ## Logic (pure, `CalradiaRemembers.Logic`)
 
-### CalradiaRemembers.Logic (555)
+### CalradiaRemembers.Logic (558)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1763,6 +1763,8 @@ same question may already have its answer here under another name. Private ones 
 | `NameNormalization` | public static class | Folds a name (or any free-text token) down to a plain, lowercase, diacritic-free form so that "Héloïse" and "heloise" compare equal. |
 | `NativeQuestMemory` | public class | A memory for the giver of a native quest. |
 | `NativeQuestPhase` | public enum | Where a native quest stands, as the game reports it. |
+| `NearbyPlace` | public class | One town or castle near the speaker, as the map gives it. |
+| `NearbyPlacesText` | public static class | Pure: the line naming the towns and castles nearest the speaker. |
 | `NemesisTurnFacts` | public struct | The facts the turn gate reasons over: the nemesis's stance toward the player, his grudge, his traits. |
 | `NemesisTurnPolicy` | public static class | The pure gate deciding whether a beaten, held nemesis will accept being spared and taken into the player's service. |
 | `NemesisTurnRefusal` | public enum | Why a nemesis refuses to turn, or None when he accepts. |
@@ -1815,6 +1817,7 @@ same question may already have its answer here under another name. Private ones 
 | `PerceivedImagePolicy` | public static class | Composes the perceived image. |
 | `PersonaTraitIntensity` | public static class | How strongly a persona's traits are said. |
 | `PersonaTraitLevels` | public class | A hero's five personality trait levels, -2 to +2 as the game keeps them. |
+| `PlaceNameMatch` | public static class | Pure: whether a word the player typed is a misspelling of a place name on the map. |
 | `PlayerCompanyPolicy` | public static class | Who travels with the player, for inviting and for clearing the room. |
 | `PlayerDeed` | public enum | A deed of the player toward a character, as regard sees it. |
 | `PlayerDeedValence` | public static class | Classifies a player's deed from the observer's point of view, from two facts the host has already resolved against the game (faction membership, kinship). |
@@ -2413,7 +2416,7 @@ same question may already have its answer here under another name. Private ones 
 | `SkirmishMemoryText` | public static class | Pure: the folded "small fights" memory a companion keeps of the skirmishes shared with the player. |
 | `TalliedFoe` | public class | One foe a hero put out of the fight, with the campaign's verdict on them afterwards. |
 
-### CalradiaRemembers.Logic.Captivity (59)
+### CalradiaRemembers.Logic.Captivity (61)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2434,6 +2437,7 @@ same question may already have its answer here under another name. Private ones 
 | `CaptiveIntentRules` | public static class | Classifies a CaptiveSceneIntent for the chat flow's scene handling. |
 | `CaptiveKeepingFacts` | public class | What the game knows of a captive the player took, as the hearer would know it. |
 | `CaptiveKinDescriber` | public static class | Builds the captivity clause for a kinsman named in an NPC's RELATIONSHIPS block. |
+| `CaptiveKinFacts` | public class | What the game says of one kinsman's captivity, read by the host. |
 | `CaptiveNotoriety` | public static class | Whose capture is talked of, and how far the news carries. |
 | `CaptiveOffer` | public class | What she may offer, and how readily. |
 | `CaptiveOfferFacts` | public class | What decides a captive's offer. |
@@ -2447,6 +2451,7 @@ same question may already have its answer here under another name. Private ones 
 | `CaptiveSharedBeatFacts` | public class | The facts of a captive beat that decide whether it is a shared beat (all present captors act at once). |
 | `CaptiveSharedBeatPolicy` | public static class | Draws, per beat, whether the present captors act TOGETHER (shared) or one leads alone (focal). |
 | `CaptiveTerm` | public enum | A term a captive may put on the table for her freedom. |
+| `CaptivityDuration` | public static class | How long a captivity has lasted, phrased rather than counted. |
 | `CaptivityRansomPolicy` | public static class | Whether the game's own ransom offer reaches the player. |
 | `CaptorAppetiteCast` | public class | The appetite drawn for each captor in the scene. |
 | `CaptorAppetiteCastFacts` | public class | What the caller knows about a captive scene's cast, to draw a coherent set of appetites. |

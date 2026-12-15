@@ -174,7 +174,10 @@ namespace CalradiaRemembers.Mapping
             parts.Add($"Siblings: {string.Join(", ", siblings.Select(s => DescribeRelative(s) + Partner(s)))}");
 
          if (parts.Count > 0)
+         {
             sb.AppendLine($"Family: {string.Join("; ", parts)}.");
+            sb.AppendLine(CaptiveKinDescriber.FreeKinRule);
+         }
 
          if (partners.Any(p => p.Hero == hero))
          {
@@ -363,9 +366,35 @@ namespace CalradiaRemembers.Mapping
       ///   clan holds them, so an NPC can never truthfully deny a captivity the player caused.
       /// </summary>
       private static string CaptiveClause(Hero h)
-         => h == null
-            ? ""
-            : CaptiveKinDescriber.Marker(h.IsPrisoner, CourtActionResolver.IsHeldByPlayerClan(h));
+         => h == null ? "" : CaptiveKinDescriber.Clause(CaptiveKinFactsOf(h));
+
+      /// <summary>
+      ///   Who holds a captive kinsman, where and since when (whiskeypatt, 15/12/2026: a son put his free father "a year
+      ///   in a lord's cell", and his sibling knew nothing of it). Internal: cr.test reads it.
+      /// </summary>
+      internal static CaptiveKinFacts CaptiveKinFactsOf(Hero h)
+      {
+         if (h is not {IsPrisoner: true}) return new CaptiveKinFacts();
+
+         TaleWorlds.CampaignSystem.Party.PartyBase captor = h.PartyBelongedToAsPrisoner;
+         int? days = null;
+         try
+         {
+            days = System.Math.Max(0, (int) (CampaignTime.Now - h.CaptivityStartTime).ToDays);
+         }
+         catch
+         {
+            // No usable capture date: the clause leaves the time out rather than guess it.
+         }
+
+         return new CaptiveKinFacts {
+            IsPrisoner = true,
+            HeldByPlayer = CourtActionResolver.IsHeldByPlayerClan(h),
+            HeldBy = captor?.LeaderHero != null ? WithHouse(captor.LeaderHero) : captor?.MobileParty != null ? captor.Name?.ToString() : null,
+            HeldAt = captor?.Settlement?.Name?.ToString(),
+            DaysHeld = days
+         };
+      }
 
       /// <summary>
       ///   How and how long ago a dead relative died — " (who fell in battle 6 days ago)".

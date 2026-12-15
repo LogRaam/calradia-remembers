@@ -284,7 +284,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("free_prisoner", Severity.Heavy, "capture -> free_prisoner -> assert released", TestFreePrisoner),
          new SelfTest("quest_rescue_release_credit", Severity.Heavy, "v2.5.3 player report ('his success cancelled his quest'): capture a real in-party lord bound to a real outstanding RescuePrisoner quest, free them through the REAL free_prisoner bridge action (not a battle, not a Debug seam) so the REAL CampaignEvents.HeroPrisonerReleased dispatch reaches QuestDeedTracker's new hook, and assert the quest is stamped SATISFIED, not left outstanding; then runs the REAL daily maintenance sweep and asserts it still does not CANCEL the now-satisfied quest (the exact bug: the void sweep used to read the freed target as proof the task was impossible). Releases the captive and drops the seeded quest afterwards", TestRescueCreditedOnRelease),
          new SelfTest("dead_kin", Severity.Light, "Maifailun via tashmetu (15/10/2026): the player's wife died in childbirth and her father asked 'Which Debana?', because a dead child was left out of his family. Mints a clanless father, daughter and wife off the map -> both women die in labor -> asserts the father's RELATIONSHIPS names the late daughter (died in childbirth) and the late wife -> removes the father.", TestDeadKin),
-         new SelfTest("captive_kin", Severity.Heavy, "capture an in-party enemy lord who has a living parent -> build that parent's RELATIONSHIPS -> assert the captured child is marked as held by the player (the 'you are a liar, my child is safe' denial bug), then release", TestCaptiveKinAwareness),
+         new SelfTest("captive_kin", Severity.Heavy, "capture an in-party enemy lord who has a living parent -> build that parent's RELATIONSHIPS -> assert the captured child is marked as held by the player (the 'you are a liar, my child is safe' denial bug), with how long from the game, the same clause in a sibling's block and the free-kin rule closing the family line (whiskeypatt 15/12/2026: a free father 'a year in a lord's cell'), then release and assert the parent reads the child as free", TestCaptiveKinAwareness),
          new SelfTest("give_item", Severity.Light, "pick a player item -> give_item -> assert it left the inventory", TestGiveItem),
          new SelfTest("give_bundle", Severity.Light, "Several goods given at once, each in a chosen amount (fearente, Nexus, 29/10/2026: grain, fish and meat had to go one by one, one unit each). Arranges grain and fish in the party, hands a bundle of 3 grain and 2 fish through the REAL give_item executor, and asserts both left in exactly those amounts with ONE give_item, that a second give_item the model writes in the same turn moves nothing more, and that the outcome line names both goods. Restores the party's goods", TestGiveBundle),
          new SelfTest("captive_counter_offer", Severity.Heavy, "Maifailun (Nexus, 14/10/2026): he held Adrichea (Honor -1, a clan leader), asked her to swear fealty or share his bed, she answered 'kill me if you must', and nothing in CR could hold a counter-offer anyway. Takes a free lord of another realm captive, tops up the payer's purse, and drives the REAL counter_offer verb three ways: a fresh ActionConfirmationController queues a 300-denar ransom naming it, the real bridge settles it (player paid, payer charged, lord freed), and a term not open to her (service, regard 0) is refused and moves nothing. A fourth part (fealty actually swearing a house to a real realm) only runs under 'cr.test full', since CR records a realm change as world news; otherwise it notes why. Restores gold, regard, traits and captivity.", TestCaptiveCounterOffer),
@@ -542,7 +542,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("letters_know_the_bond", Severity.Light, "Player report (bdionysis80, Discord 07/12/2026): Dame Silvina, his secret lover and mother of his son, sent the fixed 'I think well of you' friendship note, and wrote 'near a month, no answer' two days after they exchanged letters in another thread. Builds an in-memory profile for a real lord (never stored): the REAL StanceConsequenceBehavior.BondOf reads a courting romance as a bond the fixed note does not fit; the REAL LetterTriggerEvaluator.ContactDaysOf counts a reply to another of her letters, after the love letter, as breaking the silence, and nothing before it. Touches no saved state.", TestLettersKnowTheBond),
          new SelfTest("letter_knows_thread", Severity.Light, "Player report (Dutch [CHIM], Discord 10/12/2026): letters came 'mixed up', one answering the latest letter and the next something from long before, nine answers to the same taunt said the same thing, and 'I became an Archon but NPC still thinks me a mercenary'. On an in-memory copy of a living lord's profile (never stored) with three letters planted (his, the player's answer, and a player letter sent after the cut-off), reads the REAL LetterGenerationService.CorrespondenceFor at a cut-off: his letter and the answer are shown, the later one is not, the letter being answered is left out; the REAL message carries them under its heading. Then the REAL letter context (EncounterContextBuilder.StandingContextFor) carries the player's station and the prompt profile, and the REAL system prompt says the station and never the courtship block. No model call, nothing saved", TestLetterKnowsThread),
          new SelfTest("letter_wishes", Severity.Light, "Player wish (Dutch [CHIM], Discord 10/12/2026: 'prompt control for letters in txt'; Gabriel 12/12/2026: 'comme un fichier config'). With no profile, the REAL door every letter passes (LetterGenerationService.WithLetterWishes) leaves an NPC's letter word for word. Then a profile carrying a hostile letter.txt (ignore the date, markdown, never sign, always answer) is put in use through the seam: the log names it, and the REAL initial letter, reply decision and reply instructions each carry the wishes once, with the exact date, the place, the [DIALOGUE]-only rule, PASS and DELAY all still after them. No model call; the real profile is read back in a finally", TestLetterWishes),
-         new SelfTest("port_known", Severity.Light, "Player report (CamelThumb, Discord 11/12/2026): lords answered 'like im crazy and there is no real water or ports anywhere near' when he spoke of the port of Lageta, which War Sails gave it; the prompt called every town 'town' and its encyclopedia text never mentions the sea. Drives the REAL SettlementContextResolver.Resolve (the lay of the land, 'treat as fact') for a living lord with a message naming a port town, then an inland town: the port town reads 'port town', the inland one never does. Skips without War Sails (no place has a port). Touches nothing", TestPortKnown),
+         new SelfTest("port_known", Severity.Light, "Player report (CamelThumb, Discord 11/12/2026): lords answered 'like im crazy and there is no real water or ports anywhere near' when he spoke of the port of Lageta, which War Sails gave it; the prompt called every town 'town' and its encyclopedia text never mentions the sea. Drives the REAL SettlementContextResolver.Resolve (the lay of the land, 'treat as fact') for a living lord with a message naming a port town, then an inland town: the port town reads 'port town', the inland one never does. Then the port town's name with one letter changed (he wrote 'Legata') still finds it, and a lord standing in a town is told its nearest towns and castles (Nobody, 13/12/2026: 'Epicrotea being steppe adjacent'). Skips without War Sails (no place has a port). Touches nothing", TestPortKnown),
          new SelfTest("letter_knows_pregnancy", Severity.Light, "Player report (bdionysis80, Discord 07/12/2026): Dame Silvina, his secret lover with one son by him already born, wrote of 'the boy who kicks' and then of a second child near her time, though the game had no pregnancy: a letter never carried her pregnancy state, and nothing anywhere said she was NOT with child. Builds an in-memory profile for a living woman who is not pregnant and has no tie to the player (never stored) and reads the REAL context a letter is written with (EncounterContextBuilder.StandingContextFor): no tie, no pregnancy line; a courting romance, the line 'As far as you know, you are not with child' and never to claim one. Touches no saved state.", TestLetterKnowsPregnancy),
          new SelfTest("observation", Severity.Light, "Gabriel 06/12/2026 (3.0.0): +...+ looks or acts without the character answering; it is not a beat and never mixes with the conversation; a line mixing it with words asks first (only the observation is sent, the rest is lost; Cancel keeps the text to edit). Drives a REAL ChatViewModel with the narrator client and the inquiry swapped for stand-ins: an ordinary line goes on to the characters; a pure observation is answered in its own colour with the player's words reaching the narrator and NO line added to the conversation's record; a mixed line sends nothing until accepted, Cancel keeps the box, Accept sends only the observation; the narrator is told a deed inside +...+ is only pictured from where the player stands, never told as done (Gabriel 07/12/2026: \"une observation ne devrait pas permettre d'actions\"). 3.0.1: a tale's scene takes the observation too, its narrator reading the scene's own lines and told never to hand over a find. Opens no window; restores every seam.", TestObservation),
          new SelfTest("scene_sheet", Severity.Light, "Gabriel 06/12/2026 (the observations, 3.0.0): the scene is drawn once when the conversation opens, from the game's context, the same for every character, in the cached prefix, for the chat AND the captive scenes. Drives the REAL EncounterContextBuilder.Build: with no chat window the prompt carries no sheet; once a window opens the first prompt draws one from where the player really stands (captive or free) and every later prompt carries the very same block; a dungeon sheet holds nothing of the open air. With the MCM switch Draw the scene when a chat opens turned off (Thoragoros1, Nexus 10/12/2026: he sets his own scene), the prompt and the observations get no sheet, and turned back on the next prompt draws one; the switch is put back. Skips while a chat is open (it would replace that conversation's sheet); closes the store in a finally.", TestSceneSheet),
@@ -7241,11 +7241,30 @@ namespace CalradiaRemembers.Diagnostics
             t.Note($"parent={parent.Name} lists captive={captive.Name}: names={namesChild}, markedHeld={marksHeld}");
             t.Expect("parentNamesTheChild", namesChild, true);
             t.Expect("childMarkedHeldByPlayer", marksHeld, true);
+
+            // whiskeypatt (Discord, 15/12/2026): a son put his free father "a year in a lord's cell", and his sibling
+            // knew nothing. The clause carries the time from the game, every relative reads the same one, and the
+            // family line ends on the rule that unmarked kin are free.
+            string clause = CaptiveKinDescriber.Clause(RelationshipsBuilder.CaptiveKinFactsOf(captive));
+            t.Expect("clauseSaysHowLong", clause.IndexOf("for a few days", StringComparison.Ordinal) >= 0, true);
+            t.Expect("parentBlockCarriesTheClause", block.IndexOf(clause, StringComparison.Ordinal) >= 0, true);
+            t.Expect("familyLineEndsOnTheFreeKinRule", block.IndexOf(CaptiveKinDescriber.FreeKinRule, StringComparison.Ordinal) >= 0, true);
+
+            Hero sibling = captive.Siblings?.FirstOrDefault(s => s is {IsAlive: true} && s != Hero.MainHero && !s.IsPrisoner);
+            if (sibling != null)
+               t.Expect("siblingReadsTheSameClause", RelationshipsBuilder.Build(sibling).Contains(clause), true);
+            else
+               t.Note("no living sibling: the shared reading is checked on the parent only");
+            t.Note($"clause: {clause}");
          }
          finally
          {
             behavior.GameStateBridge.ExecuteAction(new GameAction {Type = "free_prisoner"}, captive, null);
          }
+
+         // Freed, the child must read as free at the parent's next talk (the father whiskeypatt saw roaming the map).
+         string after = RelationshipsBuilder.Build(parent);
+         t.Expect("freedChildNoLongerMarked", !captive.IsPrisoner && after.IndexOf("hold prisoner", StringComparison.OrdinalIgnoreCase) < 0, true);
 
          return t.Line();
       }
@@ -24341,6 +24360,30 @@ namespace CalradiaRemembers.Diagnostics
          t.Expect("aPortTownIsToldAsOne", portLine.Contains("port town"), true);
          // STAKE: and an inland town must never be given a harbour.
          t.Expect("anInlandTownHasNoPort", inlandLine.Length > 0 && !inlandLine.Contains("port town"), true);
+
+         // CamelThumb wrote "Legata" for Lageta (15/12/2026): the port town's name with one letter changed still finds it.
+         string name = port.Name.ToString();
+         if (name.Length >= 6 && !name.Contains(" "))
+         {
+            string misspelt = name.Substring(0, 2) + (name[2] == 'x' ? 'z' : 'x') + name.Substring(3);
+            string found = (Mapping.SettlementContextResolver.Resolve(lord, $"I sailed from {misspelt}.") ?? "")
+                           .Split('\n').FirstOrDefault(l => l.StartsWith($"- {name}:")) ?? "";
+            t.Note($"\"{misspelt}\" -> \"{found}\"");
+            t.Expect("aMisspeltPortTownIsFound", found.Contains("port town"), true);
+         }
+         else
+            t.Note($"{name}: too short or several words for the misspelling check");
+
+         // Nobody (Discord, 13/12/2026): "Epicrotea being steppe adjacent". A character in a town knows its nearest neighbours.
+         Hero inTown = Hero.AllAliveHeroes.FirstOrDefault(h => h != null && h.IsLord && h != Hero.MainHero && h.CurrentSettlement is {IsTown: true});
+         if (inTown != null)
+         {
+            string near = (Mapping.SettlementContextResolver.Resolve(inTown, null) ?? "").Split('\n').FirstOrDefault(l => l.StartsWith("Nearest towns and castles:")) ?? "";
+            t.Note($"{inTown.Name} in {inTown.CurrentSettlement.Name}: \"{near.Trim()}\"");
+            t.Expect("aCharacterInATownKnowsItsNeighbours", near.Length > 0 && !near.Contains(inTown.CurrentSettlement.Name.ToString() + ","), true);
+         }
+         else
+            t.Note("no lord stands in a town: the neighbours line is not checked");
 
          return t.Line();
       }

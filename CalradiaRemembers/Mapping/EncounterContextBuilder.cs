@@ -3840,12 +3840,8 @@ namespace CalradiaRemembers.Mapping
          {
             var days = (int) (CampaignTime.Now - hero.CaptivityStartTime).ToDays;
 
-            if (days < 0) return "for a while now";
-            if (days < 3) return "for a few days";
-            if (days < 21) return "for some weeks now";
-            if (days < 84) return "for months now";
-
-            return "for more than a year";
+            // One band for the speaker and for a captive kinsman (whiskeypatt, 15/12/2026).
+            return Logic.Captivity.CaptivityDuration.Phrase(days);
          }
          catch
          {

@@ -9,6 +9,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using CalradiaRemembers.Logic;
@@ -63,6 +64,10 @@ namespace CalradiaRemembers.Mapping
             sb.AppendLine(string.IsNullOrEmpty(blurb)
                ? $"You stand in {here.Name}, a {KindOf(here)}."
                : $"You stand in {here.Name}, a {KindOf(here)}: {blurb}");
+
+            // Nobody (Discord, 13/12/2026): "Epicrotea being steppe adjacent or Hvalvik being a couple day ride from Vlandia".
+            string nearby = NearbyPlacesText.Line(Nearest(npc, here));
+            if (nearby != null) sb.AppendLine(nearby);
          }
 
          foreach (Settlement s in MatchMentioned(playerMessage, here))
@@ -78,6 +83,19 @@ namespace CalradiaRemembers.Mapping
          => SettlementKindWording.Of(s == null ? null : new SettlementKindFacts {IsTown = s.IsTown, IsCastle = s.IsCastle, IsVillage = s.IsVillage, HasPort = s.HasPort});
 
       #region private
+
+      /// <summary>The towns and castles nearest <paramref name="here" />, closest first, with kind, holder and bearing.</summary>
+      private static List<NearbyPlace> Nearest(Hero npc, Settlement here)
+      {
+         Vec2 from = here.GetPosition2D;
+
+         return Settlement.All
+                          .Where(s => s != null && s != here && (s.IsTown || s.IsCastle))
+                          .OrderBy(s => from.Distance(s.GetPosition2D))
+                          .Take(NearbyPlacesText.Count)
+                          .Select(s => new NearbyPlace {Name = s.Name?.ToString(), Kind = KindOf(s), HeldBy = s.MapFaction?.Name?.ToString(), Bearing = Bearing(npc, s)})
+                          .ToList();
+      }
 
       /// <summary>A settlement's authoritative encyclopedia blurb, trimmed, or null when it has none.</summary>
       private static string Blurb(Settlement s)
@@ -155,8 +173,39 @@ namespace CalradiaRemembers.Mapping
             if (result.Count >= MaxMentionedPlaces) break;
          }
 
+         // CamelThumb (11/12/2026) wrote "Legata" for Lageta: a capitalised word that names no place exactly finds the
+         // map's name one or two letters off (PlaceNameMatch), the closest one, once.
+         if (result.Count < MaxMentionedPlaces) AddMisspelt(playerMessage, exclude, result);
+
          return result;
       }
+
+      private static void AddMisspelt(string playerMessage, Settlement exclude, List<Settlement> result)
+      {
+         var places = Settlement.All.Where(s => s != null && s != exclude && (s.IsTown || s.IsCastle || s.IsVillage) && !string.IsNullOrEmpty(s.Name?.ToString())).ToList();
+         var exactParts = new HashSet<string>(places.SelectMany(s => NameParts(s.Name.ToString())).Select(NameNormalization.Fold), StringComparer.OrdinalIgnoreCase);
+
+         foreach (string word in Regex.Split(playerMessage, @"[^\p{L}]+"))
+         {
+            if (word.Length < PlaceNameMatch.MinLooseLength || StopWords.Contains(word) || exactParts.Contains(NameNormalization.Fold(word))) continue;
+
+            Settlement best = places.Where(s => !result.Contains(s))
+                                    .Select(s => (s, edits: NameParts(s.Name.ToString()).Where(part => PlaceNameMatch.IsNear(word, part))
+                                                                                       .Select(part => PlaceNameMatch.Edits(NameNormalization.Fold(word).ToLowerInvariant(), NameNormalization.Fold(part).ToLowerInvariant()))
+                                                                                       .DefaultIfEmpty(int.MaxValue).Min()))
+                                    .Where(x => x.edits < int.MaxValue)
+                                    .OrderBy(x => x.edits)
+                                    .Select(x => x.s)
+                                    .FirstOrDefault();
+            if (best == null) continue;
+
+            result.Add(best);
+            if (result.Count >= MaxMentionedPlaces) return;
+         }
+      }
+
+      private static IEnumerable<string> NameParts(string name)
+         => name.Split(new[] {' ', '-'}, StringSplitOptions.RemoveEmptyEntries).Where(part => part.Length >= MinTokenLength && !StopWords.Contains(part));
 
       private static HashSet<string> ExtractTokens(string message)
       {
