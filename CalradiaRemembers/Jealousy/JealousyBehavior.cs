@@ -21,6 +21,7 @@ using CalradiaRemembers.WorldEvents;
 using NpcMemoryService.Core.Models;
 using NpcMemoryService.Core.Services;
 using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
@@ -69,10 +70,8 @@ namespace CalradiaRemembers.Jealousy
       // A witnessed act is telegraphed — high chance the jealous party hears and reacts.
       private const float WitnessedReactionChance = 0.75f;
 
-      // A private flirt leaves no witnesses to carry the tale, so it does not always leave a rumour
-      // behind at all, a coin toss whether word gets out (player report: the spouse reacted to EVERY
-      // private conversation, however innocent).
-      private const float PrivateReactionChance = 0.5f;
+      // A private act's chance of leaving anything behind is no longer a constant here: since 15/12/2026 (Coffee) an
+      // unseen act gives only a SUSPICION, drawn by the jealous party's nature (JealousSuspicionPolicy.Chance).
 
       // M-J6: how far/fast the liaison rumour spreads (WorldEventStore.IsAwareOf reads Magnitude). A PRIVATE act
       // leaves a faint rumour that travels slowly; a WITNESSED one spreads far faster and more surely, because
@@ -173,6 +172,19 @@ namespace CalradiaRemembers.Jealousy
       /// </summary>
       public string DebugSelectAggrieved(int today) => SelectAggrieved(today)?.worst?.StringId;
 
+      /// <summary>
+      ///   Test seam (cr.test jealous_suspicion): fires the REAL reaction of <paramref name="spouse" /> over an act of the player
+      ///   with <paramref name="courted" />, their own spouse, as a suspicion or a certainty, no letter.
+      /// </summary>
+      internal void DebugFireSpouseReaction(Hero spouse, Hero courted, RomanticActTier tier, bool suspicion)
+      {
+         var today = (int) CampaignTime.Now.ToDays;
+         FireReaction(new PendingJealousy {
+            PartyId = spouse.StringId, Stake = (int) JealousStake.SpouseOfCourted, CourtedId = courted?.StringId,
+            CourtedName = courted?.Name?.ToString() ?? "another", Tier = (int) tier, ReactDay = today, WithLetter = false, Suspicion = suspicion
+         }, today);
+      }
+
       /// <summary>Test seam (cr.test consort_tolerance): fires the REAL reaction of the player's partner over an act with <paramref name="courted" />, no letter.</summary>
       public void DebugFirePartnerReaction(Hero partner, Hero courted, RomanticActTier tier)
       {
@@ -250,9 +262,16 @@ namespace CalradiaRemembers.Jealousy
             // gets its own, lower roll (PrivateReactionChance) instead of bypassing the probability gate entirely.
             // M-J1: consume the pairing cooldown ONLY when the act actually reacts, so a failed flirt roll no
             // longer swallows a real marriage that happens days later within the cooldown window.
+            // Coffee (15/12/2026), Gabriel's "oui": an act no one saw is only SUSPECTED, more rarely as the jealous party's
+            // nature allows, and the reaction below stays light (JealousSuspicionPolicy).
+            Hero jealous = res.Party;
+            var suspicionFacts = new Logic.Romance.JealousSuspicionFacts {
+               HadWitnesses = hadWitnesses, Tier = tier, Calculating = jealous.GetTraitLevel(DefaultTraits.Calculating)
+            };
+            bool suspicion = Logic.Romance.JealousSuspicionPolicy.IsSuspicion(suspicionFacts);
             bool reacts = hadWitnesses
                ? JealousyReactionPolicy.WitnessedActReacts(tier, MBRandom.RandomFloat, WitnessedReactionChance)
-               : JealousyReactionPolicy.PrivateActReacts(tier, MBRandom.RandomFloat, PrivateReactionChance);
+               : JealousyReactionPolicy.PrivateActReacts(tier, MBRandom.RandomFloat, Logic.Romance.JealousSuspicionPolicy.Chance(suspicionFacts));
             if (!reacts) return;
 
             _state.LastReactionDay[pairKey] = today;
@@ -285,9 +304,10 @@ namespace CalradiaRemembers.Jealousy
                OtherId = res.Other?.StringId,
                Tier = (int) tier,
                LiaisonEventId = liaisonId,
-               CreatedDay = today
+               CreatedDay = today,
+               Suspicion = suspicion
             });
-            ModLog.Info($"[JEALOUSY] {res.Party.Name} ({res.Stake}) over {courted.Name}: word {(hadWitnesses ? "spreads fast (witnessed)" : "must travel (private)")} to reach them.");
+            ModLog.Info($"[JEALOUSY] {res.Party.Name} ({res.Stake}) over {courted.Name}: word {(hadWitnesses ? "spreads fast (witnessed)" : "must travel (private)")} to reach them{(suspicion ? ", as a suspicion only" : "")}.");
          }
          catch (Exception ex)
          {
@@ -356,6 +376,9 @@ namespace CalradiaRemembers.Jealousy
          public string PartyId { get; set; }
          public int Stake { get; set; }
          public int Tier { get; set; }
+
+         /// <summary>No one saw the act: when word arrives, it is only a suspicion (15/12/2026; false in older saves: a certainty, as then).</summary>
+         public bool Suspicion { get; set; }
       }
 
       private sealed class PendingJealousy
@@ -368,6 +391,9 @@ namespace CalradiaRemembers.Jealousy
          public int Stake { get; set; }
          public int Tier { get; set; }
          public bool WithLetter { get; set; }
+
+         /// <summary>Only suspected (see <see cref="PendingAwareness.Suspicion" />): half the regard, a whisper, nothing that needs proof.</summary>
+         public bool Suspicion { get; set; }
       }
 
       #region private
@@ -420,6 +446,7 @@ namespace CalradiaRemembers.Jealousy
          // A wound of the heart, not clan politics — routed to this NPC's PERSONAL regard
          // (ReputationWithPlayer), not the vanilla clan-relation ledger.
          int delta = -JealousyReaction.Severity(stake, tier, track, culture);
+         if (pj.Suspicion) delta = -Logic.Romance.JealousSuspicionPolicy.Severity(-delta); // a doubt costs half (Coffee, 15/12/2026)
 
          // Player report 2026-09-12: a partner whose culture ACCEPTS the arrangement still slid without end.
          // By their own custom the grievance is rank, not betrayal, so it may cool them completely and must
@@ -443,6 +470,18 @@ namespace CalradiaRemembers.Jealousy
          // Zivkyn (25/10/2026): a partner on a sharing track bears the player's love for another partner of the
          // household without a wound or a grudge (JealousyWoundPolicy); a liaison outside it still wounds.
          var wound = new JealousyWoundFacts {Stake = stake, Tier = tier, Track = track, CourtedIsHouseholdPartner = IsHouseholdPartner(pj.CourtedId, behavior)};
+
+         // Coffee (15/12/2026): a suspicion is a whisper heard, kept apart from what they lived (Hearsay), and it moves
+         // nothing that would need proof: no wound to the bond, no grudge, no misdeed on the player's page, no letter.
+         if (pj.Suspicion)
+         {
+            profile.Events.Add(new NotableEvent(today, NotableEventType.Hearsay, Logic.Romance.JealousSuspicionPolicy.Whisper(stake, pj.CourtedName)));
+            behavior.Store.Set(profile);
+            ModLog.Info($"[JEALOUSY] {party.Name} ({stake}) only suspects the player over {pj.CourtedName} (personal regard {delta}).");
+
+            return;
+         }
+
          if (JealousyWoundPolicy.WoundsTheBond(wound) && profile.Romantic != null)
          {
             RomanticStatus woundedFrom = profile.Romantic.Status;
@@ -657,9 +696,10 @@ namespace CalradiaRemembers.Jealousy
                OtherId = pa.OtherId,
                Tier = pa.Tier,
                ReactDay = today + 1 + MBRandom.RandomInt(2),
-               WithLetter = MBRandom.RandomFloat < JealousyReaction.LetterChance((JealousStake) pa.Stake)
+               WithLetter = !pa.Suspicion && MBRandom.RandomFloat < JealousyReaction.LetterChance((JealousStake) pa.Stake),
+               Suspicion = pa.Suspicion
             });
-            ModLog.Info($"[JEALOUSY] word of {pa.CourtedName}'s liaison with the player has reached the jealous party — it stirs.");
+            ModLog.Info($"[JEALOUSY] word of {pa.CourtedName}'s liaison with the player has reached the jealous party{(pa.Suspicion ? " as a whisper" : "")}: it stirs.");
          }
 
          foreach (PendingAwareness pa in drop) _state.PendingAwareness.Remove(pa);

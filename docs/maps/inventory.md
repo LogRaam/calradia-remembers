@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 746 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2018 types in 64 namespaces, 13 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2020 types in 64 namespaces, 13 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -3424,7 +3424,7 @@ same question may already have its answer here under another name. Private ones 
 | `RescueGratitudePolicy` | public static class | Decides how strongly an NPC reacts to being rescued (or to a loved one being rescued) by the player. |
 | `RescueTie` | public enum | How the freed prisoner relates to the player, deciding the shape of their gratitude. |
 
-### CalradiaRemembers.Logic.Romance (66)
+### CalradiaRemembers.Logic.Romance (68)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -3462,6 +3462,8 @@ same question may already have its answer here under another name. Private ones 
 | `IntimateTasteFacts` | public class | Who is rolled: the character and the nature that weighs their gestures. |
 | `IntimateTastes` | public class | A character's tastes in bed, as rolled. |
 | `JealousStake` | public enum | Who the jealous party is, and why they have a stake: sets the reaction's flavour. |
+| `JealousSuspicionFacts` | public class | A romantic act, as it reaches the one jealous of it. |
+| `JealousSuspicionPolicy` | public static class | Whether a jealous party knows of an act or only suspects it, how often a suspicion is born, and what it says. |
 | `JealousyHearingPolicy` | public static class | Pure gate deciding whether a jealous party is close enough to a liaison's location to have heard word of it. |
 | `JealousyReaction` | public static class | The pure tuning behind a jealousy reaction: the relation hit (Severity), the chance of a confronting letter (LetterChance), and the in-character grievance / letter framing. |
 | `JealousyReactionPolicy` | public static class | Decides whether a romantic act, witnessed or private, draws a jealous reaction this time. |

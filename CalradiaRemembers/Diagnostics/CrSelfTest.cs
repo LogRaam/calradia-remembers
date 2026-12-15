@@ -221,6 +221,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("pay_for_silence", Severity.Light, "Mystery-lover (phase 3b-3): mark a companion the player's secret lover and record a live lord as KNOWING it, then drive the REAL bridge dispatch of pay_for_silence with a price and assert the gold moves player->lord, the hush is stamped as recently paid (easing the leverage prompt), and a memory is kept. Restores both purses, the flag, the ledger, and trims the memory afterwards", TestPayForSilence),
          new SelfTest("player_violence", Severity.Light, "Player violence (player request, Inc 2): drives the REAL bridge dispatch of kill_npc against a live lord and asserts THE guarantee, that with the MCM lethal toggle off (its default) the attempt is refused and the victim is still alive. Also checks the scene reader measures both fighters and that robbery is never barred by the lethal toggle. Mutates nothing while the toggle is off", TestPlayerViolence),
          new SelfTest("reconcile_with", Severity.Light, "kurushimi00 (Nexus, 06/11/2026): Ira and Adram, enemies since a tourney 8 years ago, made peace at the player's table and the encyclopedia still listed them as enemies. Gabriel 07/11: personal grudges, one per direction. On two lords of one realm with nothing between them, records a tourney rivalry 8 years old; asserts each is the other's enemy, the verb is taught to the first with the second present and not when alone, a name not in the room is refused, then the first's real pardon takes the rivalry out of HIS regard only (the second still holds it, and the game's number for the pair waits), then the second's takes it out of hers: neither is an enemy, both are reconciled, the game's number is no longer negative and each remembers the peace. Restores the event, the peaces, the memories and the relation", TestReconcileWith),
+         new SelfTest("jealous_suspicion", Severity.Light, "Player report (Coffee, Discord, 15/12/2026): the spouse of a married lord turned on the player over a meeting held in complete secrecy, as if they had seen it. Gabriel (15/12/2026): with no witness, they only suspect. On a married lord's spouse, fires the REAL jealousy reaction twice, as a suspicion then as a certainty: the suspicion leaves a Hearsay whisper that admits no proof and no Jealousy grievance, costs less regard than the certainty, and plants no grudge and no Misdeeds line; the certainty still does what it did. Restores the spouse's regard, memories, bond, grudges and misdeeds", TestJealousSuspicion),
          new SelfTest("secret_exposure", Severity.Light, "Gabriel's go 01/11/2026 on expose_secret, the player's own affair included. On a married lord who is the player's secret lover, told to a third lord: the verb is taught saying the listener does not know it, words that name nobody are refused with nothing moved, then the real path records a named Scandal involving the player, the house loses renown and influence, the lover keeps a grudge and a Misdeeds line, their spouse's relation falls and their reaction to the player is queued, the secret is spent and a coin paid for silence reads as a broken bargain. Restores all borrowed state", TestSecretExposure),
          new SelfTest("extortion", Severity.Light, "Gabriel (23/10/2026): extortion on the Misdeeds page; his go 01/11/2026 on a hold the game verifies. On a lord given a hidden affair the player knows of: the verb is taught with the day's answer; a yes moves at most a fifth of the purse, writes the page and a grudge, and closes that lord for a month; a no moves no coin and writes no page; a raid on lands sold a bargain breaks it once, in the real listener. No threat of exposure can be carried out yet. Restores gold, regard, grudges, the page and the ledger", TestExtortion),
          new SelfTest("outside_tales_looks", Severity.Light, "tashmetu (05/11/2026), Gabriel go 09/11: another mod gives a character tales beside their people's (a faith's legends) and adds a line to how they look (Traits of Calradia's looks and marks). Registers a test tale source and a test line source for one lord, asserts his context carries the tale and his own appearance and the appearance seen by another carry the line after CR's text, that another lord gets neither, and that a source which throws adds nothing and breaks nothing. Withdraws both sources", TestOutsideTalesLooks),
@@ -13275,6 +13276,74 @@ namespace CalradiaRemembers.Diagnostics
       }
 
       private static int SecretExposureHeld(Hero listener) => Violence.SecretExposure.HeldFor(listener).Count;
+
+      private static string TestJealousSuspicion(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("jealous_suspicion");
+         Jealousy.JealousyBehavior jealousy = Jealousy.JealousyBehavior.Instance;
+         if (t.Skip(jealousy == null || Hero.MainHero == null || behavior.Store == null, "no campaign")) return t.Line();
+
+         Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => h.IsLord && !h.IsChild && h.Clan != null && h.Clan != Clan.PlayerClan
+                                                              && h.Spouse is {IsAlive: true, IsPrisoner: false} && h.Spouse != Hero.MainHero);
+         if (t.Skip(lord == null, "no married lord whose spouse is free")) return t.Line();
+
+         Hero spouse = lord.Spouse;
+         NpcProfile profile = behavior.Store.Get(spouse.StringId) ?? HeroProfileMapper.FromHero(spouse);
+         behavior.Store.Set(profile);
+
+         int regard = profile.ReputationWithPlayer;
+         int events = profile.Events.Count;
+         RomanticProfile romantic = profile.Romantic;
+         int grudges = GrudgeBehavior.Instance?.GrudgesFor(spouse.StringId).Count ?? 0;
+         List<Logic.Trauma.MisdeedKind> misdeeds = Mapping.MisdeedLedgerBehavior.All().Where(r => r.VictimId == spouse.StringId).Select(r => r.Kind).ToList();
+
+         void Restore()
+         {
+            NpcProfile p = behavior.Store.Get(spouse.StringId) ?? profile;
+            p.ReputationWithPlayer = regard;
+            while (p.Events.Count > events) p.Events.RemoveAt(p.Events.Count - 1);
+            p.Romantic = romantic;
+            behavior.Store.Set(p);
+            foreach (Grudge g in (GrudgeBehavior.Instance?.GrudgesFor(spouse.StringId) ?? new List<Grudge>()).Skip(grudges).ToList()) GrudgeBehavior.Instance.RemoveGrudge(g);
+            foreach (Logic.Trauma.MisdeedKind kind in Mapping.MisdeedLedgerBehavior.All().Where(r => r.VictimId == spouse.StringId).Select(r => r.Kind).Distinct().ToList())
+               if (!misdeeds.Contains(kind)) Mapping.MisdeedLedgerBehavior.Forget(spouse.StringId, kind);
+         }
+
+         try
+         {
+            profile.ReputationWithPlayer = 0;
+            behavior.Store.Set(profile);
+            jealousy.DebugFireSpouseReaction(spouse, lord, RomanticActTier.Intimacy, suspicion: true);
+            NpcProfile after = behavior.Store.Get(spouse.StringId);
+            List<NotableEvent> added = after.Events.Skip(events).ToList();
+            int suspicionLoss = -after.ReputationWithPlayer;
+            t.Note($"{spouse.Name} over {lord.Name}: suspicion cost {suspicionLoss}; {string.Join(" | ", added.Select(e => $"{e.type}: {e.summary}"))}");
+            // STAKE (Coffee): what reaches the spouse is a whisper heard, and the model reads that it is unproven.
+            t.Expect("aWhisperIsHeard", added.Any(e => e.type == NotableEventType.Hearsay && e.summary.Contains("no proof")), true);
+            t.Expect("noGrievanceAsIfSeen", added.Any(e => e.type == NotableEventType.Jealousy), false);
+            t.Expect("aDoubtCostsSomeRegard", suspicionLoss > 0, true);
+            t.Expect("noGrudgeOverAWhisper", (GrudgeBehavior.Instance?.GrudgesFor(spouse.StringId).Count ?? 0) - grudges, 0);
+            t.Expect("noMisdeedOverAWhisper", Mapping.MisdeedLedgerBehavior.All().Count(r => r.VictimId == spouse.StringId) - misdeeds.Count, 0);
+            Restore();
+
+            profile = behavior.Store.Get(spouse.StringId);
+            profile.ReputationWithPlayer = 0;
+            behavior.Store.Set(profile);
+            jealousy.DebugFireSpouseReaction(spouse, lord, RomanticActTier.Intimacy, suspicion: false);
+            after = behavior.Store.Get(spouse.StringId);
+            int certainLoss = -after.ReputationWithPlayer;
+            t.Note($"certainty cost {certainLoss}");
+            // STAKE: an act seen by others is still known, and costs what it did.
+            t.Expect("aSeenActIsAGrievance", after.Events.Skip(events).Any(e => e.type == NotableEventType.Jealousy), true);
+            t.Expect("aDoubtCostsLessThanACertainty", suspicionLoss < certainLoss, true);
+         }
+         finally
+         {
+            Restore();
+         }
+
+         return t.Line();
+      }
 
       private static string TestHiddenAffairs(NpcMemoryCampaignBehavior behavior)
       {

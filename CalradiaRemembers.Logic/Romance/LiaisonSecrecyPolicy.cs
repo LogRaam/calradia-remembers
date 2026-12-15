@@ -4,7 +4,8 @@
 // an ordinary rumour: any lord of the same faction near the place knew it for some ten days by the awareness score alone,
 // though nobody saw it. Gabriel (30/11/2026) chose "(a)": an act with no witness is known only to the two of them and to
 // the one jealous of it, who still has to hear of it (the awareness score and the earshot gate); an act seen by others
-// stays news that spreads.
+// stays news that spreads. Coffee (15/12/2026): what reaches the jealous party of an unseen act is now only a suspicion
+// (JealousSuspicionPolicy).
 
 #region
 
