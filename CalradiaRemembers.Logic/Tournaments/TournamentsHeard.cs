@@ -4,6 +4,10 @@
 // know." Nothing in the prompt named a tournament being held. A character now knows those in towns of his own realm, and
 // those near enough to be talked of on the roads (a neighbouring realm's, as the map has it), his own realm's first and
 // then the nearest, a few at most. Pure; the host reads the game's tournaments.
+// whiskeypatt (Discord, 09/12 and 14/12/2026): "Bug still there btw - 'blace they call the Scalpel' ... full helm is the prize";
+// Coffee: "I have a feeling that it is talking about a random other tournament happening instead of the one being mentioned".
+// Up to four tournaments were listed and none was marked as the one in the town of the talk. Gabriel (14/12/2026): yes,
+// the town's own comes first, marked as here.
 
 #region
 
@@ -31,6 +35,9 @@ namespace CalradiaRemembers.Logic.Tournaments
 
       /// <summary>The prize offered, as the game names it; blank when unknown.</summary>
       public string Prize { get; init; } = "";
+
+      /// <summary>The town is the one the conversation takes place in: always told, first, and marked as here.</summary>
+      public bool IsHere { get; init; }
    }
 
    /// <summary>The tournaments a character knows are being held, and the words for them.</summary>
@@ -42,21 +49,32 @@ namespace CalradiaRemembers.Logic.Tournaments
       /// <summary>TUNE: a town of another realm closer than this (map units) is near enough for its tournament to be talked of.</summary>
       public const float HeardWithin = 150f;
 
-      /// <summary>The lines to tell: own realm first, then the nearest; only those the character would know. Empty when none.</summary>
+      /// <summary>
+      ///   The lines to tell: the tournament of the town of the talk first, then his own realm's, then the nearest; only those
+      ///   the character would know. Empty when none.
+      /// </summary>
       public static List<string> Lines(IEnumerable<HeldTournament> held)
       {
          return (held ?? Enumerable.Empty<HeldTournament>())
-               .Where(t => t != null && !string.IsNullOrWhiteSpace(t.Town) && (t.InOwnRealm || t.Distance <= HeardWithin))
-               .OrderByDescending(t => t.InOwnRealm)
+               .Where(t => t != null && !string.IsNullOrWhiteSpace(t.Town) && (t.IsHere || t.InOwnRealm || t.Distance <= HeardWithin))
+               .OrderByDescending(t => t.IsHere)
+               .ThenByDescending(t => t.InOwnRealm)
                .ThenBy(t => t.Distance)
                .Take(MaxNamed)
                .Select(Describe)
                .ToList();
       }
 
-      /// <summary>"at Pravend, in your own realm, the prize a Noble Bow" / "at Sargot, in Vlandia".</summary>
+      /// <summary>
+      ///   "here at Pravend, the town you are in now, the prize a Noble Bow" / "at Pravend, in your own realm, the prize a Noble Bow" /
+      ///   "at Sargot, in Vlandia".
+      /// </summary>
       public static string Describe(HeldTournament t)
       {
+         if (t.IsHere)
+            return $"here at {t.Town.Trim()}, the town you are in now"
+                   + (string.IsNullOrWhiteSpace(t.Prize) ? "" : $", the prize {Article(t.Prize.Trim())}");
+
          string where = t.InOwnRealm ? ", in your own realm" : string.IsNullOrWhiteSpace(t.Realm) ? "" : $", in {t.Realm.Trim()}";
          string prize = string.IsNullOrWhiteSpace(t.Prize) ? "" : $", the prize {Article(t.Prize.Trim())}";
 

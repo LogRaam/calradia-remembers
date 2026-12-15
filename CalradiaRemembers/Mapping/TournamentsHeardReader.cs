@@ -52,6 +52,11 @@ namespace CalradiaRemembers.Mapping
          // a lord writing from afar hears of the games near him, not near the player.
          Vec2 here = speaker?.PartyBelongedTo?.GetPosition2D ?? speaker?.CurrentSettlement?.GetPosition2D
                      ?? MobileParty.MainParty?.GetPosition2D ?? Vec2.Zero;
+         // The town of the talk: where the player stands, when the speaker is there too (in it, or riding in the player's party).
+         // whiskeypatt (14/12/2026): the NPC named another town's prize; this one is told first, as here.
+         Settlement talkTown = Hero.MainHero?.CurrentSettlement;
+         bool speakerThere = talkTown != null && (speaker == null || speaker.CurrentSettlement == talkTown
+                                                  || (speaker.PartyBelongedTo != null && speaker.PartyBelongedTo == MobileParty.MainParty));
          foreach (Town town in Town.AllTowns)
          {
             TournamentGame game = town == null ? null : manager.GetTournamentGame(town);
@@ -63,7 +68,8 @@ namespace CalradiaRemembers.Mapping
                Realm = realm?.Name?.ToString() ?? "",
                InOwnRealm = own != null && realm == own,
                Distance = town.Settlement.GetPosition2D.Distance(here),
-               Prize = game.Prize?.Name?.ToString() ?? ""
+               Prize = game.Prize?.Name?.ToString() ?? "",
+               IsHere = speakerThere && town.Settlement == talkTown
             });
          }
 

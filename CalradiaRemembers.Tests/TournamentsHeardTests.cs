@@ -28,6 +28,34 @@ namespace CalradiaRemembers.Tests
          lines.Should().Equal("at Pravend, in your own realm, the prize a Noble Bow");
       }
 
+      // whiskeypatt (Discord, 14/12/2026): asked about the tournament in the town, the NPC named another town's prize ("a blade
+      // they call the Scalpel", the prize here a full helm). STAKE: the town's own tournament lost among the others.
+      [Test]
+      public void GIVEN_a_tournament_in_the_town_of_the_talk_among_others_WHEN_told_THEN_it_comes_first_marked_as_here()
+      {
+         List<string> lines = TournamentsHeard.Lines(new[] {
+            new HeldTournament {Town = "Pravend", Realm = "Vlandia", InOwnRealm = true, Distance = 50f, Prize = "Scalpel"},
+            new HeldTournament {Town = "Galend", Realm = "Vlandia", InOwnRealm = true, Distance = 0f, Prize = "Full Helm over Laced Coif", IsHere = true}
+         });
+
+         lines.Should().Equal("here at Galend, the town you are in now, the prize a Full Helm over Laced Coif",
+            "at Pravend, in your own realm, the prize a Scalpel");
+      }
+
+      // The town of the talk is told even when it is a foreign realm's and the cap is full of his own realm's games.
+      // STAKE: a player visiting a foreign town hears of every tournament but the one in front of him.
+      [Test]
+      public void GIVEN_a_foreign_town_of_the_talk_and_many_of_his_own_realms_WHEN_told_THEN_the_town_of_the_talk_is_still_told()
+      {
+         var held = new List<HeldTournament> {new HeldTournament {Town = "Here", Realm = "Sturgia", Distance = TournamentsHeard.HeardWithin + 500, IsHere = true}};
+         for (var i = 0; i < 6; i++) held.Add(new HeldTournament {Town = $"Own {i}", InOwnRealm = true, Distance = 100f + i});
+
+         List<string> lines = TournamentsHeard.Lines(held);
+
+         lines.Should().HaveCount(TournamentsHeard.MaxNamed);
+         lines[0].Should().StartWith("here at Here");
+      }
+
       // STAKE: a neighbouring realm's tournament is talked of on the roads; one across the map is not his news.
       [Test]
       public void GIVEN_tournaments_of_other_realms_near_and_far_WHEN_told_THEN_only_the_near_one_is_known()
