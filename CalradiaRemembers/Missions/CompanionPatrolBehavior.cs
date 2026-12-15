@@ -416,7 +416,8 @@ namespace CalradiaRemembers.Missions
             Patrolling = party.DefaultBehavior == AiBehavior.PatrolAroundPoint,
             AnchoredOnOrderedSettlement = party.TargetSettlement == target,
             DistanceToSettlement = party.GetPosition2D.Distance(target.GatePosition.ToVec2()),
-            FoodLow = party.GetNumDaysForFoodToLast() < CompanionPatrolPolicy.FoodLowDays
+            // EvilPoptart1987 (14/12/2026): a party that eats nothing read as out of food (CompanyFood).
+            FoodLow = Logic.Conditions.CompanyFood.LastsUnder(new Logic.Conditions.CompanyFoodFacts {EngineDays = party.GetNumDaysForFoodToLast(), FoodChange = party.FoodChange}, CompanionPatrolPolicy.FoodLowDays)
          };
 
          if (!CompanionPatrolPolicy.ShouldReissue(facts)) return;

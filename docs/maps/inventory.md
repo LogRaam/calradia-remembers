@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 744 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2016 types in 64 namespaces, 13 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2018 types in 64 namespaces, 13 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2673,11 +2673,13 @@ same question may already have its answer here under another name. Private ones 
 | `RetentionStep` | public enum | What the engine should do this tick for an unhappy companion. |
 | `WandererBackstoryPolicy` | public static class | Which of the game's lines are a wanderer's own story, and the one memory that keeps it. |
 
-### CalradiaRemembers.Logic.Conditions (3)
+### CalradiaRemembers.Logic.Conditions (5)
 
 | Type | Kind | What it is |
 |---|---|---|
 | `ComingOfAge` | public static class | The coming of age, when the game cannot be asked. |
+| `CompanyFood` | public static class | Pure: how long a company's food lasts, when it runs down at all. |
+| `CompanyFoodFacts` | public class | What the game says of a company's food, read by the host. |
 | `ConditionBands` | public static class | How a seat and a company are faring, on the engine's own scales. |
 | `PlayerImportancePolicy` | public static class | Whether the player looks important to a captor. |
 

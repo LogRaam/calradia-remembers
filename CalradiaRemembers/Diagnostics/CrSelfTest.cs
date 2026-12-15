@@ -7684,6 +7684,12 @@ namespace CalradiaRemembers.Diagnostics
          t.Note($"company: {MobileParty.MainParty?.MemberRoster?.TotalManCount} men, food for {days} days");
          t.Expect("theFoodDaysAreRead", days.HasValue, true);
 
+         // EvilPoptart1987 (14/12/2026): the day count only means something when the food runs down; read the balance too.
+         float change = MobileParty.MainParty?.FoodChange ?? 0f;
+         var food = new Logic.Conditions.CompanyFoodFacts {EngineDays = days ?? 0, FoodChange = change};
+         t.Note($"food balance {change:0.00}/day: runs down={Logic.Conditions.CompanyFood.RunsDown(food)}, band={Logic.Conditions.CompanyFood.Band(food)}");
+         t.Expect("aCompanyWhoseFoodDoesNotRunDownIsNeverStarving", Logic.Conditions.CompanyFood.RunsDown(food) || Logic.Conditions.CompanyFood.Band(food) != ProvisionBand.Starving, true);
+
          return t.Line();
       }
 

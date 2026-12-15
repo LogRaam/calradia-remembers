@@ -1291,10 +1291,15 @@ namespace CalradiaRemembers.Chat
             // bdionysis80 (Nexus, 10/11/2026): the table insisted the army was starving with full stores, and set a
             // scouting already done. The game's own count of the company, and the tasks held, for every seat.
             CompanyMen = MobileParty.MainParty?.MemberRoster?.TotalManCount,
-            CompanyFoodDays = MobileParty.MainParty?.GetNumDaysForFoodToLast(),
+            // EvilPoptart1987 (14/12/2026): a company that eats nothing was "food for 0 days" (CompanyFood).
+            CompanyFoodDays = MobileParty.MainParty == null ? null : Logic.Conditions.CompanyFood.DaysLeft(CompanyFoodNow()),
+            CompanyFoodNotRunningDown = MobileParty.MainParty != null && !Logic.Conditions.CompanyFood.RunsDown(CompanyFoodNow()),
             TasksAtHand = Logic.Quests.QuestRepeatPolicy.CouncilLines(Quests.QuestService.HeldQuests(behavior?.Store), bridge?.GetCurrentGameDay() ?? 0)
          };
       }
+
+      private static Logic.Conditions.CompanyFoodFacts CompanyFoodNow()
+         => new() {EngineDays = MobileParty.MainParty.GetNumDaysForFoodToLast(), FoodChange = MobileParty.MainParty.FoodChange};
 
       /// <summary>The liege who presides over the player's trial, by name, or a neutral stand-in.</summary>
       private static string TrialPresidingName()

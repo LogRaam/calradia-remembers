@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-929 rules read 648 facts.
+930 rules read 649 facts.
 
 ## Facts read by more than one rule
 
@@ -232,6 +232,8 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `MarriageModel.IsCoupleSuitableForMarriage` (3) | `MatchRegistrationFacts`, `PendingMatchEntry`, `ReturnFacts` |
 | `MemberRoster.GetTroopRoster` (3) | `AuthoredBandMakeupFacts`, `CompanionCounselPolicy.Select`, `PartyCounselFacts` |
 | `MobileParty.CurrentSettlement` (3) | `AuthoredMapTriggerPolicy.WhyNot`, `MapTriggerFacts`, `StoryArchiveRecord` |
+| `MobileParty.FoodChange` (3) | `CompanionPatrolPolicy.ShouldReissue`, `CompanyFoodFacts`, `PatrolLeashFacts` |
+| `MobileParty.GetNumDaysForFoodToLast` (3) | `CompanionPatrolPolicy.ShouldReissue`, `CompanyFoodFacts`, `PatrolLeashFacts` |
 | `MobileParty.MapFaction` (3) | `JointAttackProgressFacts`, `MeetingLeaveFacts`, `SightedForce` |
 | `MobileParty.Morale` (3) | `CompanionCounselPolicy.Select`, `PartyCounselFacts`, `PartyMoraleMood.DriverFor` |
 | `ModSettings.AllowKillingCharacters` (3) | `KillAttemptResult`, `ViolencePolicy.IsPermitted`, `ViolencePolicy.Resolve` |
@@ -347,7 +349,6 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `MobileParty.EffectiveQuartermaster` (2) | `CompanionAmbitionFacts`, `CompanionAmbitionPolicy.Select` |
 | `MobileParty.EffectiveScout` (2) | `CompanionAmbitionFacts`, `CompanionAmbitionPolicy.Select` |
 | `MobileParty.EffectiveSurgeon` (2) | `CompanionAmbitionFacts`, `CompanionAmbitionPolicy.Select` |
-| `MobileParty.GetNumDaysForFoodToLast` (2) | `CompanionPatrolPolicy.ShouldReissue`, `PatrolLeashFacts` |
 | `MobileParty.InventoryCapacity` (2) | `CompanionCounselPolicy.Select`, `PartyCounselFacts` |
 | `MobileParty.IsActive` (2) | `JointAttackProgressFacts`, `MeetingLeaveFacts` |
 | `MobileParty.Name` (2) | `ArmyRosterFacts`, `ArmyRosterParty` |
@@ -578,7 +579,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `CompanionMissions.LootForResult`: `Hero.GetSkillValue`
 - `CompanionPatrolPolicy.FoodUnitsForDeparture`: `MemberRoster.TotalManCount`, `MobilePartyFoodConsumptionModel.NumberOfMenOnMapToEatOneFood`, `MobilePartyHelper.CreateNewClanMobileParty`
 - `CompanionPatrolPolicy.PrefillMen`: `MobileParty.MemberRoster`
-- `CompanionPatrolPolicy.ShouldReissue`: `AiBehavior.EngageParty`, `AiBehavior.FleeToGate`, `AiBehavior.FleeToParty`, `AiBehavior.FleeToPoint`, `AiBehavior.PatrolAroundPoint`, `GatePosition.ToVec2`, `GetPosition2D.Distance`, `MobileParty.DefaultBehavior`, `MobileParty.GetNumDaysForFoodToLast`, `MobileParty.MapEvent`, `MobileParty.ShortTermBehavior`, `MobileParty.SiegeEvent`, `MobileParty.TargetSettlement`, `Settlement.Find`
+- `CompanionPatrolPolicy.ShouldReissue`: `AiBehavior.EngageParty`, `AiBehavior.FleeToGate`, `AiBehavior.FleeToParty`, `AiBehavior.FleeToPoint`, `AiBehavior.PatrolAroundPoint`, `GatePosition.ToVec2`, `GetPosition2D.Distance`, `MobileParty.DefaultBehavior`, `MobileParty.FoodChange`, `MobileParty.GetNumDaysForFoodToLast`, `MobileParty.MapEvent`, `MobileParty.ShortTermBehavior`, `MobileParty.SiegeEvent`, `MobileParty.TargetSettlement`, `Settlement.Find`
 - `CompanionRapport.Compatibility`: `Hero.GetTraitLevel`
 - `CompanionRescuePolicy.ShouldAttempt`: `PartyBelongedTo.LeaderHero`
 - `CompanionRumourFreshnessFacts`: `ModSettings.NpcsRaiseWorldNews`
@@ -588,6 +589,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `CompanionSecretAffectionPolicy.ShouldConfideThisWeek`: `ModSettings.RelationWarmth`
 - `CompanionServiceTransferFacts`: `Clan.Leader`, `Hero.Clan`, `Hero.GovernorOf`, `Hero.IsAlive`, `Hero.IsPrisoner`, `Hero.Spouse`
 - `CompanionServiceTransferPolicy.Evaluate`: `Clan.Leader`, `Hero.Clan`, `Hero.GovernorOf`, `Hero.IsAlive`, `Hero.IsPrisoner`, `Hero.Spouse`
+- `CompanyFoodFacts`: `MobileParty.FoodChange`, `MobileParty.GetNumDaysForFoodToLast`
 - `ComposedOpeningComposer.ComposeAsync`: `GameStateBridge.GetCurrentGameDay`, `ModSettings.DramaturgeMode`, `ModSettings.LlmResponseTimeoutSeconds`, `ModSettings.ReplyLanguage`, `TimeSpan.FromSeconds`
 - `ComposedOpeningFacts`: `GameStateBridge.GetCurrentGameDay`, `ModSettings.ComposedOpening`, `ModSettings.SceneNarration`
 - `ComposedOpeningPolicy.ComposerTimeoutSeconds`: `ModSettings.LlmResponseTimeoutSeconds`
@@ -1015,7 +1017,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `PastBondRecallFacts`: `Array.Empty`, `PastBondSource.Invoke`
 - `PastCandidateFacts`: `Event.Day`, `Event.KnownOnlyToThoseInvolved`, `Event.Magnitude`, `Event.Summary`
 - `PastOnMentionPolicy.Block`: `Event.Day`, `Event.KnownOnlyToThoseInvolved`, `Event.Magnitude`, `Event.Summary`
-- `PatrolLeashFacts`: `AiBehavior.EngageParty`, `AiBehavior.FleeToGate`, `AiBehavior.FleeToParty`, `AiBehavior.FleeToPoint`, `AiBehavior.PatrolAroundPoint`, `GatePosition.ToVec2`, `GetPosition2D.Distance`, `MobileParty.DefaultBehavior`, `MobileParty.GetNumDaysForFoodToLast`, `MobileParty.MapEvent`, `MobileParty.ShortTermBehavior`, `MobileParty.SiegeEvent`, `MobileParty.TargetSettlement`, `Settlement.Find`
+- `PatrolLeashFacts`: `AiBehavior.EngageParty`, `AiBehavior.FleeToGate`, `AiBehavior.FleeToParty`, `AiBehavior.FleeToPoint`, `AiBehavior.PatrolAroundPoint`, `GatePosition.ToVec2`, `GetPosition2D.Distance`, `MobileParty.DefaultBehavior`, `MobileParty.FoodChange`, `MobileParty.GetNumDaysForFoodToLast`, `MobileParty.MapEvent`, `MobileParty.ShortTermBehavior`, `MobileParty.SiegeEvent`, `MobileParty.TargetSettlement`, `Settlement.Find`
 - `PatrolLetterText.OrdersStop`: `DayMoodReader.Draw`
 - `PatrolLetterText.StripOrderLine`: `DayMoodReader.Draw`
 - `PatrolReportFacts`: `MemberRoster.TotalHealthyCount`

@@ -3763,7 +3763,8 @@ namespace CalradiaRemembers.Mapping
       /// <summary>The engine's own count of days, banded: a quartermaster says "a week or so", not "eleven".</summary>
       private static ProvisionBand ReadProvisions(MobileParty party)
       {
-         return Logic.Conditions.ConditionBands.Provisions(party.GetNumDaysForFoodToLast());
+         // EvilPoptart1987 (14/12/2026): a company that eats nothing read as starving (CompanyFood).
+         return Logic.Conditions.CompanyFood.Band(new Logic.Conditions.CompanyFoodFacts {EngineDays = party.GetNumDaysForFoodToLast(), FoodChange = party.FoodChange});
       }
 
       /// <summary>On the engine's own 0-100 morale, where 50 is the settled middle it drifts back towards.</summary>
