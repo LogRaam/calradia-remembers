@@ -135,9 +135,9 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `Town.FoodChange` (6) | `FoodTradeFacts`, `ReliefSeat`, `ScoutPlacePolicy.Report`, `TownFoodFacts`, `TownFoodPolicy.IsHungry`, `TownFoodPolicy.ReliefDestination` |
 | `TroopRoster.GetTroopRoster` (6) | `CaptiveNameMatch.Best`, `CourtActionPolicy.IsPartyWeakened`, `Legend`, `PrisonerCustodyPolicy.HeldByPlayer`, `TroopGiftFacts`, `TroopLoanFacts` |
 | `Vec2.Distance` (6) | `AssemblyDistanceTiers.Of`, `AssemblyInvitationFacts`, `CourierStuckPolicy.HasMoved`, `GeographyDescriber.Bearing`, `NearbyPlace`, `NearbyPlacesText.Line` |
-| `ConversationManager.IsConversationInProgress` (5) | `DuelStagingSupport.ReadyToOpenTheSquare`, `SquareReadinessFacts`, `StagingHostFacts`, `TaleOfferAskFacts`, `TaleOfferAskPolicy.NextSettledCount` |
+| `ConversationManager.IsConversationInProgress` (5) | `DuelStagingSupport.ReadyToOpenTheSquare`, `SquareReadinessFacts`, `StagingHostFacts`, `WorldBackFacts`, `WorldBackPolicy.NextSettledCount` |
 | `CurrentSettlement.GetPosition2D` (5) | `AssemblyDistanceTiers.Of`, `AssemblyInvitationFacts`, `CouncilAttendanceFacts`, `CouncilAttendancePolicy.Decide`, `HeldTournament` |
-| `GameStateManager.ActiveState` (5) | `DuelStagingSupport.ReadyToOpenTheSquare`, `EntryOfferFrame`, `SquareReadinessFacts`, `TaleOfferAskFacts`, `TaleOfferAskPolicy.NextSettledCount` |
+| `GameStateManager.ActiveState` (5) | `DuelStagingSupport.ReadyToOpenTheSquare`, `EntryOfferFrame`, `SquareReadinessFacts`, `WorldBackFacts`, `WorldBackPolicy.NextSettledCount` |
 | `Hero.Siblings` (5) | `MeetingGapDescriber.Describe`, `PairRegardFacts`, `PairRegardPolicy.Assess`, `PredecessorFacts`, `SuccessionMemoryPolicy.Reframe` |
 | `Kingdom.IsAllyWith` (5) | `CounterweightFacts`, `OtherRealm`, `PressForWarFacts`, `PressForWarPolicy.WhyNot`, `RealmCounterweightPolicy.Steps` |
 | `Kingdom.IsAtWarWith` (5) | `BalanceSurveyPolicy.ToLine`, `CounterweightFacts`, `OtherRealm`, `RealmCounterweightPolicy.Steps`, `WarLoomingPolicy.ShouldRecord` |
@@ -1266,8 +1266,6 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `TaleElopementPolicy.WhyNotElope`: `Clan.Leader`, `Hero.Clan`, `Hero.GovernorOf`, `Hero.IsPregnant`, `Hero.IsPrisoner`, `Hero.PartyBelongedTo`, `Hero.Spouse`, `PartyBelongedTo.LeaderHero`
 - `TaleItemPolicy.BringKey`: `Objective.Item`
 - `TaleJournalFacts`: `List.Last`
-- `TaleOfferAskFacts`: `ConversationManager.IsConversationInProgress`, `GameStateManager.ActiveState`
-- `TaleOfferAskPolicy.NextSettledCount`: `ConversationManager.IsConversationInProgress`, `GameStateManager.ActiveState`
 - `TaleRoleState`: `FactionManager.IsAtWarAgainstFaction`, `Hero.MapFaction`, `Hero.Spouse`
 - `TaleVillageFacts`: `Bound.IsUnderSiege`, `Settlement.IsTown`, `Settlement.IsUnderSiege`, `Village.VillageState`, `VillageStates.BeingRaided`, `VillageStates.Looted`
 - `TaleVillagePolicy.GiverLostIt`: `Settlement.Find`
@@ -1361,4 +1359,6 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `WomenInRanksPolicy.LeanFrame`: `BasicCharacterObject.Race`, `BodyProperties.Build`, `BodyProperties.Weight`, `BodyPropertyRange.BeardTags`, `BodyPropertyRange.HairTags`, `BodyPropertyRange.TattooTags`, `Equipment.HairCoverType`, `FaceGen.GetRandomBodyProperties`, `HairCoverTypes.None`
 - `WomenInRanksTable`: `JsonConvert.DeserializeObject`, `StringComparer.OrdinalIgnoreCase`
 - `WorkshopSaleFacts`: `Hero.IsDead`
+- `WorldBackFacts`: `ConversationManager.IsConversationInProgress`, `GameStateManager.ActiveState`
+- `WorldBackPolicy.NextSettledCount`: `ConversationManager.IsConversationInProgress`, `GameStateManager.ActiveState`
 - `WorldInitiativePolicy.Decide`: `ActiveCount.Invoke`, `IsBusy.Invoke`, `ModSettings.WorldInitiative`, `State.Grants`, `State.KeptSinceHour`, `State.LastOwnTalkHour`, `State.LastSettledHour`, `State.Requests`

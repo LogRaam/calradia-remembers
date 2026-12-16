@@ -61,7 +61,7 @@ namespace CalradiaRemembers.Logic.Duels
          => playerIsInsideTheSettlement && theSettlementHasADuellingGround;
 
       /// <summary>Frames to let the town menu settle after the walkabout mission ends, before the square is opened.</summary>
-      public const int SettleFramesBeforeTheSquare = 30;
+      public const int SettleFramesBeforeTheSquare = WorldBackPolicy.SettleFrames;
 
       /// <summary>
       ///   Whether the town square may be opened for a duel now (Zivkyn 23/09, Maifailun 29/09/2026: crashes inside some

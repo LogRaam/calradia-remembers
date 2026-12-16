@@ -248,7 +248,7 @@ Used by the most: `CalradiaRemembers.Logic` (82), `NpcMemoryService.Core.Models`
 Where to cut a cycle. Each pair lists the files that create each direction, the pairs held up by the fewest
 files first: a side resting on ONE file is one file away from untangling the pair. `RatchetTests` pins the count.
 
-92 pair(s); 65 with a side resting on one file.
+92 pair(s); 64 with a side resting on one file.
 
 #### `CalradiaRemembers` and `CalradiaRemembers.Aims`
 
@@ -389,11 +389,6 @@ files first: a side resting on ONE file is one file away from untangling the pai
 
 - `CalradiaRemembers.Chat` uses `CalradiaRemembers.Interception` in 1 file(s): `Chat/ChatViewModel.cs`
 - `CalradiaRemembers.Interception` uses `CalradiaRemembers.Chat` in 2 file(s): `Interception/FiefAudienceBehavior.cs`, `Interception/InterceptionBehavior.cs`
-
-#### `CalradiaRemembers.Chat` and `CalradiaRemembers.Mapping`
-
-- `CalradiaRemembers.Chat` uses `CalradiaRemembers.Mapping` in 21 files: `Chat/ActionConfirmationController.cs`, `Chat/ChatManager.cs`, `Chat/ChatMessageViewModel.cs`, and 18 more
-- `CalradiaRemembers.Mapping` uses `CalradiaRemembers.Chat` in 1 file(s): `Mapping/EncounterContextBuilder.cs`
 
 #### `CalradiaRemembers.Chat` and `CalradiaRemembers.Quests`
 
@@ -614,6 +609,11 @@ files first: a side resting on ONE file is one file away from untangling the pai
 
 - `CalradiaRemembers.Chat` uses `CalradiaRemembers.Letters` in 2 file(s): `Chat/ChatViewModel.Exchanges.cs`, `Chat/ChatViewModel.Helpers.cs`
 - `CalradiaRemembers.Letters` uses `CalradiaRemembers.Chat` in 2 file(s): `Letters/CaptiveEncounterService.cs`, `Letters/PrisonerEnvoyBehavior.cs`
+
+#### `CalradiaRemembers.Chat` and `CalradiaRemembers.Mapping`
+
+- `CalradiaRemembers.Chat` uses `CalradiaRemembers.Mapping` in 21 files: `Chat/ActionConfirmationController.cs`, `Chat/ChatManager.cs`, `Chat/ChatMessageViewModel.cs`, and 18 more
+- `CalradiaRemembers.Mapping` uses `CalradiaRemembers.Chat` in 2 file(s): `Mapping/EncounterContextBuilder.cs`, `Mapping/WorldBackWait.cs`
 
 #### `CalradiaRemembers.Chat` and `CalradiaRemembers.Stance`
 

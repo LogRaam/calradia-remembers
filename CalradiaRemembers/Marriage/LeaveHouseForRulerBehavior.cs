@@ -46,13 +46,11 @@ namespace CalradiaRemembers.Marriage
    /// <summary>Hands the player's house to the heir and weds the old character to the ruler he leaves it for.</summary>
    public sealed class LeaveHouseForRulerBehavior : CampaignBehaviorBase
    {
-      // Frames the map must be settled after the chat closes before the hand-over runs (the duel's own lesson: a scene
-      // opened in the second the chat closed crashed the engine while the game's conversation was still unwinding).
-      private const int SettleFrames = 30;
-
       private string _pendingRulerId;
       private LeaveHouseRoad _pendingRoad;
-      private int _framesSettled;
+      // The map must be settled after the chat closes before the hand-over runs (the duel's own lesson: a scene opened
+      // in the second the chat closed crashed the engine while the game's conversation was still unwinding).
+      private readonly WorldBackWait _mapBack = new();
 
       public static LeaveHouseForRulerBehavior Instance { get; private set; }
 
@@ -140,7 +138,7 @@ namespace CalradiaRemembers.Marriage
 
          _pendingRulerId = ruler.StringId;
          _pendingRoad = road;
-         _framesSettled = 0;
+         _mapBack.Restart();
          ModLog.Info($"[LEAVE_HOUSE] the player will leave the house for {ruler.Name} ({road}); waiting for the map.");
       }
 
@@ -149,11 +147,7 @@ namespace CalradiaRemembers.Marriage
       {
          if (_pendingRulerId == null) return;
 
-         bool settled = !ChatManager.IsOpen && Mission.Current == null && Campaign.Current != null
-                        && Campaign.Current.ConversationManager?.IsConversationInProgress != true
-                        && Game.Current?.GameStateManager?.ActiveState is MapState;
-         _framesSettled = settled ? _framesSettled + 1 : 0;
-         if (_framesSettled < SettleFrames) return;
+         if (Campaign.Current == null || !_mapBack.Settled()) return;
 
          string id = _pendingRulerId;
          _pendingRulerId = null;

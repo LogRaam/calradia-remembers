@@ -22797,7 +22797,7 @@ namespace CalradiaRemembers.Diagnostics
             b.DebugConversationEnded(lord);
             t.Expect("theQuestionWaitsInsteadOfComingAtTheClose", b.DebugAskWaiting, true);
 
-            Logic.AuthoredQuests.TaleOfferAskFacts now = Quests.AuthoredQuestBehavior.DebugAskFacts();
+            Logic.WorldBackFacts now = Mapping.WorldBackWait.ReadFacts();
             t.Note($"now: chat open {now.ChatOpen}, scene {now.MissionRunning}, game conversation {now.GameConversationInProgress}, map {now.OnMapState}");
             t.Expect("theChatIsSeenOpenWhileItIs", now.ChatOpen, ChatManager.IsOpen);
             t.Expect("theMapIsSeenWhenItIsTheState", now.OnMapState, Game.Current?.GameStateManager?.ActiveState is TaleWorlds.CampaignSystem.GameState.MapState);

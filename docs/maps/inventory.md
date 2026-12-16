@@ -6,7 +6,7 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 746 types in 67 namespaces, 4 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 747 types in 67 namespaces, 4 without a summary
 - **Logic (pure, `CalradiaRemembers.Logic`)**: 2024 types in 64 namespaces, 13 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
@@ -1007,7 +1007,7 @@ same question may already have its answer here under another name. Private ones 
 | `LetterBoxNavigationItemVM` | internal class | A genuine nav-bar item that opens the letter box, its badge counting the letters waiting. |
 | `MapNavigationCouncilItemPatch` | internal static class | Adds the council nav item to MapNavigationVM.NavigationItems at construction, before the bar binds. |
 
-### CalradiaRemembers.Mapping (74)
+### CalradiaRemembers.Mapping (75)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1085,6 +1085,7 @@ same question may already have its answer here under another name. Private ones 
 | `WitnessAuthorityReader` | internal static class | Whose word sends each witness out, as the game stands now. |
 | `WomenInRanksLoader` | public static class | Loads and keeps the women-in-the-ranks table. |
 | `WomenInRanksPatch` | public static class | Makes a share of the soldiers entering a battle women, per culture and realm. |
+| `WorldBackWait` | public class | Counts the frames the world has stayed back after a conversation; one per thing that waits. |
 
 ### CalradiaRemembers.Marriage (17)
 
@@ -1476,7 +1477,7 @@ same question may already have its answer here under another name. Private ones 
 
 ## Logic (pure, `CalradiaRemembers.Logic`)
 
-### CalradiaRemembers.Logic (558)
+### CalradiaRemembers.Logic (560)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2035,6 +2036,8 @@ same question may already have its answer here under another name. Private ones 
 | `VassalageOfferPolicy` | public static class | Pure gate for the join_as_vassal action: whether the speaking NPC truly rules a kingdom, and the player's clan is not already a full vassal of one, the two facts both the prompt teaching and the bridge's execution guard... |
 | `VentriloquizedReactionPolicy` | public static class | Decides when a speaker's witness reactions must yield to the round-table lap. |
 | `WeaponSkillFamily` | public enum | The weapon families of the smithy, by the skill that wields them. |
+| `WorldBackFacts` | public class | What the game shows this frame, to know whether the world is back after a conversation. |
+| `WorldBackPolicy` | public static class | Decides when the world is back after a conversation, so what must run on the map may run. |
 | `WorldEventPruner` | public static class | Keeps the world-event log bounded, with two lifetimes on purpose: third-party events are rumour fodder and age out (a window, plus a hard cap), while the player's own deeds are the chronicle and are kept long-term (only... |
 | `WorldFactRelevance` | public struct | The result of scoring one world-fact candidate against the player's message. |
 | `WorldFactRelevancePolicy` | public static class | Pure, engine-free scoring of how much a world fact bears on what the player just said. |
@@ -2258,7 +2261,7 @@ same question may already have its answer here under another name. Private ones 
 | `HistoryRelationStep` | public class | One relation move to make now. |
 | `HistoryWorldFacts` | public class | The campaign as the validation sees it. |
 
-### CalradiaRemembers.Logic.AuthoredQuests (113)
+### CalradiaRemembers.Logic.AuthoredQuests (111)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2367,8 +2370,6 @@ same question may already have its answer here under another name. Private ones 
 | `TaleMarkersSeen` | public class | What a tale run has shown so far: the run, its tale, and the markers found, sprung and met. |
 | `TaleModuleFolder` | public class | Another mod's tales folder. |
 | `TaleMoment` | public class | The state of the tales at one moment. |
-| `TaleOfferAskFacts` | public class | What the game shows this frame, to know whether a tale's question can be put. |
-| `TaleOfferAskPolicy` | public static class | Decides when the question "will you take it on?" may be put. |
 | `TalePause` | public static class | A tale set aside while a scenario's tale plays, and taken up again after. |
 | `TaleRegardFlags` | public static class | The flags that say how the giver's regard moved over the tale. |
 | `TaleRoleState` | public class | What the game reads of one of the tale's people, for the ways out the world takes (war_ends, dies, weds_player). |

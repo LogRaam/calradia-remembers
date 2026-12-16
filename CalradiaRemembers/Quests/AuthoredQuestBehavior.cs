@@ -82,9 +82,9 @@ namespace CalradiaRemembers.Quests
       // The offer being made in the conversation now open (transient: a conversation does not survive a save).
       private AuthoredQuestRun _offer;
       private string _offerHeroId;
-      // The tale whose question waits for the world to be back after the conversation that raised it (TaleOfferAskPolicy).
+      // The tale whose question waits for the world to be back after the conversation that raised it (WorldBackPolicy).
       private (AuthoredQuest Quest, AuthoredQuestRun Offer)? _askWaiting;
-      private int _askSettled;
+      private readonly Mapping.WorldBackWait _askWait = new();
 
       // A tale that begins on the map (Gabriel, 10/10/2026): where the player's party stood last hour, how many hours it
       // has stood there, and the day the dice were last cast (transient: after a load the party counts its hours again).
@@ -648,36 +648,27 @@ namespace CalradiaRemembers.Quests
             // Coffee (Discord, 16/12/2026): put here, the question came over the black of a conversation still being taken
             // down, took no answer, and Escape lost the tale. It waits for the map (TickOfferAsk).
             _askWaiting = (q, offer);
-            _askSettled = 0;
+            _askWait.Restart();
             ModLog.Info($"[TALE] the question for '{q.Id}' waits until the conversation is taken down.");
          });
       }
 
       /// <summary>
       ///   One frame: puts a waiting tale's question once the conversation that raised it is fully taken down and the map
-      ///   has stayed back some frames (TaleOfferAskPolicy). Pumped from the submodule's application tick, which also
+      ///   has stayed back some frames (WorldBackPolicy). Pumped from the submodule's application tick, which also
       ///   runs inside a town or castle menu.
       /// </summary>
       public void TickOfferAsk()
       {
          if (_askWaiting == null) return;
 
-         _askSettled = TaleOfferAskPolicy.NextSettledCount(ReadAskFacts(), _askSettled);
-         if (!TaleOfferAskPolicy.MayAsk(_askSettled)) return;
+         if (!_askWait.Settled()) return;
 
          (AuthoredQuest q, AuthoredQuestRun offer) = _askWaiting.Value;
          _askWaiting = null;
-         _askSettled = 0;
+         _askWait.Restart();
          SafeRun.Step("AuthoredQuests.AskToAccept", () => AskToAccept(q, offer));
       }
-
-      /// <summary>What the game shows this frame, for TaleOfferAskPolicy.</summary>
-      private static TaleOfferAskFacts ReadAskFacts() => new() {
-         ChatOpen = ChatManager.IsOpen,
-         MissionRunning = Mission.Current != null,
-         GameConversationInProgress = Campaign.Current?.ConversationManager?.IsConversationInProgress == true,
-         OnMapState = Game.Current?.GameStateManager?.ActiveState is TaleWorlds.CampaignSystem.GameState.MapState
-      };
 
       /// <summary>The player answers in a plain choice: the story starts only on a yes they gave themselves.</summary>
       private void AskToAccept(AuthoredQuest q, AuthoredQuestRun offer)
@@ -2687,9 +2678,6 @@ namespace CalradiaRemembers.Quests
       /// <summary>A tale's question waits for the world to be back (cr.test tale_offer_waits).</summary>
       internal bool DebugAskWaiting => _askWaiting != null;
 
-      /// <summary>What the question's wait reads this frame (cr.test tale_offer_waits).</summary>
-      internal static TaleOfferAskFacts DebugAskFacts() => ReadAskFacts();
-
       /// <summary>Has <paramref name="giver" /> raise a loaded tale, as TryOffer does on a winning roll (cr.test tale_offer_waits).</summary>
       internal bool DebugRaiseOffer(string questId, Hero giver)
       {
@@ -2706,7 +2694,7 @@ namespace CalradiaRemembers.Quests
       internal void DebugDropAsk()
       {
          _askWaiting = null;
-         _askSettled = 0;
+         _askWait.Restart();
          _offer = null;
          _offerHeroId = null;
       }
