@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-939 rules read 652 facts.
+941 rules read 652 facts.
 
 ## Facts read by more than one rule
 
@@ -135,7 +135,9 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `Town.FoodChange` (6) | `FoodTradeFacts`, `ReliefSeat`, `ScoutPlacePolicy.Report`, `TownFoodFacts`, `TownFoodPolicy.IsHungry`, `TownFoodPolicy.ReliefDestination` |
 | `TroopRoster.GetTroopRoster` (6) | `CaptiveNameMatch.Best`, `CourtActionPolicy.IsPartyWeakened`, `Legend`, `PrisonerCustodyPolicy.HeldByPlayer`, `TroopGiftFacts`, `TroopLoanFacts` |
 | `Vec2.Distance` (6) | `AssemblyDistanceTiers.Of`, `AssemblyInvitationFacts`, `CourierStuckPolicy.HasMoved`, `GeographyDescriber.Bearing`, `NearbyPlace`, `NearbyPlacesText.Line` |
+| `ConversationManager.IsConversationInProgress` (5) | `DuelStagingSupport.ReadyToOpenTheSquare`, `SquareReadinessFacts`, `StagingHostFacts`, `TaleOfferAskFacts`, `TaleOfferAskPolicy.NextSettledCount` |
 | `CurrentSettlement.GetPosition2D` (5) | `AssemblyDistanceTiers.Of`, `AssemblyInvitationFacts`, `CouncilAttendanceFacts`, `CouncilAttendancePolicy.Decide`, `HeldTournament` |
+| `GameStateManager.ActiveState` (5) | `DuelStagingSupport.ReadyToOpenTheSquare`, `EntryOfferFrame`, `SquareReadinessFacts`, `TaleOfferAskFacts`, `TaleOfferAskPolicy.NextSettledCount` |
 | `Hero.Siblings` (5) | `MeetingGapDescriber.Describe`, `PairRegardFacts`, `PairRegardPolicy.Assess`, `PredecessorFacts`, `SuccessionMemoryPolicy.Reframe` |
 | `Kingdom.IsAllyWith` (5) | `CounterweightFacts`, `OtherRealm`, `PressForWarFacts`, `PressForWarPolicy.WhyNot`, `RealmCounterweightPolicy.Steps` |
 | `Kingdom.IsAtWarWith` (5) | `BalanceSurveyPolicy.ToLine`, `CounterweightFacts`, `OtherRealm`, `RealmCounterweightPolicy.Steps`, `WarLoomingPolicy.ShouldRecord` |
@@ -202,7 +204,6 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `CampaignOptions.IsLifeDeathCycleDisabled` (3) | `ExecutionFacts`, `PregnancyPolicy.MayConceive`, `PregnancyPolicy.ShouldEndStuckPregnancy` |
 | `CharacterObject.IsFemale` (3) | `CaptiveEncounterPolicy.ShouldBanditSceneBeCollective`, `RankSoldierFacts`, `WomenInRanksPolicy.IsWoman` |
 | `Clan.Heroes` (3) | `CouncilTroopDelivery`, `HostageCandidateFacts`, `HostageEligibilityPolicy.IsEligible` |
-| `ConversationManager.IsConversationInProgress` (3) | `DuelStagingSupport.ReadyToOpenTheSquare`, `SquareReadinessFacts`, `StagingHostFacts` |
 | `Current.CurrentMenuContext` (3) | `DuelStagingSupport.ReadyToOpenTheSquare`, `RoadAudienceFacts`, `SquareReadinessFacts` |
 | `DefaultItemCategories.Horse` (3) | `PriceFacts`, `PriceReference.Compact`, `PriceReference.Full` |
 | `DefaultItemCategories.MeleeWeapons3` (3) | `PriceFacts`, `PriceReference.Compact`, `PriceReference.Full` |
@@ -214,7 +215,6 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `EndCaptivityDetail.ReleasedByCompensation` (3) | `EnvoyReleaseFacts`, `PrisonerMemoryText.Released`, `QuestRescueCreditPolicy.CreditsPlayerRescue` |
 | `Event.DetailsKey` (3) | `EventDetailRecall.Render`, `EventDetailRecallFacts`, `EventDetailSource` |
 | `Father.IsDead` (3) | `MattersMostFacts`, `MattersMostPolicy.Resolve`, `MattersMostPolicy.StillKnown` |
-| `GameStateManager.ActiveState` (3) | `DuelStagingSupport.ReadyToOpenTheSquare`, `EntryOfferFrame`, `SquareReadinessFacts` |
 | `Hero.BattleEquipment` (3) | `GiftEquipFacts`, `PlayerDressPolicy.Classify`, `ScatteredLootItem` |
 | `Hero.Find` (3) | `CombatTally`, `HistoryKnowledgeFacts`, `LongTermHistoryPolicy.WouldKnow` |
 | `Hero.HitPoints` (3) | `BodyHurtPolicy.Read`, `CaptiveActionOutcomePolicy.Succeeds`, `CaptiveActionOutcomePolicy.SuccessChance` |
@@ -1266,6 +1266,8 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `TaleElopementPolicy.WhyNotElope`: `Clan.Leader`, `Hero.Clan`, `Hero.GovernorOf`, `Hero.IsPregnant`, `Hero.IsPrisoner`, `Hero.PartyBelongedTo`, `Hero.Spouse`, `PartyBelongedTo.LeaderHero`
 - `TaleItemPolicy.BringKey`: `Objective.Item`
 - `TaleJournalFacts`: `List.Last`
+- `TaleOfferAskFacts`: `ConversationManager.IsConversationInProgress`, `GameStateManager.ActiveState`
+- `TaleOfferAskPolicy.NextSettledCount`: `ConversationManager.IsConversationInProgress`, `GameStateManager.ActiveState`
 - `TaleRoleState`: `FactionManager.IsAtWarAgainstFaction`, `Hero.MapFaction`, `Hero.Spouse`
 - `TaleVillageFacts`: `Bound.IsUnderSiege`, `Settlement.IsTown`, `Settlement.IsUnderSiege`, `Village.VillageState`, `VillageStates.BeingRaided`, `VillageStates.Looted`
 - `TaleVillagePolicy.GiverLostIt`: `Settlement.Find`

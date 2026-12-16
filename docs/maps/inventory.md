@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 746 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2022 types in 64 namespaces, 13 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2024 types in 64 namespaces, 13 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2258,7 +2258,7 @@ same question may already have its answer here under another name. Private ones 
 | `HistoryRelationStep` | public class | One relation move to make now. |
 | `HistoryWorldFacts` | public class | The campaign as the validation sees it. |
 
-### CalradiaRemembers.Logic.AuthoredQuests (111)
+### CalradiaRemembers.Logic.AuthoredQuests (113)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2367,6 +2367,8 @@ same question may already have its answer here under another name. Private ones 
 | `TaleMarkersSeen` | public class | What a tale run has shown so far: the run, its tale, and the markers found, sprung and met. |
 | `TaleModuleFolder` | public class | Another mod's tales folder. |
 | `TaleMoment` | public class | The state of the tales at one moment. |
+| `TaleOfferAskFacts` | public class | What the game shows this frame, to know whether a tale's question can be put. |
+| `TaleOfferAskPolicy` | public static class | Decides when the question "will you take it on?" may be put. |
 | `TalePause` | public static class | A tale set aside while a scenario's tale plays, and taken up again after. |
 | `TaleRegardFlags` | public static class | The flags that say how the giver's regard moved over the tale. |
 | `TaleRoleState` | public class | What the game reads of one of the tale's people, for the ways out the world takes (war_ends, dies, weds_player). |

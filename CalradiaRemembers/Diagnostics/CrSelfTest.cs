@@ -382,6 +382,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("mcm_test_buttons_wired", Severity.Light, "Mechanical: the three MCM Test buttons (OpenRouter, OpenAI-Compatible endpoint, NanoGPT) reach the connection tester. Since 19/10/2026 the settings no longer name the tester (it reads them, and the two namespaces used each other): the submodule hands it over at load, so a button whose hook was never set would click and do nothing, with no error. Asserts each hook is set. Read-only, no call is made", TestMcmTestButtonsWired),
          new SelfTest("memory_panel_secrets", Severity.Light, "tashmetu (20/10/2026): a player read his wife's secret affair in her lover's Memories panel before it came to light. Gives a met character, through the REAL public door, a private memory from another mod, an open one from another mod, and a private one under CR's own name (the player's word to a companion), and asks the REAL panel rule: with Show secret memories off, only the other mod's secret is left out; on, it is listed marked secret. Restores the setting and removes the three memories", TestMemoryPanelSecrets),
          new SelfTest("tale_arc", Severity.Light, "Gabriel (25/10/2026), on the night in Rhagaea's chamber: 'ca pourrait etre trop court ou trop long', then an arc of beats that 'devrait diriger l'experience que le LLM fait vivre au joueur'. A tale written into this test (a talk that completes as the conversation closes, with an arc of two beats of 2 and 1 exchanges) is opened through the REAL OPEN_TALE path with a lord. The lord's REAL prompt carries the first beat, not the second; after two exchanges counted by the same call the chat makes, the second beat is in the prompt and told it is the LAST reply; the third exchange closes the arc (the chat would close softly) and not before; the close then completes the stage on its ending. Then the signals (Gabriel: 'signaux observes avec tirage en filet'): a second tale whose middle beat goes on only if a signal was seen; through the REAL bridge (tale_signal) a signal the arc does not watch is refused, the watched one is taken and sets its flag, and the arc then skips back nowhere and reaches its last beat; played again with nothing seen and a net roll forced to succeed, the game decides the signal and the lord's prompt tells her to narrate it. The tales are forgotten after.", TestTaleArc),
+         new SelfTest("tale_offer_waits", Severity.Light, "Coffee (Discord, 16/12/2026): a lady raised the tale, the player said yes, and 'Will you take it on?' came over a black screen as the conversation closed, took no answer, and Escape lost the tale. Loads a tale written into this test, has a lord raise it, runs the REAL close handler and asserts the question WAITS instead of coming at the close; reads the facts the wait watches (chat, scene, game conversation, map) against the game's own; drops the question and the tale.", TestTaleOfferWaits),
          new SelfTest("tale_interrupted", Severity.Light, "Gabriel (25/10/2026): 'je fais la quete du loup, mais je suis fait prisonnier par Rhagaea.. je devrais pouvoir vivre la nuit avec elle et reprendre ensuite la quete du loup lorsque je suis libere de prison', with the clock stopped while it waits and one level only. Two tales written into this test, both opened through the REAL OPEN_TALE path with a lord: the second sets the first aside (the first waits, the second plays); the daily journal reconciling leaves the first's entry open; a third summons is refused while one waits; the second ended, the first stays aside while the player is held, and is taken up again once free, at its stage, its first day moved on by the days it waited. The tales are forgotten after.", TestTaleInterrupted),
          new SelfTest("tale_opened_by_scenario", Severity.Light, "Gabriel (24/10/2026): a scenario opens a tale at night while the player is held (ON_CAPTIVE_NIGHT, IF_CAPTOR_IS, IF_PRESENT, IF_CHANCE, OPEN_TALE); the night is judged by the regard it left ('ca s'est bien passe si Rhagaea a gagne plus de Regards qu'elle en a perdu'), the memory stays either way, and each playing shows a new video of the stage's pool. A tale written into this test (on_scenario, a talk that completes as the conversation ends, an image_pool, three memories under regard_rose / regard_fell and a regard reward) is opened through the REAL OPEN_TALE check with a lord; the talk does not complete as the chat opens, and the lord is told the chamber's moment while it lasts; the lord's regard is raised by 4 during it; the close completes it with regard_rose, the warm memory and the +5 reward; a video of the pool is chosen. Then the same tale refused at its popup (decline_ending) ends at once: -2 regard and its memory, and, being the tale's second playing with that lord, it carries what the first left (played_before, ended_before:<the first ending>: Gabriel, 26/10/2026, 'que Rhagaea se souvienne des autres fois'). IF_CHANCE:1 holds and IF_CHANCE:0 does not; IF_CAPTOR_IS fails while the player is free. A lord with an errand merely on offer (Gabriel, 25/10/2026: Rhagaea's night refused with 'they already have a task of their own for you') can still be summoned, when the world holds one. Regard, memories, pools and the tale are put back after.", TestTaleOpenedByScenario),
          new SelfTest("letter_wait_notice", Severity.Light, "Vexilary (Nexus, 19/11/2026, small local models): 'Letters from letters box doesn't load'; after 'You break the seal' nothing showed until the slow model answered or timed out. Runs the REAL reminder counting of the letter box (LetterBox.DebugRemindersAt) for a letter from a living lord at 5, 16, 20, 31 and 46 seconds: nothing at 5 and 20, a reminder naming the sender at 16, 31 and 46. Opens, writes and shows nothing; the box is left as it was", TestLetterWaitNotice),
@@ -22763,6 +22764,50 @@ namespace CalradiaRemembers.Diagnostics
          t.Note($"{checkedCount} hint(s) measured against {MaxHintChars} chars");
          t.Expect("everyHintFitsOnTheScreen", toolong.Count == 0 ? "" : string.Join(", ", toolong), "");
          t.Expect("noSettingIsLeftWithoutItsExplanation", empty.Count == 0 ? "" : string.Join(", ", empty), "");
+
+         return t.Line();
+      }
+
+      private static string TestTaleOfferWaits(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("tale_offer_waits");
+
+         Quests.AuthoredQuestBehavior b = Quests.AuthoredQuestBehavior.Instance;
+         if (t.Skip(b == null || Hero.MainHero == null, "authored quests are not active")) return t.Line();
+         if (t.Skip(b.ActiveRun is {Status: Logic.AuthoredQuests.AuthoredQuestStatus.Active}, $"a tale is under way ('{b.ActiveRun?.QuestId}')")) return t.Line();
+         if (t.Skip(b.DebugAskWaiting, "a tale's question already waits")) return t.Line();
+
+         Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => h.IsLord && !h.IsChild && h != Hero.MainHero && !h.IsPrisoner && h.Clan != Clan.PlayerClan);
+         if (t.Skip(lord == null, "no lord to raise the tale")) return t.Line();
+
+         const string id = "cr_selftest_offer";
+         const string json = @"{ ""id"": ""cr_selftest_offer"", ""title"": ""[SELFTEST] An Offer"", ""unique"": false,
+           ""requires"": { ""giver"": { ""role"": ""lord"", ""min_regard"": -100, ""not_at_war_with_player"": false } },
+           ""binds"": { ""giver"": ""a lord"" },
+           ""stages"": [ { ""id"": ""talk"", ""journal"": ""[SELFTEST] The talk."",
+               ""objective"": { ""type"": ""talk_to"", ""hero"": ""{giver}"", ""when"": ""closed"" },
+               ""on_complete"": { ""next"": ""end:done"" } } ],
+           ""endings"": { ""done"": { } } }";
+
+         try
+         {
+            t.Expect("theTaleLoads", string.Join(" | ", b.DebugLoadTale(json, "selftest_offer.json")), "");
+            t.Expect("theLordRaisesIt", b.DebugRaiseOffer(id, lord), true);
+            // The REAL close handler, as the chat's close raises it.
+            b.DebugConversationEnded(lord);
+            t.Expect("theQuestionWaitsInsteadOfComingAtTheClose", b.DebugAskWaiting, true);
+
+            Logic.AuthoredQuests.TaleOfferAskFacts now = Quests.AuthoredQuestBehavior.DebugAskFacts();
+            t.Note($"now: chat open {now.ChatOpen}, scene {now.MissionRunning}, game conversation {now.GameConversationInProgress}, map {now.OnMapState}");
+            t.Expect("theChatIsSeenOpenWhileItIs", now.ChatOpen, ChatManager.IsOpen);
+            t.Expect("theMapIsSeenWhenItIsTheState", now.OnMapState, Game.Current?.GameStateManager?.ActiveState is TaleWorlds.CampaignSystem.GameState.MapState);
+         }
+         finally
+         {
+            b.DebugDropAsk();
+            b.ForgetPlayed(id);
+            b.DebugForgetTale(id);
+         }
 
          return t.Line();
       }

@@ -82,6 +82,9 @@ namespace CalradiaRemembers.Quests
       // The offer being made in the conversation now open (transient: a conversation does not survive a save).
       private AuthoredQuestRun _offer;
       private string _offerHeroId;
+      // The tale whose question waits for the world to be back after the conversation that raised it (TaleOfferAskPolicy).
+      private (AuthoredQuest Quest, AuthoredQuestRun Offer)? _askWaiting;
+      private int _askSettled;
 
       // A tale that begins on the map (Gabriel, 10/10/2026): where the player's party stood last hour, how many hours it
       // has stood there, and the day the dice were last cast (transient: after a load the party counts its hours again).
@@ -642,9 +645,39 @@ namespace CalradiaRemembers.Quests
             _offerHeroId = null;
             if (!_quests.TryGetValue(offer.QuestId, out AuthoredQuest q)) return;
 
-            AskToAccept(q, offer);
+            // Coffee (Discord, 16/12/2026): put here, the question came over the black of a conversation still being taken
+            // down, took no answer, and Escape lost the tale. It waits for the map (TickOfferAsk).
+            _askWaiting = (q, offer);
+            _askSettled = 0;
+            ModLog.Info($"[TALE] the question for '{q.Id}' waits until the conversation is taken down.");
          });
       }
+
+      /// <summary>
+      ///   One frame: puts a waiting tale's question once the conversation that raised it is fully taken down and the map
+      ///   has stayed back some frames (TaleOfferAskPolicy). Pumped from the submodule's application tick, which also
+      ///   runs inside a town or castle menu.
+      /// </summary>
+      public void TickOfferAsk()
+      {
+         if (_askWaiting == null) return;
+
+         _askSettled = TaleOfferAskPolicy.NextSettledCount(ReadAskFacts(), _askSettled);
+         if (!TaleOfferAskPolicy.MayAsk(_askSettled)) return;
+
+         (AuthoredQuest q, AuthoredQuestRun offer) = _askWaiting.Value;
+         _askWaiting = null;
+         _askSettled = 0;
+         SafeRun.Step("AuthoredQuests.AskToAccept", () => AskToAccept(q, offer));
+      }
+
+      /// <summary>What the game shows this frame, for TaleOfferAskPolicy.</summary>
+      private static TaleOfferAskFacts ReadAskFacts() => new() {
+         ChatOpen = ChatManager.IsOpen,
+         MissionRunning = Mission.Current != null,
+         GameConversationInProgress = Campaign.Current?.ConversationManager?.IsConversationInProgress == true,
+         OnMapState = Game.Current?.GameStateManager?.ActiveState is TaleWorlds.CampaignSystem.GameState.MapState
+      };
 
       /// <summary>The player answers in a plain choice: the story starts only on a yes they gave themselves.</summary>
       private void AskToAccept(AuthoredQuest q, AuthoredQuestRun offer)
@@ -2649,6 +2682,33 @@ namespace CalradiaRemembers.Quests
          finally { _stagingHeld = false; }
 
          return null;
+      }
+
+      /// <summary>A tale's question waits for the world to be back (cr.test tale_offer_waits).</summary>
+      internal bool DebugAskWaiting => _askWaiting != null;
+
+      /// <summary>What the question's wait reads this frame (cr.test tale_offer_waits).</summary>
+      internal static TaleOfferAskFacts DebugAskFacts() => ReadAskFacts();
+
+      /// <summary>Has <paramref name="giver" /> raise a loaded tale, as TryOffer does on a winning roll (cr.test tale_offer_waits).</summary>
+      internal bool DebugRaiseOffer(string questId, Hero giver)
+      {
+         if (giver == null || !_quests.TryGetValue(questId, out AuthoredQuest q)) return false;
+
+         _offer = AuthoredQuestEngine.Start(q, new Dictionary<string, string> {["giver"] = giver.StringId},
+                                            new Dictionary<string, string> {["giver"] = giver.Name.ToString()}, (int) CampaignTime.Now.ToDays);
+         _offerHeroId = giver.StringId;
+
+         return true;
+      }
+
+      /// <summary>Drops a waiting question unasked (cr.test tale_offer_waits cleans up with it).</summary>
+      internal void DebugDropAsk()
+      {
+         _askWaiting = null;
+         _askSettled = 0;
+         _offer = null;
+         _offerHeroId = null;
       }
 
       /// <summary>Self-test seam: the conversation with this hero ended, through the real handling.</summary>
