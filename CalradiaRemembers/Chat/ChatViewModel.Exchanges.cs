@@ -887,7 +887,8 @@ namespace CalradiaRemembers.Chat
             bool proseInterpretEligible = ActionReaderPolicy.IsInterpreterTurn(readingFacts);
             // Stage 6 (28/11/2026): the Dramaturge mode's inner life and keeper, NOT A/B-validated, so only in that mode
             // (DramaturgeModePolicy); on every other turn this is false and nothing below changes (ChatViewModel.Dramaturge.cs).
-            bool dramaturgeTurn = !isSceneOpener && proseInterpretEligible && DramaturgeModePolicy.Runs(DramaturgeFactsFor(speaker, suppressPlayerLine, suppressGroupTail));
+            // The captor scene became an interpreter turn (Coffee, 16/12/2026), not a Dramaturge one: that mode was never tried there.
+            bool dramaturgeTurn = !isSceneOpener && proseInterpretEligible && !_captorScene && DramaturgeModePolicy.Runs(DramaturgeFactsFor(speaker, suppressPlayerLine, suppressGroupTail));
 
             // Stage 4 (28/11/2026): the first model turn gives a character with no depth one, in the background; the chat never
             // waits, and what lands shows from the next conversation on (the turn below hides it).
@@ -1394,8 +1395,8 @@ namespace CalradiaRemembers.Chat
             // [ACTION]/[EVENT] below exactly as before. In ProseInterpret mode a separate ACTION INTERPRETER reads
             // the prose just displayed and SUPPLIES those tags instead; the merged response then flows through the
             // SAME consumption pipeline below (no duplicated execution code). Confined to an ordinary main-NPC 1:1
-            // turn on a real player message: captive/captor scenes, councils, routed-witness turns and synthetic
-            // openers deliberately stay Integrated for now (a later increment), so those guarded paths are untouched.
+            // turn on a real player message: captive scenes, councils, routed-witness turns and synthetic openers
+            // deliberately stay Integrated for now (a later increment). The captor scene joined on 16/12/2026 (Coffee).
             // usedProseFallback: the PROSE FALLBACK block above already redid this turn as a single INTEGRATED call
             // (prose + tags together) on the fallback model, so `response` already carries real tags: running the
             // interpreter over them again would be redundant (and would target the wrong prose, the fallback's).

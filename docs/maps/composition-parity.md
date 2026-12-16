@@ -154,7 +154,7 @@ call (such a turn fails fast and may be redone by the prose fallback), `Reader` 
 | Enhanced, an ensemble voice or addressed witness |  | SameCall |
 | Enhanced, a line the game wrote for the player |  | SameCall |
 | Enhanced, a captive scene |  | SameCall |
-| Enhanced, a captor scene |  | SameCall |
+| Enhanced, a captor scene | yes | Interpreter |
 
 Every method of the chat that executes actions (read from the source). Only one passes through the junction; the
 others read their own reply's tags (the same call) whatever the composition, or run actions already read:

@@ -11,6 +11,11 @@
 // routed-witness turns and synthetic openers deliberately stay Integrated for now"); and a turn the prose fallback redid
 // as one integrated call reads the fallback's own tags ("running the interpreter over them again would be redundant, and
 // would target the wrong prose, the fallback's").
+// Coffee (Discord, 16/12/2026): "the reasoning model doesnt take part in captive talk". The captor scene (the player
+// holds the character) had been left single-call when the interpreter was first wired (13/08/2026, "for now"), with
+// no measured reason: every deed it teaches (execute_prisoner, harm_prisoner, free_prisoner, recruit_prisoner,
+// turn_nemesis) is in the interpreter's catalogue. Gabriel (16/12/2026): open it. The captive encounter (the player
+// is held) stays single-call: its ransom_player and exchange_for_player are taught to the scene model only.
 
 #region
 
@@ -61,8 +66,7 @@ namespace CalradiaRemembers.Logic.Chat
                && facts.Composition == ChatCompositionMode.Enhanced
                && facts.IsMainSpeaker
                && !facts.IsSyntheticPlayerLine
-               && !facts.IsCaptiveEncounter
-               && !facts.IsCaptorScene;
+               && !facts.IsCaptiveEncounter;
 
         /// <summary>
         ///   Who reads the reply's actions, decided once the prose is in: the interpreter on an interpreter turn, unless

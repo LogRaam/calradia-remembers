@@ -39,7 +39,25 @@ namespace CalradiaRemembers.Tests
             ActionReaderPolicy.ReaderFor(OrdinaryTurn(ChatCompositionMode.Standard), false).Should().Be(ActionReader.SameCall);
         }
 
-        // STAKE: "captive/captor scenes, councils, routed-witness turns and synthetic openers deliberately stay Integrated"
+        // Coffee (Discord, 16/12/2026): "the reasoning model doesnt take part in captive talk". STAKE: in Enhanced, a player
+        // who holds a prisoner gets the deeds of the scene read by the model they chose to read deeds, as in any talk.
+        [Test]
+        public void GIVEN_a_captor_scene_in_enhanced_WHEN_deciding_THEN_the_interpreter_reads_its_actions()
+        {
+            var turn = new ActionReadingFacts {Composition = ChatCompositionMode.Enhanced, IsMainSpeaker = true, IsCaptorScene = true};
+            ActionReaderPolicy.IsInterpreterTurn(turn).Should().BeTrue();
+            ActionReaderPolicy.ReaderFor(turn, false).Should().Be(ActionReader.Interpreter);
+        }
+
+        // STAKE: Standard stays one call everywhere; a captor scene in Standard must not start paying for a second model.
+        [Test]
+        public void GIVEN_a_captor_scene_in_standard_WHEN_deciding_THEN_the_reply_reads_its_own_actions()
+        {
+            var turn = new ActionReadingFacts {Composition = ChatCompositionMode.Standard, IsMainSpeaker = true, IsCaptorScene = true};
+            ActionReaderPolicy.ReaderFor(turn, false).Should().Be(ActionReader.SameCall);
+        }
+
+        // STAKE: "captive scenes, councils, routed-witness turns and synthetic openers deliberately stay Integrated"
         // (ChatViewModel.Exchanges): in each, the reply's own tags are the ones read, even in Enhanced.
         [Test]
         public void GIVEN_a_turn_enhanced_leaves_single_call_WHEN_deciding_THEN_the_reply_reads_its_own_actions()
@@ -47,8 +65,7 @@ namespace CalradiaRemembers.Tests
             var turns = new[] {
                 new ActionReadingFacts {Composition = ChatCompositionMode.Enhanced, IsMainSpeaker = false},
                 new ActionReadingFacts {Composition = ChatCompositionMode.Enhanced, IsMainSpeaker = true, IsSyntheticPlayerLine = true},
-                new ActionReadingFacts {Composition = ChatCompositionMode.Enhanced, IsMainSpeaker = true, IsCaptiveEncounter = true},
-                new ActionReadingFacts {Composition = ChatCompositionMode.Enhanced, IsMainSpeaker = true, IsCaptorScene = true}
+                new ActionReadingFacts {Composition = ChatCompositionMode.Enhanced, IsMainSpeaker = true, IsCaptiveEncounter = true}
             };
 
             foreach (ActionReadingFacts turn in turns)

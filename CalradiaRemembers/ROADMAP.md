@@ -533,8 +533,10 @@ and the bridge. Before, they do not: actions are taught in three places that do 
 - In Enhanced the prose prompt still teaches every action, and the prose model's tags are then discarded: tokens paid
   for nothing and a distraction for the writer.
 - When the interpreter call fails (timeout, parse), the reply's deeds are lost with a log line only.
-- Paths that stay single-call even in Enhanced (captive and captor scenes, non-main speakers, synthetic player lines,
-  prose fallbacks) are the same code in both compositions and raise no parity question.
+- Paths that stay single-call even in Enhanced (captive scenes, non-main speakers, synthetic player lines,
+  prose fallbacks) are the same code in both compositions and raise no parity question. The captor scene (the player
+  holds the prisoner) became an interpreter turn on 16/12/2026 (Coffee). The captive scene waits on ransom_player and
+  exchange_for_player joining the interpreter's catalogue (both taught to the scene model only).
 
 **The target.**
 
