@@ -43,6 +43,8 @@ namespace CalradiaRemembers.Quests
                return CrText.T("{=CR_QUEST_REFUSAL_GrantNotPayable}No task was recorded: {GIVER} offered {GRANT} as its price, which the game cannot pay yet. Ask for coin or their favour instead.", ("GIVER", who), ("GRANT", GrantWords(facts.Grant)));
             case QuestRefusal.PactProtects:
                return CrText.T("{=CR_QUEST_REFUSAL_PactProtects}No task was recorded: {GIVER} asked a deed against a realm your realm is bound to by a non-aggression pact.", ("GIVER", who));
+            case QuestRefusal.OwnSide:
+               return CrText.T("{=CR_QUEST_REFUSAL_OwnSide}No task was recorded: {GIVER} asked a deed against your own realm or house.", ("GIVER", who));
             default:
                return CrText.T("{=CR_QUEST_REFUSAL_NotPlaced}No task was recorded: what they offered could not be matched to the world. Ask them to restate it.");
          }

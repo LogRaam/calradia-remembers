@@ -98,6 +98,19 @@ namespace CalradiaRemembers.Quests
                ModLog.Info($"[QUEST] {giver.Name} asked for {quest.TargetHeroName} captured in peace: issued as a delivery into their hands.");
          }
 
+         // whiskeypatt (Discord, 16/12/2026): asking a council to relieve his raided village, he was set to raid it
+         // himself. A deed aimed at the player's own side is no task (OwnSideDeedPolicy), checked before the pact so the
+         // reason given is the true one.
+         if (OwnSideDeedPolicy.AimsAtOwnSide(new OwnSideDeedFacts {
+                Deed = quest.Type, TargetSideId = ResolveHostileTargetFaction(quest)?.StringId, PlayerSideId = Hero.MainHero?.MapFaction?.StringId
+             }))
+         {
+            ModLog.Info($"[QUEST] '{quest.Type}' from {giver.Name} refused - it is aimed at the player's own side ({quest.TargetSettlement ?? quest.TargetFactionName}).");
+            why = QuestRefusal.OwnSide;
+
+            return null;
+         }
+
          // non_aggression_pact's own gate (CalradiaRemembers.Logic.Assemblies.NonAggressionPactPolicy's own
          // header): refuse a hostile CR-generated deed at the EMISSION point, never narrate it then silently
          // drop it later. Checked LAST, after every other target/reward binding has already succeeded, so the

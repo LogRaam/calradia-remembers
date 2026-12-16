@@ -41,7 +41,10 @@ namespace CalradiaRemembers.Logic.Quests
         GrantNotPayable,
 
         /// <summary>The deed is aimed at a realm the player's realm is bound to by a non-aggression pact.</summary>
-        PactProtects
+        PactProtects,
+
+        /// <summary>The deed is aimed at the player's own realm or house (OwnSideDeedPolicy).</summary>
+        OwnSide
     }
 
     /// <summary>A refused task offer, as the refusal names it.</summary>
@@ -85,6 +88,8 @@ namespace CalradiaRemembers.Logic.Quests
                     return $"No task was recorded: {who} offered {GrantWords(facts.Grant)} as its price, which the game cannot pay yet. Ask for coin or their favour instead.";
                 case QuestRefusal.PactProtects:
                     return $"No task was recorded: {who} asked a deed against a realm your realm is bound to by a non-aggression pact.";
+                case QuestRefusal.OwnSide:
+                    return $"No task was recorded: {who} asked a deed against your own realm or house.";
                 default:
                     return "No task was recorded: what they offered could not be matched to the world. Ask them to restate it.";
             }
@@ -112,6 +117,8 @@ namespace CalradiaRemembers.Logic.Quests
                     return head + $"{GrantWords(facts.Grant)} cannot be paid. Offer gold or your regard instead.";
                 case QuestRefusal.PactProtects:
                     return head + "its target is protected by a pact with the player's realm. Ask another deed.";
+                case QuestRefusal.OwnSide:
+                    return head + "its target belongs to the player's own realm or house, and no one is set to strike their own side. If the player asked for help to defend or relieve their own land, there is no such task: say what you will do instead, without a task.";
                 default:
                     return head + "a target or a place it named could not be found. Name only people and places you know by their exact names, or ask another deed.";
             }

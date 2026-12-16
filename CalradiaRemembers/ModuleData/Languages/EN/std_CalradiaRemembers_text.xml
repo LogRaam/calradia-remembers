@@ -1766,6 +1766,7 @@
     <string id="CR_QUEST_REFUSAL_MarriageRewardsOff" text="No task was recorded: {GIVER} offered a marriage as its price, and marriages are not quest rewards in your settings (&quot;Allow Fief And Marriage Quest Rewards&quot;). Ask for another reward." />
     <string id="CR_QUEST_REFUSAL_NotHireable" text="No task was recorded: {GIVER} offered their service as its price, but they are not free to take service." />
     <string id="CR_QUEST_REFUSAL_NotPlaced" text="No task was recorded: what they offered could not be matched to the world. Ask them to restate it." />
+    <string id="CR_QUEST_REFUSAL_OwnSide" text="No task was recorded: {GIVER} asked a deed against your own realm or house." />
     <string id="CR_QUEST_REFUSAL_PactProtects" text="No task was recorded: {GIVER} asked a deed against a realm your realm is bound to by a non-aggression pact." />
     <string id="CR_QUEST_REFUSAL_They" text="they" />
     <string id="CR_QUEST_RansomAdvance" text="{GIVER} hands you {GOLD} denars to buy back {TARGET}. What you do not spend is yours." />

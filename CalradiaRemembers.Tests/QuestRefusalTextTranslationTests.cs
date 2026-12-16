@@ -39,6 +39,7 @@ namespace CalradiaRemembers.Tests
         [TestCase(QuestRefusal.HandNotTheirs, "CR_QUEST_REFUSAL_HandNotTheirs")]
         [TestCase(QuestRefusal.NotHireable, "CR_QUEST_REFUSAL_NotHireable")]
         [TestCase(QuestRefusal.PactProtects, "CR_QUEST_REFUSAL_PactProtects")]
+        [TestCase(QuestRefusal.OwnSide, "CR_QUEST_REFUSAL_OwnSide")]
         public void GIVEN_a_refusal_key_WHEN_filled_THEN_it_is_the_sentence_the_text_writes(QuestRefusal reason, string id)
             => Filled(id, ("GIVER", Giver)).Should().Be(QuestRefusalText.ForThePlayer(Facts(reason)));
 
@@ -78,7 +79,7 @@ namespace CalradiaRemembers.Tests
             var checkedHere = new HashSet<string> {
                 "CR_QUEST_REFUSAL_FiefRewardsOff", "CR_QUEST_REFUSAL_FiefNotTheirs", "CR_QUEST_REFUSAL_MarriageRewardsOff",
                 "CR_QUEST_REFUSAL_HandNotTheirs", "CR_QUEST_REFUSAL_NotHireable", "CR_QUEST_REFUSAL_GrantNotPayable",
-                "CR_QUEST_REFUSAL_PactProtects", "CR_QUEST_REFUSAL_NotPlaced", "CR_QUEST_REFUSAL_GrantItem", "CR_QUEST_REFUSAL_GrantTroops",
+                "CR_QUEST_REFUSAL_PactProtects", "CR_QUEST_REFUSAL_OwnSide", "CR_QUEST_REFUSAL_NotPlaced", "CR_QUEST_REFUSAL_GrantItem", "CR_QUEST_REFUSAL_GrantTroops",
                 "CR_QUEST_REFUSAL_GrantPrisoner", "CR_QUEST_REFUSAL_GrantFavour", "CR_QUEST_REFUSAL_They", "CR_QUEST_REFUSAL_AFief"
             };
 

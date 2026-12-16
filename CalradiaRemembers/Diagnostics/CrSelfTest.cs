@@ -320,6 +320,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("quest_consent", Severity.Light, "Schmidt (Discord, 11/11/2026): \"NPC's give you quests that you didn't agree to ... Same with asking NPC's to do something but it shows up for you as a quest.\" Gabriel: \"Tu peux faire 11.\" Through the REAL QuestService.ApplyResponse with a [QUEST] a lord of another realm puts to the player (scout a castle of a third realm), the Accept/Decline window answered through its test seam: while the offer waits nothing is recorded; declined, no task and no journal entry, the giver remembers the refusal and the model is told; accepted, the task is the player's with its journal entry. The giver's outstanding tasks are set aside first and restored, and the accepted task is cancelled and removed", TestQuestConsent),
          new SelfTest("realms_and_armies", Severity.Light, "Schmidt (Discord, 11/11/2026): \"everyone acts surprised when I tell them that Sturgia is no more\", and lords did not know which lords marched in their army. Through the REAL bridge and reader: the realms line names every standing realm with its fiefs and a realm the game counts destroyed as fallen (with none fallen, one realm's own destroyed flag is set for the read and restored at once); a lord marching in an army of two parties or more is told the other lords and the total (with none in the field, an army is raised from two lords of one realm and disbanded at once); a lord in no army is told none", TestRealmsAndArmies),
          new SelfTest("scout_place", Severity.Light, "bdionysis80 (Nexus, 10/11/2026): a council pledged to scout Hvalvik's garrison and no task could hold it; Gabriel (10/11/2026): \"on fait le type de quete eclairer un lieu\". Through the REAL QuestFactory, with a lord of another realm as giver: a castle (or town) of a third realm becomes a scout_place task on that place, with no war faction bound; a place of the giver's own realm sets none; the council grounds the token; the hourly tick's sight check finds the place from its own position and not from 40 units off; a lord at war is offered an enemy place in the grounded menu; then what the deed tracker reads of that place is a report naming it, its holder and its garrison. Sets nothing in the world", TestScoutPlace),
+         new SelfTest("own_side_deed", Severity.Light, "whiskeypatt (Discord, 16/12/2026): asked a council to relieve his raided village and was set to raid it himself. Through the REAL QuestFactory, with a lord as giver: a raid on a village of the player's own side (his realm, or his clan in no realm) and a siege of one of its towns or castles set no task and are refused as aimed at his own side; a raid on a village of a realm at war with him is not refused for that. Skips when his side holds no village. Sets nothing in the world", TestOwnSideDeed),
          new SelfTest("scout_army_place", Severity.Light, "bdionysis80 (Nexus, 10/11/2026): a council pledged to scout Hvalvik, a Nord port the player was not at war with, and the game set 'Scout an army of Sturgia'. Through the REAL QuestFactory: scout_army near a place held by a realm the player is not at war with sets no task; near a place held by an enemy it binds that enemy; with nothing named it still binds an enemy", TestScoutArmyPlace),
          new SelfTest("shared_night_once", Severity.Light, "Lordfadooboo (Nexus, 09/11/2026, 2.8.4): \"+3 regard bonus with every message\" with an authored character. A shared night (an intimate turn with no gain proposed) warmed +3 on every message, bypassing the intimacy bonus's 24-hour door. The REAL turn method, on a stand-in profile: the first intimate turn warms, the next ones that day add nothing, a day later it warms again", TestSharedNightOnce),
          new SelfTest("save_blobs", Severity.Light, "tashmetu (Nexus, 09/11/2026): long campaigns stopped loading, a CR store past 16,777,215 bytes in the save. The REAL memory store and relation ledger of this campaign, serialized as a save writes them, go through SaveBlobCodec and its Base64 pieces (2.8.8) and come back identical, every piece a string the game saves whole; then SaveBlob itself, on a stand-in data store: a 2.8.6-2.8.7 save (GZip), the first 2.8.8 builds' GZip pieces and an older plain one still load, a new save writes PPMd pieces only and reads them first; size, ratio and time are noted", TestSaveBlobs),
@@ -8907,6 +8908,42 @@ namespace CalradiaRemembers.Diagnostics
 
          Hero alone = Hero.AllAliveHeroes.FirstOrDefault(h => h.IsLord && h.PartyBelongedTo != null && h.PartyBelongedTo.Army == null && h != Hero.MainHero && !h.IsPrisoner);
          if (alone != null) t.Expect("aLordInNoArmyIsToldNone", Mapping.ArmyRosterReader.Read(alone) == null, true);
+
+         return t.Line();
+      }
+
+      private static string TestOwnSideDeed(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("own_side_deed");
+         if (t.Skip(Campaign.Current == null || Hero.MainHero?.MapFaction == null, "no campaign")) return t.Line();
+
+         IFaction mine = Hero.MainHero.MapFaction;
+         Settlement village = Settlement.All.FirstOrDefault(s => s.IsVillage && s.MapFaction == mine);
+         if (t.Skip(village == null, "the player's side holds no village")) return t.Line();
+
+         Hero giver = Hero.AllAliveHeroes.FirstOrDefault(h => h.IsLord && Mapping.HeroPresence.IsInTheWorld(h) && h != Hero.MainHero && !h.IsChild);
+         if (t.Skip(giver == null, "no lord to give a task")) return t.Line();
+
+         int today = (int) CampaignTime.Now.ToDays;
+         // THE REPORT: the player's own village to raid.
+         InformalQuest raid = Quests.QuestFactory.Create(new QuestProposal {Type = QuestType.RaidVillage, TargetSettlement = village.Name.ToString()}, giver, today, out Logic.Quests.QuestRefusal why);
+         t.Expect("noRaidOnHisOwnVillage", raid == null, true);
+         t.Expect("refusedAsHisOwnSide", why, Logic.Quests.QuestRefusal.OwnSide);
+
+         Settlement fort = Settlement.All.FirstOrDefault(s => (s.IsTown || s.IsCastle) && s.MapFaction == mine);
+         if (fort != null)
+         {
+            InformalQuest siege = Quests.QuestFactory.Create(new QuestProposal {Type = QuestType.Siege, TargetSettlement = fort.Name.ToString()}, giver, today, out Logic.Quests.QuestRefusal whySiege);
+            t.Expect("noSiegeOfHisOwnWalls", siege == null && whySiege == Logic.Quests.QuestRefusal.OwnSide, true);
+         }
+
+         Settlement enemy = Settlement.All.FirstOrDefault(s => s.IsVillage && s.MapFaction != null && s.MapFaction != mine && FactionManager.IsAtWarAgainstFaction(mine, s.MapFaction));
+         if (enemy != null)
+         {
+            Quests.QuestFactory.Create(new QuestProposal {Type = QuestType.RaidVillage, TargetSettlement = enemy.Name.ToString()}, giver, today, out Logic.Quests.QuestRefusal whyEnemy);
+            t.Expect("anEnemyVillageIsNotRefusedAsHisOwn", whyEnemy != Logic.Quests.QuestRefusal.OwnSide, true);
+         }
+         else t.Note("no village of a realm at war with the player: the enemy case was not checked");
 
          return t.Line();
       }

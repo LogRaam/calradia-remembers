@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 747 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2024 types in 64 namespaces, 13 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2026 types in 64 namespaces, 13 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -3333,7 +3333,7 @@ same question may already have its answer here under another name. Private ones 
 | `SceneContentKind` | public enum | The kind of scene that is opening. |
 | `ServiceRole` | public enum | A model ROLE the player can route to its own provider. |
 
-### CalradiaRemembers.Logic.Quests (35)
+### CalradiaRemembers.Logic.Quests (37)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -3344,6 +3344,8 @@ same question may already have its answer here under another name. Private ones 
 | `NotableTaskFacts` | public class | How a task ended, as the vanilla standing of its giver weighs it. |
 | `NotableTaskStanding` | public class | What a task changes in the vanilla standing of a notable who gave it. |
 | `NotableTaskStandingPolicy` | public static class | The vanilla standing a notable's task moves, as the game's own notable quests move it. |
+| `OwnSideDeedFacts` | public class | A task offer's deed and the side it is aimed at, beside the player's own side. |
+| `OwnSideDeedPolicy` | public static class | Whether a task offer asks the player to strike their own side. |
 | `PeaceAttackFacts` | public class | What decides whether carrying out a task means attacking a realm the player is at peace with. |
 | `PeaceAttackPolicy` | public static class | Decides whether a task means attacking a realm the player is at peace with. |
 | `QuestFailureLeniency` | public class | How a failed or abandoned quest is charged: whether it grudges, remembers a broken word, spends trust, and by how much regard. |
