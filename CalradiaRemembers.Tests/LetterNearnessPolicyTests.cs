@@ -85,5 +85,16 @@ namespace CalradiaRemembers.Tests
                      })
                 LetterNearnessPolicy.DropsAsNear(reason, near).Should().BeTrue(reason.ToString());
         }
+
+        // Gabriel (15/12/2026): "plutot que de retenir on devrait livrer quand meme". A confession of love or a tournament
+        // admirer's note used to wait until the sender rode away. STAKE: a declaration held back for weeks, or never
+        // read, because the one who wrote it travels in the player's army.
+        [Test]
+        public void GIVEN_a_love_confession_or_an_admirers_note_WHEN_the_sender_is_beside_THEN_it_is_kept_for_delivery()
+        {
+            var beside = new LetterNearnessFacts {Beside = true, TravelDays = 0f};
+            LetterNearnessPolicy.DropsAsNear(LetterReason.LoveConfession, beside).Should().BeFalse();
+            LetterNearnessPolicy.DropsAsNear(LetterReason.TournamentAdmirer, beside).Should().BeFalse();
+        }
     }
 }

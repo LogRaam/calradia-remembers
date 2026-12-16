@@ -64,46 +64,10 @@ namespace CalradiaRemembers.Tests
             LetterDeliveryPolicy.IsGuaranteedDelivery(LetterReason.BirthAnnouncement).Should().BeFalse();
         }
 
-        // Player report (CHANGELOG v1.30.0): a lady invited into the player's own army kept sending "I miss
-        // you" letters. This reason is exactly the kind that must wait until sender and player are truly apart.
-        [Test]
-        public void GIVEN_a_romantic_correspondence_reason_WHEN_checking_defer_when_near_THEN_it_is_true()
-        {
-            LetterDeliveryPolicy.ShouldDeferWhenNear(LetterReason.RomanticCorrespondence).Should().BeTrue();
-        }
 
-        // Same family as romantic correspondence: a spouse's own everyday letter reads just as wrong arriving
-        // while she rides at the player's side, so it must defer too.
-        [Test]
-        public void GIVEN_a_spouse_correspondence_reason_WHEN_checking_defer_when_near_THEN_it_is_true()
-        {
-            LetterDeliveryPolicy.ShouldDeferWhenNear(LetterReason.SpouseCorrespondence).Should().BeTrue();
-        }
 
-        // A pending reply reads just as wrong delivered face to face as a longing letter would, so it belongs
-        // in the same deferred set rather than forcing through on its own separate rule.
-        [Test]
-        public void GIVEN_an_awaiting_reply_reason_WHEN_checking_defer_when_near_THEN_it_is_true()
-        {
-            LetterDeliveryPolicy.ShouldDeferWhenNear(LetterReason.AwaitingReply).Should().BeTrue();
-        }
 
-        // Pairs with the guaranteed-delivery tests above: a divorce demand could otherwise look like it belongs
-        // on the personal-letter deferred list, but it must be exempt so proximity can never mask an unfolding
-        // divorce from the player.
-        [Test]
-        public void GIVEN_a_spouse_divorce_demand_reason_WHEN_checking_defer_when_near_THEN_it_is_false()
-        {
-            LetterDeliveryPolicy.ShouldDeferWhenNear(LetterReason.SpouseDivorceDemand).Should().BeFalse();
-        }
 
-        // A factual announcement has no proximity awkwardness to avoid; only the loneliness/longing family
-        // (ShouldDeferWhenNear) waits for distance, everything else must deliver on its normal schedule.
-        [Test]
-        public void GIVEN_a_tournament_victory_reason_WHEN_checking_defer_when_near_THEN_it_is_false()
-        {
-            LetterDeliveryPolicy.ShouldDeferWhenNear(LetterReason.TournamentVictory).Should().BeFalse();
-        }
 
         // ── The sea gate: never deliver while the player sails ───────────────────────────────────────
 
@@ -124,45 +88,10 @@ namespace CalradiaRemembers.Tests
             LetterDeliveryPolicy.ShouldHoldDeliveryAtSea(false).Should().BeFalse();
         }
 
-        // A birth is likewise a factual announcement, not a longing note, so it must never be held back for
-        // proximity even though BirthLetterPolicy separately decides not to send it at all when she is present.
-        [Test]
-        public void GIVEN_a_birth_announcement_reason_WHEN_checking_defer_when_near_THEN_it_is_false()
-        {
-            LetterDeliveryPolicy.ShouldDeferWhenNear(LetterReason.BirthAnnouncement).Should().BeFalse();
-        }
 
-        // The end-to-end combination: nearness alone or reason alone is not enough, ShouldDeferDelivery must
-        // require BOTH before holding a letter back.
-        [Test]
-        public void GIVEN_the_sender_is_near_WHEN_the_reason_is_romantic_correspondence_THEN_delivery_is_deferred()
-        {
-            LetterDeliveryPolicy.ShouldDeferDelivery(LetterReason.RomanticCorrespondence, true).Should().BeTrue();
-        }
 
-        // The case that must never regress: near a spouse mid-divorce, the demand still goes through, because
-        // IsGuaranteedDelivery overrides ShouldDeferWhenNear even when both lists would otherwise apply.
-        [Test]
-        public void GIVEN_the_sender_is_near_WHEN_the_reason_is_spouse_divorce_demand_THEN_delivery_is_not_deferred()
-        {
-            LetterDeliveryPolicy.ShouldDeferDelivery(LetterReason.SpouseDivorceDemand, true).Should().BeFalse();
-        }
 
-        // Once truly apart, the very same reason must release immediately, or a queued longing letter would
-        // wait forever the first time it happened to be written while the sender was still nearby.
-        [Test]
-        public void GIVEN_the_sender_is_far_WHEN_the_reason_is_romantic_correspondence_THEN_delivery_is_not_deferred()
-        {
-            LetterDeliveryPolicy.ShouldDeferDelivery(LetterReason.RomanticCorrespondence, false).Should().BeFalse();
-        }
 
-        // Guards the third bucket: a reason that is neither guaranteed nor deferrable must fall through
-        // ShouldDeferDelivery untouched, not get caught by either rule by accident.
-        [Test]
-        public void GIVEN_the_sender_is_near_WHEN_the_reason_is_birth_announcement_THEN_delivery_is_not_deferred()
-        {
-            LetterDeliveryPolicy.ShouldDeferDelivery(LetterReason.BirthAnnouncement, true).Should().BeFalse();
-        }
 
         // ── Intention re-validation: a letter must never outlive the intent that wrote it ────────────
 

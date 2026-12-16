@@ -63,10 +63,8 @@ namespace CalradiaRemembers.Letters
                 NpcProfile profile = store.Get(id);
                 if (profile?.SentLetters == null || profile.SentLetters.Count == 0) continue;
 
-                // A longing/loneliness letter must not reach the player while its sender is standing beside them
-                // (the "she wrote she misses me while riding in my own party" report): this date-based fallback
-                // otherwise delivered it regardless of proximity, defeating the courier deferral. A divorce letter
-                // is always delivered, near or not, so the player is never blindsided by an unfolding divorce.
+                // A letter that only talks dies when its sender is near (DropNearTalkers below); every other one is
+                // delivered anyway, near or not (Gabriel, 15/12/2026).
                 Hero sender = Hero.FindFirst(h => h != null && h.StringId == id);
 
                 // 1.3 (courier audit): the date-based fallback must honour the same "a letter dies with its
@@ -84,8 +82,6 @@ namespace CalradiaRemembers.Letters
 
                 if (DropNearTalkers(profile, sender, today) > 0) store.Set(profile);
 
-                bool near = HeroProximity.IsNearPlayer(sender);
-
                 // Skip letters that have an active reply courier — the courier handles delivery.
                 // Never deliver a blank letter: an in-flight placeholder whose LLM call failed or was
                 // interrupted mid-session keeps Content null, and delivering it showed the player
@@ -94,8 +90,7 @@ namespace CalradiaRemembers.Letters
                     .Where(l => !l.IsDelivered && !l.IsLost
                              && LetterEnvelopePolicy.IsReadyToDeliver(l) // an envelope is ready unwritten
                              && string.IsNullOrEmpty(l.CourierPartyId)
-                             && l.DeliveryDay <= today
-                             && !LetterDeliveryPolicy.ShouldDeferDelivery(l.Reason, near))
+                             && l.DeliveryDay <= today)
                     .ToList();
 
                 if (candidates.Count == 0) continue;

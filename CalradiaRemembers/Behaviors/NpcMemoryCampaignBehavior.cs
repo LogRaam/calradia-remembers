@@ -546,22 +546,11 @@ namespace CalradiaRemembers.Behaviors
                }
 
                // Gabriel (15/12/2026): a letter covers distance. One that only talks, from someone within a day's ride, is
-               // not sent at all (it would only wait to arrive stale); any other waits below, as before.
+               // not sent at all; any other is delivered anyway (below, without a rider when they are side by side).
                if (HeroProximity.DropsAsNear(letter, sender, "before dispatch"))
                {
                   letter.IsLost = true;
                   changed = true;
-
-                  continue;
-               }
-
-               // A sender who is effectively BESIDE the player right now (same party, same army, same town or
-               // castle) does not post a letter to them (player report: a lady in the player's army sent "I miss
-               // you" letters). The letter is not lost, only DEFERRED: the courier departs on a later tick, once
-               // they are truly apart. Also heals letters already queued on existing saves.
-               if (HeroProximity.IsNearPlayer(sender))
-               {
-                  ModLog.Info($"[LETTER] deferred dispatch from {profile.Name} ({letter.Reason}): they are with the player right now.");
 
                   continue;
                }
@@ -572,6 +561,16 @@ namespace CalradiaRemembers.Behaviors
                {
                   LetterMemoryFinalizer.RememberSending(profile, letter, today, this);
                   changed = true;
+               }
+
+               // A sender BESIDE the player (same party, army, town or castle) sends no rider to someone at arm's
+               // length: the letter is handed over on its date (LetterDeliveryService), no longer held until they part
+               // (Gabriel, 15/12/2026: "livrer quand meme").
+               if (HeroProximity.IsNearPlayer(sender))
+               {
+                  ModLog.Info($"[LETTER] {profile.Name} hands over a letter ({letter.Reason}) without a courier: they are with the player.");
+
+                  continue;
                }
 
                if (CourierService.TrySpawnReplyCourier(letter, sender, escorted: profile.EscortedChannel || letter.Resent))
