@@ -1,39 +1,11 @@
-CALRADIA REMEMBERS - TRANSLATABLE TEXT CHANGED IN 3.0.2 (since 3.0.1)
+CALRADIA REMEMBERS - TRANSLATABLE TEXT CHANGED IN 3.0.3 (since 3.0.2)
 
-This file lists only what changed in the English files of EN/ between 3.0.1 and 3.0.2, so a translation
-made for 3.0.1 can be brought up to date without translating everything again. A line your translation
+This file lists only what changed in the English files of EN/ between 3.0.2 and 3.0.3, so a translation
+made for 3.0.2 can be brought up to date without translating everything again. A line your translation
 lacks simply shows in English: nothing breaks while you catch up. Keep every id exactly as it is and every
 {NAME} in a line (the mod fills it in). How to make a translation: README.txt in this folder.
 This file is rewritten at each release and always describes the step from the previous version.
 
-Added: 12. Changed: 0. Removed: 0.
+Added: 0. Changed: 0. Removed: 0.
 
-==============================================================================
-std_CalradiaRemembers_mcm.xml
-==============================================================================
-
--- Added (2): paste inside <strings> in your copy of this file, then translate the text.
-<string id="CR_MCM_DrawSceneSheet" text="Draw the scene when a chat opens" />
-<string id="CR_MCM_DrawSceneSheet_Hint" text="On (default): when a conversation opens, the game draws the place from where you stand and a few things in it, the same for every character. Off: no scene is drawn and you set the scene yourself, as before 3.0.0." />
-
-==============================================================================
-std_CalradiaRemembers_setup.xml
-==============================================================================
-
--- Added (1): paste inside <strings> in your copy of this file, then translate the text.
-<string id="CR_WIZ_ConvDrawSceneSheet" text="When a conversation opens, the game draws the place from where you really stand (a tavern, a lord's hall, a dungeon, the open road...) with a few things in it: a way out, some cover, now and then something you could use. Every character reads the same place, so the room stays the same room, and your +...+ observations look at it.&#xA;&#xA;Turn it off if you would rather set the scene yourself (&quot;we talk on the terrace&quot;): no place is drawn and nothing is listed, as before 3.0.0. An observation then finds nothing of use. It changes nothing a character remembers." />
-
-==============================================================================
-std_CalradiaRemembers_text.xml
-==============================================================================
-
--- Added (9): paste inside <strings> in your copy of this file, then translate the text.
-<string id="CR_CHAT_NoMemoriesYet" text="No shared memories yet. They begin to form as the two of you speak and act together." />
-<string id="CR_CHAT_NoMemoriesYetAdd" text="No shared memories yet. They begin to form as the two of you speak and act together, or click here to write the first one yourself." />
-<string id="CR_CHAT_OlderDaysForgetPrompt" text="{NAME} will no longer remember what these older days held. This cannot be undone." />
-<string id="CR_CHAT_OlderDaysForgetTitle" text="Forget the older days?" />
-<string id="CR_CHAT_OlderDaysMeta" text="condensed from older memories" />
-<string id="CR_CHAT_OlderDaysRewritePrompt" text="From now on {NAME} remembers these older days in your words. They become a memory of your own, dated to the oldest day they remember, and are never condensed again." />
-<string id="CR_CHAT_OlderDaysRewriteTitle" text="Rewrite the older days" />
-<string id="CR_CHAT_OlderDaysTag" text="Older days" />
-<string id="CR_CHAT_WitnessStaysForPlayer" text="{NAME} stays: your people leave only at your word." />
+Nothing changed: a translation made for 3.0.2 is complete for 3.0.3.

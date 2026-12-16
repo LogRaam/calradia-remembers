@@ -655,6 +655,19 @@ MUST = [
     ("sdk",   b"IntimateActNames"),
     ("sdk",   b"LessFondActs"),
     ("sdk",   "Gestures they are less fond of:".encode("utf-16-le")),
+    # 3.0.3
+    ("logic", b"LetterNearnessPolicy"),
+    ("logic", b"JealousSuspicionPolicy"),
+    ("logic", b"CaptiveKinDescriber"),
+    ("logic", b"PlaceNameMatch"),
+    ("logic", b"NearbyPlacesText"),
+    ("logic", b"CompanyFoodFacts"),
+    ("mod",   b"DropNearTalkers"),
+    ("mod",   b"TestLetterNearness"),
+    ("mod",   b"DefinitionKeyOf"),
+    ("mod",   "letter_nearness".encode("utf-16-le")),
+    ("mod",   "jealous_suspicion".encode("utf-16-le")),
+    ("sdk",   b"CompanyFoodNotRunningDown"),
     # 3.0.2
     ("logic", b"BirthLetterFacts"),
     ("logic", b"PregnancyLetterFacts"),
@@ -1173,6 +1186,7 @@ MUST = [
     ("sdk",   b"EnvelopeKnownThrough"),
 ]
 MUST_NOT = [
+    ("logic", b"ShouldDeferDelivery"),   # 3.0.3: a letter is delivered anyway, or dropped when it only talks
     ("sdk",   "before he fell at Pendraic".encode("utf-16-le")),   # 2.8.17: the dialogue example small models took for their own life
     ("mod",   b"ResolveKnownGrievances"),   # 2.8.1: moved into DossierReader, shared with the encyclopedia
     ("logic", b"LetterPacing"),   # 2.8.0: the letter box replaced the mailbox budget
@@ -1298,15 +1312,17 @@ for path, needle in [("CalradiaRemembers/ModuleData/Quests/wolf_of_the_wood/wolf
                      ("CalradiaRemembers/GUI/Brushes/CalradiaRemembersChatText.xml", "CR.MemoryRow"),
                      ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat.xml", "Brush=\"CR.MemoryRow\""),
                      ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat_Manuscript.xml", "Brush=\"CR.MemoryRow\""),
+                     # 3.0.3: the royal house's station
+                     ("CalradiaRemembers/ModuleData/stations/royal.txt", "blood of the crown"),
+                     # The delta names only this version and the one before: an older version's number is not kept below.
+                     ("CalradiaRemembers/ModuleData/Languages/TRANSLATION_DELTA.txt", "3.0.3"),
                      # 3.0.2: the scene-sheet switch; the empty Memories panel's line that opens Add a memory
                      ("CalradiaRemembers/ModuleData/Languages/EN/std_CalradiaRemembers_mcm.xml", "CR_MCM_DrawSceneSheet"),
                      ("CalradiaRemembers/ModuleData/Languages/EN/std_CalradiaRemembers_text.xml", "CR_CHAT_NoMemoriesYet"),
-                     ("CalradiaRemembers/ModuleData/Languages/TRANSLATION_DELTA.txt", "3.0.2"),
                      # 3.0.1: the Memories panel's rewrite, forget and add buttons; the Unasked Letters Pace setting
                      ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat.xml", "Command.Click=\"ExecuteRewriteMemory\""),
                      ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat_Manuscript.xml", "Command.Click=\"ExecuteAddMemory\""),
                      ("CalradiaRemembers/ModuleData/Languages/EN/std_CalradiaRemembers_mcm.xml", "CR_MCM_UnaskedLetterPace"),
-                     ("CalradiaRemembers/ModuleData/Languages/TRANSLATION_DELTA.txt", "3.0.1"),
                      # 3.0.0: player lines in blocks keep their margin (the wrapper around the block list)
                      ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat.xml", "binds on the list, not the message"),
                      ("CalradiaRemembers/GUI/Prefabs/CalradiaRemembersChat_Manuscript.xml", "binds on the list, not the message"),

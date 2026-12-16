@@ -1,0 +1,29 @@
+Version 3.0.3
+
+Letters only where there is distance to cover, families that agree on a captive relative, tournament prizes that match the menu, and a secret meeting that leaves only a suspicion.
+
+Fixed
+
+- A character beside you, in your party, your army or the same town or castle, no longer sends you a courier to say what they could tell you face to face. Congratulations, news and letters of longing from someone that close are not sent, even when they were written while you were apart. A letter that sets something in motion (a proposal, a summons, a birth, an offer) still reaches you: handed over on its day, without a rider. A love confession or an admirer's note no longer waits for its writer to ride away. (Thank you, whiskeypatt.)
+- The tournament prize a character names is now the one the tournament menu shows. Opening the menu made the game draw the prize again; the town you stand in is now settled the same way first, and another town's tournament is told without a prize the game would change anyway. (Thank you, whiskeypatt and Coffee.)
+- A meeting nobody saw no longer reaches a jealous spouse or lover as a certainty. Without a witness they may only suspect: a smaller chance, more for a calculating one, half the hurt, a whisper with no proof, and no grudge, no misdeed and no threatening letter. (Thank you, Coffee.)
+- A relative held prisoner is now described by who holds them, where and for how long, so their children tell the same story; a relative who is free is free. (Thank you, whiskeypatt.)
+- A place name misspelt by a letter or two is now recognised, and a character knows the three towns and castles nearest to them, with their port, their holder and their direction. (Thank you, CamelThumb and Nobody.)
+- A company whose food does not run down (a mod, a skill or automatic provisioning) is no longer treated as starving by your companions, the war council or a patrolling companion. (Thank you, EvilPoptart1987.)
+
+Changed
+
+- The royal house speaks as the blood of the crown. An heir, a ruler's child, consort, brother, sister or cousin of the ruling house no longer bows to a great lord as to a superior. (Thank you, tashmetu and bdionysis89.)
+
+For modders
+
+- CrStations.RegisterSource lets a mod choose which station text a character is given.
+
+Developer tools
+
+- New cr.test all checks: letter_nearness (needs a companion in your party), jealous_suspicion. Extended: captive_kin (captor, dungeon and time), station_definitions (the royal house), tournaments_heard (the prize the menu shows, when run in a town holding a tournament), port_known (misspelt places, the places nearby), and the company's food check.
+
+Notes
+
+- Everything in this version has been checked by tests and by cr.test all in game, but not yet in a long campaign. If something feels off, please tell us on Discord.
+- Saves from 3.0.2 and older load as they are, and your MCM choices are kept.

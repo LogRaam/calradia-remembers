@@ -1,4 +1,4 @@
-Released in v3.0.2
+Released in v3.0.3
 
 The modder API as it SHIPPED, the baseline for the vanished-member guard (see docs/maps/README.md). Recorded on
 purpose at each release cut with Tools/Update-Maps.ps1 -RecordReleasedApi; never by a plain regeneration.
@@ -616,6 +616,14 @@ _One line as it is DISPLAYED in a conversation, delivered in real time by CrConv
 - `string SpeakerId { get; }`
 - `string SpeakerName { get; }`
 - `string Text { get; }`
+
+### CrStations
+
+_The door through which another mod chooses the station definition a hero speaks from._
+
+- `static bool UnregisterSource(string sourceMod)`
+- `static string Resolve(string heroId)`
+- `static void RegisterSource(string sourceMod, Func<string, string> source)`
 
 ### CrTaleConsequence
 
