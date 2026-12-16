@@ -706,6 +706,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("equipment_gear", Severity.Light, "equipment-awareness pillar: extract the player's LIVE equipped items via the real EquipmentFactsExtractor -> compose the notable-gear clause in Subject (3rd person, read by an NPC) and Self (2nd person) voices via the real EquipmentNotabilityPolicy -> assert extraction never throws and the Self voice reads in the second person. Read-only, no persisted state, nothing to clean up", TestEquipmentGear),
          new SelfTest("quest_menu", Severity.Light, "viable-quest referential: scan a live lord's grounded quest menu -> assert it is non-empty (there is always something to do), every line carries a known type token, and a named settlement target truly resolves (so QuestFactory will ground the offer by construction)", TestQuestMenu),
          new SelfTest("bandit_clear_gate", Severity.Light, "increment 2b (player report: a village sent me after bandits that were not there, then turned hostile when I reported none): read the LIVE world, count bandit parties within the completion radius of a lord's anchor via the scanner's own counter, build the grounded menu, and assert bandit_clear is offered IFF at least one bandit party roams nearby. Seeds nothing", TestBanditClearGate),
+         new SelfTest("coin_thousands", Severity.Light, "bdionysis80 (Discord, 16/12/2026): a payment agreed and confirmed did not happen. The confirmation reads a sum written \"1,200\" as 1200; the payment read it with a bare int.TryParse and moved nothing. Through the REAL bridge, take_gold with \"1,200\" to a living lord takes 1200 from the player's purse. Puts both purses and the lord's regard back", TestCoinThousands),
          new SelfTest("provide_gold", Severity.Heavy, "child-support fix: seed a ProvideGold quest -> real take_gold via the bridge (player pays the giver) -> assert the quest is CLOSED (Completed, not stuck 'awaiting reward') and the goodwill regard was paid, since the payment IS the completion (no [QUEST_COMPLETE] needed). Restores gold so the economy is unchanged", TestProvideGoldCompletes),
          new SelfTest("reward_as_gift", Severity.Heavy, "Cabinaw (Nexus, 06/11/2026): 'NPCs give less than the agreed amount and it says this is all they are willing to part with, even if they have the money.' A cold giver (regard below wary, so no free gift) owes 300 for a task the game VERIFIED done; the model pays it through the REAL give_gold 300, then the REAL QuestService.ApplyResponse settles the turn -> assert the player gained exactly 300 (not 0: the ceiling no longer holds an owed reward back; not 600: the settlement does not pay it twice) and the task is Completed. Then a task NOT yet seen done: give_gold of its reward is held to the ceiling and the notice says the reward comes once the task is recorded done; the task stays Active. Restores gold, regard and the quests", TestRewardAsGift),
          new SelfTest("reward_net", Severity.Heavy, "quest audit B1: the reward SAFETY NET. Seed a quest the game already VERIFIED as done (IsAwaitingReward, as if a lair was cleared days ago) but that the LLM never closed with [QUEST_COMPLETE] -> run the REAL QuestService.ApplyResponse with NO completion claim -> assert the net settles it anyway (Completed, no longer awaiting) and pays the owed reward (gold or regard moves), so the player's 'Done' quest never pays out never. Restores the seed + gold", TestRewardNet),
@@ -8908,6 +8909,43 @@ namespace CalradiaRemembers.Diagnostics
 
          Hero alone = Hero.AllAliveHeroes.FirstOrDefault(h => h.IsLord && h.PartyBelongedTo != null && h.PartyBelongedTo.Army == null && h != Hero.MainHero && !h.IsPrisoner);
          if (alone != null) t.Expect("aLordInNoArmyIsToldNone", Mapping.ArmyRosterReader.Read(alone) == null, true);
+
+         return t.Line();
+      }
+
+      private static string TestCoinThousands(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("coin_thousands");
+         if (t.Skip(Campaign.Current == null || Hero.MainHero == null || behavior?.GameStateBridge == null, "no campaign")) return t.Line();
+
+         Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => h.IsLord && Mapping.ActionGate.Allows(h, Logic.ActionKind.Witness) && h.Clan != Clan.PlayerClan);
+         if (t.Skip(lord == null, "no lord to pay")) return t.Line();
+
+         NpcProfile profile = behavior.Store?.Get(lord.StringId);
+         bool hadProfile = profile != null;
+         int regard = profile?.ReputationWithPlayer ?? 0;
+         int playerGold = Hero.MainHero.Gold, lordGold = lord.Gold;
+         try
+         {
+            Hero.MainHero.ChangeHeroGold(1200);
+            int before = Hero.MainHero.Gold;
+            var context = new ActionContext(profile ?? GetOrCreate(behavior, lord), null);
+            ActionOutcome paid = behavior.GameStateBridge.ExecuteAction(new GameAction {Type = "take_gold", Parameters = new Dictionary<string, string> {{"amount", "1,200"}}}, lord, context);
+            t.Note($"take_gold 1,200: {paid?.Message}");
+            // STAKE: the sum the player confirmed is the sum that leaves the purse.
+            t.Expect("theConfirmedSumIsPaid", before - Hero.MainHero.Gold, 1200);
+         }
+         finally
+         {
+            Hero.MainHero.ChangeHeroGold(playerGold - Hero.MainHero.Gold);
+            lord.ChangeHeroGold(lordGold - lord.Gold);
+            NpcProfile now = behavior.Store?.Get(lord.StringId);
+            if (now != null)
+            {
+               if (hadProfile) { now.ReputationWithPlayer = regard; behavior.Store.Set(now); }
+               else behavior.Store.Remove(lord.StringId);
+            }
+         }
 
          return t.Line();
       }

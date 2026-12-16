@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 747 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2026 types in 64 namespaces, 13 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2029 types in 64 namespaces, 13 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -2539,7 +2539,7 @@ same question may already have its answer here under another name. Private ones 
 | `ScoreToSettle` | public class | Whether a character has a score to settle, and whether the player may be told so. |
 | `SpeechHabitFrequency` | public enum | How often a character's habit of speech may show (MCM "Speech Habits"). |
 
-### CalradiaRemembers.Logic.Chat (76)
+### CalradiaRemembers.Logic.Chat (79)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2619,6 +2619,9 @@ same question may already have its answer here under another name. Private ones 
 | `SceneOpenerFacts` | public class | What a conversation's opening knows when it decides whether the character sets the scene. |
 | `SceneOpenerOutcome` | public enum | How the character's scene-setting turn ended. |
 | `SceneOpenerPolicy` | public static class | Decides whether the character sets the scene, the direction they are given, and what becomes of the greeting. |
+| `SpeakerParting` | public enum | What a parting in this turn does. |
+| `SpeakerPartingFacts` | public class | The turn a parting is judged on. |
+| `SpeakerPartingPolicy` | public static class | Decides who leaves when the one speaking takes their leave. |
 
 ### CalradiaRemembers.Logic.Chronicle (1)
 

@@ -2024,12 +2024,22 @@ namespace CalradiaRemembers.Chat
                }
             // ─────────────────────────────────────────────────────────────
 
+            // bdionysis80 (Discord, 16/12/2026): Bianca, a witness answering, took her leave and the whole chat closed.
+            // A parting from someone present who is not the one the conversation is with is that person leaving.
+            SpeakerParting parting = SpeakerPartingPolicy.Decide(new SpeakerPartingFacts {
+               SpeakerIsMain = speaker.IsMain,
+               EndEmitted = response.Actions?.Any(a => string.Equals(a.Type, "end_conversation", StringComparison.OrdinalIgnoreCase)) == true,
+               Farewell = response.NewEventData?.Type == NotableEventType.Farewell,
+               CaptiveScene = IsCaptiveEncounter || _captorScene
+            });
+            if (parting == SpeakerParting.TheSpeakerLeaves) LetTheSpeakerLeave(speaker);
+
             // ── Conversation end resolution ───────────────────────────────
             // Three paths lock input so the player can only leave:
             // 1. end_conversation action (NPC refuses — anger, insult, etc.)
             // 2. farewell event (NPC naturally closes the exchange)
             // 3. execute_prisoner action (the prisoner is dead; see below)
-            if (response.Actions != null)
+            if (parting != SpeakerParting.TheSpeakerLeaves && response.Actions != null)
                foreach (GameAction action in response.Actions)
                {
                   if (!string.Equals(action.Type, "end_conversation",
@@ -2070,7 +2080,11 @@ namespace CalradiaRemembers.Chat
                   break;
                }
 
-            if (!_conversationEnded && response.NewEventData?.Type == NotableEventType.Farewell
+            if (parting == SpeakerParting.TheSpeakerLeaves)
+            {
+               // The speaker's farewell was their own leaving, handled above; the conversation goes on.
+            }
+            else if (!_conversationEnded && response.NewEventData?.Type == NotableEventType.Farewell
                 && !NpcEndLocksConversation())
             {
                // MCM off: a farewell no longer closes the chat; the player replies or leaves on their own.

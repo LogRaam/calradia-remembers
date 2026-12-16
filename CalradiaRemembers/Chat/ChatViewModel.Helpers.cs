@@ -997,6 +997,24 @@ namespace CalradiaRemembers.Chat
          }
       }
 
+      /// <summary>
+      ///   Someone present, speaking this turn, took their leave (SpeakerPartingPolicy): they leave the room as a
+      ///   witness_leaves for them would, under the same authority rule, and the conversation goes on.
+      /// </summary>
+      internal void LetTheSpeakerLeave(ChatSpeaker speaker)
+      {
+         if (speaker == null || string.IsNullOrWhiteSpace(speaker.Name)) return;
+         if (!_witnesses.Any(w => string.Equals(w.Name, speaker.Name, StringComparison.OrdinalIgnoreCase)
+                                  || (!string.IsNullOrEmpty(speaker.Hero?.StringId) && w.HeroStringId == speaker.Hero.StringId)))
+            return; // already gone this turn (a witness_leaves for them was honoured)
+
+         ModLog.Info($"[WITNESSES] {speaker.Name} took their leave while speaking; they leave the room and the conversation goes on.");
+         HandleWitnessLeaves(new ParsedResponse {
+            Dialogue = string.Empty,
+            Actions = new List<GameAction> {new GameAction {Type = "witness_leaves", Parameters = new Dictionary<string, string> {["name"] = speaker.Name}}}
+         });
+      }
+
       /// <summary>How many people stand in the room besides the one the conversation is with. For cr.test.</summary>
       internal int WitnessCount => _witnesses.Count;
 

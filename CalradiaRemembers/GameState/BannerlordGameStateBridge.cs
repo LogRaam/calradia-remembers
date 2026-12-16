@@ -2067,7 +2067,7 @@ namespace CalradiaRemembers.GameState
 
       private static ActionOutcome ExecuteGiveGold(GameAction action, Hero npcHero, ActionContext context)
       {
-         if (!TryGetInt(action.Parameters, "amount", out int amount))
+         if (!TryGetCoins(action.Parameters, "amount", out int amount))
          {
             ModLog.Info($"[ACTION] give_gold from {npcHero?.Name} had no parsable amount: ignored.");
 
@@ -4145,7 +4145,7 @@ namespace CalradiaRemembers.GameState
             // exactly, never renegotiated afterwards into a band: that band is what charged a player 446 while
             // his companion was saying 595 aloud. An unaffordable bargain is not quietly made cheaper either, it
             // simply does not happen. See CalradiaRemembers.Logic.HireAgreementPolicy.
-            TryGetInt(action.Parameters, "price", out int proposed);
+            TryGetCoins(action.Parameters, "price", out int proposed);
             int price = HireAgreementPolicy.AgreedPrice(proposed, asking);
 
             if (!HireAgreementPolicy.CanAfford(Hero.MainHero.Gold, price))
@@ -5155,7 +5155,7 @@ namespace CalradiaRemembers.GameState
 
       private static ActionOutcome ExecuteTakeGold(GameAction action, Hero npcHero)
       {
-         if (!TryGetInt(action.Parameters, "amount", out int amount))
+         if (!TryGetCoins(action.Parameters, "amount", out int amount))
          {
             // Was a silent no-op that let the model keep narrating a payment that never left the player's purse.
             return ActionOutcome.Refused(SilentRefusalMessages.TakeGoldNoValidSum())
@@ -6144,6 +6144,18 @@ namespace CalradiaRemembers.GameState
       ///   charged the full price; the question now names this figure, the one that is paid.
       /// </summary>
       internal static int HirePriceToCharge(int proposed, Hero npcHero) => HireAgreementPolicy.AgreedPrice(proposed, AskingHirePrice(npcHero));
+
+      /// <summary>
+      ///   A sum of coin as the confirmation question reads it (CoinAmount.Parse: "10,000" is 10000). bdionysis80
+      ///   (Discord, 16/12/2026): a transaction agreed and confirmed did not happen; the question read "10,000" and the
+      ///   payment, with a bare int.TryParse, read nothing. False when no sum is there.
+      /// </summary>
+      private static bool TryGetCoins(IReadOnlyDictionary<string, string> parameters, string key, out int value)
+      {
+         value = parameters != null && parameters.TryGetValue(key, out string raw) ? CoinAmount.Parse(raw) : 0;
+
+         return value > 0;
+      }
 
       private static bool TryGetInt(IReadOnlyDictionary<string, string> parameters, string key, out int value)
       {

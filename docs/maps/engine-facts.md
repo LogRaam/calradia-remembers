@@ -8,7 +8,7 @@ it reads the same fact. This map follows the value from the game into every pure
 groups the rules by what they read. **Look here before adding a rule: if the fact it reads is already read by
 others, read theirs first.** Keys are read from syntax, not types (see the header of `EngineFactsMap.cs`).
 
-942 rules read 653 facts.
+943 rules read 653 facts.
 
 ## Facts read by more than one rule
 
@@ -243,6 +243,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `ModSettings.WarLevyScale` (3) | `StandingAim`, `SummonsFacts`, `WarLevyFacts` |
 | `ModSettings.YourDescriptionReplaces` (3) | `AppearanceComposer.Compose`, `AppearanceComposer.WithOutsideLines`, `CharacterTextComposer.Append` |
 | `Mother.IsDead` (3) | `MattersMostFacts`, `MattersMostPolicy.Resolve`, `MattersMostPolicy.StillKnown` |
+| `NewEventData.Type` (3) | `CoerciveSceneEventPolicy.ShouldDropRomanticEvent`, `JealousyTriggerPolicy.IsPlausibleCourtship`, `SpeakerPartingFacts` |
 | `Occupation.Soldier` (3) | `PriceFacts`, `PriceReference.Compact`, `PriceReference.Full` |
 | `OwnerClan.Kingdom` (3) | `EdictCounselPolicy.Answer`, `EdictCounselPolicy.DecreesThisWeek`, `EdictTownFacts` |
 | `OwnerClan.MapFaction` (3) | `AssemblyHostFacts`, `AssemblyHostValidity.Evaluate`, `AssemblyInvitationFacts` |
@@ -378,7 +379,6 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 | `Mother.Clan` (2) | `BirthClanFacts`, `BirthHouseFacts` |
 | `Name.IndexOf` (2) | `WitnessAuthorityPolicy.NamesThem`, `WitnessDepartureFacts` |
 | `NavigationType.Default` (2) | `CourierGateFacts`, `EscortCostPolicy.EscortPremium` |
-| `NewEventData.Type` (2) | `CoerciveSceneEventPolicy.ShouldDropRomanticEvent`, `JealousyTriggerPolicy.IsPlausibleCourtship` |
 | `Npc.Gold` (2) | `ExtortionPolicy.MostTaken`, `PrisonerTradePolicy.MostABuyerCanPay` |
 | `Opening.Canvas` (2) | `AuthoredQuestEngine.Fill`, `SceneFindingEchoFacts` |
 | `Owner.Clan` (2) | `CourierSecretPolicy.WhoGetsTheSecret`, `SecretDefeaterFacts` |
@@ -1229,6 +1229,7 @@ others, read theirs first.** Keys are read from syntax, not types (see the heade
 - `SocialStationPolicy.Who`: `Clan.Leader`, `Hero.Clan`, `Hero.CompanionOf`, `Hero.IsLord`, `Hero.Spouse`, `Kingdom.RulingClan`, `StatureReader.Of`
 - `SpawnMethodShape`: `ParameterType.Name`
 - `SpeakerNamesakePolicy.IsMerelyANamesake`: `Regex.Split`, `StringComparer.OrdinalIgnoreCase`
+- `SpeakerPartingFacts`: `NewEventData.Type`
 - `SpeakerProfileSelector.Select`: `DialogFlow.Profile`
 - `SpouseDivorceDemandFacts`: `Event.Day`, `Event.InvolvesPlayer`, `Event.Summary`, `Event.Type`, `Hero.GetRelation`, `Hero.IsPregnant`, `Hero.IsPrisoner`, `Summary.IndexOf`
 - `SpouseDivorceDemandPolicy.ShouldDemand`: `Event.Day`, `Event.InvolvesPlayer`, `Event.Summary`, `Event.Type`, `Hero.GetRelation`, `Hero.IsPregnant`, `Hero.IsPrisoner`, `Hero.Spouse`, `Summary.IndexOf`
