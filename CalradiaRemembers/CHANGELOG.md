@@ -2,6 +2,8 @@
 
 All notable changes to the mod, newest first. Dates are calendar dates.
 
+## Next version: 3.0.4 (3.0.3 is live, Gabriel 15/12/2026, frozen)
+
 ## v3.0.3.. 2026-12-15
 
 - **A letter that sets something in motion is delivered even when its sender is near** (follows the nearness rule below). Gabriel (15/12/2026): "oui, aligne les deux, livre quand meme". Two holds outlived the new rule: the dispatch kept a queued letter waiting while its sender stood beside the player, and the date-based delivery held a love confession or a tournament admirer's note until the sender rode away (`LetterDeliveryPolicy.ShouldDeferWhenNear`/`ShouldDeferDelivery`, removed with their ten tests; the longing reasons they also listed are now dropped by `LetterNearnessPolicy`). Now a sender beside the player sends no rider: the letter is handed over on its delivery day by `LetterDeliveryService`, and a sender who leaves before that day gets a courier as usual. New test pins the confession and the admirer's note as kept.
