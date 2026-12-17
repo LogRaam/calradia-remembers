@@ -24650,8 +24650,11 @@ namespace CalradiaRemembers.Diagnostics
             t.Note($"{girl.Name} ({(int) girl.Age}) of {name} of {village.Name}: \"{girlLine.Trim()}\"");
             // STAKE: THE REPORT. A sheltered girl must not recite a far village's notable.
             t.Expect("aShelteredGirlHasNeverHeardOfAFarNotable", girlLine.Contains(Logic.Social.SubjectReachPolicy.UnknownLabel), true);
-            // STAKE: and nothing of the notable's life leaks into the line (trade, home).
-            t.Expect("nothingOfTheirLifeIsGiven", girlLine.Contains(village.Name.ToString()), false);
+            // STAKE: and nothing of the notable's life leaks into the line (trade, home). Read after the name
+            // only: a notable is often named for his village ("Tolgar of Ostrif"), so the name itself carries it.
+            int afterName = girlLine.IndexOf(name, StringComparison.Ordinal);
+            string told = afterName < 0 ? girlLine : girlLine.Substring(afterName + name.Length);
+            t.Expect("nothingOfTheirLifeIsGiven", told.Contains(village.Name.ToString()), false);
 
             string placeLine = LineAbout(Mapping.SettlementContextResolver.Resolve(girl, $"I come from {village.Name}."), $"- {village.Name}:");
             t.Note($"{village.Name}: \"{placeLine.Trim()}\"");
