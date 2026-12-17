@@ -2,6 +2,8 @@
 
 All notable changes to the mod, newest first. Dates are calendar dates.
 
+## Next version: 3.0.5 (3.0.4 is live, Gabriel 17/12/2026, frozen)
+
 ## v3.0.4.. 2026-12-17
 
 - **For modders: a deed of your mod can ask the player first** (Wisp'nWisp, Discord 16/12/2026: "CR, before creating task/quest ask you 'do you want to do it, yes/no'. Is this function accessable via API for other functions?"). It was not: an action registered through `CrActions.Register` ran the moment the model wrote it. A new optional property, `ExternalActionSpec.ConfirmationQuestion` (`Func<ActionRequest, string>`), takes the question; when the model writes the deed, `ActionConfirmationController.Preprocess` queues it behind the chat's [Y/n] in the mod's words (`ActionConfirmationPolicy.BuildExternalQuestion`), `Execute` runs only on a yes, and a no reaches the character as a deed that did not happen, exactly as for CR's own payments. The callback gets the request `Execute` would (parameters, facts), so the question can name the sum or the place; null or blank lets that one run at once; a callback that throws is still asked, in CR's words. Gabriel (16/12/2026): "protege les contrats existants"; (17/12/2026) asking first belongs to the action, like `IsEligible` and `Guidance`, so it is a property of the spec rather than a second `Register` (built first as an overload, 6d98d15, never released). `Register(ExternalActionSpec)` keeps its one signature and a null question runs the deed at once, so a bridge already built runs exactly as before; the modder API map shows one member added, none removed. cr.test external_action_asks.
