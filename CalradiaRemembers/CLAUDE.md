@@ -282,6 +282,21 @@ Both re-checked that two spellings of one thing agree. Neither could finish the 
 on the facts object as property initialisers and there is one method, one place the defaults are written, and
 nothing left to disagree.
 
+### The public modder API grows without breaking a mod already built (Gabriel, 16-17/12/2026)
+
+The rule above is for code whose every caller lives in these repos and is recompiled with it. Under an `Extension`
+folder the callers are other mods' compiled dlls, and changing a shipped signature (even adding an optional
+parameter) makes them fail to load with `MissingMethodException`. So:
+
+- **An options object grows by an optional property**, null or a safe default meaning "as before"
+  (`ExternalActionSpec.ConfirmationQuestion`, Wisp'nWisp 16/12/2026). This is the first choice whenever the
+  new thing describes the object (asking first belongs to the action, like `IsEligible` and `Guidance`).
+- **A method with loose parameters grows by an overload** that the old signature delegates to, never by a
+  changed signature.
+- **A second method with another name** only when it is another operation, not another option: names per
+  option multiply (`RegisterWithConfirmationAndX`).
+- Never a new REQUIRED property or parameter. The modder API map must show members added, none removed.
+
 ### The three checks, in order of how much they catch
 
 1. **Could this test's name have been written before the code existed?** If the THEN clause names a return value, a

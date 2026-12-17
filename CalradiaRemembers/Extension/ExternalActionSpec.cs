@@ -32,7 +32,7 @@ namespace CalradiaRemembers
       public string Meaning { get; }
    }
 
-   /// <summary>The outcome of <see cref="CrActions.Register(ExternalActionSpec)" />.</summary>
+   /// <summary>The outcome of <see cref="CrActions.Register" />.</summary>
    public enum ActionRegistrationResult
    {
       /// <summary>The action was registered: it is now taught to the interpreter and 1:1 prose prompt, and CR dispatches it.</summary>
@@ -43,14 +43,14 @@ namespace CalradiaRemembers
 
       /// <summary>
       ///   The Name collides with an already-registered action (built-in or external) or with a chat-flow
-      ///   control CR reserves for itself (see <see cref="CrActions.Register(ExternalActionSpec)" />). Nothing was registered.
+      ///   control CR reserves for itself (see <see cref="CrActions.Register" />). Nothing was registered.
       /// </summary>
       RejectedDuplicate
    }
 
    /// <summary>
    ///   Everything a third-party mod supplies to register one executable conversation action through
-   ///   <see cref="CrActions.Register(ExternalActionSpec)" />.
+   ///   <see cref="CrActions.Register" />.
    ///   <para>
    ///     <see cref="Name" /> is the action vocabulary key: the [ACTION] "type:" the LLM emits to invoke this
    ///     deed, exactly like CR's own built-in verbs (change_relation, give_gold, ...).
@@ -126,6 +126,16 @@ namespace CalradiaRemembers
       ///   work itself; it only routes the call here once the action is registered.
       /// </summary>
       public Func<ActionRequest, ActionResult> Execute { get; set; }
+
+      /// <summary>
+      ///   Optional. Asks the player first: when the model writes this deed, CR shows this question in the chat with
+      ///   "[Y/n]" (the way it asks before its own tasks and payments) and calls <see cref="Execute" /> only on a yes; a no
+      ///   is told to the character as a deed that did not happen. Receives the same <see cref="ActionRequest" />
+      ///   <see cref="Execute" /> would (parameters and facts), so the question can name the sum or the place. Return null
+      ///   or blank to let this one run without asking. Should it throw, the player is still asked, in CR's own words.
+      ///   Null (the default) runs the deed the moment the model writes it, as before 3.0.4.
+      /// </summary>
+      public Func<ActionRequest, string> ConfirmationQuestion { get; set; }
 
       /// <summary>The registering mod's own id, for provenance in the logs. Optional but encouraged.</summary>
       public string SourceMod { get; set; }

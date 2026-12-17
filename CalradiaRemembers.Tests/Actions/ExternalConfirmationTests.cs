@@ -1,5 +1,5 @@
 // Code written by Gabriel Mailhot, 16/12/2026.
-// Decides whether another mod's own deed (registered through CrActions.Register) is asked of the player in the chat
+// Decides whether another mod's own deed (registered through CrActions.Register, with ExternalActionSpec.ConfirmationQuestion) is asked of the player in the chat
 // before it runs, and the words of that question. Wisp'nWisp (Discord, 16/12/2026): "CR, before creating task/quest ask
 // you 'do you want to do it, yes/no'. Is this function accessable via API for other functions?" It was not: a
 // registered deed ran the moment the model wrote it. Gabriel (16/12/2026) agreed to the door, on the condition that the
@@ -21,8 +21,8 @@ namespace CalradiaRemembers.Tests.Actions
     [TestFixture]
     public sealed class ExternalConfirmationTests
     {
-        // Gabriel (16/12/2026): protect the existing contracts. A mod registered with the one-argument Register gave no
-        // question; its deed must run exactly as it did before, with no question appearing in its players' chat.
+        // Gabriel (16/12/2026): protect the existing contracts. A mod that set no ConfirmationQuestion (every mod built
+        // before 3.0.4) must see its deed run exactly as before, with no question appearing in its players' chat.
         [Test]
         public void GIVEN_a_mod_that_registered_without_a_question_WHEN_its_deed_comes_THEN_the_player_is_not_asked()
         {

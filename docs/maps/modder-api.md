@@ -11,7 +11,7 @@ modders", with the version it happened in. The surface is everything public unde
 
 ### ActionRegistrationResult
 
-_The outcome of CrActions.Register(ExternalActionSpec)._
+_The outcome of CrActions.Register._
 
 - `Registered`
 - `RejectedDuplicate`
@@ -44,7 +44,6 @@ _A painted button of the Balance of Power screen that another mod may put its ow
 _The public facade a third-party mod calls to register (or unregister) one executable conversation action._
 
 - `static ActionRegistrationResult Register(ExternalActionSpec spec)`
-- `static ActionRegistrationResult Register(ExternalActionSpec spec, Func<ActionRequest, string> confirmationQuestion)`
 - `static bool Unregister(string name)`
 
 ### CrAimRaised
@@ -687,10 +686,11 @@ _One named parameter an ExternalActionSpec accepts, taught to the LLM by name an
 
 ### ExternalActionSpec
 
-_Everything a third-party mod supplies to register one executable conversation action through CrActions.Register(ExternalActionSpec)._
+_Everything a third-party mod supplies to register one executable conversation action through CrActions.Register._
 
 - `Func<ActionGuidanceContext, string> Guidance { get; set; }`
 - `Func<ActionRequest, ActionResult> Execute { get; set; }`
+- `Func<ActionRequest, string> ConfirmationQuestion { get; set; }`
 - `Func<VerbFacts, bool> IsEligible { get; set; }`
 - `Func<VerbFacts, string> TeachingText { get; set; }`
 - `IReadOnlyList<ExternalActionParam> Parameters { get; set; }`

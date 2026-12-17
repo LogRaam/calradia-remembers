@@ -44,7 +44,7 @@ Characters who would plausibly have heard it bring it up, as hearsay, by how sur
 
 **Give one character a memory**: `CrNpcMemory.AddMemory` (and `GetMemories` to read). They speak of it as their own. `Private = true`: only in private. `Kind = "Hearsay"`: something they only heard.
 
-**Teach the AI a deed of your mod**: `CrActions.Register`. Name, when to do it and when NOT to, parameters, and your own `Execute`. The model learns it, and CR calls you when a character really does it in conversation. Want the player's yes first? `CrActions.Register(spec, request => "Your question?")`: the chat asks [Y/n], and CR calls you only on a yes.
+**Teach the AI a deed of your mod**: `CrActions.Register`. Name, when to do it and when NOT to, parameters, and your own `Execute`. The model learns it, and CR calls you when a character really does it in conversation. Want the player's yes first? Set `ConfirmationQuestion = request => "Your question?"` on the spec: the chat asks [Y/n], and CR calls you only on a yes.
 
 **Listen to conversations**: `CrConversation.Started`, `LineSpoken` (each line as it shows: voice it, caption it), `Ended` (the whole transcript, speaker by speaker).
 

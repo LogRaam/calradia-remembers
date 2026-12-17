@@ -397,7 +397,7 @@ same question may already have its answer here under another name. Private ones 
 
 | Type | Kind | What it is |
 |---|---|---|
-| `ActionRegistrationResult` | public enum | The outcome of CrActions.Register(ExternalActionSpec). |
+| `ActionRegistrationResult` | public enum | The outcome of CrActions.Register. |
 | `AimResult` | public enum | What became of an aim handed to CrAims.Register. |
 | `BalanceOfPowerButton` | public enum | A painted button of the Balance of Power screen that another mod may put its own screen behind. |
 | `CrActions` | public static class | The public facade a third-party mod calls to register (or unregister) one executable conversation action. |
@@ -464,7 +464,7 @@ same question may already have its answer here under another name. Private ones 
 | `CrTranscriptLine` | public class | One attributed line of a conversation, as delivered in CrConversationLog. |
 | `CrWorld` | public static class | The door to what characters know of the world. |
 | `ExternalActionParam` | public class | One named parameter an ExternalActionSpec accepts, taught to the LLM by name and meaning. |
-| `ExternalActionSpec` | public class | Everything a third-party mod supplies to register one executable conversation action through CrActions.Register(ExternalActionSpec). |
+| `ExternalActionSpec` | public class | Everything a third-party mod supplies to register one executable conversation action through CrActions.Register. |
 | `ExternalAim` | public class | A lord's aim of his own, as another mod hands it to CrAims.Register. |
 | `ExternalEventLifetime` | public enum | How long a fed event is STORED: a Rumor is pruned after a few weeks, a Deed is kept (under its own cap), so dedup on its id holds for good. |
 | `ExternalMission` | public class | One mission a third-party mod wants CR to set the player. |

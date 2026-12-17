@@ -8,9 +8,9 @@
 // in lockstep so the action_catalog_parity self-test stays green). Nothing here executes the mod's own
 // engine work: that lives entirely inside the mod's own ExternalActionSpec.Execute callback.
 // 16/12/2026, Wisp'nWisp (Discord): "CR, before creating task/quest ask you 'do you want to do it, yes/no'. Is this function
-// accessable via API for other functions?" A second Register takes the question CR asks in the chat before the deed runs.
-// Gabriel (16/12/2026): protect the existing contracts with overloads, so the one-argument Register and ExternalActionSpec
-// are untouched and a mod built against them runs exactly as before.
+// accessable via API for other functions?" ExternalActionSpec.ConfirmationQuestion carries the question CR asks in the chat
+// before the deed runs. Gabriel (17/12/2026): asking first belongs to the action, like IsEligible and Guidance, so it is an
+// optional property of the spec (null: runs at once, as every mod built before it), and Register keeps its one signature.
 
 #region
 
@@ -36,7 +36,7 @@ namespace CalradiaRemembers
       // own header): a third-party Name colliding with one of these would shadow a control CR's own chat
       // window depends on, even though GameActionCatalog.Register would never itself catch the collision
       // (it only guards against a real catalog entry, and these are not catalog entries).
-      // The question each deed registered through the two-argument Register asks before it runs, by its Name.
+      // The question each deed registered with an ExternalActionSpec.ConfirmationQuestion asks before it runs, by its Name.
       private static readonly Dictionary<string, Func<ActionRequest, string>> ConfirmationQuestions =
          new Dictionary<string, Func<ActionRequest, string>>(StringComparer.OrdinalIgnoreCase);
 
@@ -56,19 +56,7 @@ namespace CalradiaRemembers
       ///   <see cref="ActionRegistrationResult.RejectedDuplicate" />). Any unexpected exception mid-registration
       ///   is logged and rolled back so a half-registration never lingers.
       /// </summary>
-      public static ActionRegistrationResult Register(ExternalActionSpec spec) => Register(spec, null);
-
-      /// <summary>
-      ///   Registers one externally-defined action exactly as <see cref="Register(ExternalActionSpec)" /> does, and asks the
-      ///   player first: when the model writes this deed, CR shows <paramref name="confirmationQuestion" />'s answer in the
-      ///   chat with "[Y/n]" (the way it asks before its own tasks and payments) and calls
-      ///   <see cref="ExternalActionSpec.Execute" /> only on a yes. A no is told to the character as a deed that did not
-      ///   happen. The callback receives the same <see cref="ActionRequest" /> Execute would (parameters and facts), so the
-      ///   question can name the sum or the place; return null or blank to let this one run without asking. A null
-      ///   <paramref name="confirmationQuestion" /> is the one-argument Register. Should the callback throw, the player is
-      ///   still asked, in CR's own words.
-      /// </summary>
-      public static ActionRegistrationResult Register(ExternalActionSpec spec, Func<ActionRequest, string> confirmationQuestion)
+      public static ActionRegistrationResult Register(ExternalActionSpec spec)
       {
          string trimmed = null;
 
@@ -99,9 +87,9 @@ namespace CalradiaRemembers
 
             VerbRegistry.Instance.Register(new ExternalVerbAdapter(contract, ProjectFacts));
             BannerlordGameStateBridge.HandledActionTypes.Add(trimmed);
-            if (confirmationQuestion != null) ConfirmationQuestions[trimmed] = confirmationQuestion;
+            if (spec.ConfirmationQuestion != null) ConfirmationQuestions[trimmed] = spec.ConfirmationQuestion;
 
-            ModLog.Info($"[EXT ACTION] registered '{trimmed}' from {spec.SourceMod ?? "(unknown mod)"}{(confirmationQuestion != null ? ", asked of the player first" : "")}");
+            ModLog.Info($"[EXT ACTION] registered '{trimmed}' from {spec.SourceMod ?? "(unknown mod)"}{(spec.ConfirmationQuestion != null ? ", asked of the player first" : "")}");
 
             return ActionRegistrationResult.Registered;
          }
@@ -119,7 +107,7 @@ namespace CalradiaRemembers
 
       /// <summary>
       ///   Unregisters a previously-registered action by its <see cref="ExternalActionSpec.Name" />, undoing
-      ///   every part of <see cref="Register(ExternalActionSpec, Func{ActionRequest, string})" /> (catalog entry, verb registration, dispatch membership).
+      ///   every part of <see cref="Register" /> (catalog entry, verb registration, dispatch membership).
       ///   Returns true when ANY of the three actually held it; false, without throwing, for a null/blank
       ///   name or a name nothing was registered under.
       /// </summary>

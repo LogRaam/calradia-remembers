@@ -95,14 +95,15 @@ rolled back so your action never lingers half-registered.
 ### 2a. Ask the player first (since 3.0.4)
 
 By default your deed runs the moment the model writes it. When it should wait for the player's yes,
-the way CR asks before its own payments and tasks, register it with a confirmation question:
+the way CR asks before its own payments and tasks, give the spec a `ConfirmationQuestion`:
 
 ```csharp
-ActionRegistrationResult result = CrActions.Register(spec, request =>
+spec.ConfirmationQuestion = request =>
 {
     request.Parameters.TryGetValue("caravan_id", out string caravan);
     return $"Send caravan {caravan} out under escort?";
-});
+};
+ActionRegistrationResult result = CrActions.Register(spec);
 ```
 
 When the model writes the deed, the chat shows your question followed by `[Y/n]`. `Execute` runs only
@@ -113,7 +114,7 @@ on a yes; on a no it never runs, and the character is told the deed did not happ
 - Return null or blank to let this one run without asking (for example, ask only above a sum).
 - Should the callback throw, the player is still asked, in CR's words ("Let Lady Arwa carry out
   summon caravan?").
-- The one-argument `Register(spec)` is unchanged: a mod built against an earlier version is never asked about.
+- Left null (the default), the deed runs at once: a mod built against an earlier version is never asked about.
 
 ---
 
@@ -198,7 +199,7 @@ so size it like CR sizes its own verbs:
 bool removed = CrActions.Unregister("summon_caravan");
 ```
 
-Undoes every part of `Register`, its confirmation question included. Returns `true` when anything was actually removed; `false`,
+Undoes every part of `Register`, its `ConfirmationQuestion` included. Returns `true` when anything was actually removed; `false`,
 without throwing, for a null/blank name or one nothing was registered under.
 
 ---
