@@ -1,0 +1,28 @@
+Version 3.0.4
+
+A witness who leaves no longer ends your conversation, a tale's offer that waits for the screen to clear, payments in the thousands, no task against your own side, and your prisoner's fate read by the second model.
+
+Fixed
+
+- Asking a witness to leave no longer ends the whole conversation. When someone present but not the one you are talking with takes their leave, they leave the room and you go on with the person you came to see; only that person can still end the talk. (Thank you, bdionysis80 and Coffee.)
+- A payment you agreed to is paid. A sum written with a thousands separator, such as 10,000, was asked about correctly and then not paid at all. It now goes through, for coin given, coin taken and a hiring price. (Thank you, bdionysis80.)
+- A tale's offer no longer appears over a black screen you cannot answer. "Will you take it on?" now waits until the conversation is fully closed and you are back on the map or in a menu. (Thank you, Coffee.)
+- Asking the war council to relieve one of your own villages no longer gives you a task to raid it. A task that would have you raid, besiege or attack your own realm or clan, its caravans, or declare war on it, is refused: you read why, and the character is told to propose something else. Tasks aimed at a person are not affected, since a rival may sit in your own realm. (Thank you, whiskeypatt.)
+
+Changed
+
+- In Enhanced mode, the second model now reads what happens when you talk with a prisoner you hold (executing, harming, freeing or recruiting them), as it already did in every other conversation. When you are the one held captive, nothing changes. (Thank you, Coffee.)
+
+For modders
+
+- An action your mod registers can now ask the player before it runs, with the same yes/no question in the chat that Calradia Remembers uses for its own payments. Set the new optional ConfirmationQuestion on ExternalActionSpec; a mod already built runs exactly as before. See HOWTO_Actions.md, section 2a. (Thank you, Wisp'nWisp.)
+
+Developer tools
+
+- New cr.test all checks: tale_offer_waits, own_side_deed, coin_thousands, external_action_asks.
+- A task already given against your own side can be cancelled without penalty with cr.quests_all, then cr.quest_void followed by its number.
+
+Notes
+
+- Everything in this version has been checked by tests and by cr.test all in game, but not yet in a long campaign. If something feels off, please tell us on Discord.
+- Saves from 3.0.3 and older load as they are, and your MCM choices are kept.

@@ -655,6 +655,19 @@ MUST = [
     ("sdk",   b"IntimateActNames"),
     ("sdk",   b"LessFondActs"),
     ("sdk",   "Gestures they are less fond of:".encode("utf-16-le")),
+    # 3.0.4
+    ("logic", b"SpeakerPartingPolicy"),
+    ("logic", b"OwnSideDeedPolicy"),
+    ("logic", b"WorldBackPolicy"),
+    ("logic", b"ExternalConfirmationFacts"),
+    ("mod",   b"LetTheSpeakerLeave"),
+    ("mod",   b"TryGetCoins"),
+    ("mod",   b"WorldBackWait"),
+    ("mod",   b"ConfirmationQuestionFor"),
+    ("mod",   "tale_offer_waits".encode("utf-16-le")),
+    ("mod",   "own_side_deed".encode("utf-16-le")),
+    ("mod",   "coin_thousands".encode("utf-16-le")),
+    ("mod",   "external_action_asks".encode("utf-16-le")),
     # 3.0.3
     ("logic", b"LetterNearnessPolicy"),
     ("logic", b"JealousSuspicionPolicy"),
@@ -1315,7 +1328,7 @@ for path, needle in [("CalradiaRemembers/ModuleData/Quests/wolf_of_the_wood/wolf
                      # 3.0.3: the royal house's station
                      ("CalradiaRemembers/ModuleData/stations/royal.txt", "blood of the crown"),
                      # The delta names only this version and the one before: an older version's number is not kept below.
-                     ("CalradiaRemembers/ModuleData/Languages/TRANSLATION_DELTA.txt", "3.0.3"),
+                     ("CalradiaRemembers/ModuleData/Languages/TRANSLATION_DELTA.txt", "3.0.4"),
                      # 3.0.2: the scene-sheet switch; the empty Memories panel's line that opens Add a memory
                      ("CalradiaRemembers/ModuleData/Languages/EN/std_CalradiaRemembers_mcm.xml", "CR_MCM_DrawSceneSheet"),
                      ("CalradiaRemembers/ModuleData/Languages/EN/std_CalradiaRemembers_text.xml", "CR_CHAT_NoMemoriesYet"),

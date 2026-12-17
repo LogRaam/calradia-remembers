@@ -1,11 +1,16 @@
-CALRADIA REMEMBERS - TRANSLATABLE TEXT CHANGED IN 3.0.3 (since 3.0.2)
+CALRADIA REMEMBERS - TRANSLATABLE TEXT CHANGED IN 3.0.4 (since 3.0.3)
 
-This file lists only what changed in the English files of EN/ between 3.0.2 and 3.0.3, so a translation
-made for 3.0.2 can be brought up to date without translating everything again. A line your translation
+This file lists only what changed in the English files of EN/ between 3.0.3 and 3.0.4, so a translation
+made for 3.0.3 can be brought up to date without translating everything again. A line your translation
 lacks simply shows in English: nothing breaks while you catch up. Keep every id exactly as it is and every
 {NAME} in a line (the mod fills it in). How to make a translation: README.txt in this folder.
 This file is rewritten at each release and always describes the step from the previous version.
 
-Added: 0. Changed: 0. Removed: 0.
+Added: 1. Changed: 0. Removed: 0.
 
-Nothing changed: a translation made for 3.0.2 is complete for 3.0.3.
+==============================================================================
+std_CalradiaRemembers_text.xml
+==============================================================================
+
+-- Added (1): paste inside <strings> in your copy of this file, then translate the text.
+<string id="CR_QUEST_REFUSAL_OwnSide" text="No task was recorded: {GIVER} asked a deed against your own realm or house." />

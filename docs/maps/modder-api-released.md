@@ -1,4 +1,4 @@
-Released in v3.0.3
+Released in v3.0.4
 
 The modder API as it SHIPPED, the baseline for the vanished-member guard (see docs/maps/README.md). Recorded on
 purpose at each release cut with Tools/Update-Maps.ps1 -RecordReleasedApi; never by a plain regeneration.
@@ -695,6 +695,7 @@ _Everything a third-party mod supplies to register one executable conversation a
 
 - `Func<ActionGuidanceContext, string> Guidance { get; set; }`
 - `Func<ActionRequest, ActionResult> Execute { get; set; }`
+- `Func<ActionRequest, string> ConfirmationQuestion { get; set; }`
 - `Func<VerbFacts, bool> IsEligible { get; set; }`
 - `Func<VerbFacts, string> TeachingText { get; set; }`
 - `IReadOnlyList<ExternalActionParam> Parameters { get; set; }`
