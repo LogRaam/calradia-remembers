@@ -372,6 +372,12 @@ namespace CalradiaRemembers.Foundation
       public static bool NpcsRaiseWorldNews => CrSettings.Instance?.NpcsRaiseWorldNews ?? false;
 
       /// <summary>
+      ///   Whether a character knows only their own corner of Calradia (tashmetu, 17/12/2026; SubjectReachPolicy). On by
+      ///   default; off, every name the player gives is told to everyone, as before 3.0.5.
+      /// </summary>
+      public static bool LocalKnowledge => CrSettings.Instance?.LocalKnowledge ?? true;
+
+      /// <summary>
       ///   Whether a conversation the player starts opens with the character setting the scene (Lordfadooboo, 21/10/2026).
       ///   On by default; with no MCM, on as well.
       /// </summary>

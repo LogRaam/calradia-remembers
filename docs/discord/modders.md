@@ -57,6 +57,7 @@ Call them on the **game thread** (a campaign event, a tick, a menu), never from 
 - `CrLetters.SendBetween` (3.0.1): a letter from one lord to another, carried by a courier on the map that can be chased and caught (`Intercept`, the `Delivered` and `Intercepted` events).
 - `CrTales`: follow a written tale's stages and endings. `CrMatches`: hand the player a marriage to broker. `CrPatrols`, `CrAims`, `CrRomance`, `CrPairRegard`, `CrFolklore`, `CrAppearance`, `CrConception`...: each has its section in `EXTENSION_API.md`.
 - `CrNpcMemory.GetRegard` and the `RegardChanged` event: read and follow a character's regard for the player.
+- `CrKnowledge.RegisterReach` (3.0.5): decide whether a character knows a person or place the player names (known, by name only, never heard of).
 
 ## Test your wiring
 - `cr.api_probe Name`: prints the API version and the save id, injects a test memory on that character and reads it back.

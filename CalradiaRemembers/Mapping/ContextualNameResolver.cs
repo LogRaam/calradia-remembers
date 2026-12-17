@@ -10,6 +10,7 @@ using System.Text.RegularExpressions;
 using CalradiaRemembers.GameState;
 using CalradiaRemembers.Logic;
 using CalradiaRemembers.Logic.Relations;
+using CalradiaRemembers.Logic.Social;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
@@ -72,16 +73,29 @@ namespace CalradiaRemembers.Mapping
          // full list from ResolveMentionedHeroes.
          MentionSelection chosen = SelectForPrompt(npc, mentioned, playerMessage);
          var byKey = mentioned.GroupBy(m => m.Hero.StringId).ToDictionary(g => g.Key, g => g.First());
+         // tashmetu (17/12/2026): what a name means depends on who hears it (SubjectReachPolicy). Unknown: only the name, no
+         // house, trade, allegiance or whereabouts; by name: hearsay, no trade.
+         bool anyUnknown = false;
          foreach (string key in chosen.Shown)
          {
             var (other, fullName, relationship) = byKey[key];
-            matches.Add((fullName, ThirdPartyDescriptor.GenderNoun(other.IsFemale), relationship, TradeOf(npc, other), AllegianceOf(other),
-               ResolveWhereabouts(npc, other, bridge), PrisonerStatusClause(npc, other, fullName)));
+            SubjectReach reach = SubjectReachReader.OfHero(npc, other);
+            if (reach == SubjectReach.Unknown)
+            {
+               anyUnknown = true;
+               matches.Add((other.Name?.ToString(), ThirdPartyDescriptor.GenderNoun(other.IsFemale), SubjectReachPolicy.UnknownLabel, null, null, null, null));
+               continue;
+            }
+
+            bool byName = reach == SubjectReach.ByName;
+            matches.Add((fullName, ThirdPartyDescriptor.GenderNoun(other.IsFemale), byName ? SubjectReachPolicy.ByNameLabel : relationship,
+               byName ? null : TradeOf(npc, other), AllegianceOf(other), ResolveWhereabouts(npc, other, bridge), PrisonerStatusClause(npc, other, fullName)));
          }
 
          if (matches.Count == 0) return null;
 
          string hint = BuildHint(matches, chosen.Omitted);
+         if (anyUnknown) hint += "\n" + SubjectReachPolicy.UnknownWayOut;
          if (lost.Count > 0 && chosen.Shown.Count > 0)
             hint += $"\n{lost[0].FullName} is {lost[0].Tie.Split('(')[0].Trim()}: unless the player says otherwise, that is who they mean; never ask which one.";
 

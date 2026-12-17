@@ -29,6 +29,8 @@ namespace CalradiaRemembers.Logic.Setup
             Switch("SceneNarration", "Scene Narration", SetupText.ConvSceneNarration),
             // source: hint
             Switch("NpcCanEndConversation", "NPCs can end conversations", SetupText.ConvNpcCanEndConversation),
+            // source: hint + CrSettings.cs comment (tashmetu, EvilPoptart1987, Nobody; Gabriel 17/12/2026) + SubjectReachPolicy
+            Switch("LocalKnowledge", "Local Knowledge", SetupText.ConvLocalKnowledge),
             // source: hint + CrSettings.cs:918 comment (player complaint, Bustling passthrough) + default at CrSettings.cs:929
             Choice("WitnessDensity", "Witness Density", SetupText.ConvWitnessDensity,
                Pick("WitnessDensity", "Sparse", "Sparse", SetupText.ConvWitnessDensitySparse),
@@ -85,6 +87,15 @@ namespace CalradiaRemembers.Logic.Setup
 
       /// <summary>Reply Length: Short.</summary>
       public static readonly SetupLine ConvReplyLengthShort = L("ConvReplyLengthShort", "1 to 3 sentences, always.");
+
+      /// <summary>Local Knowledge.</summary>
+      public static readonly SetupLine ConvLocalKnowledge = L("ConvLocalKnowledge",
+         "Whether a character knows only their own corner of Calradia. When you name someone or somewhere, a lord who rides to war " +
+         "or a ruler knows what the mod has always told them; a noble who stays home knows the great names and towns of the realm; " +
+         "a commoner, or a noble too young to have ridden out, knows their own neighbourhood and has never heard of far-off " +
+         "notables and villages. Kin, friends and enemies, and whoever is in the same place are always known. A character who " +
+         "has never heard of someone says so, and may ask you.\n\n" +
+         "On is the default. Turn it off if you want every character to know anyone and anywhere you name.");
 
       /// <summary>Reply Language.</summary>
       public static readonly SetupLine ConvReplyLanguage = L("ConvReplyLanguage",

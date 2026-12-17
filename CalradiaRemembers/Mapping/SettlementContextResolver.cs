@@ -13,6 +13,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using CalradiaRemembers.Logic;
+using CalradiaRemembers.Logic.Social;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
@@ -70,8 +71,26 @@ namespace CalradiaRemembers.Mapping
             if (nearby != null) sb.AppendLine(nearby);
          }
 
+         // tashmetu (17/12/2026): a place far off means what the speaker's life lets it mean (SubjectReachPolicy).
+         bool anyUnknown = false;
          foreach (Settlement s in MatchMentioned(playerMessage, here))
-            sb.AppendLine($"- {FactLine(npc, s)}");
+         {
+            switch (SubjectReachReader.OfPlace(npc, s))
+            {
+               case SubjectReach.Unknown:
+                  anyUnknown = true;
+                  sb.AppendLine($"- {SubjectReachPolicy.UnknownPlaceLine(s.Name?.ToString())}");
+                  break;
+               case SubjectReach.ByName:
+                  sb.AppendLine($"- {SubjectReachPolicy.ByNamePlaceLine(new NamedPlaceFacts {Name = s.Name?.ToString(), Culture = s.Culture?.Name?.ToString(), Kind = KindOf(s), Bearing = Bearing(npc, s)})}");
+                  break;
+               default:
+                  sb.AppendLine($"- {FactLine(npc, s)}");
+                  break;
+            }
+         }
+
+         if (anyUnknown) sb.AppendLine(SubjectReachPolicy.UnknownWayOut);
 
          string note = sb.ToString().TrimEnd();
 

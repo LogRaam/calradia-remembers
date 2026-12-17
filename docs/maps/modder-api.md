@@ -246,6 +246,13 @@ _A hidden affair beginning or ending (see CrRomance.HiddenAffairChanged)._
 - `string SaveId { get; set; }`
 - `string SubjectId { get; set; }`
 
+### CrKnowledge
+
+_The door through which another mod decides what a character knows of a named person or place._
+
+- `static bool UnregisterReach(string sourceMod)`
+- `static void RegisterReach(string sourceMod, Func<KnowledgeReachRequest, KnowledgeReach?> reach)`
+
 ### CrKnownEvent
 
 _One world event a character knows of._
@@ -781,6 +788,23 @@ _The outcome of feeding an event through Feed (record / update / retract)._
 _What another mod knows lies between two characters._
 
 - `IEnumerable<PairRegardTrace> TracesFor(Hero speaker, Hero other, int today)`
+
+### KnowledgeReach
+
+_How much a person or place the player named means to a character._
+
+- `ByName`
+- `Known`
+- `Unknown`
+
+### KnowledgeReachRequest
+
+_One question CR asks a reach source._
+
+- `KnowledgeReach CrDecision { get; set; }`
+- `string Kind { get; set; }`
+- `string SpeakerId { get; set; }`
+- `string SubjectId { get; set; }`
 
 ### MemoryResult
 

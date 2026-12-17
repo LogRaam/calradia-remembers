@@ -140,7 +140,7 @@ Used by the most: `CalradiaRemembers.Logic` (82), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Logic.Chronicle` | 0 | 1 |
 | `CalradiaRemembers.Logic.Companions` | 4 | 14 |
 | `CalradiaRemembers.Logic.Companions.MissionResult` | 0 | 2 |
-| `CalradiaRemembers.Logic.Conditions` | 2 | 5 |
+| `CalradiaRemembers.Logic.Conditions` | 2 | 6 |
 | `CalradiaRemembers.Logic.Conversation` | 4 | 6 |
 | `CalradiaRemembers.Logic.Diagnostics` | 5 | 9 |
 | `CalradiaRemembers.Logic.Diplomacy` | 0 | 7 |
@@ -175,7 +175,7 @@ Used by the most: `CalradiaRemembers.Logic` (82), `NpcMemoryService.Core.Models`
 | `CalradiaRemembers.Logic.Saving` | 0 | 4 |
 | `CalradiaRemembers.Logic.Scenarios` | 2 | 2 |
 | `CalradiaRemembers.Logic.Setup` | 2 | 2 |
-| `CalradiaRemembers.Logic.Social` | 2 | 9 |
+| `CalradiaRemembers.Logic.Social` | 3 | 9 |
 | `CalradiaRemembers.Logic.StoryArchive` | 0 | 6 |
 | `CalradiaRemembers.Logic.Strategy` | 2 | 4 |
 | `CalradiaRemembers.Logic.Styles` | 0 | 1 |
@@ -570,11 +570,6 @@ files first: a side resting on ONE file is one file away from untangling the pai
 - `NpcMemoryService.Core.Prompts` uses `NpcMemoryService.Core.Standing` in 1 file(s): `Prompts/PromptBuilder.cs`
 - `NpcMemoryService.Core.Standing` uses `NpcMemoryService.Core.Prompts` in 1 file(s): `Standing/Regard.cs`
 
-#### `CalradiaRemembers` and `CalradiaRemembers.Mapping`
-
-- `CalradiaRemembers` uses `CalradiaRemembers.Mapping` in 30 files: `Extension/CrAims.cs`, `Extension/CrLetters.cs`, `Extension/CrNpcMemory.cs`, and 27 more
-- `CalradiaRemembers.Mapping` uses `CalradiaRemembers` in 2 file(s): `Mapping/EncounterContextBuilder.cs`, `Mapping/PairRegardReader.cs`
-
 #### `CalradiaRemembers` and `CalradiaRemembers.Marriage`
 
 - `CalradiaRemembers` uses `CalradiaRemembers.Marriage` in 11 files: `Extension/CrMatches.cs`, `ModCheats.CourtshipTrial.cs`, `ModCheats.Divorce.cs`, and 8 more
@@ -694,6 +689,11 @@ files first: a side resting on ONE file is one file away from untangling the pai
 
 - `CalradiaRemembers` uses `CalradiaRemembers.Chat` in 21 files: `Extension/CrConversation.cs`, `Extension/MemoryPictures.cs`, `ModCheats.Assembly.cs`, and 18 more
 - `CalradiaRemembers.Chat` uses `CalradiaRemembers` in 4 files: `Chat/ActionConfirmationController.cs`, `Chat/ChatViewModel.Helpers.cs`, `Chat/ChatViewModel.MemoryPictures.cs`, and 1 more
+
+#### `CalradiaRemembers` and `CalradiaRemembers.Mapping`
+
+- `CalradiaRemembers` uses `CalradiaRemembers.Mapping` in 31 files: `Extension/CrAims.cs`, `Extension/CrKnowledge.cs`, `Extension/CrLetters.cs`, and 28 more
+- `CalradiaRemembers.Mapping` uses `CalradiaRemembers` in 4 files: `Mapping/EncounterContextBuilder.cs`, `Mapping/KnowledgeReachSources.cs`, `Mapping/PairRegardReader.cs`, and 1 more
 
 #### `CalradiaRemembers.Behaviors` and `CalradiaRemembers.Mapping`
 
@@ -950,7 +950,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 ### CalradiaRemembers.Logic.Conditions
 
 - uses: `CalradiaRemembers.Logic`, `NpcMemoryService.Core.Knowledge`
-- used by: `CalradiaRemembers`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Missions`
+- used by: `CalradiaRemembers`, `CalradiaRemembers.Chat`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Logic.Social`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Missions`
 
 ### CalradiaRemembers.Logic.Conversation
 
@@ -1124,7 +1124,7 @@ files first: a side resting on ONE file is one file away from untangling the pai
 
 ### CalradiaRemembers.Logic.Social
 
-- uses: `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Battles`
+- uses: `CalradiaRemembers.Logic`, `CalradiaRemembers.Logic.Battles`, `CalradiaRemembers.Logic.Conditions`
 - used by: `CalradiaRemembers`, `CalradiaRemembers.Diagnostics`, `CalradiaRemembers.Duels`, `CalradiaRemembers.Logic.Character`, `CalradiaRemembers.Logic.Duels`, `CalradiaRemembers.Logic.Quests`, `CalradiaRemembers.Logic.RealmTidings`, `CalradiaRemembers.Mapping`, `CalradiaRemembers.Social`
 
 ### CalradiaRemembers.Logic.StoryArchive

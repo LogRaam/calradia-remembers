@@ -758,6 +758,14 @@ namespace CalradiaRemembers.Foundation
       [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
       public bool NpcsRaiseWorldNews { get; set; } = false;
 
+      // tashmetu (Nexus, 17/12/2026), from EvilPoptart1987 and Nobody: "why would a sixteen-year-old Vlandian girl know a notable
+      // from a rural village in Nordvyg?" Gabriel (17/12/2026): on by default.
+      [SettingPropertyBool("{=CR_MCM_LocalKnowledge}Local Knowledge", RequireRestart = false, Order = 3,
+         HintText = "{=CR_MCM_LocalKnowledge_Hint}On (default): a character knows their own corner of Calradia. One who stays home, or is young, " +
+                    "has never heard of far-off notables and villages. Off: every character knows anyone and anywhere you name.")]
+      [SettingPropertyGroup("{=CR_MCM_Group_Content}Content", GroupOrder = 5)]
+      public bool LocalKnowledge { get; set; } = true;
+
       // Lordfadooboo (Nexus, 21/10/2026): a conversation opened cold. Gabriel (22/10/2026): on by default, as captive
       // scenes already open themselves; the switch is for a player who counts the cost (one more call per conversation).
       [SettingPropertyBool("{=CR_MCM_CharactersSetTheScene}Characters Set The Scene", RequireRestart = false, Order = 3,

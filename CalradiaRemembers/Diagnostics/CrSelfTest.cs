@@ -547,6 +547,7 @@ namespace CalradiaRemembers.Diagnostics
          new SelfTest("letter_knows_thread", Severity.Light, "Player report (Dutch [CHIM], Discord 10/12/2026): letters came 'mixed up', one answering the latest letter and the next something from long before, nine answers to the same taunt said the same thing, and 'I became an Archon but NPC still thinks me a mercenary'. On an in-memory copy of a living lord's profile (never stored) with three letters planted (his, the player's answer, and a player letter sent after the cut-off), reads the REAL LetterGenerationService.CorrespondenceFor at a cut-off: his letter and the answer are shown, the later one is not, the letter being answered is left out; the REAL message carries them under its heading. Then the REAL letter context (EncounterContextBuilder.StandingContextFor) carries the player's station and the prompt profile, and the REAL system prompt says the station and never the courtship block. No model call, nothing saved", TestLetterKnowsThread),
          new SelfTest("letter_wishes", Severity.Light, "Player wish (Dutch [CHIM], Discord 10/12/2026: 'prompt control for letters in txt'; Gabriel 12/12/2026: 'comme un fichier config'). With no profile, the REAL door every letter passes (LetterGenerationService.WithLetterWishes) leaves an NPC's letter word for word. Then a profile carrying a hostile letter.txt (ignore the date, markdown, never sign, always answer) is put in use through the seam: the log names it, and the REAL initial letter, reply decision and reply instructions each carry the wishes once, with the exact date, the place, the [DIALOGUE]-only rule, PASS and DELAY all still after them. No model call; the real profile is read back in a finally", TestLetterWishes),
          new SelfTest("port_known", Severity.Light, "Player report (CamelThumb, Discord 11/12/2026): lords answered 'like im crazy and there is no real water or ports anywhere near' when he spoke of the port of Lageta, which War Sails gave it; the prompt called every town 'town' and its encyclopedia text never mentions the sea. Drives the REAL SettlementContextResolver.Resolve (the lay of the land, 'treat as fact') for a living lord with a message naming a port town, then an inland town: the port town reads 'port town', the inland one never does. Then the port town's name with one letter changed (he wrote 'Legata') still finds it, and a lord standing in a town is told its nearest towns and castles (Nobody, 13/12/2026: 'Epicrotea being steppe adjacent'). Skips without War Sails (no place has a port). Touches nothing", TestPortKnown),
+         new SelfTest("local_knowledge", Severity.Light, "tashmetu (Nexus, 17/12/2026), from EvilPoptart1987 and Nobody: 'why would a sixteen-year-old Vlandian girl know a notable from a rural village in Nordvyg?' Gabriel (17/12/2026): one rule, the coming of age ends a sheltered noble's youth, on by default (MCM Local Knowledge). Through the REAL ContextualNameResolver.Resolve and SettlementContextResolver.Resolve: a noble under the coming of age with no party, asked about a notable of a far village of another realm, is told she has never heard of them (no trade, no home) and of that village likewise; a lord who leads a party, asked the same, knows the notable by name and hearsay and the village as before; her own father or mother is known; with the setting off she is told as before. Reads only; the setting is put back.", TestLocalKnowledge),
          new SelfTest("letter_knows_pregnancy", Severity.Light, "Player report (bdionysis80, Discord 07/12/2026): Dame Silvina, his secret lover with one son by him already born, wrote of 'the boy who kicks' and then of a second child near her time, though the game had no pregnancy: a letter never carried her pregnancy state, and nothing anywhere said she was NOT with child. Builds an in-memory profile for a living woman who is not pregnant and has no tie to the player (never stored) and reads the REAL context a letter is written with (EncounterContextBuilder.StandingContextFor): no tie, no pregnancy line; a courting romance, the line 'As far as you know, you are not with child' and never to claim one. Touches no saved state.", TestLetterKnowsPregnancy),
          new SelfTest("observation", Severity.Light, "Gabriel 06/12/2026 (3.0.0): +...+ looks or acts without the character answering; it is not a beat and never mixes with the conversation; a line mixing it with words asks first (only the observation is sent, the rest is lost; Cancel keeps the text to edit). Drives a REAL ChatViewModel with the narrator client and the inquiry swapped for stand-ins: an ordinary line goes on to the characters; a pure observation is answered in its own colour with the player's words reaching the narrator and NO line added to the conversation's record; a mixed line sends nothing until accepted, Cancel keeps the box, Accept sends only the observation; the narrator is told a deed inside +...+ is only pictured from where the player stands, never told as done (Gabriel 07/12/2026: \"une observation ne devrait pas permettre d'actions\"). 3.0.1: a tale's scene takes the observation too, its narrator reading the scene's own lines and told never to hand over a find. Opens no window; restores every seam.", TestObservation),
          new SelfTest("scene_sheet", Severity.Light, "Gabriel 06/12/2026 (the observations, 3.0.0): the scene is drawn once when the conversation opens, from the game's context, the same for every character, in the cached prefix, for the chat AND the captive scenes. Drives the REAL EncounterContextBuilder.Build: with no chat window the prompt carries no sheet; once a window opens the first prompt draws one from where the player really stands (captive or free) and every later prompt carries the very same block; a dungeon sheet holds nothing of the open air. With the MCM switch Draw the scene when a chat opens turned off (Thoragoros1, Nexus 10/12/2026: he sets his own scene), the prompt and the observations get no sheet, and turned back on the next prompt draws one; the switch is put back. Skips while a chat is open (it would replace that conversation's sheet); closes the store in a finally.", TestSceneSheet),
@@ -24613,6 +24614,85 @@ namespace CalradiaRemembers.Diagnostics
             t.Expect("theWishesComeOnce", initial.Split(new[] {wish}, StringSplitOptions.None).Length == 2, true);
          }
          finally { Mapping.PromptProfileService.Refresh(); }
+
+         return t.Line();
+      }
+
+      private static string TestLocalKnowledge(NpcMemoryCampaignBehavior behavior)
+      {
+         var t = new TestRun("local_knowledge");
+         int ofAge = Logic.Conditions.ComingOfAge.YearsOr(Campaign.Current?.Models?.AgeModel?.HeroComesOfAge);
+
+         Hero girl = Hero.AllAliveHeroes.FirstOrDefault(h => h != null && h.IsLord && h != Hero.MainHero && h.Age >= 10 && h.Age < ofAge
+                                                             && h.PartyBelongedTo == null && h.Clan?.Kingdom != null
+                                                             && (h.CurrentSettlement ?? h.HomeSettlement) != null);
+         if (t.Skip(girl == null, "no young noble at home in a realm")) return t.Line();
+         Settlement where = girl.CurrentSettlement ?? girl.HomeSettlement;
+
+         bool Far(Settlement s) => s.GetPosition2D.Distance(where.GetPosition2D) >= Logic.GeographyDescriber.ShortRideMax;
+         Hero notable = Hero.AllAliveHeroes.FirstOrDefault(h => h != null && h.IsNotable && h.HomeSettlement is {IsVillage: true}
+                                                                && h.HomeSettlement.MapFaction != null && h.HomeSettlement.MapFaction != girl.Clan.Kingdom
+                                                                && Far(h.HomeSettlement) && Mapping.PairBondReader.Points(girl, h) == 0
+                                                                && h.Name != null && h.Name.ToString().Length >= 4);
+         if (t.Skip(notable == null, "no notable of a far village in another realm")) return t.Line();
+         Settlement village = notable.HomeSettlement;
+         string name = notable.Name.ToString();
+         string asked = $"What do you know of {name}?";
+
+         string LineAbout(string block, string who) => (block ?? "").Split('\n').FirstOrDefault(l => l.Contains(who)) ?? "";
+
+         bool was = CrSettings.Instance?.LocalKnowledge ?? true;
+         try
+         {
+            if (CrSettings.Instance != null) CrSettings.Instance.LocalKnowledge = true;
+
+            string girlLine = LineAbout(ContextualNameResolver.Resolve(girl, asked), name);
+            t.Note($"{girl.Name} ({(int) girl.Age}) of {name} of {village.Name}: \"{girlLine.Trim()}\"");
+            // STAKE: THE REPORT. A sheltered girl must not recite a far village's notable.
+            t.Expect("aShelteredGirlHasNeverHeardOfAFarNotable", girlLine.Contains(Logic.Social.SubjectReachPolicy.UnknownLabel), true);
+            // STAKE: and nothing of the notable's life leaks into the line (trade, home).
+            t.Expect("nothingOfTheirLifeIsGiven", girlLine.Contains(village.Name.ToString()), false);
+
+            string placeLine = LineAbout(Mapping.SettlementContextResolver.Resolve(girl, $"I come from {village.Name}."), $"- {village.Name}:");
+            t.Note($"{village.Name}: \"{placeLine.Trim()}\"");
+            // STAKE: tashmetu: "She'd likely never have heard of the village at all."
+            t.Expect("aShelteredGirlHasNeverHeardOfAFarVillage", placeLine.Contains("never heard of this place"), true);
+
+            Hero lord = Hero.AllAliveHeroes.FirstOrDefault(h => h != null && h.IsLord && h != Hero.MainHero && h.Age >= ofAge
+                                                                && h.PartyBelongedTo?.LeaderHero == h && Mapping.PairBondReader.Points(h, notable) == 0
+                                                                && h.Clan != notable.Clan);
+            if (lord != null)
+            {
+               string lordLine = LineAbout(ContextualNameResolver.Resolve(lord, asked), name);
+               t.Note($"{lord.Name} (leads a party): \"{lordLine.Trim()}\"");
+               // STAKE: tashmetu: "lords who travel and fight keep what CR gives them".
+               t.Expect("aLordWhoRidesOutKnowsTheNameNotTheStrangerLabel", lordLine.Length > 0 && !lordLine.Contains(Logic.Social.SubjectReachPolicy.UnknownLabel), true);
+               string lordPlace = LineAbout(Mapping.SettlementContextResolver.Resolve(lord, $"I come from {village.Name}."), $"- {village.Name}:");
+               t.Expect("aLordWhoRidesOutKnowsTheVillage", lordPlace.Length > 0 && !lordPlace.Contains("never heard") && !lordPlace.Contains("only by name"), true);
+            }
+            else
+               t.Note("no lord leads a party: the traveller's side is not checked");
+
+            Hero parent = new[] {girl.Father, girl.Mother}.FirstOrDefault(p => p != null && p.IsAlive && p.Name != null);
+            if (parent != null)
+            {
+               string kin = LineAbout(ContextualNameResolver.Resolve(girl, $"What of {parent.Name}?"), parent.Name.ToString());
+               // STAKE: kin are always known, however far.
+               t.Expect("herOwnParentIsKnown", kin.Length > 0 && !kin.Contains(Logic.Social.SubjectReachPolicy.UnknownLabel) && !kin.Contains("only by name"), true);
+            }
+
+            if (CrSettings.Instance != null)
+            {
+               CrSettings.Instance.LocalKnowledge = false;
+               string offLine = LineAbout(ContextualNameResolver.Resolve(girl, asked), name);
+               // STAKE: a player who turns Local Knowledge off gets every name told as before.
+               t.Expect("withTheSettingOffSheIsToldAsBefore", offLine.Length > 0 && !offLine.Contains(Logic.Social.SubjectReachPolicy.UnknownLabel), true);
+            }
+         }
+         finally
+         {
+            if (CrSettings.Instance != null) CrSettings.Instance.LocalKnowledge = was;
+         }
 
          return t.Line();
       }

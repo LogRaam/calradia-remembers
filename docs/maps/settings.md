@@ -11,7 +11,7 @@ player says "I turned it off and it still happens", the readers listed here are 
 it is missing from the list. Read from syntax; blind spots in the header of `SettingsReadersMap.cs` (a value handed
 on to the SDK or a helper shows only where it is read).
 
-137 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
+138 settings; a reader is `Type.Member`. Console and cr.test reads are counted apart (they exercise a switch, they do not obey it),
 and so are the setup guides that set a setting (they write it, they do not obey it). **A new setting is also
 explained by a guide (a theme in `Logic/Setup/Guides`) or listed, with its reason, in `OptionGuidesTests.NotYetGuided`**;
 a guides cell of (none) is a setting no guide explains yet.
@@ -139,6 +139,7 @@ on at load, read by reflection). Each one is either a dead switch or a blind spo
 | Invulnerable Couriers (`InvulnerableCouriers`) | `CourierService.ScanForWaylayers` | Letters guide | 0 |
 | Legends (`Legends`) | `LegendBehavior.LineFor`, `LegendBehavior.OnMapEventEnded` | World guide | 2 |
 | Letter Riders on the Map (`LetterRidersOnMap`) | `CourierService.NoRiderWanted` | Letters guide | 1 |
+| Local Knowledge (`LocalKnowledge`) | `SubjectReachReader.OfHero`, `SubjectReachReader.OfPlace` | Conversations guide | 1 |
 | Long Memory (`LongMemory`) | `LongMemoryRecaller.For` | Conversations guide | 1 |
 | Long Memory Budget (characters) (`LongMemoryBudget`) | `LongMemoryRecaller.For` | Conversations guide | 0 |
 | Lords Approaching You (`InterceptionPacing`) | `FiefAudienceBehavior.SelectBestCandidate`, `FiefAudienceBehavior.TryOfferOnSettlementEntry`, `InterceptionBehavior.CooldownDays`, `InterceptionBehavior.DailyInterceptChancePercent`, `InterceptionBehavior.OnDailyTick`, `WorldInitiativeBehavior.MayKnock`, `WorldInitiativeBehavior.Prune` | World guide | 2 |

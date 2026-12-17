@@ -6,8 +6,8 @@ no longer matches the code; see `docs/maps/README.md`.
 Read it to answer "does this concept already exist, and where does it live" BEFORE adding a type. The
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
-- **Mod (engine-bound, `CalradiaRemembers`)**: 747 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2030 types in 64 namespaces, 13 without a summary
+- **Mod (engine-bound, `CalradiaRemembers`)**: 752 types in 67 namespaces, 4 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2037 types in 64 namespaces, 13 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -17,7 +17,7 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 | Lines | Layer | File |
 |---|---|---|
-| 33500+ | Mod | `Diagnostics/CrSelfTest.cs` |
+| 34000+ | Mod | `Diagnostics/CrSelfTest.cs` |
 | 10500+ | Sdk | `Prompts/PromptBuilder.cs` |
 | 6500+ | Mod | `GameState/BannerlordGameStateBridge.cs` |
 | 5000+ | Mod | `Mapping/EncounterContextBuilder.cs` |
@@ -50,11 +50,11 @@ this long is where the overall picture is hardest to hold, whatever else is true
 
 ## Engine predicates (Mod layer)
 
-297 static `bool` methods that judge an engine object, grouped by the first engine type they take. Read it
+300 static `bool` methods that judge an engine object, grouped by the first engine type they take. Read it
 BEFORE writing a test on heroes, clans or settlements in engine glue (kin, presence, rank, beside the player): the
 same question may already have its answer here under another name. Private ones are listed too.
 
-### Hero (250)
+### Hero (252)
 
 | Predicate | Access | What it answers |
 |---|---|---|
@@ -288,6 +288,8 @@ same question may already have its answer here under another name. Private ones 
 | `StanceConsequenceBehavior.TryWrite(BannerlordNpcMemoryStore store, NpcProfile profile, Hero hero, int today, bool ignoreCooldown)` | private | (no summary) |
 | `StrategistAims.Stands(Hero giver, Deed deed)` | private | (no summary) |
 | `StrategistAims.TaskGiven(Hero giver, Deed deed)` | private | The lord has given the player this very task, still on his books. |
+| `SubjectReachReader.IsNear(Hero npc, Vec2 there)` | private | Within a short ride (GeographyDescriber.ShortRideMax) of where the speaker is; false when either cannot be placed. |
+| `SubjectReachReader.IsTied(Hero npc, Hero other)` | private | Kin, the same house, a bond either way, the same place now, a shared home, or the prisoner of the speaker's party. |
 | `SwayExposureBehavior.Reveal(PendingSwayExposure pending, Hero target, int today)` | private | Runs the real Tier2GrudgeRules.SwayExposedGrudge rule against a now-reached rumour and, if it forms, plants it through the real GrudgeBehavior.TryPlant gate. |
 | `TournamentMemoryFeeder.IsKinOfThePlayer(Hero h, Hero player)` | private | (no summary) |
 | `TownAmbushBehavior.DebugSpring(Hero assassin)` | public | Console seam: spring the ambush now (player must be inside a town). |
@@ -326,7 +328,7 @@ same question may already have its answer here under another name. Private ones 
 | `MercenaryReputationBehavior.SameCulture(Kingdom kingdom)` | private | (no summary) |
 | `WorldConditionsFeeder.TryRecordWarLooming(DiplomacyModel diplomacy, Kingdom a, Kingdom b, int today)` | private | (no summary) |
 
-### IFaction (8)
+### IFaction (9)
 
 | Predicate | Access | What it answers |
 |---|---|---|
@@ -338,6 +340,7 @@ same question may already have its answer here under another name. Private ones 
 | `PlayerFameResolver.InRealm(string placeId, IFaction realm)` | private | (no summary) |
 | `ScenarioConsequenceExecutor.TryFactions(KeywordToken c, ScenarioContext ctx, IFaction a, IFaction b)` | private | (no summary) |
 | `ScenarioGuardResolver.Pair(KeywordToken guard, ScenarioContext context, IFaction a, IFaction b)` | private | (no summary) |
+| `SubjectReachReader.SameRealm(IFaction a, IFaction b)` | private | (no summary) |
 
 ### Settlement (12)
 
@@ -393,7 +396,7 @@ same question may already have its answer here under another name. Private ones 
 
 ## Mod (engine-bound, `CalradiaRemembers`)
 
-### CalradiaRemembers (86)
+### CalradiaRemembers (89)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -424,6 +427,7 @@ same question may already have its answer here under another name. Private ones 
 | `CrFolklore` | public static class | The door through which other mods give a character folk tales of their own. |
 | `CrHiddenAffair` | public class | A hidden affair between two lords (see CrRomance.GetHiddenAffair). |
 | `CrHiddenAffairChange` | public class | A hidden affair beginning or ending (see CrRomance.HiddenAffairChanged). |
+| `CrKnowledge` | public static class | The door through which another mod decides what a character knows of a named person or place. |
 | `CrKnownEvent` | public class | One world event a character knows of. |
 | `CrLetters` | public static class | Another mod's letters, delivered through CR's courier and letter window. |
 | `CrLlm` | public static class | Sends one plain completion through the player's own Calradia Remembers connection, for a mod that wants CR's model, key and provider instead of its own. |
@@ -473,6 +477,8 @@ same question may already have its answer here under another name. Private ones 
 | `FeedResult` | public enum | The outcome of feeding an event through Feed (record / update / retract). |
 | `IPairRegardSource` | public interface | What another mod knows lies between two characters. |
 | `InterpretTestRunner` | internal static class | The runner behind cr.interpret_test. |
+| `KnowledgeReach` | public enum | How much a person or place the player named means to a character. |
+| `KnowledgeReachRequest` | public class | One question CR asks a reach source. |
 | `MemoryPictures` | internal static class | Memory pictures and the memory-written watch. |
 | `MemoryResult` | public enum | The outcome of injecting a memory through CrNpcMemory.AddMemory. |
 | `MemoryWriteWatchBehavior` | internal class | Looks at the memories at session start and every hour, for CrNpcMemory.MemoryWritten. |
@@ -1007,7 +1013,7 @@ same question may already have its answer here under another name. Private ones 
 | `LetterBoxNavigationItemVM` | internal class | A genuine nav-bar item that opens the letter box, its badge counting the letters waiting. |
 | `MapNavigationCouncilItemPatch` | internal static class | Adds the council nav item to MapNavigationVM.NavigationItems at construction, before the bar binds. |
 
-### CalradiaRemembers.Mapping (75)
+### CalradiaRemembers.Mapping (77)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -1042,6 +1048,7 @@ same question may already have its answer here under another name. Private ones 
 | `IntimacyBargainEligibility` | public static class | Resolves the adult-gated, archetype-filtered eligibility for the intimacy-as-currency dynamic. |
 | `IntimateActApplier` | internal static class | Teaches the reader a character's tastes in bed, and carries out a reported gesture. |
 | `Kinship` | public static class | Whether two heroes are kin, read from the engine's own family tree, in either direction. |
+| `KnowledgeReachSources` | internal static class | The registered reach sources. |
 | `KnownPageReader` | internal static class | Reads the What You Know lines of a hero's page. |
 | `KnownText` | internal static class | The What You Know section as the player reads it: the keys of the Logic policies, worded in the player's language. |
 | `LoverSelector` | internal static class | Finds the lover a character would take. |
@@ -1075,6 +1082,7 @@ same question may already have its answer here under another name. Private ones 
 | `StatureReader` | public static class | Reads a Stature from the live game. |
 | `StoryModeTutorial` | internal static class | Whether the game's Story Mode tutorial restricts the player's interactions right now. |
 | `StoryThreadKeys` | public static class | The thread keys of a line: the heroes and settlements it names. |
+| `SubjectReachReader` | internal static class | Whether a speaker knows a person or place the player named, from the game. |
 | `TournamentsHeardReader` | public static class | The tournaments under way a character would know of. |
 | `TownNeeds` | public static class | What the towns a character answers for are short of. |
 | `Traits` | public class | (no summary) |
@@ -3563,7 +3571,7 @@ same question may already have its answer here under another name. Private ones 
 | `SetupStepKind` | public enum | How a step asks. |
 | `SetupText` | public static class, partial over 12 files | The lines of the two setup guides. |
 
-### CalradiaRemembers.Logic.Social (14)
+### CalradiaRemembers.Logic.Social (21)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -3571,6 +3579,7 @@ same question may already have its answer here under another name. Private ones 
 | `FameBand` | public enum | How far the player's name has reached one character who does not know them in person. |
 | `FameObserver` | public enum | Who is hearing of the player: how widely word reaches someone of their station. |
 | `FameRepute` | public enum | What the player is said to be, once known by reputation (the game's own traits for the player). |
+| `NamedPlaceFacts` | public class | What a place known only by name keeps. |
 | `PlayerFameFacts` | public class | What the rule reads: the player's standing and who is hearing of it. |
 | `PlayerFamePolicy` | public static class | The rule: renown and a crown carry the name; station, realm, culture and deeds done nearby carry it further. |
 | `PlayerFameReading` | public class | How far the player's name has reached this character, and what it carries (pure). |
@@ -3581,6 +3590,12 @@ same question may already have its answer here under another name. Private ones 
 | `PresenceTier` | public enum | Where an NPC stands relative to the player at this moment, from closest to farthest. |
 | `SocialStationFacts` | public class | What a character's station is read from. |
 | `SocialStationPolicy` | public static class | Resolves a character's station and composes its definition for the player's rung. |
+| `SpeakerBreadth` | public enum | How wide a speaker's world is. |
+| `SpeakerBreadthFacts` | public class | The speaker's facts that decide their breadth. |
+| `SubjectKind` | public enum | What the player named. |
+| `SubjectReach` | public enum | How much a person or place named by the player means to a speaker. |
+| `SubjectReachFacts` | public class | One person or place the player named, as one speaker stands to it. |
+| `SubjectReachPolicy` | public static class | Whether a speaker knows a person or place the player named, and how that is said. |
 
 ### CalradiaRemembers.Logic.StoryArchive (13)
 

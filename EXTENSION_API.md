@@ -471,6 +471,25 @@ asked in the order of their names. Only the TEXT changes: duels, brawls, the new
 they offer still follow the game's station. `CrStations.Resolve(heroId)` tells which definition CR uses now;
 `UnregisterSource(name)` removes yours. Game thread. (tashmetu, 15/12/2026.)
 
+### What a character knows of a name the player gives (`CrKnowledge.RegisterReach`, since 3.0.5)
+
+When the player names a person or a place, CR decides what it means to the character (MCM "Local Knowledge", on by
+default): `Known` (told as before), `ByName` (known by name and hearsay: what they are, roughly where, nothing of their
+own life) or `Unknown` (the character has never heard of them, says so and may ask). CR weighs the character's station,
+age (the game's coming of age), whether they travel, the realm and the distance. A source decides in its place:
+
+```csharp
+CrKnowledge.RegisterReach("MyMod", r =>
+    r.Kind == "village" && MyWorld.IsSheltered(r.SpeakerId) ? KnowledgeReach.Unknown : (KnowledgeReach?) null); // null: CR decides
+```
+
+The request carries `SpeakerId`, `SubjectId` (a hero's or a settlement's StringId), `Kind` (`ruler`, `noble`, `commoner`,
+`town`, `castle`, `village`) and `CrDecision`, what CR would answer. Kin, the same house, a bond either way, the same
+place and the character's own home are always known and never asked. Not asked when the player has turned Local
+Knowledge off. Sources are asked in the order of their names, the first answer wins; one that throws is passed over and
+logged once. Only what the prompt says of the name changes: actions can still target anyone named. `UnregisterReach(name)`
+removes yours. Game thread. (tashmetu, 17/12/2026.)
+
 ### Your screen behind a Balance of Power button (`CrBalanceOfPower`, since 2.8.17)
 
 The Balance of Power screen has painted Diplomacy, History and Rumors & Events buttons that say "Available Soon". Your mod
