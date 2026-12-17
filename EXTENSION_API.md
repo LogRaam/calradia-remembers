@@ -65,7 +65,9 @@ CrActions.Register(new ExternalActionSpec {
 
 `Execute` reports whether it went through and the line shown in the chat; set `ActionResult.Recap` (the raw fact) for
 one follow-up turn in which the NPC voices the outcome. `TeachingText` and `Guidance` add per-turn context, `CrActions.Unregister` takes the verb
-back. Every field, the costs and live prompt variables are in `CalradiaRemembers/Extension/HOWTO_Actions.md`.
+back. To have the player confirm first (a [Y/n] in the chat, `Execute` only on a yes), register with the overload
+`CrActions.Register(spec, request => "Seal the deal for 500 coins?")` (since 3.0.4; the one-argument form is unchanged).
+Every field, the costs and live prompt variables are in `CalradiaRemembers/Extension/HOWTO_Actions.md`.
 
 ### NPC memory read/write (`CalradiaRemembers.CrNpcMemory`)
 

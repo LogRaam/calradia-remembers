@@ -32,7 +32,7 @@ namespace CalradiaRemembers
       public string Meaning { get; }
    }
 
-   /// <summary>The outcome of <see cref="CrActions.Register" />.</summary>
+   /// <summary>The outcome of <see cref="CrActions.Register(ExternalActionSpec)" />.</summary>
    public enum ActionRegistrationResult
    {
       /// <summary>The action was registered: it is now taught to the interpreter and 1:1 prose prompt, and CR dispatches it.</summary>
@@ -43,14 +43,14 @@ namespace CalradiaRemembers
 
       /// <summary>
       ///   The Name collides with an already-registered action (built-in or external) or with a chat-flow
-      ///   control CR reserves for itself (see <see cref="CrActions.Register" />). Nothing was registered.
+      ///   control CR reserves for itself (see <see cref="CrActions.Register(ExternalActionSpec)" />). Nothing was registered.
       /// </summary>
       RejectedDuplicate
    }
 
    /// <summary>
    ///   Everything a third-party mod supplies to register one executable conversation action through
-   ///   <see cref="CrActions.Register" />.
+   ///   <see cref="CrActions.Register(ExternalActionSpec)" />.
    ///   <para>
    ///     <see cref="Name" /> is the action vocabulary key: the [ACTION] "type:" the LLM emits to invoke this
    ///     deed, exactly like CR's own built-in verbs (change_relation, give_gold, ...).

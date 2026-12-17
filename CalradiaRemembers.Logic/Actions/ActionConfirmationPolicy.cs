@@ -141,6 +141,29 @@ namespace CalradiaRemembers.Logic.Actions
    }
 
    /// <summary>
+   ///   What the question before another mod's own deed is made of (CrActions.Register with a confirmation question).
+   ///   Wisp'nWisp (Discord, 16/12/2026): "CR, before creating task/quest ask you 'do you want to do it, yes/no'. Is this
+   ///   function accessable via API for other functions?" It was not: a registered deed ran the moment the model wrote it.
+   /// </summary>
+   public sealed class ExternalConfirmationFacts
+   {
+      /// <summary>The registered action's name, the [ACTION] type the model wrote.</summary>
+      public string ActionName { get; init; }
+
+      /// <summary>The character who would carry it out with the player.</summary>
+      public string NpcName { get; init; }
+
+      /// <summary>The registering mod asked CR to ask the player first (it gave a confirmation question when registering).</summary>
+      public bool AsksFirst { get; init; }
+
+      /// <summary>The question the mod wrote for this deed this time; blank when the mod lets this one run without asking.</summary>
+      public string Question { get; init; }
+
+      /// <summary>The mod's question callback threw: the player is still asked, in CR's own words.</summary>
+      public bool QuestionFailed { get; init; }
+   }
+
+   /// <summary>
    ///   Pure policy for the terminal-style "confirm this action?" prompt shown in chat before a
    ///   consequential LLM action (moving coin or committing to a service) is applied. Decides which
    ///   action types need confirming, reads the player's typed answer, and builds the plain-language
@@ -269,6 +292,30 @@ namespace CalradiaRemembers.Logic.Actions
          return string.Equals(f?.ActionType, "join_as_vassal", StringComparison.OrdinalIgnoreCase)
             ? $"Swear your clan to {realm} as {npc}'s vassal?"
             : $"Enlist your clan as mercenaries of {realm}, on {npc}'s word?";
+      }
+
+      /// <summary>
+      ///   The question asked before another mod's own deed, or null when it runs at once: a mod that gave no question
+      ///   when registering is never asked about (its deed runs as it always did), and a blank question this time lets
+      ///   this one run. The mod's text is shown as written, without a "[Y/n]" it may have added (the chat adds its own).
+      ///   When the mod's question failed, the player is still asked, in CR's words, since the mod wanted a yes first.
+      /// </summary>
+      public static string BuildExternalQuestion(ExternalConfirmationFacts f)
+      {
+         if (f == null || !f.AsksFirst) return null;
+
+         if (f.QuestionFailed)
+         {
+            string deed = string.IsNullOrWhiteSpace(f.ActionName) ? "this" : f.ActionName.Trim().Replace('_', ' ');
+            string npc = string.IsNullOrWhiteSpace(f.NpcName) ? "them" : f.NpcName.Trim();
+
+            return $"Let {npc} carry out {deed}?";
+         }
+
+         string question = (f.Question ?? "").Trim();
+         if (question.EndsWith("[Y/n]", StringComparison.OrdinalIgnoreCase)) question = question.Substring(0, question.Length - 5).TrimEnd();
+
+         return question.Length == 0 ? null : question;
       }
 
       /// <summary>"Pay Count Aldric 3000 denars to lift the price on your head in Vlandia?": who is paid, how much, for which realm.</summary>

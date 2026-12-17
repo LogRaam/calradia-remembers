@@ -7,7 +7,7 @@ Read it to answer "does this concept already exist, and where does it live" BEFO
 sentence beside each type is the first sentence of its own doc comment; `(no summary)` is a gap worth closing.
 
 - **Mod (engine-bound, `CalradiaRemembers`)**: 747 types in 67 namespaces, 4 without a summary
-- **Logic (pure, `CalradiaRemembers.Logic`)**: 2029 types in 64 namespaces, 13 without a summary
+- **Logic (pure, `CalradiaRemembers.Logic`)**: 2030 types in 64 namespaces, 13 without a summary
 - **SDK (engine-agnostic, `NpcMemoryService.Core`)**: 316 types in 17 namespaces, 9 without a summary
 
 ## Files of 1000 lines or more
@@ -397,7 +397,7 @@ same question may already have its answer here under another name. Private ones 
 
 | Type | Kind | What it is |
 |---|---|---|
-| `ActionRegistrationResult` | public enum | The outcome of CrActions.Register. |
+| `ActionRegistrationResult` | public enum | The outcome of CrActions.Register(ExternalActionSpec). |
 | `AimResult` | public enum | What became of an aim handed to CrAims.Register. |
 | `BalanceOfPowerButton` | public enum | A painted button of the Balance of Power screen that another mod may put its own screen behind. |
 | `CrActions` | public static class | The public facade a third-party mod calls to register (or unregister) one executable conversation action. |
@@ -464,7 +464,7 @@ same question may already have its answer here under another name. Private ones 
 | `CrTranscriptLine` | public class | One attributed line of a conversation, as delivered in CrConversationLog. |
 | `CrWorld` | public static class | The door to what characters know of the world. |
 | `ExternalActionParam` | public class | One named parameter an ExternalActionSpec accepts, taught to the LLM by name and meaning. |
-| `ExternalActionSpec` | public class | Everything a third-party mod supplies to register one executable conversation action through CrActions.Register. |
+| `ExternalActionSpec` | public class | Everything a third-party mod supplies to register one executable conversation action through CrActions.Register(ExternalActionSpec). |
 | `ExternalAim` | public class | A lord's aim of his own, as another mod hands it to CrAims.Register. |
 | `ExternalEventLifetime` | public enum | How long a fed event is STORED: a Rumor is pruned after a few weeks, a Deed is kept (under its own cap), so dedup on its id holds for good. |
 | `ExternalMission` | public class | One mission a third-party mod wants CR to set the player. |
@@ -2042,7 +2042,7 @@ same question may already have its answer here under another name. Private ones 
 | `WorldFactRelevance` | public struct | The result of scoring one world-fact candidate against the player's message. |
 | `WorldFactRelevancePolicy` | public static class | Pure, engine-free scoring of how much a world fact bears on what the player just said. |
 
-### CalradiaRemembers.Logic.Actions (31)
+### CalradiaRemembers.Logic.Actions (32)
 
 | Type | Kind | What it is |
 |---|---|---|
@@ -2051,6 +2051,7 @@ same question may already have its answer here under another name. Private ones 
 | `BountyConfirmationFacts` | public class | What the question about paying off a bounty names (pay_bounty, froggyluv and Gabriel 23/10/2026). |
 | `ConfirmationAnswer` | public enum | How the player answered a pending in-chat confirmation prompt. |
 | `EdictConfirmationFacts` | public class | What the question about an edict the player decrees names (enact_edict, Gabriel 21/10/2026). |
+| `ExternalConfirmationFacts` | public class | What the question before another mod's own deed is made of (CrActions.Register with a confirmation question). |
 | `GarrisonHandOverFacts` | public class | The facts about a give_troops, as far as the character's garrison task is concerned. |
 | `HandConfirmationFacts` | public class | What the arrange_match confirmation names (BuildHandQuestion). |
 | `ItemConfirmationFacts` | public class | What the question about an item leaving the player's hands names. |

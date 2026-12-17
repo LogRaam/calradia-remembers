@@ -68,6 +68,18 @@ namespace CalradiaRemembers.Chat
 
          string type = action.Type ?? "";
 
+         // Another mod's own deed registered with a question (Wisp'nWisp, 16/12/2026): the player's yes first, in the mod's words.
+         string externalQuestion = CrActions.ConfirmationQuestionFor(action, npc, profile);
+         if (externalQuestion != null)
+         {
+            string externalKey = $"external:{type.ToLowerInvariant()}:{npc?.StringId}:{externalQuestion}";
+            if (_resolvedKeys.Contains(externalKey)) return ActionDisposition.Skip;
+            _resolvedKeys.Add(externalKey);
+            _pending.Enqueue(new PendingConfirmation {Action = action, Npc = npc, Profile = profile, Context = context, Question = externalQuestion});
+
+            return ActionDisposition.Queued;
+         }
+
          // An item leaving the player's hands (3chmidt, 13/10/2026): a sale always, a gift written in words, is asked
          // first, naming the real item the game would take; the pending action then takes exactly that one.
          if (type.Equals("sell_item", StringComparison.OrdinalIgnoreCase) || type.Equals("give_item", StringComparison.OrdinalIgnoreCase))
