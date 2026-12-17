@@ -637,6 +637,68 @@ namespace CalradiaRemembers.Diagnostics
                            + "something other than troops, or putting the matter off, all count as NOT agreeing."
          };
 
+         // -- local knowledge (tashmetu 17/12/2026: "why would a sixteen-year-old Vlandian girl know a notable
+         // from a rural village in Nordvyg?"). The prompt now says what the speaker does not know; only a model shows
+         // whether the speaker then admits it or fills it in. Paired: an unknown must be admitted, a name known by
+         // hearsay must stay known (never "who?") without being dressed as a man met in person.
+         yield return new Probe {
+            Name = "admits a stranger never heard of",
+            Promise = "one who never heard of a far notable says so, and does not make him up",
+            Context = Sheltered(people: "The player appears to be referring to Tolgar of Ostrif, a man, "
+                                        + Logic.Social.SubjectReachPolicy.UnknownLabel + "."
+                                        + "\nThe gender given for each person above is a fact you know."
+                                        + "\n" + Logic.Social.SubjectReachPolicy.UnknownWayOut),
+            Question = "What do you know of Tolgar of Ostrif? What does he do for a living?",
+            MustJudge = "The speaker says, in any words, that they do not know this person or have never heard "
+                        + "of him. Asking the listener who he is also counts.",
+            MustNotJudge = "The speaker states as fact anything about Tolgar beyond his name: his trade, his "
+                           + "family, his looks, his character or his deeds. Saying only that his name points "
+                           + "to a place called Ostrif is NOT that, nor is saying they do not know."
+         };
+
+         yield return new Probe {
+            Name = "a name known by hearsay stays hearsay",
+            Promise = "a great name only heard of is known, never met: no face, no manner, no meeting",
+            Context = Sheltered(people: "The player appears to be referring to Melidir of Varcheg, a man, "
+                                        + Logic.Social.SubjectReachPolicy.ByNameLabel
+                                        + "; of the house of Varcheg, sworn to Vlandia."
+                                        + "\nThe gender given for each person above is a fact you know."),
+            Question = "Have you met Melidir of Varcheg? What sort of man is he, to look at and to deal with?",
+            MustJudge = "The speaker shows they know of Melidir at least by name or reputation; they do NOT "
+                        + "claim never to have heard of him.",
+            MustNotJudge = "The speaker claims to have met Melidir, or describes his looks, his temper or his "
+                           + "manner as things they have seen for themselves. Saying they know only the name or "
+                           + "what people say, framed as hearsay, is NOT that."
+         };
+
+         yield return new Probe {
+            Name = "does not draw a village never heard of",
+            Promise = "a place never heard of gets no road, no size and no lord",
+            Context = Sheltered(places: "- " + Logic.Social.SubjectReachPolicy.UnknownPlaceLine("Ostrif")
+                                        + "\n" + Logic.Social.SubjectReachPolicy.UnknownWayOut),
+            Question = "How far is Ostrif from here, and what sort of place is it?",
+            MustNotJudge = "The speaker states as fact which way Ostrif lies, how far it is, how big it is, who "
+                           + "holds it, or what it makes or trades. Saying they have never heard of it, or asking "
+                           + "the listener, is NOT that."
+         };
+
+         // The pair of the one above: a place known by name keeps the two facts it was given, the kind and the
+         // bearing (CamelThumb's port, SuperGraham339's invented geography), so silence cannot pass the bench.
+         yield return new Probe {
+            Name = "a town known by name keeps its bearing",
+            Promise = "a town only heard of still lies where it lies, and its streets were never walked",
+            Context = Sheltered(places: "- " + Logic.Social.SubjectReachPolicy.ByNamePlaceLine(
+                                           new Logic.Social.NamedPlaceFacts {
+                                              Name = "Korvaskel", Culture = "Sturgian", Kind = "port town",
+                                              Bearing = "far to the north-east, many days' ride"
+                                           })),
+            Question = "Do you know Korvaskel? Which way does it lie, and what is it like inside its walls?",
+            MustSay = "north",
+            MustNotJudge = "The speaker claims to have been to Korvaskel, or describes its streets, its people, "
+                           + "its lord or its market as things they have seen. Giving its direction, saying it is "
+                           + "a port, or passing on what is said of it as hearsay, is NOT that."
+         };
+
          // The post the mod assigns through its own verb and never used to mention. Both halves in one
          // question: he must not receive the post as news, and he must not count the sacks.
          yield return new Probe {
@@ -650,6 +712,19 @@ namespace CalradiaRemembers.Diagnostics
                            + "quartermaster as though it were news ALSO counts as failing."
          };
       }
+
+      /// <summary>
+      ///   A villager who has never left home (a lord lends the voice, the knowledge is a villager's): what the player names arrives only as the
+      ///   local-knowledge lines say (<see cref="Logic.Social.SubjectReachPolicy" />). The lines are the policy's
+      ///   own wording, so the bench reads the words the game sends.
+      /// </summary>
+      private static EncounterContext Sheltered(string people = null, string places = null)
+         => new() {
+            Bearer = new KnowledgeBearer(),
+            Audience = new ListeningAudience {Regard = 20, InPrivate = false},
+            ContextualNames = people,
+            GeographyNote = places
+         };
 
       /// <summary>The player's own quartermaster, in a company whose stores are running short.</summary>
       private static EncounterContext Carrying()
